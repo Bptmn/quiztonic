@@ -2,8 +2,15 @@
 
 Timeout contract: ``OpenRouterStructuredModel.ainvoke`` bounds each call with
 ``asyncio.timeout``. A timeout it raises itself propagates as a plain ``TimeoutError`` (not
-``UpstreamUnavailable``) so the graph can count it as a ``timeout`` failure. Every other
-upstream failure is mapped by ``classify_upstream_error`` to a domain error.
+``UpstreamUnavailable``) so the graph can count it as a ``timeout`` failure.
+
+Failure contract: every other exception of the model call becomes a domain error, so that one
+bad call costs one attempt instead of failing the whole request. ``classify_upstream_error``
+maps the known upstream types (any OpenRouter HTTP error, no response, transport errors); any
+other exception (for instance the ``ValueError`` that ``langchain_openrouter`` raises when
+OpenRouter answers HTTP 200 with an ``error`` body or without choices) becomes
+``UpstreamUnavailable``. Only ``_PROGRAMMING_ERRORS`` (a broken installation or a broken
+invariant of our own code, which would fail every attempt the same way) propagate unchanged.
 """
 
 import asyncio
@@ -14,11 +21,12 @@ from dataclasses import dataclass
 from typing import Any, Literal, cast
 
 import httpx
+import structlog
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import BaseMessage
 from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_openrouter import ChatOpenRouter
-from openrouter.errors import OpenRouterError
+from openrouter.errors import NoResponseError, OpenRouterError
 from pydantic import BaseModel, SecretStr, ValidationError
 
 from quiztonic.config import Settings
@@ -29,9 +37,11 @@ from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, ModelSet, T
 from quiztonic.llm.prompts import render
+from quiztonic.llm.upstream import is_credit_limit
 
-_CREDIT_STATUSES = {402, 403}
-_UPSTREAM_STATUSES = {401, 408, 429}
+logger = structlog.get_logger("quiztonic.llm")
+
+_PROGRAMMING_ERRORS = (ImportError, NameError, NotImplementedError, AssertionError)
 
 GENERATION_TEMPERATURE = 0.7
 VERIFICATION_TEMPERATURE = 0.0
@@ -39,18 +49,18 @@ JUDGE_TEMPERATURE = 0.0
 
 
 def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> QuizTonicError | None:
-    """Map an upstream failure to a domain error, or ``None`` if it is not one.
+    """Map a known upstream failure to a domain error, or ``None`` for any other exception.
 
-    The detail names the HTTP status (when any) and the model id, never secrets.
+    Any OpenRouter HTTP error is ``UpstreamUnavailable``, except a credit limit (402, or 403
+    whose message mentions a key or credit limit), which is ``CreditLimitReached``. The detail
+    names the HTTP status (when any) and the model id, never the upstream message or secrets.
     """
     if isinstance(exc, OpenRouterError):
-        status = exc.raw_response.status_code
-        if status in _CREDIT_STATUSES:
+        status = exc.status_code
+        if is_credit_limit(status, exc.message):
             return CreditLimitReached(f"Model {model_id} returned HTTP {status}.")
-        if status in _UPSTREAM_STATUSES or status >= 500:
-            return UpstreamUnavailable(f"Model {model_id} returned HTTP {status}.")
-        return None
-    if isinstance(exc, httpx.TransportError | TimeoutError):
+        return UpstreamUnavailable(f"Model {model_id} returned HTTP {status}.")
+    if isinstance(exc, httpx.TransportError | TimeoutError | NoResponseError):
         return UpstreamUnavailable(f"Request to model {model_id} failed: {type(exc).__name__}.")
     return None
 
@@ -111,10 +121,20 @@ class OpenRouterStructuredModel:
                 result = await runnable.ainvoke(list(messages), config=config)
         except TimeoutError:
             raise
+        except _PROGRAMMING_ERRORS:
+            raise
         except Exception as exc:
-            domain_error = classify_upstream_error(exc, self.model_id)
-            if domain_error is None:
-                raise
+            domain_error = classify_upstream_error(exc, self.model_id) or UpstreamUnavailable(
+                f"Model {self.model_id} call failed: {type(exc).__name__}."
+            )
+            # The exception type only: its message may carry the upstream payload.
+            logger.warning(
+                "model_call_failed",
+                model_id=self.model_id,
+                error_type=type(exc).__name__,
+                status=getattr(exc, "status_code", None),
+                code=domain_error.code,
+            )
             raise domain_error from exc
         parsed = result.get("parsed")
         if result.get("parsing_error") is not None or parsed is None:

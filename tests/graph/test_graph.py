@@ -5,7 +5,8 @@ from collections.abc import Callable, Sequence
 
 import pytest
 from langchain_core.messages import BaseMessage, HumanMessage
-from pydantic import BaseModel
+from langchain_core.runnables import RunnableConfig
+from pydantic import BaseModel, SecretStr
 
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
@@ -21,6 +22,7 @@ from quiztonic.generation.schemas import (
     OptionVerdict,
     Verification,
 )
+from quiztonic.llm.openrouter import OpenRouterStructuredModel
 from quiztonic.llm.port import ModelOutputError, T
 from tests.graph.conftest import FakeClock, GraphRunner, finish
 from tests.support.fakes import (
@@ -615,9 +617,11 @@ async def test_language_is_not_checked_when_disabled(run: GraphRunner) -> None:
 
 
 @pytest.mark.parametrize("failing", ["generator", "verifier"])
-async def test_unexpected_errors_still_fail_the_run(run: GraphRunner, failing: str) -> None:
-    bug = raise_(RuntimeError("bug in a node"))
-    with pytest.raises(RuntimeError, match="bug in a node"):
+async def test_programming_errors_still_fail_the_run(run: GraphRunner, failing: str) -> None:
+    # The OpenRouter adapter turns every failed call into a domain error, except programming
+    # errors, which it lets through: those must still fail the run loudly.
+    bug = raise_(NotImplementedError("bug in a node"))
+    with pytest.raises(NotImplementedError, match="bug in a node"):
         if failing == "generator":
             await run(gen=bug, ver=always_pass, count=1)
         else:
@@ -686,6 +690,44 @@ async def test_embedding_errors_in_duplicate_check_fail_the_attempt(
     assert result.attempts == attempts and result.failures == ["upstream_error"] * attempts
     with pytest.raises(raised):
         finish(ctx, state["results"])
+
+
+class _ScriptedRunnable:
+    """Stands in for the ``ChatOpenRouter`` structured runnable inside the real adapter."""
+
+    def __init__(self, script: Script) -> None:
+        self._script = script
+
+    async def ainvoke(self, messages: Sequence[BaseMessage], config: RunnableConfig) -> object:
+        outcome = self._script(CandidateQuestion, messages, config.get("tags", []))
+        if isinstance(outcome, Exception):
+            raise outcome
+        return {"raw": None, "parsed": outcome, "parsing_error": None}
+
+
+async def test_unclassified_model_call_failure_costs_one_attempt(run: GraphRunner) -> None:
+    # langchain_openrouter raises a plain ValueError when OpenRouter answers HTTP 200 with no
+    # choices: through the real adapter, it costs one attempt instead of failing the request.
+    no_choices = ValueError("OpenRouter API returned a response with no choices.")
+    failed: set[int] = set()
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        if slot_number(tags) == 2 and not failed:
+            failed.add(2)
+            return no_choices
+        return always_valid(schema, messages, tags)
+
+    generator = OpenRouterStructuredModel(
+        model_id="test/generator", api_key=SecretStr("sk-test"), temperature=0.7, provider={}
+    )
+    generator._runnables[CandidateQuestion] = _ScriptedRunnable(script)  # type: ignore[assignment]
+    r = await run(gen=generator, ver=always_pass, count=3)
+    assert r.report.delivered == 3 and r.report.attempts == 4 and r.report.regenerations == 1
+    assert r.report.rejections == {"upstream_error": 1}
+    failed_once = next(res for res in run.results if res.attempts == 2)
+    assert failed_once.upstream_errors == 1 and failed_once.status == "accepted"
 
 
 async def test_upstream_unavailable_is_still_retried(run: GraphRunner) -> None:
