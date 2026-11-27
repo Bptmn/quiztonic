@@ -1,5 +1,6 @@
 """Application settings (DESIGN section 13)."""
 
+import re
 from typing import Annotated, Literal, Self
 
 from pydantic import AliasChoices, BaseModel, Field, SecretStr, field_validator, model_validator
@@ -9,6 +10,9 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 def model_family(model_id: str) -> str:
     """Return the provider prefix of a model id (the part before the first ``/``)."""
     return model_id.split("/", 1)[0]
+
+
+_SHA256_HEX = re.compile(r"[0-9a-f]{64}")
 
 
 def _split_commas(value: object) -> object:
@@ -25,19 +29,25 @@ class ModelSettings(BaseModel):
 
 
 class Limits(BaseModel):
-    max_file_mb: int = 20
-    max_pages: int = 100
-    max_chars: int = 250_000
-    min_chars: int = 500
+    max_file_mb: int = Field(default=20, ge=1)
+    max_pages: int = Field(default=100, ge=1)
+    max_chars: int = Field(default=250_000, ge=1)
+    min_chars: int = Field(default=500, ge=0)
+
+    @model_validator(mode="after")
+    def _min_below_max(self) -> Self:
+        if self.min_chars > self.max_chars:
+            raise ValueError("min_chars must not be greater than max_chars")
+        return self
 
 
 class GenerationSettings(BaseModel):
-    deadline_s: float = 120
-    attempt_budget_factor: float = 2.0
-    max_regenerations: int = 2
-    max_concurrency: int = 10
-    min_attempt_s: float = 15
-    llm_timeout_s: float = 60
+    deadline_s: float = Field(default=120, gt=0)
+    attempt_budget_factor: float = Field(default=2.0, gt=0)
+    max_regenerations: int = Field(default=2, ge=0)
+    max_concurrency: int = Field(default=10, ge=1)
+    min_attempt_s: float = Field(default=15, ge=0)
+    llm_timeout_s: float = Field(default=60, gt=0)
 
 
 class Settings(BaseSettings):
@@ -65,6 +75,18 @@ class Settings(BaseSettings):
     @classmethod
     def _parse_comma_separated(cls, value: object) -> object:
         return _split_commas(value)
+
+    @field_validator("api_key_hashes")
+    @classmethod
+    def _check_key_hashes(cls, hashes: list[str]) -> list[str]:
+        # Never name the offending entry: the message must not echo configuration values.
+        normalized = [key_hash.lower() for key_hash in hashes]
+        if not all(_SHA256_HEX.fullmatch(key_hash) for key_hash in normalized):
+            raise ValueError(
+                "every API key hash must be a SHA-256 hex digest (64 hexadecimal characters); "
+                "generate one with `quiztonic hash-key`"
+            )
+        return normalized
 
     @model_validator(mode="after")
     def _reject_same_family(self) -> Self:

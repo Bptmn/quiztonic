@@ -3,26 +3,29 @@ from pydantic import ValidationError
 
 from quiztonic.config import Settings, model_family
 
+HASH_A = "a" * 64
+HASH_B = "0123456789abcdef" * 4
+
 
 def test_api_key_hashes_and_cors_parse_comma_separated(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", "aaa, bbb,")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", f"{HASH_A}, {HASH_B},")
     monkeypatch.setenv("QUIZTONIC_CORS_ORIGINS", "https://a.example,https://b.example")
     s = Settings(_env_file=None)
-    assert s.api_key_hashes == ["aaa", "bbb"]
+    assert s.api_key_hashes == [HASH_A, HASH_B]
     assert s.cors_origins == ["https://a.example", "https://b.example"]
 
 
 def test_cors_defaults_to_empty(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", "aaa")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
     monkeypatch.delenv("QUIZTONIC_CORS_ORIGINS", raising=False)
     assert Settings(_env_file=None).cors_origins == []
 
 
 def test_nested_model_override(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", "aaa")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
     monkeypatch.setenv("QUIZTONIC_MODELS__GENERATION", "mistralai/mistral-small-2603")
     s = Settings(_env_file=None)
     assert s.models.generation == "mistralai/mistral-small-2603"
@@ -31,7 +34,7 @@ def test_nested_model_override(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", "aaa")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
     s = Settings(_env_file=None)
     assert s.models.generation == "anthropic/claude-haiku-5.5"
     assert s.models.embeddings == "openai/text-embedding-3-small"
@@ -49,7 +52,7 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_missing_openrouter_key_fails(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     with pytest.raises(ValidationError):
-        Settings(_env_file=None, api_key_hashes=["x"])
+        Settings(_env_file=None, api_key_hashes=[HASH_A])
 
 
 def test_model_family() -> None:
@@ -59,7 +62,7 @@ def test_model_family() -> None:
 
 def test_same_family_generator_and_verifier_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", "aaa")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
     monkeypatch.setenv("QUIZTONIC_MODELS__GENERATION", "openai/gpt-6-luna")
     with pytest.raises(ValidationError, match="same family"):
         Settings(_env_file=None)
@@ -73,3 +76,73 @@ def test_validation_errors_do_not_echo_secret_input(monkeypatch: pytest.MonkeyPa
     with pytest.raises(ValidationError) as info:
         Settings(_env_file=None)
     assert "SECRETMARKER" not in str(info.value)
+
+
+def test_api_key_hashes_are_normalized_to_lowercase(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", f"{HASH_A.upper()}, {HASH_B.upper()}")
+    assert Settings(_env_file=None).api_key_hashes == [HASH_A, HASH_B]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "SECRETabc",  # too short
+        "SECRET" + "a" * 58,  # not hexadecimal
+        "a" * 65,  # too long
+        "é" * 64,  # not ASCII (compare_digest would raise a TypeError at request time)
+    ],
+    ids=["too_short", "not_hex", "too_long", "not_ascii"],
+)
+def test_malformed_api_key_hash_is_rejected(monkeypatch: pytest.MonkeyPatch, bad: str) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", f"{HASH_A},{bad}")
+    with pytest.raises(ValidationError, match="SHA-256") as info:
+        Settings(_env_file=None)
+    assert bad not in str(info.value) and "SECRET" not in str(info.value)
+
+
+@pytest.mark.parametrize(
+    ("section", "field", "value"),
+    [
+        ("generation", "deadline_s", 0),
+        ("generation", "attempt_budget_factor", 0),
+        ("generation", "max_regenerations", -1),
+        ("generation", "max_concurrency", 0),
+        ("generation", "min_attempt_s", -1),
+        ("generation", "llm_timeout_s", 0),
+        ("limits", "max_file_mb", 0),
+        ("limits", "max_pages", 0),
+        ("limits", "max_chars", 0),
+        ("limits", "min_chars", -1),
+    ],
+)
+def test_out_of_range_settings_are_rejected(
+    monkeypatch: pytest.MonkeyPatch, section: str, field: str, value: float
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv(f"QUIZTONIC_{section.upper()}__{field.upper()}", str(value))
+    with pytest.raises(ValidationError) as info:
+        Settings(_env_file=None)
+    assert [error["loc"] for error in info.value.errors()] == [(section, field)]
+
+
+def test_min_chars_above_max_chars_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv("QUIZTONIC_LIMITS__MIN_CHARS", "1000")
+    monkeypatch.setenv("QUIZTONIC_LIMITS__MAX_CHARS", "999")
+    with pytest.raises(ValidationError, match="min_chars"):
+        Settings(_env_file=None)
+
+
+def test_boundary_settings_are_accepted(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv("QUIZTONIC_GENERATION__MAX_REGENERATIONS", "0")
+    monkeypatch.setenv("QUIZTONIC_GENERATION__MIN_ATTEMPT_S", "0")
+    monkeypatch.setenv("QUIZTONIC_GENERATION__MAX_CONCURRENCY", "1")
+    monkeypatch.setenv("QUIZTONIC_LIMITS__MIN_CHARS", "0")
+    s = Settings(_env_file=None)
+    assert s.generation.max_regenerations == 0 and s.limits.min_chars == 0

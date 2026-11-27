@@ -23,7 +23,7 @@ TODAY = date(2026, 11, 27)
 
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["x"])
+    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
 
 
 @pytest.fixture

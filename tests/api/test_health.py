@@ -19,7 +19,7 @@ async def test_cors_enabled_with_origins() -> None:
     s = Settings(
         _env_file=None,
         openrouter_api_key="sk-or-test",
-        api_key_hashes=["x"],
+        api_key_hashes=["0" * 64],
         cors_origins=["https://a.example"],
     )
     transport = httpx.ASGITransport(app=create_app(s))

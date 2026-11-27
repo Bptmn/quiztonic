@@ -39,7 +39,7 @@ PDF_DIR = Path(__file__).parents[1] / "fixtures" / "pdf"
 
 @pytest.fixture
 def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["x"])
+    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
 
 
 async def generate(

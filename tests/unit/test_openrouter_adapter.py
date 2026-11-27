@@ -201,7 +201,7 @@ def test_structured_runnable_is_built_lazily_and_cached() -> None:
 
 def _settings(**overrides: Any) -> Settings:
     return Settings.model_validate(
-        {"openrouter_api_key": "sk-test", "api_key_hashes": "abc", **overrides}
+        {"openrouter_api_key": "sk-test", "api_key_hashes": "0" * 64, **overrides}
     )
 
 

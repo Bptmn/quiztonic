@@ -9,7 +9,7 @@ SNAPSHOT = Path(__file__).parent / "openapi.snapshot.json"
 
 
 def test_openapi_matches_snapshot() -> None:
-    settings = Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["x"])
+    settings = Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
     schema = create_app(settings).openapi()
     if os.environ.get("UPDATE_SNAPSHOT") == "1":
         SNAPSHOT.write_text(json.dumps(schema, indent=2, sort_keys=True) + "\n")

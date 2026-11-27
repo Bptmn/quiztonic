@@ -8,7 +8,7 @@ from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, check_catalo
 def _settings(*, same_family: bool = False, **models: str) -> Settings:
     payload: dict[str, object] = {
         "openrouter_api_key": "sk-test",
-        "api_key_hashes": "abc",
+        "api_key_hashes": "0" * 64,
         "allow_same_family": same_family,
         "models": {
             "generation": "anthropic/gen",
