@@ -582,11 +582,11 @@ Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` s
 | `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE` | voir §10.2 | Routage par tâche |
 | `QUIZTONIC_ALLOW_SAME_FAMILY` | `false` | Dérogation D7 |
 | `QUIZTONIC_OPENROUTER_DATA_COLLECTION` / `_ZDR` | `deny` / `false` | Politique de données |
-| `QUIZTONIC_DEADLINE_S` | `120` | Échéance serveur |
-| `QUIZTONIC_ATTEMPT_BUDGET_FACTOR` | `2.0` | Budget = facteur × N |
-| `QUIZTONIC_MAX_REGENERATIONS` | `2` | Par question |
-| `QUIZTONIC_MAX_CONCURRENCY` | `8` | Tâches parallèles du graphe |
-| `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS` | `20`, `100`, `250000` | Plafonds |
+| `QUIZTONIC_GENERATION__DEADLINE_S` | `120` | Échéance serveur |
+| `QUIZTONIC_GENERATION__ATTEMPT_BUDGET_FACTOR` | `2.0` | Budget = facteur × N |
+| `QUIZTONIC_GENERATION__MAX_REGENERATIONS` | `2` | Par question |
+| `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `8` | Tâches parallèles du graphe |
+| `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS`, `__MIN_CHARS` | `20`, `100`, `250000`, `500` | Plafonds |
 | `QUIZTONIC_CORS_ORIGINS` | vide | CORS (F-12) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Traçage (région UE possible) |
 
