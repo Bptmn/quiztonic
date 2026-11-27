@@ -1,8 +1,6 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from functools import partial
 
-import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -13,13 +11,9 @@ from quiztonic.api.problems import install_problem_handlers
 from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.api.routes import router
 from quiztonic.config import Settings
-from quiztonic.llm.catalog import check_catalog
-from quiztonic.llm.openrouter import build_model_set, provider_preferences
 from quiztonic.observability.logging import configure_logging
-from quiztonic.retrieval.embeddings import OpenRouterEmbeddings
 from quiztonic.service import QuizService
-
-_HTTP_TIMEOUT_S = 30.0
+from quiztonic.wiring import open_wiring
 
 
 def create_app(
@@ -39,22 +33,9 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        async with httpx.AsyncClient(timeout=_HTTP_TIMEOUT_S) as client:
-            monitor = CatalogMonitor(partial(check_catalog, settings, client))
-            await monitor.refresh()  # a failure does not prevent startup
-            app.state.catalog = monitor
-            app.state.service = QuizService(
-                settings=settings,
-                models=build_model_set(settings),
-                embeddings=OpenRouterEmbeddings(
-                    model=settings.models.embeddings,
-                    api_key=settings.openrouter_api_key,
-                    client=client,
-                    cost_tracker=None,
-                    provider=provider_preferences(settings),
-                    price_per_token=lambda: monitor.embedding_price_per_token,
-                ),
-            )
+        async with open_wiring(settings) as wiring:
+            app.state.catalog = wiring.catalog
+            app.state.service = wiring.service
             yield
 
     app = FastAPI(

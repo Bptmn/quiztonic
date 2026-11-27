@@ -1,0 +1,134 @@
+from collections.abc import Sequence
+
+from langchain_core.messages import BaseMessage
+from pydantic import BaseModel
+
+from evals.judge import judge_question
+from evals.metrics import deterministic_metrics
+from quiztonic.domain.document import Document
+from quiztonic.domain.quiz import Citation, Question, Quiz
+from quiztonic.domain.report import CostBreakdown, GenerationReport, QuizResult
+from quiztonic.generation.schemas import Verification
+from tests.graph.conftest import SECTIONS, ingest_markdown, markdown_course
+from tests.graph.test_graph import verdict
+from tests.support.fakes import ScriptedStructuredModel
+
+DOCUMENT = ingest_markdown(markdown_course(SECTIONS))
+
+
+def _citation(document: Document, start: int, end: int, *, quote: str | None = None) -> Citation:
+    return Citation(
+        passage_id=document.passages[0].id,
+        page=None,
+        char_start=start,
+        char_end=end,
+        quote=document.text[start:end] if quote is None else quote,
+        origin="text_layer",
+        supports_options=[0],
+    )
+
+
+def _question(citations: list[Citation]) -> Question:
+    return Question(
+        id="q-01",
+        type="single",
+        difficulty="medium",
+        stem="Quelle est la bonne réponse ?",
+        options=["A", "B", "C", "D"],
+        correct_indices=[0],
+        explanation="Parce que.",
+        citations=citations,
+    )
+
+
+def _result(questions: list[Question], *, requested: int, first_pass: int) -> QuizResult:
+    report = GenerationReport(
+        requested=requested,
+        delivered=len(questions),
+        by_type={"single": len(questions), "multiple": 0},
+        by_difficulty={"easy": 0, "medium": len(questions), "hard": 0},
+        attempts=requested + first_pass,
+        regenerations=first_pass,
+        replacements=0,
+        first_pass_rejections=first_pass,
+        rejections={},
+        coverage=0.75,
+        cost=CostBreakdown(total_usd=0.042, complete=True, by_task={}),
+        latency_ms=12_500,
+        models={},
+        seed=1,
+        partial_reason="budget_exhausted" if len(questions) < requested else None,
+        warnings=[],
+        request_id="r",
+        trace_id="t",
+    )
+    return QuizResult(quiz=Quiz(language="fr", questions=questions), report=report)
+
+
+def test_deterministic_metrics_on_known_result() -> None:
+    good = _citation(DOCUMENT, 0, 20)
+    bad = _citation(DOCUMENT, 30, 60, quote="not the text at this span")
+    questions = [_question([good, bad]), _question([good]), _question([good])]
+    metrics = deterministic_metrics(_result(questions, requested=4, first_pass=1), DOCUMENT)
+    assert metrics == {
+        "citations_valid": 0.75,  # 3 of 4 citations
+        "coverage": 0.75,
+        "delivery_rate": 0.75,
+        "first_pass_rejection_rate": 0.25,
+        "cost_usd": 0.042,
+        "latency_s": 12.5,
+    }
+
+
+def test_citations_valid_is_half_with_one_false_citation_out_of_two() -> None:
+    questions = [_question([_citation(DOCUMENT, 0, 20), _citation(DOCUMENT, 5, 9, quote="x")])]
+    metrics = deterministic_metrics(_result(questions, requested=1, first_pass=0), DOCUMENT)
+    assert metrics["citations_valid"] == 0.5
+
+
+def _judge_for(
+    question: Question, *, wrong_option: int | None, failing: Sequence[str] = ()
+) -> ScriptedStructuredModel:
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        base = verdict(messages, failing=failing)
+        if wrong_option is None:
+            return base
+        options = [
+            o.model_copy(update={"status": "correct"}) if o.index == wrong_option else o
+            for o in base.options
+        ]
+        return Verification(**{**base.model_dump(), "options": options})
+
+    return ScriptedStructuredModel("test/judge", script)
+
+
+async def test_judge_recomputes_key_exact() -> None:
+    question = _question([_citation(DOCUMENT, 0, 20)])
+    agreeing = await judge_question(
+        _judge_for(question, wrong_option=None), DOCUMENT, question, ["<passage/>"]
+    )
+    assert agreeing == {
+        "faithfulness": True,
+        "key_exact": True,
+        "distractors_plausible": True,
+        "difficulty_matches": True,
+        "self_contained": True,
+    }
+    # The judge marks option 2 (outside the declared key) as correct: key_exact is False.
+    disagreeing = await judge_question(
+        _judge_for(question, wrong_option=2), DOCUMENT, question, ["<passage/>"]
+    )
+    assert disagreeing["key_exact"] is False and disagreeing["faithfulness"] is True
+
+
+async def test_judge_reports_failed_criteria() -> None:
+    question = _question([_citation(DOCUMENT, 0, 20)])
+    verdicts = await judge_question(
+        _judge_for(question, wrong_option=None, failing=("self_contained",)),
+        DOCUMENT,
+        question,
+        [],
+    )
+    assert verdicts["self_contained"] is False and verdicts["key_exact"] is True

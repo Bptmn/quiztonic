@@ -1,0 +1,265 @@
+"""Suite runner: generate, measure and judge every manifest document, then write the reports."""
+
+import hashlib
+import json
+import os
+import time
+import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import date
+from pathlib import Path
+from typing import Any, Literal, cast
+
+import structlog
+import yaml
+from langchain_core.embeddings import Embeddings
+from langchain_core.runnables import RunnableConfig
+from langchain_core.runnables.config import var_child_runnable_config
+from langsmith import Client
+from pydantic import BaseModel, ConfigDict
+
+from evals.judge import CRITERIA, judge_question
+from evals.langsmith_experiment import run_experiment
+from evals.metrics import deterministic_metrics
+from evals.report import DocumentReport, SuiteReport, build_report, to_json, to_markdown
+from quiztonic.config import Settings
+from quiztonic.domain.document import Document
+from quiztonic.domain.errors import QuizTonicError
+from quiztonic.domain.options import QuizOptions
+from quiztonic.domain.quiz import Question
+from quiztonic.generation.verifier import gather_evidence
+from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
+from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.port import ModelOutputError, StructuredModel
+from quiztonic.llm.prompts import prompt_version
+from quiztonic.retrieval.embeddings import TrackableEmbeddings
+from quiztonic.retrieval.index import PassageIndex
+from quiztonic.service import QuizService
+
+logger = structlog.get_logger("evals.runner")
+
+DATASETS_DIR = Path(__file__).parent / "datasets"
+EVAL_API_KEY_ID = "eval"
+PROMPTS = ("generation", "verification", "judge")
+
+
+class ManifestEntry(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    path: str
+    format: Literal["text", "markdown", "pdf"]
+    language: Literal["fr", "en"]
+    license: str
+    source_url: str | None
+    options: QuizOptions
+
+
+def _manifest_path(suite: str, datasets_dir: Path) -> Path:
+    return datasets_dir / suite / "manifest.yaml"
+
+
+def load_manifest(suite: str, datasets_dir: Path = DATASETS_DIR) -> list[ManifestEntry]:
+    raw = yaml.safe_load(_manifest_path(suite, datasets_dir).read_text(encoding="utf-8"))
+    return [ManifestEntry.model_validate(item) for item in raw]
+
+
+def _source(entry: ManifestEntry, suite_dir: Path) -> Source:
+    path = suite_dir / entry.path
+    if entry.format == "pdf":
+        return PdfSource(data=path.read_bytes(), filename=path.name)
+    text = path.read_text(encoding="utf-8")
+    return TextSource(text=text, format="markdown" if entry.format == "markdown" else "plain")
+
+
+def config_hash(settings: Settings) -> str:
+    """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions."""
+    payload = {
+        "models": sorted(settings.models.model_dump().values()),
+        "prompts": sorted(f"{name}={prompt_version(name)}" for name in PROMPTS),
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
+
+
+@contextmanager
+def _tracked(tracker: CostTracker) -> Iterator[None]:
+    """Make model calls inside the block report their cost to ``tracker``."""
+    current = dict(var_child_runnable_config.get() or {})
+    config = cast("RunnableConfig", {**current, "callbacks": [tracker]})
+    token = var_child_runnable_config.set(config)
+    try:
+        yield
+    finally:
+        var_child_runnable_config.reset(token)
+
+
+class _Evaluator:
+    def __init__(
+        self,
+        *,
+        service: QuizService,
+        judge: StructuredModel,
+        settings: Settings,
+        embeddings: TrackableEmbeddings,
+        suite_dir: Path,
+    ) -> None:
+        self._service = service
+        self._judge = judge
+        self._settings = settings
+        self._embeddings = embeddings
+        self._suite_dir = suite_dir
+
+    async def __call__(self, entry: ManifestEntry) -> DocumentReport:
+        base = DocumentReport(
+            id=entry.id,
+            language=entry.language,
+            format=entry.format,
+            requested=entry.options.count,
+        )
+        started = time.monotonic()
+        try:
+            source = _source(entry, self._suite_dir)
+            document = ingest(source, self._settings.limits)
+            result = await self._service.generate(
+                source,
+                entry.options,
+                request_id=str(uuid.uuid7()),
+                trace_id=uuid.uuid7(),
+                api_key_id=EVAL_API_KEY_ID,
+            )
+        except QuizTonicError as exc:
+            logger.warning("eval_document_failed", document=entry.id, code=exc.code)
+            return base.model_copy(
+                update={
+                    "error": exc.code,
+                    "latency_s": time.monotonic() - started,
+                    "metrics": {
+                        "delivery_rate": 0.0,
+                        "latency_s": time.monotonic() - started,
+                    },
+                }
+            )
+        report = result.report
+        judged = await self._judge_quiz(document, result.quiz.questions)
+        return base.model_copy(
+            update={
+                "delivered": report.delivered,
+                "partial_reason": report.partial_reason,
+                "attempts": report.attempts,
+                "regenerations": report.regenerations,
+                "replacements": report.replacements,
+                "first_pass_rejections": report.first_pass_rejections,
+                "rejections": dict(report.rejections),
+                "cost_by_task": {t: u.cost_usd for t, u in report.cost.by_task.items()},
+                "latency_s": report.latency_ms / 1000,
+                "metrics": deterministic_metrics(result, document),
+                **judged,
+            }
+        )
+
+    async def _judge_quiz(self, document: Document, questions: list[Question]) -> dict[str, Any]:
+        tracker = CostTracker()
+        verdicts: list[dict[str, bool]] = []
+        errors = 0
+        with _tracked(tracker):
+            index = await PassageIndex.build(
+                document, cast("Embeddings", self._embeddings.with_tracker(tracker))
+            )
+            for question in questions:
+                try:
+                    evidence = await gather_evidence(
+                        index, document, question.stem, question.options
+                    )
+                    verdicts.append(await judge_question(self._judge, document, question, evidence))
+                except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
+                    errors += 1
+                    logger.warning(
+                        "eval_judge_failed", question=question.id, error=type(exc).__name__
+                    )
+        rates = (
+            {c: sum(v[c] for v in verdicts) / len(verdicts) for c in CRITERIA} if verdicts else {}
+        )
+        return {
+            "judge": rates,
+            "judged": len(verdicts),
+            "judge_errors": errors,
+            "judge_cost_usd": tracker.breakdown().total_usd,
+        }
+
+
+def write_reports(report: SuiteReport, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = f"{report.date}_{report.config_hash}"
+    (out_dir / f"{stem}.json").write_text(to_json(report), encoding="utf-8")
+    (out_dir / f"{stem}.md").write_text(to_markdown(report), encoding="utf-8")
+
+
+async def run_suite(
+    suite: str,
+    service: QuizService,
+    judge: StructuredModel,
+    out_dir: Path,
+    *,
+    settings: Settings,
+    embeddings: TrackableEmbeddings,
+    datasets_dir: Path = DATASETS_DIR,
+    today: date | None = None,
+    langsmith_client: Client | None = None,
+) -> SuiteReport:
+    """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``."""
+    entries = load_manifest(suite, datasets_dir)
+    evaluate = _Evaluator(
+        service=service,
+        judge=judge,
+        settings=settings,
+        embeddings=embeddings,
+        suite_dir=datasets_dir / suite,
+    )
+    digest = config_hash(settings)
+    if langsmith_client is not None:
+        done = await run_experiment(
+            name=f"{suite}-{digest}",
+            suite=suite,
+            manifest_bytes=_manifest_path(suite, datasets_dir).read_bytes(),
+            entries=entries,
+            evaluate=evaluate,
+            client=langsmith_client,
+        )
+        documents = [done[entry.id] for entry in entries]
+    else:
+        documents = [await evaluate(entry) for entry in entries]
+
+    day = today or date.today()
+    report = build_report(
+        suite=suite,
+        day=day,
+        config_hash=digest,
+        models=settings.models.model_dump(),
+        prompt_versions={name: prompt_version(name) for name in PROMPTS},
+        documents=documents,
+    )
+    write_reports(report, out_dir)
+    return report
+
+
+async def run_eval(suite: str, out_dir: Path, settings: Settings, *, use_langsmith: bool) -> Path:
+    """Wire the real services and run ``suite``. Returns the Markdown report path."""
+    from quiztonic.wiring import open_wiring
+
+    client: Client | None = None
+    if use_langsmith and os.environ.get("LANGSMITH_API_KEY"):
+        client = Client()
+    else:
+        logger.info("langsmith_experiment_skipped", reason="disabled or LANGSMITH_API_KEY unset")
+    async with open_wiring(settings) as wiring:
+        report = await run_suite(
+            suite,
+            wiring.service,
+            wiring.models.judge,
+            out_dir,
+            settings=settings,
+            embeddings=wiring.embeddings,
+            langsmith_client=client,
+        )
+    return out_dir / f"{report.date}_{report.config_hash}.md"

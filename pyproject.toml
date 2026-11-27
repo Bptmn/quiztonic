@@ -61,10 +61,10 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S"]
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
-mypy_path = "src"
+mypy_path = "src:."
 
 [[tool.mypy.overrides]]
-module = ["py3langid.*", "pypdfium2.*"]
+module = ["py3langid.*", "pypdfium2.*", "reportlab.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
