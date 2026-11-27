@@ -1,6 +1,7 @@
 import pytest
 
 from quiztonic.domain.document import Document, DocumentStats, Passage, Section
+from quiztonic.domain.errors import UpstreamUnavailable
 from quiztonic.retrieval.index import PassageIndex
 from tests.support.fakes import FakeEmbeddings
 
@@ -70,3 +71,30 @@ async def test_vector_is_normalized_and_centroid_is_normalized_mean() -> None:
     assert c == pytest.approx([x / norm for x in mean])
     with pytest.raises(KeyError):
         idx.vector("p-9999")
+
+
+class _ShortEmbeddings(FakeEmbeddings):
+    """Returns one vector fewer than asked, in one long row (a reshape would hide it)."""
+
+    async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+        vectors = await super().aembed_documents(texts)
+        return vectors[:-1]
+
+
+async def test_index_build_rejects_a_vector_count_mismatch() -> None:
+    with pytest.raises(UpstreamUnavailable, match="3 vectors for 4 passages"):
+        await PassageIndex.build(_doc(), _ShortEmbeddings())
+
+
+async def test_index_embed_many_uses_one_documents_call() -> None:
+    calls: list[list[str]] = []
+
+    class Recording(FakeEmbeddings):
+        async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+            calls.append(texts)
+            return await super().aembed_documents(texts)
+
+    idx = await PassageIndex.build(_doc(), Recording())
+    vectors = await idx.embed_many(["volcan", "bastille"])
+    assert calls[1:] == [["volcan", "bastille"]]
+    assert vectors == [await idx.embed("volcan"), await idx.embed("bastille")]

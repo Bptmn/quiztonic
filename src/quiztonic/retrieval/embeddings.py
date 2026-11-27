@@ -1,18 +1,34 @@
-"""OpenRouter embeddings adapter (async only, shared injected HTTP client)."""
+"""OpenRouter embeddings adapter (async only, shared injected HTTP client).
 
+Each batch is retried on transient failures (transport errors, timeouts, HTTP 408, 429 and
+5xx) with a short exponential backoff (N-10); other failures (400, 401, 402, 403, malformed
+body) are not retried.
+"""
+
+import asyncio
 import copy
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Any, Protocol, Self
 
 import httpx
 from langchain_core.embeddings import Embeddings
 from pydantic import SecretStr
 
-from quiztonic.domain.errors import CreditLimitReached, UpstreamUnavailable
+from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.upstream import is_credit_limit
 
 EMBEDDINGS_URL = "https://openrouter.ai/api/v1/embeddings"
-_CREDIT_STATUSES = {402, 403}
+RETRY_BACKOFF_S = (0.5, 1.0)  # one delay per retry: 2 retries after the first attempt
+_RETRYABLE_STATUSES = {408, 429}
+
+
+class _Transient(Exception):
+    """A failed batch request worth retrying; carries the error to raise if retries run out."""
+
+    def __init__(self, error: QuizTonicError) -> None:
+        super().__init__(error.detail)
+        self.error = error
 
 
 class TrackableEmbeddings(Protocol):
@@ -36,6 +52,8 @@ class OpenRouterEmbeddings(Embeddings):
         provider: dict[str, Any],
         batch_size: int = 128,
         price_per_token: float | Callable[[], float | None] | None = None,
+        retry_backoff_s: Sequence[float] = RETRY_BACKOFF_S,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         self._model = model
         self._api_key = api_key
@@ -44,6 +62,8 @@ class OpenRouterEmbeddings(Embeddings):
         self._provider = provider
         self._batch_size = batch_size
         self._price_per_token = price_per_token
+        self._retry_backoff_s = tuple(retry_backoff_s)
+        self._sleep = sleep
 
     def with_tracker(self, tracker: CostTracker | None) -> Self:
         clone = copy.copy(self)
@@ -69,29 +89,57 @@ class OpenRouterEmbeddings(Embeddings):
         payload: dict[str, Any] = {"model": self._model, "input": batch}
         if self._provider:
             payload["provider"] = self._provider
+        delays = list(self._retry_backoff_s)
+        while True:
+            try:
+                response = await self._post(payload)
+            except _Transient as transient:
+                if not delays:
+                    raise transient.error from transient.__cause__
+                await self._sleep(delays.pop(0))
+            else:
+                return self._vectors(response, len(batch))
+
+    async def _post(self, payload: dict[str, Any]) -> httpx.Response:
+        """One request; raises ``_Transient`` for a failure worth retrying."""
         try:
             response = await self._client.post(
                 EMBEDDINGS_URL,
                 json=payload,
                 headers={"Authorization": f"Bearer {self._api_key.get_secret_value()}"},
             )
-        except (httpx.TransportError, httpx.TimeoutException) as exc:
-            raise UpstreamUnavailable(
+        except httpx.TransportError as exc:  # includes httpx.TimeoutException
+            error = UpstreamUnavailable(
                 f"Embeddings request to {self._model} failed: {type(exc).__name__}."
-            ) from exc
+            )
+            raise _Transient(error) from exc
         status = response.status_code
-        if status in _CREDIT_STATUSES:
-            raise CreditLimitReached(f"Embeddings model {self._model} returned HTTP {status}.")
-        if status != 200:
-            raise UpstreamUnavailable(f"Embeddings model {self._model} returned HTTP {status}.")
+        if status == 200:
+            return response
+        detail = f"Embeddings model {self._model} returned HTTP {status}."
+        # The body is read only to tell a credit limit apart; it never reaches the error.
+        if is_credit_limit(status, response.text):
+            raise CreditLimitReached(detail)
+        if status in _RETRYABLE_STATUSES or status >= 500:
+            raise _Transient(UpstreamUnavailable(detail))
+        raise UpstreamUnavailable(detail)
+
+    def _vectors(self, response: httpx.Response, expected: int) -> list[list[float]]:
         try:
             body = response.json()
             rows = sorted(body["data"], key=lambda row: row["index"])
+            indexes = [row["index"] for row in rows]
             vectors = [[float(x) for x in row["embedding"]] for row in rows]
         except (ValueError, KeyError, TypeError) as exc:
             raise UpstreamUnavailable(
                 f"Embeddings model {self._model} returned an unexpected response body."
             ) from exc
+        if indexes != list(range(expected)):
+            # A missing, extra or repeated vector would silently misalign passages.
+            raise UpstreamUnavailable(
+                f"Embeddings model {self._model} returned {len(vectors)} vectors "
+                f"for {expected} inputs."
+            )
         usage = body.get("usage") or {}
         self._record(usage if isinstance(usage, dict) else {})
         return vectors

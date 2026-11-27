@@ -8,6 +8,7 @@ from langchain_core.embeddings import Embeddings
 from numpy.typing import NDArray
 
 from quiztonic.domain.document import Document
+from quiztonic.domain.errors import UpstreamUnavailable
 
 
 def _normalize(matrix: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -32,11 +33,19 @@ class PassageIndex:
         ids = [p.id for p in document.passages]
         texts = [document.passage_text(pid) for pid in ids]
         vectors = await embeddings.aembed_documents(texts)
+        if len(vectors) != len(ids):  # the reshape below would hide a misalignment
+            raise UpstreamUnavailable(
+                f"Embeddings returned {len(vectors)} vectors for {len(ids)} passages."
+            )
         matrix = _normalize(np.asarray(vectors, dtype=np.float64).reshape(len(ids), -1))
         return cls(embeddings, ids, matrix)
 
     async def embed(self, text: str) -> list[float]:
         return await self._embeddings.aembed_query(text)
+
+    async def embed_many(self, texts: Sequence[str]) -> list[list[float]]:
+        """Embed several queries in one embeddings call."""
+        return await self._embeddings.aembed_documents(list(texts))
 
     def vector(self, passage_id: str) -> list[float]:
         return [float(x) for x in self._matrix[self._rows[passage_id]]]

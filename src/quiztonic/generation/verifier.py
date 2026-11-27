@@ -1,6 +1,5 @@
 """Verifier: per-option evidence, the verification call and the aggregation of its verdicts."""
 
-import asyncio
 from collections.abc import Sequence
 
 from quiztonic.domain.document import Document
@@ -34,9 +33,10 @@ async def gather_evidence(
 ) -> list[str]:
     """Top-``k`` passages of the whole document for each "stem + option" query (§5.3).
 
-    Returns formatted passage blocks, deduplicated, in document order.
+    Returns formatted passage blocks, deduplicated, in document order. All queries are
+    embedded in one call.
     """
-    vectors = await asyncio.gather(*(index.embed(f"{stem} {option}") for option in options))
+    vectors = await index.embed_many([f"{stem} {option}" for option in options])
     found = {passage_id for vector in vectors for passage_id, _ in index.search(vector, k)}
     return [format_passage(document, p.id) for p in document.passages if p.id in found]
 

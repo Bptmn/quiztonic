@@ -5,6 +5,7 @@ from quiztonic.generation.generator import format_passage
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.generation.verifier import format_question, gather_evidence
 from quiztonic.retrieval.index import PassageIndex
+from tests.support.fakes import FakeEmbeddings
 
 _BLOCK_ID = re.compile(r'<passage id="([^"]+)"')
 
@@ -60,6 +61,27 @@ async def test_gather_evidence_searches_whole_document_per_option(
     assert all(
         block == format_passage(document, pid) for block, pid in zip(blocks, ids, strict=True)
     )
+
+
+class _CountingEmbeddings(FakeEmbeddings):
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+        self.calls.append(f"documents:{len(texts)}")
+        return await super().aembed_documents(texts)
+
+    async def aembed_query(self, text: str) -> list[float]:
+        self.calls.append("query")
+        return await super().aembed_query(text)
+
+
+async def test_gather_evidence_embeds_all_option_queries_in_one_call(document: Document) -> None:
+    embeddings = _CountingEmbeddings()
+    index = await PassageIndex.build(document, embeddings)
+    embeddings.calls.clear()
+    await gather_evidence(index, document, "Quel phénomène ?", ["a", "b", "c", "d"])
+    assert embeddings.calls == ["documents:4"]
 
 
 async def test_gather_evidence_respects_k(index: PassageIndex, document: Document) -> None:
