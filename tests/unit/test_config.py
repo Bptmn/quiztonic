@@ -63,3 +63,11 @@ def test_same_family_generator_and_verifier_rejected(monkeypatch: pytest.MonkeyP
         Settings(_env_file=None)
     monkeypatch.setenv("QUIZTONIC_ALLOW_SAME_FAMILY", "true")
     assert Settings(_env_file=None).allow_same_family is True
+
+
+def test_validation_errors_do_not_echo_secret_input(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test-SECRETMARKER")
+    monkeypatch.delenv("QUIZTONIC_API_KEY_HASHES", raising=False)
+    with pytest.raises(ValidationError) as info:
+        Settings(_env_file=None)
+    assert "SECRETMARKER" not in str(info.value)
