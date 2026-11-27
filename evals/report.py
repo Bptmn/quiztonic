@@ -136,6 +136,15 @@ def build_report(
     )
 
 
+def report_stem(report: SuiteReport) -> str:
+    """``<date>_<config hash>``, with ``_nojudge`` when the judge was skipped.
+
+    A tuning run without judge never overwrites the judged report of the same configuration.
+    """
+    suffix = "_nojudge" if report.judge_skipped else ""
+    return f"{report.date}_{report.config_hash}{suffix}"
+
+
 def to_json(report: SuiteReport) -> str:
     return (
         json.dumps(report.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)

@@ -174,7 +174,12 @@ async def test_root_run_carries_trace_id_and_real_cost_metadata(settings: Settin
     metadata = finished["extra"]["metadata"]
     assert metadata["request_id"] == "req_test" and metadata["api_key_id"] == "abcd1234"
     assert metadata["seed"] == 3 and metadata["document_fingerprint"]
-    assert set(metadata["prompt_versions"]) == {"generation", "verification", "judge"}
+    assert set(metadata["prompt_versions"]) == {
+        "generation",
+        "verification",
+        "judge",
+        "difficulty_rubric",
+    }
     assert (
         metadata["cost"]["total_usd"] > 0 and metadata["cost_usd"] == metadata["cost"]["total_usd"]
     )

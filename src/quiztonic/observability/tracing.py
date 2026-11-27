@@ -8,6 +8,7 @@ from quiztonic import __version__
 from quiztonic.config import ModelSettings
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import QuizOptions
+from quiztonic.generation.generator import rubric_version
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.prompts import prompt_version
 
@@ -35,7 +36,8 @@ def trace_metadata(
         "seed": seed,
         "app_version": __version__,
         "prompt_versions": {
-            name: prompt_version(name) for name in ("generation", "verification", "judge")
+            **{name: prompt_version(name) for name in ("generation", "verification", "judge")},
+            "difficulty_rubric": rubric_version(),
         },
     }
 

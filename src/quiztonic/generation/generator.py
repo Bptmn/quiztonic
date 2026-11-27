@@ -1,5 +1,7 @@
 """Generator call: zone context (plus related passages for hard slots) to a candidate question."""
 
+import hashlib
+import json
 import random
 from collections.abc import Sequence
 
@@ -45,6 +47,19 @@ def target_definition(difficulty: Difficulty, question_type: QuestionType) -> st
     if difficulty == "easy" and question_type == "multiple":
         return f"{definition}; {EASY_MULTIPLE_NOTE}"
     return definition
+
+
+def rubric_version() -> str:
+    """First 12 hex characters of the SHA-256 of the difficulty texts injected into prompts.
+
+    The definitions and the easy multiple note live here, outside the prompt templates hashed by
+    ``prompt_version``: reports, the evaluation config hash and trace metadata carry this too.
+    """
+    payload = json.dumps(
+        {"definitions": DIFFICULTY_DEFINITIONS, "easy_multiple_note": EASY_MULTIPLE_NOTE},
+        sort_keys=True,
+    )
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 
 def format_passage(document: Document, passage_id: str) -> str:

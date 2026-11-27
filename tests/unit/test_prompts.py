@@ -5,6 +5,7 @@ import pytest
 from quiztonic.generation.generator import (
     DIFFICULTY_DEFINITIONS,
     DIFFICULTY_RUBRIC,
+    rubric_version,
     target_definition,
 )
 from quiztonic.llm.prompts import prompt_version, render
@@ -128,12 +129,21 @@ def test_generation_prompt_carries_the_distractor_and_hard_question_rules() -> N
 
 
 @pytest.mark.parametrize("name", ["verification", "judge"])
-def test_verifier_and_judge_share_the_distractor_criterion(name: str) -> None:
+def test_verifier_and_judge_share_the_prd_criteria_c_and_d(name: str) -> None:
     text = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
-    assert "A distractor that the passages contradict is expected" in text
-    assert "ruled out by the wording of the stem" in text
+    # (c) keeps the PRD F-13 wording; the carve-out is not absolute (ruling R26).
+    assert (
+        "the incorrect options are of the same nature as the correct answers, neither absurd "
+        "nor trivially false" in text
+    )
+    assert (
+        "Being contradicted by the passages is required of a distractor and is not by itself a "
+        "reason to fail (c)" in text
+    )
+    assert "never fail (c)" not in text
+    # (d) is conformity to the target definition, not a floor.
+    assert "no simpler and no more demanding than that definition" in text
     assert "not from the length or the framing of the stem" in text
-    assert "meets the definition of the target difficulty" in text
 
 
 def test_generation_prompt_says_how_to_reach_each_level() -> None:
@@ -167,3 +177,16 @@ def test_generator_knows_how_an_easy_multiple_question_looks() -> None:
     text = str(render("generation", **GENERATION_VARS)[0].content)
     easy = text.split("How to reach each level:")[1].split("- medium:")[0]
     assert "one stated fact per correct option" in easy
+
+
+def test_rubric_version_covers_the_definitions_and_the_easy_multiple_note(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import quiztonic.generation.generator as generator
+
+    before = rubric_version()
+    assert len(before) == 12 and int(before, 16) >= 0
+    monkeypatch.setitem(generator.DIFFICULTY_DEFINITIONS, "medium", "something else")
+    after_definition = rubric_version()
+    monkeypatch.setattr(generator, "EASY_MULTIPLE_NOTE", "another note")
+    assert len({before, after_definition, rubric_version()}) == 3

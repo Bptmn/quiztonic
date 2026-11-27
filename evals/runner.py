@@ -22,12 +22,20 @@ from pydantic import BaseModel, ConfigDict
 from evals.judge import CRITERIA, judge_question
 from evals.langsmith_experiment import run_experiment
 from evals.metrics import deterministic_metrics
-from evals.report import DocumentReport, SuiteReport, build_report, to_json, to_markdown
+from evals.report import (
+    DocumentReport,
+    SuiteReport,
+    build_report,
+    report_stem,
+    to_json,
+    to_markdown,
+)
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Question
+from quiztonic.generation.generator import rubric_version
 from quiztonic.generation.verifier import gather_evidence
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
@@ -73,11 +81,19 @@ def _source(entry: ManifestEntry, suite_dir: Path) -> Source:
     return TextSource(text=text, format="markdown" if entry.format == "markdown" else "plain")
 
 
+def prompt_versions() -> dict[str, str]:
+    """Versions of the prompt templates and of the difficulty rubric injected into them."""
+    return {
+        **{name: prompt_version(name) for name in PROMPTS},
+        "difficulty_rubric": rubric_version(),
+    }
+
+
 def config_hash(settings: Settings) -> str:
     """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions."""
     payload = {
         "models": sorted(settings.models.model_dump().values()),
-        "prompts": sorted(f"{name}={prompt_version(name)}" for name in PROMPTS),
+        "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
@@ -196,7 +212,7 @@ class _Evaluator:
 
 def write_reports(report: SuiteReport, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"{report.date}_{report.config_hash}"
+    stem = report_stem(report)
     (out_dir / f"{stem}.json").write_text(to_json(report), encoding="utf-8")
     (out_dir / f"{stem}.md").write_text(to_markdown(report), encoding="utf-8")
 
@@ -245,7 +261,7 @@ async def run_suite(
         day=day,
         config_hash=digest,
         models=settings.models.model_dump(),
-        prompt_versions={name: prompt_version(name) for name in PROMPTS},
+        prompt_versions=prompt_versions(),
         documents=documents,
         judge_skipped=judge is None,
     )
@@ -274,4 +290,4 @@ async def run_eval(
             embeddings=wiring.embeddings,
             langsmith_client=client,
         )
-    return out_dir / f"{report.date}_{report.config_hash}.md"
+    return out_dir / f"{report_stem(report)}.md"

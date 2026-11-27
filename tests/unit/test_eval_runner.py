@@ -87,7 +87,12 @@ async def test_run_suite_writes_json_and_markdown(
     assert set(data["averages"]) >= {"citations_valid", "delivery_rate", "coverage"}
     assert data["averages"]["delivery_rate"] == 1.0
     assert data["models"]["generation"] == settings.models.generation
-    assert set(data["prompt_versions"]) == {"generation", "verification", "judge"}
+    assert set(data["prompt_versions"]) == {
+        "generation",
+        "verification",
+        "judge",
+        "difficulty_rubric",
+    }
     assert data["latency_p50_s"] >= 0 and data["latency_p95_s"] >= data["latency_p50_s"]
     document = data["documents"][0]
     assert document["delivered"] == 2 and document["judged"] == 2
@@ -215,7 +220,10 @@ async def test_run_suite_without_judge_skips_judging(
     assert document.judged == 0 and document.judge == {} and document.judge_cost_usd == 0.0
     assert report.judge_skipped is True
     assert report.judge_averages == {} and report.judge_cost_usd == 0.0
-    markdown = (out / f"2026-11-27_{report.config_hash}.md").read_text(encoding="utf-8")
+    # A run without judge never overwrites the judged report of the same configuration.
+    stem = f"2026-11-27_{report.config_hash}_nojudge"
+    assert {p.name for p in out.iterdir()} == {f"{stem}.json", f"{stem}.md"}
+    markdown = (out / f"{stem}.md").read_text(encoding="utf-8")
     assert "Juge non exécuté (--no-judge)" in markdown
 
 
@@ -252,3 +260,28 @@ def test_eval_cli_no_judge_flag_disables_the_judge(monkeypatch: pytest.MonkeyPat
     result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--no-langsmith"])
     assert result.exit_code == 0, result.output
     assert captured["use_judge"] is True
+
+
+def test_config_hash_follows_the_difficulty_rubric(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import quiztonic.generation.generator as generator
+    from evals.runner import config_hash
+
+    before = config_hash(settings)
+    monkeypatch.setitem(generator.DIFFICULTY_DEFINITIONS, "hard", "something else")
+    after_definition = config_hash(settings)
+    monkeypatch.setattr(generator, "EASY_MULTIPLE_NOTE", "another note")
+    after_note = config_hash(settings)
+    assert len({before, after_definition, after_note}) == 3
+
+
+async def test_report_stem_marks_runs_without_judge(
+    settings: Settings, datasets: Path, tmp_path: Path
+) -> None:
+    from evals.report import report_stem
+
+    report = await _run(settings, datasets, tmp_path / "r")
+    assert report_stem(report) == f"2026-11-27_{report.config_hash}"
+    skipped = report.model_copy(update={"judge_skipped": True})
+    assert report_stem(skipped) == f"2026-11-27_{report.config_hash}_nojudge"
