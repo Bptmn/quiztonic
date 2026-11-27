@@ -132,3 +132,23 @@ async def test_judge_reports_failed_criteria() -> None:
         [],
     )
     assert verdicts["self_contained"] is False and verdicts["key_exact"] is True
+
+
+async def test_judge_prompt_carries_the_shared_target_definition() -> None:
+    from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
+
+    seen: list[Sequence[BaseMessage]] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        seen.append(messages)
+        return verdict(messages)
+
+    question = _question([_citation(DOCUMENT, 0, 20)])
+    await judge_question(ScriptedStructuredModel("test/judge", script), DOCUMENT, question, [])
+    (messages,) = seen
+    assert DIFFICULTY_RUBRIC not in str(messages[0].content)
+    definition = DIFFICULTY_DEFINITIONS["medium"]
+    assert f"medium: {definition}" in str(messages[0].content)
+    assert f"medium ({definition})" in str(messages[1].content)

@@ -13,8 +13,8 @@ First, judge every option independently against the evidence, without assuming t
 
 Then judge four criteria, each as `passed` true or false with a short rationale:
 - faithfulness (a): every option you marked correct is supported by the cited passages.
-- distractors_plausible (c): the incorrect options are of the same nature as the correct ones, neither absurd nor trivially false.
-- difficulty_matches (d): the question matches the target difficulty ($difficulty: $difficulty_definition).
+- distractors_plausible (c): every incorrect option is of the same nature as the correct ones and plausible for someone who has not mastered the topic: not absurd, not off-topic, not ruled out by the wording of the stem alone. A distractor that the passages contradict is expected (that is what makes it incorrect): never fail (c) for that reason.
+- difficulty_matches (d): the question meets the definition of the target difficulty ($difficulty: $difficulty_definition), judged from the reasoning needed to establish the correct option(s) from the passages, not from the length or the framing of the stem.
 - self_contained (e): the stem is understandable without the document (no "according to the text" and similar).
 
 Be strict: when in doubt about a criterion, fail it and say why. Return only the structured object requested.

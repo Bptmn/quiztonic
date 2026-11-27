@@ -14,14 +14,23 @@ from quiztonic.llm.prompts import render
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
 
+# PRD F-10 definitions (easy and medium verbatim, hard made operational), the single source of
+# the difficulty rubric: the generation prompt renders all of them (DIFFICULTY_RUBRIC), the
+# verification and judge prompts the target level's text only.
 DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
     "easy": "recall of one explicit fact stated in a single passage",
     "medium": "comprehension or application (rephrasing, an example)",
     "hard": (
         "inference or synthesis across several passages, or a fine distinction between close "
-        "notions"
+        "notions: answering needs facts from at least two different passages combined, or a "
+        "conclusion that follows from the passages without being stated, or a precise contrast "
+        "between close notions that the passages explain separately. A question whose correct "
+        "option restates a single sentence is not hard, whatever the framing of the stem"
     ),
 }
+DIFFICULTY_RUBRIC = "\n".join(
+    f"- {level}: {definition}" for level, definition in DIFFICULTY_DEFINITIONS.items()
+)
 
 
 def format_passage(document: Document, passage_id: str) -> str:
@@ -69,6 +78,7 @@ async def generate_candidate(
         question_type=slot.type,
         difficulty=slot.difficulty,
         difficulty_definition=DIFFICULTY_DEFINITIONS[slot.difficulty],
+        difficulty_rubric=DIFFICULTY_RUBRIC,
         passages="\n\n".join(format_passage(ctx.document, p.id) for p in passages),
         related_passages="\n\n".join(format_passage(ctx.document, pid) for pid in related_ids),
         previous_attempt=previous.model_dump_json(indent=2) if previous is not None else "",

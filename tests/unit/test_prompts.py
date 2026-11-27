@@ -1,5 +1,8 @@
+from importlib import resources
+
 import pytest
 
+from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
 from quiztonic.llm.prompts import prompt_version, render
 
 GENERATION_VARS = {
@@ -7,6 +10,7 @@ GENERATION_VARS = {
     "question_type": "single",
     "difficulty": "easy",
     "difficulty_definition": "recall of one explicit fact",
+    "difficulty_rubric": DIFFICULTY_RUBRIC,
     "passages": '<passage id="p-0001" page="1">x</passage>',
     "related_passages": "",
     "previous_attempt": "",
@@ -58,3 +62,80 @@ def test_generation_prompt_carries_the_rules() -> None:
         "according to",
     ):
         assert needle in text
+
+
+def test_difficulty_rubric_lists_every_level_from_the_definitions() -> None:
+    lines = DIFFICULTY_RUBRIC.splitlines()
+    assert lines == [f"- {level}: {text}" for level, text in DIFFICULTY_DEFINITIONS.items()]
+    assert [line.split(":")[0] for line in lines] == ["- easy", "- medium", "- hard"]
+
+
+@pytest.mark.parametrize("name", ["generation", "verification", "judge"])
+def test_no_prompt_keeps_its_own_copy_of_a_difficulty_definition(name: str) -> None:
+    # Single source of truth: the definitions only reach the prompts through DIFFICULTY_*.
+    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    for definition in DIFFICULTY_DEFINITIONS.values():
+        assert definition not in template
+    assert "$difficulty_definition" in template
+
+
+def test_generator_sees_the_whole_rubric() -> None:
+    system = str(render("generation", **GENERATION_VARS)[0].content)
+    assert DIFFICULTY_RUBRIC in system
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_verifier_and_judge_check_only_the_target_definition(name: str) -> None:
+    # Shown every level, the verifier classified paraphrased medium questions as easy (12b).
+    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    assert "$difficulty_rubric" not in template
+    system = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
+    assert "(easy: recall of one explicit fact)" in system
+
+
+def test_easy_and_medium_definitions_are_the_prd_ones() -> None:
+    assert (
+        DIFFICULTY_DEFINITIONS["easy"] == "recall of one explicit fact stated in a single passage"
+    )
+    assert (
+        DIFFICULTY_DEFINITIONS["medium"] == "comprehension or application (rephrasing, an example)"
+    )
+
+
+def test_hard_definition_is_operational() -> None:
+    hard = DIFFICULTY_DEFINITIONS["hard"]
+    assert hard.startswith(
+        "inference or synthesis across several passages, or a fine distinction between close "
+        "notions"
+    )
+    assert "different passages" in hard and "restates a single sentence" in hard
+
+
+def test_generation_prompt_carries_the_distractor_and_hard_question_rules() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    for needle in (
+        "mutually exclusive",
+        "the passages do not settle",
+        "ruled out by the wording of the stem",
+        "the explanation",
+        "at least one fact from another passage",
+    ):
+        assert needle in text
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_verifier_and_judge_share_the_distractor_criterion(name: str) -> None:
+    text = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
+    assert "A distractor that the passages contradict is expected" in text
+    assert "ruled out by the wording of the stem" in text
+    assert "not from the length or the framing of the stem" in text
+    assert "meets the definition of the target difficulty" in text
+
+
+def test_generation_prompt_says_how_to_reach_each_level() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    guidance = text.split("How to reach each level:")[1].split("## Rules")[0]
+    for level in ("easy", "medium", "hard"):
+        assert f"- {level}:" in guidance
+    assert "in your own words" in guidance
+    assert "or equivalents in $language" not in text and "or equivalents in fr" in text

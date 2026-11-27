@@ -213,3 +213,16 @@ async def test_smoke_reports_success_with_parsed_type_and_forwards_callbacks() -
     assert result.parsed_type == "CandidateQuestion"
     assert runnable.configs[0]["tags"] == ["task:generation"]
     assert len(runnable.configs[0]["callbacks"]) == 1
+
+
+def test_smoke_messages_render_with_the_shared_definitions() -> None:
+    from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
+    from quiztonic.llm.openrouter import _smoke_messages
+
+    cases = _smoke_messages()
+    assert set(cases) == {"generation", "verification", "judge"}
+    assert DIFFICULTY_RUBRIC in str(cases["generation"][1][0].content)
+    for _, messages in cases.values():
+        assert f"easy ({DIFFICULTY_DEFINITIONS['easy']})" in str(messages[-1].content) + str(
+            messages[0].content
+        )

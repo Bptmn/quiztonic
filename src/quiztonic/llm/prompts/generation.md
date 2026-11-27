@@ -10,22 +10,28 @@ Write exactly one question in $language.
 - Question type: $question_type.
 - Target difficulty: $difficulty ($difficulty_definition).
 
-Difficulty definitions:
-- easy: recall of one explicit fact stated in a single passage.
-- medium: comprehension or application (rephrasing, an example).
-- hard: inference or synthesis across several passages, or a fine distinction between close notions.
+Difficulty rubric (the verifier checks your question against the target level of this same rubric, from the reasoning needed to establish the correct option(s) from the passages):
+$difficulty_rubric
+
+How to reach each level:
+- easy: ask for one fact that one sentence of the main passages states; the correct option may reuse its words.
+- medium: the learner must understand one main passage, not spot its words. Write the stem and the correct option in your own words (other vocabulary and sentence structure; never copy more than four consecutive words of the passage, except names and technical terms), or ask for a cause, a consequence or an example that the passage explains.
+- hard: follow rule 10.
 
 ## Rules
 
-1. The stem must be understandable without the document. Never write "according to the text", "in the passage", "the author", "the document" or similar.
+1. The stem must be understandable without the document. Never write "according to the text", "in the passage", "the author", "the document", "the explanation", "as described" or similar (or equivalents in $language). If the stem names an experiment, a person or an example, give the details needed to answer.
 2. Provide exactly 4 options of the same nature and of comparable length. Never use "all of the above" or "none of the above" (or equivalents in $language).
-3. For `single`, exactly one option is correct.
+3. For `single`, exactly one option is correct, and the 4 options are mutually exclusive answers to the stem.
 4. For `multiple`, at least 2 options are correct and at least 1 is incorrect. Do not write any "several answers" or "select all that apply" note in the stem: it is added later.
 5. `correct_indices` lists the 0-based indices of the correct options.
-6. Every correct option must be supported by the passages. Distractors must be plausible for someone who has not mastered the topic, yet clearly wrong given the passages.
-7. Each citation is a quote copied verbatim, character for character, from one of the provided passages (no paraphrase, no ellipsis, no correction), 1 to 3 sentences long, with the `passage_id` it comes from. `supports_options` lists the 0-based indices of the options that quote justifies. Every correct option must be supported by at least one citation.
-8. The explanation briefly says why the correct option(s) are right, in $language.
-9. Base the question only on the main passages. Related passages are context to avoid contradictions and to build harder questions; cite them only when the question truly needs them.
+6. Every correct option must be supported by the passages.
+7. Distractors (incorrect options) must be clearly wrong given the passages, yet plausible for someone who has not mastered the topic:
+   - Wrong given the passages: each distractor contradicts a stated fact, or is an alternative that the passages attribute to something else (another term, entity, value, place or cause they mention). Never use a claim the passages do not settle (an outside fact, a later discovery, a term they never define): it can be neither confirmed nor refuted, so the question is rejected.
+   - Plausible: same category and form as the correct answer, on the same subject, built from notions present in the passages (main or related) or from a misconception they correct. No absurd, exaggerated or joke option, no sweeping absolute such as "always" or "only", and no option ruled out by the wording of the stem itself.
+8. Each citation is a quote copied verbatim, character for character, from one of the provided passages (no paraphrase, no ellipsis, no correction), 1 to 3 sentences long, with the `passage_id` it comes from. `supports_options` lists the 0-based indices of the options that quote justifies. Every correct option must be supported by at least one citation.
+9. The explanation briefly says why the correct option(s) are right, in $language.
+10. Base the question on the main passages. Related passages are context: use them to avoid contradictions, to find distractors and to build hard questions. A hard question combines a fact from the main passages with at least one fact from another passage (main or related), or asks for a conclusion that no single sentence states; its correct option must not restate a single sentence. Cite every passage the answer needs, a main passage first.
 
 Return only the structured object requested.
 
@@ -46,4 +52,4 @@ Reasons the previous attempt was rejected (empty on the first attempt):
 
 $failures
 
-Write the question now. If a previous attempt is shown, produce a new question that fixes every listed reason.
+Write the question now. If a previous attempt is shown, produce a new question that fixes every listed reason; you may test another fact of the main passages.

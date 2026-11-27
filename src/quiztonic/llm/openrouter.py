@@ -23,6 +23,7 @@ from pydantic import BaseModel, SecretStr, ValidationError
 
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
+from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
 from quiztonic.generation.schemas import CandidateQuestion, Verification
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
 from quiztonic.llm.costs import CostTracker
@@ -207,13 +208,14 @@ async def smoke_model(
 
 
 def _smoke_messages() -> dict[str, tuple[type[BaseModel], list[BaseMessage]]]:
-    definition = "recall of one explicit fact stated in a single passage"
+    definition = DIFFICULTY_DEFINITIONS["easy"]
     generation = render(
         "generation",
         language="fr",
         question_type="single",
         difficulty="easy",
         difficulty_definition=definition,
+        difficulty_rubric=DIFFICULTY_RUBRIC,
         passages=_SMOKE_PASSAGE,
         related_passages="",
         previous_attempt="",

@@ -418,6 +418,25 @@ async def test_regeneration_prompt_carries_previous_attempt_and_reasons(run: Gra
     assert "- distractors_plausible: distractors_plausible rationale" in retry
 
 
+async def test_generator_gets_the_rubric_and_verifier_the_target_definition(
+    run: GraphRunner,
+) -> None:
+    from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
+
+    generated: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    verified: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(gen=recording(always_valid, generated), ver=recording(always_pass, verified), count=4)
+    for result in run.results:
+        number = int(result.slot.id.removeprefix("s-"))
+        definition = DIFFICULTY_DEFINITIONS[result.slot.difficulty]
+        generation, verification = generated[number][0], verified[number][0]
+        assert DIFFICULTY_RUBRIC in str(generation[0].content)
+        assert DIFFICULTY_RUBRIC not in str(verification[0].content)
+        for messages in (generation, verification):
+            text = "".join(str(message.content) for message in messages)
+            assert f"{result.slot.difficulty} ({definition})" in text
+
+
 async def test_hard_slot_gets_related_passages_from_other_zones(run: GraphRunner) -> None:
     prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     await run(gen=recording(always_valid, prompts), ver=always_pass, count=4)
