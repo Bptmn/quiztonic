@@ -35,7 +35,7 @@ class GenerationSettings(BaseModel):
     deadline_s: float = 120
     attempt_budget_factor: float = 2.0
     max_regenerations: int = 2
-    max_concurrency: int = 8
+    max_concurrency: int = 10
     min_attempt_s: float = 15
     llm_timeout_s: float = 60
 

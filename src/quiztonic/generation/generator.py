@@ -4,7 +4,7 @@ import random
 from collections.abc import Sequence
 
 from quiztonic.domain.document import Document
-from quiztonic.domain.options import Difficulty
+from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
 from quiztonic.generation.planner import Slot, zone_context
 from quiztonic.generation.runtime import GenerationContext
@@ -31,6 +31,20 @@ DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
 DIFFICULTY_RUBRIC = "\n".join(
     f"- {level}: {definition}" for level, definition in DIFFICULTY_DEFINITIONS.items()
 )
+EASY_MULTIPLE_NOTE = "for a multiple question, one explicit fact per correct option"
+
+
+def target_definition(difficulty: Difficulty, question_type: QuestionType) -> str:
+    """Definition of the target level, as the generator, the verifier and the judge see it.
+
+    An easy ``multiple`` question has at least two correct options (F-37), hence one fact per
+    correct option. The note is shown for that case only: any mention of the easy level in the
+    verifier's prompt made it check medium questions against easy.
+    """
+    definition = DIFFICULTY_DEFINITIONS[difficulty]
+    if difficulty == "easy" and question_type == "multiple":
+        return f"{definition}; {EASY_MULTIPLE_NOTE}"
+    return definition
 
 
 def format_passage(document: Document, passage_id: str) -> str:
@@ -77,7 +91,7 @@ async def generate_candidate(
         language=ctx.language,
         question_type=slot.type,
         difficulty=slot.difficulty,
-        difficulty_definition=DIFFICULTY_DEFINITIONS[slot.difficulty],
+        difficulty_definition=target_definition(slot.difficulty, slot.type),
         difficulty_rubric=DIFFICULTY_RUBRIC,
         passages="\n\n".join(format_passage(ctx.document, p.id) for p in passages),
         related_passages="\n\n".join(format_passage(ctx.document, pid) for pid in related_ids),

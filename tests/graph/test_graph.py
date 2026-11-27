@@ -421,14 +421,14 @@ async def test_regeneration_prompt_carries_previous_attempt_and_reasons(run: Gra
 async def test_generator_gets_the_rubric_and_verifier_the_target_definition(
     run: GraphRunner,
 ) -> None:
-    from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
+    from quiztonic.generation.generator import DIFFICULTY_RUBRIC, target_definition
 
     generated: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     verified: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     await run(gen=recording(always_valid, generated), ver=recording(always_pass, verified), count=4)
     for result in run.results:
         number = int(result.slot.id.removeprefix("s-"))
-        definition = DIFFICULTY_DEFINITIONS[result.slot.difficulty]
+        definition = target_definition(result.slot.difficulty, result.slot.type)
         generation, verification = generated[number][0], verified[number][0]
         assert DIFFICULTY_RUBRIC in str(generation[0].content)
         assert DIFFICULTY_RUBRIC not in str(verification[0].content)

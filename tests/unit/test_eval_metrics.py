@@ -152,3 +152,22 @@ async def test_judge_prompt_carries_the_shared_target_definition() -> None:
     definition = DIFFICULTY_DEFINITIONS["medium"]
     assert f"medium: {definition}" in str(messages[0].content)
     assert f"medium ({definition})" in str(messages[1].content)
+
+
+async def test_judge_prompt_states_the_easy_multiple_note() -> None:
+    from quiztonic.generation.generator import target_definition
+
+    seen: list[Sequence[BaseMessage]] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        seen.append(messages)
+        return verdict(messages)
+
+    question = _question([_citation(DOCUMENT, 0, 20)]).model_copy(
+        update={"type": "multiple", "difficulty": "easy", "correct_indices": [0, 1]}
+    )
+    await judge_question(ScriptedStructuredModel("test/judge", script), DOCUMENT, question, [])
+    (messages,) = seen
+    assert f"easy ({target_definition('easy', 'multiple')})" in str(messages[1].content)

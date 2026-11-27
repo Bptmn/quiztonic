@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Citation
 from quiztonic.generation.checks import Failure, FailureCode, Outcome
-from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, format_passage
+from quiztonic.generation.generator import format_passage, target_definition
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateQuestion, CriterionVerdict, Verification
@@ -60,7 +60,7 @@ async def verify_candidate(
         cited_passages="\n\n".join(format_passage(ctx.document, pid) for pid in cited_ids),
         evidence="\n\n".join(evidence),
         difficulty=slot.difficulty,
-        difficulty_definition=DIFFICULTY_DEFINITIONS[slot.difficulty],
+        difficulty_definition=target_definition(slot.difficulty, slot.type),
     )
     return await ctx.models.verification.ainvoke(
         messages,

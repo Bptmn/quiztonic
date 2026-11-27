@@ -2,7 +2,7 @@
 
 from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Question
-from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, format_passage
+from quiztonic.generation.generator import format_passage, target_definition
 from quiztonic.generation.schemas import CandidateQuestion, Verification
 from quiztonic.generation.verifier import aggregate, format_question
 from quiztonic.llm.port import StructuredModel
@@ -37,7 +37,7 @@ async def judge_question(
         cited_passages="\n\n".join(format_passage(document, pid) for pid in cited_ids),
         evidence="\n\n".join(evidence),
         difficulty=question.difficulty,
-        difficulty_definition=DIFFICULTY_DEFINITIONS[question.difficulty],
+        difficulty_definition=target_definition(question.difficulty, question.type),
     )
     verification = await model.ainvoke(
         messages, Verification, timeout_s=JUDGE_TIMEOUT_S, tags=["task:judge"]

@@ -14,7 +14,7 @@ Difficulty rubric (the verifier checks your question against the target level of
 $difficulty_rubric
 
 How to reach each level:
-- easy: ask for one fact that one sentence of the main passages states; the correct option may reuse its words.
+- easy: ask for one fact that one sentence of the main passages states (for `multiple`, one stated fact per correct option); the correct option may reuse its words.
 - medium: the learner must understand one main passage, not spot its words. Write the stem and the correct option in your own words (other vocabulary and sentence structure; never copy more than four consecutive words of the passage, except names and technical terms), or ask for a cause, a consequence or an example that the passage explains.
 - hard: follow rule 10.
 

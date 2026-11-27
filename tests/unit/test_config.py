@@ -38,6 +38,8 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.models.judge == "google/gemini-4-hydrogen"
     assert s.limits.max_chars == 250_000
     assert s.generation.deadline_s == 120
+    # The 10-question reference quiz runs its whole first wave at once (Task 12b).
+    assert s.generation.max_concurrency == 10
     assert s.openrouter_data_collection == "deny"
     assert s.openrouter_zdr is False
     assert s.openrouter_api_key.get_secret_value() == "sk-or-test"

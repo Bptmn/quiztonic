@@ -309,7 +309,7 @@ Le `CostTracker` et les métadonnées de trace sont passés dans la configuratio
 
 ### 7.5 Concurrence et reprises
 
-- `max_concurrency` (clé de configuration de haut niveau à l'invocation) plafonne les tâches parallèles du graphe. Défaut : 8 *(choix par défaut)*, réglable selon les limites de débit d'OpenRouter.
+- `max_concurrency` (clé de configuration de haut niveau à l'invocation) plafonne les tâches parallèles du graphe. Défaut : 10 *(choix par défaut, relevé de 8 à 10 en tâche 12b pour que la première vague du quiz de référence de 10 questions parte d'un coup)*, réglable selon les limites de débit d'OpenRouter.
 - Reprises réseau : `max_retries=2` au niveau du client `ChatOpenRouter`, avec backoff (N-10). Pas de `RetryPolicy` LangGraph sur les mêmes nœuds, pour ne pas multiplier les reprises. Une sortie invalide n'est pas reprise par le client : c'est une tentative échouée qui passe par la boucle de régénération (N-11).
 
 ---
@@ -585,7 +585,7 @@ Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` s
 | `QUIZTONIC_GENERATION__DEADLINE_S` | `120` | Échéance serveur |
 | `QUIZTONIC_GENERATION__ATTEMPT_BUDGET_FACTOR` | `2.0` | Budget = facteur × N |
 | `QUIZTONIC_GENERATION__MAX_REGENERATIONS` | `2` | Par question |
-| `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `8` | Tâches parallèles du graphe |
+| `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `10` | Tâches parallèles du graphe |
 | `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS`, `__MIN_CHARS` | `20`, `100`, `250000`, `500` | Plafonds |
 | `QUIZTONIC_CORS_ORIGINS` | vide | CORS (F-12) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Traçage (région UE possible) |

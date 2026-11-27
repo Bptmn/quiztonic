@@ -2,7 +2,11 @@ from importlib import resources
 
 import pytest
 
-from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
+from quiztonic.generation.generator import (
+    DIFFICULTY_DEFINITIONS,
+    DIFFICULTY_RUBRIC,
+    target_definition,
+)
 from quiztonic.llm.prompts import prompt_version, render
 
 GENERATION_VARS = {
@@ -139,3 +143,27 @@ def test_generation_prompt_says_how_to_reach_each_level() -> None:
         assert f"- {level}:" in guidance
     assert "in your own words" in guidance
     assert "or equivalents in $language" not in text and "or equivalents in fr" in text
+
+
+def test_target_definition_adds_the_multiple_note_to_easy_only() -> None:
+    easy = DIFFICULTY_DEFINITIONS["easy"]
+    assert target_definition("easy", "single") == easy
+    assert target_definition("easy", "multiple") == (
+        f"{easy}; for a multiple question, one explicit fact per correct option"
+    )
+    for level in ("medium", "hard"):
+        for question_type in ("single", "multiple"):
+            assert target_definition(level, question_type) == DIFFICULTY_DEFINITIONS[level]  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_verifier_and_judge_templates_never_mention_another_level(name: str) -> None:
+    # Any mention of "easy" or "recall" made the verifier check medium questions against easy.
+    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    assert "easy" not in template and "recall" not in template
+
+
+def test_generator_knows_how_an_easy_multiple_question_looks() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    easy = text.split("How to reach each level:")[1].split("- medium:")[0]
+    assert "one stated fact per correct option" in easy
