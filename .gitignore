@@ -1,4 +1,6 @@
 .env
+.env.*
+!.env.example
 .superpowers/
 .venv/
 __pycache__/
