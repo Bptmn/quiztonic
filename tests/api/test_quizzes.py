@@ -1,4 +1,5 @@
 import json
+import uuid
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
@@ -8,6 +9,7 @@ import pytest
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
+from quiztonic.api.app import create_app
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached
 from quiztonic.observability.logging import configure_logging
@@ -76,7 +78,7 @@ async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
     assert r.status_code == 415 and r.json()["code"] == "unsupported_media_type"
 
 
-async def test_invalid_options_json_is_422(api_client: httpx.AsyncClient) -> None:
+async def test_unparsable_options_json_is_400(api_client: httpx.AsyncClient) -> None:
     leaked = "SECRET-OPTIONS-TEXT"
     r = await api_client.post(
         "/v1/quizzes/from-file",
@@ -84,8 +86,19 @@ async def test_invalid_options_json_is_422(api_client: httpx.AsyncClient) -> Non
         data={"options": "{count: 3 " + leaked},
         headers=AUTH,
     )
-    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+    assert r.status_code == 400 and r.json()["code"] == "invalid_request"
+    assert "options" in r.json()["detail"]
     assert leaked not in r.text
+
+
+async def test_unparsable_json_body_is_400(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post(
+        "/v1/quizzes",
+        content=b'{"source": {"type": "text", "text": "SECRET-BODY-TEXT"',
+        headers={**AUTH, "Content-Type": "application/json"},
+    )
+    assert r.status_code == 400 and r.json()["code"] == "invalid_request"
+    assert "SECRET-BODY-TEXT" not in r.text
 
 
 async def test_inconsistent_distribution_is_422(api_client: httpx.AsyncClient) -> None:
@@ -193,7 +206,43 @@ async def test_credit_limit_maps_to_503(
     async with make_client(api_settings, build_service(api_settings, gen=broke)) as client:
         r = await client.post("/v1/quizzes", json=_markdown_body(), headers=AUTH)
     assert r.status_code == 503 and r.json()["code"] == "credit_limit_reached"
-    assert "x-trace-id" not in r.headers
+    # The trace exists (the request reached the service): the integrator can quote it.
+    assert uuid.UUID(r.headers["x-trace-id"]).version == 7
+
+
+async def test_server_error_of_a_quiz_route_carries_the_trace_id(
+    api_settings: Settings,
+) -> None:
+    def bug(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Exception:
+        return NotImplementedError("bug")
+
+    app = create_app(api_settings, service=build_service(api_settings, gen=bug))
+    transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)  # read the 500
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        r = await client.post("/v1/quizzes", json=_markdown_body(), headers=AUTH)
+    assert r.status_code == 500 and r.json()["code"] == "internal_error"
+    assert uuid.UUID(r.headers["x-trace-id"]).version == 7
+    assert r.headers["x-request-id"] == r.json()["instance"]
+
+
+async def test_validation_error_has_no_trace_id(api_client: httpx.AsyncClient) -> None:
+    body = _markdown_body(count=50)
+    r = await api_client.post("/v1/quizzes", json=body, headers=AUTH)
+    assert r.status_code == 422 and "x-trace-id" not in r.headers  # rejected before any trace
+
+
+async def test_every_log_line_of_a_quiz_request_carries_the_trace_id(
+    api_client: httpx.AsyncClient, capsys: Any
+) -> None:
+    configure_logging()  # bind the log stream to the captured stdout
+    r = await api_client.post("/v1/quizzes", json=_markdown_body(count=1), headers=AUTH)
+    assert r.status_code == 200
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line[:1] == "{"]
+    mine = [line for line in lines if line.get("request_id") == r.headers["x-request-id"]]
+    assert {line["event"] for line in mine} >= {"quiz_generated", "request"}
+    assert all(line.get("trace_id") == r.headers["x-trace-id"] for line in mine)
 
 
 async def test_logs_never_contain_document_text_or_api_key(

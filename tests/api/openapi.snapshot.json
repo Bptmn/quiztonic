@@ -672,6 +672,16 @@
             },
             "description": "Successful Response"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The JSON body (or the options field) is not valid JSON."
+          },
           "401": {
             "content": {
               "application/json": {
@@ -755,6 +765,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The JSON body (or the options field) is not valid JSON."
           },
           "401": {
             "content": {

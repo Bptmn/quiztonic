@@ -1,7 +1,8 @@
 import uuid
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, File, Form, Request, Response, UploadFile
+import structlog
+from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 
@@ -11,7 +12,7 @@ from quiztonic.api.deps import ServiceDep, get_catalog, get_settings
 from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.api.schemas import Problem, QuizFromTextRequest
 from quiztonic.config import Settings
-from quiztonic.domain.errors import PayloadTooLarge, UpstreamUnavailable
+from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
 from quiztonic.ingestion.sources import PdfSource, TextSource
@@ -22,6 +23,7 @@ _CHUNK_BYTES = 1024 * 1024
 _PROBLEMS: dict[int | str, dict[str, Any]] = {
     status: {"model": Problem, "description": description}
     for status, description in {
+        400: "The JSON body (or the options field) is not valid JSON.",
         401: "Missing or invalid API key.",
         413: "Payload, page count or document length above the limits.",
         415: "The file is not a PDF.",
@@ -55,7 +57,6 @@ async def ready(catalog: Annotated[CatalogMonitor | None, Depends(get_catalog)])
 async def create_quiz(
     body: QuizFromTextRequest,
     request: Request,
-    response: Response,
     service: ServiceDep,
     api_key_id: ApiKeyId,
 ) -> QuizResult:
@@ -63,13 +64,12 @@ async def create_quiz(
     source = TextSource(
         text=body.source.text, format="markdown" if body.source.type == "markdown" else "plain"
     )
-    return await _generate(service, source, body.options, request, response, api_key_id)
+    return await _generate(service, source, body.options, request, api_key_id)
 
 
 @router.post("/quizzes/from-file", responses=_PROBLEMS)
 async def create_quiz_from_file(
     request: Request,
-    response: Response,
     service: ServiceDep,
     settings: Annotated[Settings, Depends(get_settings)],
     api_key_id: ApiKeyId,
@@ -80,7 +80,7 @@ async def create_quiz_from_file(
     parsed = _parse_options(options)
     data = await _read_limited(file, settings.limits.max_file_mb)
     return await _generate(
-        service, PdfSource(data=data, filename=file.filename), parsed, request, response, api_key_id
+        service, PdfSource(data=data, filename=file.filename), parsed, request, api_key_id
     )
 
 
@@ -89,19 +89,20 @@ async def _generate(
     source: TextSource | PdfSource,
     options: QuizOptions,
     request: Request,
-    response: Response,
     api_key_id: str,
 ) -> QuizResult:
     trace_id = uuid.uuid7()
-    result = await service.generate(
+    # RequestContextMiddleware puts it in the X-Trace-ID header of the response, errors
+    # included, and every later log line of the request carries it (DESIGN section 14).
+    request.state.trace_id = str(trace_id)
+    structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
+    return await service.generate(
         source,
         options,
         request_id=str(request.state.request_id),
         trace_id=trace_id,
         api_key_id=api_key_id,
     )
-    response.headers["X-Trace-ID"] = str(trace_id)
-    return result
 
 
 def _parse_options(raw: str) -> QuizOptions:
@@ -109,9 +110,12 @@ def _parse_options(raw: str) -> QuizOptions:
         return QuizOptions.model_validate_json(raw)
     except ValidationError as exc:
         # Only location, message and type: never the submitted text.
+        details = exc.errors(include_input=False, include_url=False, include_context=False)
+        if any(error["type"] == "json_invalid" for error in details):
+            raise InvalidRequest("The 'options' form field is not valid JSON.") from None
         errors = [
             {"loc": ("form", "options", *error["loc"]), "msg": error["msg"], "type": error["type"]}
-            for error in exc.errors(include_input=False, include_url=False, include_context=False)
+            for error in details
         ]
         raise RequestValidationError(errors) from None
 

@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from quiztonic.domain.errors import QuizTonicError
+from quiztonic.domain.errors import InvalidRequest, QuizTonicError
 
 logger = structlog.get_logger(__name__)
 
@@ -60,16 +60,35 @@ async def _domain_error(request: Request, exc: Exception) -> Response:
 
 async def _validation_error(request: Request, exc: Exception) -> Response:
     exc = cast(RequestValidationError, exc)
+    if any(error["type"] == "json_invalid" for error in exc.errors()):
+        # Not JSON at all (400), as opposed to JSON that breaks the schema (422).
+        return problem_response(
+            InvalidRequest.status,
+            InvalidRequest.code,
+            "The request body is not valid JSON.",
+            _request_id(request),
+        )
     return problem_response(422, "validation_error", _validation_summary(exc), _request_id(request))
 
 
 async def _http_exception(request: Request, exc: Exception) -> Response:
     exc = cast(StarletteHTTPException, exc)
+    request_id = _request_id(request)
     if exc.status_code == 401:
         headers = {"WWW-Authenticate": "Bearer"}
         headers.update(exc.headers or {})
         return problem_response(
-            401, "unauthorized", "Missing or invalid API key.", _request_id(request), headers
+            401, "unauthorized", "Missing or invalid API key.", request_id, headers
+        )
+    if exc.status_code == 404:
+        return problem_response(404, "not_found", "No endpoint matches this path.", request_id)
+    if exc.status_code == 405:  # keeps the ``Allow`` header set by the router
+        return problem_response(
+            405,
+            "method_not_allowed",
+            "This endpoint does not accept this HTTP method.",
+            request_id,
+            dict(exc.headers or {}),
         )
     return await http_exception_handler(request, exc)
 
@@ -77,13 +96,12 @@ async def _http_exception(request: Request, exc: Exception) -> Response:
 async def _unhandled(request: Request, exc: Exception) -> Response:
     request_id = _request_id(request)
     logger.exception("unhandled_exception", request_id=request_id)
-    # Runs in ServerErrorMiddleware, outside RequestContextMiddleware: set the header here.
+    # Runs in ServerErrorMiddleware, outside RequestContextMiddleware: set the headers here.
+    headers = {"X-Request-ID": request_id}
+    if trace_id := getattr(request.state, "trace_id", None):
+        headers["X-Trace-ID"] = str(trace_id)
     return problem_response(
-        500,
-        "internal_error",
-        "An unexpected error occurred.",
-        request_id,
-        headers={"X-Request-ID": request_id},
+        500, "internal_error", "An unexpected error occurred.", request_id, headers=headers
     )
 
 

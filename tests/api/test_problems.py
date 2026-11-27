@@ -12,7 +12,8 @@ from quiztonic.api.app import create_app
 from quiztonic.api.auth import generate_api_key, hash_api_key, require_api_key
 from quiztonic.cli import app as cli_app
 from quiztonic.config import Settings
-from quiztonic.domain.errors import PdfNoTextLayer
+from quiztonic.domain import errors
+from quiztonic.domain.errors import PdfNoTextLayer, QuizTonicError
 
 KEY = generate_api_key()
 
@@ -39,6 +40,10 @@ def _build(settings: Settings) -> FastAPI:
     @app.get("/protected")
     async def protected(kid: Annotated[str, Depends(require_api_key)]) -> dict[str, str]:
         return {"key_id": kid}
+
+    @app.get("/raise/{name}")
+    async def raise_named(name: str) -> None:
+        raise getattr(errors, name)("some detail")
 
     return app
 
@@ -107,9 +112,74 @@ async def test_protected_route_requires_bearer(tclient: httpx.AsyncClient) -> No
     assert ok.json() == {"key_id": hash_api_key(KEY)[:8]}
 
 
-async def test_unknown_route_keeps_default_404(tclient: httpx.AsyncClient) -> None:
+# Every domain error of DESIGN section 12.4, with its stable code and HTTP status.
+DOMAIN_ERRORS = [
+    ("InvalidRequest", "invalid_request", 400),
+    ("PayloadTooLarge", "payload_too_large", 413),
+    ("TooManyPages", "too_many_pages", 413),
+    ("DocumentTooLong", "document_too_long", 413),
+    ("UnsupportedMediaType", "unsupported_media_type", 415),
+    ("DocumentTooShort", "document_too_short", 422),
+    ("PdfNoTextLayer", "pdf_no_text_layer", 422),
+    ("PdfUnreadable", "pdf_unreadable", 422),
+    ("FocusEmpty", "focus_empty", 422),
+    ("NoValidQuestion", "no_valid_question", 422),
+    ("UpstreamUnavailable", "upstream_unavailable", 503),
+    ("CreditLimitReached", "credit_limit_reached", 503),
+]
+
+
+def test_domain_error_table_is_complete() -> None:
+    assert {cls.__name__ for cls in QuizTonicError.__subclasses__()} == {
+        name for name, _, _ in DOMAIN_ERRORS
+    }
+
+
+@pytest.mark.parametrize(("name", "code", "status"), DOMAIN_ERRORS)
+async def test_every_domain_error_has_its_code_and_status(
+    tclient: httpx.AsyncClient, name: str, code: str, status: int
+) -> None:
+    cls = getattr(errors, name)
+    assert (cls.code, cls.status) == (code, status)
+    r = await tclient.get(f"/raise/{name}")
+    assert r.status_code == status
+    assert r.headers["content-type"].startswith("application/problem+json")
+    body = r.json()
+    assert (body["code"], body["status"], body["detail"]) == (code, status, "some detail")
+    assert body["type"] == f"urn:quiztonic:problem:{code}"
+
+
+async def test_unknown_route_is_a_404_problem(tclient: httpx.AsyncClient) -> None:
     r = await tclient.get("/nope")
     assert r.status_code == 404
+    assert r.headers["content-type"].startswith("application/problem+json")
+    body = r.json()
+    assert body["code"] == "not_found" and body["status"] == 404
+    assert body["instance"] == r.headers["x-request-id"]
+
+
+async def test_wrong_method_is_a_405_problem_with_allow(tclient: httpx.AsyncClient) -> None:
+    r = await tclient.get("/v1/quizzes")
+    assert r.status_code == 405
+    assert r.headers["content-type"].startswith("application/problem+json")
+    assert r.json()["code"] == "method_not_allowed" and r.json()["status"] == 405
+    assert r.headers["allow"] == "POST"
+
+
+@pytest.mark.parametrize("raw", [b'{"n": ', b"not json", b'{"n": 1,}'])
+async def test_unparsable_json_body_is_400_invalid_request(
+    tclient: httpx.AsyncClient, raw: bytes
+) -> None:
+    r = await tclient.post("/echo", content=raw, headers={"Content-Type": "application/json"})
+    assert r.status_code == 400
+    assert r.headers["content-type"].startswith("application/problem+json")
+    assert r.json()["code"] == "invalid_request"
+    assert raw.decode() not in r.json()["detail"]
+
+
+async def test_well_formed_but_invalid_json_body_stays_422(tclient: httpx.AsyncClient) -> None:
+    r = await tclient.post("/echo", json={"m": 1})
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
 
 
 async def test_access_log_has_request_fields(tclient: httpx.AsyncClient) -> None:

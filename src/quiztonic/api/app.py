@@ -57,6 +57,7 @@ def create_app(
             allow_origins=settings.cors_origins,
             allow_methods=["*"],
             allow_headers=["*"],
+            expose_headers=["X-Trace-ID", "X-Request-ID"],
         )
     app.add_middleware(RequestContextMiddleware)
     install_problem_handlers(app)

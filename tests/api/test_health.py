@@ -26,3 +26,6 @@ async def test_cors_enabled_with_origins() -> None:
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
         r = await c.get("/v1/health", headers={"Origin": "https://a.example"})
     assert r.headers["access-control-allow-origin"] == "https://a.example"
+    # A browser client must be able to read the correlation headers.
+    exposed = {h.strip().lower() for h in r.headers["access-control-expose-headers"].split(",")}
+    assert exposed >= {"x-trace-id", "x-request-id"}
