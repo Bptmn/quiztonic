@@ -1,0 +1,36 @@
+"""Versioned prompt files (package data), rendered with ``string.Template``."""
+
+import hashlib
+from importlib import resources
+from string import Template
+from typing import Literal
+
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+
+_SEPARATOR = "\n---USER---\n"
+
+
+def _read(name: str) -> str:
+    return (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text(encoding="utf-8")
+
+
+def prompt_version(name: str) -> str:
+    """First 12 hex characters of the SHA-256 of the prompt file."""
+    return hashlib.sha256(_read(name).encode("utf-8")).hexdigest()[:12]
+
+
+def render(
+    name: Literal["generation", "verification", "judge"], **variables: str
+) -> list[BaseMessage]:
+    """Render a prompt into a system and a user message.
+
+    Raises ``KeyError`` when a template variable is missing. Substitution is single-pass, so a
+    ``$`` inside a substituted value (for example passage text) is never interpreted.
+    """
+    system, separator, user = _read(name).partition(_SEPARATOR)
+    if not separator:
+        raise ValueError(f"prompt {name!r} has no ---USER--- separator")
+    return [
+        SystemMessage(Template(system.strip()).substitute(variables)),
+        HumanMessage(Template(user.strip()).substitute(variables)),
+    ]

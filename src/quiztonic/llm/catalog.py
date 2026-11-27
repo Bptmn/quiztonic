@@ -1,0 +1,94 @@
+"""Startup validation of the configured models against the public OpenRouter catalog."""
+
+from dataclasses import dataclass, field
+from typing import Any
+
+import httpx
+
+from quiztonic.config import Settings, model_family
+
+__all__ = [
+    "EMBEDDING_MODELS_URL",
+    "FUNCTION_CALLING_MODELS",
+    "MODELS_URL",
+    "CatalogCheck",
+    "check_catalog",
+    "model_family",
+]
+
+MODELS_URL = "https://openrouter.ai/api/v1/models"
+EMBEDDING_MODELS_URL = "https://openrouter.ai/api/v1/embeddings/models"
+
+# Chat models that reject strict ``json_schema`` output: the adapter uses
+# ``method="function_calling"`` for them (DESIGN section 21 fallback). Empty until a model needs it.
+FUNCTION_CALLING_MODELS: frozenset[str] = frozenset()
+
+
+@dataclass
+class CatalogCheck:
+    ok: bool
+    errors: list[str] = field(default_factory=list)
+    embedding_price_per_token: float | None = None
+
+
+async def _fetch_models(client: httpx.AsyncClient, url: str) -> list[dict[str, Any]]:
+    response = await client.get(url)
+    response.raise_for_status()
+    data = response.json()["data"]
+    if not isinstance(data, list):
+        raise ValueError("unexpected catalog body")
+    return [row for row in data if isinstance(row, dict)]
+
+
+def _embedding_price(row: dict[str, Any]) -> float | None:
+    try:
+        return float(row["pricing"]["prompt"])
+    except KeyError, TypeError, ValueError:
+        return None
+
+
+async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> CatalogCheck:
+    """Verify every configured model exists with the capabilities it needs.
+
+    Network or catalog-format problems are reported in ``errors`` (never raised).
+    """
+    errors: list[str] = []
+    models = settings.models
+    try:
+        chat_rows = await _fetch_models(client, MODELS_URL)
+        embedding_rows = await _fetch_models(client, EMBEDDING_MODELS_URL)
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        return CatalogCheck(
+            ok=False, errors=[f"OpenRouter catalog unavailable: {type(exc).__name__}: {exc}"]
+        )
+
+    chat_by_id = {row.get("id"): row for row in chat_rows}
+    for task, model_id in (
+        ("generation", models.generation),
+        ("verification", models.verification),
+        ("judge", models.judge),
+    ):
+        row = chat_by_id.get(model_id)
+        if row is None:
+            errors.append(f"{task} model {model_id!r} not found in the OpenRouter catalog")
+        elif "structured_outputs" not in (row.get("supported_parameters") or []):
+            errors.append(f"{task} model {model_id!r} does not support structured_outputs")
+
+    price: float | None = None
+    embedding_row = next(
+        (row for row in embedding_rows if row.get("id") == models.embeddings), None
+    )
+    if embedding_row is None:
+        errors.append(f"embeddings model {models.embeddings!r} not found in the OpenRouter catalog")
+    else:
+        price = _embedding_price(embedding_row)
+        if price is None:
+            errors.append(f"embeddings model {models.embeddings!r} has no readable input price")
+
+    generator_family = model_family(models.generation)
+    if generator_family == model_family(models.verification) and not settings.allow_same_family:
+        errors.append(
+            f"generation and verification models share the same family ({generator_family!r}); "
+            "set QUIZTONIC_ALLOW_SAME_FAMILY=true to allow it"
+        )
+    return CatalogCheck(ok=not errors, errors=errors, embedding_price_per_token=price)

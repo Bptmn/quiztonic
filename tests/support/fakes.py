@@ -3,11 +3,15 @@
 import hashlib
 import math
 import re
+from collections.abc import Callable, Sequence
 from typing import Self
 
 from langchain_core.embeddings import Embeddings
+from langchain_core.messages import BaseMessage
+from pydantic import BaseModel
 
 from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.port import T
 
 DIMENSIONS = 64
 _WORD = re.compile(r"\w+", re.UNICODE)
@@ -41,3 +45,30 @@ class FakeEmbeddings(Embeddings):
         if norm == 0.0:
             return vector
         return [v / norm for v in vector]
+
+
+Script = Callable[[type[BaseModel], Sequence[BaseMessage], Sequence[str]], BaseModel | Exception]
+
+
+class ScriptedStructuredModel:
+    """``StructuredModel`` double: the script returns or raises whatever it decides."""
+
+    def __init__(self, model_id: str, script: Script) -> None:
+        self.model_id = model_id
+        self._script = script
+        self.calls: list[tuple[str, list[str]]] = []
+
+    async def ainvoke(
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
+    ) -> T:
+        self.calls.append((schema.__name__, list(tags)))
+        outcome = self._script(schema, messages, tags)
+        if isinstance(outcome, Exception):
+            raise outcome
+        assert isinstance(outcome, schema)
+        return outcome
