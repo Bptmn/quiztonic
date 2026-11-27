@@ -14,6 +14,7 @@ from quiztonic.generation import generator as generator_module
 from quiztonic.generation import graph as graph_module
 from quiztonic.generation.graph import build_graph
 from quiztonic.generation.planner import build_zones
+from quiztonic.generation.runtime import AttemptBudget
 from quiztonic.generation.schemas import (
     CandidateQuestion,
     CriterionVerdict,
@@ -473,7 +474,8 @@ async def test_generation_errors_are_recorded_and_retried(run: GraphRunner) -> N
         "upstream_error": 1,
     }
     upstream = {res.slot.id: res.upstream_errors for res in run.results}
-    assert upstream == {"s-01": 0, "s-02": 0, "s-03": 1}
+    # Timeouts count with upstream errors for the 422-vs-503 decision (R21).
+    assert upstream == {"s-01": 1, "s-02": 0, "s-03": 1}
 
 
 async def test_verification_errors_are_recorded_and_retried(run: GraphRunner) -> None:
@@ -620,6 +622,7 @@ async def test_credit_limit_after_some_questions_gives_partial_quiz_with_warning
 
     r = await run(gen=gen, ver=always_pass, count=3, max_concurrency=1)
     assert r.report.delivered == 2 and r.report.replacements == 0
+    assert r.report.partial_reason == "credit_limit_reached"
     assert r.report.warnings == ["sample_warning", "credit_limit_reached"]
     assert r.report.attempts == 3 and r.report.rejections == {"upstream_error": 1}
     stopped = next(res for res in run.results if res.status == "failed")
@@ -718,3 +721,115 @@ async def test_zone_windows_replay_from_the_seed_whatever_the_completion_order(
     zone_sizes = {len(zone.passage_ids) for zone in run.ctx.zones}
     assert zone_sizes == {3}
     assert all(len(w) == 2 for calls in windows[0].values() for w in calls)
+
+
+# --- review fix round 1 --------------------------------------------------------------------
+
+
+def on_event_loop() -> bool:
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:  # LangGraph runs sync callables in a thread pool, without a loop
+        return False
+    return True
+
+
+class LoopCheckedBudget(AttemptBudget):
+    """Budget that records any access made outside the event loop."""
+
+    def __init__(self, total: int) -> None:
+        super().__init__(total)
+        self.acquisitions = 0
+        self.off_loop: list[str] = []
+
+    def try_acquire(self) -> bool:
+        self.acquisitions += 1
+        if not on_event_loop():
+            self.off_loop.append("try_acquire")
+        return super().try_acquire()
+
+    @property
+    def remaining(self) -> int:
+        if not on_event_loop():
+            self.off_loop.append("remaining")
+        return super().remaining
+
+
+class LoopCheckedClock(FakeClock):
+    """Clock that counts the deadline checks made outside the event loop."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.off_loop = 0
+
+    def __call__(self) -> float:
+        if not on_event_loop():
+            self.off_loop += 1
+        return super().__call__()
+
+
+async def test_routers_and_shared_state_run_on_the_event_loop(
+    run: GraphRunner, document: Document
+) -> None:
+    zone_0 = set(build_zones(document.passages, 4)[0].passage_ids)
+    clock = LoopCheckedClock()
+    ctx = await run.context(
+        gen=valid_except_in(zone_0),
+        ver=fail_first_time_per_slot(),
+        count=4,
+        attempt_budget_factor=3.0,
+        clock=clock,
+    )
+    budget = LoopCheckedBudget(12)
+    ctx.budget = budget
+    state = await build_graph(ctx.settings).ainvoke({}, {}, context=ctx)
+    # Retries and a replacement wave were exercised (routers and replan).
+    assert budget.acquisitions > 8
+    assert any(result.slot.replacement_of for result in state["results"])
+    assert budget.off_loop == [] and clock.off_loop == 0
+
+
+async def test_cooperative_deadline_stop_reports_deadline_exceeded(
+    run: GraphRunner, clock: FakeClock
+) -> None:
+    # 10 s left after the first generation: below min_attempt_s (15 s) but not expired.
+    r = await run(
+        gen=valid_but_clock_jumps(clock, 110),
+        ver=always_pass,
+        count=2,
+        clock=clock,
+        max_concurrency=1,
+    )
+    assert run.ctx is not None and not run.ctx.deadline.expired()
+    assert r.report.delivered == 1 and r.report.partial_reason == "deadline_exceeded"
+
+
+class Hangs:
+    """Model double that never answers in time."""
+
+    model_id = "test/generator"
+
+    async def ainvoke(
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
+    ) -> T:
+        await asyncio.sleep(10)
+        raise AssertionError("cancelled by the node timeout before this point")
+
+
+@pytest.mark.parametrize("kind", ["adapter_timeout", "node_timeout"])
+async def test_timeouts_on_every_attempt_map_to_upstream_unavailable(
+    run: GraphRunner, monkeypatch: pytest.MonkeyPatch, kind: str
+) -> None:
+    if kind == "adapter_timeout":
+        with pytest.raises(UpstreamUnavailable):
+            await run(gen=raise_(TimeoutError()), ver=always_pass, count=1)
+    else:
+        monkeypatch.setattr(graph_module, "NODE_TIMEOUT_MARGIN_S", 0.0)
+        with pytest.raises(UpstreamUnavailable):
+            await run(gen=Hangs(), ver=always_pass, count=1, llm_timeout_s=0.05)
+    assert run.results[0].failures == ["timeout", "timeout"]  # budget: 2 x 1

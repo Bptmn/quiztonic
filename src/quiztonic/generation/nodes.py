@@ -4,10 +4,14 @@ Every step that fails routes through ``can_retry`` (-> ``generate`` or ``give_up
 model failures are caught inside the nodes; a node-level ``NodeTimeoutError`` (the backstop
 over the adapter's own timeout) is raised by LangGraph outside the node, so ``on_node_timeout``
 (a node error handler) records it as a ``timeout`` failure instead of failing the run.
+
+Routers and nodes that touch the run context's shared objects (budget, deadline, collector,
+credit limit) are ``async``: LangGraph runs sync callables in a thread pool, async ones on the
+event loop. ``run_prechecks`` and ``give_up`` only read immutable data and stay sync.
 """
 
 import operator
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Annotated, Literal, TypedDict
 
 from langgraph.errors import NodeError, NodeTimeoutError
@@ -35,7 +39,7 @@ class SlotState(TypedDict, total=False):
     citations: list[Citation] | None  # citations resolved by the prechecks
     failures: list[Failure]  # every failure of every attempt, in order
     feedback: list[Failure]  # failures of the latest attempt, fed to the next generation
-    upstream_errors: int
+    upstream_errors: int  # upstream errors and model-call timeouts
     step_ok: bool  # outcome of the latest step, drives routing
     results: Annotated[list[SlotResult], operator.add]
 
@@ -53,7 +57,7 @@ def _retry_route(attempt: int, ctx: GenerationContext) -> SlotRoute:
     return "generate"
 
 
-def can_retry(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotRoute:
+async def can_retry(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotRoute:
     """Start another generation attempt if attempts, time and global budget allow it.
 
     Nothing starts once a credit limit was hit anywhere in the run.
@@ -63,11 +67,11 @@ def can_retry(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotRout
 
 def proceed_or_retry(
     next_step: str,
-) -> Callable[[SlotState, Runtime[GenerationContext]], str]:
+) -> Callable[[SlotState, Runtime[GenerationContext]], Awaitable[str]]:
     """Router after a step: ``next_step`` if the step succeeded, else ``can_retry``."""
 
-    def route(state: SlotState, runtime: Runtime[GenerationContext]) -> str:
-        return next_step if state.get("step_ok") else can_retry(state, runtime)
+    async def route(state: SlotState, runtime: Runtime[GenerationContext]) -> str:
+        return next_step if state.get("step_ok") else await can_retry(state, runtime)
 
     return route
 
@@ -107,8 +111,8 @@ def _model_call_failed(
 ) -> SlotState:
     if isinstance(exc, ModelOutputError):
         return _call_failed(state, Failure(invalid_output, str(exc)), upstream=False)
-    if isinstance(exc, TimeoutError):
-        return _call_failed(state, Failure("timeout", "the model call timed out"), upstream=False)
+    if isinstance(exc, TimeoutError):  # counted as a provider failure for the 422/503 choice
+        return _call_failed(state, Failure("timeout", "the model call timed out"), upstream=True)
     return _upstream_failed(state, ctx, exc)
 
 
@@ -204,7 +208,7 @@ async def on_node_timeout(
     if not isinstance(error.error, NodeTimeoutError):
         raise error.error
     failure = Failure("timeout", f"node {error.node!r} exceeded its run timeout")
-    update = _call_failed(state, failure, upstream=False)
+    update = _call_failed(state, failure, upstream=True)
     # The timed-out node's own writes are discarded: count the generation attempt here.
     attempt = state["attempt"] + 1 if error.node == "generate" else state["attempt"]
     update["attempt"] = attempt

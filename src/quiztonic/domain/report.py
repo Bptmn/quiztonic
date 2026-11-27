@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.domain.quiz import Quiz
 
-PartialReason = Literal["budget_exhausted", "deadline_exceeded"]
+PartialReason = Literal["budget_exhausted", "deadline_exceeded", "credit_limit_reached"]
 
 
 class _Frozen(BaseModel):

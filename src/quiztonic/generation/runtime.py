@@ -1,15 +1,18 @@
 """Run-scoped control objects of the generation graph (DESIGN section 7.3).
 
 They live in the LangGraph run context, never in the graph state: they are shared by every
-slot of a run and are not serializable.
+slot of a run and are not serializable. The graph only touches them from async callables, which
+LangGraph runs on the event loop (it runs sync callables in a thread pool); the locks below are
+defense in depth for any caller running in a worker thread.
 """
 
 import asyncio
 import random
+import threading
 import time
 from collections import Counter
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 import numpy as np
@@ -33,7 +36,8 @@ DUPLICATE_THRESHOLD = 0.92
 class AttemptBudget:
     """Global budget of generation attempts for one quiz (F-16).
 
-    ``try_acquire`` has no ``await``, so it is atomic for concurrent asyncio tasks.
+    ``try_acquire`` is strict under concurrency: its check-then-increment holds a
+    ``threading.Lock``, so it stays atomic even when called from worker threads.
     """
 
     def __init__(self, total: int) -> None:
@@ -41,12 +45,14 @@ class AttemptBudget:
             raise ValueError("attempt budget must not be negative")
         self._total = total
         self._used = 0
+        self._lock = threading.Lock()
 
     def try_acquire(self) -> bool:
-        if self._used >= self._total:
-            return False
-        self._used += 1
-        return True
+        with self._lock:
+            if self._used >= self._total:
+                return False
+            self._used += 1
+            return True
 
     @property
     def used(self) -> int:
@@ -85,7 +91,7 @@ class SlotResult(BaseModel):
     status: Literal["accepted", "failed"]
     attempts: int
     failures: list[FailureCode]
-    upstream_errors: int
+    upstream_errors: int  # provider-side failures: upstream errors and model-call timeouts
 
 
 class ResultCollector:
@@ -147,11 +153,16 @@ class GenerationContext:
     rng: random.Random  # seeded: drives the initial slot plan only
     # First credit-limit error of the run: no attempt starts after it (it cannot be retried).
     credit_limit_error: CreditLimitReached | None = None
+    _credit_lock: threading.Lock = field(
+        default_factory=threading.Lock, init=False, repr=False, compare=False
+    )
 
     def __post_init__(self) -> None:
         if self.options.seed is None:
             raise ValueError("options.seed must be resolved before generation (it is reported)")
 
     def record_credit_limit(self, error: CreditLimitReached) -> None:
-        if self.credit_limit_error is None:
-            self.credit_limit_error = error
+        """Keep the first credit-limit error of the run."""
+        with self._credit_lock:
+            if self.credit_limit_error is None:
+                self.credit_limit_error = error

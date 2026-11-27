@@ -5,6 +5,9 @@ whole wave is done and either fans out replacements for the slots that failed or
 ``finalize``. ``solve_slot`` is a compiled subgraph used as a node (steps in ``nodes.py``):
 
     START -(can_retry)-> generate -> precheck -> verify -> accept -> END
+
+``plan`` and ``replan`` use the run context (RNG, budget, deadline, collector) and are async so
+that LangGraph runs them on the event loop; ``dispatch`` and ``finalize`` only use the state.
 """
 
 import operator
@@ -40,7 +43,7 @@ class QuizState(TypedDict, total=False):
     wave: int
 
 
-def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
+async def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
     ctx = runtime.context
     slots = plan_slots(
         ctx.zones, ctx.options.difficulty_counts(), ctx.options.type_counts(), ctx.rng
@@ -67,7 +70,7 @@ def dispatch(state: QuizState) -> list[Send] | Literal["finalize"]:
     return [Send("solve_slot", slot_input) for slot_input in inputs]
 
 
-def replan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
+async def replan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
     """Plan a wave of replacements for the slots of the wave that failed definitively."""
     ctx = runtime.context
     results = state.get("results", [])

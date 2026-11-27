@@ -58,7 +58,8 @@ def assemble(
     """Build the quiz and its report.
 
     When nothing was delivered, raises ``CreditLimitReached`` if a credit limit was hit, else
-    ``UpstreamUnavailable`` if more than half of the attempts hit an upstream error, else
+    ``UpstreamUnavailable`` if more than half of the attempts hit an upstream error or a model
+    timeout, else
     ``NoValidQuestion`` (including after a hard timeout, where ``results`` is empty). A partial
     quiz cut short by a credit limit carries the ``credit_limit_reached`` warning.
     """
@@ -70,17 +71,23 @@ def assemble(
     if delivered == 0:
         if credit_limit is not None:
             raise CreditLimitReached(credit_limit.detail)
-        upstream_errors = sum(result.upstream_errors for result in results)
-        if upstream_errors * 2 > attempts:
+        provider_failures = sum(result.upstream_errors for result in results)
+        if provider_failures * 2 > attempts:
             raise UpstreamUnavailable(
-                f"The model provider failed on {upstream_errors} of {attempts} attempts."
+                f"The model provider failed or timed out on {provider_failures} of {attempts} "
+                "attempts."
             )
         raise NoValidQuestion(f"No question passed verification after {attempts} attempts.")
 
     requested = ctx.options.count
     partial_reason: PartialReason | None = None
     if delivered < requested:
-        partial_reason = "deadline_exceeded" if ctx.deadline.expired() else "budget_exhausted"
+        if credit_limit is not None:
+            partial_reason = "credit_limit_reached"
+        elif ctx.deadline.expired() or ctx.deadline.remaining() < ctx.settings.min_attempt_s:
+            partial_reason = "deadline_exceeded"  # includes the cooperative stop (too little time)
+        else:
+            partial_reason = "budget_exhausted"
 
     focus = [p for p in ctx.document.passages if p.id in ctx.focus_ids]
     span = (min(p.start for p in focus), max(p.end for p in focus))
