@@ -10,19 +10,24 @@ import asyncio
 import sys
 import time
 from collections.abc import Sequence
+from dataclasses import dataclass
 from typing import Any, Literal, cast
 
 import httpx
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import BaseMessage
-from langchain_core.runnables import Runnable
+from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_openrouter import ChatOpenRouter
 from openrouter.errors import OpenRouterError
-from pydantic import SecretStr, ValidationError
+from pydantic import BaseModel, SecretStr, ValidationError
 
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
+from quiztonic.generation.schemas import CandidateQuestion, Verification
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
+from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, ModelSet, T
+from quiztonic.llm.prompts import render
 
 _CREDIT_STATUSES = {402, 403}
 _UPSTREAM_STATUSES = {401, 408, 429}
@@ -94,11 +99,15 @@ class OpenRouterStructuredModel:
         *,
         timeout_s: float,
         tags: Sequence[str],
+        callbacks: Sequence[BaseCallbackHandler] = (),
     ) -> T:
         runnable = self._runnable_for(schema)
         try:
             async with asyncio.timeout(timeout_s):
-                result = await runnable.ainvoke(list(messages), config={"tags": list(tags)})
+                config: RunnableConfig = {"tags": list(tags)}
+                if callbacks:
+                    config["callbacks"] = list(callbacks)
+                result = await runnable.ainvoke(list(messages), config=config)
         except TimeoutError:
             raise
         except Exception as exc:
@@ -147,51 +156,87 @@ _SMOKE_PASSAGE = (
 )
 
 
-async def _smoke_one(task: str, model: Any) -> None:
-    from langchain_core.callbacks import AsyncCallbackHandler
-    from langchain_core.outputs import ChatGeneration, LLMResult
+@dataclass(frozen=True)
+class SmokeResult:
+    task: str
+    model_id: str
+    outcome: str
+    parsed_type: str | None
+    cost_present: bool
+    cost_usd: float
+    elapsed_s: float
 
-    from quiztonic.generation.schemas import CandidateQuestion
-    from quiztonic.llm.prompts import render
+    def line(self) -> str:
+        return (
+            f"{self.task:<12} {self.model_id:<32} {self.outcome:<34} "
+            f"parsed={self.parsed_type or '-':<17} "
+            f"cost_present={'yes' if self.cost_present else 'no'} cost={self.cost_usd} "
+            f"elapsed={self.elapsed_s:.1f}s"
+        )
 
-    costs: list[object] = []
 
-    class Capture(AsyncCallbackHandler):
-        async def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
-            for generations in response.generations:
-                for generation in generations:
-                    if isinstance(generation, ChatGeneration):
-                        meta = getattr(generation.message, "response_metadata", {})
-                        costs.append(meta.get("cost"))
+async def smoke_model(
+    task: str, model: Any, schema: type[BaseModel], messages: Sequence[BaseMessage]
+) -> SmokeResult:
+    """Call ``model.ainvoke`` once and report how it went (never raises)."""
+    tracker = CostTracker()
+    started = time.monotonic()
+    outcome = "OK"
+    parsed_type: str | None = None
+    try:
+        parsed = await model.ainvoke(
+            messages, schema, timeout_s=90, tags=[f"task:{task}"], callbacks=[tracker]
+        )
+        parsed_type = type(parsed).__name__
+    except Exception as exc:
+        classified = classify_upstream_error(exc, model.model_id)
+        outcome = f"error {type(classified or exc).__name__}"
+        if classified is not None:
+            outcome += f" ({type(exc).__name__})"
+    elapsed = time.monotonic() - started
+    breakdown = tracker.breakdown()
+    return SmokeResult(
+        task=task,
+        model_id=model.model_id,
+        outcome=outcome,
+        parsed_type=parsed_type,
+        cost_present=bool(breakdown.by_task) and breakdown.complete,
+        cost_usd=breakdown.total_usd,
+        elapsed_s=elapsed,
+    )
 
-    messages = render(
+
+def _smoke_messages() -> dict[str, tuple[type[BaseModel], list[BaseMessage]]]:
+    definition = "recall of one explicit fact stated in a single passage"
+    generation = render(
         "generation",
         language="fr",
         question_type="single",
         difficulty="easy",
-        difficulty_definition="recall of one explicit fact stated in a single passage",
+        difficulty_definition=definition,
         passages=_SMOKE_PASSAGE,
         related_passages="",
         previous_attempt="",
         failures="",
     )
-    started = time.monotonic()
-    outcome = "OK"
-    try:
-        runnable = model._runnable_for(CandidateQuestion)
-        async with asyncio.timeout(90):
-            await runnable.ainvoke(
-                messages, config={"tags": [f"task:{task}"], "callbacks": [Capture()]}
-            )
-    except Exception as exc:
-        classified = classify_upstream_error(exc, model.model_id)
-        outcome = f"error {type(classified or exc).__name__} ({type(exc).__name__})"
-    elapsed = time.monotonic() - started
-    cost = costs[-1] if costs else None
-    print(
-        f"{task:<12} {model.model_id:<34} {outcome:<40} "
-        f"cost_present={'yes' if cost is not None else 'no'} cost={cost} elapsed={elapsed:.1f}s"
+    question = (
+        "Stem: Où se déroule la photosynthèse ?\n"
+        "Options: 0) Dans les chloroplastes 1) Dans les mitochondries 2) Dans le noyau "
+        "3) Dans les ribosomes\nCorrect indices: [0]\n"
+        "Explanation: La photosynthèse se déroule dans les chloroplastes."
     )
+    verification = {
+        "question": question,
+        "cited_passages": _SMOKE_PASSAGE,
+        "evidence": _SMOKE_PASSAGE,
+        "difficulty": "easy",
+        "difficulty_definition": definition,
+    }
+    return {
+        "generation": (CandidateQuestion, generation),
+        "verification": (Verification, render("verification", **verification)),
+        "judge": (Verification, render("judge", **verification)),
+    }
 
 
 async def _smoke() -> None:
@@ -203,8 +248,14 @@ async def _smoke() -> None:
         fields = ", ".join(str(error["loc"][0]) for error in exc.errors())
         raise SystemExit(f"Invalid settings, check these fields: {fields}") from None
     models = build_model_set(settings)
-    await _smoke_one("generation", models.generation)
-    await _smoke_one("verification", models.verification)
+    cases = _smoke_messages()
+    for task, model in (
+        ("generation", models.generation),
+        ("verification", models.verification),
+        ("judge", models.judge),
+    ):
+        schema, messages = cases[task]
+        print((await smoke_model(task, model, schema, messages)).line())
 
 
 if __name__ == "__main__":

@@ -16,6 +16,7 @@ from quiztonic.llm.openrouter import (
     build_model_set,
     classify_upstream_error,
     provider_preferences,
+    smoke_model,
 )
 from quiztonic.llm.port import ModelOutputError
 from tests.support.fakes import ScriptedStructuredModel
@@ -185,3 +186,30 @@ async def test_scripted_structured_model_records_calls_and_raises() -> None:
     with pytest.raises(ModelOutputError):
         await fake.ainvoke(MESSAGES, CandidateQuestion, timeout_s=1, tags=["no"])
     assert fake.calls == [("CandidateQuestion", ["ok"]), ("CandidateQuestion", ["no"])]
+
+
+class _SmokeModel:
+    model_id = "vendor/model"
+
+    def __init__(self, runnable: FakeRunnable) -> None:
+        self._model = make_model(runnable)
+
+    async def ainvoke(self, *args: Any, **kwargs: Any) -> Any:
+        return await self._model.ainvoke(*args, **kwargs)
+
+
+async def test_smoke_reports_parse_failure_as_error() -> None:
+    runnable = FakeRunnable({"raw": AIMessage(""), "parsed": None, "parsing_error": ValueError()})
+    result = await smoke_model("generation", _SmokeModel(runnable), CandidateQuestion, MESSAGES)
+    assert result.outcome == "error ModelOutputError"
+    assert result.parsed_type is None
+    assert not result.cost_present
+
+
+async def test_smoke_reports_success_with_parsed_type_and_forwards_callbacks() -> None:
+    runnable = FakeRunnable({"raw": AIMessage(""), "parsed": _question(), "parsing_error": None})
+    result = await smoke_model("generation", _SmokeModel(runnable), CandidateQuestion, MESSAGES)
+    assert result.outcome == "OK"
+    assert result.parsed_type == "CandidateQuestion"
+    assert runnable.configs[0]["tags"] == ["task:generation"]
+    assert len(runnable.configs[0]["callbacks"]) == 1
