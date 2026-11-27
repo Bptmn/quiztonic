@@ -1,6 +1,7 @@
 """OpenRouter embeddings adapter (async only, shared injected HTTP client)."""
 
 import copy
+from collections.abc import Callable
 from typing import Any, Protocol, Self
 
 import httpx
@@ -34,7 +35,7 @@ class OpenRouterEmbeddings(Embeddings):
         cost_tracker: CostTracker | None,
         provider: dict[str, Any],
         batch_size: int = 128,
-        price_per_token: float | None = None,
+        price_per_token: float | Callable[[], float | None] | None = None,
     ) -> None:
         self._model = model
         self._api_key = api_key
@@ -95,6 +96,10 @@ class OpenRouterEmbeddings(Embeddings):
         self._record(usage if isinstance(usage, dict) else {})
         return vectors
 
+    def _price(self) -> float | None:
+        price = self._price_per_token
+        return price() if callable(price) else price
+
     def _record(self, usage: dict[str, Any]) -> None:
         if self._tracker is None:
             return
@@ -103,8 +108,8 @@ class OpenRouterEmbeddings(Embeddings):
         estimated = False
         if isinstance(cost, int | float):
             cost_usd: float | None = float(cost)
-        elif self._price_per_token is not None:
-            cost_usd = tokens * self._price_per_token
+        elif (price := self._price()) is not None:
+            cost_usd = tokens * price
             estimated = True
         else:
             cost_usd = None

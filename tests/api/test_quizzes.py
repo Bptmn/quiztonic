@@ -167,3 +167,55 @@ async def test_logs_never_contain_document_text_or_api_key(
     assert event["trace_id"] == r.headers["x-trace-id"] and event["request_id"]
     assert event["api_key_id"] and event["cost_usd"] > 0
     assert marker not in logs and API_KEY not in logs and "sk-or-test" not in logs
+
+
+class _Streamed:
+    """Chunked request body that records how much of it the server consumed."""
+
+    def __init__(self, chunks: int, chunk: bytes, prefix: bytes = b"", suffix: bytes = b"") -> None:
+        self.sent = 0
+        self._chunks, self._chunk, self._prefix, self._suffix = chunks, chunk, prefix, suffix
+
+    async def __aiter__(self) -> Any:
+        yield self._prefix
+        self.sent += len(self._prefix)
+        for _ in range(self._chunks):
+            yield self._chunk
+            self.sent += len(self._chunk)
+        yield self._suffix
+
+
+async def test_chunked_json_over_limit_is_413_without_reading_it_all(
+    api_client: httpx.AsyncClient,
+) -> None:
+    # Default max_chars 250000: limit is 250000 x 6 + 64 KiB, about 1.5 MB. Stream 200 MB.
+    body = _Streamed(200, b"x" * 1_000_000, prefix=b'{"source": {"type": "text", "text": "')
+    r = await api_client.post(
+        "/v1/quizzes", content=body, headers={**AUTH, "Content-Type": "application/json"}
+    )
+    assert r.status_code == 413 and r.json()["code"] == "payload_too_large"
+    assert r.json()["instance"].startswith("req_")
+    assert body.sent < 10_000_000  # cut off right after the limit, not after 200 MB
+
+
+async def test_chunked_multipart_over_limit_is_413(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    settings = api_settings.model_copy(
+        update={"limits": api_settings.limits.model_copy(update={"max_file_mb": 1})}
+    )
+    boundary = "qtboundary"
+    prefix = (
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="a.pdf"\r\n'
+        "Content-Type: application/pdf\r\n\r\n"
+    ).encode()
+    suffix = f"\r\n--{boundary}--\r\n".encode()
+    body = _Streamed(100, b"0" * 1_000_000, prefix=prefix, suffix=suffix)
+    async with make_client(settings, build_service(settings)) as client:
+        r = await client.post(
+            "/v1/quizzes/from-file",
+            content=body,
+            headers={**AUTH, "Content-Type": f"multipart/form-data; boundary={boundary}"},
+        )
+    assert r.status_code == 413 and r.json()["code"] == "payload_too_large"
+    assert body.sent < 10_000_000

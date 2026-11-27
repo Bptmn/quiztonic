@@ -1,46 +1,85 @@
-"""Early rejection of oversized request bodies, before the multipart parser runs."""
+"""Early rejection of oversized request bodies, before any body parser runs."""
+
+import contextlib
 
 from fastapi.responses import JSONResponse
-from starlette.types import ASGIApp, Receive, Scope, Send
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from quiztonic.api.problems import problem_response
 
 # Room for the multipart envelope and the ``options`` field around the file itself.
 ENVELOPE_ALLOWANCE_BYTES = 1024 * 1024
+# Worst case of a JSON-encoded character (``\uXXXX``) and slack for the other JSON fields.
+JSON_BYTES_PER_CHAR = 6
+JSON_OVERHEAD_BYTES = 64 * 1024
+UPLOAD_PATH = "/v1/quizzes/from-file"
+
+
+class _BodyTooLarge(Exception):
+    pass
 
 
 class BodyLimitMiddleware:
-    """Answers 413 when ``Content-Length`` exceeds the upload limit (pure ASGI).
+    """Answers 413 as soon as a quiz request body exceeds its limit (pure ASGI).
 
-    Requests without ``Content-Length`` (chunked) pass through: the route reads the upload in
-    bounded chunks and enforces the exact limit.
+    The limit is enforced on ``Content-Length`` up front and on the running byte count of the
+    body as it is received, so chunked bodies are cut off too, before the multipart parser or
+    ``request.json()`` has buffered them. Limits: upload route, ``max_file_mb`` plus 1 MiB of
+    multipart envelope; JSON route, ``max_chars`` x 6 bytes plus 64 KiB.
     """
 
-    def __init__(self, app: ASGIApp, *, max_file_mb: int, prefix: str = "/v1/quizzes") -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        *,
+        max_file_mb: int,
+        max_chars: int,
+        prefix: str = "/v1/quizzes",
+    ) -> None:
         self.app = app
-        self._limit = max_file_mb * 1024 * 1024 + ENVELOPE_ALLOWANCE_BYTES
+        self._upload_limit = max_file_mb * 1024 * 1024 + ENVELOPE_ALLOWANCE_BYTES
+        self._json_limit = max_chars * JSON_BYTES_PER_CHAR + JSON_OVERHEAD_BYTES
         self._prefix = prefix
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        if (
-            scope["type"] == "http"
-            and scope["method"] == "POST"
-            and scope["path"].startswith(self._prefix)
-        ):
-            for name, value in scope["headers"]:
-                if name == b"content-length":
-                    try:
-                        too_large = int(value) > self._limit
-                    except ValueError:
-                        too_large = False
-                    if too_large:
-                        request_id = str(scope.get("state", {}).get("request_id", "req_unknown"))
-                        response: JSONResponse = problem_response(
-                            413,
-                            "payload_too_large",
-                            f"The request body exceeds the maximum of {self._limit} bytes.",
-                            request_id,
-                        )
-                        await response(scope, receive, send)
-                        return
-        await self.app(scope, receive, send)
+        if scope["type"] != "http" or scope["method"] != "POST":
+            await self.app(scope, receive, send)
+            return
+        path = scope["path"]
+        if not path.startswith(self._prefix):
+            await self.app(scope, receive, send)
+            return
+        limit = self._upload_limit if path == UPLOAD_PATH else self._json_limit
+
+        exceeded = False
+        received = 0
+
+        async def limited_receive() -> Message:
+            nonlocal exceeded, received
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > limit:
+                    exceeded = True
+                    raise _BodyTooLarge
+            return message
+
+        async def guarded_send(message: Message) -> None:
+            if not exceeded:  # the app's own (400) reaction to the cut-off body is dropped
+                await send(message)
+
+        declared = next((v for k, v in scope["headers"] if k == b"content-length"), None)
+        if declared is not None and declared.isdigit() and int(declared) > limit:
+            exceeded = True
+        else:
+            with contextlib.suppress(_BodyTooLarge):
+                await self.app(scope, limited_receive, guarded_send)
+        if exceeded:
+            request_id = str(scope.get("state", {}).get("request_id", "req_unknown"))
+            response: JSONResponse = problem_response(
+                413,
+                "payload_too_large",
+                f"The request body exceeds the maximum of {limit} bytes.",
+                request_id,
+            )
+            await response(scope, receive, send)

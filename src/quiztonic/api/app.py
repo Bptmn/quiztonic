@@ -41,7 +41,7 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         async with httpx.AsyncClient(timeout=_HTTP_TIMEOUT_S) as client:
             monitor = CatalogMonitor(partial(check_catalog, settings, client))
-            check = await monitor.refresh()  # a failure does not prevent startup
+            await monitor.refresh()  # a failure does not prevent startup
             app.state.catalog = monitor
             app.state.service = QuizService(
                 settings=settings,
@@ -52,7 +52,7 @@ def create_app(
                     client=client,
                     cost_tracker=None,
                     provider=provider_preferences(settings),
-                    price_per_token=check.embedding_price_per_token,
+                    price_per_token=lambda: monitor.embedding_price_per_token,
                 ),
             )
             yield
@@ -65,7 +65,11 @@ def create_app(
     app.state.settings = settings
     app.state.service = service
     app.state.catalog = catalog
-    app.add_middleware(BodyLimitMiddleware, max_file_mb=settings.limits.max_file_mb)
+    app.add_middleware(
+        BodyLimitMiddleware,
+        max_file_mb=settings.limits.max_file_mb,
+        max_chars=settings.limits.max_chars,
+    )
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware,

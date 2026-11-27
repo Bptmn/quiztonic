@@ -1,4 +1,5 @@
 import json
+from collections.abc import Callable
 
 import httpx
 import pytest
@@ -18,7 +19,7 @@ def _make(
     tracker: CostTracker | None = None,
     *,
     batch_size: int = 128,
-    price: float | None = None,
+    price: float | Callable[[], float | None] | None = None,
     provider: dict[str, object] | None = None,
 ) -> OpenRouterEmbeddings:
     return OpenRouterEmbeddings(
@@ -150,3 +151,17 @@ async def test_sync_methods_are_not_supported() -> None:
             emb.embed_documents(["a"])
         with pytest.raises(NotImplementedError, match="async only"):
             emb.embed_query("a")
+
+
+@respx.mock
+async def test_embeddings_price_callable_is_read_at_call_time() -> None:
+    respx.post(URL).mock(return_value=_reply([[1.0]], {"prompt_tokens": 100}))
+    price: list[float | None] = [None]
+    tracker = CostTracker()
+    async with httpx.AsyncClient() as client:
+        adapter = _make(client, tracker, price=lambda: price[0])
+        await adapter.aembed_documents(["a"])
+        assert tracker.breakdown().complete is False
+        price[0] = 2e-8
+        await adapter.aembed_documents(["a"])
+    assert tracker.breakdown().by_task["embeddings"].cost_usd == pytest.approx(2e-6)

@@ -1,9 +1,16 @@
 from collections.abc import Callable
 from typing import Any
 
+import httpx
+import pytest
+import respx
+
+from quiztonic.api.app import create_app
 from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.config import Settings
-from quiztonic.llm.catalog import CatalogCheck
+from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, CatalogCheck
+from quiztonic.llm.costs import CostTracker
+from quiztonic.retrieval.embeddings import EMBEDDINGS_URL
 from quiztonic.service import QuizService
 
 
@@ -53,3 +60,40 @@ async def test_ready_reflects_catalog(
 
 async def test_ready_is_503_when_never_checked(api_client: Any) -> None:
     assert (await api_client.get("/v1/ready")).status_code == 503
+
+
+@respx.mock
+async def test_embeddings_price_is_read_after_the_catalog_recovers(
+    api_settings: Settings,
+) -> None:
+    models = api_settings.models
+    chat = {
+        "data": [
+            {"id": m, "supported_parameters": ["structured_outputs"]}
+            for m in (models.generation, models.verification, models.judge)
+        ]
+    }
+    embeddings = {"data": [{"id": models.embeddings, "pricing": {"prompt": "0.00000002"}}]}
+    catalog_chat = respx.get(MODELS_URL).mock(side_effect=httpx.ConnectError("down"))
+    respx.get(EMBEDDING_MODELS_URL).mock(return_value=httpx.Response(200, json=embeddings))
+    respx.post(EMBEDDINGS_URL).mock(
+        return_value=httpx.Response(
+            200,
+            json={"data": [{"embedding": [1.0], "index": 0}], "usage": {"prompt_tokens": 100}},
+        )
+    )
+    app = create_app(api_settings)
+    async with app.router.lifespan_context(app):  # startup check fails, app still starts
+        monitor: CatalogMonitor = app.state.catalog
+        assert (await monitor.current()).ok is False
+        assert monitor.embedding_price_per_token is None
+
+        catalog_chat.mock(return_value=httpx.Response(200, json=chat))  # OpenRouter is back
+        monitor._interval_s = 0
+        assert (await monitor.current()).ok is True
+
+        tracker = CostTracker()
+        await app.state.service._embeddings.with_tracker(tracker).aembed_documents(["a"])
+    cost = tracker.breakdown()
+    assert cost.by_task["embeddings"].cost_usd == pytest.approx(2e-6)
+    assert cost.complete is True

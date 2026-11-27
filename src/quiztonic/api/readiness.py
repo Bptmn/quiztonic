@@ -38,3 +38,8 @@ class CatalogMonitor:
         ):
             return await self.refresh()
         return self._last
+
+    @property
+    def embedding_price_per_token(self) -> float | None:
+        """Embeddings price of the last successful check (None until one succeeds)."""
+        return self._last.embedding_price_per_token if self._last else None
