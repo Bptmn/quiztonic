@@ -56,6 +56,7 @@ class SuiteReport(BaseModel):
     config_hash: str
     judge_calibrated: bool
     judge_note: str
+    judge_skipped: bool
     models: dict[str, str]
     prompt_versions: dict[str, str]
     documents: list[DocumentReport]
@@ -81,6 +82,7 @@ def build_report(
     models: dict[str, str],
     prompt_versions: dict[str, str],
     documents: list[DocumentReport],
+    judge_skipped: bool = False,
 ) -> SuiteReport:
     requested = sum(d.requested for d in documents)
     delivered = sum(d.delivered for d in documents)
@@ -109,6 +111,7 @@ def build_report(
         config_hash=config_hash,
         judge_calibrated=False,
         judge_note=JUDGE_NOTE,
+        judge_skipped=judge_skipped,
         models=models,
         prompt_versions=prompt_versions,
         documents=documents,
@@ -246,7 +249,9 @@ def to_markdown(report: SuiteReport) -> str:
         lines += ["Aucun rejet.", ""]
 
     lines += ["## Juge (non calibré)", ""]
-    if report.judge_averages:
+    if report.judge_skipped:
+        lines += ["Juge non exécuté (--no-judge).", ""]
+    elif report.judge_averages:
         lines += _table(
             ["Critère", "Global", *[d.id for d in report.documents]],
             [

@@ -5,10 +5,10 @@ from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock
 
-import evals.langsmith_experiment as ls_module
 import pytest
 import yaml
 
+import evals.langsmith_experiment as ls_module
 from evals.report import SuiteReport
 from evals.runner import load_manifest, run_suite
 from quiztonic.config import Settings
@@ -192,3 +192,63 @@ async def test_langsmith_experiment_runs_target_and_evaluators(
     assert report.documents[0].delivered == 2
     keys = {r["key"] for scores in captured["scores"] for r in scores["results"]}
     assert {"delivery_rate", "citations_valid", "judge_key_exact"} <= keys
+
+
+async def test_run_suite_without_judge_skips_judging(
+    settings: Settings, datasets: Path, tmp_path: Path
+) -> None:
+    from tests.graph.test_graph import always_valid
+
+    out = tmp_path / "results"
+    report = await run_suite(
+        "mini",
+        build_service(settings, gen=always_valid),
+        None,
+        out,
+        settings=settings,
+        embeddings=CostedEmbeddings(),
+        datasets_dir=datasets,
+        today=TODAY,
+    )
+    document = report.documents[0]
+    assert document.delivered == 2
+    assert document.judged == 0 and document.judge == {} and document.judge_cost_usd == 0.0
+    assert report.judge_skipped is True
+    assert report.judge_averages == {} and report.judge_cost_usd == 0.0
+    markdown = (out / f"2026-11-27_{report.config_hash}.md").read_text(encoding="utf-8")
+    assert "Juge non exécuté (--no-judge)" in markdown
+
+
+async def test_run_suite_with_judge_is_not_marked_skipped(
+    settings: Settings, datasets: Path, tmp_path: Path
+) -> None:
+    report = await _run(settings, datasets, tmp_path / "r")
+    assert report.judge_skipped is False
+
+
+def test_eval_cli_no_judge_flag_disables_the_judge(monkeypatch: pytest.MonkeyPatch) -> None:
+    from typer.testing import CliRunner
+
+    import evals.runner as runner_module
+    import quiztonic.cli as cli_module
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_eval(suite: str, out: Path, settings: Any, **kwargs: Any) -> Path:
+        captured.update(kwargs, suite=suite, out=out)
+        return out / "report.md"
+
+    monkeypatch.setattr(runner_module, "run_eval", fake_run_eval)
+    monkeypatch.setattr(cli_module, "_eval_settings", lambda: object())
+    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+
+    result = CliRunner().invoke(
+        cli_module.app, ["eval", "--suite", "mini", "--no-judge", "--no-langsmith"]
+    )
+    assert result.exit_code == 0, result.output
+    assert captured["use_judge"] is False and captured["use_langsmith"] is False
+
+    captured.clear()
+    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--no-langsmith"])
+    assert result.exit_code == 0, result.output
+    assert captured["use_judge"] is True

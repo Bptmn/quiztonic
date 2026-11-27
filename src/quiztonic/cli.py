@@ -50,6 +50,9 @@ def eval_command(
     no_langsmith: Annotated[
         bool, typer.Option("--no-langsmith", help="Do not send a LangSmith experiment.")
     ] = False,
+    no_judge: Annotated[
+        bool, typer.Option("--no-judge", help="Skip the LLM judge (cheaper tuning runs).")
+    ] = False,
 ) -> None:
     """Run an evaluation suite against the real models (costs a few cents)."""
     # The ``evals`` package lives at the repository root, outside the installed package.
@@ -62,6 +65,12 @@ def eval_command(
         raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
     configure_logging()
     report_path = asyncio.run(
-        run_eval(suite, out, _eval_settings(), use_langsmith=not no_langsmith)
+        run_eval(
+            suite,
+            out,
+            _eval_settings(),
+            use_langsmith=not no_langsmith,
+            use_judge=not no_judge,
+        )
     )
     typer.echo(f"Report written: {report_path} (and the .json next to it)")

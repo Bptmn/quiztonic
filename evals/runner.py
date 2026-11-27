@@ -99,7 +99,7 @@ class _Evaluator:
         self,
         *,
         service: QuizService,
-        judge: StructuredModel,
+        judge: StructuredModel | None,
         settings: Settings,
         embeddings: TrackableEmbeddings,
         suite_dir: Path,
@@ -141,7 +141,11 @@ class _Evaluator:
                 }
             )
         report = result.report
-        judged = await self._judge_quiz(document, result.quiz.questions)
+        judged = (
+            await self._judge_quiz(self._judge, document, result.quiz.questions)
+            if self._judge is not None
+            else {}
+        )
         return base.model_copy(
             update={
                 "delivered": report.delivered,
@@ -158,7 +162,9 @@ class _Evaluator:
             }
         )
 
-    async def _judge_quiz(self, document: Document, questions: list[Question]) -> dict[str, Any]:
+    async def _judge_quiz(
+        self, judge: StructuredModel, document: Document, questions: list[Question]
+    ) -> dict[str, Any]:
         tracker = CostTracker()
         verdicts: list[dict[str, bool]] = []
         errors = 0
@@ -171,7 +177,7 @@ class _Evaluator:
                     evidence = await gather_evidence(
                         index, document, question.stem, question.options
                     )
-                    verdicts.append(await judge_question(self._judge, document, question, evidence))
+                    verdicts.append(await judge_question(judge, document, question, evidence))
                 except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
                     errors += 1
                     logger.warning(
@@ -198,7 +204,7 @@ def write_reports(report: SuiteReport, out_dir: Path) -> None:
 async def run_suite(
     suite: str,
     service: QuizService,
-    judge: StructuredModel,
+    judge: StructuredModel | None,
     out_dir: Path,
     *,
     settings: Settings,
@@ -207,7 +213,10 @@ async def run_suite(
     today: date | None = None,
     langsmith_client: Client | None = None,
 ) -> SuiteReport:
-    """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``."""
+    """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``.
+
+    ``judge=None`` skips the judge (cheaper tuning runs): the report says it was not run.
+    """
     entries = load_manifest(suite, datasets_dir)
     evaluate = _Evaluator(
         service=service,
@@ -238,12 +247,15 @@ async def run_suite(
         models=settings.models.model_dump(),
         prompt_versions={name: prompt_version(name) for name in PROMPTS},
         documents=documents,
+        judge_skipped=judge is None,
     )
     write_reports(report, out_dir)
     return report
 
 
-async def run_eval(suite: str, out_dir: Path, settings: Settings, *, use_langsmith: bool) -> Path:
+async def run_eval(
+    suite: str, out_dir: Path, settings: Settings, *, use_langsmith: bool, use_judge: bool = True
+) -> Path:
     """Wire the real services and run ``suite``. Returns the Markdown report path."""
     from quiztonic.wiring import open_wiring
 
@@ -256,7 +268,7 @@ async def run_eval(suite: str, out_dir: Path, settings: Settings, *, use_langsmi
         report = await run_suite(
             suite,
             wiring.service,
-            wiring.models.judge,
+            wiring.models.judge if use_judge else None,
             out_dir,
             settings=settings,
             embeddings=wiring.embeddings,
