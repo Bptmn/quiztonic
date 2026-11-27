@@ -91,7 +91,9 @@ def assemble(
 
     focus = [p for p in ctx.document.passages if p.id in ctx.focus_ids]
     span = (min(p.start for p in focus), max(p.end for p in focus))
-    coverage = coverage_at_n(span, [q.citations[0].char_start for q in questions], delivered)
+    # PRD §10.1: a zone is covered when at least one cited passage lies in it, whichever citation.
+    cited_offsets = [c.char_start for q in questions for c in q.citations]
+    coverage = coverage_at_n(span, cited_offsets, delivered)
     rejections = Counter(code for result in results for code in result.failures)
     warnings = list(warnings)
     if credit_limit is not None and CREDIT_LIMIT_WARNING not in warnings:

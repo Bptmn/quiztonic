@@ -324,6 +324,22 @@ async def test_short_document_many_questions_deduplicates(
 # --- report and assembly -------------------------------------------------------------------
 
 
+async def test_coverage_counts_every_citation_of_a_question(
+    run: GraphRunner, document: Document
+) -> None:
+    await run(gen=always_valid, ver=always_pass, count=2)
+    ctx = run.ctx
+    assert ctx is not None and len(ctx.collector.accepted) == 2
+    first, last = document.passages[0], document.passages[-1]
+    for accepted in ctx.collector.accepted:  # both questions start in the first zone
+        accepted.citations[:] = [
+            accepted.citations[0].model_copy(update={"char_start": first.start})
+        ]
+    second = ctx.collector.accepted[1]  # ... but one also cites a passage in the last zone
+    second.citations.append(second.citations[0].model_copy(update={"char_start": last.start}))
+    assert finish(ctx, []).report.coverage == 1.0
+
+
 async def test_report_describes_a_full_quiz(run: GraphRunner, document: Document) -> None:
     r = await run(gen=always_valid, ver=always_pass, count=4)
     report = r.report
