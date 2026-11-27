@@ -1,5 +1,6 @@
 """Generator call: zone context (plus related passages for hard slots) to a candidate question."""
 
+import random
 from collections.abc import Sequence
 
 from quiztonic.domain.document import Document
@@ -11,6 +12,7 @@ from quiztonic.generation.schemas import CandidateQuestion
 from quiztonic.llm.prompts import render
 
 RELATED_PASSAGES_K = 3
+ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
 
 DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
     "easy": "recall of one explicit fact stated in a single passage",
@@ -49,7 +51,9 @@ async def generate_candidate(
     errors): the graph turns them into failed attempts.
     """
     zone = next(z for z in ctx.zones if z.id == slot.zone_id)
-    passages = zone_context(ctx.document, zone, ctx.rng)
+    # Per-slot RNG derived from the seed: the window does not depend on the order of the calls.
+    window_rng = random.Random(f"{ctx.options.seed}:{slot.id}")  # noqa: S311 - not crypto
+    passages = zone_context(ctx.document, zone, window_rng, max_chars=ZONE_CONTEXT_MAX_CHARS)
     related_ids: list[str] = []
     if slot.difficulty == "hard":
         hits = ctx.index.search(

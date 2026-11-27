@@ -80,6 +80,7 @@ def replan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
     next_wave = state.get("wave", 0) + 1
     if (
         not failed
+        or ctx.credit_limit_error is not None
         or ctx.budget.remaining <= 0
         or ctx.deadline.remaining() < ctx.settings.min_attempt_s
     ):

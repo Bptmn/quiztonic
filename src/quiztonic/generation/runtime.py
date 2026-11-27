@@ -18,6 +18,7 @@ from pydantic import BaseModel
 
 from quiztonic.config import GenerationSettings
 from quiztonic.domain.document import Document
+from quiztonic.domain.errors import CreditLimitReached
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Citation
 from quiztonic.generation.checks import FailureCode
@@ -138,12 +139,19 @@ class GenerationContext:
     focus_ids: set[str]
     zones: list[Zone]
     models: ModelSet
+    embeddings_model_id: str
     budget: AttemptBudget
     deadline: Deadline
     collector: ResultCollector
     settings: GenerationSettings
-    rng: random.Random
+    rng: random.Random  # seeded: drives the initial slot plan only
+    # First credit-limit error of the run: no attempt starts after it (it cannot be retried).
+    credit_limit_error: CreditLimitReached | None = None
 
     def __post_init__(self) -> None:
         if self.options.seed is None:
             raise ValueError("options.seed must be resolved before generation (it is reported)")
+
+    def record_credit_limit(self, error: CreditLimitReached) -> None:
+        if self.credit_limit_error is None:
+            self.credit_limit_error = error

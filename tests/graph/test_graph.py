@@ -10,7 +10,9 @@ from pydantic import BaseModel
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
 from quiztonic.domain.options import QuestionType
+from quiztonic.generation import generator as generator_module
 from quiztonic.generation import graph as graph_module
+from quiztonic.generation.graph import build_graph
 from quiztonic.generation.planner import build_zones
 from quiztonic.generation.schemas import (
     CandidateQuestion,
@@ -328,7 +330,11 @@ async def test_report_describes_a_full_quiz(run: GraphRunner, document: Document
     assert report.requested == 4 and report.by_difficulty == run.ctx.options.difficulty_counts()
     assert report.by_type == {"single": 4, "multiple": 0}
     assert report.coverage == 1.0
-    assert report.models == {"generation": "test/generator", "verification": "test/verifier"}
+    assert report.models == {
+        "generation": "test/generator",
+        "verification": "test/verifier",
+        "embeddings": "test/embeddings",
+    }
     assert report.seed == 7 and report.warnings == ["sample_warning"]
     assert (report.request_id, report.trace_id, report.latency_ms) == (
         "req-test",
@@ -456,7 +462,7 @@ async def test_generation_errors_are_recorded_and_retried(run: GraphRunner) -> N
     errors: dict[int, Exception] = {
         1: TimeoutError(),
         2: ModelOutputError("bad output"),
-        3: CreditLimitReached("Model x returned HTTP 402."),
+        3: UpstreamUnavailable("Model x returned HTTP 503."),
     }
     gen = first_call_per_slot(lambda n: errors[n], always_valid)
     r = await run(gen=gen, ver=always_pass, count=3)
@@ -579,3 +585,136 @@ async def test_unexpected_errors_still_fail_the_run(run: GraphRunner, failing: s
             await run(gen=bug, ver=always_pass, count=1)
         else:
             await run(gen=always_valid, ver=bug, count=1)
+
+
+# --- credit limit (R18) --------------------------------------------------------------------
+
+CREDIT = CreditLimitReached("Model x returned HTTP 402.")
+
+
+@pytest.mark.parametrize("node", ["generate", "verify"])
+async def test_credit_limit_without_any_question_raises_credit_limit(
+    run: GraphRunner, node: str
+) -> None:
+    gen = raise_(CREDIT) if node == "generate" else always_valid
+    ver = raise_(CREDIT) if node == "verify" else always_pass
+    # One slot at a time: s-01 hits the limit, then nothing else is attempted.
+    with pytest.raises(CreditLimitReached, match="HTTP 402"):
+        await run(gen=gen, ver=ver, count=2, max_concurrency=1)
+    assert run.ctx is not None and run.ctx.budget.used == 1
+    attempts = sorted(res.attempts for res in run.results)
+    assert attempts == [0, 1] and all(res.status == "failed" for res in run.results)
+    assert len(run.results) == 2  # no replacement
+
+
+async def test_credit_limit_after_some_questions_gives_partial_quiz_with_warning(
+    run: GraphRunner,
+) -> None:
+    def gen(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        assert run.ctx is not None
+        if len(run.ctx.collector.accepted) >= 2:
+            return CREDIT
+        return always_valid(schema, messages, tags)
+
+    r = await run(gen=gen, ver=always_pass, count=3, max_concurrency=1)
+    assert r.report.delivered == 2 and r.report.replacements == 0
+    assert r.report.warnings == ["sample_warning", "credit_limit_reached"]
+    assert r.report.attempts == 3 and r.report.rejections == {"upstream_error": 1}
+    stopped = next(res for res in run.results if res.status == "failed")
+    assert stopped.attempts == 1 and stopped.upstream_errors == 1
+
+
+@pytest.mark.parametrize(
+    ("error", "attempts", "raised"),
+    [
+        (CREDIT, 1, CreditLimitReached),
+        (UpstreamUnavailable("embeddings returned HTTP 503."), 2, UpstreamUnavailable),
+    ],
+)
+async def test_embedding_errors_in_duplicate_check_fail_the_attempt(
+    run: GraphRunner, error: Exception, attempts: int, raised: type[Exception]
+) -> None:
+    ctx = await run.context(gen=always_valid, ver=always_pass, count=1)
+
+    async def failing_embedding(*args: object) -> bool:
+        raise error
+
+    ctx.collector.try_accept = failing_embedding  # type: ignore[method-assign]
+    state = await build_graph(ctx.settings).ainvoke({}, {}, context=ctx)
+    [result] = state["results"]
+    # A credit limit stops the slot at once; an unavailable upstream is retried (budget 2).
+    assert result.attempts == attempts and result.failures == ["upstream_error"] * attempts
+    with pytest.raises(raised):
+        finish(ctx, state["results"])
+
+
+async def test_upstream_unavailable_is_still_retried(run: GraphRunner) -> None:
+    gen = first_call_per_slot(
+        lambda n: UpstreamUnavailable("Model x returned HTTP 503."), always_valid
+    )
+    r = await run(gen=gen, ver=always_pass, count=2)
+    assert (
+        r.report.delivered == 2
+        and r.report.attempts == 4
+        and r.report.warnings == ["sample_warning"]
+    )
+
+
+# --- replayable zone windows (R19) ---------------------------------------------------------
+
+
+def main_passage_ids(messages: Sequence[BaseMessage]) -> list[str]:
+    main = str(messages[-1].content).split("Related passages (context):")[0]
+    return [pid for pid, _ in prompt_passages([HumanMessage(main)])]
+
+
+class DelayedGenerator:
+    """Async generator double: records every prompt per slot and delays slot n by delay(n)."""
+
+    def __init__(self, delay: Callable[[int], float]) -> None:
+        self.model_id = "test/generator"
+        self._delay = delay
+        self.prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+
+    async def ainvoke(
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
+    ) -> T:
+        number = slot_number(tags)
+        self.prompts[number].append(messages)
+        await asyncio.sleep(self._delay(number))
+        outcome = valid(messages, tags)
+        assert isinstance(outcome, schema)
+        return outcome
+
+
+async def test_zone_windows_replay_from_the_seed_whatever_the_completion_order(
+    run: GraphRunner, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Zones of 3 passages (~300 chars each) and a 700-char window: a window must be drawn.
+    monkeypatch.setattr(generator_module, "ZONE_CONTEXT_MAX_CHARS", 700)
+    windows: list[dict[int, list[list[str]]]] = []
+    orders: list[list[str]] = []
+    for delay, concurrency in ((lambda n: 0.0, 1), (lambda n: 0.01 * (5 - n), 8)):
+        generator = DelayedGenerator(delay)
+        # Every slot is regenerated once, so draws interleave differently in the two runs.
+        await run(
+            gen=generator, ver=fail_first_time_per_slot(), count=4, max_concurrency=concurrency
+        )
+        assert run.ctx is not None
+        orders.append([accepted.slot.id for accepted in run.ctx.collector.accepted])
+        windows.append(
+            {n: [main_passage_ids(m) for m in calls] for n, calls in generator.prompts.items()}
+        )
+    assert orders == [["s-01", "s-02", "s-03", "s-04"], ["s-04", "s-03", "s-02", "s-01"]]
+    assert windows[0] == windows[1]
+    assert run.ctx is not None
+    zone_sizes = {len(zone.passage_ids) for zone in run.ctx.zones}
+    assert zone_sizes == {3}
+    assert all(len(w) == 2 for calls in windows[0].values() for w in calls)

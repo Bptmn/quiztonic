@@ -8,7 +8,7 @@ from collections import Counter
 from collections.abc import Sequence
 from typing import Literal
 
-from quiztonic.domain.errors import NoValidQuestion, UpstreamUnavailable
+from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.domain.quiz import Question, Quiz
 from quiztonic.domain.report import CostBreakdown, GenerationReport, PartialReason, QuizResult
@@ -19,6 +19,7 @@ MULTIPLE_SUFFIX: dict[Literal["fr", "en"], str] = {
     "fr": " (plusieurs réponses possibles)",
     "en": " (select all that apply)",
 }
+CREDIT_LIMIT_WARNING = "credit_limit_reached"
 _DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
 _TYPES: tuple[QuestionType, ...] = ("single", "multiple")
 
@@ -56,15 +57,19 @@ def assemble(
 ) -> QuizResult:
     """Build the quiz and its report.
 
-    Raises ``UpstreamUnavailable`` when nothing was delivered and more than half of the attempts
-    hit an upstream error, ``NoValidQuestion`` when nothing was delivered otherwise (including
-    after a hard timeout, where ``results`` is empty).
+    When nothing was delivered, raises ``CreditLimitReached`` if a credit limit was hit, else
+    ``UpstreamUnavailable`` if more than half of the attempts hit an upstream error, else
+    ``NoValidQuestion`` (including after a hard timeout, where ``results`` is empty). A partial
+    quiz cut short by a credit limit carries the ``credit_limit_reached`` warning.
     """
     attempts = ctx.budget.used
     accepted = sorted(ctx.collector.accepted, key=lambda a: (a.citations[0].char_start, a.slot.id))
     questions = [_question(n, a, ctx.language) for n, a in enumerate(accepted, start=1)]
     delivered = len(questions)
+    credit_limit = ctx.credit_limit_error
     if delivered == 0:
+        if credit_limit is not None:
+            raise CreditLimitReached(credit_limit.detail)
         upstream_errors = sum(result.upstream_errors for result in results)
         if upstream_errors * 2 > attempts:
             raise UpstreamUnavailable(
@@ -81,6 +86,9 @@ def assemble(
     span = (min(p.start for p in focus), max(p.end for p in focus))
     coverage = coverage_at_n(span, [q.citations[0].char_start for q in questions], delivered)
     rejections = Counter(code for result in results for code in result.failures)
+    warnings = list(warnings)
+    if credit_limit is not None and CREDIT_LIMIT_WARNING not in warnings:
+        warnings.append(CREDIT_LIMIT_WARNING)
     seed = ctx.options.seed
     if seed is None:  # guaranteed by GenerationContext, narrowed for the type checker
         raise ValueError("options.seed must be resolved before assembly")
@@ -105,10 +113,11 @@ def assemble(
         models={
             "generation": ctx.models.generation.model_id,
             "verification": ctx.models.verification.model_id,
+            "embeddings": ctx.embeddings_model_id,
         },
         seed=seed,
         partial_reason=partial_reason,
-        warnings=list(warnings),
+        warnings=warnings,
         request_id=request_id,
         trace_id=trace_id,
     )

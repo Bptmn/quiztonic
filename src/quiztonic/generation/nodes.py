@@ -14,7 +14,7 @@ from langgraph.errors import NodeError, NodeTimeoutError
 from langgraph.runtime import Runtime
 from langgraph.types import Command
 
-from quiztonic.domain.errors import QuizTonicError
+from quiztonic.domain.errors import CreditLimitReached, QuizTonicError
 from quiztonic.domain.quiz import Citation
 from quiztonic.generation.checks import Failure, FailureCode, precheck
 from quiztonic.generation.generator import generate_candidate
@@ -41,6 +41,8 @@ class SlotState(TypedDict, total=False):
 
 
 def _retry_route(attempt: int, ctx: GenerationContext) -> SlotRoute:
+    if ctx.credit_limit_error is not None:
+        return "give_up"
     if attempt > ctx.settings.max_regenerations:
         return "give_up"
     if ctx.deadline.remaining() < ctx.settings.min_attempt_s:
@@ -52,7 +54,10 @@ def _retry_route(attempt: int, ctx: GenerationContext) -> SlotRoute:
 
 
 def can_retry(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotRoute:
-    """Start another generation attempt if attempts, time and global budget allow it."""
+    """Start another generation attempt if attempts, time and global budget allow it.
+
+    Nothing starts once a credit limit was hit anywhere in the run.
+    """
     return _retry_route(state["attempt"], runtime.context)
 
 
@@ -88,14 +93,23 @@ def _call_failed(state: SlotState, failure: Failure, *, upstream: bool) -> SlotS
     }
 
 
-def _model_failure(
-    exc: ModelOutputError | TimeoutError | QuizTonicError, invalid_output: FailureCode
-) -> Failure:
+def _upstream_failed(state: SlotState, ctx: GenerationContext, error: QuizTonicError) -> SlotState:
+    if isinstance(error, CreditLimitReached):
+        ctx.record_credit_limit(error)
+    return _call_failed(state, Failure("upstream_error", error.detail), upstream=True)
+
+
+def _model_call_failed(
+    state: SlotState,
+    ctx: GenerationContext,
+    exc: ModelOutputError | TimeoutError | QuizTonicError,
+    invalid_output: FailureCode,
+) -> SlotState:
     if isinstance(exc, ModelOutputError):
-        return Failure(invalid_output, str(exc))
+        return _call_failed(state, Failure(invalid_output, str(exc)), upstream=False)
     if isinstance(exc, TimeoutError):
-        return Failure("timeout", "the model call timed out")
-    return Failure("upstream_error", exc.detail)
+        return _call_failed(state, Failure("timeout", "the model call timed out"), upstream=False)
+    return _upstream_failed(state, ctx, exc)
 
 
 def _candidate(state: SlotState) -> CandidateQuestion:
@@ -122,11 +136,8 @@ async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> Slo
             failures=state.get("feedback", []),
         )
     except _MODEL_ERRORS as exc:
-        failure = _model_failure(exc, "generator_output_invalid")
-        return {
-            **_call_failed(state, failure, upstream=isinstance(exc, QuizTonicError)),
-            "attempt": attempt,
-        }
+        failed = _model_call_failed(state, runtime.context, exc, "generator_output_invalid")
+        return {**failed, "attempt": attempt}
     return {"attempt": attempt, "candidate": candidate, "citations": None, "step_ok": True}
 
 
@@ -152,8 +163,7 @@ async def verify(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotS
             runtime.context, candidate, _citations(state), slot=state["slot"]
         )
     except _MODEL_ERRORS as exc:
-        failure = _model_failure(exc, "verifier_output_invalid")
-        return _call_failed(state, failure, upstream=isinstance(exc, QuizTonicError))
+        return _model_call_failed(state, runtime.context, exc, "verifier_output_invalid")
     outcome = aggregate(candidate, verification)
     if not outcome.accepted:
         return _rejected(state, outcome.failures)
@@ -171,9 +181,12 @@ def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResu
 
 
 async def accept(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
-    accepted = await runtime.context.collector.try_accept(
-        state["slot"], _candidate(state), _citations(state)
-    )
+    try:
+        accepted = await runtime.context.collector.try_accept(
+            state["slot"], _candidate(state), _citations(state)
+        )
+    except QuizTonicError as exc:  # the duplicate check calls the embeddings provider
+        return _upstream_failed(state, runtime.context, exc)
     if not accepted:
         duplicate = Failure("duplicate", "too similar to a question already accepted")
         return _rejected(state, [duplicate])

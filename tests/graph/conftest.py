@@ -185,6 +185,7 @@ class GraphRunner:
             models=ModelSet(
                 generation=_model("test/generator", gen), verification=verifier, judge=verifier
             ),
+            embeddings_model_id="test/embeddings",
             budget=AttemptBudget(math.ceil(settings.attempt_budget_factor * options.count)),
             deadline=Deadline(settings.deadline_s, clock=clock or FakeClock()),
             collector=ResultCollector(index),
