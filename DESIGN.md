@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.3 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP, voir l'historique en fin de document) |
+| **Version** | 0.4 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -85,6 +85,7 @@ quiztonic/
 │   ├── llm/
 │   │   ├── port.py               # protocole StructuredModel
 │   │   ├── openrouter.py         # implémentation ChatOpenRouter, contrôle de fumée (smoke_model)
+│   │   ├── upstream.py           # règle des statuts OpenRouter partagée (402/403 : limite de crédit)
 │   │   ├── costs.py              # CostTracker (callback LangChain)
 │   │   ├── catalog.py            # validation des modèles au démarrage
 │   │   └── prompts/              # gabarits versionnés (.md)
@@ -183,7 +184,7 @@ Bibliothèque : **pypdfium2** (BSD-3 / Apache-2.0, bindings de PDFium) *(C-1)*. 
 
 Appliquée une fois, à l'ingestion ; tout le reste travaille sur le texte normalisé, donc les citations restent exactes :
 
-- Unicode **NFKC** (décompose les ligatures fréquentes dans les PDF, comme `ﬁ` → `fi`), apostrophes typographiques `’ ‘` → `'`, guillemets anglais `“ ”` → `"` (les guillemets français « » sont conservés), suppression des caractères de contrôle, espaces insécables → espaces. Le modèle ne voit que ce texte normalisé : ses citations peuvent donc correspondre à l'identique ;
+- Unicode **NFKC** (décompose les ligatures fréquentes dans les PDF, comme `ﬁ` → `fi`), apostrophes typographiques `’ ‘` → `'`, guillemets anglais `“ ”` → `"` (les guillemets français « » sont conservés), suppression des caractères de contrôle, espaces insécables → espaces, substituts UTF-16 isolés (un échappement JSON `\ud800`, impossible à encoder en UTF-8) → `U+FFFD`. Le modèle ne voit que ce texte normalisé : ses citations peuvent donc correspondre à l'identique ;
 - recollage des mots coupés en fin de ligne (`exem-\nple` → `exemple`) ;
 - fusion des retours à la ligne simples à l'intérieur d'un paragraphe, conservation des doubles ;
 - pages jointes par `\n\n`, avec la table des offsets de pages.
@@ -220,7 +221,10 @@ La suppression des en-têtes et pieds de page répétés est une amélioration P
 
 - envoi par lots (entrée en tableau), en asynchrone ;
 - remonte `usage` à chaque appel vers le `CostTracker` ; si la réponse ne contient pas de coût, le coût est **estimé** (tokens × prix du modèle lu au démarrage dans `/api/v1/embeddings/models`) et marqué `cost_source: "estimated"` (F-26 : jamais de zéro silencieux) ;
-- même politique de données (`provider`) que les modèles de chat.
+- même politique de données (`provider`) que les modèles de chat ;
+- **reprises** (N-10) : chaque lot est rejoué 2 fois, avec un backoff exponentiel court (0,5 s puis 1 s), sur erreur de transport, délai dépassé, HTTP 408, 429 et 5xx ; jamais sur 400, 401, 402 ou 403 ;
+- un lot dont les vecteurs ne correspondent pas exactement aux entrées (vecteur manquant, en trop ou indice répété) lève `UpstreamUnavailable` au lieu de décaler silencieusement les passages ; `PassageIndex.build` vérifie aussi le nombre de vecteurs ;
+- HTTP 402 → `CreditLimitReached` ; HTTP 403 → `CreditLimitReached` seulement si le message parle d'une limite de clé ou de crédit (« Key limit exceeded »), sinon `UpstreamUnavailable` (même règle que les modèles de chat, `llm/upstream.py`).
 
 L'alternative `OpenAIEmbeddings(base_url=…)` de langchain-openai a été écartée : elle ne remonte ni l'usage ni le coût, et sa vérification de longueur repose sur le tokenizer d'OpenAI.
 
@@ -312,7 +316,7 @@ Le `CostTracker` et les métadonnées de trace sont passés dans la configuratio
 ### 7.5 Concurrence et reprises
 
 - `max_concurrency` (clé de configuration de haut niveau à l'invocation) plafonne les tâches parallèles du graphe. Défaut : 10 *(choix par défaut, relevé de 8 à 10 en tâche 12b pour que la première vague du quiz de référence de 10 questions parte d'un coup)*, réglable selon les limites de débit d'OpenRouter.
-- Reprises réseau : `max_retries=2` au niveau du client `ChatOpenRouter`, avec backoff (N-10). Pas de `RetryPolicy` LangGraph sur les mêmes nœuds, pour ne pas multiplier les reprises. Une sortie invalide n'est pas reprise par le client : c'est une tentative échouée qui passe par la boucle de régénération (N-11).
+- Reprises réseau : `max_retries=2` au niveau du client `ChatOpenRouter`, avec backoff (N-10) ; les embeddings sont rejoués de la même façon (2 reprises, backoff 0,5 s puis 1 s, §5.1). Pas de `RetryPolicy` LangGraph sur les mêmes nœuds, pour ne pas multiplier les reprises. Une sortie invalide n'est pas reprise par le client : c'est une tentative échouée qui passe par la boucle de régénération (N-11).
 
 ---
 
@@ -423,6 +427,7 @@ class StructuredModel(Protocol):
 - Chaque appel porte les tags LangChain `task:<nom>` et `slot:<id>`, que lisent le `CostTracker` et LangSmith.
 - L'adaptateur accepte un paramètre optionnel `callbacks` (hors protocole `StructuredModel`), que `smoke_model` et le juge d'évaluation utilisent pour attacher un `CostTracker`. `smoke_model` est le contrôle de fumée d'un modèle : un appel réel en sortie structurée, dont la réponse doit être analysable.
 - Un délai dépassé dans l'adaptateur remonte comme `TimeoutError` (et non `UpstreamUnavailable`), pour que le graphe le distingue d'une erreur fournisseur dans le rapport, tout en le comptant comme un échec fournisseur pour Q-5.
+- Toute autre exception de l'appel devient une erreur métier, pour qu'un appel raté coûte une tentative et non la requête entière : toute erreur HTTP d'OpenRouter donne `UpstreamUnavailable` (sauf la limite de crédit : 402, ou 403 dont le message parle d'une limite de clé ou de crédit → `CreditLimitReached`), de même que l'absence de réponse, les erreurs de transport et toute exception inattendue (par exemple le `ValueError` de `langchain_openrouter` quand OpenRouter répond 200 avec un champ `error` ou sans `choices`). Seules les erreurs de programmation (`ImportError`, `NameError`, `NotImplementedError`, `AssertionError`) remontent telles quelles. Le log `model_call_failed` ne garde que le type de l'exception, jamais son message.
 
 ### 10.2 Routage par tâche (F-25)
 
@@ -516,6 +521,8 @@ Les handlers sont `async` et l'exécution est synchrone pour le client (D1). Uvi
 
 Les distributions acceptent des nombres (somme = `count`) ou des proportions (somme = 1, arrondi par la méthode du plus fort reste). `focus` accepte `pages: {from, to}` pour un PDF ou `sections: [...]` pour du Markdown.
 
+Les champs inconnus sont refusés à tous les niveaux (`source`, `options`, `focus`, `pages`), y compris dans le champ `options` de l'upload : 422 `validation_error` qui nomme le champ sans reprendre sa valeur (N-14). Le schéma OpenAPI le déclare (`additionalProperties: false`).
+
 ### 12.3 Réponse (200)
 
 ```json
@@ -563,20 +570,25 @@ Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`)
 
 | HTTP | `code` |
 |---|---|
-| 400 | `invalid_request` |
+| 400 | `invalid_request` (corps JSON, ou champ `options` de l'upload, qui n'est pas du JSON analysable ; un JSON analysable mais non conforme reste une 422 `validation_error`) |
 | 401 | `unauthorized` |
+| 404 | `not_found` (aucun endpoint à ce chemin) |
+| 405 | `method_not_allowed` (avec l'en-tête `Allow`) |
 | 413 | `payload_too_large`, `too_many_pages`, `document_too_long` |
 | 415 | `unsupported_media_type` |
 | 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer`, `pdf_unreadable`, `focus_empty`, `no_valid_question` |
 | 429 | `rate_limited` (P1, avec `Retry-After`) |
-| 503 | `upstream_unavailable` (OpenRouter injoignable, ou aucune question validée à cause d'erreurs fournisseur), `credit_limit_reached` |
+| 503 | `upstream_unavailable` (OpenRouter injoignable, ou aucune question validée à cause d'erreurs fournisseur), `credit_limit_reached` (HTTP 402, ou 403 dont le message parle d'une limite de clé ou de crédit) |
 
 Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` si toutes les tentatives ont abouti mais ont été rejetées (contenu en cause), 503 `upstream_unavailable` si la majorité des tentatives ont échoué sur des erreurs d'OpenRouter.
+
+Toute réponse porte `X-Request-ID`. Dès qu'une route de quiz a généré le `trace_id`, la réponse porte aussi `X-Trace-ID`, **y compris en erreur** (422, 503, 500) : l'intégrateur peut citer la trace d'un échec. Une erreur de validation, levée avant la route, n'en a pas. Avec CORS, ces deux en-têtes sont exposés au navigateur (`expose_headers`).
 
 ### 12.5 Authentification (F-22)
 
 - En-tête `Authorization: Bearer <clé>` (schéma `HTTPBearer`, visible dans OpenAPI).
 - `QUIZTONIC_API_KEY_HASHES` contient les **empreintes SHA-256** des clés, séparées par des virgules : aucune clé en clair dans la configuration. `quiztonic hash-key` génère une clé aléatoire et son empreinte.
+- Au démarrage, chaque empreinte doit être un SHA-256 hexadécimal (64 caractères, ramenés en minuscules), sinon la configuration est refusée sans citer la valeur fautive.
 - Vérification : SHA-256 de la clé présentée, comparé à chaque empreinte avec `hmac.compare_digest`. Identifiant de clé pour les logs et les traces : les 8 premiers caractères de l'empreinte.
 
 ---
@@ -598,15 +610,17 @@ Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` s
 | `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `10` | Tâches parallèles du graphe |
 | `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS`, `__MIN_CHARS` | `20`, `100`, `250000`, `500` | Plafonds |
 | `QUIZTONIC_CORS_ORIGINS` | vide | CORS (F-12) |
-| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Traçage (région UE possible) |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Traçage (région UE possible ; la clé doit appartenir à la région du point d'accès) |
+
+Les réglages sont bornés au démarrage : durées et facteur de budget > 0, concurrence et plafonds ≥ 1, `MAX_REGENERATIONS`, `MIN_ATTEMPT_S` et `MIN_CHARS` ≥ 0, `MIN_CHARS` ≤ `MAX_CHARS`. Le SDK LangSmith ne lit que les variables d'environnement : hors Docker, `.env` est chargé par `uv run --env-file .env` (cibles `make run` et `make eval`).
 
 ---
 
 ## 14. Observabilité
 
 - **Trace** : le run racine est une méthode de `QuizService` décorée `@traceable(name="quiz_generation")`, appelée avec `langsmith_extra={"run_id": trace_id}`. Le `trace_id` est un UUID v7 (`uuid.uuid7()`, natif en Python 3.14, recommandé par LangSmith) généré par l'API : on peut le renvoyer à l'intégrateur sans attendre LangSmith. Le graphe LangGraph s'exécute comme enfant de ce run, et le coût réel est ajouté aux métadonnées du run racine via `get_current_run_tree()` en fin de génération. Métadonnées (N-18) : `request_id`, `api_key_id`, `document_fingerprint`, options, modèles, `seed`, version de l'application, version des prompts (empreinte du fichier de gabarit) et version de la rubrique de difficulté (`rubric_version()`, partagée par les prompts du générateur, du vérifieur et du juge).
-- **Structure** visible dans LangSmith : ingestion et indexation (fonctions `@traceable`), puis `plan`, et un sous-arbre par slot (`generate` → `precheck` → `verify`…) avec les appels de modèles.
-- **Logs** : structlog en JSON sur stdout, avec `request_id` et `trace_id` liés par `contextvars`. Un événement par requête (statut, latence, coût, livrées/demandées). Jamais de contenu de document ni de clé (testé, N-19).
+- **Structure** visible dans LangSmith : ingestion et indexation (fonctions `@traceable`), puis `plan`, et un sous-arbre par slot (`generate` → `precheck` → `verify`…) avec les appels de modèles. Les runs d'ingestion et d'indexation masquent leurs entrées et résument leurs sorties (`process_outputs` : type de source, tailles, langue et empreinte ; nombre de passages et dimension des vecteurs) : le texte complet du document n'y figure jamais.
+- **Logs** : structlog en JSON sur stdout, avec `request_id` (lié par le middleware) et `trace_id` (lié par la route de quiz dès qu'il est généré) via `contextvars` : toutes les lignes suivantes de la requête, journal d'accès compris, portent les deux. Un événement par requête (statut, latence, coût, livrées/demandées). Uvicorn tourne avec `--no-access-log` : le journal d'accès JSON est celui de l'application. Jamais de contenu de document ni de clé (testé, N-19).
 - **Masquage (F-31, P1)** : options de masquage des entrées et sorties du SDK LangSmith, activées par configuration.
 
 ---
@@ -642,7 +656,7 @@ Les tests n'appellent aucun vrai modèle. L'évaluation, qui en appelle, est une
 
 - **uv** pour l'environnement et le lockfile ; **ruff** pour le lint et le formatage ; **mypy** en mode strict avec le plugin Pydantic ; **pytest** avec pytest-asyncio.
 - **pre-commit** : ruff, gitleaks.
-- **GitHub Actions** (`ci.yml`) : installation `uv sync --frozen`, ruff, mypy, pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. En P1 : audit des vulnérabilités des dépendances et smoke eval.
+- **GitHub Actions** (`ci.yml`) : installation `uv sync --frozen`, ruff, mypy (`src evals`, comme le Makefile), pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. Jeton en lecture seule (`permissions: contents: read`) ; déclenchement sur `push` vers `main` et sur les pull requests, sans exécution en double sur les branches. En P1 : audit des vulnérabilités des dépendances et smoke eval.
 - **Docker** : build multi-étapes sur `python:3.14-slim` avec uv, image finale sans outils de build, utilisateur non-root, `HEALTHCHECK` sur `/v1/health`. `compose.yaml` charge `.env`.
 - **Démarrage local (US-16)** :
 
@@ -755,3 +769,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 |---|---|---|
 | 0.2 | 2026-11-27 | Détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec. |
 | 0.3 | 2026-11-27 | Retour de l'implémentation du MVP : C-4 révisé (matrice numpy, §5.2) ; §7.3 (routeurs `async` et `threading.Lock`) ; §7.4 (`NodeTimeoutError` par `add_node(error_handler=…)`, filet `remaining + 5 s`) ; §9.5 (couverture sur toutes les citations, ordre de `partial_reason`, limite de crédit) ; §10.1 (`callbacks`, `smoke_model`) ; §12 (`create_app(settings, *, service, catalog)`, `BodyLimitMiddleware`, `wiring.py`) ; §14 (version de la rubrique dans la trace) ; §15 (`--no-judge`, `_nojudge`, juge non calibré, corpus `mini` original) ; §21 (constats des essais réels) ; décisions C-12 à C-16. |
+| 0.4 | 2026-11-27 | Corrections de la revue finale du MVP : §10.1 (toute exception d'un appel de modèle devient une erreur métier ; règle du 403) ; §5.1 et §7.5 (reprises des embeddings, contrôle du nombre de vecteurs) ; §4.3 (substituts UTF-16 isolés) ; §12.2 (champs inconnus refusés) ; §12.4 (400 pour un JSON non analysable, 404 `not_found`, 405 `method_not_allowed`, `X-Trace-ID` sur les erreurs, en-têtes exposés par CORS) ; §12.5 (format des empreintes) ; §13 (bornes des réglages, chargement de `.env` hors Docker) ; §14 (sorties résumées des runs d'ingestion et d'indexation, `trace_id` dans tous les logs) ; §17 (permissions et déclencheurs de la CI) ; `llm/upstream.py` dans l'arborescence. |

@@ -41,7 +41,10 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
    curl http://localhost:8000/v1/ready   # {"status":"ready"} une fois le catalogue OpenRouter validé
    ```
 
-   Sans Docker : `make run` (ou `uv run uvicorn quiztonic.api.app:create_app --factory`).
+   Sans Docker : `make run` (ou `uv run --env-file .env uvicorn quiztonic.api.app:create_app --factory`).
+   Les variables `QUIZTONIC_*` et `OPENROUTER_API_KEY` sont lues dans `.env` par l'application elle-même, mais le SDK LangSmith ne lit que les vraies variables d'environnement :
+   hors Docker, chargez `.env` avec `uv run --env-file .env …` (ce que font `make run` et `make eval` quand `.env` existe), sinon les `LANGSMITH_*` sont ignorées.
+   Avec Docker, `compose.yaml` charge déjà `.env`.
 
 4. **Générer un quiz** (remplacez `$KEY` par la clé client) :
 
@@ -59,8 +62,8 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
      -F 'options={"count": 5, "focus": {"pages": {"from": 1, "to": 3}}}'
    ```
 
-   La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith.
-   Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4).
+   La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith ; il figure aussi sur les réponses d'erreur dès que la génération a commencé.
+   Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4). Un champ inconnu dans la requête est refusé (422 `validation_error`), un corps qui n'est pas du JSON aussi (400 `invalid_request`).
 
 La génération est synchrone : une requête peut durer plusieurs dizaines de secondes (échéance serveur : 120 s par défaut).
 
@@ -73,8 +76,8 @@ Critères de sortie du MVP ([PRD](PRD.md) §10.2), vérifiés le 2026-11-27 sur 
 | Quiz vérifié depuis un texte et depuis un PDF, dans Docker, avec `single` et `multiple` | ✅ | Image Docker lancée par `docker compose`. Markdown (`plate_tectonics.md`) : 200, 6/6 questions (3 `single`, 3 `multiple`), 65 s, 0,016 $ ; PDF (`photosynthese.pdf`) : 200, 5/5 (3 `single`, 2 `multiple`), 106 s, 0,017 $. Coût complet et citations présentes dans les deux cas. |
 | 100 % de citations valides, aucune erreur 500 sur l'évaluation minimale | ✅ | Citations valides à 100 % et aucune erreur sur les 4 documents (`evals/results/2026-11-27_6e97ef0b.md`). |
 | Coût réel et latence dans chaque rapport | ✅ | `report.cost` (total, par tâche, `complete`) et `report.latency_ms` dans chaque réponse et dans chaque rapport d'évaluation. |
-| Une trace LangSmith par génération | ⏳ | Le traçage est branché (`trace_id` renvoyé, run racine `quiz_generation`), mais la clé LangSmith du `.env` local a été refusée (HTTP 401) lors du contrôle : aucune trace n'a pu être consultée. À refaire avec une clé valide. |
-| CI verte (lint, typage, tests, build Docker, scan de secrets) | ⏳ | Équivalent local : `ruff check`, `ruff format --check`, `mypy --strict`, 305 tests et `docker build` passent. CI sur GitHub : en attente du premier push. |
+| Une trace LangSmith par génération | ⏳ | Le traçage est branché (`trace_id` renvoyé, run racine `quiz_generation`), mais la clé LangSmith du `.env` local a été refusée (HTTP 401) lors du contrôle : aucune trace n'a pu être consultée. À refaire avec une clé valide, de la même région que `LANGSMITH_ENDPOINT` (voir « Configurer LangSmith »). |
+| CI verte (lint, typage, tests, build Docker, scan de secrets) | ⏳ | Équivalent local : `ruff check`, `ruff format --check`, `mypy --strict`, 391 tests et `docker build` passent. CI sur GitHub : en attente du premier push. |
 | Mesure de référence versionnée | ✅ | `evals/results/2026-11-27_30d59308.{json,md}` (référence) et `2026-11-27_6e97ef0b.{json,md}` (configuration finale). |
 
 ### Premières mesures (suite `mini`)
@@ -107,7 +110,21 @@ QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
 - **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,
   avec une conservation de 14 jours sur l'offre gratuite. Sans cette variable, aucun appel n'est fait vers LangSmith.
+  Les étapes d'ingestion et d'indexation n'y envoient qu'un résumé (type, tailles, empreinte), jamais le texte complet du document.
 - Les logs de QuizTonic (JSON sur la sortie standard) ne contiennent ni texte de document ni clé.
+
+### Configurer LangSmith
+
+```dotenv
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=lsv2_...
+LANGSMITH_PROJECT=quiztonic
+# Région UE uniquement ; laisser vide pour la région US par défaut (https://api.smith.langchain.com)
+LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
+```
+
+La clé doit appartenir à la région de `LANGSMITH_ENDPOINT` : une clé créée sur `eu.smith.langchain.com` est refusée (HTTP 401) par le point d'accès US, et inversement.
+Hors Docker, ces variables ne sont prises en compte que si `.env` est chargé dans l'environnement (`uv run --env-file .env …`, `make run`, `make eval`).
 
 ## Développement
 
