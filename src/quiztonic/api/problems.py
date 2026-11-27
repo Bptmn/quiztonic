@@ -1,0 +1,94 @@
+"""RFC 9457 problem responses and the exception handlers that produce them."""
+
+from typing import cast
+
+import structlog
+from fastapi import FastAPI, Request
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from quiztonic.domain.errors import QuizTonicError
+
+logger = structlog.get_logger(__name__)
+
+_MAX_VALIDATION_ITEMS = 5
+
+
+def _request_id(request: Request) -> str:
+    return str(getattr(request.state, "request_id", "req_unknown"))
+
+
+def problem_response(
+    status: int,
+    code: str,
+    detail: str,
+    request_id: str,
+    headers: dict[str, str] | None = None,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=status,
+        content={
+            "type": f"urn:quiztonic:problem:{code}",
+            "title": code.replace("_", " ").capitalize(),
+            "status": status,
+            "detail": detail,
+            "instance": request_id,
+            "code": code,
+        },
+        media_type="application/problem+json",
+        headers=headers,
+    )
+
+
+def _validation_summary(exc: RequestValidationError) -> str:
+    # Only locations and messages: never ``input``, which may contain document text.
+    errors = exc.errors()
+    parts = [
+        f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in errors[:_MAX_VALIDATION_ITEMS]
+    ]
+    if len(errors) > _MAX_VALIDATION_ITEMS:
+        parts.append(f"and {len(errors) - _MAX_VALIDATION_ITEMS} more")
+    return "; ".join(parts) or "Request validation failed."
+
+
+async def _domain_error(request: Request, exc: Exception) -> Response:
+    exc = cast(QuizTonicError, exc)
+    return problem_response(exc.status, exc.code, exc.detail, _request_id(request))
+
+
+async def _validation_error(request: Request, exc: Exception) -> Response:
+    exc = cast(RequestValidationError, exc)
+    return problem_response(422, "validation_error", _validation_summary(exc), _request_id(request))
+
+
+async def _http_exception(request: Request, exc: Exception) -> Response:
+    exc = cast(StarletteHTTPException, exc)
+    if exc.status_code == 401:
+        headers = {"WWW-Authenticate": "Bearer"}
+        headers.update(exc.headers or {})
+        return problem_response(
+            401, "unauthorized", "Missing or invalid API key.", _request_id(request), headers
+        )
+    return await http_exception_handler(request, exc)
+
+
+async def _unhandled(request: Request, exc: Exception) -> Response:
+    request_id = _request_id(request)
+    logger.exception("unhandled_exception", request_id=request_id)
+    # Runs in ServerErrorMiddleware, outside RequestContextMiddleware: set the header here.
+    return problem_response(
+        500,
+        "internal_error",
+        "An unexpected error occurred.",
+        request_id,
+        headers={"X-Request-ID": request_id},
+    )
+
+
+def install_problem_handlers(app: FastAPI) -> None:
+    app.add_exception_handler(QuizTonicError, _domain_error)
+    app.add_exception_handler(RequestValidationError, _validation_error)
+    app.add_exception_handler(StarletteHTTPException, _http_exception)
+    app.add_exception_handler(Exception, _unhandled)
