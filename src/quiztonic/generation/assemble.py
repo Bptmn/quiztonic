@@ -1,0 +1,115 @@
+"""Final assembly: accepted questions to a quiz, slot results to a generation report (§9.5).
+
+Questions and the attempt count come from the run context (collector and budget), so that a
+quiz can still be assembled after a hard timeout, when the graph returned no ``results``.
+"""
+
+from collections import Counter
+from collections.abc import Sequence
+from typing import Literal
+
+from quiztonic.domain.errors import NoValidQuestion, UpstreamUnavailable
+from quiztonic.domain.options import Difficulty, QuestionType
+from quiztonic.domain.quiz import Question, Quiz
+from quiztonic.domain.report import CostBreakdown, GenerationReport, PartialReason, QuizResult
+from quiztonic.generation.planner import coverage_at_n
+from quiztonic.generation.runtime import AcceptedQuestion, GenerationContext, SlotResult
+
+MULTIPLE_SUFFIX: dict[Literal["fr", "en"], str] = {
+    "fr": " (plusieurs réponses possibles)",
+    "en": " (select all that apply)",
+}
+_DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
+_TYPES: tuple[QuestionType, ...] = ("single", "multiple")
+
+
+def _question(number: int, accepted: AcceptedQuestion, language: Literal["fr", "en"]) -> Question:
+    candidate = accepted.candidate
+    stem = candidate.stem
+    if accepted.slot.type == "multiple" and not stem.endswith(MULTIPLE_SUFFIX[language]):
+        stem += MULTIPLE_SUFFIX[language]
+    return Question(
+        id=f"q-{number:02d}",
+        type=accepted.slot.type,
+        difficulty=accepted.slot.difficulty,
+        stem=stem,
+        options=list(candidate.options),
+        correct_indices=list(candidate.correct_indices),
+        explanation=candidate.explanation,
+        citations=list(accepted.citations),
+    )
+
+
+def _first_attempt_failed(result: SlotResult) -> bool:
+    return result.attempts > 1 or (result.attempts == 1 and result.status == "failed")
+
+
+def assemble(
+    ctx: GenerationContext,
+    results: Sequence[SlotResult],
+    *,
+    cost: CostBreakdown,
+    latency_ms: int,
+    request_id: str,
+    trace_id: str,
+    warnings: list[str],
+) -> QuizResult:
+    """Build the quiz and its report.
+
+    Raises ``UpstreamUnavailable`` when nothing was delivered and more than half of the attempts
+    hit an upstream error, ``NoValidQuestion`` when nothing was delivered otherwise (including
+    after a hard timeout, where ``results`` is empty).
+    """
+    attempts = ctx.budget.used
+    accepted = sorted(ctx.collector.accepted, key=lambda a: (a.citations[0].char_start, a.slot.id))
+    questions = [_question(n, a, ctx.language) for n, a in enumerate(accepted, start=1)]
+    delivered = len(questions)
+    if delivered == 0:
+        upstream_errors = sum(result.upstream_errors for result in results)
+        if upstream_errors * 2 > attempts:
+            raise UpstreamUnavailable(
+                f"The model provider failed on {upstream_errors} of {attempts} attempts."
+            )
+        raise NoValidQuestion(f"No question passed verification after {attempts} attempts.")
+
+    requested = ctx.options.count
+    partial_reason: PartialReason | None = None
+    if delivered < requested:
+        partial_reason = "deadline_exceeded" if ctx.deadline.expired() else "budget_exhausted"
+
+    focus = [p for p in ctx.document.passages if p.id in ctx.focus_ids]
+    span = (min(p.start for p in focus), max(p.end for p in focus))
+    coverage = coverage_at_n(span, [q.citations[0].char_start for q in questions], delivered)
+    rejections = Counter(code for result in results for code in result.failures)
+    seed = ctx.options.seed
+    if seed is None:  # guaranteed by GenerationContext, narrowed for the type checker
+        raise ValueError("options.seed must be resolved before assembly")
+
+    report = GenerationReport(
+        requested=requested,
+        delivered=delivered,
+        by_type={t: sum(q.type == t for q in questions) for t in _TYPES},
+        by_difficulty={d: sum(q.difficulty == d for q in questions) for d in _DIFFICULTIES},
+        attempts=attempts,
+        regenerations=sum(max(result.attempts - 1, 0) for result in results),
+        replacements=sum(result.slot.replacement_of is not None for result in results),
+        first_pass_rejections=sum(
+            _first_attempt_failed(result)
+            for result in results
+            if result.slot.replacement_of is None
+        ),
+        rejections=dict(sorted(rejections.items())),
+        coverage=coverage,
+        cost=cost,
+        latency_ms=latency_ms,
+        models={
+            "generation": ctx.models.generation.model_id,
+            "verification": ctx.models.verification.model_id,
+        },
+        seed=seed,
+        partial_reason=partial_reason,
+        warnings=list(warnings),
+        request_id=request_id,
+        trace_id=trace_id,
+    )
+    return QuizResult(quiz=Quiz(language=ctx.language, questions=questions), report=report)

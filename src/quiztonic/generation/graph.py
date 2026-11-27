@@ -1,0 +1,140 @@
+"""LangGraph generation pipeline (DESIGN section 7).
+
+Parent graph: ``plan`` fans out one ``Send("solve_slot")`` per slot; ``replan`` runs once the
+whole wave is done and either fans out replacements for the slots that failed or ends with
+``finalize``. ``solve_slot`` is a compiled subgraph used as a node (steps in ``nodes.py``):
+
+    START -(can_retry)-> generate -> precheck -> verify -> accept -> END
+"""
+
+import operator
+from typing import Annotated, Literal, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
+from langgraph.runtime import Runtime
+from langgraph.types import Send, TimeoutPolicy
+
+from quiztonic.config import GenerationSettings
+from quiztonic.generation.nodes import (
+    SlotState,
+    accept,
+    can_retry,
+    generate,
+    give_up,
+    on_node_timeout,
+    proceed_or_retry,
+    run_prechecks,
+    verify,
+)
+from quiztonic.generation.planner import Slot, pick_replacement_zone, plan_slots, slot_id
+from quiztonic.generation.runtime import GenerationContext, SlotResult
+
+# Backstop margin of the LLM nodes' run timeout over the adapter's own call timeout.
+NODE_TIMEOUT_MARGIN_S = 15.0
+
+
+class QuizState(TypedDict, total=False):
+    slots_pending: list[Slot]
+    results: Annotated[list[SlotResult], operator.add]
+    wave: int
+
+
+def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
+    ctx = runtime.context
+    slots = plan_slots(
+        ctx.zones, ctx.options.difficulty_counts(), ctx.options.type_counts(), ctx.rng
+    )
+    return {"slots_pending": slots, "wave": 0}
+
+
+def dispatch(state: QuizState) -> list[Send] | Literal["finalize"]:
+    slots = state.get("slots_pending", [])
+    if not slots:
+        return "finalize"
+    inputs: list[SlotState] = [
+        {
+            "slot": slot,
+            "attempt": 0,
+            "candidate": None,
+            "citations": None,
+            "failures": [],
+            "feedback": [],
+            "upstream_errors": 0,
+        }
+        for slot in slots
+    ]
+    return [Send("solve_slot", slot_input) for slot_input in inputs]
+
+
+def replan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
+    """Plan a wave of replacements for the slots of the wave that failed definitively."""
+    ctx = runtime.context
+    results = state.get("results", [])
+    wave = {slot.id for slot in state.get("slots_pending", [])}
+    # A slot that never got an attempt (no budget or time left) is not replaced.
+    failed = sorted(
+        (r for r in results if r.slot.id in wave and r.status == "failed" and r.attempts > 0),
+        key=lambda r: r.slot.id,
+    )
+    next_wave = state.get("wave", 0) + 1
+    if (
+        not failed
+        or ctx.budget.remaining <= 0
+        or ctx.deadline.remaining() < ctx.settings.min_attempt_s
+    ):
+        return {"slots_pending": [], "wave": next_wave}
+    failed_zones = {r.slot.zone_id for r in results if r.status == "failed"}
+    coverage = ctx.collector.accepted_per_zone()
+    replacements: list[Slot] = []
+    for number, result in enumerate(failed, start=len(results) + 1):
+        zone_id = pick_replacement_zone(ctx.zones, coverage, failed_zones)
+        # Count the planned replacement, so that one wave spreads over several zones.
+        coverage[zone_id] = coverage.get(zone_id, 0) + 1
+        replacements.append(
+            Slot(
+                id=slot_id(number),
+                zone_id=zone_id,
+                difficulty=result.slot.difficulty,
+                type=result.slot.type,
+                replacement_of=result.slot.id,
+            )
+        )
+    return {"slots_pending": replacements, "wave": next_wave}
+
+
+def finalize(state: QuizState) -> QuizState:
+    """End of the graph; the quiz is assembled by the caller from the run context."""
+    return {}
+
+
+def build_graph(
+    settings: GenerationSettings,
+) -> CompiledStateGraph[QuizState, GenerationContext, QuizState, QuizState]:
+    llm_timeout = TimeoutPolicy(run_timeout=settings.llm_timeout_s + NODE_TIMEOUT_MARGIN_S)
+
+    slot = StateGraph(SlotState, context_schema=GenerationContext)
+    slot.add_node("generate", generate, timeout=llm_timeout, error_handler=on_node_timeout)
+    slot.add_node("precheck", run_prechecks)
+    slot.add_node("verify", verify, timeout=llm_timeout, error_handler=on_node_timeout)
+    slot.add_node("accept", accept)
+    slot.add_node("give_up", give_up)
+    retry: list[str] = ["generate", "give_up"]
+    slot.add_conditional_edges(START, can_retry, retry)
+    slot.add_conditional_edges("generate", proceed_or_retry("precheck"), ["precheck", *retry])
+    slot.add_conditional_edges("precheck", proceed_or_retry("verify"), ["verify", *retry])
+    slot.add_conditional_edges("verify", proceed_or_retry("accept"), ["accept", *retry])
+    slot.add_conditional_edges("accept", proceed_or_retry(END), [END, *retry])
+    slot.add_edge("give_up", END)
+
+    quiz = StateGraph(QuizState, context_schema=GenerationContext)
+    quiz.add_node("plan", plan)
+    quiz.add_node("solve_slot", slot.compile(name="solve_slot"))
+    quiz.add_node("replan", replan)
+    quiz.add_node("finalize", finalize)
+    quiz.add_edge(START, "plan")
+    quiz.add_conditional_edges("plan", dispatch, ["solve_slot", "finalize"])
+    quiz.add_edge("solve_slot", "replan")
+    quiz.add_conditional_edges("replan", dispatch, ["solve_slot", "finalize"])
+    quiz.add_edge("finalize", END)
+    return quiz.compile(name="quiz_graph")

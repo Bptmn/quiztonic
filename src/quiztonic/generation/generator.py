@@ -1,0 +1,78 @@
+"""Generator call: zone context (plus related passages for hard slots) to a candidate question."""
+
+from collections.abc import Sequence
+
+from quiztonic.domain.document import Document
+from quiztonic.domain.options import Difficulty
+from quiztonic.generation.checks import Failure
+from quiztonic.generation.planner import Slot, zone_context
+from quiztonic.generation.runtime import GenerationContext
+from quiztonic.generation.schemas import CandidateQuestion
+from quiztonic.llm.prompts import render
+
+RELATED_PASSAGES_K = 3
+
+DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
+    "easy": "recall of one explicit fact stated in a single passage",
+    "medium": "comprehension or application (rephrasing, an example)",
+    "hard": (
+        "inference or synthesis across several passages, or a fine distinction between close "
+        "notions"
+    ),
+}
+
+
+def format_passage(document: Document, passage_id: str) -> str:
+    """Wrap a passage for a prompt: ``<passage id="p-0007" page="3">text</passage>``.
+
+    The ``page`` attribute is omitted when the passage has no page (text and Markdown).
+    """
+    passage = document.passage(passage_id)
+    page = f' page="{passage.page_start}"' if passage.page_start is not None else ""
+    return f'<passage id="{passage.id}"{page}>{document.passage_text(passage.id)}</passage>'
+
+
+def _format_failures(failures: Sequence[Failure]) -> str:
+    return "\n".join(f"- {failure.code}: {failure.detail}" for failure in failures)
+
+
+async def generate_candidate(
+    ctx: GenerationContext,
+    slot: Slot,
+    *,
+    previous: CandidateQuestion | None,
+    failures: Sequence[Failure],
+) -> CandidateQuestion:
+    """Ask the generation model for one candidate question for ``slot``.
+
+    Raises whatever the model raises (``ModelOutputError``, ``TimeoutError``, domain upstream
+    errors): the graph turns them into failed attempts.
+    """
+    zone = next(z for z in ctx.zones if z.id == slot.zone_id)
+    passages = zone_context(ctx.document, zone, ctx.rng)
+    related_ids: list[str] = []
+    if slot.difficulty == "hard":
+        hits = ctx.index.search(
+            ctx.index.centroid(zone.passage_ids),
+            k=RELATED_PASSAGES_K,
+            allowed=ctx.focus_ids,
+            exclude=set(zone.passage_ids),
+        )
+        related_ids = [passage_id for passage_id, _ in hits]
+    messages = render(
+        "generation",
+        language=ctx.language,
+        question_type=slot.type,
+        difficulty=slot.difficulty,
+        difficulty_definition=DIFFICULTY_DEFINITIONS[slot.difficulty],
+        passages="\n\n".join(format_passage(ctx.document, p.id) for p in passages),
+        related_passages="\n\n".join(format_passage(ctx.document, pid) for pid in related_ids),
+        previous_attempt=previous.model_dump_json(indent=2) if previous is not None else "",
+        failures=_format_failures(failures),
+    )
+    return await ctx.models.generation.ainvoke(
+        messages,
+        CandidateQuestion,
+        timeout_s=min(ctx.settings.llm_timeout_s, ctx.deadline.remaining()),
+        tags=["task:generation", f"slot:{slot.id}"],
+    )

@@ -10,11 +10,33 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
+from quiztonic.domain.options import QuestionType
+from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import T
 
 DIMENSIONS = 64
 _WORD = re.compile(r"\w+", re.UNICODE)
+_PASSAGE_BLOCK = re.compile(r'<passage id="([^"]+)"[^>]*>(.*?)</passage>', re.DOTALL)
+_FIRST_SENTENCE = re.compile(r".+?[.!?](?=\s|$)", re.DOTALL)
+_QUESTION_TYPE = re.compile(r"Question type: (single|multiple)")
+_SLOT_TAG = re.compile(r"slot:s-(\d+)")
+# Stems with (almost) disjoint vocabularies, so two variants never look like duplicates.
+_STEMS = (
+    "Quelle affirmation est exacte ?",
+    "Parmi ces propositions, laquelle reste vraie ?",
+    "Que peut-on soutenir avec certitude ici ?",
+    "Quel énoncé correspond aux faits décrits ?",
+    "Laquelle de ces phrases figure réellement dans le cours ?",
+    "Quelle proposition le cours confirme-t-il clairement ?",
+    "Selon vous, quelle idée mérite d'être retenue ?",
+    "Quelle option traduit fidèlement la réalité étudiée ?",
+)
+_DISTRACTORS = (
+    "Une hypothèse jamais vérifiée",
+    "Une rumeur sans fondement réel",
+    "Une légende populaire ancienne",
+)
 
 
 class FakeEmbeddings(Embeddings):
@@ -72,3 +94,52 @@ class ScriptedStructuredModel:
             raise outcome
         assert isinstance(outcome, schema)
         return outcome
+
+
+def prompt_passages(messages: Sequence[BaseMessage]) -> list[tuple[str, str]]:
+    """Return the ``(passage_id, text)`` of every ``<passage>`` block of the user message."""
+    return _PASSAGE_BLOCK.findall(str(messages[-1].content))
+
+
+def requested_type(messages: Sequence[BaseMessage]) -> QuestionType:
+    """Return the question type requested by a generation prompt."""
+    match = _QUESTION_TYPE.search(str(messages[0].content))
+    assert match is not None, "not a generation prompt"
+    return "multiple" if match.group(1) == "multiple" else "single"
+
+
+def slot_number(tags: Sequence[str]) -> int:
+    """Return ``n`` from the ``slot:s-0n`` tag of a model call."""
+    for tag in tags:
+        if match := _SLOT_TAG.fullmatch(tag):
+            return int(match.group(1))
+    raise AssertionError(f"no slot tag in {list(tags)}")
+
+
+def candidate_from_prompt(
+    messages: Sequence[BaseMessage], *, type: QuestionType, n_correct: int, variant: int = 0
+) -> CandidateQuestion:
+    """Build a valid candidate quoting the first sentence of the prompt's first passage.
+
+    Correct options are 5-word slices of that sentence; ``variant`` picks the stem, so two
+    variants on the same passage are not near-duplicates.
+    """
+    passage_id, text = prompt_passages(messages)[0]
+    body = " ".join(
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    )
+    match = _FIRST_SENTENCE.match(body)
+    quote = match.group(0) if match else body
+    words = quote.rstrip(".!?").split()
+    correct = [" ".join(words[k * 5 : (k + 1) * 5]) for k in range(n_correct)]
+    indices = list(range(n_correct))
+    return CandidateQuestion(
+        type=type,
+        stem=_STEMS[variant % len(_STEMS)],
+        options=correct + list(_DISTRACTORS[: 4 - n_correct]),
+        correct_indices=indices,
+        explanation=quote,
+        citations=[CandidateCitation(passage_id=passage_id, quote=quote, supports_options=indices)],
+    )

@@ -1,0 +1,581 @@
+import asyncio
+import re
+from collections import defaultdict
+from collections.abc import Callable, Sequence
+
+import pytest
+from langchain_core.messages import BaseMessage, HumanMessage
+from pydantic import BaseModel
+
+from quiztonic.domain.document import Document
+from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
+from quiztonic.domain.options import QuestionType
+from quiztonic.generation import graph as graph_module
+from quiztonic.generation.planner import build_zones
+from quiztonic.generation.schemas import (
+    CandidateQuestion,
+    CriterionVerdict,
+    OptionVerdict,
+    Verification,
+)
+from quiztonic.llm.port import ModelOutputError, T
+from tests.graph.conftest import FakeClock, GraphRunner, finish
+from tests.support.fakes import (
+    Script,
+    ScriptedStructuredModel,
+    candidate_from_prompt,
+    prompt_passages,
+    requested_type,
+    slot_number,
+)
+
+Outcome = BaseModel | Exception
+
+# --- scripted generators -------------------------------------------------------------------
+
+
+def valid(
+    messages: Sequence[BaseMessage], tags: Sequence[str], variant: int | None = None
+) -> CandidateQuestion:
+    question_type: QuestionType = requested_type(messages)
+    return candidate_from_prompt(
+        messages,
+        type=question_type,
+        n_correct=2 if question_type == "multiple" else 1,
+        variant=slot_number(tags) if variant is None else variant,
+    )
+
+
+def always_valid(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> Outcome:
+    return valid(messages, tags)
+
+
+def always_invalid_quote(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> Outcome:
+    candidate = valid(messages, tags)
+    citation = candidate.citations[0].model_copy(update={"quote": "Cette phrase n'existe pas."})
+    return candidate.model_copy(update={"citations": [citation]})
+
+
+def valid_except_in(passage_ids: set[str]) -> Script:
+    """Invalid quote whenever the prompt's first main passage is one of ``passage_ids``."""
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        if prompt_passages(messages)[0][0] in passage_ids:
+            return always_invalid_quote(schema, messages, tags)
+        return always_valid(schema, messages, tags)
+
+    return script
+
+
+def valid_only_for_slots(slot_ids: set[str]) -> Script:
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        if f"s-{slot_number(tags):02d}" in slot_ids:
+            return always_valid(schema, messages, tags)
+        return always_invalid_quote(schema, messages, tags)
+
+    return script
+
+
+def valid_but_clock_jumps(clock: FakeClock, seconds: float) -> Script:
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        clock.advance(seconds)
+        return always_valid(schema, messages, tags)
+
+    return script
+
+
+def raise_(exc: Exception) -> Script:
+    return lambda schema, messages, tags: exc
+
+
+def same_question_every_time() -> Script:
+    first: list[CandidateQuestion] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        if not first:
+            first.append(valid(messages, tags, variant=0))
+        return first[0]
+
+    return script
+
+
+def first_call_per_slot(first: Callable[[int], Outcome], then: Script) -> Script:
+    """Return ``first(slot_number)`` on a slot's first call, then defer to ``then``."""
+    seen: set[int] = set()
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        number = slot_number(tags)
+        if number not in seen:
+            seen.add(number)
+            return first(number)
+        return then(schema, messages, tags)
+
+    return script
+
+
+def recording(script: Script, into: dict[int, list[Sequence[BaseMessage]]]) -> Script:
+    def wrapper(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        into[slot_number(tags)].append(messages)
+        return script(schema, messages, tags)
+
+    return wrapper
+
+
+_PREVIOUS = "Previous attempt (empty on the first attempt):"
+_REASONS = "Reasons the previous attempt was rejected (empty on the first attempt):"
+
+
+def regeneration_input(messages: Sequence[BaseMessage]) -> str:
+    """Return the previous attempt and rejection reasons of a generation prompt, stripped."""
+    tail = str(messages[-1].content).split(_PREVIOUS)[1].split("Write the question now")[0]
+    previous, reasons = tail.split(_REASONS)
+    return (previous.strip() + "\n" + reasons.strip()).strip()
+
+
+# --- scripted verifiers --------------------------------------------------------------------
+
+_DECLARED_KEY = re.compile(r"Correct indices: \[([\d, ]*)\]")
+
+
+def declared_key(messages: Sequence[BaseMessage]) -> set[int]:
+    match = _DECLARED_KEY.search(str(messages[-1].content))
+    assert match is not None, "the verification prompt must state the declared key"
+    return {int(part) for part in match.group(1).split(",") if part.strip()}
+
+
+def verdict(messages: Sequence[BaseMessage], failing: Sequence[str] = ()) -> Verification:
+    key = declared_key(messages)
+
+    def criterion(name: str) -> CriterionVerdict:
+        return CriterionVerdict(passed=name not in failing, rationale=f"{name} rationale")
+
+    return Verification(
+        options=[
+            OptionVerdict(
+                index=i,
+                status="correct" if i in key else "incorrect",
+                evidence_passage_ids=[],
+                rationale="checked",
+            )
+            for i in range(4)
+        ],
+        faithfulness=criterion("faithfulness"),
+        distractors_plausible=criterion("distractors_plausible"),
+        difficulty_matches=criterion("difficulty_matches"),
+        self_contained=criterion("self_contained"),
+    )
+
+
+def always_pass(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> Outcome:
+    return verdict(messages)
+
+
+def always_fail(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> Outcome:
+    return verdict(messages, failing=("faithfulness",))
+
+
+def fail_first_time_per_slot() -> Script:
+    seen: set[int] = set()
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        number = slot_number(tags)
+        if number not in seen:
+            seen.add(number)
+            return verdict(messages, failing=("distractors_plausible",))
+        return verdict(messages)
+
+    return script
+
+
+# --- brief scenarios -----------------------------------------------------------------------
+
+
+async def test_all_accepted_first_try(run: GraphRunner) -> None:
+    r = await run(gen=always_valid, ver=always_pass, count=4)
+    assert r.report.delivered == 4 and r.report.attempts == 4 and r.report.regenerations == 0
+    assert all(q.citations for q in r.quiz.questions)
+    assert r.report.first_pass_rejections == 0 and r.report.replacements == 0
+    assert r.report.rejections == {} and r.report.partial_reason is None
+
+
+async def test_regeneration_after_failed_verification(run: GraphRunner) -> None:
+    r = await run(gen=always_valid, ver=fail_first_time_per_slot(), count=3)
+    assert r.report.delivered == 3 and r.report.regenerations == 3
+    assert r.report.rejections["distractors_plausible"] == 3
+    assert r.report.first_pass_rejections == 3 and r.report.attempts == 6
+
+
+async def test_definitive_failure_triggers_replacement_in_other_zone(
+    run: GraphRunner, document: Document
+) -> None:
+    zone_0 = set(build_zones(document.passages, 4)[0].passage_ids)
+    r = await run(gen=valid_except_in(zone_0), ver=always_pass, count=4, attempt_budget_factor=3.0)
+    assert r.report.replacements == 1 and r.report.delivered == 4
+    failed = next(res for res in run.results if res.status == "failed")
+    replacement = next(res for res in run.results if res.slot.replacement_of is not None)
+    assert failed.slot.id == "s-01" and failed.slot.zone_id == 0 and failed.attempts == 3
+    assert replacement.slot.id == "s-05" and replacement.slot.replacement_of == "s-01"
+    assert replacement.slot.zone_id != 0
+    assert (replacement.slot.difficulty, replacement.slot.type) == (
+        failed.slot.difficulty,
+        failed.slot.type,
+    )
+    assert r.report.first_pass_rejections == 1 and r.report.attempts == 7
+    assert r.report.rejections == {"citation_not_found": 3}
+
+
+async def test_replacements_of_one_wave_spread_over_zones(
+    run: GraphRunner, document: Document
+) -> None:
+    zones = build_zones(document.passages, 4)
+    failing = set(zones[0].passage_ids) | set(zones[1].passage_ids)
+    r = await run(gen=valid_except_in(failing), ver=always_pass, count=4, attempt_budget_factor=3.0)
+    assert r.report.delivered == 4 and r.report.replacements == 2
+    replaced = {res.slot.replacement_of: res.slot for res in run.results if res.slot.replacement_of}
+    assert set(replaced) == {"s-01", "s-02"}
+    assert {slot.zone_id for slot in replaced.values()} == {2, 3}
+
+
+async def test_never_valid_candidate_raises_no_valid_question(run: GraphRunner) -> None:
+    with pytest.raises(NoValidQuestion):
+        await run(gen=always_invalid_quote, ver=always_pass, count=4)
+    assert run.ctx is not None and run.ctx.budget.used == 8
+    verifier = run.ctx.models.verification
+    assert isinstance(verifier, ScriptedStructuredModel) and verifier.calls == []
+
+
+async def test_budget_exhausted_gives_partial_quiz(run: GraphRunner) -> None:
+    # budget = 2 x 4 = 8: s-01 and s-02 succeed at once, s-03 and s-04 use 3 attempts each.
+    r = await run(gen=valid_only_for_slots({"s-01", "s-02"}), ver=always_pass, count=4)
+    assert r.report.delivered == 2 and r.report.partial_reason == "budget_exhausted"
+    assert r.report.attempts == 8 and r.report.replacements == 0
+
+
+async def test_deadline_stops_new_attempts(run: GraphRunner, clock: FakeClock) -> None:
+    # One slot at a time: the first generation jumps past the deadline, so no other slot starts.
+    r = await run(
+        gen=valid_but_clock_jumps(clock, 200),
+        ver=always_pass,
+        count=4,
+        clock=clock,
+        max_concurrency=1,
+    )
+    assert r.report.partial_reason == "deadline_exceeded"
+    assert r.report.delivered == 1 and r.report.attempts == 1 and r.report.replacements == 0
+
+
+async def test_upstream_errors_map_to_503(run: GraphRunner) -> None:
+    with pytest.raises(UpstreamUnavailable):
+        await run(gen=raise_(UpstreamUnavailable("down")), ver=always_pass, count=2)
+    assert sum(res.upstream_errors for res in run.results) == 4
+
+
+async def test_no_valid_question_maps_to_422(run: GraphRunner) -> None:
+    with pytest.raises(NoValidQuestion):
+        await run(gen=always_valid, ver=always_fail, count=2)
+
+
+async def test_multiple_question_gets_suffix_and_order_follows_document(run: GraphRunner) -> None:
+    r = await run(gen=always_valid, ver=always_pass, count=3, types={"multiple": 3})
+    assert all(q.stem.endswith("(plusieurs réponses possibles)") for q in r.quiz.questions)
+    starts = [q.citations[0].char_start for q in r.quiz.questions]
+    assert starts == sorted(starts)
+    assert [q.id for q in r.quiz.questions] == ["q-01", "q-02", "q-03"]
+    assert all(q.type == "multiple" and len(q.correct_indices) == 2 for q in r.quiz.questions)
+
+
+async def test_short_document_many_questions_deduplicates(
+    run: GraphRunner, two_passage_doc: Document
+) -> None:
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    gen = recording(same_question_every_time(), prompts)
+    r = await run(doc=two_passage_doc, gen=gen, ver=always_pass, count=5)
+    assert r.report.delivered == 1 and r.report.rejections["duplicate"] >= 1
+    assert r.report.partial_reason == "budget_exhausted" and r.report.attempts == 10
+    retried = next(calls for calls in prompts.values() if len(calls) > 1)
+    assert "duplicate" in str(retried[1][-1].content)
+
+
+# --- report and assembly -------------------------------------------------------------------
+
+
+async def test_report_describes_a_full_quiz(run: GraphRunner, document: Document) -> None:
+    r = await run(gen=always_valid, ver=always_pass, count=4)
+    report = r.report
+    assert run.ctx is not None
+    assert report.requested == 4 and report.by_difficulty == run.ctx.options.difficulty_counts()
+    assert report.by_type == {"single": 4, "multiple": 0}
+    assert report.coverage == 1.0
+    assert report.models == {"generation": "test/generator", "verification": "test/verifier"}
+    assert report.seed == 7 and report.warnings == ["sample_warning"]
+    assert (report.request_id, report.trace_id, report.latency_ms) == (
+        "req-test",
+        "trace-test",
+        1234,
+    )
+    assert report.cost.complete and report.cost.total_usd == 0.0
+    assert r.quiz.language == "fr"
+    for question in r.quiz.questions:
+        citation = question.citations[0]
+        assert document.text[citation.char_start : citation.char_end] == citation.quote
+        assert question.correct_indices == [0] and not question.stem.endswith(")")
+
+
+async def test_english_quiz_gets_english_multiple_suffix(run: GraphRunner) -> None:
+    await run(gen=always_valid, ver=always_pass, count=2, types={"multiple": 2})
+    assert run.ctx is not None
+    run.ctx.language = "en"
+    r = finish(run.ctx, run.results)
+    assert all(q.stem.endswith(" (select all that apply)") for q in r.quiz.questions)
+    assert r.quiz.language == "en"
+
+
+async def test_complete_quiz_has_no_partial_reason_even_after_the_deadline(
+    run: GraphRunner, clock: FakeClock
+) -> None:
+    await run(gen=always_valid, ver=always_pass, count=2, clock=clock)
+    clock.advance(500)
+    assert run.ctx is not None
+    assert finish(run.ctx, run.results).report.partial_reason is None
+
+
+async def test_hard_timeout_assembles_from_collector(run: GraphRunner, clock: FakeClock) -> None:
+    await run(gen=valid_only_for_slots({"s-01"}), ver=always_pass, count=2, clock=clock)
+    clock.advance(500)
+    assert run.ctx is not None
+    r = finish(run.ctx, [])
+    assert r.report.delivered == 1 and r.report.partial_reason == "deadline_exceeded"
+    assert r.report.attempts == run.ctx.budget.used
+    assert r.report.regenerations == 0 and r.report.rejections == {}
+
+
+async def test_hard_timeout_without_any_question_is_no_valid_question(
+    run: GraphRunner, clock: FakeClock
+) -> None:
+    ctx = await run.context(gen=always_valid, ver=always_pass, count=2, clock=clock)
+    clock.advance(500)
+    with pytest.raises(NoValidQuestion):
+        finish(ctx, [])
+
+
+# --- slot pipeline details -----------------------------------------------------------------
+
+
+async def test_model_calls_carry_task_and_slot_tags(run: GraphRunner) -> None:
+    # The models are only reachable through runtime.context: these calls also prove that the
+    # context reaches the nodes of the solve_slot subgraph.
+    await run(gen=always_valid, ver=always_pass, count=2)
+    assert run.ctx is not None
+    generator, verifier = run.ctx.models.generation, run.ctx.models.verification
+    assert isinstance(generator, ScriptedStructuredModel)
+    assert isinstance(verifier, ScriptedStructuredModel)
+    assert sorted(generator.calls) == [
+        ("CandidateQuestion", ["task:generation", "slot:s-01"]),
+        ("CandidateQuestion", ["task:generation", "slot:s-02"]),
+    ]
+    assert sorted(verifier.calls) == [
+        ("Verification", ["task:verification", "slot:s-01"]),
+        ("Verification", ["task:verification", "slot:s-02"]),
+    ]
+
+
+async def test_regeneration_prompt_carries_previous_attempt_and_reasons(run: GraphRunner) -> None:
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(gen=recording(always_valid, prompts), ver=fail_first_time_per_slot(), count=2)
+    first, second = prompts[1]
+    assert regeneration_input(first) == ""
+    retry = regeneration_input(second)
+    assert valid(first, ["slot:s-01"]).stem in retry
+    assert "- distractors_plausible: distractors_plausible rationale" in retry
+
+
+async def test_hard_slot_gets_related_passages_from_other_zones(run: GraphRunner) -> None:
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(gen=recording(always_valid, prompts), ver=always_pass, count=4)
+    assert run.ctx is not None
+    zones = {zone.id: set(zone.passage_ids) for zone in run.ctx.zones}
+    assert any(result.slot.difficulty == "hard" for result in run.results)
+    for result in run.results:
+        messages = prompts[int(result.slot.id.removeprefix("s-"))][0]
+        user = str(messages[-1].content)
+        related = user.split("Related passages (context):")[1].split("Previous attempt")[0]
+        related_ids = {pid for pid, _ in prompt_passages([HumanMessage(related)])}
+        if result.slot.difficulty == "hard":
+            assert len(related_ids) == 3
+            assert not related_ids & zones[result.slot.zone_id]
+            assert related_ids <= run.ctx.focus_ids
+        else:
+            assert related_ids == set()
+
+
+async def test_slot_without_budget_makes_no_model_call(run: GraphRunner) -> None:
+    r = await run(gen=always_valid, ver=always_pass, count=4, attempt_budget_factor=0.5)
+    assert r.report.delivered == 2 and r.report.attempts == 2
+    assert r.report.partial_reason == "budget_exhausted"
+    assert run.ctx is not None
+    generator = run.ctx.models.generation
+    assert isinstance(generator, ScriptedStructuredModel) and len(generator.calls) == 2
+    assert sorted(res.attempts for res in run.results if res.status == "failed") == [0, 0]
+
+
+async def test_retry_needs_min_attempt_time(run: GraphRunner, clock: FakeClock) -> None:
+    def failing_late(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        clock.advance(110)  # deadline 120 s: 10 s left, below min_attempt_s = 15 s
+        return verdict(messages, failing=("self_contained",))
+
+    with pytest.raises(NoValidQuestion):
+        await run(gen=always_valid, ver=failing_late, count=1, clock=clock)
+    assert run.results[0].attempts == 1 and run.results[0].failures == ["self_contained"]
+
+
+async def test_generation_errors_are_recorded_and_retried(run: GraphRunner) -> None:
+    errors: dict[int, Exception] = {
+        1: TimeoutError(),
+        2: ModelOutputError("bad output"),
+        3: CreditLimitReached("Model x returned HTTP 402."),
+    }
+    gen = first_call_per_slot(lambda n: errors[n], always_valid)
+    r = await run(gen=gen, ver=always_pass, count=3)
+    assert r.report.delivered == 3 and r.report.attempts == 6 and r.report.regenerations == 3
+    assert r.report.rejections == {
+        "timeout": 1,
+        "generator_output_invalid": 1,
+        "upstream_error": 1,
+    }
+    upstream = {res.slot.id: res.upstream_errors for res in run.results}
+    assert upstream == {"s-01": 0, "s-02": 0, "s-03": 1}
+
+
+async def test_verification_errors_are_recorded_and_retried(run: GraphRunner) -> None:
+    errors: dict[int, Exception] = {
+        1: ModelOutputError("bad output"),
+        2: TimeoutError(),
+        3: UpstreamUnavailable("Model y returned HTTP 503."),
+    }
+    ver = first_call_per_slot(lambda n: errors[n], always_pass)
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    r = await run(gen=recording(always_valid, prompts), ver=ver, count=3)
+    assert r.report.delivered == 3 and r.report.attempts == 6
+    assert r.report.rejections == {
+        "verifier_output_invalid": 1,
+        "timeout": 1,
+        "upstream_error": 1,
+    }
+    # Nothing was judged: the regeneration starts afresh, without previous attempt or reasons.
+    assert regeneration_input(prompts[2][1]) == ""
+
+
+class SlowFirstCall:
+    """Async model double whose first call per slot outlives the node's run timeout."""
+
+    def __init__(self, model_id: str, script: Script, delay_s: float = 0.5) -> None:
+        self.model_id = model_id
+        self._script = script
+        self._delay_s = delay_s
+        self._seen: set[int] = set()
+
+    async def ainvoke(
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
+    ) -> T:
+        number = slot_number(tags)
+        if number not in self._seen:
+            self._seen.add(number)
+            await asyncio.sleep(self._delay_s)
+        outcome = self._script(schema, messages, tags)
+        assert isinstance(outcome, schema)
+        return outcome
+
+
+@pytest.mark.parametrize("slow_node", ["generate", "verify"])
+async def test_node_timeout_is_recorded_as_timeout_failure(
+    run: GraphRunner, monkeypatch: pytest.MonkeyPatch, slow_node: str
+) -> None:
+    monkeypatch.setattr(graph_module, "NODE_TIMEOUT_MARGIN_S", 0.0)
+    gen: Script | SlowFirstCall = always_valid
+    ver: Script | SlowFirstCall = always_pass
+    if slow_node == "generate":
+        gen = SlowFirstCall("test/generator", always_valid)
+    else:
+        ver = SlowFirstCall("test/verifier", always_pass)
+    r = await run(gen=gen, ver=ver, count=2, llm_timeout_s=0.05)
+    assert r.report.delivered == 2 and r.report.rejections == {"timeout": 2}
+    assert r.report.attempts == 4 and r.report.regenerations == 2
+
+
+async def test_citation_outside_focus_is_rejected(run: GraphRunner, document: Document) -> None:
+    outside = [HumanMessage(f'<passage id="p-0012">{document.passage_text("p-0012")}</passage>')]
+
+    def gen(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        return candidate_from_prompt(outside, type="single", n_correct=1)
+
+    with pytest.raises(NoValidQuestion):
+        await run(gen=gen, ver=always_pass, count=1, focus={"sections": ["La photosynthèse"]})
+    assert run.results[0].failures == ["citation_out_of_focus"] * 2  # budget: 2 x 1
+
+
+def english(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> Outcome:
+    return valid(messages, tags).model_copy(
+        update={
+            "stem": "Which of the following statements is true?",
+            "options": [
+                "Green plants turn sunlight into sugar",
+                "A rumor without any basis",
+                "An old popular legend",
+                "A hypothesis that was never checked",
+            ],
+        }
+    )
+
+
+async def test_wrong_language_is_rejected_when_checked(run: GraphRunner) -> None:
+    with pytest.raises(NoValidQuestion):
+        await run(gen=english, ver=always_pass, count=1)
+    assert run.results[0].failures == ["wrong_language"] * 2  # budget: 2 x 1
+
+
+async def test_language_is_not_checked_when_disabled(run: GraphRunner) -> None:
+    r = await run(gen=english, ver=always_pass, count=1, check_language=False)
+    assert r.report.delivered == 1
+
+
+@pytest.mark.parametrize("failing", ["generator", "verifier"])
+async def test_unexpected_errors_still_fail_the_run(run: GraphRunner, failing: str) -> None:
+    bug = raise_(RuntimeError("bug in a node"))
+    with pytest.raises(RuntimeError, match="bug in a node"):
+        if failing == "generator":
+            await run(gen=bug, ver=always_pass, count=1)
+        else:
+            await run(gen=always_valid, ver=bug, count=1)

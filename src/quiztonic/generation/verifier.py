@@ -1,7 +1,73 @@
-"""Verifier: pure aggregation of the LLM's verdicts into an accept/reject outcome."""
+"""Verifier: per-option evidence, the verification call and the aggregation of its verdicts."""
 
+import asyncio
+from collections.abc import Sequence
+
+from quiztonic.domain.document import Document
+from quiztonic.domain.quiz import Citation
 from quiztonic.generation.checks import Failure, FailureCode, Outcome
+from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, format_passage
+from quiztonic.generation.planner import Slot
+from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateQuestion, CriterionVerdict, Verification
+from quiztonic.llm.prompts import render
+from quiztonic.retrieval.index import PassageIndex
+
+EVIDENCE_K = 3
+
+
+def format_question(candidate: CandidateQuestion) -> str:
+    """Render a candidate for the verifier: type, stem, indexed options, declared key."""
+    lines = [f"Type: {candidate.type}", f"Stem: {candidate.stem}", "Options:"]
+    lines.extend(f"{index}) {option}" for index, option in enumerate(candidate.options))
+    lines.append(f"Correct indices: {list(candidate.correct_indices)}")
+    lines.append(f"Explanation: {candidate.explanation}")
+    return "\n".join(lines)
+
+
+async def gather_evidence(
+    index: PassageIndex,
+    document: Document,
+    stem: str,
+    options: Sequence[str],
+    k: int = EVIDENCE_K,
+) -> list[str]:
+    """Top-``k`` passages of the whole document for each "stem + option" query (§5.3).
+
+    Returns formatted passage blocks, deduplicated, in document order.
+    """
+    vectors = await asyncio.gather(*(index.embed(f"{stem} {option}") for option in options))
+    found = {passage_id for vector in vectors for passage_id, _ in index.search(vector, k)}
+    return [format_passage(document, p.id) for p in document.passages if p.id in found]
+
+
+async def verify_candidate(
+    ctx: GenerationContext,
+    candidate: CandidateQuestion,
+    citations: Sequence[Citation],
+    *,
+    slot: Slot,
+) -> Verification:
+    """Ask the verification model to judge every option and the four criteria.
+
+    Raises whatever the model raises; the graph turns it into a failed attempt.
+    """
+    cited_ids = list(dict.fromkeys(citation.passage_id for citation in citations))
+    evidence = await gather_evidence(ctx.index, ctx.document, candidate.stem, candidate.options)
+    messages = render(
+        "verification",
+        question=format_question(candidate),
+        cited_passages="\n\n".join(format_passage(ctx.document, pid) for pid in cited_ids),
+        evidence="\n\n".join(evidence),
+        difficulty=slot.difficulty,
+        difficulty_definition=DIFFICULTY_DEFINITIONS[slot.difficulty],
+    )
+    return await ctx.models.verification.ainvoke(
+        messages,
+        Verification,
+        timeout_s=min(ctx.settings.llm_timeout_s, ctx.deadline.remaining()),
+        tags=["task:verification", f"slot:{slot.id}"],
+    )
 
 
 def aggregate(candidate: CandidateQuestion, verification: Verification) -> Outcome:
