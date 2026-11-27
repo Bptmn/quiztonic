@@ -4,7 +4,7 @@ import pytest
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort
-from quiztonic.ingestion.sources import PdfSource, TextSource, ingest
+from quiztonic.ingestion.sources import TextSource, ingest
 
 PARAGRAPH = (
     "La photosynthèse est le processus par lequel les plantes vertes transforment la "
@@ -50,8 +50,3 @@ def test_ingest_plain_text_single_section():
     assert doc.source_type == "text"
     assert len(doc.sections) == 1
     assert doc.sections[0].start == 0 and doc.sections[0].end == len(doc.text)
-
-
-def test_ingest_pdf_not_implemented_yet():
-    with pytest.raises(NotImplementedError):
-        ingest(PdfSource(data=b"%PDF"), Limits())
