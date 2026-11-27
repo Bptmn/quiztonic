@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | 0.2 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec) |
+| **Version** | 0.3 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP, voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
-| **Référence** | [PRD.md](PRD.md) v0.3 |
+| **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
 | **Statut** | Document vivant, révisé avec le PRD |
 
@@ -66,6 +66,7 @@ quiztonic/
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)
 │   ├── service.py                # QuizService : point d'entrée public du cœur
+│   ├── wiring.py                 # câblage réel partagé par l'API (lifespan) et la CLI d'évaluation
 │   ├── domain/                   # modèles Pydantic purs, sans dépendance externe
 │   │   ├── document.py           # Document, Page, Section, Passage
 │   │   ├── options.py            # QuizOptions, distributions, focus
@@ -80,10 +81,10 @@ quiztonic/
 │   │   └── language.py           # détection FR/EN
 │   ├── retrieval/
 │   │   ├── embeddings.py         # OpenRouterEmbeddings (interface LangChain Embeddings)
-│   │   └── index.py              # PassageIndex au-dessus d'InMemoryVectorStore
+│   │   └── index.py              # PassageIndex : matrice numpy et similarité cosinus
 │   ├── llm/
 │   │   ├── port.py               # protocole StructuredModel
-│   │   ├── openrouter.py         # implémentation ChatOpenRouter
+│   │   ├── openrouter.py         # implémentation ChatOpenRouter, contrôle de fumée (smoke_model)
 │   │   ├── costs.py              # CostTracker (callback LangChain)
 │   │   ├── catalog.py            # validation des modèles au démarrage
 │   │   └── prompts/              # gabarits versionnés (.md)
@@ -98,6 +99,7 @@ quiztonic/
 │   │   └── assemble.py           # quiz et rapport finaux
 │   ├── api/
 │   │   ├── app.py                # fabrique FastAPI, lifespan
+│   │   ├── limits.py             # BodyLimitMiddleware (plafond de corps de requête)
 │   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready
 │   │   ├── schemas.py            # DTO d'API (distincts du domaine)
 │   │   ├── auth.py               # clés API hachées
@@ -224,7 +226,7 @@ L'alternative `OpenAIEmbeddings(base_url=…)` de langchain-openai a été écar
 
 ### 5.2 Index
 
-`PassageIndex` encapsule un `InMemoryVectorStore` de langchain-core (similarité cosinus) *(C-4)*. Il vit le temps d'une requête et n'est jamais sérialisé (D2). Il est transmis au graphe par le **contexte d'exécution** LangGraph, pas par l'état. Coût d'indexation d'un document de 30 pages : environ 20 000 tokens, soit environ 0,0004 $ avec `openai/text-embedding-3-small`.
+`PassageIndex` garde sa propre matrice numpy des vecteurs de passages et calcule la similarité cosinus lui-même *(C-4, révisé en v0.3)* : les vecteurs sont nécessaires au centroïde de zone et à la déduplication, et `InMemoryVectorStore` aurait obligé à ré-embarquer le texte ou à lire son attribut privé `store`. Il vit le temps d'une requête et n'est jamais sérialisé (D2). Il est transmis au graphe par le **contexte d'exécution** LangGraph, pas par l'état. Coût d'indexation d'un document de 30 pages : environ 20 000 tokens, soit environ 0,0004 $ avec `openai/text-embedding-3-small`.
 
 ### 5.3 Trois usages de la recherche (D3)
 
@@ -297,15 +299,15 @@ Le `CostTracker` et les métadonnées de trace sont passés dans la configuratio
 
 ### 7.3 Objets de contrôle (`generation/runtime.py`)
 
-- **`AttemptBudget`** : budget global de tentatives de génération (défaut 2 × N, F-16). `try_acquire()` est appelé avant chaque génération. Asyncio étant mono-thread et l'appel ne contenant pas d'`await`, l'opération est atomique sans verrou. Les vagues parallèles respectent donc strictement le budget.
+- **`AttemptBudget`** : budget global de tentatives de génération (défaut 2 × N, F-16). `try_acquire()` est appelé avant chaque génération. Le test et l'incrément sont protégés par un `threading.Lock` : les routeurs du graphe sont des fonctions `async` (exécutées sur la boucle d'événements), mais un routeur synchrone tournerait dans le pool de threads de LangGraph et rendrait « tester puis incrémenter » non atomique. Les vagues parallèles respectent ainsi strictement le budget.
 - **`Deadline`** : instant limite monotone. `remaining()` sert à décider de lancer une tentative (il faut au moins 15 s restantes *(choix par défaut)*) et à borner le timeout de chaque appel de modèle.
 - **`ResultCollector`** : enregistre chaque question **au moment où elle est acceptée**, et porte la détection de doublons (verrou asyncio, car elle fait un `await` d'embedding). Si l'échéance est franchie brutalement, le quiz partiel est assemblé depuis le collecteur, et aucune question validée n'est perdue.
 
 ### 7.4 Échéance à trois niveaux (F-16, N-8)
 
 1. **Coopératif** : un slot ne commence pas de tentative quand le temps restant est insuffisant ; `replan` ne lance pas de vague après l'échéance.
-2. **Par nœud** : `timeout=TimeoutPolicy(run_timeout=…)` sur les nœuds qui appellent un modèle (LangGraph ≥ 1.2). Un `NodeTimeoutError` compte comme une tentative échouée.
-3. **Filet de sécurité** : `QuizService` enveloppe l'exécution dans `asyncio.timeout(échéance + 5 s)`. Si ce filet se déclenche, le quiz est assemblé depuis le collecteur avec le motif `deadline_exceeded`.
+2. **Par nœud** : `timeout=TimeoutPolicy(run_timeout=…)` sur les nœuds qui appellent un modèle (LangGraph ≥ 1.2), avec `llm_timeout_s + 15 s` comme filet au-dessus du délai propre à l'adaptateur. `build_graph(settings)` reçoit donc les réglages, car ces délais sont fixés à `add_node`. Un `NodeTimeoutError` est intercepté par un `error_handler` déclaré dans `add_node(error_handler=…)` : il compte comme une tentative échouée, et comme une erreur fournisseur pour le choix 422/503 (Q-5).
+3. **Filet de sécurité** : `QuizService` enveloppe l'exécution dans `asyncio.timeout(remaining + 5 s)`, soit l'échéance absolue plus 5 s. Si ce filet se déclenche, le quiz est assemblé depuis le collecteur avec le motif `deadline_exceeded`.
 
 ### 7.5 Concurrence et reprises
 
@@ -400,7 +402,9 @@ Au moment de l'acceptation, le collecteur compare l'embedding de « énoncé + b
 
 - Les questions acceptées sont triées dans l'ordre du document (position de leur première citation) et numérotées `q-01`, `q-02`…
 - **Mention de réponses multiples (F-37)** : pour une question `multiple`, l'assemblage ajoute à l'énoncé une mention normalisée dans la langue du quiz (« (plusieurs réponses possibles) » / « (select all that apply) »). Le générateur a pour consigne de ne pas l'écrire lui-même. C'est déterministe, homogène d'une question à l'autre, et cela n'occupe pas le vérifieur *(C-11)*.
-- La couverture du rapport est calculée selon la définition du PRD (§10.1), avec N = questions livrées.
+- La couverture du rapport est calculée selon la définition du PRD (§10.1), avec N = questions livrées et les décalages de **toutes** les citations de chaque question (v0.3 ; la première version ne regardait que la première citation). L'ordre des questions suit toujours leur première citation.
+- Le rapport renseigne `first_pass_rejections` (créneaux initiaux dont la première tentative a échoué), `models.embeddings` et `partial_reason`. Ordre de décision de `partial_reason` : limite de crédit atteinte → `credit_limit_reached` ; sinon échéance expirée, ou temps restant inférieur à `min_attempt_s` → `deadline_exceeded` ; sinon `budget_exhausted`. Il n'est posé que si `delivered < requested`.
+- Limite de crédit : `CreditLimitReached` n'est pas rejouable. Le créneau s'arrête aussitôt et le run entier cesse de lancer des tentatives. Zéro question livrée → 503 `credit_limit_reached` (avant la règle de majorité fournisseur) ; sinon quiz partiel avec l'avertissement `credit_limit_reached`.
 
 ---
 
@@ -417,6 +421,8 @@ class StructuredModel(Protocol):
 - **Implémentation** : `ChatOpenRouter(model=…, temperature=…, max_retries=2, openrouter_provider={...})` puis `.with_structured_output(schema, method="json_schema", include_raw=True)`. `include_raw` distingue une erreur de parsing (lève `ModelOutputError`, comptée comme tentative échouée) d'une erreur réseau.
 - **Tests** : `ScriptedStructuredModel` renvoie des objets prédéfinis par tâche. Les tests du graphe n'appellent donc jamais de vrai modèle (N-22) *(C-6)*.
 - Chaque appel porte les tags LangChain `task:<nom>` et `slot:<id>`, que lisent le `CostTracker` et LangSmith.
+- L'adaptateur accepte un paramètre optionnel `callbacks` (hors protocole `StructuredModel`), que `smoke_model` et le juge d'évaluation utilisent pour attacher un `CostTracker`. `smoke_model` est le contrôle de fumée d'un modèle : un appel réel en sortie structurée, dont la réponse doit être analysable.
+- Un délai dépassé dans l'adaptateur remonte comme `TimeoutError` (et non `UpstreamUnavailable`), pour que le graphe le distingue d'une erreur fournisseur dans le rapport, tout en le comptant comme un échec fournisseur pour Q-5.
 
 ### 10.2 Routage par tâche (F-25)
 
@@ -486,6 +492,10 @@ Un aller-retour génération plus vérification prend 10 à 20 s sur un modèle 
 
 Deux endpoints plutôt qu'un seul multipart polyvalent : le JSON reste naturel pour le texte et les URL, l'upload binaire évite l'encodage base64 (+33 %), et les deux renvoient exactement le même schéma *(C-9)*. En P1, les flashcards suivront le même modèle (`/v1/flashcards`, `/v1/flashcards/from-file`).
 
+`create_app(settings=None, *, service=None, catalog=None)` permet d'injecter un service et un moniteur de catalogue de test. Le câblage réel (clients httpx, catalogue, modèles, embeddings) vit dans `wiring.py` et est partagé avec la CLI d'évaluation.
+
+`BodyLimitMiddleware` borne le corps de requête en enveloppant `receive`, donc aussi pour les corps en transfert fractionné (sans `Content-Length`) : 413 `payload_too_large` au-delà de `max_file_mb` + 1 Mio (enveloppe multipart) pour l'upload, et de `max_chars` × 6 + 64 Kio pour le JSON.
+
 Les handlers sont `async` et l'exécution est synchrone pour le client (D1). Uvicorn tourne avec un seul processus : les compteurs de limitation (P1) sont en mémoire, et la concurrence vient d'asyncio.
 
 ### 12.2 Requête
@@ -532,7 +542,7 @@ Les distributions acceptent des nombres (somme = `count`) ou des proportions (so
     "requested": 10, "delivered": 10,
     "by_type": { "single": 7, "multiple": 3 },
     "by_difficulty": { "easy": 3, "medium": 5, "hard": 2 },
-    "attempts": 13, "regenerations": 3, "replacements": 0,
+    "attempts": 13, "regenerations": 3, "replacements": 0, "first_pass_rejections": 3,
     "rejections": { "citation_not_found": 1, "key_exact": 2 },
     "coverage": 0.9,
     "cost": { "total_usd": 0.0214, "complete": true,
@@ -594,7 +604,7 @@ Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` s
 
 ## 14. Observabilité
 
-- **Trace** : le run racine est une méthode de `QuizService` décorée `@traceable(name="quiz_generation")`, appelée avec `langsmith_extra={"run_id": trace_id}`. Le `trace_id` est un UUID v7 (`uuid.uuid7()`, natif en Python 3.14, recommandé par LangSmith) généré par l'API : on peut le renvoyer à l'intégrateur sans attendre LangSmith. Le graphe LangGraph s'exécute comme enfant de ce run, et le coût réel est ajouté aux métadonnées du run racine via `get_current_run_tree()` en fin de génération. Métadonnées (N-18) : `request_id`, `api_key_id`, `document_fingerprint`, options, modèles, `seed`, version de l'application, version des prompts (empreinte du fichier de gabarit).
+- **Trace** : le run racine est une méthode de `QuizService` décorée `@traceable(name="quiz_generation")`, appelée avec `langsmith_extra={"run_id": trace_id}`. Le `trace_id` est un UUID v7 (`uuid.uuid7()`, natif en Python 3.14, recommandé par LangSmith) généré par l'API : on peut le renvoyer à l'intégrateur sans attendre LangSmith. Le graphe LangGraph s'exécute comme enfant de ce run, et le coût réel est ajouté aux métadonnées du run racine via `get_current_run_tree()` en fin de génération. Métadonnées (N-18) : `request_id`, `api_key_id`, `document_fingerprint`, options, modèles, `seed`, version de l'application, version des prompts (empreinte du fichier de gabarit) et version de la rubrique de difficulté (`rubric_version()`, partagée par les prompts du générateur, du vérifieur et du juge).
 - **Structure** visible dans LangSmith : ingestion et indexation (fonctions `@traceable`), puis `plan`, et un sous-arbre par slot (`generate` → `precheck` → `verify`…) avec les appels de modèles.
 - **Logs** : structlog en JSON sur stdout, avec `request_id` et `trace_id` liés par `contextvars`. Un événement par requête (statut, latence, coût, livrées/demandées). Jamais de contenu de document ni de clé (testé, N-19).
 - **Masquage (F-31, P1)** : options de masquage des entrées et sorties du SDK LangSmith, activées par configuration.
@@ -603,10 +613,11 @@ Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` s
 
 ## 15. Évaluation du MVP (N-27) et préparation de l'itération 1
 
-- **Jeu `mini`** : 4 documents libres de droits (2 FR, 2 EN ; texte, Markdown, PDF), décrits dans un `manifest.yaml` (chemin, licence, langue, options de quiz).
+- **Jeu `mini`** : 4 documents originaux écrits pour le projet (CC0 ; 2 FR, 2 EN ; texte, Markdown, 2 PDF générés avec reportlab), décrits dans un `manifest.yaml` (chemin, licence, langue, options de quiz). Le corpus réel sous licence est celui de l'itération 1 (N-1).
 - **Exécution** : `quiztonic eval --suite mini` appelle directement `QuizService` (sans HTTP). Pour chaque document, le runner calcule :
   - les **métriques déterministes**, à partir des mêmes structures que le rapport : citations valides, Couverture@N, taux de livraison, rejet au premier passage, coût, latence ;
   - les **scores du juge** (`judge`, non calibré au MVP), critère par critère, sur chaque question livrée.
+- **Juge non calibré** : tant qu'aucune annotation humaine ne l'a validé (N-2), les rapports portent un bandeau « juge non calibré » et ses taux ne sont pas un critère de sortie. `--no-judge` supprime l'appel au juge (réglages moins chers) ; les rapports correspondants sont suffixés `_nojudge` pour ne jamais écraser une mesure jugée. Le hash de configuration inclut les versions de prompts et de la rubrique.
 - **Sorties** : `evals/results/<date>_<config>.json` et `.md`, versionnés. Si `LANGSMITH_API_KEY` est défini, les résultats sont aussi envoyés comme **expérience LangSmith** via `aevaluate`, pour comparer les configurations dans l'interface.
 - Le **benchmark** (F-38) réutilisera le même runner, en faisant varier un seul modèle à la fois.
 
@@ -647,7 +658,7 @@ docker compose up
 
 | Paquet | Version | Licence | Rôle |
 |---|---|---|---|
-| langchain-core | 1.8.5 | MIT | messages, callbacks, InMemoryVectorStore |
+| langchain-core | 1.8.5 | MIT | messages, callbacks |
 | langgraph | 1.2.24 | MIT | orchestration |
 | langchain-openrouter | 0.3.0 (mineure épinglée) | MIT | modèles de chat |
 | langchain-text-splitters | 1.2.0 | MIT | découpage |
@@ -705,11 +716,12 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 
 | Risque | Impact | Vérification prévue |
 |---|---|---|
-| Sortie structurée stricte inégale selon les modèles OpenRouter | tentatives perdues, benchmark faussé | test d'intégration manuel par modèle candidat dès l'étape 6 ; repli sur `function_calling` si nécessaire, signalé dans le catalogue |
-| Absence de `usage.cost` dans les réponses d'embeddings | coût incomplet | vérifié à l'étape 4 ; repli sur l'estimation marquée (§5.1) |
-| Extraits cités légèrement reformulés par le générateur | rejets `citation_not_found` en série | mesuré dès les premiers essais ; consigne renforcée, au besoin tolérance contrôlée (distance d'édition minime) consignée dans le PRD |
-| Latence des vagues de remplacement | p95 au-dessus de 90 s | mesurée par l'évaluation minimale ; levier C-8 |
+| Sortie structurée stricte inégale selon les modèles OpenRouter | tentatives perdues, benchmark faussé | test d'intégration manuel par modèle candidat dès l'étape 6 ; repli sur `function_calling` si nécessaire, signalé dans le catalogue. **Constat (tâche 9) : `json_schema` strict accepté par les trois modèles du MVP, aucun repli nécessaire** |
+| Absence de `usage.cost` dans les réponses d'embeddings | coût incomplet | vérifié à l'étape 4 ; repli sur l'estimation marquée (§5.1). **Constat : coût d'embeddings négligeable (0,0005 $ pour les 4 quiz de la suite `mini`)** |
+| Extraits cités légèrement reformulés par le générateur | rejets `citation_not_found` en série | mesuré dès les premiers essais ; consigne renforcée, au besoin tolérance contrôlée (distance d'édition minime) consignée dans le PRD. **Constat : `citation_not_found` rare (1 rejet sur 72 tentatives dans la référence, 0 dans la mesure finale), aucune tolérance nécessaire** |
+| Latence des vagues de remplacement | p95 au-dessus de 90 s | mesurée par l'évaluation minimale ; levier C-8. **Constat : p95 de 84 à 114 s selon la configuration (114 s en référence, 109 s puis 84 s en réglage) ; environ 15 s par tentative, et un document dépasse 90 s dès qu'un créneau échoue plusieurs fois puis son remplaçant aussi. La cible n'est pas tenue de façon fiable ; levier C-8 à envisager en itération 1** |
 | Texte PDF mal ordonné (colonnes, en-têtes) | passages incohérents | fixtures multi-colonnes ; amélioration de normalisation en itération 1 |
+| Rejets de difficulté et de distracteurs dominants | livraison basse, coût et latence en hausse | **Constat (tâche 12b) : rejet au premier passage de 47,5 % (cible de réglage 35 %, manquée). Motifs dominants : `difficulty_matches` (14) puis `distractors_plausible` (11). Cause principale : les définitions « facile » et « moyen » du PRD se chevauchent (PRD Q-13) ; le vérifieur qui voit toute la rubrique classe au lieu de vérifier (C-12). Juge non calibré, écart non expliqué sur les distracteurs (80,6 %)** |
 | Paquet `langchain-openrouter` en 0.x | changements cassants | version mineure épinglée, tests d'intégration au moment des mises à jour |
 
 ---
@@ -721,7 +733,7 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | C-1 | pypdfium2 pour les PDF | PyMuPDF (AGPL), pdfplumber (lent), Docling (lourd) | Licence permissive, rapide, rendu d'image pour l'OCR |
 | C-2 | py3langid (modèle complet, FR/EN retenus, le reste « autre ») | lingua (170 Mo), fast-langdetect (téléchargement à l'exécution) | Léger, hors ligne, suffisant pour deux langues |
 | C-3 | Adaptateur d'embeddings maison | `OpenAIEmbeddings(base_url=…)` | Remonte usage et coût ; aucun tokenizer OpenAI imposé |
-| C-4 | `InMemoryVectorStore` de langchain-core, porté par le contexte LangGraph | FAISS, vector store persistant | Cohérent avec D2 ; volumes faibles (≤ ~250 passages) |
+| C-4 | Matrice numpy et similarité cosinus dans `PassageIndex`, portée par le contexte LangGraph *(révisé en v0.3)* | `InMemoryVectorStore` de langchain-core, FAISS, vector store persistant | Cohérent avec D2 ; volumes faibles (≤ ~250 passages) ; les vecteurs servent au centroïde et aux doublons |
 | C-5 | Plan de couverture déterministe par zones égales | Plan par LLM (extraction de concepts) | Couverture garantie, coût nul, aligné sur la métrique ; la saillance reste une piste mesurable |
 | C-6 | Port `StructuredModel` entre le graphe et LangChain | Faux modèles de chat LangChain | Tests du graphe simples et déterministes, y compris pour la sortie structurée |
 | C-7 | Coût réel dans le rapport et les métadonnées du run racine | Tables de prix LangSmith | Source de vérité unique (OpenRouter), sans table à maintenir |
@@ -729,3 +741,17 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | C-9 | Deux endpoints, JSON et multipart | Un endpoint multipart unique ; base64 dans du JSON | Contrat naturel pour chaque type de source, pas de surcoût base64 |
 | C-10 | Le LLM rend des verdicts atomiques, le code agrège | Verdict global demandé au modèle | Moins d'incohérences, critères auditables, métriques calculables |
 | C-11 | Mention « plusieurs réponses » ajoutée par l'assemblage | Mention écrite par le générateur et contrôlée | Déterministe et homogène ; un critère de moins à vérifier |
+| C-12 | Rubrique de difficulté partagée (`DIFFICULTY_DEFINITIONS`) : le générateur voit les trois niveaux, le vérifieur et le juge seulement la définition du niveau visé | Rubrique complète partout | Montrer toute la rubrique au vérifieur le fait classer les questions moyennes comme « faciles » (tâche 12b) |
+| C-13 | Limite de crédit non rejouable et arrêt du run entier ; `partial_reason` gagne `credit_limit_reached` | Rejouer comme une erreur fournisseur | Rejouer une clé épuisée gaspille l'échéance et masque la cause (F-16) |
+| C-14 | Routeurs du graphe `async` et budget protégé par `threading.Lock`  | Verrou asyncio, routeurs synchrones | Un routeur synchrone tourne dans le pool de threads de LangGraph : test-puis-incrément non atomique sans verrou |
+| C-15 | Un dépassement de délai d'appel de modèle compte comme échec fournisseur pour le choix 422/503 | Compter comme rejet de contenu | Un fournisseur qui ne répond plus est une panne, pas un mauvais document |
+| C-16 | Câblage réel partagé dans `wiring.py` (API et CLI d'évaluation) | Câblage dupliqué dans la CLI | Mesurer exactement ce que sert l'API |
+
+---
+
+## Historique des versions
+
+| Version | Date | Changements |
+|---|---|---|
+| 0.2 | 2026-11-27 | Détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec. |
+| 0.3 | 2026-11-27 | Retour de l'implémentation du MVP : C-4 révisé (matrice numpy, §5.2) ; §7.3 (routeurs `async` et `threading.Lock`) ; §7.4 (`NodeTimeoutError` par `add_node(error_handler=…)`, filet `remaining + 5 s`) ; §9.5 (couverture sur toutes les citations, ordre de `partial_reason`, limite de crédit) ; §10.1 (`callbacks`, `smoke_model`) ; §12 (`create_app(settings, *, service, catalog)`, `BodyLimitMiddleware`, `wiring.py`) ; §14 (version de la rubrique dans la trace) ; §15 (`--no-judge`, `_nojudge`, juge non calibré, corpus `mini` original) ; §21 (constats des essais réels) ; décisions C-12 à C-16. |

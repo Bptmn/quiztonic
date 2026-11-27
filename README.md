@@ -64,6 +64,40 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
 
 La génération est synchrone : une requête peut durer plusieurs dizaines de secondes (échéance serveur : 120 s par défaut).
 
+## État du MVP
+
+Critères de sortie du MVP ([PRD](PRD.md) §10.2), vérifiés le 2026-11-27 sur la branche `feat/mvp` :
+
+| Critère | État | Preuve |
+|---|---|---|
+| Quiz vérifié depuis un texte et depuis un PDF, dans Docker, avec `single` et `multiple` | ✅ | Image Docker lancée par `docker compose`. Markdown (`plate_tectonics.md`) : 200, 6/6 questions (3 `single`, 3 `multiple`), 65 s, 0,016 $ ; PDF (`photosynthese.pdf`) : 200, 5/5 (3 `single`, 2 `multiple`), 106 s, 0,017 $. Coût complet et citations présentes dans les deux cas. |
+| 100 % de citations valides, aucune erreur 500 sur l'évaluation minimale | ✅ | Citations valides à 100 % et aucune erreur sur les 4 documents (`evals/results/2026-11-27_6e97ef0b.md`). |
+| Coût réel et latence dans chaque rapport | ✅ | `report.cost` (total, par tâche, `complete`) et `report.latency_ms` dans chaque réponse et dans chaque rapport d'évaluation. |
+| Une trace LangSmith par génération | ⏳ | Le traçage est branché (`trace_id` renvoyé, run racine `quiz_generation`), mais la clé LangSmith du `.env` local a été refusée (HTTP 401) lors du contrôle : aucune trace n'a pu être consultée. À refaire avec une clé valide. |
+| CI verte (lint, typage, tests, build Docker, scan de secrets) | ⏳ | Équivalent local : `ruff check`, `ruff format --check`, `mypy --strict`, 305 tests et `docker build` passent. CI sur GitHub : en attente du premier push. |
+| Mesure de référence versionnée | ✅ | `evals/results/2026-11-27_30d59308.{json,md}` (référence) et `2026-11-27_6e97ef0b.{json,md}` (configuration finale). |
+
+### Premières mesures (suite `mini`)
+
+Suite `mini` : 4 documents originaux (2 FR, 2 EN ; texte, Markdown, 2 PDF), 36 questions demandées, une seule exécution par configuration (à cette taille, 2 à 3 questions d'écart sont du bruit).
+Modèles : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-6-luna`, juge `google/gemini-4-hydrogen`.
+
+| Métrique | Référence `30d59308` | Finale `6e97ef0b` | Cible de réglage |
+|---|---|---|---|
+| Taux de livraison | 72,2 % (26/36) | **100 %** (36/36) | ≥ 90 % : atteinte |
+| Rejet au premier passage | 56,2 % | 47,5 % | ≤ 35 % : **manquée** |
+| Citations valides | 100 % | 100 % | 100 % : atteinte |
+| Couverture@N (**borne basse** : calculée avec la première citation de chaque question, corrigée depuis) | 84,3 % | 72,5 % | — |
+| Juge (non calibré) : fidélité / clé exacte | 100 % / 100 % | 100 % / 100 % | ≥ 95 % : atteinte |
+| Juge (non calibré) : distracteurs plausibles | 84,6 % | 80,6 % | ≥ 85 % : **manquée** |
+| Juge (non calibré) : justesse de difficulté | 88,5 % | 88,9 % | ≥ 75 % : atteinte |
+| Latence p50 / p95 | 94 s / 114 s | 45 s / 84 s | p95 ≤ 90 s : atteinte sur cette mesure, pas de façon fiable |
+| Coût par quiz (génération) | ≈ 0,028 $ | ≈ 0,025 $ | ≤ 0,10 $ : atteinte |
+
+Les scores du juge sont **indicatifs** : aucune annotation humaine ne l'a encore calibré, et il ne constitue pas un critère de sortie.
+Les deux cibles manquées (rejet au premier passage, plausibilité des distracteurs) sont documentées avec leurs causes probables et les leviers de l'itération 1 dans [`evals/results/TUNING.md`](evals/results/TUNING.md).
+La couverture des résultats versionnés est une borne basse : le calcul initial ne regardait que la première citation de chaque question, alors que le PRD compte toutes les citations. Il est corrigé dans le code, sans réexécution payante des mesures.
+
 ## Où vont vos données
 
 QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le contenu du document transite néanmoins par des tiers :

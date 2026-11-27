@@ -41,7 +41,9 @@ Script jetable sur `plate-tectonics` et `photosynthese` (36 vérifications enreg
 | Juge : distracteurs plausibles / difficulté | 84,6 % / 88,5 % | 80,6 % / 88,9 % | ≥ 85 % / ≥ 75 % | non / oui |
 | Citations valides | 100 % | 100 % | 100 % | oui |
 | Coût par quiz (génération) | ≈ 0,028 $ | ≈ 0,025 $ | ≤ 0,10 $ | oui |
-| Couverture (suivie, sans cible ici) | 84,3 % | 72,5 % | — | — |
+| Couverture (suivie, sans cible ici) | 84,3 % | 72,5 % (borne basse, voir ci-dessous) | — | — |
+
+**Couverture : borne basse.** Les résultats versionnés (`30d59308`, `6e97ef0b`) ont été calculés avec la première citation de chaque question seulement. Le PRD (§10.1) compte les zones contenant au moins un passage cité, quelle que soit la citation : le calcul a été corrigé après coup (commit `fix(generation): compute Coverage@N from every citation of each question`). Les 72,5 % et 84,3 % publiés sont donc des bornes basses. Les questions difficiles citent souvent d'abord un passage voisin, ce qui explique en partie la baisse apparente entre la référence et la configuration finale. Aucune réexécution payante n'a été faite pour recalculer ces valeurs.
 
 Le PRD (§10.1) ne fixe aucune cible au rejet au premier passage : c'est un indicateur suivi, et un taux proche de 0 % suggérerait un vérifieur trop laxiste. La cible de 35 % vient de la tâche 12b.
 
