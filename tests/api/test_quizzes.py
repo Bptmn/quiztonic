@@ -1,0 +1,169 @@
+import json
+from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import Any
+
+import httpx
+from langchain_core.messages import BaseMessage
+from pydantic import BaseModel
+
+from quiztonic.config import Settings
+from quiztonic.domain.errors import CreditLimitReached
+from quiztonic.observability.logging import configure_logging
+from tests.api.conftest import API_KEY, AUTH
+from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.service import build_service
+
+MD = markdown_course(SECTIONS)
+PDF = Path(__file__).parents[1] / "fixtures" / "pdf" / "text_3_pages.pdf"
+
+
+def _markdown_body(count: int = 3, text: str = MD) -> dict[str, Any]:
+    return {"source": {"type": "markdown", "text": text}, "options": {"count": count}}
+
+
+async def test_quiz_from_markdown_returns_quiz_and_report(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post("/v1/quizzes", json=_markdown_body(), headers=AUTH)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["report"]["delivered"] == 3
+    assert r.headers["x-trace-id"] == body["report"]["trace_id"]
+    assert body["report"]["request_id"] == r.headers["x-request-id"]
+    assert set(body["report"]["cost"]["by_task"]) >= {"generation", "verification", "embeddings"}
+    assert body["report"]["cost"]["total_usd"] > 0 and body["report"]["cost"]["complete"]
+    assert body["report"]["seed"] >= 0  # drawn when the request gives none
+
+
+async def test_quiz_from_plain_text(api_client: httpx.AsyncClient) -> None:
+    body = _markdown_body(count=1)
+    body["source"]["type"] = "text"
+    r = await api_client.post("/v1/quizzes", json=body, headers=AUTH)
+    assert r.status_code == 200
+
+
+async def test_quiz_from_pdf(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", PDF.read_bytes(), "application/pdf")},
+        data={"options": json.dumps({"count": 2, "seed": 5})},
+        headers=AUTH,
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["report"]["delivered"] == 2 and body["report"]["seed"] == 5
+    assert all(c["page"] is not None for q in body["quiz"]["questions"] for c in q["citations"])
+
+
+async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", b"PK\x03\x04" + b"0" * 64, "application/pdf")},
+        headers=AUTH,
+    )
+    assert r.status_code == 415 and r.json()["code"] == "unsupported_media_type"
+
+
+async def test_invalid_options_json_is_422(api_client: httpx.AsyncClient) -> None:
+    leaked = "SECRET-OPTIONS-TEXT"
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", PDF.read_bytes(), "application/pdf")},
+        data={"options": "{count: 3 " + leaked},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+    assert leaked not in r.text
+
+
+async def test_inconsistent_distribution_is_422(api_client: httpx.AsyncClient) -> None:
+    body = _markdown_body(count=10)
+    body["options"]["difficulty"] = {"easy": 3, "hard": 3}
+    r = await api_client.post("/v1/quizzes", json=body, headers=AUTH)
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", PDF.read_bytes(), "application/pdf")},
+        data={"options": json.dumps(body["options"])},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+
+
+async def test_requires_auth(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post("/v1/quizzes", json=_markdown_body())
+    assert r.status_code == 401 and r.json()["code"] == "unauthorized"
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", PDF.read_bytes(), "application/pdf")},
+        headers={"Authorization": "Bearer wrong"},
+    )
+    assert r.status_code == 401
+
+
+async def test_upload_too_large_is_413_from_content_length(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    settings = api_settings.model_copy(
+        update={"limits": api_settings.limits.model_copy(update={"max_file_mb": 1})}
+    )
+    async with make_client(settings, build_service(settings)) as client:
+        r = await client.post(
+            "/v1/quizzes/from-file",
+            files={"file": ("big.pdf", b"%PDF-" + b"0" * (2 * 1024 * 1024), "application/pdf")},
+            headers=AUTH,
+        )
+    assert r.status_code == 413 and r.json()["code"] == "payload_too_large"
+    assert r.headers["content-type"].startswith("application/problem+json")
+
+
+async def test_upload_slightly_over_limit_is_413_from_bounded_read(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    # Within the envelope allowance of the Content-Length check: the chunked read catches it.
+    settings = api_settings.model_copy(
+        update={"limits": api_settings.limits.model_copy(update={"max_file_mb": 1})}
+    )
+    async with make_client(settings, build_service(settings)) as client:
+        r = await client.post(
+            "/v1/quizzes/from-file",
+            files={"file": ("big.pdf", b"0" * (1024 * 1024 + 10), "application/pdf")},
+            headers=AUTH,
+        )
+    assert r.status_code == 413 and r.json()["code"] == "payload_too_large"
+
+
+async def test_credit_limit_maps_to_503(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    def broke(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Exception:
+        return CreditLimitReached("Model test/generator returned HTTP 402.")
+
+    async with make_client(api_settings, build_service(api_settings, gen=broke)) as client:
+        r = await client.post("/v1/quizzes", json=_markdown_body(), headers=AUTH)
+    assert r.status_code == 503 and r.json()["code"] == "credit_limit_reached"
+    assert "x-trace-id" not in r.headers
+
+
+async def test_logs_never_contain_document_text_or_api_key(
+    api_client: httpx.AsyncClient, capsys: Any
+) -> None:
+    configure_logging()  # bind the log stream to the captured stdout
+    marker = "Zorglub quantique unique 7f3a9c"
+    text = (
+        MD + f"\n\n## Marqueur\n\n{marker} est une phrase que les logs ne doivent jamais contenir."
+    )
+    r = await api_client.post("/v1/quizzes", json=_markdown_body(text=text), headers=AUTH)
+    assert r.status_code == 200
+    logs = capsys.readouterr().out
+    assert "quiz_generated" in logs
+    event = next(
+        json.loads(line)
+        for line in logs.splitlines()
+        if line.startswith("{") and json.loads(line)["event"] == "quiz_generated"
+    )
+    assert event["status"] == 200 and event["delivered"] == 3 and event["requested"] == 3
+    assert event["trace_id"] == r.headers["x-trace-id"] and event["request_id"]
+    assert event["api_key_id"] and event["cost_usd"] > 0
+    assert marker not in logs and API_KEY not in logs and "sk-or-test" not in logs

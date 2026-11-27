@@ -1,10 +1,129 @@
-from fastapi import APIRouter
+import uuid
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, File, Form, Request, Response, UploadFile
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
 
 from quiztonic import __version__
+from quiztonic.api.auth import require_api_key
+from quiztonic.api.deps import ServiceDep, get_catalog, get_settings
+from quiztonic.api.readiness import CatalogMonitor
+from quiztonic.api.schemas import Problem, QuizFromTextRequest
+from quiztonic.config import Settings
+from quiztonic.domain.errors import PayloadTooLarge, UpstreamUnavailable
+from quiztonic.domain.options import QuizOptions
+from quiztonic.domain.report import QuizResult
+from quiztonic.ingestion.sources import PdfSource, TextSource
 
 router = APIRouter()
+
+_CHUNK_BYTES = 1024 * 1024
+_PROBLEMS: dict[int | str, dict[str, Any]] = {
+    status: {"model": Problem, "description": description}
+    for status, description in {
+        401: "Missing or invalid API key.",
+        413: "Payload, page count or document length above the limits.",
+        415: "The file is not a PDF.",
+        422: "Invalid request, unusable document or no valid question.",
+        503: "Model provider unavailable or credit limit reached.",
+    }.items()
+}
+
+ApiKeyId = Annotated[str, Depends(require_api_key)]
 
 
 @router.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok", "version": __version__}
+
+
+@router.get(
+    "/ready",
+    responses={503: {"model": Problem, "description": "Model catalog check failing."}},
+)
+async def ready(catalog: Annotated[CatalogMonitor | None, Depends(get_catalog)]) -> dict[str, str]:
+    if catalog is None:
+        raise UpstreamUnavailable("The model catalog has not been checked yet.")
+    check = await catalog.current()
+    if not check.ok:
+        raise UpstreamUnavailable("; ".join(check.errors))
+    return {"status": "ready"}
+
+
+@router.post("/quizzes", responses=_PROBLEMS)
+async def create_quiz(
+    body: QuizFromTextRequest,
+    request: Request,
+    response: Response,
+    service: ServiceDep,
+    api_key_id: ApiKeyId,
+) -> QuizResult:
+    """Generate a quiz from plain text or Markdown."""
+    source = TextSource(
+        text=body.source.text, format="markdown" if body.source.type == "markdown" else "plain"
+    )
+    return await _generate(service, source, body.options, request, response, api_key_id)
+
+
+@router.post("/quizzes/from-file", responses=_PROBLEMS)
+async def create_quiz_from_file(
+    request: Request,
+    response: Response,
+    service: ServiceDep,
+    settings: Annotated[Settings, Depends(get_settings)],
+    api_key_id: ApiKeyId,
+    file: Annotated[UploadFile, File(description="The PDF document.")],
+    options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",
+) -> QuizResult:
+    """Generate a quiz from a PDF upload."""
+    parsed = _parse_options(options)
+    data = await _read_limited(file, settings.limits.max_file_mb)
+    return await _generate(
+        service, PdfSource(data=data, filename=file.filename), parsed, request, response, api_key_id
+    )
+
+
+async def _generate(
+    service: ServiceDep,
+    source: TextSource | PdfSource,
+    options: QuizOptions,
+    request: Request,
+    response: Response,
+    api_key_id: str,
+) -> QuizResult:
+    trace_id = uuid.uuid7()
+    result = await service.generate(
+        source,
+        options,
+        request_id=str(request.state.request_id),
+        trace_id=trace_id,
+        api_key_id=api_key_id,
+    )
+    response.headers["X-Trace-ID"] = str(trace_id)
+    return result
+
+
+def _parse_options(raw: str) -> QuizOptions:
+    try:
+        return QuizOptions.model_validate_json(raw)
+    except ValidationError as exc:
+        # Only location, message and type: never the submitted text.
+        errors = [
+            {"loc": ("form", "options", *error["loc"]), "msg": error["msg"], "type": error["type"]}
+            for error in exc.errors(include_input=False, include_url=False, include_context=False)
+        ]
+        raise RequestValidationError(errors) from None
+
+
+async def _read_limited(file: UploadFile, max_file_mb: int) -> bytes:
+    """Read the upload in chunks, stopping as soon as the limit is exceeded."""
+    limit = max_file_mb * 1024 * 1024
+    chunks: list[bytes] = []
+    size = 0
+    while chunk := await file.read(_CHUNK_BYTES):
+        size += len(chunk)
+        if size > limit:
+            raise PayloadTooLarge(f"The file is above the maximum of {max_file_mb} MB.")
+        chunks.append(chunk)
+    return b"".join(chunks)

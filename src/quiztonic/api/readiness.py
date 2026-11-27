@@ -1,0 +1,40 @@
+"""Lazily refreshed result of the startup catalog check, behind ``GET /v1/ready``."""
+
+import time
+from collections.abc import Awaitable, Callable
+
+from quiztonic.llm.catalog import CatalogCheck
+
+RECHECK_INTERVAL_S = 60.0
+
+
+class CatalogMonitor:
+    """Keeps the last ``CatalogCheck``; while it fails, re-checks at most every 60 s.
+
+    The re-check is triggered by calls to ``current`` (``/v1/ready``): no background task.
+    """
+
+    def __init__(
+        self,
+        checker: Callable[[], Awaitable[CatalogCheck]],
+        *,
+        interval_s: float = RECHECK_INTERVAL_S,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self._checker = checker
+        self._interval_s = interval_s
+        self._clock = clock
+        self._last: CatalogCheck | None = None
+        self._checked_at = 0.0
+
+    async def refresh(self) -> CatalogCheck:
+        self._last = await self._checker()
+        self._checked_at = self._clock()
+        return self._last
+
+    async def current(self) -> CatalogCheck:
+        if self._last is None or (
+            not self._last.ok and self._clock() - self._checked_at >= self._interval_s
+        ):
+            return await self.refresh()
+        return self._last

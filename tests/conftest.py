@@ -1,3 +1,9 @@
+import os
+
+# Tests never trace: LangSmith reads this at call time, so set it before anything runs.
+os.environ["LANGSMITH_TRACING"] = "false"
+os.environ.pop("LANGSMITH_API_KEY", None)
+
 from collections.abc import AsyncIterator
 
 import httpx

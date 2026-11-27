@@ -1,0 +1,846 @@
+{
+  "components": {
+    "schemas": {
+      "Body_create_quiz_from_file_v1_quizzes_from_file_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "description": "The PDF document.",
+            "title": "File",
+            "type": "string"
+          },
+          "options": {
+            "default": "{}",
+            "description": "Quiz options, as a JSON object.",
+            "title": "Options",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_quiz_from_file_v1_quizzes_from_file_post",
+        "type": "object"
+      },
+      "Citation": {
+        "properties": {
+          "char_end": {
+            "title": "Char End",
+            "type": "integer"
+          },
+          "char_start": {
+            "title": "Char Start",
+            "type": "integer"
+          },
+          "origin": {
+            "enum": [
+              "text_layer",
+              "ocr"
+            ],
+            "title": "Origin",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "passage_id": {
+            "title": "Passage Id",
+            "type": "string"
+          },
+          "quote": {
+            "title": "Quote",
+            "type": "string"
+          },
+          "supports_options": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Supports Options",
+            "type": "array"
+          }
+        },
+        "required": [
+          "passage_id",
+          "page",
+          "char_start",
+          "char_end",
+          "quote",
+          "origin",
+          "supports_options"
+        ],
+        "title": "Citation",
+        "type": "object"
+      },
+      "CostBreakdown": {
+        "properties": {
+          "by_task": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/TaskUsage"
+            },
+            "title": "By Task",
+            "type": "object"
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "total_usd": {
+            "title": "Total Usd",
+            "type": "number"
+          }
+        },
+        "required": [
+          "total_usd",
+          "complete",
+          "by_task"
+        ],
+        "title": "CostBreakdown",
+        "type": "object"
+      },
+      "Focus": {
+        "properties": {
+          "pages": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PageRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sections"
+          }
+        },
+        "title": "Focus",
+        "type": "object"
+      },
+      "GenerationReport": {
+        "properties": {
+          "attempts": {
+            "title": "Attempts",
+            "type": "integer"
+          },
+          "by_difficulty": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "easy",
+                "medium",
+                "hard"
+              ]
+            },
+            "title": "By Difficulty",
+            "type": "object"
+          },
+          "by_type": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "enum": [
+                "single",
+                "multiple"
+              ]
+            },
+            "title": "By Type",
+            "type": "object"
+          },
+          "cost": {
+            "$ref": "#/components/schemas/CostBreakdown"
+          },
+          "coverage": {
+            "title": "Coverage",
+            "type": "number"
+          },
+          "delivered": {
+            "title": "Delivered",
+            "type": "integer"
+          },
+          "first_pass_rejections": {
+            "title": "First Pass Rejections",
+            "type": "integer"
+          },
+          "latency_ms": {
+            "title": "Latency Ms",
+            "type": "integer"
+          },
+          "models": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Models",
+            "type": "object"
+          },
+          "partial_reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "budget_exhausted",
+                  "deadline_exceeded",
+                  "credit_limit_reached"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partial Reason"
+          },
+          "regenerations": {
+            "title": "Regenerations",
+            "type": "integer"
+          },
+          "rejections": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Rejections",
+            "type": "object"
+          },
+          "replacements": {
+            "title": "Replacements",
+            "type": "integer"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          },
+          "requested": {
+            "title": "Requested",
+            "type": "integer"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "requested",
+          "delivered",
+          "by_type",
+          "by_difficulty",
+          "attempts",
+          "regenerations",
+          "replacements",
+          "first_pass_rejections",
+          "rejections",
+          "coverage",
+          "cost",
+          "latency_ms",
+          "models",
+          "seed",
+          "partial_reason",
+          "warnings",
+          "request_id",
+          "trace_id"
+        ],
+        "title": "GenerationReport",
+        "type": "object"
+      },
+      "PageRange": {
+        "properties": {
+          "from": {
+            "minimum": 1.0,
+            "title": "From",
+            "type": "integer"
+          },
+          "to": {
+            "title": "To",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "PageRange",
+        "type": "object"
+      },
+      "Problem": {
+        "description": "RFC 9457 problem document (``application/problem+json``).",
+        "example": {
+          "code": "no_valid_question",
+          "detail": "No question passed verification after 20 attempts.",
+          "instance": "req_0123456789abcdef",
+          "status": 422,
+          "title": "No valid question",
+          "type": "urn:quiztonic:problem:no_valid_question"
+        },
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "instance": {
+            "title": "Instance",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "instance",
+          "code"
+        ],
+        "title": "Problem",
+        "type": "object"
+      },
+      "Question": {
+        "properties": {
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "title": "Citations",
+            "type": "array"
+          },
+          "correct_indices": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Correct Indices",
+            "type": "array"
+          },
+          "difficulty": {
+            "enum": [
+              "easy",
+              "medium",
+              "hard"
+            ],
+            "title": "Difficulty",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "stem": {
+            "title": "Stem",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "single",
+              "multiple"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "difficulty",
+          "stem",
+          "options",
+          "correct_indices",
+          "explanation",
+          "citations"
+        ],
+        "title": "Question",
+        "type": "object"
+      },
+      "Quiz": {
+        "properties": {
+          "language": {
+            "enum": [
+              "fr",
+              "en"
+            ],
+            "title": "Language",
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "language",
+          "questions"
+        ],
+        "title": "Quiz",
+        "type": "object"
+      },
+      "QuizFromTextRequest": {
+        "properties": {
+          "options": {
+            "$ref": "#/components/schemas/QuizOptions",
+            "default": {
+              "count": 10,
+              "difficulty": {
+                "easy": 0.3,
+                "hard": 0.2,
+                "medium": 0.5
+              },
+              "types": {
+                "single": 1.0
+              }
+            }
+          },
+          "source": {
+            "$ref": "#/components/schemas/TextSourceIn"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "QuizFromTextRequest",
+        "type": "object"
+      },
+      "QuizOptions": {
+        "properties": {
+          "count": {
+            "default": 10,
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Count",
+            "type": "integer"
+          },
+          "difficulty": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "default": {
+              "easy": 0.3,
+              "hard": 0.2,
+              "medium": 0.5
+            },
+            "propertyNames": {
+              "enum": [
+                "easy",
+                "medium",
+                "hard"
+              ]
+            },
+            "title": "Difficulty",
+            "type": "object"
+          },
+          "focus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Focus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "language": {
+            "anyOf": [
+              {
+                "enum": [
+                  "fr",
+                  "en"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          },
+          "types": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "default": {
+              "single": 1.0
+            },
+            "propertyNames": {
+              "enum": [
+                "single",
+                "multiple"
+              ]
+            },
+            "title": "Types",
+            "type": "object"
+          }
+        },
+        "title": "QuizOptions",
+        "type": "object"
+      },
+      "QuizResult": {
+        "properties": {
+          "quiz": {
+            "$ref": "#/components/schemas/Quiz"
+          },
+          "report": {
+            "$ref": "#/components/schemas/GenerationReport"
+          }
+        },
+        "required": [
+          "quiz",
+          "report"
+        ],
+        "title": "QuizResult",
+        "type": "object"
+      },
+      "TaskUsage": {
+        "properties": {
+          "calls": {
+            "title": "Calls",
+            "type": "integer"
+          },
+          "cost_usd": {
+            "title": "Cost Usd",
+            "type": "number"
+          },
+          "input_tokens": {
+            "title": "Input Tokens",
+            "type": "integer"
+          },
+          "output_tokens": {
+            "title": "Output Tokens",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cost_usd",
+          "input_tokens",
+          "output_tokens",
+          "calls"
+        ],
+        "title": "TaskUsage",
+        "type": "object"
+      },
+      "TextSourceIn": {
+        "properties": {
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "text",
+              "markdown"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "title": "TextSourceIn",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "QuizTonic",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health V1 Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/quizzes": {
+      "post": {
+        "description": "Generate a quiz from plain text or Markdown.",
+        "operationId": "create_quiz_v1_quizzes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuizFromTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Missing or invalid API key."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Payload, page count or document length above the limits."
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The file is not a PDF."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request, unusable document or no valid question."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Model provider unavailable or credit limit reached."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Quiz"
+      }
+    },
+    "/v1/quizzes/from-file": {
+      "post": {
+        "description": "Generate a quiz from a PDF upload.",
+        "operationId": "create_quiz_from_file_v1_quizzes_from_file_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_quiz_from_file_v1_quizzes_from_file_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Missing or invalid API key."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Payload, page count or document length above the limits."
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The file is not a PDF."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid request, unusable document or no valid question."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Model provider unavailable or credit limit reached."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Quiz From File"
+      }
+    },
+    "/v1/ready": {
+      "get": {
+        "operationId": "ready_v1_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Ready V1 Ready Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Model catalog check failing."
+          }
+        },
+        "summary": "Ready"
+      }
+    }
+  }
+}

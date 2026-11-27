@@ -1,0 +1,67 @@
+"""Builders of a ``QuizService`` wired with scripted models and fake embeddings."""
+
+from collections.abc import Sequence
+from typing import Self
+
+from langchain_core.runnables.config import var_child_runnable_config
+
+from quiztonic.config import Settings
+from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.port import ModelSet, T
+from quiztonic.service import QuizService
+from tests.graph.test_graph import always_pass, always_valid
+from tests.support.fakes import FakeEmbeddings, Script, ScriptedStructuredModel
+
+
+def _request_tracker() -> CostTracker | None:
+    """The request's ``CostTracker``, found in the config of the running graph node."""
+    config = var_child_runnable_config.get() or {}
+    callbacks = config.get("callbacks")
+    handlers = getattr(callbacks, "handlers", callbacks) or []
+    return next((h for h in handlers if isinstance(h, CostTracker)), None)
+
+
+class CostedModel(ScriptedStructuredModel):
+    """Scripted model that reports a fixed cost per call, like the OpenRouter adapter does."""
+
+    def __init__(self, model_id: str, script: Script, task: str) -> None:
+        super().__init__(model_id, script)
+        self._task = task
+
+    async def ainvoke(
+        self, messages: Sequence[object], schema: type[T], *, timeout_s: float, tags: Sequence[str]
+    ) -> T:
+        result = await super().ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)  # type: ignore[arg-type]
+        if (tracker := _request_tracker()) is not None:
+            tracker.record(self._task, 0.001, 100, 50)
+        return result
+
+
+class CostedEmbeddings(FakeEmbeddings):
+    """Fake embeddings that record one embeddings call per batch on the request's tracker."""
+
+    def __init__(self, tracker: CostTracker | None = None) -> None:
+        self._tracker = tracker
+
+    def with_tracker(self, tracker: CostTracker | None) -> Self:
+        return type(self)(tracker)
+
+    async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+        if self._tracker is not None:
+            self._tracker.record("embeddings", 0.0001, len(texts), 0)
+        return await super().aembed_documents(texts)
+
+
+def build_service(
+    settings: Settings, *, gen: Script = always_valid, ver: Script = always_pass
+) -> QuizService:
+    verifier = CostedModel("test/verifier", ver, "verification")
+    return QuizService(
+        settings=settings,
+        models=ModelSet(
+            generation=CostedModel("test/generator", gen, "generation"),
+            verification=verifier,
+            judge=verifier,
+        ),
+        embeddings=CostedEmbeddings(),
+    )
