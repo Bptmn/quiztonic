@@ -145,7 +145,10 @@ def plan_slots(
 def zone_context(
     document: Document, zone: Zone, rng: random.Random, max_chars: int = 24_000
 ) -> list[Passage]:
-    """Return the zone's passages, or a longest contiguous window of them within ``max_chars``."""
+    """Return the zone's passages, or a longest contiguous window of them within ``max_chars``.
+
+    A single passage larger than ``max_chars`` is still returned on its own.
+    """
     passages = [document.passage(pid) for pid in zone.passage_ids]
     sizes = [p.end - p.start for p in passages]
     if sum(sizes) <= max_chars:
@@ -167,7 +170,10 @@ def pick_replacement_zone(
     accepted_per_zone: Mapping[int, int],
     failed_zones: set[int],
 ) -> int:
-    """Choose the zone that should receive a replacement slot."""
+    """Choose the zone that should receive a replacement slot.
+
+    When no zone is covered yet, the smallest open uncovered zone id is returned.
+    """
     if not zones:
         raise ValueError("no zones to choose from")
     ids = sorted(z.id for z in zones)
@@ -187,9 +193,8 @@ def coverage_at_n(span: tuple[int, int], cited_offsets: Sequence[int], n: int) -
     start, end = span
     if n <= 0 or end <= start:
         return 0.0
-    width = (end - start) / n
     hit = {
-        min(n - 1, math.floor((offset - start) / width))
+        min(n - 1, (offset - start) * n // (end - start))
         for offset in cited_offsets
         if start <= offset < end
     }

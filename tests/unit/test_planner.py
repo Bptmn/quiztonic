@@ -238,3 +238,9 @@ def test_coverage_at_n_edges():
     assert coverage_at_n((0, 1000), [999], 10) == pytest.approx(0.1)
     assert coverage_at_n((100, 100), [100], 5) == 0.0
     assert coverage_at_n((100, 200), [100, 199], 2) == 1.0
+
+
+def test_coverage_at_n_uses_exact_bucket_boundaries():
+    # 8 * 14 // 18 == 6 and 9 * 14 // 18 == 7: two distinct zones. Float bucketing puts offset 9
+    # in zone 6 (9 / (18 / 14) == 6.999999999999999) and would count only one.
+    assert coverage_at_n((0, 18), [8, 9], 14) == pytest.approx(2 / 14)
