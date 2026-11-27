@@ -50,3 +50,11 @@ def test_ingest_plain_text_single_section():
     assert doc.source_type == "text"
     assert len(doc.sections) == 1
     assert doc.sections[0].start == 0 and doc.sections[0].end == len(doc.text)
+
+
+def test_ingest_text_with_lone_surrogate():
+    raw = PARAGRAPH * 6 + "Un caract\ud800re cassé."
+    doc = ingest(TextSource(text=raw, format="plain"), Limits())
+    assert "�" in doc.text
+    doc.text.encode("utf-8")
+    assert doc.fingerprint == hashlib.sha256(raw.encode("utf-8", "surrogatepass")).hexdigest()

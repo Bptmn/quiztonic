@@ -9,6 +9,7 @@ _SPACES_AROUND_NEWLINE = re.compile(r"[ ]*\n[ ]*")
 _BLANK_LINES = re.compile(r"\n{3,}")
 _SINGLE_NEWLINE = re.compile(r"(?<!\n)\n(?!\n)")
 _SPACES = re.compile(r" {2,}")
+_LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 def _is_control(char: str) -> bool:
@@ -21,7 +22,9 @@ def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
     ``keep_line_breaks`` preserves single newlines (Markdown, where line
     structure carries headings, lists and code).
     """
-    text = unicodedata.normalize("NFKC", raw).translate(_QUOTE_TABLE)
+    # A JSON "\ud800" escape yields a lone surrogate, which no UTF-8 encoder accepts.
+    text = _LONE_SURROGATE.sub("\ufffd", raw)
+    text = unicodedata.normalize("NFKC", text).translate(_QUOTE_TABLE)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     text = "".join(" " if char == "\t" else char for char in text if not _is_control(char))
     # Join "word-\nword" only for lowercase letters on both sides, so that

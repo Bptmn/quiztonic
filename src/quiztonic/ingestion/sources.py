@@ -96,6 +96,7 @@ def ingest(source: Source, limits: Limits) -> Document:
         sections=sections,
         passages=build_passages(text, sections, pages=[]),
         language=detect_language(text),
-        fingerprint=hashlib.sha256(source.text.encode("utf-8")).hexdigest(),
+        # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
+        fingerprint=hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest(),
         stats=DocumentStats(pages=0, chars=len(text), skipped_pages=[]),
     )

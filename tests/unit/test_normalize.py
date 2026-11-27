@@ -43,3 +43,10 @@ def test_find_quote_empty_and_first_occurrence():
     assert find_quote("abc", "") is None
     assert find_quote("abc", "  \n ") is None
     assert find_quote("a b a b", "a b") == (0, 3)
+
+
+def test_normalize_replaces_lone_surrogates():
+    # A JSON body may carry "\ud800": a lone surrogate cannot be encoded in UTF-8.
+    text = normalize_text("Le ch\ud800ne et la lune\udfff.")
+    assert text == "Le ch�ne et la lune�."
+    text.encode("utf-8")

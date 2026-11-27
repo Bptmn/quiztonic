@@ -34,6 +34,18 @@ async def test_quiz_from_markdown_returns_quiz_and_report(api_client: httpx.Asyn
     assert body["report"]["seed"] >= 0  # drawn when the request gives none
 
 
+async def test_lone_surrogate_in_json_text_is_not_a_server_error(
+    api_client: httpx.AsyncClient,
+) -> None:
+    # json.dumps escapes the lone surrogate as "\\ud800", which JSON parsers accept.
+    raw = json.dumps(_markdown_body(count=1, text=MD + "\n\nUn caract\ud800re cassé.\n"))
+    assert "\\ud800" in raw
+    r = await api_client.post(
+        "/v1/quizzes", content=raw, headers={**AUTH, "Content-Type": "application/json"}
+    )
+    assert r.status_code == 200, r.text
+
+
 async def test_quiz_from_plain_text(api_client: httpx.AsyncClient) -> None:
     body = _markdown_body(count=1)
     body["source"]["type"] = "text"
