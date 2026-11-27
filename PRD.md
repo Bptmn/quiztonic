@@ -1,0 +1,476 @@
+# QuizTonic — Product Requirements Document
+
+| | |
+|---|---|
+| **Version** | 0.3 (voir l'historique en fin de document) |
+| **Date** | 2026-11-27 |
+| **Auteur** | Baptiste Veyrard |
+| **Statut** | Document vivant : il évolue au fil du développement |
+| **Portée** | MVP, puis v1 par itérations (4 à 6 semaines à temps partiel au total) |
+
+> Ce document dit **quoi** et **pourquoi**. L'architecture détaillée et la structure du code (le **comment**) sont dans [DESIGN.md](DESIGN.md).
+>
+> **Document vivant.** Le PRD sera révisé quand le développement ou les mesures apporteront de nouvelles informations. Chaque révision incrémente la version et ajoute une entrée datée et motivée dans l'historique (§15). Les identifiants d'exigences (F-x, N-x, D-x, Q-x) sont stables : un identifiant supprimé n'est jamais réutilisé.
+>
+> Les éléments marqués *(choix par défaut)* sont des propositions de l'auteur du document, que le développement peut ajuster sans repasser par une décision explicite.
+
+---
+
+## 1. Résumé
+
+QuizTonic est une API REST qui transforme un contenu (texte, PDF, puis PDF scannés, images et pages web) en **QCM vérifiés, à réponse unique ou multiple**, et ensuite en flashcards. Chaque question cite le ou les passages sources et a passé une boucle de vérification automatique (fidélité, clé de réponse exacte, distracteurs plausibles, difficulté) avant d'être livrée.
+
+QuizTonic est d'abord le **projet de référence public** de son auteur. Il doit montrer, chiffres à l'appui, ce qu'est un système RAG en production : qualité mesurée, fiabilité, coût maîtrisé, observabilité. Il est construit comme un vrai produit pour un vrai persona, des développeurs EdTech/LMS, mais il ne vise pas de revenus en v1.
+
+**Démarche : MVP d'abord, puis amélioration par itérations.** Le MVP livre le cœur de bout en bout (génération couvrante, citations, vérification, coût, traces). Les itérations suivantes mesurent la qualité, choisissent les modèles par benchmark, élargissent les formats d'entrée et durcissent le service avant publication.
+
+---
+
+## 2. Problème
+
+### 2.1 Pour les intégrateurs EdTech/LMS
+
+Produire des quiz de qualité à partir de supports de cours coûte cher en temps humain. Les générateurs LLM existants posent trois problèmes récurrents :
+
+1. **Hallucinations et ambiguïtés.** Questions non fondées sur le document, bonnes réponses mal définies, distracteurs absurdes ou trivialement faux. Pour un usage pédagogique, une seule question fausse suffit à ruiner la confiance.
+2. **Couverture biaisée.** Une approche RAG classique (recherche par similarité, top-k) concentre les questions sur quelques passages proches d'une requête et laisse des pans entiers du document de côté. Un quiz doit au contraire couvrir le contenu.
+3. **Opacité.** Pas de source citée, pas d'indication de coût, pas de signal de qualité. L'intégrateur ne peut ni vérifier ni justifier ce qu'il publie.
+
+### 2.2 Pour l'auteur (objectif vitrine)
+
+Les démos RAG sont nombreuses et peu de projets publics montrent une **qualité mesurée et rejouable**, un **coût par unité de travail suivi**, un **choix de modèles fondé sur des benchmarks** et des **décisions argumentées**. QuizTonic doit combler cet écart et servir de preuve concrète face à des clients et des recruteurs.
+
+---
+
+## 3. Objectifs
+
+| # | Objectif | Mesure |
+|---|---|---|
+| O1 | Livrer des QCM **fiables** : fondés sur la source, clé de réponse exacte, distracteurs plausibles | Taux de fidélité et de clé exacte ≥ 95 % (§10) |
+| O2 | **Couvrir** l'ensemble du document (ou de la zone ciblée), pas seulement quelques passages | Couverture@N ≥ 80 %, avec un gain mesuré face à une référence top-k naïve |
+| O3 | Rendre chaque question **traçable** jusqu'à sa source | 100 % des questions livrées ont au moins une citation localisée et valide |
+| O4 | **Maîtriser le coût** et le rendre visible | Coût réel par quiz renvoyé dans chaque réponse ; ≤ 0,10 $ pour un quiz de référence |
+| O5 | **Choisir les modèles sur des mesures** et non par défaut | Benchmark publié : frontière coût/qualité par tâche, configuration par défaut justifiée |
+| O6 | Rendre chaque génération **observable** | 100 % des générations tracées, trace retrouvable depuis l'identifiant renvoyé |
+| O7 | Rendre la qualité **rejouable** | Évaluation complète relançable en une commande ; résultats versionnés |
+| O8 | Être **crédible comme projet de production** | CI verte, Docker, aucun secret commité, README centré sur les décisions et les métriques |
+
+---
+
+## 4. Non-objectifs et anti-objectifs
+
+### 4.1 Non-objectifs de la v1
+
+- **Monétisation** : pas de facturation, d'inscription en libre-service ni de CGU.
+- **Persistance des contenus** : aucun document, passage, embedding ni quiz n'est stocké par QuizTonic entre deux requêtes. Pas de vector store persistant (décision D2).
+- **Exécution asynchrone** : pas de jobs, de webhooks ni de polling. L'API est synchrone.
+- **Streaming** des résultats (SSE) côté API.
+- **Interface utilisateur** : pas d'UI en v1. Le cœur doit en revanche être facile à brancher sur une future UI (exigence F-12).
+- **Types de questions** autres que le QCM à réponse unique ou multiple : ni vrai/faux, ni réponse courte, ni appariement.
+- **Extraction fine des tableaux complexes, formules et schémas** : leur texte est extrait au mieux, sans garantie de structure. Les PDF scannés et les images de texte, eux, **sont** dans la v1 (F-35, F-36).
+- **Langues** autres que le français et l'anglais (non garanties, non évaluées).
+- **Serveur MCP** : prévu après la v1.
+- **Multi-tenant avancé** : pas de comptes, d'organisations, ni de budget en dollars par clé client.
+- **Appel direct aux API des fournisseurs de modèles** : tout passe par OpenRouter (décision D12).
+
+### 4.2 Anti-objectifs (échec même si « ça marche »)
+
+- Livrer une question **non vérifiée**, ou dont la citation ne soutient pas la réponse.
+- Publier des métriques **non reproductibles** ou mesurées par le même modèle que celui qui vérifie (évaluation circulaire).
+- Choisir les modèles **sans mesure** de leur rapport qualité/coût.
+- Un projet qui se lit comme une **liste de technologies** au lieu d'une suite de décisions argumentées.
+- Une instance publique dont la **facture peut dériver** sans plafond.
+- Un effet « démo » : chemin heureux seul, sans gestion d'erreurs, sans limites, sans tests.
+
+---
+
+## 5. Utilisateurs
+
+| Persona | Rôle | Ce qui compte pour lui |
+|---|---|---|
+| **Intégrateur** (principal) | Développeur d'une plateforme de formation, d'un LMS ou d'une app d'apprentissage, qui appelle l'API depuis son backend | Contrat d'API stable et documenté, erreurs explicites, qualité fiable, latence prévisible, coût connu, sources citées pour l'affichage |
+| **Opérateur** | L'auteur, qui déploie l'instance publique, choisit les modèles par benchmark et lance les évaluations | Traces consultables, coût par quiz, évaluation et benchmark rejouables, configuration sans redéploiement de code |
+| **Évaluateur technique** | Recruteur ou client qui lit le repo et le lance en local | README clair (décisions, compromis, métriques), lancement local en quelques commandes, preuves vérifiables |
+| **Agent IA** (après la v1) | Agent qui utilise QuizTonic comme outil via MCP | Outils bien décrits, sorties structurées |
+
+---
+
+## 6. User stories
+
+Priorités : **P0** = MVP ; **P1** = v1, livrée par les itérations qui suivent le MVP ; **P2** = après la v1.
+
+### Intégrateur
+- **US-1 (P0).** En tant qu'intégrateur, j'envoie un PDF ou un texte et je reçois, dans la même réponse HTTP, N QCM vérifiés avec leurs citations, pour les importer dans mon LMS.
+- **US-2 (P0).** En tant qu'intégrateur, je fixe le nombre de questions, la répartition des difficultés et la part de questions à réponses multiples, pour adapter le quiz à mon public.
+- **US-3 (P0).** En tant qu'intégrateur, je restreins la génération à une plage de pages ou à des sections, pour produire un quiz par chapitre.
+- **US-4 (P0).** En tant qu'intégrateur, je reçois pour chaque question la localisation précise de la source (page, position dans le texte, extrait), pour afficher et surligner le passage dans mon interface.
+- **US-5 (P0).** En tant qu'intégrateur, je reçois un rapport de génération (questions demandées, livrées, remplacées et pourquoi, coût, latence), pour savoir ce que je publie et ce que ça coûte.
+- **US-6 (P0).** En tant qu'intégrateur, je reçois des erreurs stables et explicites (document trop long, PDF sans texte, quota dépassé…), pour les gérer dans mon code et les afficher à mes utilisateurs.
+- **US-7 (P0).** En tant qu'intégrateur, j'envoie un document en français ou en anglais et je reçois un quiz dans la même langue, ou dans la langue que j'impose.
+- **US-8 (P1).** En tant qu'intégrateur, je donne l'URL d'une page web au lieu d'un fichier.
+- **US-9 (P1).** En tant qu'intégrateur, je génère un jeu de flashcards vérifiées et sourcées à partir du même contenu.
+- **US-18 (P1).** En tant qu'intégrateur, j'envoie un PDF scanné ou une image de texte (photo de cours, capture) et j'obtiens un quiz comme pour un PDF natif.
+
+### Opérateur
+- **US-10 (P0).** En tant qu'opérateur, je retrouve la trace complète d'une génération (chaque étape, chaque appel de modèle, coûts, rejets) à partir de l'identifiant renvoyé à l'intégrateur.
+- **US-11 (P0).** En tant qu'opérateur, je change le modèle affecté à une tâche par configuration (identifiant de modèle OpenRouter), sans changer de code.
+- **US-12 (P1).** En tant qu'opérateur, je relance l'évaluation complète en une commande et je compare le résultat au précédent.
+- **US-13 (P0).** En tant qu'opérateur, je déploie avec Docker sans qu'aucun secret ne soit présent dans le repo, et je règle clés, quotas et modèles par variables d'environnement.
+- **US-14 (P1).** En tant qu'opérateur, je reste servi quand un modèle ou un fournisseur tombe, grâce à une bascule automatique vers un modèle de repli.
+- **US-19 (P1).** En tant qu'opérateur, je lance un benchmark de plusieurs modèles candidats par tâche et j'obtiens leur frontière coût/qualité, pour choisir la configuration par défaut sur des mesures.
+
+### Évaluateur technique
+- **US-15 (P1).** En tant qu'évaluateur, je comprends en 5 minutes de lecture du README les décisions clés, leurs compromis et les métriques obtenues.
+- **US-16 (P0).** En tant qu'évaluateur, je lance QuizTonic en local en 3 commandes au plus, avec ma propre clé OpenRouter.
+
+### Agent IA (après la v1)
+- **US-17 (P2).** En tant qu'agent IA, j'appelle QuizTonic comme outil MCP pour générer un quiz à partir d'un contenu.
+
+---
+
+## 7. Exigences fonctionnelles
+
+**P0** = MVP ; **P1** = v1 ; **P2** = après la v1.
+
+### 7.1 Ingestion
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-1 | P0 | **Accepter du texte brut et du Markdown** dans le corps de la requête. | Les titres Markdown sont reconnus comme sections. Un texte vide renvoie une erreur 422. |
+| F-2 | P0 | **Accepter un PDF** (upload de fichier) qui contient une couche texte. | L'extraction conserve le numéro de page de chaque passage. Un PDF chiffré ou corrompu renvoie une 422 explicite. **Au MVP**, un PDF entièrement sans couche texte renvoie une 422 dédiée (`pdf_no_text_layer`), et les pages sans texte d'un PDF mixte sont ignorées avec un avertissement dans le rapport. Dès F-35, ces pages passent par l'OCR. |
+| F-3 | P0 | **Découper le document en passages localisés.** | Chaque passage porte un identifiant, la page (pour un PDF ou une image), les positions de début et de fin dans le texte extrait, la section parente quand elle existe et l'origine du texte (`text_layer` ou `ocr`). Toute citation renvoyée se résout vers un passage existant. |
+| F-4 | P0 | **Plafonner la taille des entrées** pour que le mode synchrone tienne. | Au-delà de 100 pages, d'environ 250 000 caractères *(choix par défaut)* ou de 20 Mo *(choix par défaut)*, réponse 413 avec la limite dans le message. Les limites sont configurables. Une limite dédiée au nombre de pages à OCRiser s'applique (F-35). |
+| F-5 | P0 | **Détecter la langue** du document (FR ou EN). | Le quiz est produit dans la langue détectée, sauf si le paramètre `language` est fourni. Une langue hors FR/EN est acceptée, avec un avertissement dans le rapport (non garantie). |
+| F-6 | P1 | **Accepter une URL web** et en extraire le contenu principal. | Protection SSRF : IP privées, locales et de métadonnées refusées, y compris après redirection. Taille, durée et nombre de redirections limités. Types de contenu non HTML refusés. Le contenu extrait exclut la navigation et le pied de page. L'URL source est conservée dans les citations. |
+| F-35 | P1 | **OCR des pages PDF sans couche texte** (PDF scannés ou mixtes). Les pages sans texte exploitable sont détectées, rendues en image et transcrites par un **modèle de vision via OpenRouter** (décision D13). Les pages qui ont une couche texte ne passent pas par l'OCR. | Détection page par page (seuil de texte exploitable *(choix par défaut)*). Pages OCRisées traitées en parallèle, dans l'échéance F-16. Passages issus de l'OCR marqués `ocr` dans les citations. Coût OCR compté dans le coût du quiz et détaillé dans le rapport. Plafond de pages OCRisées par requête *(choix par défaut : 30)*, au-delà 413. Taux d'erreur caractère (CER) mesuré sur un jeu de pages annotées (§10). |
+| F-36 | P1 | **Accepter des images de texte** (PNG, JPEG, WebP) : photo de cours, capture d'écran, page scannée isolée. | Même chaîne OCR que F-35, une image valant une page. Plafonds de nombre d'images, de taille et de résolution *(choix par défaut)*. Image sans texte lisible : 422 dédiée (`no_text_detected`). |
+
+### 7.2 Génération de QCM
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-7 | P0 | **Générer N QCM** (1 ≤ N ≤ 20), chacun avec un type (`single` ou `multiple`), un énoncé, 4 options *(choix par défaut)*, la liste des index des bonnes réponses, une explication et un niveau de difficulté. | La réponse respecte le schéma publié (validé par les tests de contrat). Le schéma est identique pour les deux types : la clé est toujours une liste (`correct_indices`), de longueur 1 pour `single`. N hors bornes renvoie une 422. |
+| F-37 | P0 | **Questions à réponses multiples.** L'intégrateur fixe la part de questions `multiple` (nombre ou proportion, défaut : 0 *(choix par défaut)*). | Une question `multiple` a au moins 2 bonnes réponses et au moins 1 mauvaise *(choix par défaut)*, sinon ce serait un QCM simple déguisé ou une question sans distracteur. Une mention normalisée, ajoutée automatiquement à l'énoncé dans la langue du quiz, signale que plusieurs réponses sont attendues, sans en donner le nombre *(choix par défaut)*. La répartition demandée est respectée, à une question près, sauf livraison partielle signalée. |
+| F-8 | P0 | **Générer selon un plan de couverture** de tout le document ou de la zone ciblée, et non par recherche de similarité. | La Couverture@N (§10) est mesurée dès le MVP. Cible ≥ 80 % sur le jeu d'évaluation complet, nettement au-dessus de la référence top-k naïve (mesure en itération 1). Deux questions d'un même quiz ne portent pas sur le même fait (déduplication vérifiée). |
+| F-9 | P0 | **Citer les sources** : chaque question référence le ou les passages qui la fondent, avec un extrait littéral. | 100 % des questions livrées ont au moins une citation. Chaque extrait cité apparaît tel quel dans le texte extrait (vérification automatique, pas par LLM). Pour une question `multiple`, chaque bonne réponse est couverte par au moins une citation. |
+| F-10 | P0 | **Respecter la répartition des difficultés** demandée (`easy`, `medium`, `hard`), sous forme de nombres ou de proportions. | Le quiz livré respecte la répartition, à une question près par niveau, sauf livraison partielle signalée. Définitions *(choix par défaut)* : **facile** = rappel d'un fait explicite d'un seul passage ; **moyen** = compréhension ou application (reformulation, exemple) ; **difficile** = inférence ou synthèse sur plusieurs passages, ou distinction fine entre notions proches. |
+| F-11 | P0 | **Cibler une zone** (paramètre `focus`) : plage de pages pour un PDF, titres de sections pour du texte ou du Markdown. | Toutes les citations tombent dans la zone ciblée. Une zone vide ou inexistante renvoie une 422. La couverture se mesure sur la zone ciblée. Le ciblage par sections dans un PDF suit Q-8. |
+
+### 7.3 Boucle de vérification
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-13 | P0 | **Vérifier chaque question candidate** contre sa source avant de la livrer, selon les critères suivants : (a) **fidélité** : chaque bonne réponse est soutenue par les passages cités ; (b) **clé exacte** : la vérité de **chaque option** est contrôlée contre le document **entier**, et pas seulement contre le passage cité. Pour `single`, exactement une option est vraie ; pour `multiple`, l'ensemble des options vraies est exactement l'ensemble déclaré ; (c) **distracteurs plausibles** : même nature que les bonnes réponses, ni absurdes ni trivialement faux ; (d) **difficulté** conforme au niveau visé ; (e) **autonomie** : l'énoncé est compréhensible sans le document *(choix par défaut)* ; (f) **langue et format** conformes (la mention de réponses multiples est ajoutée à l'assemblage, F-37). | Chaque verdict est structuré (critère, réussite ou échec, justification, et pour (b) le verdict option par option) et visible dans la trace. Aucune question livrée n'a un critère en échec. |
+| F-14 | P0 | **Régénérer une question qui échoue**, en transmettant le motif de l'échec, dans la limite d'un nombre de tentatives par question (défaut : 2 *(choix par défaut)*). | Une question régénérée est vérifiée à nouveau selon F-13. Le nombre de régénérations apparaît dans le rapport et dans la trace. |
+| F-15 | P0 | **Remplacer une question** qui échoue encore après ses tentatives par une nouvelle question, tirée sur la zone la moins couverte du document. | Le remplacement respecte la difficulté et le type visés. La couverture ne se dégrade pas à cause du remplacement (mesurée en évaluation). |
+| F-16 | P0 | **Borner l'effort total** : budget global de tentatives par quiz (défaut : 2 × N *(choix par défaut)*) et échéance serveur (défaut : 120 s, configurable). | Budget ou échéance atteint : réponse 200 avec les questions déjà validées, `delivered < requested` et le motif dans le rapport. Zéro question validée : erreur explicite (Q-5). Jamais de timeout silencieux. |
+| F-17 | P0 | **Rapport de génération** joint à chaque réponse. | Il contient : questions demandées et livrées (par type et par difficulté) ; nombre de rejets par critère ; régénérations ; remplacements ; couverture de la zone ; coût total et par tâche, en dollars et en tokens ; latence ; modèles utilisés par tâche ; pages OCRisées (dès F-35) ; identifiant de trace ; avertissements (langue, pages ignorées, livraison partielle). |
+
+### 7.4 API et intégration
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-12 | P0 | **Un cœur indépendant du transport, prêt pour une UI.** La logique de génération est utilisable comme bibliothèque Python. L'API REST (et plus tard le serveur MCP) n'en est qu'un adaptateur. | La génération se teste et s'appelle sans HTTP. Le contrat OpenAPI est versionné (`/v1`). Les CORS sont configurables. Les citations sont assez précises pour un surlignage (F-3, F-9). |
+| F-18 | P0 | **API REST synchrone** : un appel génère et renvoie le quiz complet en JSON. | L'endpoint de génération accepte un fichier ou du texte, plus les paramètres (N, difficultés, types, focus, langue). La documentation OpenAPI et Swagger est générée et à jour (vérifié en CI). |
+| F-19 | P0 | **Erreurs normalisées** au format Problem Details (RFC 9457), avec un code machine stable. | Codes couverts au minimum : 400, 401, 413, 415, 422, 429 (avec `Retry-After`), 502 ou 503 (OpenRouter ou modèles indisponibles). Chaque code machine est documenté et testé. |
+| F-20 | P0 | **Endpoints d'exploitation** : `health` (vivacité) et `ready` (configuration valide et OpenRouter joignable). | Utilisés par le healthcheck Docker. Ni l'un ni l'autre ne consomme de tokens LLM. |
+| F-21 | P0 | **Corrélation** : chaque réponse expose un `request_id` et un `trace_id`. | Les deux apparaissent dans les en-têtes, le rapport, les logs et la trace. |
+
+### 7.5 Authentification et limites
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-22 | P0 | **Authentification par clé API**, avec des clés statiques fournies par variable d'environnement. | Une requête sans clé ou avec une clé invalide reçoit une 401. La comparaison est faite en temps constant. Les clés n'apparaissent jamais dans les logs ni les traces : on n'y trouve qu'un identifiant non réversible. |
+| F-23 | P1 | **Limitation de débit** par clé (requêtes par minute) et **limite de générations simultanées** par clé et globale *(choix par défaut : 10 req/min, 2 simultanées par clé, 4 au total)*. Indispensable avant l'ouverture de l'instance publique. | Au-delà, réponse 429 avec `Retry-After`. Les limites sont configurables. Le stockage des compteurs est en mémoire, mono-instance : la limitation est documentée. |
+
+### 7.6 Modèles (via OpenRouter), coûts et benchmark
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-24 | P0 | **OpenRouter comme passerelle unique** vers les modèles : une seule clé, accès aux modèles de nombreux fournisseurs (Anthropic, OpenAI, Mistral, Google, modèles open-weight…). Intégration LangChain par le paquet dédié `langchain-openrouter` (`ChatOpenRouter`). Embeddings via l'API d'embeddings d'OpenRouter. | Chaque tâche peut être affectée à n'importe quel modèle compatible du catalogue OpenRouter, par son identifiant (`fournisseur/modèle`), par configuration et sans changement de code. Le service démarre avec une seule clé fournisseur : `OPENROUTER_API_KEY`. |
+| F-25 | P0 | **Routage par tâche.** Tâches : génération, vérification, embeddings, puis OCR (F-35) et juge d'évaluation (hors production). Le plan de couverture est déterministe et n'utilise pas de modèle (DESIGN C-5). | La configuration est validée au démarrage : les modèles existent et ont les capacités requises (sortie structurée, vision pour l'OCR). Le **vérifieur doit appartenir à une autre famille de modèles que le générateur** (préfixe fournisseur de l'identifiant différent), sinon le démarrage échoue, sauf dérogation explicite signalée. |
+| F-26 | P0 | **Suivi du coût réel par quiz.** Le coût de chaque appel est celui qu'OpenRouter renvoie dans la réponse (champ `usage.cost`), agrégé par tâche. Aucune table de prix n'est maintenue côté QuizTonic. | Coût total et par tâche dans le rapport (F-17) et dans les métadonnées de la trace. Écart ≤ 1 % avec les statistiques de génération d'OpenRouter pour les mêmes requêtes (vérifié sur le jeu d'évaluation). Un appel sans coût renvoyé est signalé, jamais compté à zéro en silence. |
+| F-38 | P1 | **Benchmark de modèles.** Une commande évalue une liste de modèles candidats par tâche (fichier versionné) sur le jeu d'évaluation et produit la frontière coût/qualité de chaque tâche. La configuration par défaut est choisie selon une règle explicite : la moins chère qui atteint les cibles de qualité *(choix par défaut)*. | Au moins 3 candidats pour la génération et 3 pour la vérification, de familles différentes. Méthode « un facteur à la fois » (les autres tâches fixées) pour borner le coût, avec un budget plafonné par exécution. Rapport rejouable, versionné, publié dans le README (tableau et graphique coût/qualité). Le benchmark se relance dès qu'un nouveau modèle candidat apparaît. |
+| F-27 | P1 | **Bascule automatique** : liste de modèles de repli par tâche, utilisée par OpenRouter en cas d'indisponibilité, de limitation de débit ou d'erreur du modèle principal. La bascule entre fournisseurs d'un même modèle est assurée par OpenRouter. | La bascule est signalée dans le rapport et la trace (modèle effectivement utilisé). La règle vérifieur ≠ générateur reste respectée avec les modèles de repli (validée au démarrage). Testée avec un modèle simulé en panne. |
+| F-28 | P2 | **Profils de qualité par requête** (par ex. `economy` ou `quality`), issus de la frontière du benchmark. | Chaque profil a ses propres résultats d'évaluation publiés. |
+
+### 7.7 Flashcards
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-29 | P1 | **Générer N flashcards** (recto, verso, citation) avec le même plan de couverture et les mêmes paramètres (N, focus, langue). | Vérification adaptée : fidélité, atomicité (un seul fait par carte), autonomie du recto, non-duplication. Mêmes règles de régénération, de remplacement et de rapport que pour les QCM. Ajoutées au jeu d'évaluation. |
+
+### 7.8 Robustesse du contenu
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| F-30 | P1 | **Résister à l'injection de prompt** contenue dans les documents, y compris dans le texte OCRisé : le contenu est traité comme une donnée, jamais comme une instruction. | Le jeu d'évaluation contient au moins 2 documents piégés (FR et EN). Aucune question générée n'exécute ni ne relaie les instructions injectées. |
+| F-31 | P1 | **Masquage configurable** du contenu des documents dans les traces. | Une fois activé, la trace garde la structure, les verdicts et les coûts, sans le texte source. |
+
+### 7.9 Après la v1
+
+| ID | Prio | Exigence |
+|---|---|---|
+| F-32 | P2 | Serveur MCP exposant la génération de quiz et de flashcards comme outils, en adaptateur du même cœur (F-12). |
+| F-33 | P2 | Événements de progression émis par le cœur (étapes, questions validées), pour une UI ou un futur streaming. |
+| F-34 | P2 | Cache des passages, transcriptions OCR et embeddings par empreinte du contenu, si les mesures montrent que la ré-ingestion pèse sur le coût ou la latence. |
+
+---
+
+## 8. Exigences non fonctionnelles
+
+### 8.1 Qualité et évaluation
+
+| ID | Prio | Exigence | Critères d'acceptation |
+|---|---|---|---|
+| N-27 | P0 | **Évaluation minimale du MVP** : 3 à 5 documents (FR et EN, texte et PDF), une commande qui calcule les métriques déterministes (citations valides, Couverture@N, taux de livraison, coût, latence) et un score de juge LLM **non calibré**, présenté comme indicatif. | Rapport généré en local. Sert de référence avant l'itération 1. |
+| N-1 | P1 | **Jeu d'évaluation versionné** : environ 12 documents FR et EN sous licence libre (OpenStax, Wikipédia, cours ouverts…), de longueurs (2 à 100 pages) et de formats (texte, Markdown, PDF natif, PDF scanné, images) variés. | Licence de chaque document indiquée. Le corpus est redistribuable dans le repo, ou téléchargeable par script avec empreinte de contrôle. |
+| N-2 | P1 | **Annotation humaine** d'environ 100 questions candidates, **acceptées et rejetées** par le vérifieur, des deux types (`single` et `multiple`), sur les critères de F-13. Plus une vingtaine de pages OCR transcrites à la main pour mesurer le CER. | Guide d'annotation écrit. Les annotations sont versionnées. Elles servent à calibrer le juge d'évaluation, à mesurer le rappel du vérifieur et la qualité de l'OCR. |
+| N-3 | P1 | **Juge d'évaluation indépendant** : différent du vérifieur du pipeline (autre modèle, ou au minimum autre famille et autre prompt), et calibré sur les annotations. | Accord juge/humain ≥ 85 % par critère, publié avec le kappa de Cohen. |
+| N-4 | P1 | **Évaluation rejouable en une commande**, qui produit un rapport (JSON et Markdown) versionné dans le repo et une expérience dans LangSmith. | Deux exécutions sur la même configuration donnent des métriques comparables (écart documenté). Le rapport indique la configuration, les modèles, les versions et la date. |
+| N-5 | P1 | **Références de comparaison** : (a) génération RAG naïve top-k sans vérification ; (b) pipeline sans boucle de vérification (ablation). | Le rapport chiffre le gain de couverture et de fidélité par rapport à (a) et (b). |
+| N-6 | P1 | **Smoke eval en CI** sur chaque PR : 2 à 3 documents, coût plafonné à moins de 0,50 $ par exécution, la PR échoue si un seuil n'est pas atteint. Évaluation complète à la demande et sur tag de release. | Les seuils sont définis dans le repo. Les secrets ne sont pas exposés aux PR de forks (smoke eval sautée, signalée). |
+
+### 8.2 Performance
+
+| ID | Prio | Exigence | Critère |
+|---|---|---|---|
+| N-7 | P0 | Latence du quiz de référence (10 questions, document d'environ 30 pages avec couche texte), mesurée dès le MVP. | Cible v1 : p95 ≤ 90 s sur le jeu d'évaluation. |
+| N-8 | P0 | Respect de l'échéance serveur (F-16) sur les plus grosses entrées (20 questions, 100 pages ; plafond de pages OCRisées dès F-35). | 0 timeout côté client sur le jeu d'évaluation. Livraison partielle signalée si nécessaire. |
+| N-9 | P0 | Les étapes indépendantes (génération et vérification de questions distinctes, OCR de pages distinctes) s'exécutent en parallèle. | Visible dans les traces. Latence sous-linéaire en N, mesurée. |
+
+### 8.3 Fiabilité
+
+| ID | Prio | Exigence | Critère |
+|---|---|---|---|
+| N-10 | P0 | Retries avec backoff sur les erreurs transitoires d'OpenRouter, avec timeout par appel. | Testé avec un client simulé (erreur 5xx, 429, timeout). |
+| N-11 | P0 | Sorties de modèles **structurées et validées** par schéma. Une sortie invalide compte comme un échec de tentative, jamais comme un crash. | Aucune 500 sur le jeu d'évaluation ni dans les tests de fuzzing de sortie. |
+| N-12 | P0 | Le service ne garde aucun état métier entre deux requêtes. Un redémarrage ne perd rien d'autre que les compteurs de limitation. | Documenté. Testé par redémarrage en CI (smoke). |
+
+### 8.4 Sécurité et confidentialité
+
+| ID | Prio | Exigence | Critère |
+|---|---|---|---|
+| N-13 | P0 | **Aucun secret commité** : `.env.example` fourni, scan de secrets en pre-commit et en CI. | La CI échoue si un secret est détecté. |
+| N-14 | P0 | Validation stricte des entrées (taille, type MIME réel, paramètres) et parsing des PDF et des images dans des limites de ressources. | Tests avec des fichiers malformés ou volumineux : pas de crash ni d'emballement mémoire. |
+| N-15 | P0 | **Transparence sur les flux de données** : le README dit que le contenu est envoyé à OpenRouter puis aux fournisseurs des modèles configurés, et à LangSmith (conservation des traces : 14 jours sur l'offre gratuite), et qu'il n'est pas stocké par QuizTonic. | Section dédiée du README. |
+| N-26 | P0 | **Politique de données OpenRouter configurable** : routage limité aux fournisseurs qui ne collectent pas les données (`data_collection: deny`, valeur par défaut *(choix par défaut)*), et option « zéro rétention » (ZDR). | Le réglage apparaît dans la configuration, dans le rapport de benchmark (il restreint les modèles disponibles) et dans le README. |
+| N-16 | P0 | Image Docker exécutée en utilisateur non-root, dépendances verrouillées (lockfile). En P1 : scan de vulnérabilités des dépendances en CI. | Vérifié en CI. |
+
+### 8.5 Observabilité
+
+| ID | Prio | Exigence | Critère |
+|---|---|---|---|
+| N-17 | P0 | **Une trace par génération** dans LangSmith, avec une étape par phase (ingestion, OCR, plan, génération, vérification, régénération, remplacement) et un enregistrement par appel de modèle (modèle effectif, tokens, coût, latence). | 100 % des générations tracées quand le traçage est activé. Trace retrouvable par `trace_id`. |
+| N-18 | P0 | **Métadonnées de trace** : `request_id`, identifiant de clé non réversible, empreinte du document, paramètres, configuration de routage, version de l'application. | Filtrage possible par ces champs dans l'outil. |
+| N-19 | P0 | **Logs structurés** (JSON) corrélés par `request_id` et `trace_id`, sans contenu de document ni secret. | Vérifié par test. |
+| N-20 | P1 | **Traces publiques d'exemple** liées depuis le README (au moins 3 : un cas nominal, un cas avec régénération ou remplacement, un cas de livraison partielle). | Liens valides à la publication de la v1. |
+| N-21 | P1 | Le traçage reste remplaçable : instrumentation par les mécanismes standards (callbacks LangChain, compatibilité OpenTelemetry), sans dépendance à l'outil dans la logique métier. | Le traçage se désactive par configuration sans toucher au code métier. |
+
+### 8.6 Maintenabilité et livraison
+
+| ID | Prio | Exigence | Critère |
+|---|---|---|---|
+| N-22 | P0 | **Tests automatisés** : unitaires (avec des modèles simulés déterministes), tests du graphe de génération et vérification, tests d'API et de contrat. | La CI exécute lint, typage, tests et build Docker. Les tests n'appellent aucun LLM réel (hors smoke eval). |
+| N-23 | P0 | **Docker** : `docker compose up` lance l'API avec un fichier `.env`. Un README minimal (démarrage rapide, exemple d'appel) accompagne le MVP. | Lancement local en 3 commandes au plus depuis un clone (US-16). |
+| N-24 | P1 | **README orienté décisions** : problème, démarche, décisions et compromis (reprenant §11), tableau des métriques et références de comparaison, frontière coût/qualité du benchmark, limites connues, traces publiques, démarrage rapide. | Relu par au moins une personne extérieure *(choix par défaut)*. |
+| N-25 | P1 | **Instance publique** déployée, dans un budget total ≤ 20 $/mois (hébergement + LLM) : **limite de crédit mensuelle sur la clé OpenRouter** de l'instance, clés de démo à quota faible. | Plafond documenté (sans valeur secrète). Une requête refusée pour plafond atteint renvoie une 503 explicite. L'instance répond au healthcheck. |
+
+---
+
+## 9. Contraintes
+
+### 9.1 Stack technique (versions vérifiées le 2026-11-27 sur PyPI et docs.langchain.com)
+
+| Élément | Contrainte | Version actuelle constatée |
+|---|---|---|
+| Python | **3.14** (3.15.0 sortie le 2026-10-09, à réévaluer, voir Q-9). LangChain exige désormais Python ≥ 3.11. | 3.15.0 dernière stable, 3.14 maintenue jusqu'en 2030-10 |
+| LangChain | 1.x (`>=1.0,<2.0`) | langchain 1.5.2, langchain-core 1.8.5 |
+| LangGraph | 1.x (`>=1.0,<2.0`) pour l'orchestration génération/vérification (boucles conditionnelles, exécution parallèle via `Send`, timeouts par nœud) | 1.2.24 |
+| Accès aux modèles | **OpenRouter uniquement**, via `langchain-openrouter` (`ChatOpenRouter` : sortie structurée `json_schema` ou `function_calling`, coût renvoyé dans les métadonnées, paramètres de routage fournisseur, plugins et raisonnement). Le paquet est encore en 0.x : épingler la version mineure. | langchain-openrouter 0.3.0 |
+| Embeddings | API d'embeddings d'OpenRouter (compatible OpenAI) | catalogue OpenRouter |
+| Découpage | langchain-text-splitters 1.x | 1.2.0 |
+| Observabilité et évaluation | LangSmith (SDK `langsmith`), région UE possible | 0.16.2 |
+| API | FastAPI, Pydantic 2 | fastapi 0.165.0, pydantic 2.14.4 |
+| Licences des dépendances | Compatibles avec une licence permissive pour le repo : **pas de dépendance AGPL** (par exemple PyMuPDF ou pymupdf4llm sont exclus) | — |
+
+### 9.2 Autres contraintes
+
+- **Délai** : 4 à 6 semaines à temps partiel au total ; le MVP d'abord (§13).
+- **Budget** : instance publique ≤ 20 $/mois au total. Évaluation et benchmark : budget plafonné par exécution, fixé à la conception (ordre de grandeur visé : quelques dollars).
+- **Pas de persistance** : aucune base de données ni vector store persistant n'est requis pour faire tourner le service.
+- **Mono-instance** pour l'instance publique (les compteurs de limitation sont en mémoire).
+- **Plateforme d'hébergement** : son timeout HTTP doit dépasser l'échéance serveur (F-16) avec de la marge (voir Q-1).
+- **Open source** : repo public, licence permissive (voir Q-3). Le corpus d'évaluation doit être compatible avec la licence.
+
+---
+
+## 10. Métriques de succès
+
+### 10.1 Définitions
+
+| Métrique | Définition | Mesurée par |
+|---|---|---|
+| **Taux de fidélité** | Part des questions livrées dont toutes les bonnes réponses sont soutenues par les passages cités. | Juge calibré (N-3), vérifié sur l'échantillon annoté |
+| **Taux de clé exacte** | Part des questions livrées dont l'ensemble des options vraies d'après le document entier est exactement la clé déclarée (une option pour `single`, l'ensemble déclaré pour `multiple`). Publié aussi par type. | Juge calibré |
+| **Plausibilité des distracteurs** | Part des distracteurs jugés plausibles (même nature, ni absurdes ni trivialement faux). | Juge calibré |
+| **Justesse de difficulté** | Part des questions dont la difficulté jugée correspond au niveau demandé. | Juge calibré |
+| **Couverture@N** | Le document (ou la zone ciblée) est découpé en N zones contiguës de taille égale, où N est le nombre de questions livrées. Couverture = part des zones contenant au moins un passage cité. *(choix par défaut, voir Q-10)* | Calcul déterministe |
+| **Taux de rejet au premier passage** | Part des questions candidates rejetées par le vérifieur à la première vérification. Indicateur suivi, sans cible : un taux proche de 0 % suggère un vérifieur trop laxiste. | Rapports de génération |
+| **Rappel du vérifieur** | Part des questions défectueuses (selon les annotateurs humains) que le vérifieur a rejetées. | Annotations (N-2) |
+| **Taux de livraison** | Questions livrées / questions demandées. | Rapports de génération |
+| **Coût par quiz** | Coût réel en dollars d'une génération, toutes tâches comprises (embeddings et OCR inclus), tel que renvoyé par OpenRouter. | Rapport (F-26) |
+| **Latence** | Durée de bout en bout de la requête, p50 et p95. | Évaluation et traces |
+| **Accord juge/humain** | Accord par critère entre le juge d'évaluation et les annotations humaines, avec le kappa de Cohen. | Annotations (N-2) |
+| **CER de l'OCR** | Taux d'erreur caractère des transcriptions OCR, comparées aux transcriptions humaines. | Pages annotées (N-2) |
+| **Coût OCR par page** | Coût moyen de transcription d'une page. | Rapports de génération |
+
+### 10.2 Critères de sortie du MVP
+
+- Un PDF avec couche texte ou un texte envoyé à l'API, lancée dans Docker, renvoie un quiz vérifié avec citations, mélangeant questions `single` et `multiple` si demandé.
+- 100 % des citations sont valides (F-9) et aucune erreur 500 ne survient sur l'évaluation minimale (N-27).
+- Coût réel et latence figurent dans chaque rapport ; chaque génération a sa trace LangSmith.
+- La CI est verte : lint, typage, tests, build Docker, scan de secrets.
+- L'évaluation minimale a produit une première mesure de référence (sans cible bloquante).
+
+### 10.3 Cibles de la v1 (révisables après le benchmark, fin de l'itération 1)
+
+Quiz de référence : 10 questions, document d'environ 30 pages avec couche texte, configuration de routage par défaut issue du benchmark.
+
+| Métrique | Cible |
+|---|---|
+| Taux de fidélité | ≥ 95 % |
+| Taux de clé exacte | ≥ 95 % (`single` et `multiple` publiés séparément) |
+| Plausibilité des distracteurs | ≥ 90 % *(choix par défaut)* |
+| Justesse de difficulté | ≥ 75 % *(choix par défaut)* |
+| Couverture@N | ≥ 80 %, et supérieure d'au moins 20 points à la référence top-k *(choix par défaut pour l'écart)* |
+| Taux de livraison | ≥ 95 % *(choix par défaut)* |
+| Rappel du vérifieur | ≥ 80 % *(choix par défaut)* |
+| Coût par quiz | ≤ 0,10 $ (PDF avec couche texte ; le coût des documents OCRisés est publié à part) |
+| Latence p95 | ≤ 90 s |
+| Accord juge/humain | ≥ 85 % par critère |
+| CER de l'OCR | ≤ 3 % sur des pages imprimées lisibles *(choix par défaut)* |
+| Citations valides (F-9) | 100 % |
+
+### 10.4 Succès « vitrine »
+
+- Le README présente au moins 5 décisions argumentées, chacune avec son compromis et un chiffre à l'appui.
+- La comparaison avec les références (top-k naïf, sans vérification) et la frontière coût/qualité du benchmark sont publiées.
+- Au moins 3 traces publiques sont liées.
+- Un évaluateur lance le projet en local en 3 commandes au plus.
+
+---
+
+## 11. Décisions et compromis
+
+Ce journal alimentera directement le README.
+
+| # | Décision | Alternatives écartées | Pourquoi | Compromis assumé |
+|---|---|---|---|---|
+| D1 | **API synchrone, réponse JSON unique**, sans streaming | Jobs asynchrones avec polling ou webhook ; streaming SSE | L'utilisateur attend de toute façon le quiz. C'est le contrat le plus simple à intégrer et à tester. | Plafonds d'entrée (F-4), échéance serveur et livraison partielle (F-16). Aucune progression visible pendant l'attente (piste F-33). |
+| D2 | **One-shot, aucune persistance** : index des passages en mémoire, propre à chaque requête | Vector store persistant (pgvector/Supabase, Qdrant) ; cache par empreinte | Rien à stocker pour un usage one-shot. Pas de données utilisateur à protéger ni à purger. Exploitation plus simple. | L'exigence initiale de « vector store persistant » est abandonnée. Le document est ré-ingéré (et réOCRisé) à chaque requête : coût mesuré, cache envisageable via F-34. |
+| D3 | **Génération par plan de couverture** ; la recherche par similarité sert à la vérification (vérité de chaque option sur le document entier), aux distracteurs et à la déduplication | RAG classique top-k depuis une requête | La recherche top-k concentre les questions sur quelques passages, ce qui est mal adapté à un quiz. | Plus d'appels LLM qu'une génération en un seul prompt. Compensé par le routage et mesuré (coût par quiz). |
+| D4 | **Remplacer** une question qui échoue durablement, dans un budget borné | L'écarter et livrer un quiz partiel ; la livrer marquée « non vérifiée » | L'intégrateur obtient le nombre demandé, et rien de non vérifié n'est livré. | Coût et latence moins prévisibles, donc budget global et échéance (F-16). |
+| D5 | **LangSmith** pour l'observabilité et l'évaluation | Langfuse Cloud ; Langfuse auto-hébergé | Natif à LangChain et LangGraph, intégration pytest pour les évaluations, liens de traces publics, région UE, offre gratuite suffisante (5 000 traces/mois). | SaaS propriétaire, traces conservées 14 jours en gratuit, d'où l'instrumentation standard (N-21) et le masquage (F-31). |
+| D6 | **Clés API statiques** via l'environnement, limitation de débit et de simultanéité | Clés émises par un admin avec budget en dollars par clé ; inscription libre | Simplicité, aucune base de données requise. | Pas de budget par clé client : la protection financière repose sur la limite de crédit de la clé OpenRouter et sur les limites de débit (N-25). |
+| D7 | **Vérifieur d'une autre famille que le générateur** ; **juge d'évaluation indépendant du vérifieur** et calibré sur des annotations humaines | Même modèle partout ; juge non calibré | Limite le biais d'auto-complaisance et rend les métriques défendables. | Environ 100 annotations à produire. |
+| D8 | **Pas d'UI en v1**, mais un cœur prêt pour une UI (F-12) | Page statique ; Streamlit ou Gradio | L'utilisateur cible est développeur ; une UI viendra plus tard, sur n'importe quelle technologie. | Moins parlant pour un public non technique, compensé par le README et les traces. |
+| D9 | **QCM à réponse unique ou multiple**, avec une clé toujours exprimée comme une liste | Réponse unique seulement ; vrai/faux ; réponse courte | Les réponses multiples sont attendues par les intégrateurs et testent mieux la compréhension. Un schéma unique simplifie le contrat. | La vérification doit juger la vérité de chaque option (F-13b), et l'évaluation publie les métriques par type. |
+| D10 | **Python 3.14** | 3.15 | La 3.15 est récente ; certaines dépendances natives risquent de ne pas suivre. | Réévaluation prévue (Q-9). |
+| D11 | **Routage statique par tâche**, configurable | Profils par requête ; routage dynamique | Simple à évaluer et à expliquer ; la frontière coût/qualité se publie configuration par configuration. | Pas d'adaptation fine selon la difficulté du passage (piste F-28). |
+| D12 | **OpenRouter comme passerelle unique** vers les modèles, avec **choix des modèles par benchmark** | SDK directs Anthropic, OpenAI et Mistral ; proxy LiteLLM auto-hébergé | Une seule clé et une seule intégration pour tout le catalogue : le benchmark compare des dizaines de modèles sans code supplémentaire. Coût réel renvoyé par appel (plus de table de prix à maintenir). Repli entre fournisseurs natif. Limite de crédit par clé pour plafonner la facture. | Dépendance à un intermédiaire unique (point de défaillance, un saut réseau de plus, frais de plateforme). Paquet LangChain encore en 0.x. Données transitant par un acteur supplémentaire (N-15, N-26). |
+| D13 | **OCR par modèle de vision via OpenRouter**, page par page, seulement pour les pages sans couche texte | OCR local (Tesseract, Docling) ; moteur `mistral-ocr` du plugin d'analyse de PDF d'OpenRouter | Aucune dépendance lourde dans l'image Docker. Pages traitées en parallèle, compatible avec l'échéance synchrone (un OCR local sur CPU tient mal 30 pages en moins de 2 minutes). Même passerelle, coût tracé, modèle choisi par benchmark (CER et coût par page). Le plugin d'OpenRouter injecte le texte analysé dans le contexte d'un modèle, sans renvoyer une transcription localisée par page exploitable pour les citations. | Risque de transcription inventée par le modèle : mesure du CER (N-2), température nulle, pages marquées `ocr` dans les citations. Coût par page à surveiller (publié à part). |
+| D14 | **MVP d'abord, puis itérations** (P0 = MVP, P1 = v1) | Tout livrer en un bloc | Un quiz vérifié de bout en bout tôt, puis des améliorations guidées par la mesure. | Certaines exigences « vitrine » (benchmark, README final, instance publique) arrivent après le MVP. |
+
+---
+
+## 12. Questions ouvertes
+
+Ces questions seront tranchées pendant le développement, au plus tard à l'étape indiquée ; la réponse sera reportée dans ce document.
+
+| # | Question | Impact | Proposition | Échéance |
+|---|---|---|---|---|
+| Q-1 | **Plateforme d'hébergement** de l'instance publique : timeout HTTP ≥ échéance serveur + marge, ≤ 20 $/mois, région UE souhaitable. | Échéance F-16, budget N-25 | À comparer à la conception (conteneurs serverless ou petite VM) | Itération 3 |
+| Q-2 | **Modèles du MVP** avant benchmark, et **liste des candidats** du benchmark. | Coût, qualité | **MVP tranché** (DESIGN §10.2) : modèles légers, seuls compatibles avec la cible de coût (`anthropic/claude-haiku-5.5` en génération, `openai/gpt-6-luna` en vérification, `openai/text-embedding-3-small`). Candidats du benchmark : au moins 3 familles par tâche | Itération 1 |
+| Q-3 | **Licence** du repo. | Réutilisation, compatibilité du corpus | **Tranchée : MIT** (toutes les dépendances retenues sont compatibles) | — |
+| Q-4 | **Composition exacte du corpus** et droit de le redistribuer dans le repo. | N-1 | Liste à établir au début de l'itération 1 | Itération 1 |
+| Q-5 | **Code HTTP quand aucune question n'est validée** (budget ou échéance épuisés). | Contrat d'API | **Tranchée** (DESIGN §12.4) : 422 `no_valid_question` si les tentatives ont abouti mais ont toutes été rejetées, 503 `upstream_unavailable` si la majorité ont échoué sur des erreurs d'OpenRouter | — |
+| Q-6 | **Distribution des clés de démo** de l'instance publique : publiées avec un quota très faible, ou données sur demande ? | Budget, exposition | Sur demande, avec un quota faible | Itération 3 |
+| Q-7 | **Valeurs par défaut** des limites (débit, simultanéité, échéance, budget de tentatives, pages OCR). | Expérience et coût | Celles du document, à ajuster après les mesures | Itération 1 |
+| Q-8 | **Focus par sections dans un PDF** : la détection des titres dans un PDF n'est pas fiable. | F-11 | MVP : plages de pages pour un PDF, titres pour du texte ou du Markdown ; sections PDF si une détection fiable se révèle simple | Itération 2 |
+| Q-9 | **Passage à Python 3.15** une fois l'écosystème prêt. | Maintenance | Revoir à la release de la v1 | v1 |
+| Q-10 | **Définition de la couverture** : zones de taille égale (proposée) ou sections structurelles pondérées ? | O2, cible §10 | **Tranchée : zones de taille égale**, aussi utilisées par le planificateur (DESIGN §6) | — |
+| Q-11 | **Pertinence pédagogique** (questions sur les notions importantes plutôt que sur des détails) : faut-il une métrique dédiée ? | Qualité perçue | Critère du juge, sans cible chiffrée en v1 | Itération 1 |
+| Q-12 | **Explication par option** pour les questions à réponses multiples (pourquoi chaque option est vraie ou fausse). | Valeur pédagogique, coût | Explication globale au MVP ; explication par option si le surcoût mesuré est faible | Itération 1 |
+
+---
+
+## 13. Découpage en phases
+
+Calendrier indicatif pour 4 à 6 semaines à temps partiel. Chaque phase se termine sur un livrable démontrable. Après le MVP, l'ordre des itérations peut changer selon ce que les mesures révèlent ; le PRD est alors mis à jour.
+
+### Phase 1 — MVP (semaines 1 à 3)
+
+**Jalon 1a — Fondations (semaine 1)**
+- Repo, CI (lint, typage, tests, build Docker, scan de secrets), Docker et `docker compose`, configuration par environnement.
+- API squelette : authentification (F-22), erreurs (F-19), endpoints d'exploitation (F-20), corrélation (F-21).
+- Ingestion texte, Markdown et PDF avec couche texte, passages localisés (F-1 à F-5).
+
+**Jalon 1b — Cœur (semaines 2 et 3)**
+- Plan de couverture, QCM `single` et `multiple`, citations, difficultés, focus (F-7 à F-11, F-37).
+- Boucle de vérification, régénération, remplacement, budget et échéance (F-13 à F-16), rapport (F-17).
+- OpenRouter, routage par tâche, coût réel (F-24 à F-26), politique de données (N-26), traces LangSmith (N-17 à N-19).
+- Évaluation minimale (N-27), README de démarrage rapide (N-23).
+- **Livrable** : critères de sortie du MVP atteints (§10.2).
+
+### Phase 2 — Itération 1 : mesurer et choisir les modèles (semaine 4)
+- Corpus complet, annotation d'environ 100 questions et de pages OCR, calibration du juge (N-1 à N-3).
+- Évaluation rejouable, références top-k et sans vérification (N-4, N-5), smoke eval en CI (N-6).
+- **Benchmark de modèles via OpenRouter** (F-38) ; choix de la configuration par défaut ; révision des cibles (§10.3).
+- **Livrable** : premier rapport d'évaluation et premier rapport de benchmark publiés dans le repo.
+
+### Phase 3 — Itération 2 : élargir les entrées et les sorties (semaine 5)
+- OCR des PDF scannés et images (F-35, F-36), avec benchmark du modèle OCR (CER et coût par page).
+- URL web (F-6), flashcards (F-29).
+- **Livrable** : un PDF scanné, une image et une URL produisent un quiz vérifié ; flashcards disponibles.
+
+### Phase 4 — Itération 3 : durcir et publier (semaine 6)
+- Limitation de débit et de simultanéité (F-23), bascule de modèle (F-27), injection de prompt (F-30), masquage des traces (F-31), instrumentation remplaçable (N-21), scan de vulnérabilités (N-16).
+- Instance publique avec limite de crédit OpenRouter (N-25, Q-1), traces publiques (N-20), README final (N-24).
+- **Livrable** : v1 publique, avec README, métriques, benchmark et traces.
+
+### Phase 5 — Après la v1
+- Serveur MCP (F-32), événements de progression et UI (F-33), cache par empreinte si les mesures le justifient (F-34), profils par requête (F-28), autres formats de questions.
+
+---
+
+## 14. Annexes
+
+### 14.1 Glossaire
+- **Passage** : unité de découpage du document, localisée (page, positions de début et de fin, origine `text_layer` ou `ocr`).
+- **Plan de couverture** : répartition des questions à générer sur l'ensemble du document ou de la zone ciblée.
+- **Clé de réponse** : liste des index des bonnes options d'une question (un seul index pour `single`).
+- **Vérifieur** : étape du pipeline qui contrôle chaque question candidate (F-13).
+- **Juge d'évaluation** : modèle utilisé hors production pour noter les questions livrées, calibré sur des annotations humaines (N-3).
+- **Livraison partielle** : réponse qui contient moins de questions que demandé, avec le motif dans le rapport.
+- **CER** (Character Error Rate) : distance d'édition entre la transcription OCR et la transcription humaine, rapportée au nombre de caractères.
+
+### 14.2 Sources vérifiées
+- Versions des paquets : API JSON de PyPI (`pypi.org/pypi/<paquet>/json`), relevées le 2026-11-27.
+- Python : [python.org/downloads](https://www.python.org/downloads/).
+- LangChain et OpenRouter : [modèles et `ChatOpenRouter`](https://docs.langchain.com/oss/python/langchain/models), [fournisseur OpenRouter](https://docs.langchain.com/oss/python/integrations/providers/openrouter) ; champs de `ChatOpenRouter` vérifiés dans le paquet `langchain-openrouter` 0.3.0.
+- OpenRouter : [PDF et moteurs d'analyse](https://openrouter.ai/docs/guides/overview/multimodal/pdfs), [suivi de l'usage et du coût](https://openrouter.ai/docs/cookbook/administration/usage-accounting), [modèles de repli](https://openrouter.ai/docs/guides/routing/model-fallbacks), [contrôle de la collecte de données](https://openrouter.ai/docs/guides/features/sovereign-ai), [embeddings](https://openrouter.ai/docs/api_reference/embeddings), [limite de crédit par clé](https://openrouter.ai/docs/guides/best-practices/capping-shared-agent-keys).
+- LangGraph, API `Send` et timeouts : [graph-api](https://docs.langchain.com/oss/python/langgraph/graph-api#send), [fault-tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance).
+- Sortie structurée : [structured-output](https://docs.langchain.com/oss/python/langchain/structured-output).
+- LangSmith : [conservation et facturation](https://docs.langchain.com/langsmith/usage-and-billing), [partage de traces](https://docs.langchain.com/langsmith/manage-trace#share-a-trace), [intégration pytest](https://docs.langchain.com/langsmith/pytest), [tarifs](https://www.langchain.com/pricing-langsmith).
+- Langfuse (alternative écartée) : [intégration LangChain](https://langfuse.com/integrations/frameworks/langchain), [rachat par ClickHouse](https://langfuse.com/blog/joining-clickhouse).
+
+---
+
+## 15. Historique des versions
+
+| Version | Date | Changements | Motif |
+|---|---|---|---|
+| 0.1 | 2026-10-21 | Première version issue du Q&A. | — |
+| 0.3 | 2026-11-27 | Alignement sur [DESIGN.md](DESIGN.md) (v0.1, puis v0.2 sans impact sur les exigences) : plan de couverture déterministe, retiré du routage des modèles (F-25) ; mention de réponses multiples ajoutée à l'assemblage (F-37, F-13f) ; Q-2 (modèles du MVP), Q-3 (licence MIT), Q-5 (codes HTTP) et Q-10 (couverture) tranchées. | Conception du MVP |
+| 0.2 | 2026-11-27 | **Réponses multiples** ajoutées (F-37, F-7, F-9, F-13, D9, métrique « clé exacte »). **OCR** des PDF scannés et images ajouté en P1 (F-35, F-36, D13), au lieu d'un non-objectif. **OpenRouter** comme passerelle unique (F-24 à F-27, D12, N-25, N-26) et **benchmark de modèles** (F-38). Coût réel renvoyé par OpenRouter à la place d'une table de prix. **Priorités refondues autour d'un MVP** (P0 = MVP, P1 = v1 ; D14, §10.2, §13) ; évaluation minimale au MVP (N-27). Contrainte de licence (pas d'AGPL). Versions de la stack mises à jour. Le PRD devient explicitement un document vivant. | Relecture de la v0.1 par l'auteur |

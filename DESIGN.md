@@ -1,0 +1,731 @@
+# QuizTonic — Document de conception
+
+| | |
+|---|---|
+| **Version** | 0.2 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec) |
+| **Date** | 2026-11-27 |
+| **Référence** | [PRD.md](PRD.md) v0.3 |
+| **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
+| **Statut** | Document vivant, révisé avec le PRD |
+
+> Le PRD dit **quoi** et **pourquoi** ; ce document dit **comment**. En cas de contradiction, le PRD fait foi et ce document est corrigé. Les identifiants F-x, N-x, D-x renvoient au PRD.
+>
+> Les décisions propres à la conception sont numérotées **C-x** et regroupées en §22.
+
+---
+
+## 1. Principes d'architecture
+
+1. **Un cœur indépendant du transport (F-12).** Toute la logique vit dans une bibliothèque Python (`quiztonic.service`). L'API REST, la CLI d'évaluation et le futur serveur MCP n'en sont que des adaptateurs.
+2. **Le déterministe d'abord, le LLM ensuite.** Tout ce qui se vérifie par du code est vérifié par du code avant tout appel de modèle : schéma, citations littérales, ciblage, langue, doublons, plan de couverture. C'est moins cher, plus rapide et reproductible.
+3. **Le LLM juge des faits atomiques, le code agrège.** Le vérifieur rend un verdict par option et par critère ; c'est le code qui en déduit « clé exacte » et « question acceptée ». On ne demande jamais à un modèle de conclure lui-même s'il a raison.
+4. **Borné par construction.** Plafonds d'entrée, budget de tentatives, échéance, concurrence et timeouts sont des objets explicites, testés, et non des conventions.
+5. **Tout est mesuré.** Chaque appel de modèle a une tâche, un coût réel, une latence et une place dans la trace. Les métriques d'évaluation se calculent sur les mêmes structures que le rapport renvoyé à l'intégrateur.
+
+---
+
+## 2. Vue d'ensemble
+
+```mermaid
+flowchart LR
+    subgraph Adaptateurs
+        API[API REST FastAPI]
+        CLI[CLI : eval, benchmark, hash-key]
+        MCP[Serveur MCP - après v1]
+    end
+    subgraph Coeur["Cœur : quiztonic"]
+        SVC[QuizService]
+        ING[Ingestion]
+        IDX[Index en mémoire]
+        GRAPH[Graphe LangGraph : planifier, générer, vérifier, remplacer]
+        REP[Assemblage quiz et rapport]
+    end
+    subgraph Externes
+        OR[OpenRouter : modèles et embeddings]
+        LS[LangSmith : traces et expériences]
+    end
+    API --> SVC
+    CLI --> SVC
+    MCP -.-> SVC
+    SVC --> ING --> IDX --> GRAPH --> REP
+    GRAPH --> OR
+    IDX --> OR
+    SVC -.traces.-> LS
+```
+
+### 2.1 Arborescence du dépôt
+
+```text
+quiztonic/
+├── PRD.md, DESIGN.md, README.md, LICENSE (MIT)
+├── pyproject.toml, uv.lock
+├── Dockerfile, compose.yaml, .env.example, .dockerignore
+├── Makefile                      # install, lint, typecheck, test, run, eval
+├── .pre-commit-config.yaml       # ruff, gitleaks
+├── .github/workflows/ci.yml
+├── src/quiztonic/
+│   ├── config.py                 # Settings (pydantic-settings)
+│   ├── service.py                # QuizService : point d'entrée public du cœur
+│   ├── domain/                   # modèles Pydantic purs, sans dépendance externe
+│   │   ├── document.py           # Document, Page, Section, Passage
+│   │   ├── options.py            # QuizOptions, distributions, focus
+│   │   ├── quiz.py               # Question, Citation, Quiz
+│   │   ├── report.py             # GenerationReport, CostBreakdown
+│   │   └── errors.py             # exceptions métier avec code machine stable
+│   ├── ingestion/
+│   │   ├── sources.py            # TextSource, PdfSource (P1 : ImageSource, UrlSource)
+│   │   ├── pdf.py                # extraction pypdfium2, page par page
+│   │   ├── normalize.py          # normalisation du texte
+│   │   ├── segment.py            # sections, passages, offsets
+│   │   └── language.py           # détection FR/EN
+│   ├── retrieval/
+│   │   ├── embeddings.py         # OpenRouterEmbeddings (interface LangChain Embeddings)
+│   │   └── index.py              # PassageIndex au-dessus d'InMemoryVectorStore
+│   ├── llm/
+│   │   ├── port.py               # protocole StructuredModel
+│   │   ├── openrouter.py         # implémentation ChatOpenRouter
+│   │   ├── costs.py              # CostTracker (callback LangChain)
+│   │   ├── catalog.py            # validation des modèles au démarrage
+│   │   └── prompts/              # gabarits versionnés (.md)
+│   ├── generation/
+│   │   ├── planner.py            # zones et slots (déterministe)
+│   │   ├── schemas.py            # schémas de sortie des modèles
+│   │   ├── generator.py          # nœud de génération
+│   │   ├── checks.py             # pré-contrôles déterministes
+│   │   ├── verifier.py           # nœud de vérification et agrégation
+│   │   ├── runtime.py            # contexte d'exécution : budget, échéance, collecteur
+│   │   ├── graph.py              # graphe parent et sous-graphe de slot
+│   │   └── assemble.py           # quiz et rapport finaux
+│   ├── api/
+│   │   ├── app.py                # fabrique FastAPI, lifespan
+│   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready
+│   │   ├── schemas.py            # DTO d'API (distincts du domaine)
+│   │   ├── auth.py               # clés API hachées
+│   │   ├── problems.py           # erreurs RFC 9457
+│   │   └── middleware.py         # request_id, logs d'accès
+│   ├── observability/
+│   │   ├── logging.py            # structlog JSON
+│   │   └── tracing.py            # métadonnées LangSmith, run_id
+│   └── cli.py                    # Typer : hash-key, eval, (P1) benchmark
+├── evals/
+│   ├── datasets/mini/            # manifeste + documents du MVP (N-27)
+│   ├── judge.py, metrics.py, runner.py
+│   └── results/                  # rapports versionnés
+└── tests/
+    ├── unit/, graph/, api/
+    └── fixtures/                 # petits PDF et textes libres de droits
+```
+
+Règle de dépendance : `domain` ne dépend de rien ; `ingestion`, `retrieval`, `llm` dépendent de `domain` ; `generation` dépend des trois ; `service` orchestre ; `api` et `cli` ne dépendent que de `service` et `domain`. La règle est vérifiée en CI par un test d'imports *(choix : `import-linter`, P1 si le temps manque)*.
+
+---
+
+## 3. Déroulé d'une requête
+
+```mermaid
+sequenceDiagram
+    participant C as Intégrateur
+    participant A as API
+    participant S as QuizService
+    participant I as Ingestion
+    participant X as Index
+    participant G as Graphe
+    participant O as OpenRouter
+    C->>A: POST /v1/quizzes/from-file (PDF + options)
+    A->>A: auth, validation, request_id, trace_id
+    A->>S: generate(source, options, deadline)
+    S->>I: ingest (thread) → Document
+    S->>X: build (embeddings des passages)
+    X->>O: POST /embeddings (par lots)
+    S->>G: ainvoke(state, context, run_id=trace_id)
+    G->>G: plan (zones et slots)
+    par un slot par question
+        G->>O: générer (modèle « generation »)
+        G->>G: pré-contrôles
+        G->>O: vérifier (modèle « verification »)
+    end
+    G->>G: replan (remplacements) ou finalize
+    S-->>A: QuizResult (quiz + rapport)
+    A-->>C: 200 JSON
+```
+
+L'échéance part de la réception de la requête : l'ingestion et l'indexation consomment le même budget de temps que la génération.
+
+---
+
+## 4. Ingestion
+
+### 4.1 Sources
+
+Une source est un type somme (`TextSource | PdfSource`, puis `ImageSource | UrlSource` en P1). L'ingestion produit un `Document` immuable :
+
+- `text` : le texte normalisé complet, unique référence pour toutes les positions (offsets) ;
+- `pages` : liste de `(numéro, start, end, origin)` où `origin ∈ {text_layer, ocr}` ;
+- `sections` : liste de `(titre, niveau, start, end)` ;
+- `passages` : liste de `Passage(id, start, end, page_start, page_end, section_id, origin)` ;
+- `language`, `fingerprint` (SHA-256 du contenu source), `stats` (pages, caractères, pages ignorées).
+
+Le parsing est synchrone et CPU : il s'exécute dans un thread (`anyio.to_thread.run_sync`) pour ne pas bloquer la boucle asyncio.
+
+### 4.2 PDF (F-2)
+
+Bibliothèque : **pypdfium2** (BSD-3 / Apache-2.0, bindings de PDFium) *(C-1)*. Elle est rapide, sans dépendance système, extrait le texte page par page et **rend les pages en image**, ce dont l'OCR aura besoin en P1. PyMuPDF est exclu (AGPL), pdfplumber/pdfminer sont nettement plus lents.
+
+- Extraction page par page. Une page est « sans texte exploitable » si elle contient moins de 50 caractères non blancs *(choix par défaut)*.
+- MVP : PDF sans aucune page exploitable → `pdf_no_text_layer` (422) ; pages sans texte d'un PDF mixte → ignorées, avertissement `pages_skipped` dans le rapport.
+- PDF chiffré ou illisible → `pdf_unreadable` (422).
+- Type réel contrôlé par la signature du fichier (`%PDF-`), pas par l'extension ni par le `Content-Type` déclaré → sinon 415.
+- Plafonds vérifiés **avant** l'extraction complète : taille de l'upload (en-tête `Content-Length`, puis lecture bornée en flux), nombre de pages (lu à l'ouverture du document).
+
+### 4.3 Normalisation
+
+Appliquée une fois, à l'ingestion ; tout le reste travaille sur le texte normalisé, donc les citations restent exactes :
+
+- Unicode **NFKC** (décompose les ligatures fréquentes dans les PDF, comme `ﬁ` → `fi`), apostrophes typographiques `’ ‘` → `'`, guillemets anglais `“ ”` → `"` (les guillemets français « » sont conservés), suppression des caractères de contrôle, espaces insécables → espaces. Le modèle ne voit que ce texte normalisé : ses citations peuvent donc correspondre à l'identique ;
+- recollage des mots coupés en fin de ligne (`exem-\nple` → `exemple`) ;
+- fusion des retours à la ligne simples à l'intérieur d'un paragraphe, conservation des doubles ;
+- pages jointes par `\n\n`, avec la table des offsets de pages.
+
+La suppression des en-têtes et pieds de page répétés est une amélioration P1, mesurée sur le corpus.
+
+### 4.4 Sections et passages (F-3)
+
+- **Markdown** : les titres ATX (`#` à `######`) délimitent des sections, par simple analyse ligne à ligne qui conserve les offsets. Le `MarkdownHeaderTextSplitter` de LangChain n'est pas utilisé, car il ne garde pas les positions.
+- **Texte brut et PDF** : une section implicite par document au MVP (Q-8 pour les titres PDF).
+- **Passages** : chaque section est découpée avec `RecursiveCharacterTextSplitter` (langchain-text-splitters) avec `chunk_size=1200` caractères, `chunk_overlap=150`, `add_start_index=True` *(choix par défaut)*. L'offset absolu d'un passage est l'offset de la section plus `start_index`. Un passage ne franchit jamais une limite de section.
+- Le chevauchement ne gêne pas les citations : une citation est résolue en offsets absolus dans `Document.text`, pas dans le passage.
+
+### 4.5 Langue (F-5)
+
+**py3langid** (BSD-3, 4,6 Mo, sans téléchargement au démarrage) *(C-2)*. Lingua, plus précis, pèse 170 Mo par wheel ; fast-langdetect télécharge son modèle à l'exécution. La détection utilise le modèle **complet** (toutes langues), sur un échantillon réparti dans le document : si la langue la plus probable n'est ni `fr` ni `en`, le document est classé « autre » et le rapport porte l'avertissement `language_unsupported`. Restreindre le modèle à FR/EN n'est pas une option : vérification faite, il classe alors un texte allemand comme anglais avec 97 % de confiance.
+
+### 4.6 Plafonds (F-4)
+
+| Plafond | Défaut | Erreur |
+|---|---|---|
+| Taille de fichier | 20 Mo | 413 `payload_too_large` |
+| Pages PDF | 100 | 413 `too_many_pages` |
+| Caractères après extraction | 250 000 | 413 `document_too_long` |
+| Texte vide ou trop court (< 500 caractères) | — | 422 `document_too_short` |
+
+---
+
+## 5. Index et recherche
+
+### 5.1 Embeddings
+
+`langchain-openrouter` ne fournit pas de classe d'embeddings. On écrit un adaptateur `OpenRouterEmbeddings` qui implémente l'interface `langchain_core.embeddings.Embeddings` au-dessus de `POST https://openrouter.ai/api/v1/embeddings` avec httpx *(C-3)* :
+
+- envoi par lots (entrée en tableau), en asynchrone ;
+- remonte `usage` à chaque appel vers le `CostTracker` ; si la réponse ne contient pas de coût, le coût est **estimé** (tokens × prix du modèle lu au démarrage dans `/api/v1/embeddings/models`) et marqué `cost_source: "estimated"` (F-26 : jamais de zéro silencieux) ;
+- même politique de données (`provider`) que les modèles de chat.
+
+L'alternative `OpenAIEmbeddings(base_url=…)` de langchain-openai a été écartée : elle ne remonte ni l'usage ni le coût, et sa vérification de longueur repose sur le tokenizer d'OpenAI.
+
+### 5.2 Index
+
+`PassageIndex` encapsule un `InMemoryVectorStore` de langchain-core (similarité cosinus) *(C-4)*. Il vit le temps d'une requête et n'est jamais sérialisé (D2). Il est transmis au graphe par le **contexte d'exécution** LangGraph, pas par l'état. Coût d'indexation d'un document de 30 pages : environ 20 000 tokens, soit environ 0,0004 $ avec `openai/text-embedding-3-small`.
+
+### 5.3 Trois usages de la recherche (D3)
+
+| Usage | Requête | Portée | k |
+|---|---|---|---|
+| Passages liés, pour les questions difficiles et les distracteurs | centroïde des passages de la zone | zone ciblée (`focus`), hors zone courante, pour que les citations restent dans le focus | 3 |
+| Preuves pour la vérification de chaque option | énoncé + option | document entier | 3 par option, dédoublonnés |
+| Détection de doublons | énoncé + bonnes réponses | questions déjà acceptées | 1 |
+
+Recherche dense seule au MVP. Si l'évaluation montre des preuves manquées sur des noms propres, des dates ou des nombres, une recherche hybride (BM25 + dense, fusion RRF) sera ajoutée en itération 1.
+
+---
+
+## 6. Planification de la couverture (F-8, F-10, F-11, F-37)
+
+Le plan est **déterministe**, sans appel de modèle *(C-5)*. C'est ce qui garantit la couverture par construction, à un coût nul, et c'est cohérent avec la métrique Couverture@N (zones de taille égale, Q-10).
+
+1. **Zone ciblée** : les passages dans le `focus` (plage de pages, ou titres de sections pour le Markdown), sinon tout le document.
+2. **Zones** : la zone ciblée est découpée en N zones contiguës de poids égal en caractères, N étant le nombre de questions demandées. Une zone contient au moins un passage. S'il y a moins de passages que de questions, plusieurs slots partagent une zone, et la déduplication évite les questions redondantes.
+3. **Slots** : un slot = `(slot_id, zone_id, difficulté, type)`. Les difficultés et les types demandés sont répartis sur les zones par un mélange pseudo-aléatoire initialisé par une graine (`seed`), renvoyée dans le rapport pour rejouer exactement le même plan.
+4. **Contexte de zone** : les passages de la zone, dans la limite de 6 000 tokens estimés (4 caractères par token) *(choix par défaut)*. Si la zone est plus grande, une fenêtre contiguë est choisie dans la zone (position déterminée par la graine). Une sélection par « saillance » est une piste d'itération 1 (Q-11).
+5. **Questions difficiles** : le contexte de zone est complété par les passages liés (§5.3), pour permettre une synthèse entre plusieurs passages.
+
+Remplacement (F-15) : un slot qui échoue définitivement est remplacé par un slot de même difficulté et de même type, placé dans la zone **la moins couverte**, c'est-à-dire sans question acceptée et la plus éloignée des zones déjà couvertes, **en excluant les zones où un slot a déjà échoué définitivement**. Sinon, la zone la moins couverte serait presque toujours celle qui vient d'échouer.
+
+---
+
+## 7. Graphe d'orchestration (LangGraph 1.x)
+
+### 7.1 Structure
+
+```mermaid
+flowchart TD
+    START((début)) --> plan
+    plan -->|Send × slots| solve_slot
+    solve_slot --> replan
+    replan -->|Send × remplacements| solve_slot
+    replan --> finalize
+    finalize --> END((fin))
+
+    subgraph solve_slot [Sous-graphe solve_slot]
+        g[generate] --> pc[precheck]
+        pc -->|échec| d{tentative possible ?}
+        pc -->|ok| v[verify]
+        v -->|accepté| acc[accept]
+        v -->|rejeté| d
+        d -->|oui| g
+        d -->|non| fail[give_up]
+        acc -->|doublon| d
+    end
+```
+
+- **Graphe parent** : `plan` → fan-out `Send("solve_slot", {"slot": s})` pour chaque slot → `replan`. LangGraph n'exécute `replan` qu'une fois tous les slots de la vague terminés. `replan` relance une vague de remplacements via `Send`, ou passe à `finalize`.
+- **Sous-graphe `solve_slot`** : un graphe compilé utilisé comme nœud. Chaque étape (génération, pré-contrôle, vérification) devient une étape visible dans la trace LangSmith.
+- **Pas de checkpointer** : une requête est une exécution unique et sans état (D2, N-12).
+
+### 7.2 État et contexte
+
+| Élément | Où | Contenu |
+|---|---|---|
+| État parent | `TypedDict` | `slots_pending`, `results: Annotated[list[SlotResult], operator.add]`, `wave` |
+| État de slot | `TypedDict` | `slot`, `attempt`, `candidate`, `failures` (motifs cumulés), `outcome` |
+| Contexte d'exécution | `context_schema` (dataclass), transmis par `graph.ainvoke(..., context=...)` | `document`, `index`, `options`, `models` (par tâche), `budget`, `deadline`, `collector`, `settings` |
+
+Les objets non sérialisables (index, modèles, budget, collecteur) vivent dans le contexte et non dans l'état. C'est l'usage prévu de `Runtime[Context]` dans LangGraph 1.x.
+
+Le sous-graphe `solve_slot` déclare lui aussi la clé `results` (même réducteur `operator.add`) : c'est par elle que chaque slot remonte son `SlotResult` au graphe parent. Les autres clés du sous-graphe restent privées.
+
+Le `CostTracker` et les métadonnées de trace sont passés dans la configuration de `graph.ainvoke` (`callbacks`, `metadata`, `tags`, `run_id`, `max_concurrency`) : LangChain les propage à tous les nœuds et à tous les appels de modèles enfants.
+
+### 7.3 Objets de contrôle (`generation/runtime.py`)
+
+- **`AttemptBudget`** : budget global de tentatives de génération (défaut 2 × N, F-16). `try_acquire()` est appelé avant chaque génération. Asyncio étant mono-thread et l'appel ne contenant pas d'`await`, l'opération est atomique sans verrou. Les vagues parallèles respectent donc strictement le budget.
+- **`Deadline`** : instant limite monotone. `remaining()` sert à décider de lancer une tentative (il faut au moins 15 s restantes *(choix par défaut)*) et à borner le timeout de chaque appel de modèle.
+- **`ResultCollector`** : enregistre chaque question **au moment où elle est acceptée**, et porte la détection de doublons (verrou asyncio, car elle fait un `await` d'embedding). Si l'échéance est franchie brutalement, le quiz partiel est assemblé depuis le collecteur, et aucune question validée n'est perdue.
+
+### 7.4 Échéance à trois niveaux (F-16, N-8)
+
+1. **Coopératif** : un slot ne commence pas de tentative quand le temps restant est insuffisant ; `replan` ne lance pas de vague après l'échéance.
+2. **Par nœud** : `timeout=TimeoutPolicy(run_timeout=…)` sur les nœuds qui appellent un modèle (LangGraph ≥ 1.2). Un `NodeTimeoutError` compte comme une tentative échouée.
+3. **Filet de sécurité** : `QuizService` enveloppe l'exécution dans `asyncio.timeout(échéance + 5 s)`. Si ce filet se déclenche, le quiz est assemblé depuis le collecteur avec le motif `deadline_exceeded`.
+
+### 7.5 Concurrence et reprises
+
+- `max_concurrency` (clé de configuration de haut niveau à l'invocation) plafonne les tâches parallèles du graphe. Défaut : 8 *(choix par défaut)*, réglable selon les limites de débit d'OpenRouter.
+- Reprises réseau : `max_retries=2` au niveau du client `ChatOpenRouter`, avec backoff (N-10). Pas de `RetryPolicy` LangGraph sur les mêmes nœuds, pour ne pas multiplier les reprises. Une sortie invalide n'est pas reprise par le client : c'est une tentative échouée qui passe par la boucle de régénération (N-11).
+
+---
+
+## 8. Génération
+
+### 8.1 Entrée du générateur
+
+- Consignes système (en anglais, plus robustes), avec la langue de sortie imposée explicitement.
+- Passages de la zone et passages liés, chacun encadré par `<passage id="p-0042" page="12">…</passage>`, avec l'instruction de traiter ce contenu comme une donnée et jamais comme une consigne (base de F-30).
+- Slot : difficulté visée (avec sa définition, F-10), type (`single` ou `multiple`, règles de F-37).
+- En cas de régénération : la question précédente et les motifs de rejet.
+
+### 8.2 Schéma de sortie (`generation/schemas.py`)
+
+```python
+class CandidateCitation(BaseModel):
+    passage_id: str
+    quote: str                      # extrait littéral, 1 à 3 phrases
+    supports_options: list[int]     # index des options que la citation justifie
+
+class CandidateQuestion(BaseModel):
+    type: Literal["single", "multiple"]
+    stem: str
+    options: list[str]              # exactement 4
+    correct_indices: list[int]
+    explanation: str
+    citations: list[CandidateCitation]
+```
+
+Ces schémas sont conçus pour la **sortie structurée stricte** (`method="json_schema"`) : tous les champs sont requis, sans valeur par défaut ni union ouverte, car le mode strict des fournisseurs l'exige. Les contraintes que JSON Schema exprime mal (4 options, règles de clé) sont contrôlées par les pré-contrôles et non par le schéma.
+
+Température : 0,7 pour la génération (variété des formulations), 0 pour la vérification *(choix par défaut)*.
+
+---
+
+## 9. Vérification (F-13 à F-15)
+
+### 9.1 Pré-contrôles déterministes (`checks.py`)
+
+Exécutés avant tout appel au vérifieur, du moins cher au plus cher. Le premier échec produit un motif de rejet, consigné dans la trace :
+
+| Contrôle | Motif de rejet |
+|---|---|
+| Exactement 4 options, non vides, distinctes après normalisation | `options_invalid` |
+| Clé valide : 1 index pour `single` ; ≥ 2 bonnes et ≥ 1 mauvaise pour `multiple` ; type conforme au slot | `key_invalid` |
+| Chaque citation : passage existant et extrait trouvé tel quel, après normalisation des espaces, dans le passage | `citation_not_found` |
+| Chaque citation dans la zone ciblée (`focus`) | `citation_out_of_focus` |
+| Chaque bonne réponse couverte par au moins une citation (`supports_options`) | `answer_unsupported` |
+| Langue de l'énoncé = langue cible (py3langid) | `wrong_language` |
+
+Une citation validée est **résolue** en offsets absolus, page et extrait. C'est la forme renvoyée à l'intégrateur (F-9, US-4).
+
+### 9.2 Vérifieur LLM
+
+Entrée : la question, les passages cités et les **preuves par option** (§5.3), soit le document entier vu par la recherche. Sortie structurée :
+
+```python
+class OptionVerdict(BaseModel):
+    index: int
+    status: Literal["correct", "incorrect", "not_determinable"]
+    evidence_passage_ids: list[str]
+    rationale: str
+
+class CriterionVerdict(BaseModel):
+    passed: bool
+    rationale: str
+
+class Verification(BaseModel):
+    options: list[OptionVerdict]
+    faithfulness: CriterionVerdict          # (a)
+    distractors_plausible: CriterionVerdict # (c)
+    difficulty_matches: CriterionVerdict    # (d)
+    self_contained: CriterionVerdict        # (e)
+```
+
+### 9.3 Agrégation en code
+
+- **Clé exacte (b)** = l'ensemble des options `correct` est égal à `correct_indices`, et aucune option n'est `not_determinable`. C'est calculé par le code à partir des verdicts par option, pas demandé au modèle.
+- **Acceptée** = clé exacte ∧ (a) ∧ (c) ∧ (d) ∧ (e). Le critère (f) est couvert par les pré-contrôles.
+- Les motifs d'échec (critère, justification, options en désaccord) alimentent la régénération (F-14) et le rapport (F-17).
+
+### 9.4 Doublons
+
+Au moment de l'acceptation, le collecteur compare l'embedding de « énoncé + bonnes réponses » aux questions déjà acceptées. Une similarité cosinus ≥ 0,92 *(choix par défaut, calibré en itération 1)* rejette la question avec le motif `duplicate`, ce qui déclenche une régénération.
+
+### 9.5 Assemblage (`assemble.py`)
+
+- Les questions acceptées sont triées dans l'ordre du document (position de leur première citation) et numérotées `q-01`, `q-02`…
+- **Mention de réponses multiples (F-37)** : pour une question `multiple`, l'assemblage ajoute à l'énoncé une mention normalisée dans la langue du quiz (« (plusieurs réponses possibles) » / « (select all that apply) »). Le générateur a pour consigne de ne pas l'écrire lui-même. C'est déterministe, homogène d'une question à l'autre, et cela n'occupe pas le vérifieur *(C-11)*.
+- La couverture du rapport est calculée selon la définition du PRD (§10.1), avec N = questions livrées.
+
+---
+
+## 10. Accès aux modèles
+
+### 10.1 Port et implémentation
+
+```python
+class StructuredModel(Protocol):
+    async def ainvoke(self, messages: list[BaseMessage], schema: type[T], *,
+                      task: Task, timeout_s: float) -> T: ...
+```
+
+- **Implémentation** : `ChatOpenRouter(model=…, temperature=…, max_retries=2, openrouter_provider={...})` puis `.with_structured_output(schema, method="json_schema", include_raw=True)`. `include_raw` distingue une erreur de parsing (lève `ModelOutputError`, comptée comme tentative échouée) d'une erreur réseau.
+- **Tests** : `ScriptedStructuredModel` renvoie des objets prédéfinis par tâche. Les tests du graphe n'appellent donc jamais de vrai modèle (N-22) *(C-6)*.
+- Chaque appel porte les tags LangChain `task:<nom>` et `slot:<id>`, que lisent le `CostTracker` et LangSmith.
+
+### 10.2 Routage par tâche (F-25)
+
+| Tâche | Usage | Modèle MVP provisoire *(Q-2 ; le benchmark F-38 décidera)* | Prix OpenRouter (entrée/sortie, $/M tokens, relevés le 2026-11-27) |
+|---|---|---|---|
+| `generation` | QCM candidats | `anthropic/claude-haiku-5.5` | 0,10 / 0,50 |
+| `verification` | verdicts | `openai/gpt-6-luna` | 0,10 / 0,50 |
+| `embeddings` | index, preuves, doublons | `openai/text-embedding-3-small` | 0,02 |
+| `judge` (évaluation uniquement) | notation hors production | `google/gemini-4-hydrogen` | 1,50 / 7,50 |
+| `ocr` (P1) | transcription des pages | candidats du benchmark OCR | — |
+
+Le plan de couverture étant déterministe (C-5), il n'a pas de modèle (le PRD est mis à jour en conséquence).
+
+### 10.3 Validation au démarrage (`catalog.py`)
+
+Au démarrage, le catalogue `GET /api/v1/models` (public) est chargé une fois. Pour chaque tâche, on vérifie que :
+- le modèle existe ;
+- il prend en charge `structured_outputs` (et l'entrée image pour l'OCR) ;
+- le générateur et le vérifieur ont des préfixes de fournisseur différents, sauf `QUIZTONIC_ALLOW_SAME_FAMILY=true` (dérogation consignée dans le rapport).
+
+Si OpenRouter est injoignable au démarrage, l'application démarre mais `/v1/ready` renvoie 503 jusqu'à ce que la validation réussisse.
+
+### 10.4 Politique de données (N-26)
+
+Le paramètre `openrouter_provider={"data_collection": "deny"}` est envoyé par défaut ; `QUIZTONIC_OPENROUTER_ZDR=true` ajoute `"zdr": true`. Le même réglage s'applique aux embeddings.
+
+---
+
+## 11. Coûts et latence
+
+### 11.1 Mesure (F-26)
+
+- **`CostTracker`** : un `BaseCallbackHandler` LangChain, créé par requête. Dans `on_llm_end`, il lit `response_metadata["cost"]` (renseigné par `ChatOpenRouter` à partir de `usage.cost`) et `usage_metadata` (tokens), et agrège par tâche grâce au tag `task:*`. Les embeddings y écrivent directement (§5.1).
+- Le rapport contient le coût total et par tâche, les tokens, et un indicateur `cost_complete: false` si un appel n'a pas renvoyé de coût.
+- **LangSmith** : le coût réel par tâche et le coût total sont écrits dans les métadonnées du run racine. La colonne de coût native de LangSmith, calculée à partir de ses propres tables de prix, n'est qu'indicative pour les modèles OpenRouter *(C-7)*.
+
+### 11.2 Estimation pour le quiz de référence (10 questions, 30 pages)
+
+Hypothèses : environ 19 000 tokens de document ; 13 générations (30 % de régénérations) ; environ 5 000 tokens d'entrée et 700 de sortie par génération ; environ 5 000 tokens d'entrée et 600 de sortie par vérification.
+
+| Poste | Tokens (entrée / sortie) | Coût avec les modèles MVP |
+|---|---|---|
+| Embeddings (index et requêtes) | ~25 000 | 0,0005 $ |
+| Génération | 65 000 / 9 000 | 0,011 $ |
+| Vérification | 65 000 / 8 000 | 0,011 $ |
+| **Total** | | **≈ 0,02 $** (cible : ≤ 0,10 $) |
+
+Avec un modèle de milieu de gamme (2 / 10 $ par million de tokens) pour la génération et la vérification, le même quiz coûterait environ 0,44 $. Seuls des modèles légers tiennent donc la cible : c'est précisément ce que le benchmark devra confirmer en qualité. C'est un argument central pour le README.
+
+### 11.3 Latence estimée
+
+Un aller-retour génération plus vérification prend 10 à 20 s sur un modèle léger. Avec 8 slots en parallèle, la première vague d'un quiz de 10 questions dure 20 à 45 s, et une vague de remplacements ajoute 15 à 45 s. La cible p95 ≤ 90 s (N-7) paraît tenable ; elle sera mesurée dès le MVP. Si le p95 dépasse la cible, le levier prévu est le **remplacement en continu** : un slot qui abandonne lance aussitôt son remplacement, au lieu d'attendre la fin de la vague *(C-8)*.
+
+---
+
+## 12. API REST
+
+### 12.1 Endpoints
+
+| Méthode et chemin | Corps | Rôle |
+|---|---|---|
+| `POST /v1/quizzes` | `application/json` : `{source, options}` | Génération depuis du texte ou du Markdown (P1 : URL) |
+| `POST /v1/quizzes/from-file` | `multipart/form-data` : `file`, `options` (JSON) | Génération depuis un PDF (P1 : image) |
+| `GET /v1/health` | — | Vivacité |
+| `GET /v1/ready` | — | Configuration validée, catalogue OpenRouter chargé |
+| `GET /docs`, `GET /openapi.json` | — | Documentation |
+
+Deux endpoints plutôt qu'un seul multipart polyvalent : le JSON reste naturel pour le texte et les URL, l'upload binaire évite l'encodage base64 (+33 %), et les deux renvoient exactement le même schéma *(C-9)*. En P1, les flashcards suivront le même modèle (`/v1/flashcards`, `/v1/flashcards/from-file`).
+
+Les handlers sont `async` et l'exécution est synchrone pour le client (D1). Uvicorn tourne avec un seul processus : les compteurs de limitation (P1) sont en mémoire, et la concurrence vient d'asyncio.
+
+### 12.2 Requête
+
+```json
+{
+  "source": { "type": "markdown", "text": "# Photosynthèse\n..." },
+  "options": {
+    "count": 10,
+    "difficulty": { "easy": 3, "medium": 5, "hard": 2 },
+    "types": { "single": 7, "multiple": 3 },
+    "focus": { "sections": ["Phase claire"] },
+    "language": null,
+    "seed": null
+  }
+}
+```
+
+Les distributions acceptent des nombres (somme = `count`) ou des proportions (somme = 1, arrondi par la méthode du plus fort reste). `focus` accepte `pages: {from, to}` pour un PDF ou `sections: [...]` pour du Markdown.
+
+### 12.3 Réponse (200)
+
+```json
+{
+  "quiz": {
+    "language": "fr",
+    "questions": [
+      {
+        "id": "q-01",
+        "type": "multiple",
+        "difficulty": "medium",
+        "stem": "Quels éléments sont produits pendant la phase claire ? (plusieurs réponses possibles)",
+        "options": ["ATP", "Glucose", "NADPH", "CO2"],
+        "correct_indices": [0, 2],
+        "explanation": "...",
+        "citations": [
+          { "passage_id": "p-0012", "page": 4, "char_start": 10234, "char_end": 10391,
+            "quote": "...", "origin": "text_layer", "supports_options": [0, 2] }
+        ]
+      }
+    ]
+  },
+  "report": {
+    "requested": 10, "delivered": 10,
+    "by_type": { "single": 7, "multiple": 3 },
+    "by_difficulty": { "easy": 3, "medium": 5, "hard": 2 },
+    "attempts": 13, "regenerations": 3, "replacements": 0,
+    "rejections": { "citation_not_found": 1, "key_exact": 2 },
+    "coverage": 0.9,
+    "cost": { "total_usd": 0.0214, "complete": true,
+              "by_task": { "generation": 0.0108, "verification": 0.0101, "embeddings": 0.0005 } },
+    "latency_ms": 41250,
+    "models": { "generation": "anthropic/claude-haiku-5.5", "verification": "openai/gpt-6-luna",
+                "embeddings": "openai/text-embedding-3-small" },
+    "seed": 81723, "partial_reason": null,
+    "warnings": [],
+    "request_id": "req_…", "trace_id": "…"
+  }
+}
+```
+
+### 12.4 Erreurs (F-19, RFC 9457)
+
+Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`), `title`, `status`, `detail`, `instance` (`request_id`) et une extension `code`.
+
+| HTTP | `code` |
+|---|---|
+| 400 | `invalid_request` |
+| 401 | `unauthorized` |
+| 413 | `payload_too_large`, `too_many_pages`, `document_too_long` |
+| 415 | `unsupported_media_type` |
+| 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer`, `pdf_unreadable`, `focus_empty`, `no_valid_question` |
+| 429 | `rate_limited` (P1, avec `Retry-After`) |
+| 503 | `upstream_unavailable` (OpenRouter injoignable, ou aucune question validée à cause d'erreurs fournisseur), `credit_limit_reached` |
+
+Q-5 est tranchée ainsi : aucune question validée → 422 `no_valid_question` si toutes les tentatives ont abouti mais ont été rejetées (contenu en cause), 503 `upstream_unavailable` si la majorité des tentatives ont échoué sur des erreurs d'OpenRouter.
+
+### 12.5 Authentification (F-22)
+
+- En-tête `Authorization: Bearer <clé>` (schéma `HTTPBearer`, visible dans OpenAPI).
+- `QUIZTONIC_API_KEY_HASHES` contient les **empreintes SHA-256** des clés, séparées par des virgules : aucune clé en clair dans la configuration. `quiztonic hash-key` génère une clé aléatoire et son empreinte.
+- Vérification : SHA-256 de la clé présentée, comparé à chaque empreinte avec `hmac.compare_digest`. Identifiant de clé pour les logs et les traces : les 8 premiers caractères de l'empreinte.
+
+---
+
+## 13. Configuration
+
+`pydantic-settings`, préfixe `QUIZTONIC_`, imbrication par `__`. Les noms standards des outils tiers sont conservés.
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `OPENROUTER_API_KEY` | — (requis) | Clé OpenRouter |
+| `QUIZTONIC_API_KEY_HASHES` | — (requis) | Empreintes des clés client |
+| `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE` | voir §10.2 | Routage par tâche |
+| `QUIZTONIC_ALLOW_SAME_FAMILY` | `false` | Dérogation D7 |
+| `QUIZTONIC_OPENROUTER_DATA_COLLECTION` / `_ZDR` | `deny` / `false` | Politique de données |
+| `QUIZTONIC_DEADLINE_S` | `120` | Échéance serveur |
+| `QUIZTONIC_ATTEMPT_BUDGET_FACTOR` | `2.0` | Budget = facteur × N |
+| `QUIZTONIC_MAX_REGENERATIONS` | `2` | Par question |
+| `QUIZTONIC_MAX_CONCURRENCY` | `8` | Tâches parallèles du graphe |
+| `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS` | `20`, `100`, `250000` | Plafonds |
+| `QUIZTONIC_CORS_ORIGINS` | vide | CORS (F-12) |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Traçage (région UE possible) |
+
+---
+
+## 14. Observabilité
+
+- **Trace** : le run racine est une méthode de `QuizService` décorée `@traceable(name="quiz_generation")`, appelée avec `langsmith_extra={"run_id": trace_id}`. Le `trace_id` est un UUID v7 (`uuid.uuid7()`, natif en Python 3.14, recommandé par LangSmith) généré par l'API : on peut le renvoyer à l'intégrateur sans attendre LangSmith. Le graphe LangGraph s'exécute comme enfant de ce run, et le coût réel est ajouté aux métadonnées du run racine via `get_current_run_tree()` en fin de génération. Métadonnées (N-18) : `request_id`, `api_key_id`, `document_fingerprint`, options, modèles, `seed`, version de l'application, version des prompts (empreinte du fichier de gabarit).
+- **Structure** visible dans LangSmith : ingestion et indexation (fonctions `@traceable`), puis `plan`, et un sous-arbre par slot (`generate` → `precheck` → `verify`…) avec les appels de modèles.
+- **Logs** : structlog en JSON sur stdout, avec `request_id` et `trace_id` liés par `contextvars`. Un événement par requête (statut, latence, coût, livrées/demandées). Jamais de contenu de document ni de clé (testé, N-19).
+- **Masquage (F-31, P1)** : options de masquage des entrées et sorties du SDK LangSmith, activées par configuration.
+
+---
+
+## 15. Évaluation du MVP (N-27) et préparation de l'itération 1
+
+- **Jeu `mini`** : 4 documents libres de droits (2 FR, 2 EN ; texte, Markdown, PDF), décrits dans un `manifest.yaml` (chemin, licence, langue, options de quiz).
+- **Exécution** : `quiztonic eval --suite mini` appelle directement `QuizService` (sans HTTP). Pour chaque document, le runner calcule :
+  - les **métriques déterministes**, à partir des mêmes structures que le rapport : citations valides, Couverture@N, taux de livraison, rejet au premier passage, coût, latence ;
+  - les **scores du juge** (`judge`, non calibré au MVP), critère par critère, sur chaque question livrée.
+- **Sorties** : `evals/results/<date>_<config>.json` et `.md`, versionnés. Si `LANGSMITH_API_KEY` est défini, les résultats sont aussi envoyés comme **expérience LangSmith** via `aevaluate`, pour comparer les configurations dans l'interface.
+- Le **benchmark** (F-38) réutilisera le même runner, en faisant varier un seul modèle à la fois.
+
+---
+
+## 16. Stratégie de test (N-22)
+
+| Niveau | Cible | Outils |
+|---|---|---|
+| Unitaire | normalisation, segmentation et offsets, résolution des citations, planificateur (zones, distributions, graine), pré-contrôles, agrégation des verdicts, budget et échéance, coûts, empreintes de clés, erreurs RFC 9457 | pytest |
+| Graphe | scénarios scriptés : tout accepté ; échec puis régénération ; échec définitif puis remplacement ; doublon ; budget épuisé ; échéance atteinte (livraison partielle) ; erreur fournisseur (503) | pytest-asyncio, `ScriptedStructuredModel` |
+| Ingestion | petits PDF de fixtures (texte, mixte, sans texte, chiffré, corrompu) | fixtures versionnées |
+| API | auth, validation, erreurs, contrat de réponse | httpx `AsyncClient` + `ASGITransport` |
+| Contrat | instantané de `openapi.json` versionné ; la CI échoue s'il diffère du schéma généré (F-18) | pytest |
+| Réseau | adaptateur d'embeddings, coût présent ou absent | respx |
+
+Les tests n'appellent aucun vrai modèle. L'évaluation, qui en appelle, est une commande à part (smoke eval en CI en P1, N-6).
+
+---
+
+## 17. Outillage, CI et livraison
+
+- **uv** pour l'environnement et le lockfile ; **ruff** pour le lint et le formatage ; **mypy** en mode strict avec le plugin Pydantic ; **pytest** avec pytest-asyncio.
+- **pre-commit** : ruff, gitleaks.
+- **GitHub Actions** (`ci.yml`) : installation `uv sync --frozen`, ruff, mypy, pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. En P1 : audit des vulnérabilités des dépendances et smoke eval.
+- **Docker** : build multi-étapes sur `python:3.14-slim` avec uv, image finale sans outils de build, utilisateur non-root, `HEALTHCHECK` sur `/v1/health`. `compose.yaml` charge `.env`.
+- **Démarrage local (US-16)** :
+
+```bash
+git clone … && cd quiztonic
+cp .env.example .env    # renseigner OPENROUTER_API_KEY et une empreinte de clé
+docker compose up
+```
+
+---
+
+## 18. Dépendances (vérifiées le 2026-11-27)
+
+| Paquet | Version | Licence | Rôle |
+|---|---|---|---|
+| langchain-core | 1.8.5 | MIT | messages, callbacks, InMemoryVectorStore |
+| langgraph | 1.2.24 | MIT | orchestration |
+| langchain-openrouter | 0.3.0 (mineure épinglée) | MIT | modèles de chat |
+| langchain-text-splitters | 1.2.0 | MIT | découpage |
+| langsmith | 0.16.2 | MIT | traces, expériences |
+| fastapi | 0.165.0 | MIT | API |
+| python-multipart | 0.0.34 | Apache-2.0 | upload |
+| uvicorn | 0.54.0 | BSD-3 | serveur ASGI |
+| pydantic / pydantic-settings | 2.14.4 / 2.16.3 | MIT | modèles, configuration |
+| pypdfium2 | 5.15.2 | BSD-3 / Apache-2.0 | PDF |
+| py3langid | 0.4.0 | BSD-3 | langue |
+| httpx | 0.29.0 | BSD-3 | client embeddings et catalogue |
+| numpy | dernière | BSD-3 | similarité |
+| structlog | 26.1.0 | MIT / Apache-2.0 | logs |
+| typer | 0.29.3 | MIT | CLI |
+| *Dév.* pytest 9.2.0, pytest-asyncio 1.5.0, respx 0.23.1, mypy 2.4.1, ruff, pre-commit 4.7.0 | | MIT / Apache / BSD | |
+
+Le paquet `langchain` (agents) n'est pas nécessaire : le projet n'utilise ni `create_agent` ni middleware. Aucune dépendance AGPL.
+
+---
+
+## 19. Points d'ancrage des itérations P1
+
+| Exigence | Ancrage prévu dès le MVP |
+|---|---|
+| OCR (F-35, F-36) | `Page.origin` et `Passage.origin` existent déjà ; pypdfium2 rend les pages en image ; tâche `ocr` prévue dans le routage ; sortie structurée `{text}` par page, en parallèle via `Send`, température 0 |
+| URL web (F-6) | `UrlSource` dans le type somme ; client httpx avec validation des IP résolues à chaque redirection |
+| Flashcards (F-29) | le planificateur, les slots et la boucle sont génériques ; seuls le schéma de sortie, les pré-contrôles et les critères changent |
+| Limitation (F-23) | middleware dédié, compteurs en mémoire par empreinte de clé, sémaphores de simultanéité |
+| Bascule (F-27) | `model_kwargs={"models": [...]}` de ChatOpenRouter, validé au démarrage avec la règle de famille |
+| Benchmark (F-38) | runner d'évaluation paramétrable par configuration de modèles |
+| Progression et UI (F-33) | `get_stream_writer()` dans les nœuds ; il suffira d'exposer `astream(stream_mode="custom")` |
+
+---
+
+## 20. Ordre de construction du MVP
+
+Chaque étape se termine avec des tests verts et un commit.
+
+1. **Squelette** : pyproject (uv), structure `src/`, configuration, CI, pre-commit, Dockerfile, `/v1/health`.
+2. **Domaine** : modèles Pydantic, erreurs, Problem Details, authentification.
+3. **Ingestion** : texte, Markdown, PDF, normalisation, segmentation, langue, plafonds.
+4. **Index** : adaptateur d'embeddings, `PassageIndex`, `CostTracker`.
+5. **Planificateur** et pré-contrôles (purement déterministes, testés à fond).
+6. **Accès aux modèles** : port, implémentation ChatOpenRouter, catalogue et validation, prompts.
+7. **Graphe** : sous-graphe de slot, graphe parent, budget, échéance, collecteur, assemblage du rapport ; tests scriptés.
+8. **Service et API** : `QuizService`, endpoints, traces et logs, instantané OpenAPI.
+9. **Évaluation minimale** : jeu `mini`, juge, rapports ; première mesure de référence.
+10. **README de démarrage** et vérification des critères de sortie du MVP (PRD §10.2).
+
+Le plan d'implémentation détaillé, étape par étape avec ses tests, sera rédigé à partir de ce document.
+
+---
+
+## 21. Risques à lever tôt
+
+| Risque | Impact | Vérification prévue |
+|---|---|---|
+| Sortie structurée stricte inégale selon les modèles OpenRouter | tentatives perdues, benchmark faussé | test d'intégration manuel par modèle candidat dès l'étape 6 ; repli sur `function_calling` si nécessaire, signalé dans le catalogue |
+| Absence de `usage.cost` dans les réponses d'embeddings | coût incomplet | vérifié à l'étape 4 ; repli sur l'estimation marquée (§5.1) |
+| Extraits cités légèrement reformulés par le générateur | rejets `citation_not_found` en série | mesuré dès les premiers essais ; consigne renforcée, au besoin tolérance contrôlée (distance d'édition minime) consignée dans le PRD |
+| Latence des vagues de remplacement | p95 au-dessus de 90 s | mesurée par l'évaluation minimale ; levier C-8 |
+| Texte PDF mal ordonné (colonnes, en-têtes) | passages incohérents | fixtures multi-colonnes ; amélioration de normalisation en itération 1 |
+| Paquet `langchain-openrouter` en 0.x | changements cassants | version mineure épinglée, tests d'intégration au moment des mises à jour |
+
+---
+
+## 22. Décisions de conception
+
+| # | Décision | Alternative écartée | Raison |
+|---|---|---|---|
+| C-1 | pypdfium2 pour les PDF | PyMuPDF (AGPL), pdfplumber (lent), Docling (lourd) | Licence permissive, rapide, rendu d'image pour l'OCR |
+| C-2 | py3langid (modèle complet, FR/EN retenus, le reste « autre ») | lingua (170 Mo), fast-langdetect (téléchargement à l'exécution) | Léger, hors ligne, suffisant pour deux langues |
+| C-3 | Adaptateur d'embeddings maison | `OpenAIEmbeddings(base_url=…)` | Remonte usage et coût ; aucun tokenizer OpenAI imposé |
+| C-4 | `InMemoryVectorStore` de langchain-core, porté par le contexte LangGraph | FAISS, vector store persistant | Cohérent avec D2 ; volumes faibles (≤ ~250 passages) |
+| C-5 | Plan de couverture déterministe par zones égales | Plan par LLM (extraction de concepts) | Couverture garantie, coût nul, aligné sur la métrique ; la saillance reste une piste mesurable |
+| C-6 | Port `StructuredModel` entre le graphe et LangChain | Faux modèles de chat LangChain | Tests du graphe simples et déterministes, y compris pour la sortie structurée |
+| C-7 | Coût réel dans le rapport et les métadonnées du run racine | Tables de prix LangSmith | Source de vérité unique (OpenRouter), sans table à maintenir |
+| C-8 | Remplacement par vagues au MVP | Remplacement en continu | Plus simple et déterministe ; bascule prévue si la latence l'exige |
+| C-9 | Deux endpoints, JSON et multipart | Un endpoint multipart unique ; base64 dans du JSON | Contrat naturel pour chaque type de source, pas de surcoût base64 |
+| C-10 | Le LLM rend des verdicts atomiques, le code agrège | Verdict global demandé au modèle | Moins d'incohérences, critères auditables, métriques calculables |
+| C-11 | Mention « plusieurs réponses » ajoutée par l'assemblage | Mention écrite par le générateur et contrôlée | Déterministe et homogène ; un critère de moins à vérifier |
