@@ -204,3 +204,46 @@ def test_trace_metadata_has_no_document_text(settings: Settings) -> None:
     config = graph_config(tracker=tracker, max_concurrency=4)
     assert config["run_name"] == "quiz_graph" and config["callbacks"] == [tracker]
     assert config["tags"] == ["quiztonic"] and config["max_concurrency"] == 4
+
+
+async def test_ingestion_and_indexing_runs_summarize_their_outputs(settings: Settings) -> None:
+    client = _RecordingClient()
+    marker = "Zorglub quantique unique 7f3a9c"
+    source = TextSource(
+        text=markdown_course(SECTIONS) + f"\n\n## M\n\n{marker}.", format="markdown"
+    )
+    with tracing_context(enabled=True, client=client):
+        result = await build_service(settings).generate(
+            source,
+            QuizOptions(count=2, seed=3),
+            request_id="req_test",
+            trace_id=uuid.uuid7(),
+            api_key_id="abcd1234",
+        )
+    names = {str(r["id"]): r["name"] for r in client.created}
+    outputs: dict[str, Any] = {
+        names[str(u["run_id"])]: u.get("outputs")
+        for u in client.updated
+        if names.get(str(u["run_id"])) in {"ingestion", "indexing"}
+    }
+    assert set(outputs) == {"ingestion", "indexing"}
+    assert marker not in str(outputs)  # the document text never reaches LangSmith
+    document = ingest(source, settings.limits)
+    assert outputs["ingestion"] == {
+        "source_type": "markdown",
+        "chars": document.stats.chars,
+        "pages": 0,
+        "skipped_pages": [],
+        "sections": len(document.sections),
+        "passages": len(document.passages),
+        "language": "fr",
+        "fingerprint": document.fingerprint,
+    }
+    assert outputs["indexing"] == {"passages": len(document.passages), "dimensions": 64}
+    assert result.report.delivered == 2
+
+
+def test_output_summaries_of_failed_runs_are_empty() -> None:
+    # LangSmith calls process_outputs with None when the traced function raised.
+    assert service_module._summarize_document(None) == {}
+    assert service_module._summarize_index(None) == {}

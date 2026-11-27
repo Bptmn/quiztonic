@@ -40,6 +40,16 @@ class PassageIndex:
         matrix = _normalize(np.asarray(vectors, dtype=np.float64).reshape(len(ids), -1))
         return cls(embeddings, ids, matrix)
 
+    @property
+    def size(self) -> int:
+        """Number of indexed passages."""
+        return len(self._ids)
+
+    @property
+    def dimensions(self) -> int:
+        """Dimension of the passage vectors."""
+        return int(self._matrix.shape[1])
+
     async def embed(self, text: str) -> list[float]:
         return await self._embeddings.aembed_query(text)
 

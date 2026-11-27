@@ -64,12 +64,45 @@ def _hide_inputs(_: dict[str, Any]) -> dict[str, Any]:
     return {}
 
 
-@traceable(run_type="chain", name="ingestion", process_inputs=_hide_inputs)
+def _summarize_document(document: Document | None) -> dict[str, Any]:
+    """Ingestion-run output shown in LangSmith: type, sizes and fingerprint, never the text."""
+    if document is None:  # the run failed
+        return {}
+    return {
+        "source_type": document.source_type,
+        "chars": document.stats.chars,
+        "pages": document.stats.pages,
+        "skipped_pages": document.stats.skipped_pages,
+        "sections": len(document.sections),
+        "passages": len(document.passages),
+        "language": document.language,
+        "fingerprint": document.fingerprint,
+    }
+
+
+def _summarize_index(index: PassageIndex | None) -> dict[str, Any]:
+    """Indexing-run output shown in LangSmith: sizes only."""
+    if index is None:  # the run failed
+        return {}
+    return {"passages": index.size, "dimensions": index.dimensions}
+
+
+@traceable(
+    run_type="chain",
+    name="ingestion",
+    process_inputs=_hide_inputs,
+    process_outputs=_summarize_document,
+)
 async def _ingest(source: Source, settings: Settings) -> Document:
     return await anyio.to_thread.run_sync(ingest, source, settings.limits)
 
 
-@traceable(run_type="chain", name="indexing", process_inputs=_hide_inputs)
+@traceable(
+    run_type="chain",
+    name="indexing",
+    process_inputs=_hide_inputs,
+    process_outputs=_summarize_index,
+)
 async def _build_index(document: Document, embeddings: Embeddings) -> PassageIndex:
     return await PassageIndex.build(document, embeddings)
 
