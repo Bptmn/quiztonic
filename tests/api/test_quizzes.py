@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+import pytest
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
@@ -99,6 +100,43 @@ async def test_inconsistent_distribution_is_422(api_client: httpx.AsyncClient) -
         headers=AUTH,
     )
     assert r.status_code == 422 and r.json()["code"] == "validation_error"
+
+
+@pytest.mark.parametrize(
+    ("path", "field"),
+    [
+        ((), "sourse"),  # typo of a top-level field
+        (("source",), "format"),
+        (("options",), "difficulty_level"),
+        (("options", "focus"), "chapters"),
+        (("options", "focus", "pages"), "step"),
+    ],
+)
+async def test_unknown_request_fields_are_422(
+    api_client: httpx.AsyncClient, path: tuple[str, ...], field: str
+) -> None:
+    body = _markdown_body(count=2)
+    body["options"]["focus"] = {"pages": {"from": 1, "to": 1}}
+    target = body
+    for key in path:
+        target = target[key]
+    target[field] = "SECRET-UNKNOWN-VALUE"
+    r = await api_client.post("/v1/quizzes", json=body, headers=AUTH)
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+    assert ".".join(("body", *path, field)) in r.json()["detail"]
+    assert "SECRET-UNKNOWN-VALUE" not in r.text
+
+
+async def test_unknown_options_field_in_upload_is_422(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", PDF.read_bytes(), "application/pdf")},
+        data={"options": json.dumps({"count": 2, "colour": "SECRET-UNKNOWN-VALUE"})},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+    assert "form.options.colour" in r.json()["detail"]
+    assert "SECRET-UNKNOWN-VALUE" not in r.text
 
 
 async def test_requires_auth(api_client: httpx.AsyncClient) -> None:

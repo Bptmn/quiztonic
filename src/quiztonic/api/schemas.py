@@ -8,11 +8,16 @@ from quiztonic.domain.options import QuizOptions
 
 
 class TextSourceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     type: Literal["text", "markdown"]
     text: str
 
 
 class QuizFromTextRequest(BaseModel):
+    # Unknown fields are rejected with a 422 (N-14), at every level of the request.
+    model_config = ConfigDict(extra="forbid")
+
     source: TextSourceIn
     options: QuizOptions = QuizOptions()
 

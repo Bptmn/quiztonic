@@ -38,7 +38,7 @@ def resolve_distribution[K: str](dist: Mapping[K, float], count: int) -> dict[K,
 
 
 class PageRange(BaseModel):
-    model_config = ConfigDict(frozen=True, populate_by_name=True)
+    model_config = ConfigDict(frozen=True, populate_by_name=True, extra="forbid")
 
     from_: int = Field(alias="from", ge=1)
     to: int
@@ -51,7 +51,7 @@ class PageRange(BaseModel):
 
 
 class Focus(BaseModel):
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     pages: PageRange | None = None
     sections: list[str] | None = Field(default=None, min_length=1)
@@ -64,7 +64,8 @@ class Focus(BaseModel):
 
 
 class QuizOptions(BaseModel):
-    model_config = ConfigDict(frozen=True)
+    # Unknown fields are rejected (N-14): a misspelt option must not be silently ignored.
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     count: int = Field(default=10, ge=1, le=20)
     difficulty: dict[Difficulty, float] = {"easy": 0.3, "medium": 0.5, "hard": 0.2}

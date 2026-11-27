@@ -68,3 +68,17 @@ def test_quiz_options_parses_request_body() -> None:
     )
     assert options.focus is not None
     assert options.focus.pages == PageRange(from_=2, to=4)
+
+
+@pytest.mark.parametrize(
+    ("model", "data"),
+    [
+        (QuizOptions, {"count": 3, "difficulty_level": "hard"}),
+        (Focus, {"sections": ["A"], "chapters": ["B"]}),
+        (PageRange, {"from": 1, "to": 2, "step": 1}),
+    ],
+)
+def test_unknown_option_fields_are_rejected(model: type, data: dict[str, object]) -> None:
+    with pytest.raises(ValidationError) as info:
+        model.model_validate(data)
+    assert [e["type"] for e in info.value.errors()] == ["extra_forbidden"]

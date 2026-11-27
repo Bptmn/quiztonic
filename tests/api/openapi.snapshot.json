@@ -106,6 +106,7 @@
         "type": "object"
       },
       "Focus": {
+        "additionalProperties": false,
         "properties": {
           "pages": {
             "anyOf": [
@@ -274,6 +275,7 @@
         "type": "object"
       },
       "PageRange": {
+        "additionalProperties": false,
         "properties": {
           "from": {
             "minimum": 1.0,
@@ -431,6 +433,7 @@
         "type": "object"
       },
       "QuizFromTextRequest": {
+        "additionalProperties": false,
         "properties": {
           "options": {
             "$ref": "#/components/schemas/QuizOptions",
@@ -457,6 +460,7 @@
         "type": "object"
       },
       "QuizOptions": {
+        "additionalProperties": false,
         "properties": {
           "count": {
             "default": 10,
@@ -585,6 +589,7 @@
         "type": "object"
       },
       "TextSourceIn": {
+        "additionalProperties": false,
         "properties": {
           "text": {
             "title": "Text",
