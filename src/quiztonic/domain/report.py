@@ -1,0 +1,53 @@
+"""Generation report (DESIGN section 12.3)."""
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict
+
+from quiztonic.domain.options import Difficulty, QuestionType
+from quiztonic.domain.quiz import Quiz
+
+PartialReason = Literal["budget_exhausted", "deadline_exceeded"]
+
+
+class _Frozen(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+
+class TaskUsage(_Frozen):
+    cost_usd: float
+    input_tokens: int
+    output_tokens: int
+    calls: int
+
+
+class CostBreakdown(_Frozen):
+    total_usd: float
+    complete: bool
+    by_task: dict[str, TaskUsage]
+
+
+class GenerationReport(_Frozen):
+    requested: int
+    delivered: int
+    by_type: dict[QuestionType, int]
+    by_difficulty: dict[Difficulty, int]
+    attempts: int
+    regenerations: int
+    replacements: int
+    first_pass_rejections: int
+    rejections: dict[str, int]
+    coverage: float
+    cost: CostBreakdown
+    latency_ms: int
+    models: dict[str, str]
+    seed: int
+    partial_reason: PartialReason | None
+    warnings: list[str]
+    request_id: str
+    trace_id: str
+
+
+class QuizResult(_Frozen):
+    quiz: Quiz
+    report: GenerationReport

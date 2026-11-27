@@ -1,0 +1,74 @@
+"""Domain errors, one per problem code of DESIGN section 12.4."""
+
+from typing import ClassVar
+
+
+class QuizTonicError(Exception):
+    """Base class: carries the problem ``code``, HTTP ``status`` and a human ``detail``."""
+
+    code: ClassVar[str]
+    status: ClassVar[int]
+
+    def __init__(self, detail: str) -> None:
+        super().__init__(detail)
+        self.detail = detail
+
+
+class InvalidRequest(QuizTonicError):
+    code = "invalid_request"
+    status = 400
+
+
+class PayloadTooLarge(QuizTonicError):
+    code = "payload_too_large"
+    status = 413
+
+
+class TooManyPages(QuizTonicError):
+    code = "too_many_pages"
+    status = 413
+
+
+class DocumentTooLong(QuizTonicError):
+    code = "document_too_long"
+    status = 413
+
+
+class UnsupportedMediaType(QuizTonicError):
+    code = "unsupported_media_type"
+    status = 415
+
+
+class DocumentTooShort(QuizTonicError):
+    code = "document_too_short"
+    status = 422
+
+
+class PdfNoTextLayer(QuizTonicError):
+    code = "pdf_no_text_layer"
+    status = 422
+
+
+class PdfUnreadable(QuizTonicError):
+    code = "pdf_unreadable"
+    status = 422
+
+
+class FocusEmpty(QuizTonicError):
+    code = "focus_empty"
+    status = 422
+
+
+class NoValidQuestion(QuizTonicError):
+    code = "no_valid_question"
+    status = 422
+
+
+class UpstreamUnavailable(QuizTonicError):
+    code = "upstream_unavailable"
+    status = 503
+
+
+class CreditLimitReached(QuizTonicError):
+    code = "credit_limit_reached"
+    status = 503
