@@ -47,3 +47,8 @@ async def test_demo_routes_stay_out_of_the_openapi_contract(api_client: httpx.As
     paths = (await api_client.get("/openapi.json")).json()["paths"]
     assert "/demo" not in paths
     assert "/" not in paths
+
+
+async def test_demo_page_declares_an_icon(api_client: httpx.AsyncClient) -> None:
+    # Without it, browsers request /favicon.ico and log a 404 on every visit.
+    assert 'rel="icon"' in (await api_client.get("/demo")).text

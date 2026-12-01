@@ -4,6 +4,7 @@ from collections import defaultdict
 from collections.abc import Callable, Sequence
 
 import pytest
+import structlog
 from langchain_core.messages import BaseMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel, SecretStr
@@ -910,3 +911,37 @@ async def test_timeouts_on_every_attempt_map_to_upstream_unavailable(
         with pytest.raises(UpstreamUnavailable):
             await run(gen=Hangs(), ver=always_pass, count=1, llm_timeout_s=0.05)
     assert run.results[0].failures == ["timeout", "timeout"]  # budget: 2 x 1
+
+
+async def test_each_slot_logs_its_outcome_without_document_text(
+    run: GraphRunner, document: Document
+) -> None:
+    zone_0 = set(build_zones(document.passages, 4)[0].passage_ids)
+    with structlog.testing.capture_logs() as logs:
+        r = await run(
+            gen=valid_except_in(zone_0), ver=always_pass, count=4, attempt_budget_factor=3.0
+        )
+    assert r.report.replacements == 1
+    finished = [event for event in logs if event["event"] == "slot_finished"]
+    assert len(finished) == 5  # 4 initial slots + 1 replacement
+    expected_keys = {
+        "slot_id",
+        "zone_id",
+        "difficulty",
+        "type",
+        "status",
+        "attempts",
+        "failures",
+        "upstream_errors",
+        "replacement_of",
+    }
+    assert all(expected_keys <= set(event) for event in finished)
+    failed = [event for event in finished if event["status"] == "failed"]
+    assert len(failed) == 1
+    assert failed[0]["attempts"] == 3 and failed[0]["failures"]
+    replacement = [event for event in finished if event["replacement_of"] is not None]
+    assert len(replacement) == 1
+    assert replacement[0]["replacement_of"] == failed[0]["slot_id"]
+    assert replacement[0]["status"] == "accepted"
+    rendered = repr(finished)
+    assert all(document.passage_text(pid)[:40] not in rendered for pid in zone_0)

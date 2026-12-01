@@ -14,6 +14,7 @@ import operator
 from collections.abc import Awaitable, Callable
 from typing import Annotated, Literal, TypedDict
 
+import structlog
 from langgraph.errors import NodeError, NodeTimeoutError
 from langgraph.runtime import Runtime
 from langgraph.types import Command
@@ -30,6 +31,8 @@ from quiztonic.llm.port import ModelOutputError
 
 SlotRoute = Literal["generate", "give_up"]
 _MODEL_ERRORS = (ModelOutputError, TimeoutError, QuizTonicError)
+
+logger = structlog.get_logger("quiztonic.generation")
 
 
 class SlotState(TypedDict, total=False):
@@ -175,13 +178,27 @@ async def verify(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotS
 
 
 def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResult:
-    return SlotResult(
+    result = SlotResult(
         slot=state["slot"],
         status=status,
         attempts=state["attempt"],
         failures=[failure.code for failure in state.get("failures", [])],
         upstream_errors=state.get("upstream_errors", 0),
     )
+    # One line per slot so a run can be diagnosed without a trace; codes only, never content.
+    logger.info(
+        "slot_finished",
+        slot_id=result.slot.id,
+        zone_id=result.slot.zone_id,
+        difficulty=result.slot.difficulty,
+        type=result.slot.type,
+        replacement_of=result.slot.replacement_of,
+        status=result.status,
+        attempts=result.attempts,
+        failures=result.failures,
+        upstream_errors=result.upstream_errors,
+    )
+    return result
 
 
 async def accept(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:

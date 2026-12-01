@@ -190,3 +190,9 @@ def test_rubric_version_covers_the_definitions_and_the_easy_multiple_note(
     after_definition = rubric_version()
     monkeypatch.setattr(generator, "EASY_MULTIPLE_NOTE", "another note")
     assert len({before, after_definition, rubric_version()}) == 3
+
+
+def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
+    # Integrators render options in their own order and format (letters, shuffled lists).
+    template = (resources.files("quiztonic.llm") / "prompts" / "generation.md").read_text("utf-8")
+    assert "never by a number, index or letter" in template

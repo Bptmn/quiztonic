@@ -184,9 +184,9 @@ async def test_well_formed_but_invalid_json_body_stays_422(tclient: httpx.AsyncC
 
 async def test_access_log_has_request_fields(tclient: httpx.AsyncClient) -> None:
     with structlog.testing.capture_logs() as logs:
-        r = await tclient.get("/v1/health")
+        r = await tclient.get("/demo")  # /v1/health is deliberately not access-logged
     entry = next(e for e in logs if e["event"] == "request")
-    assert (entry["method"], entry["path"], entry["status"]) == ("GET", "/v1/health", 200)
+    assert (entry["method"], entry["path"], entry["status"]) == ("GET", "/demo", 200)
     assert entry["duration_ms"] >= 0
     assert r.headers["x-request-id"].startswith("req_")
 

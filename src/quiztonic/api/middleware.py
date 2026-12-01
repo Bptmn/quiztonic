@@ -13,6 +13,9 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 logger = structlog.get_logger("quiztonic.access")
 
+# Polled by the Docker healthcheck every 30 s: an access line each time drowns real requests.
+_UNLOGGED_PATHS = frozenset({"/v1/health"})
+
 
 class RequestContextMiddleware:
     def __init__(self, app: ASGIApp) -> None:
@@ -44,11 +47,12 @@ class RequestContextMiddleware:
         try:
             await self.app(scope, receive, send_wrapper)
         finally:
-            logger.info(
-                "request",
-                method=scope["method"],
-                path=scope["path"],
-                status=status,
-                duration_ms=round((time.perf_counter() - start) * 1000, 1),
-            )
+            if scope["path"] not in _UNLOGGED_PATHS:
+                logger.info(
+                    "request",
+                    method=scope["method"],
+                    path=scope["path"],
+                    status=status,
+                    duration_ms=round((time.perf_counter() - start) * 1000, 1),
+                )
             structlog.contextvars.clear_contextvars()
