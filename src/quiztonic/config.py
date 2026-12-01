@@ -70,6 +70,7 @@ class Settings(BaseSettings):
     generation: GenerationSettings = Field(default_factory=GenerationSettings)
     limits: Limits = Field(default_factory=Limits)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
+    demo_enabled: bool = True
 
     @field_validator("api_key_hashes", "cors_origins", mode="before")
     @classmethod

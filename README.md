@@ -67,6 +67,18 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
 
 La génération est synchrone : une requête peut durer plusieurs dizaines de secondes (échéance serveur : 120 s par défaut).
 
+## Interface de test
+
+Une page minimale est servie par l'API elle-même : ouvrez <http://localhost:8000/demo> (la racine `/` y redirige).
+
+1. Collez la **clé client** générée à l'étape 1 (son empreinte doit figurer dans `QUIZTONIC_API_KEY_HASHES`).
+2. Choisissez un **PDF** avec couche texte, ou collez un texte ou du Markdown (500 caractères minimum).
+3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
+
+Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.
+
+La page n'est qu'un client de l'API : elle appelle `POST /v1/quizzes` et `POST /v1/quizzes/from-file` avec votre clé, sans logique côté serveur. Elle ne charge aucune ressource externe et n'apparaît pas dans le contrat OpenAPI. Pour la désactiver (par exemple sur une instance publique) : `QUIZTONIC_DEMO_ENABLED=false`.
+
 ## État du MVP
 
 Critères de sortie du MVP ([PRD](PRD.md) §10.2), vérifiés le 2026-11-27 sur la branche `feat/mvp` :

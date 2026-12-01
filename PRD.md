@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.4 (voir l'historique en fin de document) |
+| **Version** | 0.5 (voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Auteur** | Baptiste Veyrard |
 | **Statut** | Document vivant : il évolue au fil du développement |
@@ -478,3 +478,4 @@ Calendrier indicatif pour 4 à 6 semaines à temps partiel. Chaque phase se term
 | 0.3 | 2026-11-27 | Alignement sur [DESIGN.md](DESIGN.md) (v0.1, puis v0.2 sans impact sur les exigences) : plan de couverture déterministe, retiré du routage des modèles (F-25) ; mention de réponses multiples ajoutée à l'assemblage (F-37, F-13f) ; Q-2 (modèles du MVP), Q-3 (licence MIT), Q-5 (codes HTTP) et Q-10 (couverture) tranchées. | Conception du MVP |
 | 0.2 | 2026-11-27 | **Réponses multiples** ajoutées (F-37, F-7, F-9, F-13, D9, métrique « clé exacte »). **OCR** des PDF scannés et images ajouté en P1 (F-35, F-36, D13), au lieu d'un non-objectif. **OpenRouter** comme passerelle unique (F-24 à F-27, D12, N-25, N-26) et **benchmark de modèles** (F-38). Coût réel renvoyé par OpenRouter à la place d'une table de prix. **Priorités refondues autour d'un MVP** (P0 = MVP, P1 = v1 ; D14, §10.2, §13) ; évaluation minimale au MVP (N-27). Contrainte de licence (pas d'AGPL). Versions de la stack mises à jour. Le PRD devient explicitement un document vivant. | Relecture de la v0.1 par l'auteur |
 | 0.4 | 2026-11-27 | **Retour de l'implémentation du MVP** (identifiants inchangés). F-17 : champs `first_pass_rejections` et `models.embeddings` ; F-16 : `partial_reason` gagne `credit_limit_reached`, la limite de crédit n'est pas rejouable et arrête toute la requête ; Q-5 : les dépassements de délai des appels aux modèles comptent comme des échecs fournisseur (503 `upstream_unavailable`), et 503 `credit_limit_reached` si la limite de crédit est atteinte ; F-37 : précision sur les questions `multiple` faciles ; §10.1 : Couverture@N compte toutes les citations de chaque question ; Q-4 : la suite `mini` est faite de textes originaux CC0 ; nouvelle question ouverte Q-13 (frontière facile/moyen de F-10) ; §10.2 renvoie au README pour l'état des critères. | Exit check du MVP et réglage de la qualité (tâches 12b et 13) |
+| 0.5 | 2026-12-01 | Ajout d'une page de test minimale (`/demo`) pour essayer l'API depuis un navigateur : envoi d'un PDF ou d'un texte, affichage et correction du quiz. Outil de test, pas l'UI produit : D8 et les non-objectifs (§4.1) sont inchangés. | Demande de l'auteur |

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizTonic · test</title>
+<style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #5a6677;
+  --line: #d6dde6;
+  --accent: #1d58c8;
+  --accent-soft: #e2ebfa;
+  --mark: #fff0b3;
+  --ok: #1d7a4c;
+  --ok-soft: #e1f2e8;
+  --bad: #b3261e;
+  --bad-soft: #fbe4e2;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e131a;
+    --surface: #151c26;
+    --ink: #e5eaf1;
+    --muted: #9aa6b6;
+    --line: #2a3442;
+    --accent: #7ea6ff;
+    --accent-soft: #1a2944;
+    --mark: #4a3d10;
+    --ok: #5cc993;
+    --ok-soft: #14301f;
+    --bad: #ff8f86;
+    --bad-soft: #3a1a18;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 52rem; margin: 0 auto; padding: 2rem 16px 4rem; display: grid; gap: 1.5rem; }
+h1 { margin: 0; font-size: 1.6rem; }
+h2 { margin: 0; font-size: 1.15rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.88em; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+label { font-weight: 600; font-size: 0.92rem; }
+.field { display: grid; gap: 0.35rem; }
+.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.row > .field { flex: 1 1 10rem; min-width: 0; }
+input[type="password"], input[type="number"], select, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  width: 100%;
+}
+textarea { min-height: 10rem; resize: vertical; }
+input[type="file"] { font: inherit; max-width: 100%; }
+.tabs { display: flex; gap: 0.5rem; }
+.tabs label {
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+}
+.tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.tabs input:checked + span { color: var(--accent); }
+.tabs label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.check { display: flex; gap: 0.45rem; align-items: center; font-weight: 400; }
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: progress; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tabs label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.status { display: flex; gap: 0.6rem; align-items: center; }
+.spinner {
+  width: 1.1rem; height: 1.1rem; border-radius: 50%;
+  border: 2px solid var(--line); border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+.error { border-color: var(--bad); background: var(--bad-soft); }
+.summary { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  font-size: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+.chip.warn { border-color: var(--bad); color: var(--bad); }
+.question { display: grid; gap: 0.75rem; }
+.q-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.q-num { font-weight: 700; }
+.badge {
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.stem { font-size: 1.05rem; font-weight: 500; }
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.option {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.option input { margin-top: 0.3rem; }
+.option .letter { font-weight: 700; min-width: 1.2rem; }
+.option.correct { border-color: var(--ok); background: var(--ok-soft); }
+.option.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.verdict { font-weight: 600; }
+.verdict.ok { color: var(--ok); }
+.verdict.bad { color: var(--bad); }
+.answer { display: grid; gap: 0.6rem; border-top: 1px dashed var(--line); padding-top: 0.75rem; }
+blockquote {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: var(--mark);
+  border-radius: 0 6px 6px 0;
+}
+.cite-meta { font-size: 0.8rem; color: var(--muted); }
+details pre {
+  overflow-x: auto;
+  font-size: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>QuizTonic · interface de test</h1>
+    <p class="muted">Envoie un PDF ou un texte à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
+  </header>
+
+  <form id="demo-form" class="card" novalidate>
+    <div class="field">
+      <label for="api-key">Clé API client</label>
+      <input id="api-key" type="password" autocomplete="off" placeholder="qt_…">
+      <label class="check"><input id="remember" type="checkbox"> Mémoriser la clé dans ce navigateur</label>
+      <p class="muted">La configuration du serveur doit contenir l'empreinte de cette clé (<code>uv run quiztonic hash-key</code>).</p>
+    </div>
+
+    <div class="field">
+      <span id="mode-label" style="font-weight:600;font-size:0.92rem">Source</span>
+      <div class="tabs" role="radiogroup" aria-labelledby="mode-label">
+        <label><input type="radio" name="mode" value="pdf" checked><span>PDF</span></label>
+        <label><input type="radio" name="mode" value="text"><span>Texte</span></label>
+      </div>
+    </div>
+
+    <div class="field" id="pdf-field">
+      <label for="file">Fichier PDF (avec couche texte)</label>
+      <input id="file" name="file" type="file" accept="application/pdf,.pdf">
+    </div>
+
+    <div class="field" id="text-field" hidden>
+      <label for="text">Texte ou Markdown</label>
+      <textarea id="text" placeholder="Colle ici au moins quelques paragraphes (500 caractères minimum)."></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="count">Nombre de questions</label>
+        <input id="count" type="number" min="1" max="20" value="5">
+      </div>
+      <div class="field">
+        <label for="multiple">Dont à réponses multiples</label>
+        <input id="multiple" type="number" min="0" max="20" value="1">
+      </div>
+      <div class="field">
+        <label for="language">Langue du quiz</label>
+        <select id="language">
+          <option value="auto">Celle du document</option>
+          <option value="fr">Français</option>
+          <option value="en">Anglais</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="submit" type="submit">Générer le quiz</button>
+      <div id="status" class="status muted" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span><span id="status-text"></span>
+      </div>
+    </div>
+  </form>
+
+  <section id="error" class="card error" role="alert" hidden></section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2>Résultat</h2>
+        <button id="reveal-all" class="secondary" type="button">Afficher toutes les réponses</button>
+      </div>
+      <div id="summary" class="summary"></div>
+    </div>
+    <div id="questions" style="display:grid;gap:1rem;margin-top:1rem"></div>
+    <details class="card" style="margin-top:1rem">
+      <summary>Réponse brute de l'API (JSON)</summary>
+      <pre id="raw"></pre>
+    </details>
+  </section>
+</main>
+
+<script>
+(() => {
+  const KEY_STORE = "quiztonic.apiKey";
+  const DIFFICULTY = { easy: "facile", medium: "moyen", hard: "difficile" };
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  const $ = (id) => document.getElementById(id);
+
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [name, value] of Object.entries(attrs)) {
+      if (name === "class") node.className = value;
+      else node.setAttribute(name, value);
+    }
+    for (const child of children) {
+      if (child === null || child === undefined) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  // Remembered key (per-browser convenience only).
+  try {
+    const stored = localStorage.getItem(KEY_STORE);
+    if (stored) { $("api-key").value = stored; $("remember").checked = true; }
+  } catch (_) { /* storage unavailable: nothing to restore */ }
+
+  function rememberKey(key) {
+    try {
+      if ($("remember").checked) localStorage.setItem(KEY_STORE, key);
+      else localStorage.removeItem(KEY_STORE);
+    } catch (_) { /* storage unavailable */ }
+  }
+
+  function mode() { return document.querySelector('input[name="mode"]:checked').value; }
+  for (const radio of document.querySelectorAll('input[name="mode"]')) {
+    radio.addEventListener("change", () => {
+      $("pdf-field").hidden = mode() !== "pdf";
+      $("text-field").hidden = mode() !== "text";
+    });
+  }
+
+  function showError(title, detail) {
+    const box = $("error");
+    box.replaceChildren(el("h2", {}, title), detail ? el("p", {}, detail) : null);
+    box.hidden = false;
+  }
+
+  function buildOptions() {
+    const count = Number.parseInt($("count").value, 10);
+    const multiple = Number.parseInt($("multiple").value, 10) || 0;
+    if (!Number.isInteger(count) || count < 1 || count > 20) {
+      throw new Error("Le nombre de questions doit être compris entre 1 et 20.");
+    }
+    if (multiple < 0 || multiple > count) {
+      throw new Error("Le nombre de questions à réponses multiples doit être compris entre 0 et le nombre de questions.");
+    }
+    const types = {};
+    if (count - multiple > 0) types.single = count - multiple;
+    if (multiple > 0) types.multiple = multiple;
+    const options = { count, types };
+    if ($("language").value !== "auto") options.language = $("language").value;
+    return options;
+  }
+
+  async function callApi(key, options) {
+    const headers = { Authorization: `Bearer ${key}` };
+    if (mode() === "pdf") {
+      const file = $("file").files[0];
+      if (!file) throw new Error("Choisis un fichier PDF.");
+      const form = new FormData();
+      form.append("file", file);
+      form.append("options", JSON.stringify(options));
+      return fetch("/v1/quizzes/from-file", { method: "POST", headers, body: form });
+    }
+    const text = $("text").value.trim();
+    if (!text) throw new Error("Colle un texte à transformer en quiz.");
+    headers["Content-Type"] = "application/json";
+    const body = JSON.stringify({ source: { type: "markdown", text }, options });
+    return fetch("/v1/quizzes", { method: "POST", headers, body });
+  }
+
+  function chip(text, warn = false) { return el("span", { class: warn ? "chip warn" : "chip" }, text); }
+
+  function renderSummary(report) {
+    const cost = report.cost || {};
+    const items = [
+      chip(`${report.delivered} / ${report.requested} questions`, report.delivered < report.requested),
+      chip(`${(report.latency_ms / 1000).toFixed(1)} s`),
+      chip(`coût ${Number(cost.total_usd || 0).toFixed(4)} $${cost.complete === false ? " (incomplet)" : ""}`, cost.complete === false),
+      chip(`couverture ${Math.round((report.coverage || 0) * 100)} %`),
+      chip(`${report.attempts} tentatives · ${report.regenerations} régénérations · ${report.replacements} remplacements`),
+    ];
+    if (report.partial_reason) items.push(chip(`quiz partiel : ${report.partial_reason}`, true));
+    for (const warning of report.warnings || []) items.push(chip(`avertissement : ${warning}`, true));
+    items.push(chip(`trace ${report.trace_id}`));
+    $("summary").replaceChildren(...items);
+  }
+
+  function renderQuestion(question, index) {
+    const isMultiple = question.type === "multiple";
+    const correct = new Set(question.correct_indices);
+    const optionItems = question.options.map((text, i) => {
+      const input = el("input", { type: isMultiple ? "checkbox" : "radio", name: question.id, value: String(i) });
+      const label = el("label", { class: "option" }, input, el("span", { class: "letter" }, LETTERS[i] || i + 1), el("span", {}, text));
+      return el("li", {}, label);
+    });
+    const verdict = el("p", { class: "verdict" });
+    const citations = (question.citations || []).map((citation) => el(
+      "div", {},
+      el("p", { class: "cite-meta" },
+        citation.page ? `Page ${citation.page}` : "Extrait",
+        ` · passage ${citation.passage_id} · justifie ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`),
+      el("blockquote", {}, citation.quote),
+    ));
+    const answer = el("div", { class: "answer", hidden: "" },
+      verdict,
+      el("p", {}, el("strong", {}, "Explication : "), question.explanation),
+      ...citations);
+    const check = el("button", { type: "button", class: "secondary" }, "Corriger");
+    const card = el("article", { class: "card question" },
+      el("div", { class: "q-head" },
+        el("span", { class: "q-num" }, `Question ${index + 1}`),
+        el("span", { class: "badge" }, DIFFICULTY[question.difficulty] || question.difficulty),
+        el("span", { class: "badge" }, isMultiple ? "plusieurs réponses" : "une réponse")),
+      el("p", { class: "stem" }, question.stem),
+      el("ul", { class: "options" }, ...optionItems),
+      el("div", {}, check),
+      answer);
+
+    function reveal() {
+      const chosen = new Set();
+      card.querySelectorAll("input").forEach((input) => { if (input.checked) chosen.add(Number(input.value)); });
+      card.querySelectorAll(".option").forEach((label, i) => {
+        label.classList.toggle("correct", correct.has(i));
+        label.classList.toggle("wrong", chosen.has(i) && !correct.has(i));
+      });
+      const right = chosen.size === correct.size && [...chosen].every((i) => correct.has(i));
+      if (chosen.size === 0) { verdict.textContent = "Réponse affichée."; verdict.className = "verdict"; }
+      else if (right) { verdict.textContent = "Bonne réponse !"; verdict.className = "verdict ok"; }
+      else { verdict.textContent = "Pas tout à fait."; verdict.className = "verdict bad"; }
+      answer.hidden = false;
+      check.hidden = true;
+    }
+    check.addEventListener("click", reveal);
+    card.reveal = reveal;
+    return card;
+  }
+
+  function renderResult(result) {
+    renderSummary(result.report);
+    $("questions").replaceChildren(...result.quiz.questions.map(renderQuestion));
+    $("raw").textContent = JSON.stringify(result, null, 2);
+    $("result").hidden = false;
+  }
+
+  $("reveal-all").addEventListener("click", () => {
+    document.querySelectorAll("#questions .question").forEach((card) => card.reveal && card.reveal());
+  });
+
+  $("demo-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    $("error").hidden = true;
+    const key = $("api-key").value.trim();
+    if (!key) { showError("Clé API manquante", "Renseigne la clé client fournie par la commande hash-key."); return; }
+
+    let options;
+    try { options = buildOptions(); } catch (error) { showError("Options invalides", error.message); return; }
+    rememberKey(key);
+    $("result").hidden = true;
+
+    const button = $("submit");
+    const started = Date.now();
+    button.disabled = true;
+    $("status").hidden = false;
+    const tick = () => { $("status-text").textContent = `Génération en cours… ${Math.round((Date.now() - started) / 1000)} s`; };
+    tick();
+    const timer = setInterval(tick, 1000);
+
+    try {
+      const response = await callApi(key, options);
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        const title = payload && payload.title ? `${response.status} · ${payload.title}` : `Erreur ${response.status}`;
+        const detail = payload ? [payload.detail, payload.code && `(code ${payload.code})`].filter(Boolean).join(" ") : "";
+        showError(title, detail);
+        return;
+      }
+      renderResult(payload);
+      $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (error) {
+      showError("Requête impossible", error.message || String(error));
+    } finally {
+      clearInterval(timer);
+      button.disabled = false;
+      $("status").hidden = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>

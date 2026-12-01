@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
+from quiztonic.api.demo import router as demo_router
 from quiztonic.api.limits import BodyLimitMiddleware
 from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
@@ -62,4 +63,6 @@ def create_app(
     app.add_middleware(RequestContextMiddleware)
     install_problem_handlers(app)
     app.include_router(router, prefix="/v1")
+    if settings.demo_enabled:
+        app.include_router(demo_router)
     return app

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.4 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; voir l'historique en fin de document) |
+| **Version** | 0.5 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -610,6 +610,7 @@ Toute réponse porte `X-Request-ID`. Dès qu'une route de quiz a généré le `t
 | `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `10` | Tâches parallèles du graphe |
 | `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS`, `__MIN_CHARS` | `20`, `100`, `250000`, `500` | Plafonds |
 | `QUIZTONIC_CORS_ORIGINS` | vide | CORS (F-12) |
+| `QUIZTONIC_DEMO_ENABLED` | `true` | Page de test `GET /demo` (et redirection de `/`) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Traçage (région UE possible ; la clé doit appartenir à la région du point d'accès) |
 
 Les réglages sont bornés au démarrage : durées et facteur de budget > 0, concurrence et plafonds ≥ 1, `MAX_REGENERATIONS`, `MIN_ATTEMPT_S` et `MIN_CHARS` ≥ 0, `MIN_CHARS` ≤ `MAX_CHARS`. Le SDK LangSmith ne lit que les variables d'environnement : hors Docker, `.env` est chargé par `uv run --env-file .env` (cibles `make run` et `make eval`).
@@ -770,3 +771,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.2 | 2026-11-27 | Détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec. |
 | 0.3 | 2026-11-27 | Retour de l'implémentation du MVP : C-4 révisé (matrice numpy, §5.2) ; §7.3 (routeurs `async` et `threading.Lock`) ; §7.4 (`NodeTimeoutError` par `add_node(error_handler=…)`, filet `remaining + 5 s`) ; §9.5 (couverture sur toutes les citations, ordre de `partial_reason`, limite de crédit) ; §10.1 (`callbacks`, `smoke_model`) ; §12 (`create_app(settings, *, service, catalog)`, `BodyLimitMiddleware`, `wiring.py`) ; §14 (version de la rubrique dans la trace) ; §15 (`--no-judge`, `_nojudge`, juge non calibré, corpus `mini` original) ; §21 (constats des essais réels) ; décisions C-12 à C-16. |
 | 0.4 | 2026-11-27 | Corrections de la revue finale du MVP : §10.1 (toute exception d'un appel de modèle devient une erreur métier ; règle du 403) ; §5.1 et §7.5 (reprises des embeddings, contrôle du nombre de vecteurs) ; §4.3 (substituts UTF-16 isolés) ; §12.2 (champs inconnus refusés) ; §12.4 (400 pour un JSON non analysable, 404 `not_found`, 405 `method_not_allowed`, `X-Trace-ID` sur les erreurs, en-têtes exposés par CORS) ; §12.5 (format des empreintes) ; §13 (bornes des réglages, chargement de `.env` hors Docker) ; §14 (sorties résumées des runs d'ingestion et d'indexation, `trace_id` dans tous les logs) ; §17 (permissions et déclencheurs de la CI) ; `llm/upstream.py` dans l'arborescence. |
+| 0.5 | 2026-12-01 | Page de test minimale : `api/demo.py` sert `api/static/demo.html` sur `GET /demo` (et redirige `/`), hors contrat OpenAPI, désactivable par `QUIZTONIC_DEMO_ENABLED` (§13). Un seul fichier HTML sans ressource externe, simple client des endpoints publics avec la clé de l'opérateur : aucune logique côté serveur. Ce n'est pas l'UI produit (D8 inchangée). |
