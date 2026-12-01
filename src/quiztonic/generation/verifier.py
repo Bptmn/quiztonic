@@ -89,11 +89,12 @@ def aggregate(candidate: CandidateQuestion, verification: Verification) -> Outco
     expected = set(candidate.correct_indices)
     disagreeing = judged_correct ^ expected
     if disagreeing or undetermined:
-        parts: list[str] = []
-        if disagreeing:
-            parts.append(f"verifier disagrees on options {sorted(disagreeing)}")
-        if undetermined:
-            parts.append(f"not determinable: options {sorted(undetermined)}")
+        parts = [
+            f'option {v.index} "{candidate.options[v.index]}": verifier says {v.status}, '
+            f"declared {'correct' if v.index in expected else 'incorrect'}: {v.rationale}"
+            for v in sorted(verification.options, key=lambda v: v.index)
+            if v.index in disagreeing | undetermined
+        ]
         failures.append(Failure("key_exact", "; ".join(parts)))
     criteria: list[tuple[FailureCode, CriterionVerdict]] = [
         ("faithfulness", verification.faithfulness),

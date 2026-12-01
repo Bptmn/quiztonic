@@ -42,7 +42,6 @@ class SlotState(TypedDict, total=False):
     citations: list[Citation] | None  # citations resolved by the prechecks
     failures: list[Failure]  # every failure of every attempt, in order
     history: list[AttemptRecord]  # every failed attempt with its candidate, in order
-    feedback: list[Failure]  # failures of the latest attempt, fed to the next generation
     upstream_errors: int  # upstream errors and model-call timeouts
     step_ok: bool  # outcome of the latest step, drives routing
     results: Annotated[list[SlotResult], operator.add]
@@ -88,7 +87,6 @@ def _rejected(state: SlotState, failures: list[Failure]) -> SlotState:
             *state.get("history", []),
             AttemptRecord(state["attempt"], state.get("candidate"), tuple(failures)),
         ],
-        "feedback": failures,
         "step_ok": False,
     }
 
@@ -100,7 +98,6 @@ def _call_failed(state: SlotState, failure: Failure, *, attempt: int, upstream: 
         "citations": None,
         "failures": [*state.get("failures", []), failure],
         "history": [*state.get("history", []), AttemptRecord(attempt, None, (failure,))],
-        "feedback": [],
         "upstream_errors": state.get("upstream_errors", 0) + int(upstream),
         "step_ok": False,
     }
@@ -153,7 +150,7 @@ async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> Slo
             runtime.context,
             state["slot"],
             previous=state.get("candidate"),
-            failures=state.get("feedback", []),
+            history=state.get("history", []),
         )
     except _MODEL_ERRORS as exc:
         failed = _model_call_failed(

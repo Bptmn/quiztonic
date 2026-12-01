@@ -94,3 +94,16 @@ def test_aggregate_invalid_option_indexes() -> None:
         out = aggregate(question([1]), verdicts(correct={1}, indexes=indexes))
         assert not out.accepted
         assert [f.code for f in out.failures] == ["verifier_output_invalid"]
+
+
+def test_key_exact_detail_names_each_option_with_the_verifier_rationale() -> None:
+    verification = verdicts(correct={1}, undetermined=frozenset({2}))
+    options = [
+        o.model_copy(update={"rationale": "the passages never date it"}) if o.index == 2 else o
+        for o in verification.options
+    ]
+    out = aggregate(question([1]), verification.model_copy(update={"options": options}))
+    detail = out.failures[0].detail
+    assert out.failures[0].code == "key_exact"
+    assert 'option 2 "c": verifier says not_determinable, declared incorrect: ' in detail
+    assert "the passages never date it" in detail

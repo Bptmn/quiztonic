@@ -144,7 +144,7 @@ def recording(script: Script, into: dict[int, list[Sequence[BaseMessage]]]) -> S
 
 
 _PREVIOUS = "Previous attempt (empty on the first attempt):"
-_REASONS = "Reasons the previous attempt was rejected (empty on the first attempt):"
+_REASONS = "Reasons earlier attempts were rejected, oldest first (empty on the first attempt):"
 
 
 def regeneration_input(messages: Sequence[BaseMessage]) -> str:
@@ -435,6 +435,63 @@ async def test_regeneration_prompt_carries_previous_attempt_and_reasons(run: Gra
     retry = regeneration_input(second)
     assert valid(first, ["slot:s-01"]).stem in retry
     assert "- distractors_plausible: distractors_plausible rationale" in retry
+
+
+def undetermined_option(messages: Sequence[BaseMessage]) -> Verification:
+    """A verdict whose option 2 cannot be determined, so the key check fails."""
+    base = verdict(messages)
+    options = [
+        o.model_copy(update={"status": "not_determinable"}) if o.index == 2 else o
+        for o in base.options
+    ]
+    return base.model_copy(update={"options": options})
+
+
+async def test_regeneration_prompt_lists_every_rejected_attempt_oldest_first(
+    run: GraphRunner,
+) -> None:
+    seen: list[int] = []
+
+    def ver(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        seen.append(1)
+        if len(seen) == 1:
+            return verdict(messages, failing=("difficulty_matches",))
+        if len(seen) == 2:
+            return undetermined_option(messages)
+        return verdict(messages)
+
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(gen=recording(always_valid, prompts), ver=ver, count=1, attempt_budget_factor=3.0)
+    feedback = regeneration_input(prompts[1][2])
+    first, second = feedback.index("Attempt 1:"), feedback.index("Attempt 2:")
+    assert first < second
+    assert "- difficulty_matches: difficulty_matches rationale" in feedback[first:second]
+    assert "- key_exact: " in feedback[second:]
+
+
+async def test_failed_call_does_not_appear_in_regeneration_feedback(run: GraphRunner) -> None:
+    seen: list[int] = []
+
+    def gen(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        seen.append(1)
+        return TimeoutError() if len(seen) == 2 else valid(messages, tags)
+
+    def ver(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        failing = ("difficulty_matches",) if len(seen) == 1 else ()
+        return verdict(messages, failing=failing)
+
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(gen=recording(gen, prompts), ver=ver, count=1, attempt_budget_factor=3.0)
+    feedback = regeneration_input(prompts[1][2])
+    assert "Attempt 1:" in feedback
+    assert "Attempt 2:" not in feedback
+    assert "timeout" not in feedback
 
 
 async def test_generator_gets_the_rubric_and_verifier_the_target_definition(
