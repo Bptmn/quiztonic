@@ -29,7 +29,7 @@ from langchain_openrouter import ChatOpenRouter
 from openrouter.errors import NoResponseError, OpenRouterError
 from pydantic import BaseModel, SecretStr, ValidationError
 
-from quiztonic.config import Settings
+from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
 from quiztonic.generation.schemas import CandidateQuestion, Verification
@@ -76,23 +76,29 @@ class OpenRouterStructuredModel:
         temperature: float,
         provider: dict[str, Any],
         max_retries: int = 2,
+        reasoning_effort: ReasoningEffort | None = None,
     ) -> None:
         self.model_id = model_id
         self._api_key = api_key
         self._temperature = temperature
         self._provider = provider
         self._max_retries = max_retries
+        self._reasoning_effort = reasoning_effort
         self._runnables: dict[type[Any], Runnable[Any, Any]] = {}
 
     def _runnable_for(self, schema: type[T]) -> Runnable[Any, Any]:
         runnable = self._runnables.get(schema)
         if runnable is None:
+            extra: dict[str, Any] = {}
+            if self._reasoning_effort is not None:
+                extra["reasoning"] = {"effort": self._reasoning_effort}
             chat = ChatOpenRouter(
                 model_name=self.model_id,
                 api_key=self._api_key,
                 temperature=self._temperature,
                 max_retries=self._max_retries,
                 openrouter_provider=self._provider,
+                **extra,
             )
             method: Literal["json_schema", "function_calling"] = (
                 "function_calling" if self.model_id in FUNCTION_CALLING_MODELS else "json_schema"
@@ -154,18 +160,24 @@ def provider_preferences(settings: Settings) -> dict[str, Any]:
 def build_model_set(settings: Settings) -> ModelSet:
     provider = provider_preferences(settings)
 
-    def build(model_id: str, temperature: float) -> OpenRouterStructuredModel:
+    def build(
+        model_id: str, temperature: float, reasoning_effort: ReasoningEffort | None
+    ) -> OpenRouterStructuredModel:
         return OpenRouterStructuredModel(
             model_id=model_id,
             api_key=settings.openrouter_api_key,
             temperature=temperature,
             provider=provider,
+            reasoning_effort=reasoning_effort,
         )
 
+    reasoning = settings.reasoning
     return ModelSet(
-        generation=build(settings.models.generation, GENERATION_TEMPERATURE),
-        verification=build(settings.models.verification, VERIFICATION_TEMPERATURE),
-        judge=build(settings.models.judge, JUDGE_TEMPERATURE),
+        generation=build(settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation),
+        verification=build(
+            settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
+        ),
+        judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
     )
 
 

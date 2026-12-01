@@ -87,6 +87,7 @@ async def test_run_suite_writes_json_and_markdown(
     assert set(data["averages"]) >= {"citations_valid", "delivery_rate", "coverage"}
     assert data["averages"]["delivery_rate"] == 1.0
     assert data["models"]["generation"] == settings.models.generation
+    assert data["reasoning"] == {"generation": None, "verification": None, "judge": None}
     assert set(data["prompt_versions"]) == {
         "generation",
         "verification",
@@ -103,6 +104,10 @@ async def test_run_suite_writes_json_and_markdown(
     markdown = (out / f"{stem}.md").read_text(encoding="utf-8")
     assert "juge non calibré" in markdown.lower()
     assert "Rejets par raison" in markdown
+    assert (
+        "- Raisonnement : generation = défaut du modèle, verification = défaut du modèle, "
+        "judge = défaut du modèle" in markdown
+    )
 
 
 async def test_failing_document_is_recorded_and_does_not_abort(
@@ -276,6 +281,26 @@ def test_config_hash_follows_the_difficulty_rubric(
     monkeypatch.setattr(generator, "EASY_MULTIPLE_NOTE", "another note")
     after_note = config_hash(settings)
     assert len({before, after_definition, after_note}) == 3
+
+
+def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
+    settings: Settings,
+) -> None:
+    import hashlib
+
+    from evals.runner import config_hash, prompt_versions
+
+    legacy = {
+        "models": sorted(settings.models.model_dump().values()),
+        "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
+    }
+    legacy_hash = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()[:8]
+    assert config_hash(settings) == legacy_hash
+    tuned = settings.model_copy(deep=True)
+    tuned.reasoning.verification = "low"
+    other = settings.model_copy(deep=True)
+    other.reasoning.judge = "low"
+    assert len({legacy_hash, config_hash(tuned), config_hash(other)}) == 3
 
 
 async def test_report_stem_marks_runs_without_judge(

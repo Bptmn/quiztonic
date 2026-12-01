@@ -5,7 +5,9 @@ from quiztonic.config import Settings
 from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, check_catalog, model_family
 
 
-def _settings(*, same_family: bool = False, **models: str) -> Settings:
+def _settings(
+    *, same_family: bool = False, reasoning: dict[str, str] | None = None, **models: str
+) -> Settings:
     payload: dict[str, object] = {
         "openrouter_api_key": "sk-test",
         "api_key_hashes": "0" * 64,
@@ -17,6 +19,7 @@ def _settings(*, same_family: bool = False, **models: str) -> Settings:
             "judge": "google/judge",
             **models,
         },
+        "reasoning": reasoning or {},
     }
     return Settings.model_validate(payload)
 
@@ -28,6 +31,19 @@ def _chat(model_id: str, *, structured: bool = True) -> dict[str, object]:
         "architecture": {"input_modalities": ["text"]},
         "pricing": {"prompt": "0.0000001", "completion": "0.0000005"},
     }
+
+
+def _reasoning_chat(
+    model_id: str, *, efforts: list[str] | None, mandatory: bool = False, parameter: bool = True
+) -> dict[str, object]:
+    row = _chat(model_id)
+    if parameter:
+        row["supported_parameters"] = [*row["supported_parameters"], "reasoning"]  # type: ignore[misc]
+    reasoning: dict[str, object] = {"mandatory": mandatory, "default_effort": "medium"}
+    if efforts is not None:
+        reasoning["supported_efforts"] = efforts
+    row["reasoning"] = reasoning
+    return row
 
 
 def _mock(chat: list[dict[str, object]], emb: list[dict[str, object]]) -> None:
@@ -112,3 +128,82 @@ async def test_catalog_http_error_status_yields_not_ok() -> None:
     async with httpx.AsyncClient() as client:
         result = await check_catalog(_settings(), client)
     assert not result.ok
+
+
+_EFFORTS = ["max", "xhigh", "high", "medium", "low", "none"]
+
+
+async def _check(chat: list[dict[str, object]], **reasoning: str) -> list[str]:
+    _mock(chat, [{"id": "openai/emb", "pricing": {"prompt": "0.00000002"}}])
+    async with httpx.AsyncClient() as client:
+        return (await check_catalog(_settings(reasoning=reasoning), client)).errors
+
+
+@respx.mock
+async def test_catalog_rejects_effort_outside_supported_efforts() -> None:
+    errors = await _check(
+        [
+            _chat("anthropic/gen"),
+            _reasoning_chat("openai/ver", efforts=["high", "low"]),
+            _chat("google/judge"),
+        ],
+        verification="minimal",
+    )
+    assert errors == [
+        "verification model 'openai/ver' does not support reasoning effort 'minimal' "
+        "(QUIZTONIC_REASONING__VERIFICATION)"
+    ]
+
+
+@respx.mock
+async def test_catalog_rejects_none_on_mandatory_reasoning() -> None:
+    errors = await _check(
+        [
+            _reasoning_chat("anthropic/gen", efforts=["high", "low", "none"], mandatory=True),
+            _chat("openai/ver"),
+            _chat("google/judge"),
+        ],
+        generation="none",
+    )
+    assert errors == [
+        "generation model 'anthropic/gen' has mandatory reasoning and cannot use effort 'none' "
+        "(QUIZTONIC_REASONING__GENERATION)"
+    ]
+
+
+@respx.mock
+async def test_catalog_rejects_effort_on_model_without_reasoning_control() -> None:
+    errors = await _check(
+        [
+            _chat("anthropic/gen"),
+            _chat("openai/ver"),
+            _reasoning_chat("google/judge", efforts=None),
+        ],
+        generation="low",
+        judge="low",
+    )
+    assert errors == [
+        "generation model 'anthropic/gen' does not expose reasoning effort "
+        "(QUIZTONIC_REASONING__GENERATION)",
+        "judge model 'google/judge' does not expose reasoning effort (QUIZTONIC_REASONING__JUDGE)",
+    ]
+    no_parameter = await _check(
+        [
+            _reasoning_chat("anthropic/gen", efforts=_EFFORTS, parameter=False),
+            _chat("openai/ver"),
+            _chat("google/judge"),
+        ],
+        generation="low",
+    )
+    assert len(no_parameter) == 1 and "does not expose reasoning effort" in no_parameter[0]
+
+
+@respx.mock
+async def test_catalog_accepts_supported_effort_and_skips_check_when_unset() -> None:
+    chat = [
+        _reasoning_chat("anthropic/gen", efforts=_EFFORTS),
+        _chat("openai/ver"),
+        _chat("google/judge"),
+    ]
+    assert await _check(chat, generation="low") == []
+    assert await _check(chat) == []

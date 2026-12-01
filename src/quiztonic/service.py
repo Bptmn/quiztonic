@@ -219,6 +219,7 @@ class QuizService:
                     document=document,
                     options=options,
                     models=settings.models,
+                    reasoning=settings.reasoning,
                     seed=seed,
                 )
             )

@@ -146,3 +146,20 @@ def test_boundary_settings_are_accepted(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.setenv("QUIZTONIC_LIMITS__MIN_CHARS", "0")
     s = Settings(_env_file=None)
     assert s.generation.max_regenerations == 0 and s.limits.min_chars == 0
+
+
+def test_reasoning_settings_read_from_nested_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv("QUIZTONIC_REASONING__VERIFICATION", "low")
+    s = Settings(_env_file=None)
+    assert s.reasoning.verification == "low"
+    assert s.reasoning.generation is None and s.reasoning.judge is None
+
+
+def test_unknown_reasoning_effort_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv("QUIZTONIC_REASONING__GENERATION", "turbo")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

@@ -97,11 +97,17 @@ def prompt_versions() -> dict[str, str]:
 
 
 def config_hash(settings: Settings) -> str:
-    """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions."""
-    payload = {
+    """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
+
+    The reasoning settings join the payload only when at least one is set.
+    """
+    payload: dict[str, Any] = {
         "models": sorted(settings.models.model_dump().values()),
         "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
     }
+    reasoning = settings.reasoning.model_dump()
+    if any(value is not None for value in reasoning.values()):
+        payload["reasoning"] = reasoning  # absent when unset, so earlier hashes stay valid
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
 
@@ -309,6 +315,7 @@ async def run_suite(
         day=day,
         config_hash=digest,
         models=settings.models.model_dump(),
+        reasoning=settings.reasoning.model_dump(),
         prompt_versions=prompt_versions(),
         documents=documents,
         judge_skipped=judge is None,

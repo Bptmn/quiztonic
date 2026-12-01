@@ -10,7 +10,7 @@ from langchain_core.messages import BaseMessage
 from langsmith.run_helpers import tracing_context
 
 import quiztonic.service as service_module
-from quiztonic.config import Settings
+from quiztonic.config import ReasoningSettings, Settings
 from quiztonic.domain.errors import FocusEmpty
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
@@ -189,6 +189,21 @@ async def test_root_run_carries_trace_id_and_real_cost_metadata(settings: Settin
     assert marker not in str(roots[0].get("inputs"))  # inputs are summarized, not the document
 
 
+def test_trace_metadata_carries_reasoning_settings(settings: Settings) -> None:
+    document = ingest(MD, settings.limits)
+    reasoning = ReasoningSettings(verification="low")
+    metadata = trace_metadata(
+        request_id="r",
+        api_key_id="k",
+        document=document,
+        options=QuizOptions(seed=1),
+        models=settings.models,
+        reasoning=reasoning,
+        seed=1,
+    )
+    assert metadata["reasoning"] == {"generation": None, "verification": "low", "judge": None}
+
+
 def test_trace_metadata_has_no_document_text(settings: Settings) -> None:
     document = ingest(MD, settings.limits)
     metadata = trace_metadata(
@@ -197,6 +212,7 @@ def test_trace_metadata_has_no_document_text(settings: Settings) -> None:
         document=document,
         options=QuizOptions(seed=1),
         models=settings.models,
+        reasoning=settings.reasoning,
         seed=1,
     )
     assert document.text[:50] not in str(metadata)

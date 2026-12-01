@@ -602,6 +602,7 @@ Toute réponse porte `X-Request-ID`. Dès qu'une route de quiz a généré le `t
 | `OPENROUTER_API_KEY` | — (requis) | Clé OpenRouter |
 | `QUIZTONIC_API_KEY_HASHES` | — (requis) | Empreintes des clés client |
 | `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE` | voir §10.2 | Routage par tâche |
+| `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE` | vide (défaut du modèle) | Effort de raisonnement OpenRouter (`none` … `max`), validé contre le catalogue |
 | `QUIZTONIC_ALLOW_SAME_FAMILY` | `false` | Dérogation D7 |
 | `QUIZTONIC_OPENROUTER_DATA_COLLECTION` / `_ZDR` | `deny` / `false` | Politique de données |
 | `QUIZTONIC_GENERATION__DEADLINE_S` | `120` | Échéance serveur |

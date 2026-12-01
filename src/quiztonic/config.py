@@ -28,6 +28,17 @@ class ModelSettings(BaseModel):
     judge: str = "google/gemini-4-hydrogen"
 
 
+ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+
+
+class ReasoningSettings(BaseModel):
+    """Per-task OpenRouter reasoning effort; unset keeps the model's own default."""
+
+    generation: ReasoningEffort | None = None
+    verification: ReasoningEffort | None = None
+    judge: ReasoningEffort | None = None
+
+
 class Limits(BaseModel):
     max_file_mb: int = Field(default=20, ge=1)
     max_pages: int = Field(default=100, ge=1)
@@ -64,6 +75,7 @@ class Settings(BaseSettings):
     )
     api_key_hashes: Annotated[list[str], NoDecode]
     models: ModelSettings = Field(default_factory=ModelSettings)
+    reasoning: ReasoningSettings = Field(default_factory=ReasoningSettings)
     allow_same_family: bool = False
     openrouter_data_collection: Literal["allow", "deny"] = "deny"
     openrouter_zdr: bool = False

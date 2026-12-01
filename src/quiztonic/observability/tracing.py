@@ -5,7 +5,7 @@ from typing import Any
 from langchain_core.runnables import RunnableConfig
 
 from quiztonic import __version__
-from quiztonic.config import ModelSettings
+from quiztonic.config import ModelSettings, ReasoningSettings
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import QuizOptions
 from quiztonic.generation.generator import rubric_version
@@ -22,6 +22,7 @@ def trace_metadata(
     document: Document,
     options: QuizOptions,
     models: ModelSettings,
+    reasoning: ReasoningSettings,
     seed: int,
 ) -> dict[str, Any]:
     """Filterable metadata of the root run. Never contains document text or secrets."""
@@ -33,6 +34,7 @@ def trace_metadata(
         "document_language": document.language,
         "options": options.model_dump(mode="json", by_alias=True),
         "models": models.model_dump(),
+        "reasoning": reasoning.model_dump(),
         "seed": seed,
         "app_version": __version__,
         "prompt_versions": {

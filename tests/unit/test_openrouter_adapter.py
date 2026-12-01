@@ -1,6 +1,6 @@
 import asyncio
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 import pytest
@@ -279,3 +279,48 @@ def test_smoke_messages_render_with_the_shared_definitions() -> None:
         assert f"easy ({DIFFICULTY_DEFINITIONS['easy']})" in str(messages[-1].content) + str(
             messages[0].content
         )
+
+
+class _RecordingChat:
+    calls: ClassVar[list[dict[str, Any]]] = []
+
+    def __init__(self, **kwargs: Any) -> None:
+        type(self).calls.append(kwargs)
+
+    def with_structured_output(self, *args: Any, **kwargs: Any) -> Any:
+        return object()
+
+
+@pytest.mark.parametrize(("effort", "expected"), [("low", {"effort": "low"}), (None, None)])
+def test_reasoning_effort_is_sent_only_when_set(
+    monkeypatch: pytest.MonkeyPatch, effort: Any, expected: dict[str, str] | None
+) -> None:
+    _RecordingChat.calls = []
+    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    model = OpenRouterStructuredModel(
+        model_id="vendor-a/model-x",
+        api_key=SecretStr("sk-test"),
+        temperature=0.0,
+        provider={},
+        reasoning_effort=effort,
+    )
+    model._runnable_for(CandidateQuestion)
+    (kwargs,) = _RecordingChat.calls
+    assert kwargs.get("reasoning") == expected
+    if expected is None:
+        assert "reasoning" not in kwargs
+
+
+def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPatch) -> None:
+    _RecordingChat.calls = []
+    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    settings = Settings(
+        _env_file=None,
+        openrouter_api_key="sk-or-test",
+        api_key_hashes=["0" * 64],
+        reasoning={"verification": "low"},
+    )
+    models = build_model_set(settings)
+    for model in (models.generation, models.verification, models.judge):
+        model._runnable_for(CandidateQuestion)  # type: ignore[attr-defined]
+    assert [c.get("reasoning") for c in _RecordingChat.calls] == [None, {"effort": "low"}, None]

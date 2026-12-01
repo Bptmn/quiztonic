@@ -88,6 +88,7 @@ class SuiteReport(BaseModel):
     judge_note: str
     judge_skipped: bool
     models: dict[str, str]
+    reasoning: dict[str, str | None] = {}
     prompt_versions: dict[str, str]
     documents: list[DocumentReport]
     totals: Totals
@@ -145,6 +146,7 @@ def build_report(
     prompt_versions: dict[str, str],
     documents: list[DocumentReport],
     judge_skipped: bool = False,
+    reasoning: dict[str, str | None] | None = None,
 ) -> SuiteReport:
     requested = sum(d.requested for d in documents)
     delivered = sum(d.delivered for d in documents)
@@ -179,6 +181,7 @@ def build_report(
         judge_note=JUDGE_NOTE,
         judge_skipped=judge_skipped,
         models=models,
+        reasoning=reasoning or {},
         prompt_versions=prompt_versions,
         documents=documents,
         totals=Totals(
@@ -250,6 +253,14 @@ def to_markdown(report: SuiteReport) -> str:
         f"- Date : {report.date}",
         f"- Configuration : `{report.config_hash}`",
         "- Modèles : " + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.models.items())),
+        *(
+            [
+                "- Raisonnement : "
+                + ", ".join(f"{k} = {v or 'défaut du modèle'}" for k, v in report.reasoning.items())
+            ]
+            if report.reasoning
+            else []
+        ),
         "- Prompts : "
         + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.prompt_versions.items())),
         f"- Juge calibré : {'oui' if report.judge_calibrated else 'non'}",

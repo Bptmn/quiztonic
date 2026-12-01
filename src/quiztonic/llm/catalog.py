@@ -47,6 +47,27 @@ def _embedding_price(row: dict[str, Any]) -> float | None:
         return None
 
 
+def _reasoning_error(task: str, model_id: str, row: dict[str, Any], effort: str) -> str | None:
+    """Why ``model_id`` cannot be run with ``effort``, or ``None`` when it can."""
+    variable = f"(QUIZTONIC_REASONING__{task.upper()})"
+    reasoning = row.get("reasoning")
+    efforts = reasoning.get("supported_efforts") if isinstance(reasoning, dict) else None
+    if (
+        "reasoning" not in (row.get("supported_parameters") or [])
+        or not isinstance(reasoning, dict)
+        or not isinstance(efforts, list)
+    ):
+        return f"{task} model {model_id!r} does not expose reasoning effort {variable}"
+    if effort == "none" and reasoning.get("mandatory"):
+        return (
+            f"{task} model {model_id!r} has mandatory reasoning and cannot use effort 'none' "
+            f"{variable}"
+        )
+    if effort not in efforts:
+        return f"{task} model {model_id!r} does not support reasoning effort {effort!r} {variable}"
+    return None
+
+
 async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> CatalogCheck:
     """Verify every configured model exists with the capabilities it needs.
 
@@ -63,16 +84,19 @@ async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> Catalo
         )
 
     chat_by_id = {row.get("id"): row for row in chat_rows}
-    for task, model_id in (
-        ("generation", models.generation),
-        ("verification", models.verification),
-        ("judge", models.judge),
+    for task, model_id, effort in (
+        ("generation", models.generation, settings.reasoning.generation),
+        ("verification", models.verification, settings.reasoning.verification),
+        ("judge", models.judge, settings.reasoning.judge),
     ):
         row = chat_by_id.get(model_id)
         if row is None:
             errors.append(f"{task} model {model_id!r} not found in the OpenRouter catalog")
-        elif "structured_outputs" not in (row.get("supported_parameters") or []):
+            continue
+        if "structured_outputs" not in (row.get("supported_parameters") or []):
             errors.append(f"{task} model {model_id!r} does not support structured_outputs")
+        if effort is not None and (message := _reasoning_error(task, model_id, row, effort)):
+            errors.append(message)
 
     price: float | None = None
     embedding_row = next(
