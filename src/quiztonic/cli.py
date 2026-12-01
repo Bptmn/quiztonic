@@ -63,21 +63,27 @@ def eval_command(
     """Run an evaluation suite against the real models (costs a few cents)."""
     # The ``evals`` package lives at the repository root, outside the installed package.
     sys.path.insert(0, str(Path.cwd()))
-    from evals.runner import load_manifest, run_eval
+    from evals.runner import CatalogCheckFailed, load_manifest, run_eval
 
     try:
         load_manifest(suite)
     except FileNotFoundError:
         raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
     configure_logging()
-    report_path = asyncio.run(
-        run_eval(
-            suite,
-            out,
-            _eval_settings(),
-            use_langsmith=not no_langsmith,
-            use_judge=not no_judge,
-            repeat=repeat,
+    try:
+        report_path = asyncio.run(
+            run_eval(
+                suite,
+                out,
+                _eval_settings(),
+                use_langsmith=not no_langsmith,
+                use_judge=not no_judge,
+                repeat=repeat,
+            )
         )
-    )
+    except CatalogCheckFailed as exc:
+        typer.echo("Catalog check failed, evaluation aborted:", err=True)
+        for error in exc.errors:
+            typer.echo(f"  - {error}", err=True)
+        raise typer.Exit(code=1) from None
     typer.echo(f"Report written: {report_path} (and the .json next to it)")

@@ -38,6 +38,14 @@ class ReasoningSettings(BaseModel):
     verification: ReasoningEffort | None = None
     judge: ReasoningEffort | None = None
 
+    @field_validator("generation", "verification", "judge", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        """An empty variable (``QUIZTONIC_REASONING__X=``) keeps the model's default."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
 
 class Limits(BaseModel):
     max_file_mb: int = Field(default=20, ge=1)

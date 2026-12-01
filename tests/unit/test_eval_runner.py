@@ -12,6 +12,7 @@ import evals.langsmith_experiment as ls_module
 from evals.report import SuiteReport
 from evals.runner import load_manifest, run_suite
 from quiztonic.config import Settings
+from quiztonic.llm.catalog import CatalogCheck
 from quiztonic.llm.port import StructuredModel
 from tests.graph.conftest import SECTIONS, markdown_course
 from tests.graph.test_graph import always_invalid_quote, always_pass
@@ -444,10 +445,15 @@ async def test_repeat_writes_one_report_per_run_and_a_summary(
         runner_module.write_reports(report, args[3], run=run)
         return report
 
+    class FakeMonitor:
+        async def current(self) -> CatalogCheck:
+            return CatalogCheck(ok=True)
+
     class FakeWiring:
         service = None
         embeddings = None
         models = type("M", (), {"judge": None})()
+        catalog = FakeMonitor()
 
     class FakeContext:
         async def __aenter__(self) -> FakeWiring:
@@ -549,3 +555,45 @@ def test_eval_cli_repeat_option(monkeypatch: pytest.MonkeyPatch) -> None:
     captured.clear()
     result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--repeat", "0"])
     assert result.exit_code != 0 and not captured
+
+
+async def test_run_eval_aborts_when_the_catalog_check_fails(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import evals.runner as runner_module
+    import quiztonic.wiring as wiring_module
+
+    calls: list[object] = []
+
+    async def fake_run_suite(*args: Any, **kwargs: Any) -> SuiteReport:
+        calls.append(args)
+        raise AssertionError("run_suite must not be called")
+
+    class FakeMonitor:
+        async def current(self) -> CatalogCheck:
+            return CatalogCheck(
+                ok=False, errors=["generation: reasoning effort 'low' unsupported by model x/y"]
+            )
+
+    class FakeWiring:
+        service = None
+        embeddings = None
+        models = type("M", (), {"judge": None})()
+        catalog = FakeMonitor()
+
+    class FakeContext:
+        async def __aenter__(self) -> FakeWiring:
+            return FakeWiring()
+
+        async def __aexit__(self, *exc: object) -> None:
+            return None
+
+    monkeypatch.setattr(runner_module, "run_suite", fake_run_suite)
+    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings: FakeContext())
+
+    with pytest.raises(runner_module.CatalogCheckFailed) as caught:
+        await runner_module.run_eval(
+            "mini", tmp_path, settings, use_langsmith=False, use_judge=False
+        )
+    assert "reasoning effort 'low'" in str(caught.value)
+    assert not calls

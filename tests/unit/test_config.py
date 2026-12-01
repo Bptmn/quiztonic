@@ -163,3 +163,15 @@ def test_unknown_reasoning_effort_is_rejected(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setenv("QUIZTONIC_REASONING__GENERATION", "turbo")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize("raw", ["", "   "])
+def test_empty_reasoning_env_means_model_default(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    for task in ("GENERATION", "VERIFICATION", "JUDGE"):
+        monkeypatch.setenv(f"QUIZTONIC_REASONING__{task}", raw)
+    s = Settings(_env_file=None)
+    assert s.reasoning.generation is None
+    assert s.reasoning.verification is None
+    assert s.reasoning.judge is None

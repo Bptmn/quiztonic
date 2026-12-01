@@ -111,6 +111,14 @@ def config_hash(settings: Settings) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
 
+class CatalogCheckFailed(Exception):
+    """The startup catalog check failed; measuring now would mislabel the benchmark data."""
+
+    def __init__(self, errors: list[str]) -> None:
+        super().__init__("; ".join(errors) or "catalog check failed")
+        self.errors = errors
+
+
 @contextmanager
 def _tracked(tracker: CostTracker) -> Iterator[None]:
     """Make model calls inside the block report their cost to ``tracker``."""
@@ -346,6 +354,10 @@ async def run_eval(
         logger.info("langsmith_experiment_skipped", reason="disabled or LANGSMITH_API_KEY unset")
     reports: list[SuiteReport] = []
     async with open_wiring(settings) as wiring:
+        check = await wiring.catalog.current()
+        if not check.ok:
+            logger.error("catalog_check_failed", errors=check.errors)
+            raise CatalogCheckFailed(check.errors)
         for k in range(1, repeat + 1):
             reports.append(
                 await run_suite(
