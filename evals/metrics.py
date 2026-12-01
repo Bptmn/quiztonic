@@ -13,7 +13,7 @@ def deterministic_metrics(result: QuizResult, document: Document) -> dict[str, f
     report = result.report
     citations = [c for q in result.quiz.questions for c in q.citations]
     valid = sum(document.text[c.char_start : c.char_end] == c.quote for c in citations)
-    return {
+    metrics = {
         "citations_valid": valid / len(citations) if citations else 0.0,
         "coverage": report.coverage,
         "delivery_rate": report.delivered / report.requested,
@@ -21,3 +21,6 @@ def deterministic_metrics(result: QuizResult, document: Document) -> dict[str, f
         "cost_usd": report.cost.total_usd,
         "latency_s": report.latency_ms / 1000,
     }
+    if report.delivered > 0:
+        metrics["cost_per_delivered_usd"] = report.cost.total_usd / report.delivered
+    return metrics

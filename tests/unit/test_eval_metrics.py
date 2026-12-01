@@ -77,6 +77,7 @@ def test_deterministic_metrics_on_known_result() -> None:
         "first_pass_rejection_rate": 0.25,
         "cost_usd": 0.042,
         "latency_s": 12.5,
+        "cost_per_delivered_usd": 0.014,  # 0.042 over 3 delivered questions
     }
 
 
@@ -171,3 +172,11 @@ async def test_judge_prompt_states_the_easy_multiple_note() -> None:
     await judge_question(ScriptedStructuredModel("test/judge", script), DOCUMENT, question, [])
     (messages,) = seen
     assert f"easy ({target_definition('easy', 'multiple')})" in str(messages[1].content)
+
+
+def test_cost_per_delivered_metric_only_when_something_is_delivered() -> None:
+    questions = [_question([_citation(DOCUMENT, 0, 20)]), _question([_citation(DOCUMENT, 0, 20)])]
+    metrics = deterministic_metrics(_result(questions, requested=2, first_pass=0), DOCUMENT)
+    assert metrics["cost_per_delivered_usd"] == 0.021
+    empty = deterministic_metrics(_result([], requested=2, first_pass=0), DOCUMENT)
+    assert "cost_per_delivered_usd" not in empty

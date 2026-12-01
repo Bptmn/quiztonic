@@ -23,10 +23,16 @@ from evals.judge import CRITERIA, judge_question
 from evals.langsmith_experiment import run_experiment
 from evals.metrics import deterministic_metrics
 from evals.report import (
+    AttemptRow,
     DocumentReport,
+    SlotRecord,
     SuiteReport,
     build_report,
     report_stem,
+    summarize_runs,
+    summary_stem,
+    summary_to_json,
+    summary_to_markdown,
     to_json,
     to_markdown,
 )
@@ -36,6 +42,7 @@ from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Question
 from quiztonic.generation.generator import rubric_version
+from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
@@ -110,6 +117,31 @@ def _tracked(tracker: CostTracker) -> Iterator[None]:
         var_child_runnable_config.reset(token)
 
 
+def _slot_record(result: SlotResult) -> SlotRecord:
+    slot = result.slot
+    return SlotRecord(
+        id=slot.id,
+        zone_id=slot.zone_id,
+        difficulty=slot.difficulty,
+        type=slot.type,
+        replacement_of=slot.replacement_of,
+        status=result.status,
+        attempts=result.attempts,
+        history=[
+            AttemptRow(
+                attempt=record.attempt,
+                candidate=(
+                    record.candidate.model_dump(mode="json")
+                    if record.candidate is not None
+                    else None
+                ),
+                failures=[{"code": f.code, "detail": f.detail} for f in record.failures],
+            )
+            for record in result.history
+        ],
+    )
+
+
 class _Evaluator:
     def __init__(
         self,
@@ -134,6 +166,7 @@ class _Evaluator:
             requested=entry.options.count,
         )
         started = time.monotonic()
+        slot_results: list[SlotResult] = []
         try:
             source = _source(entry, self._suite_dir)
             document = ingest(source, self._settings.limits)
@@ -143,12 +176,14 @@ class _Evaluator:
                 request_id=str(uuid.uuid7()),
                 trace_id=uuid.uuid7(),
                 api_key_id=EVAL_API_KEY_ID,
+                on_slots=lambda results: slot_results.extend(results),
             )
         except QuizTonicError as exc:
             logger.warning("eval_document_failed", document=entry.id, code=exc.code)
             return base.model_copy(
                 update={
                     "error": exc.code,
+                    "slots": [_slot_record(r) for r in slot_results],
                     "latency_s": time.monotonic() - started,
                     "metrics": {
                         "delivery_rate": 0.0,
@@ -174,6 +209,17 @@ class _Evaluator:
                 "cost_by_task": {t: u.cost_usd for t, u in report.cost.by_task.items()},
                 "latency_s": report.latency_ms / 1000,
                 "metrics": deterministic_metrics(result, document),
+                "slots": [_slot_record(r) for r in slot_results],
+                "questions": [q.model_dump(mode="json") for q in result.quiz.questions],
+                "usage_by_task": {
+                    task: {
+                        "input_tokens": u.input_tokens,
+                        "output_tokens": u.output_tokens,
+                        "calls": u.calls,
+                        "cost_usd": u.cost_usd,
+                    }
+                    for task, u in report.cost.by_task.items()
+                },
                 **judged,
             }
         )
@@ -210,9 +256,9 @@ class _Evaluator:
         }
 
 
-def write_reports(report: SuiteReport, out_dir: Path) -> None:
+def write_reports(report: SuiteReport, out_dir: Path, run: int | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = report_stem(report)
+    stem = report_stem(report, run)
     (out_dir / f"{stem}.json").write_text(to_json(report), encoding="utf-8")
     (out_dir / f"{stem}.md").write_text(to_markdown(report), encoding="utf-8")
 
@@ -228,10 +274,12 @@ async def run_suite(
     datasets_dir: Path = DATASETS_DIR,
     today: date | None = None,
     langsmith_client: Client | None = None,
+    run: int | None = None,
 ) -> SuiteReport:
     """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``.
 
     ``judge=None`` skips the judge (cheaper tuning runs): the report says it was not run.
+    ``run`` (1-based) marks one run of a repeated evaluation in the file names.
     """
     entries = load_manifest(suite, datasets_dir)
     evaluate = _Evaluator(
@@ -265,14 +313,23 @@ async def run_suite(
         documents=documents,
         judge_skipped=judge is None,
     )
-    write_reports(report, out_dir)
+    write_reports(report, out_dir, run)
     return report
 
 
 async def run_eval(
-    suite: str, out_dir: Path, settings: Settings, *, use_langsmith: bool, use_judge: bool = True
+    suite: str,
+    out_dir: Path,
+    settings: Settings,
+    *,
+    use_langsmith: bool,
+    use_judge: bool = True,
+    repeat: int = 1,
 ) -> Path:
-    """Wire the real services and run ``suite``. Returns the Markdown report path."""
+    """Wire the real services and run ``suite`` ``repeat`` times.
+
+    Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
+    """
     from quiztonic.wiring import open_wiring
 
     client: Client | None = None
@@ -280,14 +337,25 @@ async def run_eval(
         client = Client()
     else:
         logger.info("langsmith_experiment_skipped", reason="disabled or LANGSMITH_API_KEY unset")
+    reports: list[SuiteReport] = []
     async with open_wiring(settings) as wiring:
-        report = await run_suite(
-            suite,
-            wiring.service,
-            wiring.models.judge if use_judge else None,
-            out_dir,
-            settings=settings,
-            embeddings=wiring.embeddings,
-            langsmith_client=client,
-        )
-    return out_dir / f"{report_stem(report)}.md"
+        for k in range(1, repeat + 1):
+            reports.append(
+                await run_suite(
+                    suite,
+                    wiring.service,
+                    wiring.models.judge if use_judge else None,
+                    out_dir,
+                    settings=settings,
+                    embeddings=wiring.embeddings,
+                    langsmith_client=client,
+                    run=k if repeat > 1 else None,
+                )
+            )
+    if repeat == 1:
+        return out_dir / f"{report_stem(reports[0])}.md"
+    summary = summarize_runs(reports)
+    stem = summary_stem(summary)
+    (out_dir / f"{stem}.json").write_text(summary_to_json(summary), encoding="utf-8")
+    (out_dir / f"{stem}.md").write_text(summary_to_markdown(summary), encoding="utf-8")
+    return out_dir / f"{stem}.md"

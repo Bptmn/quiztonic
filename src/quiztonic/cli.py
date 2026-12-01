@@ -53,6 +53,12 @@ def eval_command(
     no_judge: Annotated[
         bool, typer.Option("--no-judge", help="Skip the LLM judge (cheaper tuning runs).")
     ] = False,
+    repeat: Annotated[
+        int,
+        typer.Option(
+            min=1, help="Run the suite N times and add a mean/min/max summary (measures noise)."
+        ),
+    ] = 1,
 ) -> None:
     """Run an evaluation suite against the real models (costs a few cents)."""
     # The ``evals`` package lives at the repository root, outside the installed package.
@@ -71,6 +77,7 @@ def eval_command(
             _eval_settings(),
             use_langsmith=not no_langsmith,
             use_judge=not no_judge,
+            repeat=repeat,
         )
     )
     typer.echo(f"Report written: {report_path} (and the .json next to it)")

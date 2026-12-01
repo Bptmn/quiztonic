@@ -4,6 +4,7 @@ import json
 from collections import Counter
 from collections.abc import Sequence
 from datetime import date
+from typing import Any
 
 import numpy as np
 from pydantic import BaseModel
@@ -14,6 +15,28 @@ JUDGE_NOTE = (
     "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont "
     "indicatifs et ne constituent pas un critère de sortie."
 )
+
+
+DIFFICULTIES = ("easy", "medium", "hard")
+
+
+class AttemptRow(BaseModel):
+    """One rejected attempt of a slot; ``candidate`` is ``None`` when the model call failed."""
+
+    attempt: int
+    candidate: dict[str, Any] | None
+    failures: list[dict[str, str]]
+
+
+class SlotRecord(BaseModel):
+    id: str
+    zone_id: int
+    difficulty: str
+    type: str
+    replacement_of: str | None
+    status: str
+    attempts: int
+    history: list[AttemptRow]
 
 
 class DocumentReport(BaseModel):
@@ -36,6 +59,9 @@ class DocumentReport(BaseModel):
     judged: int = 0
     judge_errors: int = 0
     judge_cost_usd: float = 0.0
+    slots: list[SlotRecord] = []
+    questions: list[dict[str, Any]] = []
+    usage_by_task: dict[str, dict[str, float]] = {}
 
 
 class Totals(BaseModel):
@@ -48,6 +74,10 @@ class Totals(BaseModel):
     first_pass_rejections: int
     rejections: dict[str, int]
     cost_by_task: dict[str, float]
+    first_pass_by_difficulty: dict[str, dict[str, int]] = {}
+    rejections_by_difficulty: dict[str, dict[str, int]] = {}
+    cost_per_delivered_usd: float | None = None
+    tokens_by_task: dict[str, dict[str, float]] = {}
 
 
 class SuiteReport(BaseModel):
@@ -74,6 +104,38 @@ def _mean(values: Sequence[float]) -> float:
     return float(np.mean(values)) if values else 0.0
 
 
+def _first_attempt_failed(slot: SlotRecord) -> bool:
+    """Same rule as ``assemble._first_attempt_failed``."""
+    return slot.attempts > 1 or (slot.attempts == 1 and slot.status == "failed")
+
+
+def _difficulty_order(difficulty: str) -> tuple[int, str]:
+    known = DIFFICULTIES.index(difficulty) if difficulty in DIFFICULTIES else len(DIFFICULTIES)
+    return known, difficulty
+
+
+def _by_difficulty(documents: Sequence[DocumentReport]) -> tuple[dict[str, dict[str, int]], ...]:
+    """First-pass counts (initial slots only) and rejection codes, both keyed by difficulty."""
+    first_pass: dict[str, Counter[str]] = {}
+    rejections: dict[str, Counter[str]] = {}
+    for slot in (s for d in documents for s in d.slots):
+        if slot.replacement_of is None:
+            counts = first_pass.setdefault(slot.difficulty, Counter())
+            counts["slots"] += 1
+            counts["rejected"] += _first_attempt_failed(slot)
+        for row in slot.history:
+            rejections.setdefault(slot.difficulty, Counter()).update(
+                f["code"] for f in row.failures
+            )
+    return (
+        {
+            k: {"slots": first_pass[k]["slots"], "rejected": first_pass[k]["rejected"]}
+            for k in sorted(first_pass, key=_difficulty_order)
+        },
+        {k: dict(sorted(rejections[k].items())) for k in sorted(rejections, key=_difficulty_order)},
+    )
+
+
 def build_report(
     *,
     suite: str,
@@ -88,9 +150,13 @@ def build_report(
     delivered = sum(d.delivered for d in documents)
     rejections: Counter[str] = Counter()
     cost_by_task: Counter[str] = Counter()
+    tokens_by_task: dict[str, Counter[str]] = {}
     for d in documents:
         rejections.update(d.rejections)
         cost_by_task.update(d.cost_by_task)
+        for task, usage in d.usage_by_task.items():
+            tokens_by_task.setdefault(task, Counter()).update(usage)
+    first_pass_by_difficulty, rejections_by_difficulty = _by_difficulty(documents)
     keys = sorted({key for d in documents for key in d.metrics})
     averages = {k: _mean([d.metrics[k] for d in documents if k in d.metrics]) for k in keys}
     judged = sum(d.judged for d in documents)
@@ -125,6 +191,12 @@ def build_report(
             first_pass_rejections=sum(d.first_pass_rejections for d in documents),
             rejections=dict(sorted(rejections.items())),
             cost_by_task=dict(sorted(cost_by_task.items())),
+            first_pass_by_difficulty=first_pass_by_difficulty,
+            rejections_by_difficulty=rejections_by_difficulty,
+            cost_per_delivered_usd=generation_cost / delivered if delivered else None,
+            tokens_by_task={
+                t: dict(sorted(tokens_by_task[t].items())) for t in sorted(tokens_by_task)
+            },
         ),
         averages=averages,
         judge_averages=judge_averages,
@@ -136,13 +208,18 @@ def build_report(
     )
 
 
-def report_stem(report: SuiteReport) -> str:
+def _base_stem(date_: str, config_hash: str, judge_skipped: bool) -> str:
+    return f"{date_}_{config_hash}{'_nojudge' if judge_skipped else ''}"
+
+
+def report_stem(report: SuiteReport, run: int | None = None) -> str:
     """``<date>_<config hash>``, with ``_nojudge`` when the judge was skipped.
 
     A tuning run without judge never overwrites the judged report of the same configuration.
+    ``run`` (1-based, for repeated runs) appends ``_r{run}``.
     """
-    suffix = "_nojudge" if report.judge_skipped else ""
-    return f"{report.date}_{report.config_hash}{suffix}"
+    stem = _base_stem(report.date, report.config_hash, report.judge_skipped)
+    return stem if run is None else f"{stem}_r{run}"
 
 
 def to_json(report: SuiteReport) -> str:
@@ -196,6 +273,12 @@ def to_markdown(report: SuiteReport) -> str:
                 f"{totals.attempts} / {totals.regenerations} / {totals.replacements}",
             ],
             ["Latence p50 / p95", f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"],
+            [
+                "Coût par question livrée",
+                "-"
+                if totals.cost_per_delivered_usd is None
+                else f"{totals.cost_per_delivered_usd:.4f} $",
+            ],
             [
                 "Coût génération / juge / total",
                 f"{report.generation_cost_usd:.4f} $ / {report.judge_cost_usd:.4f} $ / "
@@ -257,6 +340,36 @@ def to_markdown(report: SuiteReport) -> str:
     else:
         lines += ["Aucun rejet.", ""]
 
+    lines += ["## Rejet au premier passage par difficulté", ""]
+    if totals.first_pass_by_difficulty:
+        lines += _table(
+            ["Difficulté", "Slots initiaux", "Rejetés", "Taux"],
+            [
+                [d, str(c["slots"]), str(c["rejected"]), _pct(c["rejected"] / c["slots"])]
+                for d, c in totals.first_pass_by_difficulty.items()
+            ],
+        )
+    else:
+        lines += ["Aucun slot enregistré.", ""]
+
+    lines += ["## Rejets par motif et par difficulté", ""]
+    by_difficulty = totals.rejections_by_difficulty
+    codes = sorted({code for counts in by_difficulty.values() for code in counts})
+    if codes:
+        lines += _table(
+            ["Motif", *by_difficulty, "Total"],
+            [
+                [
+                    code,
+                    *[str(counts.get(code, 0)) for counts in by_difficulty.values()],
+                    str(sum(counts.get(code, 0) for counts in by_difficulty.values())),
+                ]
+                for code in codes
+            ],
+        )
+    else:
+        lines += ["Aucun rejet.", ""]
+
     lines += ["## Juge (non calibré)", ""]
     if report.judge_skipped:
         lines += ["Juge non exécuté (--no-judge).", ""]
@@ -285,5 +398,111 @@ def to_markdown(report: SuiteReport) -> str:
     lines += _table(
         ["Tâche", "Coût"],
         [[t, f"{c:.4f} $"] for t, c in totals.cost_by_task.items()],
+    )
+
+    lines += ["## Tokens par tâche", ""]
+    lines += _table(
+        ["Tâche", "Entrée", "Sortie", "Appels", "Coût"],
+        [
+            [
+                task,
+                f"{u.get('input_tokens', 0):.0f}",
+                f"{u.get('output_tokens', 0):.0f}",
+                f"{u.get('calls', 0):.0f}",
+                f"{u.get('cost_usd', 0.0):.4f} $",
+            ]
+            for task, u in totals.tokens_by_task.items()
+        ],
+    )
+    return "\n".join(lines)
+
+
+class MetricSpread(BaseModel):
+    mean: float
+    min: float
+    max: float
+
+
+class RepeatSummary(BaseModel):
+    suite: str
+    date: str
+    config_hash: str
+    judge_skipped: bool
+    runs: int
+    report_stems: list[str]
+    metrics: dict[str, MetricSpread]
+
+
+def _run_metrics(report: SuiteReport) -> dict[str, float]:
+    """The comparable metrics of one run; a metric the run cannot compute is left out."""
+    totals = report.totals
+    metrics = {
+        "delivery_rate": totals.delivery_rate,
+        "generation_cost_usd": report.generation_cost_usd,
+        "latency_p50_s": report.latency_p50_s,
+        "latency_p95_s": report.latency_p95_s,
+    }
+    if "first_pass_rejection_rate" in report.averages:
+        metrics["first_pass_rejection_rate"] = report.averages["first_pass_rejection_rate"]
+    if totals.requested:
+        metrics["first_pass_rejection_rate_global"] = (
+            totals.first_pass_rejections / totals.requested
+        )
+    if totals.cost_per_delivered_usd is not None:
+        metrics["cost_per_delivered_usd"] = totals.cost_per_delivered_usd
+    if totals.delivered:
+        metrics["attempts_per_delivered"] = totals.attempts / totals.delivered
+    metrics.update(report.judge_averages)
+    return metrics
+
+
+def summarize_runs(reports: Sequence[SuiteReport]) -> RepeatSummary:
+    """Mean, min and max of the key metrics over repeated runs of the same configuration."""
+    first = reports[0]
+    per_run = [_run_metrics(r) for r in reports]
+    keys = sorted({key for metrics in per_run for key in metrics})
+    spreads = {}
+    for key in keys:
+        values = [metrics[key] for metrics in per_run if key in metrics]
+        spreads[key] = MetricSpread(mean=_mean(values), min=min(values), max=max(values))
+    return RepeatSummary(
+        suite=first.suite,
+        date=first.date,
+        config_hash=first.config_hash,
+        judge_skipped=first.judge_skipped,
+        runs=len(reports),
+        report_stems=[report_stem(r, k) for k, r in enumerate(reports, start=1)],
+        metrics=spreads,
+    )
+
+
+def summary_stem(summary: RepeatSummary) -> str:
+    return f"{_base_stem(summary.date, summary.config_hash, summary.judge_skipped)}_x{summary.runs}"
+
+
+def summary_to_json(summary: RepeatSummary) -> str:
+    return (
+        json.dumps(summary.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)
+        + "\n"
+    )
+
+
+def summary_to_markdown(summary: RepeatSummary) -> str:
+    lines = [
+        f"# Évaluation QuizTonic, suite `{summary.suite}`, synthèse de {summary.runs} répétitions",
+        "",
+        f"- Date : {summary.date}",
+        f"- Configuration : `{summary.config_hash}`",
+        "- Rapports : " + ", ".join(f"`{s}`" for s in summary.report_stems),
+        "",
+        "## Métriques",
+        "",
+    ]
+    lines += _table(
+        ["Métrique", "Moyenne", "Min", "Max"],
+        [
+            [name, f"{m.mean:.4f}", f"{m.min:.4f}", f"{m.max:.4f}"]
+            for name, m in summary.metrics.items()
+        ],
     )
     return "\n".join(lines)

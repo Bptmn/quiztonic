@@ -114,6 +114,8 @@ async def test_failing_document_is_recorded_and_does_not_abort(
     assert document.error == "no_valid_question" and document.delivered == 0
     assert document.requested == 2 and document.metrics["delivery_rate"] == 0.0
     assert document.judged == 0
+    # The rejected attempts of a failed document stay in the report.
+    assert document.slots and all(s.history for s in document.slots)
     assert report.totals.delivered == 0 and report.totals.requested == 2
     assert report.totals.rejections.get("citation_not_found", 0) > 0 or document.attempts == 0
     assert len(list(out.glob("*.json"))) == 1
@@ -285,3 +287,240 @@ async def test_report_stem_marks_runs_without_judge(
     assert report_stem(report) == f"2026-11-27_{report.config_hash}"
     skipped = report.model_copy(update={"judge_skipped": True})
     assert report_stem(skipped) == f"2026-11-27_{report.config_hash}_nojudge"
+
+
+def _write_manifest_options(datasets: Path, options: dict[str, Any]) -> None:
+    path = datasets / "mini" / "manifest.yaml"
+    manifest = yaml.safe_load(path.read_text(encoding="utf-8"))
+    manifest[0]["options"] = options
+    path.write_text(yaml.safe_dump(manifest), encoding="utf-8")
+
+
+def _fail_once_on_difficulty() -> Any:
+    from tests.graph.test_graph import verdict
+
+    seen: list[int] = []
+
+    def script(schema: Any, messages: Any, tags: Any) -> Any:
+        if not seen:
+            seen.append(1)
+            return verdict(messages, failing=("difficulty_matches",))
+        return verdict(messages)
+
+    return script
+
+
+async def _run_medium_rejected_once(
+    settings: Settings, datasets: Path, out: Path, *, judge: bool = True
+) -> SuiteReport:
+    from tests.graph.test_graph import always_valid
+
+    _write_manifest_options(
+        datasets, {"count": 1, "types": {"single": 1.0}, "difficulty": {"medium": 1.0}}
+    )
+    return await run_suite(
+        "mini",
+        build_service(settings, gen=always_valid, ver=_fail_once_on_difficulty()),
+        _judge() if judge else None,
+        out,
+        settings=settings,
+        embeddings=CostedEmbeddings(),
+        datasets_dir=datasets,
+        today=TODAY,
+    )
+
+
+async def test_document_report_records_slots_and_questions(
+    settings: Settings, datasets: Path, tmp_path: Path
+) -> None:
+    out = tmp_path / "results"
+    report = await _run_medium_rejected_once(settings, datasets, out)
+    (path,) = out.glob("*.json")
+    document = json.loads(path.read_text(encoding="utf-8"))["documents"][0]
+
+    (slot,) = document["slots"]
+    assert slot["difficulty"] == "medium" and slot["status"] == "accepted"
+    assert slot["replacement_of"] is None and slot["attempts"] == 2
+    (row,) = slot["history"]
+    assert row["attempt"] == 1
+    assert row["failures"][0]["code"] == "difficulty_matches"
+    assert isinstance(row["failures"][0]["detail"], str)
+    assert row["candidate"]["stem"] and row["candidate"]["citations"]
+
+    (question,) = document["questions"]
+    assert question["stem"] and question["difficulty"] == "medium"
+    assert set(document["usage_by_task"]["generation"]) == {
+        "input_tokens",
+        "output_tokens",
+        "calls",
+        "cost_usd",
+    }
+    assert report.documents[0].usage_by_task["generation"]["calls"] == 2
+
+
+async def test_totals_break_rejections_down_by_difficulty(
+    settings: Settings, datasets: Path, tmp_path: Path
+) -> None:
+    report = await _run_medium_rejected_once(settings, datasets, tmp_path / "r", judge=False)
+    totals = report.totals
+    assert totals.rejections_by_difficulty["medium"]["difficulty_matches"] == 1
+    assert totals.first_pass_by_difficulty["medium"] == {"slots": 1, "rejected": 1}
+    assert totals.cost_per_delivered_usd == pytest.approx(report.generation_cost_usd)
+    assert totals.tokens_by_task["generation"]["calls"] == 2
+    markdown = (next((tmp_path / "r").glob("*.md"))).read_text(encoding="utf-8")
+    for heading in (
+        "Coût par question livrée",
+        "Rejet au premier passage par difficulté",
+        "Rejets par motif et par difficulté",
+        "Tokens par tâche",
+    ):
+        assert heading in markdown
+
+
+async def test_cost_per_delivered_is_absent_when_nothing_is_delivered(
+    settings: Settings, datasets: Path, tmp_path: Path
+) -> None:
+    report = await _run(settings, datasets, tmp_path / "r", gen=always_invalid_quote)
+    assert report.totals.delivered == 0
+    assert report.totals.cost_per_delivered_usd is None
+    assert "cost_per_delivered_usd" not in report.documents[0].metrics
+
+
+async def test_repeat_writes_one_report_per_run_and_a_summary(
+    settings: Settings, datasets: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import evals.runner as runner_module
+
+    rates = iter([0.0, 0.5, 1.0])
+
+    async def fake_run_suite(*args: Any, run: int | None = None, **kwargs: Any) -> SuiteReport:
+        from evals.report import DocumentReport, build_report
+
+        rate = next(rates)
+        document = DocumentReport(
+            id="d",
+            language="fr",
+            format="text",
+            requested=2,
+            delivered=2,
+            attempts=2,
+            first_pass_rejections=int(rate * 2),
+            metrics={"first_pass_rejection_rate": rate, "delivery_rate": 1.0},
+        )
+        report = build_report(
+            suite="mini",
+            day=TODAY,
+            config_hash="abcd1234",
+            models={},
+            prompt_versions={},
+            documents=[document],
+            judge_skipped=True,
+        )
+        runner_module.write_reports(report, args[3], run=run)
+        return report
+
+    class FakeWiring:
+        service = None
+        embeddings = None
+        models = type("M", (), {"judge": None})()
+
+    class FakeContext:
+        async def __aenter__(self) -> FakeWiring:
+            return FakeWiring()
+
+        async def __aexit__(self, *exc: object) -> None:
+            return None
+
+    import quiztonic.wiring as wiring_module
+
+    monkeypatch.setattr(runner_module, "run_suite", fake_run_suite)
+    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings: FakeContext())
+
+    out = tmp_path / "results"
+    path = await runner_module.run_eval(
+        "mini", out, settings, use_langsmith=False, use_judge=False, repeat=3
+    )
+    base = "2026-11-27_abcd1234_nojudge"
+    assert {p.name for p in out.iterdir()} == {
+        f"{base}_{suffix}.{ext}" for suffix in ("r1", "r2", "r3", "x3") for ext in ("json", "md")
+    }
+    assert path == out / f"{base}_x3.md"
+    summary = json.loads((out / f"{base}_x3.json").read_text(encoding="utf-8"))
+    assert summary["runs"] == 3
+    assert summary["report_stems"] == [f"{base}_r1", f"{base}_r2", f"{base}_r3"]
+    spread = summary["metrics"]["first_pass_rejection_rate"]
+    assert spread == {"mean": 0.5, "min": 0.0, "max": 1.0}
+    markdown = path.read_text(encoding="utf-8")
+    assert "first_pass_rejection_rate" in markdown
+
+
+def test_summary_tolerates_a_failed_document_in_one_run() -> None:
+    from evals.report import DocumentReport, build_report, summarize_runs
+
+    def doc(delivered: int, cost: float, error: str | None = None) -> DocumentReport:
+        metrics = (
+            {"delivery_rate": 0.0}
+            if error
+            else {"delivery_rate": 1.0, "first_pass_rejection_rate": 0.25}
+        )
+        return DocumentReport(
+            id="d",
+            language="fr",
+            format="text",
+            requested=4,
+            delivered=delivered,
+            attempts=delivered,
+            error=error,
+            cost_by_task={"generation": cost},
+            metrics=metrics,
+        )
+
+    def report(documents: list[DocumentReport]) -> SuiteReport:
+        return build_report(
+            suite="mini",
+            day=TODAY,
+            config_hash="abcd1234",
+            models={},
+            prompt_versions={},
+            documents=documents,
+            judge_skipped=True,
+        )
+
+    ok = report([doc(4, 0.4)])
+    failed = report([doc(0, 0.0, error="no_valid_question")])
+    summary = summarize_runs([ok, failed])
+    assert summary.runs == 2
+    # The failed run has no cost per delivered question and no first-pass rate: left out.
+    assert summary.metrics["cost_per_delivered_usd"].mean == pytest.approx(0.1)
+    assert summary.metrics["first_pass_rejection_rate"].min == 0.25
+    assert "attempts_per_delivered" in summary.metrics
+    assert summary.metrics["attempts_per_delivered"].max == 1.0
+    assert summary.metrics["delivery_rate"].min == 0.0
+    only_failed = summarize_runs([failed])
+    assert "cost_per_delivered_usd" not in only_failed.metrics
+    assert "attempts_per_delivered" not in only_failed.metrics
+
+
+def test_eval_cli_repeat_option(monkeypatch: pytest.MonkeyPatch) -> None:
+    from typer.testing import CliRunner
+
+    import evals.runner as runner_module
+    import quiztonic.cli as cli_module
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_eval(suite: str, out: Path, settings: Any, **kwargs: Any) -> Path:
+        captured.update(kwargs)
+        return out / "report.md"
+
+    monkeypatch.setattr(runner_module, "run_eval", fake_run_eval)
+    monkeypatch.setattr(cli_module, "_eval_settings", lambda: object())
+    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+
+    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--repeat", "3"])
+    assert result.exit_code == 0, result.output
+    assert captured["repeat"] == 3
+
+    captured.clear()
+    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--repeat", "0"])
+    assert result.exit_code != 0 and not captured
