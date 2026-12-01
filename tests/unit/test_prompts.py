@@ -196,3 +196,13 @@ def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
     # Integrators render options in their own order and format (letters, shuffled lists).
     template = (resources.files("quiztonic.llm") / "prompts" / "generation.md").read_text("utf-8")
     assert "never by a number, index or letter" in template
+
+
+def test_verifier_asks_for_one_short_sentence_per_rationale() -> None:
+    text = "".join(str(m.content) for m in render("verification", **VERIFICATION_VARS))
+    assert "at most 20 words" in text
+
+
+def test_judge_prompt_keeps_its_rationale_wording() -> None:
+    text = "".join(str(m.content) for m in render("judge", **VERIFICATION_VARS))
+    assert "one or two short sentences" in text
