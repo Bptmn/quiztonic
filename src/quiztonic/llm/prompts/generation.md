@@ -48,8 +48,8 @@ Previous attempt (empty on the first attempt):
 
 $previous_attempt
 
-Reasons earlier attempts were rejected, oldest first (empty on the first attempt):
+Reasons the previous attempt was rejected (empty on the first attempt):
 
 $failures
 
-Write the question now. If earlier attempts were rejected, produce a new question that fixes every listed reason of every attempt; you may test another fact of the main passages.
+Write the question now. If a previous attempt is shown, produce a new question that fixes every listed reason; you may test another fact of the main passages.

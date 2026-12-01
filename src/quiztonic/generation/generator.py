@@ -7,7 +7,7 @@ from collections.abc import Sequence
 
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
-from quiztonic.generation.checks import AttemptRecord
+from quiztonic.generation.checks import Failure
 from quiztonic.generation.planner import Slot, zone_context
 from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateQuestion
@@ -72,17 +72,8 @@ def format_passage(document: Document, passage_id: str) -> str:
     return f'<passage id="{passage.id}"{page}>{document.passage_text(passage.id)}</passage>'
 
 
-def _format_history(history: Sequence[AttemptRecord]) -> str:
-    """One block per rejected attempt, oldest first; failed model calls are left out."""
-    blocks = [
-        "\n".join(
-            [f"Attempt {record.attempt}:"]
-            + [f"- {failure.code}: {failure.detail}" for failure in record.failures]
-        )
-        for record in history
-        if record.candidate is not None
-    ]
-    return "\n".join(blocks)
+def _format_failures(failures: Sequence[Failure]) -> str:
+    return "\n".join(f"- {failure.code}: {failure.detail}" for failure in failures)
 
 
 async def generate_candidate(
@@ -90,7 +81,7 @@ async def generate_candidate(
     slot: Slot,
     *,
     previous: CandidateQuestion | None,
-    history: Sequence[AttemptRecord],
+    failures: Sequence[Failure],
 ) -> CandidateQuestion:
     """Ask the generation model for one candidate question for ``slot``.
 
@@ -120,7 +111,7 @@ async def generate_candidate(
         passages="\n\n".join(format_passage(ctx.document, p.id) for p in passages),
         related_passages="\n\n".join(format_passage(ctx.document, pid) for pid in related_ids),
         previous_attempt=previous.model_dump_json(indent=2) if previous is not None else "",
-        failures=_format_history(history),
+        failures=_format_failures(failures),
     )
     return await ctx.models.generation.ainvoke(
         messages,

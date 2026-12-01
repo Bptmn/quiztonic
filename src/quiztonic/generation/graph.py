@@ -62,7 +62,7 @@ def dispatch(state: QuizState) -> list[Send] | Literal["finalize"]:
             "candidate": None,
             "citations": None,
             "failures": [],
-            "history": [],
+            "feedback": [],
             "upstream_errors": 0,
         }
         for slot in slots
