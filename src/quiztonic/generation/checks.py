@@ -39,6 +39,18 @@ class Failure:
 
 
 @dataclass(frozen=True)
+class AttemptRecord:
+    """One generation attempt of a slot: its candidate and why it failed.
+
+    ``candidate`` is ``None`` when the model call itself failed.
+    """
+
+    attempt: int
+    candidate: CandidateQuestion | None
+    failures: tuple[Failure, ...]
+
+
+@dataclass(frozen=True)
 class Outcome:
     accepted: bool
     failures: list[Failure]

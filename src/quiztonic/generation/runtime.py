@@ -24,7 +24,7 @@ from quiztonic.domain.document import Document
 from quiztonic.domain.errors import CreditLimitReached
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Citation
-from quiztonic.generation.checks import FailureCode
+from quiztonic.generation.checks import AttemptRecord, FailureCode
 from quiztonic.generation.planner import Slot, Zone
 from quiztonic.generation.schemas import CandidateQuestion
 from quiztonic.llm.port import ModelSet
@@ -92,6 +92,7 @@ class SlotResult(BaseModel):
     attempts: int
     failures: list[FailureCode]
     upstream_errors: int  # provider-side failures: upstream errors and model-call timeouts
+    history: list[AttemptRecord] = []  # every failed attempt, in order
 
 
 class ResultCollector:

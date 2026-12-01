@@ -14,6 +14,7 @@ from quiztonic.config import Settings
 from quiztonic.domain.errors import FocusEmpty
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
+from quiztonic.generation.runtime import SlotResult
 from quiztonic.ingestion.sources import PdfSource, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
@@ -247,3 +248,19 @@ def test_output_summaries_of_failed_runs_are_empty() -> None:
     # LangSmith calls process_outputs with None when the traced function raised.
     assert service_module._summarize_document(None) == {}
     assert service_module._summarize_index(None) == {}
+
+
+async def test_generate_reports_slot_results_to_on_slots(settings: Settings) -> None:
+    reported: list[Sequence[SlotResult]] = []
+    options = QuizOptions(count=2, seed=5)
+    plain = await generate(build_service(settings), options=options)
+    result = await build_service(settings).generate(
+        MD,
+        options,
+        request_id="req_test",
+        trace_id=uuid.uuid7(),
+        api_key_id="abcd1234",
+        on_slots=reported.append,
+    )
+    assert len(reported) == 1 and len(reported[0]) == 2
+    assert result.quiz == plain.quiz and result.report.delivered == plain.report.delivered

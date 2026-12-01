@@ -516,6 +516,32 @@ async def test_generation_errors_are_recorded_and_retried(run: GraphRunner) -> N
     assert upstream == {"s-01": 1, "s-02": 0, "s-03": 1}
 
 
+async def test_rejected_attempt_is_kept_in_slot_history(run: GraphRunner) -> None:
+    seen: list[int] = []
+
+    def ver(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> Outcome:
+        seen.append(1)
+        return verdict(messages, failing=("difficulty_matches",) if len(seen) == 1 else ())
+
+    await run(gen=always_valid, ver=ver, count=1)
+    history = run.results[0].history
+    assert len(history) == 1
+    assert history[0].attempt == 1 and history[0].candidate is not None
+    assert history[0].failures[0].code == "difficulty_matches"
+    assert history[0].failures[0].detail == "difficulty_matches rationale"
+
+
+async def test_failed_model_call_is_kept_with_no_candidate(run: GraphRunner) -> None:
+    gen = first_call_per_slot(lambda n: ModelOutputError("bad output"), always_valid)
+    await run(gen=gen, ver=always_pass, count=1)
+    history = run.results[0].history
+    assert len(history) == 1
+    assert history[0].attempt == 1 and history[0].candidate is None
+    assert history[0].failures[0].code == "generator_output_invalid"
+
+
 async def test_verification_errors_are_recorded_and_retried(run: GraphRunner) -> None:
     errors: dict[int, Exception] = {
         1: ModelOutputError("bad output"),

@@ -9,6 +9,7 @@ import math
 import random
 import secrets
 import time
+from collections.abc import Callable, Sequence
 from typing import Any, Literal, cast
 from uuid import UUID
 
@@ -142,6 +143,7 @@ class QuizService:
         request_id: str,
         trace_id: UUID,
         api_key_id: str,
+        on_slots: Callable[[Sequence[SlotResult]], None] | None = None,
     ) -> QuizResult:
         started = time.monotonic()
         deadline = Deadline(self._settings.generation.deadline_s)
@@ -160,6 +162,7 @@ class QuizService:
                 tracker=tracker,
                 deadline=deadline,
                 started=started,
+                on_slots=on_slots,
                 langsmith_extra={
                     "run_id": trace_id,
                     "metadata": {
@@ -202,6 +205,7 @@ class QuizService:
         tracker: CostTracker,
         deadline: Deadline,
         started: float,
+        on_slots: Callable[[Sequence[SlotResult]], None] | None = None,
     ) -> QuizResult:
         settings = self._settings
         seed = cast("int", options.seed)
@@ -257,6 +261,9 @@ class QuizService:
         except TimeoutError:
             # Safety net: the questions accepted so far are in the collector.
             logger.warning("graph_hard_timeout", trace_id=trace_id)
+
+        if on_slots is not None:
+            on_slots(results)
 
         cost: CostBreakdown = tracker.breakdown()
         try:

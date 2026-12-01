@@ -21,7 +21,7 @@ from langgraph.types import Command
 
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError
 from quiztonic.domain.quiz import Citation
-from quiztonic.generation.checks import Failure, FailureCode, precheck
+from quiztonic.generation.checks import AttemptRecord, Failure, FailureCode, precheck
 from quiztonic.generation.generator import generate_candidate
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.runtime import GenerationContext, SlotResult
@@ -41,6 +41,7 @@ class SlotState(TypedDict, total=False):
     candidate: CandidateQuestion | None  # latest candidate, shown back on regeneration
     citations: list[Citation] | None  # citations resolved by the prechecks
     failures: list[Failure]  # every failure of every attempt, in order
+    history: list[AttemptRecord]  # every failed attempt with its candidate, in order
     feedback: list[Failure]  # failures of the latest attempt, fed to the next generation
     upstream_errors: int  # upstream errors and model-call timeouts
     step_ok: bool  # outcome of the latest step, drives routing
@@ -83,27 +84,35 @@ def _rejected(state: SlotState, failures: list[Failure]) -> SlotState:
     """The candidate itself was rejected: keep it and feed the reasons to the next attempt."""
     return {
         "failures": [*state.get("failures", []), *failures],
+        "history": [
+            *state.get("history", []),
+            AttemptRecord(state["attempt"], state.get("candidate"), tuple(failures)),
+        ],
         "feedback": failures,
         "step_ok": False,
     }
 
 
-def _call_failed(state: SlotState, failure: Failure, *, upstream: bool) -> SlotState:
+def _call_failed(state: SlotState, failure: Failure, *, attempt: int, upstream: bool) -> SlotState:
     """A model call failed: nothing was judged, so the next attempt starts afresh."""
     return {
         "candidate": None,
         "citations": None,
         "failures": [*state.get("failures", []), failure],
+        "history": [*state.get("history", []), AttemptRecord(attempt, None, (failure,))],
         "feedback": [],
         "upstream_errors": state.get("upstream_errors", 0) + int(upstream),
         "step_ok": False,
     }
 
 
-def _upstream_failed(state: SlotState, ctx: GenerationContext, error: QuizTonicError) -> SlotState:
+def _upstream_failed(
+    state: SlotState, ctx: GenerationContext, error: QuizTonicError, *, attempt: int
+) -> SlotState:
     if isinstance(error, CreditLimitReached):
         ctx.record_credit_limit(error)
-    return _call_failed(state, Failure("upstream_error", error.detail), upstream=True)
+    failure = Failure("upstream_error", error.detail)
+    return _call_failed(state, failure, attempt=attempt, upstream=True)
 
 
 def _model_call_failed(
@@ -111,12 +120,16 @@ def _model_call_failed(
     ctx: GenerationContext,
     exc: ModelOutputError | TimeoutError | QuizTonicError,
     invalid_output: FailureCode,
+    *,
+    attempt: int,
 ) -> SlotState:
     if isinstance(exc, ModelOutputError):
-        return _call_failed(state, Failure(invalid_output, str(exc)), upstream=False)
+        failure = Failure(invalid_output, str(exc))
+        return _call_failed(state, failure, attempt=attempt, upstream=False)
     if isinstance(exc, TimeoutError):  # counted as a provider failure for the 422/503 choice
-        return _call_failed(state, Failure("timeout", "the model call timed out"), upstream=True)
-    return _upstream_failed(state, ctx, exc)
+        failure = Failure("timeout", "the model call timed out")
+        return _call_failed(state, failure, attempt=attempt, upstream=True)
+    return _upstream_failed(state, ctx, exc, attempt=attempt)
 
 
 def _candidate(state: SlotState) -> CandidateQuestion:
@@ -143,7 +156,9 @@ async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> Slo
             failures=state.get("feedback", []),
         )
     except _MODEL_ERRORS as exc:
-        failed = _model_call_failed(state, runtime.context, exc, "generator_output_invalid")
+        failed = _model_call_failed(
+            state, runtime.context, exc, "generator_output_invalid", attempt=attempt
+        )
         return {**failed, "attempt": attempt}
     return {"attempt": attempt, "candidate": candidate, "citations": None, "step_ok": True}
 
@@ -170,7 +185,9 @@ async def verify(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotS
             runtime.context, candidate, _citations(state), slot=state["slot"]
         )
     except _MODEL_ERRORS as exc:
-        return _model_call_failed(state, runtime.context, exc, "verifier_output_invalid")
+        return _model_call_failed(
+            state, runtime.context, exc, "verifier_output_invalid", attempt=state["attempt"]
+        )
     outcome = aggregate(candidate, verification)
     if not outcome.accepted:
         return _rejected(state, outcome.failures)
@@ -184,6 +201,7 @@ def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResu
         attempts=state["attempt"],
         failures=[failure.code for failure in state.get("failures", [])],
         upstream_errors=state.get("upstream_errors", 0),
+        history=state.get("history", []),
     )
     # One line per slot so a run can be diagnosed without a trace; codes only, never content.
     logger.info(
@@ -207,7 +225,7 @@ async def accept(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotS
             state["slot"], _candidate(state), _citations(state)
         )
     except QuizTonicError as exc:  # the duplicate check calls the embeddings provider
-        return _upstream_failed(state, runtime.context, exc)
+        return _upstream_failed(state, runtime.context, exc, attempt=state["attempt"])
     if not accepted:
         duplicate = Failure("duplicate", "too similar to a question already accepted")
         return _rejected(state, [duplicate])
@@ -225,8 +243,8 @@ async def on_node_timeout(
     if not isinstance(error.error, NodeTimeoutError):
         raise error.error
     failure = Failure("timeout", f"node {error.node!r} exceeded its run timeout")
-    update = _call_failed(state, failure, upstream=True)
     # The timed-out node's own writes are discarded: count the generation attempt here.
     attempt = state["attempt"] + 1 if error.node == "generate" else state["attempt"]
+    update = _call_failed(state, failure, attempt=attempt, upstream=True)
     update["attempt"] = attempt
     return Command(update=update, goto=_retry_route(attempt, runtime.context))
