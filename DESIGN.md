@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.6 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; voir l'historique en fin de document) |
+| **Version** | 0.7 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
