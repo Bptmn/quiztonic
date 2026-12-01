@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.5 (voir l'historique en fin de document) |
+| **Version** | 0.6 (voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Auteur** | Baptiste Veyrard |
 | **Statut** | Document vivant : il évolue au fil du développement |

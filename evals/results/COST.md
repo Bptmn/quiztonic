@@ -12,6 +12,7 @@ Design : [docs/superpowers/specs/2026-12-01-cost-levers-design.md](../../docs/su
 - Chaque configuration est mesurée par 3 runs sans juge (`quiztonic eval --suite mini --no-judge --repeat 3`). On donne la moyenne et l'étendue min–max des 3 runs.
 - La configuration retenue est ensuite mesurée une fois avec le juge.
 - Un changement n'est gardé que s'il améliore une métrique au-delà de l'étendue observée sur la référence, en respectant les garde-fous du design.
+- Limite : un document qui échoue en entier (chemin d'erreur) n'ajoute aucun coût à `generation_cost_usd` ni à `cost_per_delivered_usd` du rapport. Aucun des 16 runs de ce tour n'a eu de document en échec.
 
 **Bruit de mesure.**
 - Sur la configuration de référence, le rejet au premier passage varie de 22,5 % à 42,5 % d'un run à l'autre.
@@ -76,9 +77,10 @@ Rejets `difficulty_matches`, sur toutes les tentatives : 25 en difficile, 12 en 
     - le nombre de passages cités, ou de passages qui soutiennent la bonne réponse : seuls 5 rejets difficiles sur 25 n'ont qu'un passage, contre 2 acceptés sur 24.
   - Les rejets des questions difficiles sont sémantiques : une seule phrase suffit à répondre, alors que deux passages sont cités. Ce ne sont pas des recopies littérales.
 - **2b, justifications courtes : annulée (C3-A).**
-  - Le texte visible a bien raccourci : 30,5 mots en moyenne par justification du vérifieur au lieu de 16,3, et 47,9 mots par explication du générateur au lieu de 38,3.
+  - Le texte visible a bien raccourci : 16,3 mots en moyenne par justification du vérifieur au lieu de 30,5, et 38,3 mots par explication du générateur au lieu de 47,9.
   - Mais la sortie totale du vérifieur n'a pas baissé (881 tokens par appel contre 895) : ce qui disparaît du texte visible passe dans le raisonnement invisible.
   - En même temps, l'acceptation tombe, de 0,66 à 0,56 au premier essai et de 0,56 à 0,42 en régénération. Les rejets de difficulté des questions moyennes passent de 12 à 29.
+  - Face à C2' (1a seul, la base la plus propre), C3-A reste moins bon : acceptation au premier essai 0,56 contre 0,60, acceptation en régénération 0,42 contre 0,52, et `difficulty_matches` des questions moyennes 29 contre 15.
 - **2a, effort de raisonnement réduit : réglage gardé, valeur `low` écartée pour ces modèles.**
   - C3-B : `low` pour les deux rôles divise la sortie par deux à peu près. Mais la qualité s'effondre : 24 premiers essais difficiles rejetés sur 27, 31 moyens sur 54, et 74 % de livraison. Le coût par question livrée ne baisse pas.
   - C3-C : `low` pour le vérifieur seul réduit sa sortie de 44 %. Mais il rejette davantage de questions difficiles (21 sur 27), ne réussit que 0,38 des régénérations, et livre 88 %.
@@ -97,7 +99,7 @@ Rejets `difficulty_matches`, sur toutes les tentatives : 25 en difficile, 12 en 
 ## Conclusion
 
 - Avec ces deux modèles, aucun levier testé ne baisse le coût par question livrée au-delà du bruit. Le raisonnement invisible et le texte visible font partie du travail du modèle : les comprimer déplace les tokens ou dégrade l'acceptation, et chaque rejet supplémentaire coûte plus que ce qu'on a économisé.
-- Le rejet au premier passage de la configuration actuelle est d'environ 33 à 39 % sur 3 runs, plutôt que les 47,5 % du run unique de la tâche 12b. Les questions difficiles en sont la première source.
+- Le rejet au premier passage de la configuration actuelle est d'environ 33 à 39 % sur 3 runs, plutôt que les 47,5 % du run unique de la tâche 12b. Les questions difficiles ont le taux de rejet au premier passage le plus élevé (13 sur 27, contre 16 sur 54 pour les moyennes) et concentrent 25 des 37 rejets de difficulté.
 - La justesse de difficulté selon le juge sur le code actuel n'est pas connue avec précision. Elle était de 88,9 % le 2026-11-27, sur un prompt de génération antérieur, et de 80 % en C5 avec 1a. Un run avec juge de la référence `9630741d` ouvrira le benchmark.
 - Le levier principal du coût est donc le choix des modèles. L'instrumentation de ce tour en est l'outil : coût par question livrée, ventilation des rejets, répétitions, réglage du raisonnement par modèle.
 - Coût de ce tour : environ 2,20 $ de crédits OpenRouter, soit environ 1,51 $ pour les 15 runs sans juge et 0,68 $ pour le run avec juge (génération 0,096 $, juge 0,588 $).
