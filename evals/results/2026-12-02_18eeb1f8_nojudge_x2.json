@@ -1,0 +1,53 @@
+{
+  "config_hash": "18eeb1f8",
+  "date": "2026-12-02",
+  "judge_skipped": true,
+  "metrics": {
+    "attempts_per_delivered": {
+      "max": 1.6857142857142857,
+      "mean": 1.5373015873015872,
+      "min": 1.3888888888888888
+    },
+    "cost_per_delivered_usd": {
+      "max": 0.0033219394285714282,
+      "mean": 0.003177589450396825,
+      "min": 0.003033239472222222
+    },
+    "delivery_rate": {
+      "max": 1.0,
+      "mean": 0.9861111111111112,
+      "min": 0.9722222222222222
+    },
+    "first_pass_rejection_rate": {
+      "max": 0.30625,
+      "mean": 0.2625,
+      "min": 0.21875
+    },
+    "first_pass_rejection_rate_global": {
+      "max": 0.3055555555555556,
+      "mean": 0.2638888888888889,
+      "min": 0.2222222222222222
+    },
+    "generation_cost_usd": {
+      "max": 0.11626787999999999,
+      "mean": 0.11273225049999999,
+      "min": 0.109196621
+    },
+    "latency_p50_s": {
+      "max": 90.3255,
+      "mean": 68.9535,
+      "min": 47.5815
+    },
+    "latency_p95_s": {
+      "max": 114.00784999999999,
+      "mean": 92.60262499999999,
+      "min": 71.1974
+    }
+  },
+  "report_stems": [
+    "2026-12-02_18eeb1f8_nojudge_r1",
+    "2026-12-02_18eeb1f8_nojudge_r2"
+  ],
+  "runs": 2,
+  "suite": "mini"
+}
