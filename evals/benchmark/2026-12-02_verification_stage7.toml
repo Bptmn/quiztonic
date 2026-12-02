@@ -1,0 +1,7 @@
+# Stage 7 of the 2026-12-02 model benchmark (price/quality frontier, PRD 0.8): gpt-oss-120b as
+# verifier with inkling-2-mini@medium as generator. Run with the generation model and effort set
+# in the environment (QUIZTONIC_MODELS__GENERATION=thinkingmachines/inkling-2-mini,
+# QUIZTONIC_REASONING__GENERATION=medium) so that only the verifier varies against that base.
+
+[[verification]]
+model = "openai/gpt-oss-120b"
