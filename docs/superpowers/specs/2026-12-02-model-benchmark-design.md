@@ -80,6 +80,11 @@ Le tour du 2026-12-01 a montré qu'aucun levier indépendant du modèle ne baiss
 - Si aucune configuration éligible n'atteint 0,001 $, le rapport publie la frontière, et on retient la configuration éligible la moins chère si elle coûte moins que la référence. La cible de coût est alors révisée avec ces chiffres (PRD §10.3, v0.7).
 - Si aucune configuration éligible ne coûte moins que la référence, la configuration actuelle reste en place.
 
+**Révision de l'auteur (2026-12-02, après les étapes 1 à 5).** La cible de 0,001 $ est abandonnée (PRD 0.8). Le critère devient le meilleur rapport prix/qualité :
+- La fidélité et la clé exacte (≥ 95 %) restent des limites dures.
+- Au-dessus de ces limites, le choix est argumenté sur la frontière entre le coût par question livrée et la qualité jugée (moyenne de la fidélité, de la clé, de la difficulté et des distracteurs).
+- La règle codée de `quiztonic benchmark` (la moins chère des configurations éligibles) reste un outil de tri, mais ne décide plus seule.
+
 ## 6. Protocole (entonnoir)
 
 | Étape | Contenu | Coût estimé |

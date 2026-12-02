@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.7 (voir l'historique en fin de document) |
+| **Version** | 0.8 (voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Auteur** | Baptiste Veyrard |
 | **Statut** | Document vivant : il évolue au fil du développement |
@@ -49,7 +49,7 @@ Les démos RAG sont nombreuses et peu de projets publics montrent une **qualité
 | O1 | Livrer des QCM **fiables** : fondés sur la source, clé de réponse exacte, distracteurs plausibles | Taux de fidélité et de clé exacte ≥ 95 % (§10) |
 | O2 | **Couvrir** l'ensemble du document (ou de la zone ciblée), pas seulement quelques passages | Couverture@N ≥ 80 %, avec un gain mesuré face à une référence top-k naïve |
 | O3 | Rendre chaque question **traçable** jusqu'à sa source | 100 % des questions livrées ont au moins une citation localisée et valide |
-| O4 | **Maîtriser le coût** et le rendre visible | Coût réel par quiz renvoyé dans chaque réponse ; ≤ 0,001 $ par question livrée, soit environ 0,01 $ pour un quiz de référence de 10 questions (§10.3) |
+| O4 | **Maîtriser le coût** et le rendre visible | Coût réel par quiz renvoyé dans chaque réponse ; configuration par défaut au meilleur rapport prix/qualité mesuré par le benchmark (§10.3, F-38) |
 | O5 | **Choisir les modèles sur des mesures** et non par défaut | Benchmark publié : frontière coût/qualité par tâche, configuration par défaut justifiée |
 | O6 | Rendre chaque génération **observable** | 100 % des générations tracées, trace retrouvable depuis l'identifiant renvoyé |
 | O7 | Rendre la qualité **rejouable** | Évaluation complète relançable en une commande ; résultats versionnés |
@@ -190,7 +190,7 @@ Priorités : **P0** = MVP ; **P1** = v1, livrée par les itérations qui suivent
 | F-24 | P0 | **OpenRouter comme passerelle unique** vers les modèles : une seule clé, accès aux modèles de nombreux fournisseurs (Anthropic, OpenAI, Mistral, Google, modèles open-weight…). Intégration LangChain par le paquet dédié `langchain-openrouter` (`ChatOpenRouter`). Embeddings via l'API d'embeddings d'OpenRouter. | Chaque tâche peut être affectée à n'importe quel modèle compatible du catalogue OpenRouter, par son identifiant (`fournisseur/modèle`), par configuration et sans changement de code. Le service démarre avec une seule clé fournisseur : `OPENROUTER_API_KEY`. |
 | F-25 | P0 | **Routage par tâche.** Tâches : génération, vérification, embeddings, puis OCR (F-35) et juge d'évaluation (hors production). Le plan de couverture est déterministe et n'utilise pas de modèle (DESIGN C-5). | La configuration est validée au démarrage : les modèles existent et ont les capacités requises (sortie structurée, vision pour l'OCR). Le **vérifieur doit appartenir à une autre famille de modèles que le générateur** (préfixe fournisseur de l'identifiant différent), sinon le démarrage échoue, sauf dérogation explicite signalée. |
 | F-26 | P0 | **Suivi du coût réel par quiz.** Le coût de chaque appel est celui qu'OpenRouter renvoie dans la réponse (champ `usage.cost`), agrégé par tâche. Aucune table de prix n'est maintenue côté QuizTonic. | Coût total et par tâche dans le rapport (F-17) et dans les métadonnées de la trace. Écart ≤ 1 % avec les statistiques de génération d'OpenRouter pour les mêmes requêtes (vérifié sur le jeu d'évaluation). Un appel sans coût renvoyé est signalé, jamais compté à zéro en silence. |
-| F-38 | P1 | **Benchmark de modèles.** Une commande évalue une liste de modèles candidats par tâche (fichier versionné) sur le jeu d'évaluation et produit la frontière coût/qualité de chaque tâche. La configuration par défaut est choisie selon une règle explicite : la moins chère qui atteint les cibles de qualité *(choix par défaut)*. | Au moins 3 candidats pour la génération et 3 pour la vérification, de familles différentes. Méthode « un facteur à la fois » (les autres tâches fixées) pour borner le coût, avec un budget plafonné par exécution. Rapport rejouable, versionné, publié dans le README (tableau et graphique coût/qualité). Le benchmark se relance dès qu'un nouveau modèle candidat apparaît. |
+| F-38 | P1 | **Benchmark de modèles.** Une commande évalue une liste de modèles candidats par tâche (fichier versionné) sur le jeu d'évaluation et produit la frontière coût/qualité de chaque tâche. La configuration par défaut est celle du meilleur rapport prix/qualité sur cette frontière, avec la fidélité et la clé exacte comme limites dures (§10.3, v0.8) ; le choix est argumenté dans le rapport. | Au moins 3 candidats pour la génération et 3 pour la vérification, de familles différentes. Méthode « un facteur à la fois » (les autres tâches fixées) pour borner le coût, avec un budget plafonné par exécution. Rapport rejouable, versionné, publié dans le README (tableau et graphique coût/qualité). Le benchmark se relance dès qu'un nouveau modèle candidat apparaît. |
 | F-27 | P1 | **Bascule automatique** : liste de modèles de repli par tâche, utilisée par OpenRouter en cas d'indisponibilité, de limitation de débit ou d'erreur du modèle principal. La bascule entre fournisseurs d'un même modèle est assurée par OpenRouter. | La bascule est signalée dans le rapport et la trace (modèle effectivement utilisé). La règle vérifieur ≠ générateur reste respectée avec les modèles de repli (validée au démarrage). Testée avec un modèle simulé en panne. |
 | F-28 | P2 | **Profils de qualité par requête** (par ex. `economy` ou `quality`), issus de la frontière du benchmark. | Chaque profil a ses propres résultats d'évaluation publiés. |
 
@@ -349,17 +349,19 @@ Quiz de référence : 10 questions, document d'environ 30 pages avec couche text
 | Couverture@N | ≥ 80 %, et supérieure d'au moins 20 points à la référence top-k *(choix par défaut pour l'écart)* |
 | Taux de livraison | ≥ 95 % *(choix par défaut)* |
 | Rappel du vérifieur | ≥ 80 % *(choix par défaut)* |
-| Coût par question livrée | ≤ 0,001 $, soit environ 0,01 $ pour le quiz de référence (PDF avec couche texte ; le coût des documents OCRisés est publié à part). Révisé en v0.7, voir ci-dessous |
+| Coût par question livrée | Pas de cible chiffrée (v0.8) : configuration par défaut au meilleur rapport prix/qualité, voir ci-dessous (PDF avec couche texte ; le coût des documents OCRisés est publié à part) |
 | Latence p95 | ≤ 90 s |
 | Accord juge/humain | ≥ 85 % par critère |
 | CER de l'OCR | ≤ 3 % sur des pages imprimées lisibles *(choix par défaut)* |
 | Citations valides (F-9) | 100 % |
 
-**Cible de coût (v0.7).** La cible passe de 0,10 $ par quiz à **0,001 $ par question livrée** :
-- Elle s'exprime par question, car le coût suit le nombre de questions demandées, et elle intègre les tentatives perdues (définition §10.1).
-- Le 2026-12-01, la configuration du MVP coûte environ 0,0028 $ par question livrée sur la suite `mini` (moyenne de 3 runs, `evals/results/COST.md`). L'ancienne cible était donc tenue avec une large marge, mais elle ne disait plus rien du coût réel.
-- La nouvelle cible demande de diviser ce coût par environ 3. Les leviers indépendants du modèle n'y suffisent pas (DESIGN C-20) : elle suppose des modèles moins chers à taux d'acceptation comparable, ce que le benchmark (F-38) doit trouver.
-- Les cibles de qualité restent prioritaires : la configuration par défaut est la moins chère qui les atteint toutes. Si aucune configuration candidate n'atteint 0,001 $ sans manquer une cible de qualité, la cible de coût sera révisée avec les chiffres du benchmark, et non l'inverse.
+**Coût (v0.8).** Il n'y a plus de cible de coût chiffrée : la configuration par défaut est celle du **meilleur rapport prix/qualité** mesuré par le benchmark (F-38).
+- La fidélité et la clé exacte restent des limites dures : une configuration sous 95 % sur l'un des deux n'est jamais retenue, quel que soit son prix.
+- Au-dessus de ces limites, le benchmark publie la frontière entre le coût par question livrée et la qualité jugée. La qualité jugée est la moyenne de la fidélité, de la clé exacte, de la justesse de difficulté et de la plausibilité des distracteurs. Le choix de la configuration par défaut est argumenté sur cette frontière.
+- La cible de 0,001 $ par question livrée (v0.7) a été abandonnée après les mesures du 2026-12-02 (`evals/results/BENCHMARK.md`) :
+  - la seule vérification par le vérifieur du MVP coûte déjà 0,0012 à 0,0014 $ par question livrée ;
+  - aucun générateur moins cher n'atteint une qualité acceptable ;
+  - la configuration mesurée la moins chère coûte environ 0,0019 $.
 
 ### 10.4 Succès « vitrine »
 
@@ -488,3 +490,4 @@ Calendrier indicatif pour 4 à 6 semaines à temps partiel. Chaque phase se term
 | 0.5 | 2026-12-01 | Ajout d'une page de test minimale (`/demo`) pour essayer l'API depuis un navigateur : envoi d'un PDF ou d'un texte, affichage et correction du quiz. Outil de test, pas l'UI produit : D8 et les non-objectifs (§4.1) sont inchangés. | Demande de l'auteur |
 | 0.6 | 2026-12-01 | §10.1 : nouvelle métrique « coût par question livrée » (métrique principale du benchmark) ; le rejet au premier passage se mesure sur au moins 3 runs. Q-13 : constat du 2026-12-01, la question reste ouverte. Aucune exigence modifiée : les leviers de coût indépendants du modèle n'ont rien gagné au-delà du bruit (`evals/results/COST.md`). | Tour de réduction du coût par question |
 | 0.7 | 2026-12-02 | Cible de coût révisée (O4, §10.3) : **≤ 0,001 $ par question livrée** (environ 0,01 $ pour le quiz de référence de 10 questions), au lieu de ≤ 0,10 $ par quiz. Les cibles de qualité restent prioritaires : si aucune configuration du benchmark (F-38) ne tient le coût sans manquer une cible de qualité, la cible de coût sera révisée. | L'ancienne cible était tenue avec une marge d'un facteur 3 à 4 (environ 0,028 $ par quiz de 10 questions) et ne guidait plus le choix des modèles ; décision de l'auteur avant le benchmark |
+| 0.8 | 2026-12-02 | Cible de coût chiffrée abandonnée (O4, §10.3, F-38) : la configuration par défaut est celle du meilleur rapport prix/qualité mesuré par le benchmark. La fidélité et la clé exacte (≥ 95 %) restent des limites dures, et la frontière coût/qualité est publiée. | Décision de l'auteur après les mesures du benchmark : la vérification seule coûte déjà plus de 0,001 $ par question avec le vérifieur du MVP, et aucun générateur moins cher n'atteint une qualité acceptable |
