@@ -1374,3 +1374,13 @@ async def test_run_replay_reports_the_timeout_and_latency_percentiles(
     [name] = {p.stem for p in (tmp_path / "out").glob("*.md")}
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
     assert "Latence de l'appel p50 / p95" in markdown and "délai par appel : 5 s" in markdown
+
+
+def test_replay_stem_names_suites_other_than_mini() -> None:
+    day = date(2026, 12, 2)
+    mini = replay_stem(day, "v/m", None, ["2026-12-02_h_nojudge_r1"])
+    fiction = replay_stem(day, "v/m", None, ["2026-12-02_h_nojudge_r1"], suite="fiction")
+    assert mini.startswith("2026-12-02_replay_v-m_")
+    assert fiction.startswith("2026-12-02_replay_fiction_v-m_") and fiction != mini
+    default = replay_stem(day, "v/m", None, ["a"])
+    assert replay_stem(day, "v/m", None, ["a"], suite="mini") == default

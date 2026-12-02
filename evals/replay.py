@@ -359,7 +359,13 @@ def replay_stem(
     seed: int | None = None,
     per_kind: int | None = None,
     evidence: str = DEFAULT_EVIDENCE,
+    suite: str = "mini",
 ) -> str:
+    """File stem of a replay report.
+
+    Sources of different suites can share file names (``<date>_<config>_r1``), so a suite
+    other than ``mini`` is named; ``mini`` and the default evidence keep earlier names.
+    """
     slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
     if evidence != DEFAULT_EVIDENCE:
         slug += f"_{evidence}"  # the default keeps the names of earlier reports
@@ -369,7 +375,8 @@ def replay_stem(
         (seed or 0) != DEFAULT_SEED or (per_kind or DEFAULT_PER_KIND) != DEFAULT_PER_KIND
     ):
         kinds += f"_s{seed or 0}_n{per_kind or DEFAULT_PER_KIND}"
-    return f"{day.isoformat()}_replay_{slug}{kinds}_{digest}"
+    scope = "" if suite == "mini" else f"_{suite}"
+    return f"{day.isoformat()}_replay{scope}_{slug}{kinds}_{digest}"
 
 
 def _wrong_key(item: ReplayItem, rng: random.Random) -> ReplayItem | None:
@@ -716,6 +723,7 @@ def report_stem(report: ReplayReport) -> str:
         report.seed,
         report.per_kind,
         report.evidence,
+        report.suite,
     )
 
 
