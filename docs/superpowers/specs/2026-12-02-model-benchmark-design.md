@@ -1,6 +1,6 @@
 # Benchmark des modèles — design (2026-12-02)
 
-Statut : **proposé**, en attente de validation par l'auteur.
+Statut : **validé** par l'auteur le 2026-12-02 (garde-fous §5, approche B, budget, bascule par défaut selon la règle).
 Références : PRD 0.7 (O4, O5, F-25, F-38, §10.1, §10.3), DESIGN 0.8 (§10, §11.2, §15, C-17 à C-20), `evals/results/COST.md`.
 
 ## 1. Intention
@@ -88,10 +88,10 @@ Le tour du 2026-12-01 a montré qu'aucun levier indépendant du modèle ne baiss
 | 1 | Run de référence **avec juge** de la configuration actuelle (`9630741d`) : la justesse de difficulté du code actuel n'a jamais été mesurée | ≈ 0,70 $ |
 | 2 | Tri des générateurs : 1 run sans juge par candidat, vérifieur `gpt-6-luna`. On écarte un candidat qui livre moins de 90 %, qui coûte au moins autant que la référence ou qui rencontre des erreurs du fournisseur | ≈ 0,60 $ |
 | 3 | Confirmation des générateurs : 3 runs pour les 3 meilleurs. Pour les 2 premiers, 3 runs de plus avec un effort de raisonnement plus bas, si le catalogue en accepte un | ≈ 1,10 $ |
-| 4 | Rejeu du vérifieur : chaque vérifieur candidat juge les questions déjà enregistrées le 2026-12-01 par les runs où le vérifieur et ses prompts étaient ceux d'aujourd'hui (`9630741d` et `5fcda47c` : environ 400 questions, dont 243 acceptées et environ 155 rejetées par le vérifieur). On mesure l'accord avec la référence, les rejets de fidélité ou de clé manqués (critique) et le coût par vérification | ≈ 0,15 $ par vérifieur, ≈ 0,60 $ en tout |
+| 4 | Rejeu du vérifieur : chaque vérifieur candidat juge les questions déjà enregistrées le 2026-12-01 par les runs où le vérifieur et ses prompts étaient ceux d'aujourd'hui (`9630741d` et `5fcda47c` : environ 400 questions, dont 243 acceptées et environ 155 rejetées par le vérifieur). On mesure l'accord avec la référence, les rejets de fidélité ou de clé manqués (critique) et le coût par vérification. Le vérifieur de référence `gpt-6-luna` est rejoué lui aussi : son accord avec lui-même donne le plancher de bruit, sans lequel l'accord des candidats ne s'interprète pas *(choix du contrôleur)* | ≈ 0,15 $ par vérifieur, ≈ 0,25 $ pour le contrôle, ≈ 0,85 $ en tout |
 | 5 | Confirmation des vérifieurs : meilleur générateur avec les 2 meilleurs vérifieurs, 3 runs chacun | ≈ 0,30 $ |
 | 6 | Runs finaux **avec juge** des 2 configurations finalistes | ≈ 1,40 $ |
-| | **Total** | **≈ 4,70 $** (plafond du tour : 7 $) |
+| | **Total** | **≈ 4,95 $** (plafond du tour : 7 $) |
 
 Un résultat surprenant (un candidat très bon ou très mauvais, une égalité) peut justifier 3 runs de plus. Cela se décide dans la limite du plafond et se note dans le journal.
 
@@ -151,5 +151,5 @@ Coût réel du test rapide : environ 0,01 $.
 
 1. **Garde-fous** (§5). Les seuils de qualité sont ceux de la cible PRD v1 (fidélité et clé ≥ 95 %, difficulté ≥ 75 %), et non la non-régression stricte du tour de coût (fidélité et clé à 100 %, difficulté ≥ 85 %). Une configuration moins chère peut donc être un peu moins bonne que l'actuelle, tant qu'elle reste dans les cibles du PRD.
 2. **Approche B** : environ 5 tâches de développement avant de dépenser plus de 1 $.
-3. **Budget** : environ 4,70 $, plafonné à 7 $.
+3. **Budget** : environ 4,70 $, plafonné à 7 $ (4,95 $ avec le contrôle du rejeu ajouté après validation).
 4. **Bascule par défaut** : changer la configuration par défaut dès qu'un candidat passe la règle, sans nouvelle validation, avec le rapport à l'appui.
