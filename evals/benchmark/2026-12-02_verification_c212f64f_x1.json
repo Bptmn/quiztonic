@@ -1,0 +1,314 @@
+{
+  "base_models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "thinkingmachines/inkling-2-mini",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-6-luna"
+  },
+  "budget_usd": 1.0,
+  "candidates_file": "evals/benchmark/2026-12-02_verification_stage7.toml",
+  "candidates_sha256": "c212f64f",
+  "date": "2026-12-02",
+  "decision": {
+    "choice": "référence",
+    "meets_cost_target": false,
+    "provisional": false,
+    "reason": "Aucune configuration ne respecte tous les garde-fous. La configuration actuelle `référence` est conservée."
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reference": {
+    "citations_valid_min": 1.0,
+    "config_hash": "9630741d",
+    "eligible": false,
+    "guardrails": [
+      {
+        "name": "faithfulness",
+        "passed": true,
+        "threshold": 0.95,
+        "value": 1.0
+      },
+      {
+        "name": "key_exact",
+        "passed": true,
+        "threshold": 0.95,
+        "value": 0.9696969696969697
+      },
+      {
+        "name": "difficulty_matches",
+        "passed": true,
+        "threshold": 0.75,
+        "value": 0.8484848484848485
+      },
+      {
+        "name": "distractors_plausible",
+        "passed": null,
+        "threshold": null,
+        "value": 0.696969696969697
+      },
+      {
+        "name": "delivery_rate",
+        "passed": true,
+        "threshold": 0.95,
+        "value": 0.9583333333333333
+      },
+      {
+        "name": "latency_p95_s",
+        "passed": false,
+        "threshold": 90.0,
+        "value": 106.1737125
+      },
+      {
+        "name": "citations_valid",
+        "passed": true,
+        "threshold": 1.0,
+        "value": 1.0
+      }
+    ],
+    "judged": true,
+    "label": "référence",
+    "metrics": {
+      "attempts_per_delivered": {
+        "max": 1.878787878787879,
+        "mean": 1.6691017316017316,
+        "min": 1.5
+      },
+      "cost_per_delivered_usd": {
+        "max": 0.0034011542424242426,
+        "mean": 0.002920828459999151,
+        "min": 0.002596435555555556
+      },
+      "delivery_rate": {
+        "max": 1.0,
+        "mean": 0.9583333333333333,
+        "min": 0.9166666666666666
+      },
+      "difficulty_matches": {
+        "max": 0.8484848484848485,
+        "mean": 0.8484848484848485,
+        "min": 0.8484848484848485
+      },
+      "distractors_plausible": {
+        "max": 0.696969696969697,
+        "mean": 0.696969696969697,
+        "min": 0.696969696969697
+      },
+      "faithfulness": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "first_pass_rejection_rate": {
+        "max": 0.425,
+        "mean": 0.34687500000000004,
+        "min": 0.225
+      },
+      "first_pass_rejection_rate_global": {
+        "max": 0.4166666666666667,
+        "mean": 0.3472222222222222,
+        "min": 0.2222222222222222
+      },
+      "generation_cost_usd": {
+        "max": 0.11223809,
+        "mean": 0.10052347874999999,
+        "min": 0.08895067999999999
+      },
+      "key_exact": {
+        "max": 0.9696969696969697,
+        "mean": 0.9696969696969697,
+        "min": 0.9696969696969697
+      },
+      "latency_p50_s": {
+        "max": 89.267,
+        "mean": 71.877125,
+        "min": 51.088
+      },
+      "latency_p95_s": {
+        "max": 116.3441,
+        "mean": 106.1737125,
+        "min": 87.0303
+      },
+      "self_contained": {
+        "max": 0.9696969696969697,
+        "mean": 0.9696969696969697,
+        "min": 0.9696969696969697
+      }
+    },
+    "models": {
+      "embeddings": "openai/text-embedding-3-small",
+      "generation": "anthropic/claude-haiku-5.5",
+      "judge": "google/gemini-4-hydrogen",
+      "verification": "openai/gpt-6-luna"
+    },
+    "prior_runs": 0,
+    "reason": null,
+    "reasoning": {},
+    "report_stems": [
+      "2026-12-01_9630741d_nojudge_r1",
+      "2026-12-01_9630741d_nojudge_r2",
+      "2026-12-01_9630741d_nojudge_r3",
+      "2026-12-02_9630741d"
+    ],
+    "runs": 4,
+    "spent_usd": 0.991946515,
+    "status": "measured"
+  },
+  "reference_prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "repeat": 1,
+  "rows": [
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "81db9bf5",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        {
+          "name": "key_exact",
+          "passed": true,
+          "threshold": 0.95,
+          "value": 1.0
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": true,
+          "threshold": 0.75,
+          "value": 0.8529411764705882
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": false,
+          "threshold": 0.626969696969697,
+          "value": 0.5882352941176471
+        },
+        {
+          "name": "delivery_rate",
+          "passed": true,
+          "threshold": 0.95,
+          "value": 0.9930555555555556
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": true,
+          "threshold": 106.1737125,
+          "value": 66.52173749999999
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": true,
+      "label": "openai/gpt-oss-120b",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 1.5142857142857142,
+          "mean": 1.3438492063492062,
+          "min": 1.1944444444444444
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.0023755165714285714,
+          "mean": 0.0020169338373015873,
+          "min": 0.0017357428055555558
+        },
+        "delivery_rate": {
+          "max": 1.0,
+          "mean": 0.9930555555555556,
+          "min": 0.9722222222222222
+        },
+        "difficulty_matches": {
+          "max": 0.8529411764705882,
+          "mean": 0.8529411764705882,
+          "min": 0.8529411764705882
+        },
+        "distractors_plausible": {
+          "max": 0.5882352941176471,
+          "mean": 0.5882352941176471,
+          "min": 0.5882352941176471
+        },
+        "faithfulness": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.36875,
+          "mean": 0.25625,
+          "min": 0.1625
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.3611111111111111,
+          "mean": 0.2569444444444444,
+          "min": 0.16666666666666666
+        },
+        "generation_cost_usd": {
+          "max": 0.08314308,
+          "mean": 0.072015739,
+          "min": 0.06248674100000001
+        },
+        "key_exact": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "latency_p50_s": {
+          "max": 64.5855,
+          "mean": 43.033624999999994,
+          "min": 31.1405
+        },
+        "latency_p95_s": {
+          "max": 100.77144999999997,
+          "mean": 66.52173749999999,
+          "min": 35.4875
+        },
+        "self_contained": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "thinkingmachines/inkling-2-mini",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-oss-120b"
+      },
+      "prior_runs": 3,
+      "reason": null,
+      "reasoning": {
+        "generation": "medium",
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_81db9bf5_nojudge_r1",
+        "2026-12-02_81db9bf5_nojudge_r2",
+        "2026-12-02_81db9bf5_nojudge_r3",
+        "2026-12-02_81db9bf5"
+      ],
+      "runs": 4,
+      "spent_usd": 0.7036383500000001,
+      "status": "measured"
+    }
+  ],
+  "spent_includes_estimates": false,
+  "spent_usd": 0.7036383500000001,
+  "suite": "mini",
+  "task": "verification",
+  "use_judge": true
+}
