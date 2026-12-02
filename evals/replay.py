@@ -18,6 +18,7 @@ from quiztonic.config import Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import Difficulty, QuestionType
+from quiztonic.generation.assemble import MULTIPLE_SUFFIX
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion, Verification
 from quiztonic.generation.verifier import aggregate, build_verification_messages, gather_evidence
 from quiztonic.ingestion.sources import ingest
@@ -30,6 +31,8 @@ VERIFIER_CODES = frozenset(
     {"faithfulness", "key_exact", "distractors_plausible", "difficulty_matches", "self_contained"}
 )
 _CRITICAL_CODES = frozenset({"faithfulness", "key_exact"})
+INVALID_OUTPUT = "verifier_output_invalid"
+_STEM_CHARS = 120
 
 
 class ReplayItem(BaseModel):
@@ -43,16 +46,25 @@ class ReplayItem(BaseModel):
 
 
 class ReplayOutcome(BaseModel):
+    """One replayed item; the identity fields are copied from it for traceability."""
+
     item_index: int
-    accepted: bool | None  # None: the replay call failed
+    accepted: bool | None  # None: the call failed, or the verifier output was invalid
     codes: list[str]
     error: str | None
+    source: str
+    document_id: str
+    stem: str
+    reference_codes: list[str]
 
 
 class ReplayMetrics(BaseModel):
+    """``errors`` are failed calls, ``invalid_outputs`` unusable verdicts; neither is judged."""
+
     items: int
     errors: int
-    agreement: float
+    invalid_outputs: int
+    agreement: float | None  # None when no outcome was judged
     reference_rejected: int
     caught_by_code: dict[str, dict[str, int]]
     missed_critical: int
@@ -79,10 +91,16 @@ def _question_to_candidate(question: dict[str, Any]) -> CandidateQuestion:
 
 
 def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[ReplayItem]:
-    """Replayable candidates of recorded runs, labelled with the reference verdict."""
+    """Replayable candidates of recorded runs, labelled with the reference verdict.
+
+    A delivered ``multiple`` question loses the suffix the assembly appended to its stem
+    (in the document's language), so the verifier sees the candidate as it was generated.
+    """
+    suffixes: dict[str, str] = {language: suffix for language, suffix in MULTIPLE_SUFFIX.items()}
     items: list[ReplayItem] = []
     for source, report in reports:
         for document in report.documents:
+            suffix = suffixes.get(document.language, "")
             for slot in document.slots:
                 for row in slot.history:
                     if row.candidate is None:
@@ -104,13 +122,17 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
                         )
                     )
             for question in document.questions:
+                candidate = _question_to_candidate(question)
+                if question["type"] == "multiple" and suffix:
+                    stem = candidate.stem.removesuffix(suffix)
+                    candidate = candidate.model_copy(update={"stem": stem})
                 items.append(
                     ReplayItem(
                         source=source,
                         document_id=document.id,
                         difficulty=question["difficulty"],
                         type=question["type"],
-                        candidate=_question_to_candidate(question),
+                        candidate=candidate,
                         reference_accepted=True,
                         reference_codes=[],
                     )
@@ -127,8 +149,18 @@ async def replay_item(
     timeout_s: float,
     item_index: int,
 ) -> ReplayOutcome:
-    """Verify one recorded candidate with ``model``; model failures become an error outcome."""
+    """Verify one recorded candidate with ``model``.
+
+    Model failures and an invalid verifier output are non-verdicts (``accepted=None``).
+    """
     candidate = item.candidate
+    identity = {
+        "item_index": item_index,
+        "source": item.source,
+        "document_id": item.document_id,
+        "stem": candidate.stem,
+        "reference_codes": item.reference_codes,
+    }
     cited_ids = list(dict.fromkeys(c.passage_id for c in candidate.citations))
     try:
         evidence = await gather_evidence(index, document, candidate.stem, candidate.options)
@@ -147,21 +179,26 @@ async def replay_item(
             tags=["task:verification", "replay"],
         )
     except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
-        return ReplayOutcome(
-            item_index=item_index, accepted=None, codes=[], error=type(exc).__name__
-        )
+        return ReplayOutcome(**identity, accepted=None, codes=[], error=type(exc).__name__)
     outcome = aggregate(candidate, verification)
-    return ReplayOutcome(
-        item_index=item_index,
-        accepted=outcome.accepted,
-        codes=sorted({failure.code for failure in outcome.failures}),
-        error=None,
-    )
+    codes = sorted({failure.code for failure in outcome.failures})
+    if INVALID_OUTPUT in codes:
+        return ReplayOutcome(**identity, accepted=None, codes=[], error=INVALID_OUTPUT)
+    return ReplayOutcome(**identity, accepted=outcome.accepted, codes=codes, error=None)
+
+
+def _missed_critical(accepted: bool | None, reference_codes: Sequence[str]) -> bool:
+    """The replay accepted a question the reference rejected for faithfulness or its key."""
+    return accepted is True and bool(_CRITICAL_CODES & set(reference_codes))
 
 
 def replay_metrics(items: Sequence[ReplayItem], outcomes: Sequence[ReplayOutcome]) -> ReplayMetrics:
-    """Compare replay verdicts to the reference; errored items count only in ``errors``."""
+    """Compare replay verdicts to the reference.
+
+    Non-verdicts count only in ``errors`` (failed calls) or ``invalid_outputs``.
+    """
     errors = 0
+    invalid = 0
     agreed = 0
     reference_rejected = 0
     missed_critical = 0
@@ -171,7 +208,10 @@ def replay_metrics(items: Sequence[ReplayItem], outcomes: Sequence[ReplayOutcome
     extra_by_code: Counter[str] = Counter()
     for outcome in outcomes:
         if outcome.accepted is None:
-            errors += 1
+            if outcome.error == INVALID_OUTPUT:
+                invalid += 1
+            else:
+                errors += 1
             continue
         item = items[outcome.item_index]
         agreed += outcome.accepted == item.reference_accepted
@@ -181,16 +221,17 @@ def replay_metrics(items: Sequence[ReplayItem], outcomes: Sequence[ReplayOutcome
                 extra_by_code.update(outcome.codes)
             continue
         reference_rejected += 1
-        if outcome.accepted and _CRITICAL_CODES & set(item.reference_codes):
+        if _missed_critical(outcome.accepted, item.reference_codes):
             missed_critical += 1
         for code in item.reference_codes:
             total_by_code[code] += 1
             rejected_by_code[code] += not outcome.accepted
-    judged = len(outcomes) - errors
+    judged = len(outcomes) - errors - invalid
     return ReplayMetrics(
         items=len(items),
         errors=errors,
-        agreement=agreed / judged if judged else 0.0,
+        invalid_outputs=invalid,
+        agreement=agreed / judged if judged else None,
         reference_rejected=reference_rejected,
         caught_by_code={
             code: {"total": total, "rejected": rejected_by_code[code]}
@@ -239,8 +280,10 @@ async def run_replay(
 ) -> ReplayReport:
     """Replay the recorded candidates of ``sources`` through ``model`` under a spend cap.
 
-    Items are launched while ``spent + mean cost per finished item`` fits the budget;
-    in-flight items finish. The Markdown and JSON reports are written to ``out_dir``.
+    Every cited passage must exist in its re-ingested document (``ValueError`` before any
+    verification otherwise). Items are launched while ``spent + mean cost per finished item``
+    fits the budget; in-flight items finish. The Markdown and JSON reports are written to
+    ``out_dir``.
     """
     stems = [path.stem for path in sources]
     reports = [
@@ -257,13 +300,15 @@ async def run_replay(
     outcomes: dict[int, ReplayOutcome] = {}
     stopped = False
     finished = 0
+    documents = {
+        document_id: ingest(source_for(entries[document_id], datasets_dir / suite), settings.limits)
+        for document_id in dict.fromkeys(item.document_id for item in items)
+    }
+    _check_cited_passages(items, documents)
     with tracked(tracker):
         tracked_embeddings = cast("Embeddings", embeddings.with_tracker(tracker))
         prepared: dict[str, tuple[Document, PassageIndex]] = {}
-        for document_id in dict.fromkeys(item.document_id for item in items):
-            document = ingest(
-                source_for(entries[document_id], datasets_dir / suite), settings.limits
-            )
+        for document_id, document in documents.items():
             prepared[document_id] = (
                 document,
                 await PassageIndex.build(document, tracked_embeddings),
@@ -318,6 +363,23 @@ async def run_replay(
     return report
 
 
+def _check_cited_passages(items: Sequence[ReplayItem], documents: dict[str, Document]) -> None:
+    """Refuse items citing a passage the re-ingested document does not have."""
+    known = {document_id: {p.id for p in doc.passages} for document_id, doc in documents.items()}
+    missing = sorted(
+        {
+            f"{item.document_id}:{citation.passage_id}"
+            for item in items
+            for citation in item.candidate.citations
+            if citation.passage_id not in known[item.document_id]
+        }
+    )
+    if missing:
+        raise ValueError(
+            f"cited passages absent from the re-ingested documents: {', '.join(missing)}"
+        )
+
+
 def write_replay_reports(report: ReplayReport, out_dir: Path, *, total: int) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = replay_stem(
@@ -338,10 +400,14 @@ def _usd(value: float | None) -> str:
     return "n/d" if value is None else f"{value:.6f} $"
 
 
+def _short(stem: str) -> str:
+    return stem if len(stem) <= _STEM_CHARS else stem[: _STEM_CHARS - 1] + "…"
+
+
 def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
     metrics = report.metrics
     lines = [
-        f"# Rejeu du vérificateur, suite `{report.suite}`",
+        f"# Rejeu du vérifieur, suite `{report.suite}`",
         "",
         f"- Date : {report.date}",
         f"- Modèle : `{report.model}`",
@@ -349,7 +415,9 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
         f"- Éléments rejoués : {len(report.outcomes)} / {total}",
         f"- Erreurs : {metrics.errors}",
-        f"- Accord avec la référence : {_pct(metrics.agreement)}",
+        f"- Sorties invalides du vérifieur : {metrics.invalid_outputs}",
+        "- Accord avec la référence : "
+        + ("n/d" if metrics.agreement is None else _pct(metrics.agreement)),
         f"- Rejets critiques manqués : {metrics.missed_critical}",
         f"- Rejets en plus : {metrics.extra_rejections}",
         f"- Coût total : {_usd(report.spent_usd)}",
@@ -382,4 +450,21 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
                 ["Motif", "Rejets"], [[f"`{k}`", str(v)] for k, v in metrics.extra_by_code.items()]
             ),
         ]
+    missed = [o for o in report.outcomes if _missed_critical(o.accepted, o.reference_codes)]
+    lines += ["## Rejets critiques manqués", ""]
+    if missed:
+        lines += _table(
+            ["Source", "Document", "Motifs de référence", "Énoncé"],
+            [
+                [
+                    f"`{o.source}`",
+                    f"`{o.document_id}`",
+                    ", ".join(f"`{code}`" for code in o.reference_codes),
+                    _short(o.stem),
+                ]
+                for o in missed
+            ],
+        )
+    else:
+        lines += ["Aucun.", ""]
     return "\n".join(lines)

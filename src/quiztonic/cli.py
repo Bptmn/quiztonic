@@ -100,7 +100,12 @@ def benchmark_command(
     budget_usd: Annotated[
         float, typer.Option(min=0.0, help="Spend cap in USD, checked before each candidate.")
     ],
-    repeat: Annotated[int, typer.Option(min=1, help="Runs per candidate (measures noise).")] = 1,
+    repeat: Annotated[
+        int,
+        typer.Option(
+            min=0, help="New runs per candidate (measures noise); 0 decides from --prior only."
+        ),
+    ] = 1,
     no_judge: Annotated[bool, typer.Option("--no-judge", help="Skip the LLM judge.")] = False,
     no_langsmith: Annotated[
         bool, typer.Option("--no-langsmith", help="Do not send LangSmith experiments.")
@@ -108,6 +113,13 @@ def benchmark_command(
     reference: Annotated[
         list[Path],
         typer.Option(help="Report JSON of the current configuration (repeat for several runs)."),
+    ] = [],  # noqa: B006
+    prior: Annotated[
+        list[Path],
+        typer.Option(
+            help="Report JSON of an earlier run, merged into the candidate whose configuration "
+            "hash it matches (repeat for several)."
+        ),
     ] = [],  # noqa: B006
     suite: Annotated[str, typer.Option(help="Evaluation suite to run (only 'mini').")] = "mini",
     out: Annotated[Path, typer.Option(help="Directory of the benchmark reports.")] = Path(
@@ -138,6 +150,7 @@ def benchmark_command(
             use_judge=not no_judge,
             use_langsmith=not no_langsmith,
             reference_paths=reference,
+            prior_paths=prior,
             results_dir=Path("evals/results"),
             out_dir=out,
         )
@@ -220,9 +233,11 @@ def replay_verifier_command(
     )
     metrics = report.metrics
     cost = report.cost_per_verification_usd
+    agreement = "n/a" if metrics.agreement is None else f"{metrics.agreement:.1%}"
     typer.echo(f"Replay written: {out / f'{stem}.md'} (and the .json next to it)")
     typer.echo(
-        f"Agreement {metrics.agreement:.1%}, errors {metrics.errors}, "
-        f"missed critical {metrics.missed_critical}, extra rejections {metrics.extra_rejections}, "
+        f"Agreement {agreement}, errors {metrics.errors}, "
+        f"invalid outputs {metrics.invalid_outputs}, missed critical {metrics.missed_critical}, "
+        f"extra rejections {metrics.extra_rejections}, "
         f"cost per verification {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )

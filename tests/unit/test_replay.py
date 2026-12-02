@@ -17,6 +17,7 @@ from evals.replay import (
     extract_replay_items,
     replay_item,
     replay_metrics,
+    replay_to_markdown,
     run_replay,
 )
 from evals.report import AttemptRow, DocumentReport, SlotRecord, SuiteReport, build_report
@@ -249,7 +250,16 @@ async def test_replay_item_aggregates_the_verdict() -> None:
     model = ScriptedStructuredModel("m", script)
     ok = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=3)
     bad = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=4)
-    assert ok == ReplayOutcome(item_index=3, accepted=True, codes=[], error=None)
+    assert ok == ReplayOutcome(
+        item_index=3,
+        accepted=True,
+        codes=[],
+        error=None,
+        source="r",
+        document_id="d",
+        stem="Que contient le noyau ?",
+        reference_codes=[],
+    )
     assert bad.accepted is False and bad.codes == ["faithfulness"] and bad.item_index == 4
     assert list(seen_tags[0]) == ["task:verification", "replay"]
     assert model.calls[0][0] == "Verification"
@@ -277,12 +287,16 @@ def _ritem(accepted: bool, *codes: str) -> ReplayItem:
     )
 
 
-def _out(i: int, accepted: bool | None, *codes: str) -> ReplayOutcome:
+def _out(i: int, accepted: bool | None, *codes: str, error: str = "TimeoutError") -> ReplayOutcome:
     return ReplayOutcome(
         item_index=i,
         accepted=accepted,
         codes=list(codes),
-        error="TimeoutError" if accepted is None else None,
+        error=error if accepted is None else None,
+        source="r",
+        document_id="d",
+        stem="s",
+        reference_codes=[],
     )
 
 
@@ -319,7 +333,7 @@ def test_replay_metrics_counts_agreement_missed_and_extra() -> None:
 
 
 def test_replay_metrics_empty() -> None:
-    assert replay_metrics([], []).agreement == 0.0
+    assert replay_metrics([], []).agreement is None
 
 
 # --- run_replay and the replay-verifier command ---------------------------------------------
@@ -343,13 +357,22 @@ def _question(n: int) -> dict[str, Any]:
     return question
 
 
-def _source_file(tmp_path: Path, name: str, *, document_id: str = "course-fr", n: int = 3) -> Path:
+def _source_file(
+    tmp_path: Path,
+    name: str,
+    *,
+    document_id: str = "course-fr",
+    n: int = 3,
+    passage_id: str = "p-0001",
+) -> Path:
+    questions = [_question(i) for i in range(n)]
+    questions[-1]["citations"][0]["passage_id"] = passage_id
     document = DocumentReport(
         id=document_id,
         language="fr",
         format="markdown",
         requested=n,
-        questions=[_question(i) for i in range(n)],
+        questions=questions,
     )
     report = build_report(
         suite="mini",
@@ -466,3 +489,227 @@ def test_replay_cli_requires_from_model_and_budget() -> None:
         app, ["replay-verifier", "--from", "x.json", "--model", "m", "--budget-usd", "0"]
     )
     assert result.exit_code == 2
+
+
+# --- final review fixes (R13-R17) ----------------------------------------------------------
+
+
+def _suite(*documents: DocumentReport) -> SuiteReport:
+    return SuiteReport.model_construct(
+        suite="s",
+        date="2026-12-02",
+        config_hash="h",
+        judge_calibrated=False,
+        judge_note="",
+        judge_skipped=True,
+        models={},
+        prompt_versions={},
+        documents=list(documents),
+    )
+
+
+def test_extract_replay_items_strips_the_multiple_suffix_in_both_languages() -> None:
+    def question(stem: str, question_type: str = "multiple") -> dict[str, Any]:
+        return _question_dict() | {"stem": stem, "type": question_type}
+
+    french = DocumentReport(
+        id="fr",
+        language="fr",
+        format="plain",
+        requested=3,
+        questions=[
+            question("Quels organites ? (plusieurs réponses possibles)"),
+            question("Lesquels ? (select all that apply)"),  # the other language's suffix
+            question("Un seul ? (plusieurs réponses possibles)", "single"),
+        ],
+    )
+    english = DocumentReport(
+        id="en",
+        language="en",
+        format="plain",
+        requested=1,
+        questions=[question("Which organelles? (select all that apply)")],
+    )
+    items = extract_replay_items([("stem", _suite(french, english))])
+    assert [item.candidate.stem for item in items] == [
+        "Quels organites ?",
+        "Lesquels ? (select all that apply)",
+        "Un seul ? (plusieurs réponses possibles)",
+        "Which organelles?",
+    ]
+
+
+def _invalid_verification() -> Verification:
+    valid = _verification()
+    options = [valid.options[0], *valid.options[:3]]  # index 0 twice, index 3 missing
+    return valid.model_copy(update={"options": options})
+
+
+async def test_replay_item_treats_an_invalid_verifier_output_as_a_non_verdict() -> None:
+    document, index = await _item_env()
+    model = ScriptedStructuredModel("m", lambda *_args: _invalid_verification())
+    out = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=0)
+    assert out.accepted is None
+    assert out.error == "verifier_output_invalid"
+    assert out.codes == []
+
+
+def test_replay_metrics_counts_invalid_outputs_apart_from_errors() -> None:
+    items = [_ritem(False, "faithfulness"), _ritem(True), _ritem(True), _ritem(False, "key_exact")]
+    outcomes = [
+        _out(0, None, error="verifier_output_invalid"),
+        _out(1, None),
+        _out(2, True),
+        _out(3, False, "key_exact"),
+    ]
+    m = replay_metrics(items, outcomes)
+    assert (m.errors, m.invalid_outputs) == (1, 1)
+    assert m.agreement == 1.0  # 2 of 2 judged outcomes
+    assert m.reference_rejected == 1
+    assert m.caught_by_code == {"key_exact": {"total": 1, "rejected": 1}}
+    assert m.missed_critical == 0 and m.extra_rejections == 0
+
+
+def _replay_report(outcomes: list[ReplayOutcome], items: list[ReplayItem]) -> ReplayReport:
+    return ReplayReport(
+        date="2026-12-02",
+        suite="mini",
+        model="vendor/model",
+        reasoning=None,
+        sources=["run-a"],
+        budget_usd=1.0,
+        spent_usd=0.01,
+        stopped_by_budget=False,
+        cost_per_verification_usd=0.001,
+        output_tokens_per_call=50.0,
+        metrics=replay_metrics(items, outcomes),
+        outcomes=outcomes,
+    )
+
+
+def test_replay_markdown_lists_the_missed_critical_items() -> None:
+    long_stem = "Pourquoi " + "x" * 200
+    items = [_ritem(False, "faithfulness", "self_contained"), _ritem(False, "self_contained")]
+    missed = ReplayOutcome(
+        item_index=0,
+        accepted=True,
+        codes=[],
+        error=None,
+        source="run-a",
+        document_id="course-fr",
+        stem=long_stem,
+        reference_codes=["faithfulness", "self_contained"],
+    )
+    not_critical = missed.model_copy(
+        update={
+            "item_index": 1,
+            "document_id": "other-doc",
+            "stem": "Pas critique ?",
+            "reference_codes": ["self_contained"],
+        }
+    )
+    md = replay_to_markdown(_replay_report([missed, not_critical], items), total=2)
+    assert "Rejets critiques manqués" in md
+    line = next(line for line in md.splitlines() if "course-fr" in line)
+    assert "`run-a`" in line and "faithfulness" in line
+    assert long_stem[:119] + "…" in line and long_stem not in line
+    assert "other-doc" not in md
+
+
+async def test_replay_item_copies_the_item_identity() -> None:
+    document, index = await _item_env()
+    item = ReplayItem(
+        source="run-x",
+        document_id="doc-x",
+        difficulty="easy",
+        type="single",
+        candidate=_candidate(),
+        reference_accepted=False,
+        reference_codes=["key_exact"],
+    )
+    model = ScriptedStructuredModel("m", _passing)
+    out = await replay_item(model, document, index, item, timeout_s=5.0, item_index=0)
+    assert (out.source, out.document_id, out.stem) == ("run-x", "doc-x", "Que contient le noyau ?")
+    assert out.reference_codes == ["key_exact"]
+
+
+async def test_run_replay_rejects_cited_passages_absent_from_the_document_before_verifying(
+    tmp_path: Path, datasets: Path
+) -> None:
+    source = _source_file(tmp_path, "run-c", passage_id="p-9999")
+    model = CostedModel("vendor/model", _passing, "verification")
+    with pytest.raises(ValueError, match="p-9999"):
+        await run_replay(
+            sources=[source],
+            suite="mini",
+            settings=_settings(),
+            model=model,
+            embeddings=CostedEmbeddings(),
+            budget_usd=1.0,
+            concurrency=1,
+            timeout_s=5.0,
+            out_dir=tmp_path / "out",
+            today=TODAY,
+            datasets_dir=datasets,
+        )
+    assert model.calls == []
+    assert not (tmp_path / "out").exists()
+
+
+async def test_run_replay_markdown_reports_invalid_outputs_and_unknown_agreement(
+    tmp_path: Path, datasets: Path
+) -> None:
+    def invalid(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        return _invalid_verification()
+
+    report = await _replay(tmp_path, datasets, invalid)
+    assert report.metrics.invalid_outputs == 3 and report.metrics.errors == 0
+    assert report.metrics.agreement is None
+    [markdown] = (tmp_path / "out").glob("*.md")
+    text = markdown.read_text(encoding="utf-8")
+    assert "Sorties invalides du vérifieur : 3" in text
+    assert "Erreurs : 0" in text
+    assert "Accord avec la référence : n/d" in text
+    assert "vérifieur" in text and "vérificateur" not in text
+
+
+def test_replay_cli_prints_an_unknown_agreement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+
+    import evals.replay as replay_module
+    import quiztonic.cli as cli_module
+    import quiztonic.wiring as wiring_module
+
+    class _Catalog:
+        async def current(self) -> Any:
+            return SimpleNamespace(ok=True, errors=[])
+
+    @asynccontextmanager
+    async def fake_wiring(settings: Settings) -> Any:
+        yield SimpleNamespace(
+            catalog=_Catalog(),
+            models=SimpleNamespace(verification=object()),
+            embeddings=object(),
+        )
+
+    async def fake_run_replay(**kwargs: Any) -> ReplayReport:
+        return _replay_report([], [])
+
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
+    monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
+    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
+    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    result = CliRunner().invoke(
+        cli_module.app,
+        ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"],
+    )
+    assert result.exit_code == 0, result.output
+    assert "Agreement n/a" in result.output
+    assert "invalid outputs 0" in result.output

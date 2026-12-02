@@ -12,7 +12,7 @@ import structlog
 from pydantic import BaseModel, ConfigDict
 
 from evals.report import MetricSpread, SuiteReport, _pct, _table, report_stem, summarize_runs
-from evals.runner import CatalogCheckFailed, evaluate_configuration
+from evals.runner import CatalogCheckFailed, config_hash, evaluate_configuration, prompt_versions
 from quiztonic.config import ReasoningEffort, Settings, model_family
 
 logger = structlog.get_logger("evals.benchmark")
@@ -83,6 +83,8 @@ MIN_DIFFICULTY_MATCHES = 0.75
 DISTRACTORS_MARGIN = 0.07
 MIN_DELIVERY_RATE = 0.95
 MAX_LATENCY_P95_S = 90.0
+JUDGE_GUARDRAILS = ("faithfulness", "key_exact", "difficulty_matches", "distractors_plausible")
+NO_RUN_REASON = "aucun run"
 
 RowStatus = Literal["measured", "catalog_rejected", "excluded", "budget_skipped", "failed"]
 
@@ -97,7 +99,12 @@ class Guardrail(BaseModel):
 
 
 class ConfigRow(BaseModel):
-    """One benchmarked configuration (a candidate, or the reference) and its measurements."""
+    """One benchmarked configuration (a candidate, or the reference) and its measurements.
+
+    ``runs`` counts every summarised run, ``prior_runs`` those loaded from earlier reports.
+    ``spent_usd`` counts only the new runs (priors are already paid), or the estimate charged
+    to a candidate whose evaluation failed.
+    """
 
     label: str
     models: dict[str, str]
@@ -106,6 +113,7 @@ class ConfigRow(BaseModel):
     reason: str | None = None
     config_hash: str | None = None
     runs: int = 0
+    prior_runs: int = 0
     report_stems: list[str] = []
     metrics: dict[str, MetricSpread] = {}
     judged: bool = False
@@ -131,16 +139,40 @@ class BenchmarkReport(BaseModel):
     base_models: dict[str, str]
     budget_usd: float
     spent_usd: float
+    spent_includes_estimates: bool = False
+    use_judge: bool
+    repeat: int
+    prompt_versions: dict[str, str] = {}
+    reference_prompt_versions: dict[str, str] | None = None
     reference: ConfigRow | None
     rows: list[ConfigRow]
     decision: Decision
 
 
-def summarize_config(label: str, reports: Sequence[SuiteReport]) -> ConfigRow:
-    """Aggregate the repeated runs of one configuration into a measured row."""
-    summary = summarize_runs(reports)
-    first = reports[0]
-    citations = [r.averages["citations_valid"] for r in reports if "citations_valid" in r.averages]
+def _run_stems(reports: Sequence[SuiteReport]) -> list[str]:
+    """The stems ``evaluate_configuration`` gives to the reports of one evaluation."""
+    if len(reports) == 1:
+        return [report_stem(reports[0])]
+    return [report_stem(r, k) for k, r in enumerate(reports, start=1)]
+
+
+def summarize_config(
+    label: str,
+    reports: Sequence[SuiteReport],
+    *,
+    priors: Sequence[SuiteReport] = (),
+    report_stems: Sequence[str] | None = None,
+) -> ConfigRow:
+    """Aggregate the runs of one configuration into a measured row.
+
+    ``priors`` are earlier runs of the same configuration: they join the metrics but not
+    ``spent_usd`` (already paid). The judge metrics come from the judged runs only.
+    ``report_stems`` defaults to the stems an evaluation of all the runs would write.
+    """
+    runs = [*priors, *reports]
+    summary = summarize_runs(runs)
+    first = runs[0]
+    citations = [r.averages["citations_valid"] for r in runs if "citations_valid" in r.averages]
     return ConfigRow(
         label=label,
         models=first.models,
@@ -148,9 +180,10 @@ def summarize_config(label: str, reports: Sequence[SuiteReport]) -> ConfigRow:
         status="measured",
         config_hash=first.config_hash,
         runs=summary.runs,
-        report_stems=summary.report_stems if summary.runs > 1 else [report_stem(first)],
+        prior_runs=len(priors),
+        report_stems=list(report_stems) if report_stems is not None else _run_stems(runs),
         metrics=summary.metrics,
-        judged=any(not r.judge_skipped for r in reports),
+        judged=any(not r.judge_skipped for r in runs),
         citations_valid_min=min(citations) if citations else None,
         spent_usd=sum(r.total_cost_usd for r in reports),
     )
@@ -169,9 +202,19 @@ def _mean(row: ConfigRow, name: str) -> float | None:
 
 
 def apply_guardrails(row: ConfigRow, reference: ConfigRow | None) -> ConfigRow:
-    """Fill the guardrails and eligibility; ``reference`` is ``None`` for the reference itself."""
+    """Fill the guardrails and eligibility; ``reference`` is ``None`` for the reference itself.
+
+    Two thresholds follow the reference: the distractors floor (its rate minus the judge
+    noise) and the latency ceiling, ``max(90 s, its p95)``, since the current configuration
+    itself misses the PRD latency target. The reference row keeps the plain 90 s.
+    """
     judge = row.judged
     distractors_floor = None
+    latency_ceiling = MAX_LATENCY_P95_S
+    if reference is not None:
+        reference_latency = _mean(reference, "latency_p95_s")
+        if reference_latency is not None:
+            latency_ceiling = max(MAX_LATENCY_P95_S, reference_latency)
     if reference is not None and reference.judged:
         reference_distractors = _mean(reference, "distractors_plausible")
         if reference_distractors is not None:
@@ -196,7 +239,7 @@ def apply_guardrails(row: ConfigRow, reference: ConfigRow | None) -> ConfigRow:
             at_least=True,
         ),
         _check("delivery_rate", _mean(row, "delivery_rate"), MIN_DELIVERY_RATE, at_least=True),
-        _check("latency_p95_s", _mean(row, "latency_p95_s"), MAX_LATENCY_P95_S, at_least=False),
+        _check("latency_p95_s", _mean(row, "latency_p95_s"), latency_ceiling, at_least=False),
         _check("citations_valid", row.citations_valid_min, 1.0, at_least=True),
     ]
     if "cost_per_delivered_usd" not in row.metrics:
@@ -223,8 +266,11 @@ def _quality_key(row: ConfigRow) -> tuple[float, float, float, float]:
     )
 
 
-def _pick_best(pool: Sequence[ConfigRow]) -> ConfigRow:
-    """Cheapest row, then the best quality among the rows whose cost range overlaps its own."""
+def _pick_best(pool: Sequence[ConfigRow]) -> tuple[ConfigRow, ConfigRow]:
+    """The cheapest row, and the best quality among the rows whose cost range overlaps its own.
+
+    Returns ``(best, cheapest)``.
+    """
     ranked = sorted(pool, key=lambda r: _cost_range(r).mean)
     cheapest = _cost_range(ranked[0])
     group = [
@@ -232,7 +278,31 @@ def _pick_best(pool: Sequence[ConfigRow]) -> ConfigRow:
         for r in ranked
         if _cost_range(r).min <= cheapest.max and cheapest.min <= _cost_range(r).max
     ]
-    return max(group, key=_quality_key)
+    return max(group, key=_quality_key), ranked[0]
+
+
+def _provisional_note(row: ConfigRow, reference: ConfigRow | None) -> str:
+    """Say which judge criteria are unmeasured, for the candidate and for the reference."""
+    candidate = [
+        g.name if g.value is None else f"{g.name} (pas de seuil : référence absente ou non jugée)"
+        for g in row.guardrails
+        if g.name in JUDGE_GUARDRAILS and g.passed is None
+    ]
+    if reference is None:
+        about_reference = "aucune référence"
+    else:
+        missing = [
+            name
+            for name in JUDGE_GUARDRAILS
+            if not reference.judged or name not in reference.metrics
+        ]
+        about_reference = (
+            f"pour la référence : {', '.join(missing)}" if missing else "la référence est jugée"
+        )
+    return (
+        f" Décision provisoire, critères du juge non mesurés pour `{row.label}` : "
+        f"{', '.join(candidate) or 'aucun'} ; {about_reference}."
+    )
 
 
 def _decision(
@@ -248,7 +318,12 @@ def _decision(
 
 
 def decide(rows: Sequence[ConfigRow], reference: ConfigRow | None) -> Decision:
-    """Pick the cheapest configuration that passes every guardrail, else keep the reference."""
+    """Pick the cheapest configuration that passes every guardrail, else keep the reference.
+
+    Without an eligible row, the rows with only unmeasured guardrails make a provisional pool.
+    When the reference has a cost, the rows that do not cost less leave the pool before the
+    cheapest row and its tie group are picked; an empty pool keeps the reference.
+    """
     measured = [r for r in rows if r.status == "measured" and "cost_per_delivered_usd" in r.metrics]
     pool = [r for r in measured if r.eligible is True]
     provisional = False
@@ -265,34 +340,46 @@ def decide(rows: Sequence[ConfigRow], reference: ConfigRow | None) -> Decision:
             reason=f"{reason} La configuration actuelle `{reference.label}` est conservée.",
             reference=reference,
         )
-    best = _pick_best(pool)
-    best_cost = _cost_range(best).mean
     reference_cost = _mean(reference, "cost_per_delivered_usd") if reference else None
-    note = " Décision provisoire : les critères du juge ne sont pas mesurés." if provisional else ""
-    if reference is not None and reference_cost is not None and best_cost >= reference_cost:
-        return _decision(
-            reference,
-            provisional=provisional,
-            reason=(
-                f"Aucune configuration éligible ne coûte moins que la référence "
-                f"(`{best.label}` : {best_cost:.4f} $ contre {reference_cost:.4f} $ par question)."
-                f" La configuration actuelle `{reference.label}` est conservée.{note}"
-            ),
-            reference=reference,
-        )
-    return _decision(
-        best,
-        provisional=provisional,
-        reason=(
+    if reference is not None and reference_cost is not None:
+        cheaper = [r for r in pool if _cost_range(r).mean < reference_cost]
+        if not cheaper:
+            cheapest = min(pool, key=lambda r: _cost_range(r).mean)
+            note = _provisional_note(cheapest, reference) if provisional else ""
+            return _decision(
+                reference,
+                provisional=provisional,
+                reason=(
+                    f"Aucune configuration éligible ne coûte moins que la référence "
+                    f"(`{cheapest.label}` : {_cost_range(cheapest).mean:.4f} $ contre "
+                    f"{reference_cost:.4f} $ par question). "
+                    f"La configuration actuelle `{reference.label}` est conservée.{note}"
+                ),
+                reference=reference,
+            )
+        pool = cheaper
+    best, cheapest = _pick_best(pool)
+    best_cost = _cost_range(best).mean
+    note = _provisional_note(best, reference) if provisional else ""
+    if best is cheapest:
+        reason = (
             f"`{best.label}` est la configuration éligible la moins chère "
             f"({best_cost:.4f} $ par question livrée).{note}"
-        ),
-        reference=reference,
-    )
+        )
+    else:
+        reason = (
+            f"`{best.label}` l'emporte sur la qualité : son coût ({best_cost:.4f} $ par question "
+            f"livrée) est à égalité avec celui de `{cheapest.label}` "
+            f"({_cost_range(cheapest).mean:.4f} $), leurs étendues sur les runs se chevauchant."
+            f"{note}"
+        )
+    return _decision(best, provisional=provisional, reason=reason, reference=reference)
 
 
 def benchmark_stem(report: BenchmarkReport) -> str:
-    return f"{report.date}_{report.task}_{report.candidates_sha256}"
+    """``<date>_<task>_<candidates sha8>[_nojudge]_x<repeat>``: distinct runs never overwrite."""
+    nojudge = "" if report.use_judge else "_nojudge"
+    return f"{report.date}_{report.task}_{report.candidates_sha256}{nojudge}_x{report.repeat}"
 
 
 def benchmark_to_json(report: BenchmarkReport) -> str:
@@ -312,6 +399,23 @@ def _fmt(row: ConfigRow, name: str, *, judge: bool = False, pct: bool = True) ->
     return _pct(spread.mean) if pct else f"{spread.mean:.1f}"
 
 
+def _guardrail_summary(row: ConfigRow) -> str:
+    """Failed guardrails, unmeasured ones and those without a threshold, else ``tous respectés``."""
+    if not row.guardrails:
+        return "non évalué"
+    groups = (
+        ("échec", [g.name for g in row.guardrails if g.passed is False]),
+        ("non mesuré", [g.name for g in row.guardrails if g.passed is None and g.value is None]),
+        (
+            "sans seuil",
+            [g.name for g in row.guardrails if g.passed is None and g.value is not None],
+        ),
+    )
+    return " ; ".join(f"{label} : {', '.join(names)}" for label, names in groups if names) or (
+        "tous respectés"
+    )
+
+
 def _eligibility(row: ConfigRow) -> str:
     if row.status != "measured":
         return "non"
@@ -322,14 +426,17 @@ def _markdown_row(row: ConfigRow, *, is_reference: bool = False) -> list[str]:
     label = f"`{row.label}`"
     if row.status != "measured":
         status = row.status if row.reason is None else f"{row.status} ({row.reason})"
-        return [label, status, *[_NOT_MEASURED] * 9, _eligibility(row)]
+        return [label, status, *[_NOT_MEASURED] * 10, _eligibility(row)]
     cost = row.metrics.get("cost_per_delivered_usd")
     cost_cell = (
         _NOT_MEASURED if cost is None else f"{cost.mean:.5f} $ ({cost.min:.5f} - {cost.max:.5f})"
     )
+    priors = ""
+    if row.prior_runs:
+        priors = f", dont {row.prior_runs} antérieure{'s' if row.prior_runs > 1 else ''}"
     return [
         label,
-        f"mesuré ({row.runs} passes)",
+        f"mesuré ({row.runs} passes{priors})",
         cost_cell,
         _fmt(row, "delivery_rate"),
         _fmt(row, "first_pass_rejection_rate"),
@@ -343,6 +450,7 @@ def _markdown_row(row: ConfigRow, *, is_reference: bool = False) -> list[str]:
         _fmt(row, "key_exact", judge=True),
         _fmt(row, "difficulty_matches", judge=True),
         _fmt(row, "distractors_plausible", judge=True),
+        _guardrail_summary(row),
         "référence" if is_reference else _eligibility(row),
     ]
 
@@ -352,8 +460,39 @@ def _sort_cost(row: ConfigRow) -> float:
     return float("inf") if spread is None else spread.mean
 
 
+def _reference_lines(report: BenchmarkReport) -> list[str]:
+    reference = report.reference
+    if reference is None:
+        return ["- Référence : aucune"]
+    lines = [
+        f"- Référence : configuration `{reference.config_hash or 'n/d'}`, "
+        + ", ".join(f"{k} = `{v}`" for k, v in sorted(reference.models.items()))
+        + f", {reference.runs} passes ("
+        + ", ".join(f"`{stem}`" for stem in reference.report_stems)
+        + ")"
+    ]
+    theirs = report.reference_prompt_versions
+    if theirs is not None and theirs != report.prompt_versions:
+        ours = report.prompt_versions
+        differing = sorted(k for k in theirs.keys() | ours.keys() if theirs.get(k) != ours.get(k))
+        lines.append(
+            "- **Attention** : les prompts de la référence diffèrent des prompts actuels ("
+            + ", ".join(
+                f"{k} : `{theirs.get(k, '-')}` contre `{ours.get(k, '-')}`" for k in differing
+            )
+            + ") ; ses mesures ne sont pas strictement comparables à celles des candidats."
+        )
+    return lines
+
+
 def benchmark_to_markdown(report: BenchmarkReport) -> str:
     decision = report.decision
+    estimates = (
+        " (y compris une estimation pour chaque candidat en échec après une première mesure)"
+        if report.spent_includes_estimates
+        else ""
+    )
+    judge = "oui" if report.use_judge else "non (--no-judge)"
     lines = [
         f"# Benchmark de modèles QuizTonic, tâche `{report.task}`, suite `{report.suite}`",
         "",
@@ -361,7 +500,9 @@ def benchmark_to_markdown(report: BenchmarkReport) -> str:
         f"- Candidats : `{report.candidates_file}` (empreinte `{report.candidates_sha256}`)",
         "- Modèles de base : "
         + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.base_models.items())),
-        f"- Budget : {report.spent_usd:.4f} $ dépensés sur {report.budget_usd:.2f} $",
+        *_reference_lines(report),
+        f"- Nouvelles passes par candidat : {report.repeat}, juge : {judge}",
+        f"- Budget : {report.spent_usd:.4f} $ dépensés sur {report.budget_usd:.2f} ${estimates}",
         "",
         "## Configurations (triées par coût moyen par question livrée)",
         "",
@@ -382,6 +523,7 @@ def benchmark_to_markdown(report: BenchmarkReport) -> str:
             "Clé",
             "Difficulté",
             "Distracteurs",
+            "Garde-fous",
             "Éligible",
         ],
         [_markdown_row(r, is_reference=r is report.reference) for r in ordered],
@@ -424,6 +566,29 @@ def _file_digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
+def _load_report(path: Path) -> SuiteReport:
+    return SuiteReport.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def _load_reference(
+    paths: Sequence[Path], current_prompts: dict[str, str]
+) -> tuple[ConfigRow | None, dict[str, str] | None]:
+    """The guarded reference row and its prompt versions; refuses mixed configurations."""
+    if not paths:
+        return None, None
+    reports = [_load_report(path) for path in paths]
+    hashes = sorted({report.config_hash for report in reports})
+    if len(hashes) > 1:
+        raise ValueError(f"reference reports mix several configurations: {', '.join(hashes)}")
+    prompts = reports[0].prompt_versions
+    if prompts != current_prompts:
+        logger.warning(
+            "benchmark_reference_prompts_differ", reference=prompts, current=current_prompts
+        )
+    row = summarize_config(REFERENCE_LABEL, reports, report_stems=[path.stem for path in paths])
+    return apply_guardrails(row, None), prompts
+
+
 def _write_benchmark(report: BenchmarkReport, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = benchmark_stem(report)
@@ -444,30 +609,36 @@ async def run_benchmark(
     reference_paths: Sequence[Path],
     results_dir: Path,
     out_dir: Path,
+    prior_paths: Sequence[Path] = (),
     today: date | None = None,
     evaluate: Callable[..., Awaitable[list[SuiteReport]]] | None = None,
 ) -> BenchmarkReport:
     """Measure each candidate of ``task`` under a spend cap and write the benchmark report.
 
+    The reference reports must share one configuration hash (``ValueError`` otherwise, before
+    any spend). Each prior report whose configuration hash matches a candidate's (models,
+    reasoning and prompt versions) joins that candidate's ``repeat`` new runs; with
+    ``repeat=0`` the candidates are decided from their priors only, and a candidate without
+    any run is ``failed``. Priors are already paid and never count in the spend.
+
     The cap is checked before each candidate: the run stops when the spend so far plus the
     cost of the last measured candidate would exceed ``budget_usd``; every remaining
     candidate is then ``budget_skipped``. A candidate whose catalog check fails is
-    ``catalog_rejected``; any other error marks it ``failed`` and the loop continues.
+    ``catalog_rejected``; any other error marks it ``failed``, charges it the cost of the last
+    measured candidate as an estimate (none before the first measurement), and the loop
+    continues.
     """
     run = evaluate or evaluate_configuration
+    current_prompts = prompt_versions()
+    reference, reference_prompts = _load_reference(reference_paths, current_prompts)
+    priors = [(path.stem, _load_report(path)) for path in prior_paths]
     candidates_sha256 = _file_digest(candidates_path)
     candidates = load_candidates(candidates_path, task)
-    reference: ConfigRow | None = None
-    if reference_paths:
-        reference_reports = [
-            SuiteReport.model_validate_json(path.read_text(encoding="utf-8"))
-            for path in reference_paths
-        ]
-        reference = apply_guardrails(summarize_config(REFERENCE_LABEL, reference_reports), None)
 
     rows: list[ConfigRow] = []
     spent = 0.0
     last_spend: float | None = None
+    estimated = False
     stopped = False
     for candidate in candidates:
         exclusion = candidate_exclusion(settings, task, candidate)
@@ -485,12 +656,16 @@ async def run_benchmark(
                     f"budget de {budget_usd:.2f} $ atteint ({spent:.4f} $ dépensés)",
                 )
             else:
-                row = await _measure(
+                digest = config_hash(apply_candidate(settings, task, candidate))
+                row, estimate_used = await _measure(
                     run, suite, settings, task, candidate, results_dir, reference,
+                    priors=[(stem, r) for stem, r in priors if r.config_hash == digest],
+                    estimate=last_spend,
                     use_langsmith=use_langsmith, use_judge=use_judge, repeat=repeat,
                 )  # fmt: skip
-                if row.status == "measured":
-                    spent += row.spent_usd
+                spent += row.spent_usd
+                estimated = estimated or estimate_used
+                if row.status == "measured" and row.runs > row.prior_runs:
                     last_spend = row.spent_usd
         logger.info(
             "benchmark_candidate_done",
@@ -509,6 +684,11 @@ async def run_benchmark(
         base_models=settings.models.model_dump(),
         budget_usd=budget_usd,
         spent_usd=sum(row.spent_usd for row in rows),
+        spent_includes_estimates=estimated,
+        use_judge=use_judge,
+        repeat=repeat,
+        prompt_versions=current_prompts,
+        reference_prompt_versions=reference_prompts,
         reference=reference,
         rows=rows,
         decision=decide(rows, reference),
@@ -526,25 +706,43 @@ async def _measure(
     results_dir: Path,
     reference: ConfigRow | None,
     *,
+    priors: Sequence[tuple[str, SuiteReport]],
+    estimate: float | None,
     use_langsmith: bool,
     use_judge: bool,
     repeat: int,
-) -> ConfigRow:
-    try:
-        reports = await run(
-            suite,
-            results_dir,
-            apply_candidate(settings, task, candidate),
-            use_langsmith=use_langsmith,
-            use_judge=use_judge,
-            repeat=repeat,
-        )
-    except CatalogCheckFailed as exc:
-        return _unmeasured(
-            settings, task, candidate, "catalog_rejected", "; ".join(exc.errors) or "catalogue"
-        )
-    except Exception as exc:  # one failing candidate must not lose the others' measurements
-        return _unmeasured(
-            settings, task, candidate, "failed", f"échec de l'évaluation ({type(exc).__name__})"
-        )
-    return apply_guardrails(summarize_config(candidate.label, reports), reference)
+) -> tuple[ConfigRow, bool]:
+    """Run the candidate ``repeat`` times and summarise the new runs with its ``priors``.
+
+    Returns the row and whether its ``spent_usd`` is ``estimate`` (a failed evaluation).
+    """
+    reports: list[SuiteReport] = []
+    if repeat > 0:
+        try:
+            reports = await run(
+                suite,
+                results_dir,
+                apply_candidate(settings, task, candidate),
+                use_langsmith=use_langsmith,
+                use_judge=use_judge,
+                repeat=repeat,
+            )
+        except CatalogCheckFailed as exc:
+            reason = "; ".join(exc.errors) or "catalogue"
+            return _unmeasured(settings, task, candidate, "catalog_rejected", reason), False
+        except Exception as exc:  # one failing candidate must not lose the others' measurements
+            reason = f"échec de l'évaluation ({type(exc).__name__})"
+            if estimate is None:
+                return _unmeasured(settings, task, candidate, "failed", reason), False
+            reason += f" ; dépense estimée à {estimate:.4f} $ (coût du dernier candidat mesuré)"
+            row = _unmeasured(settings, task, candidate, "failed", reason)
+            return row.model_copy(update={"spent_usd": estimate}), True
+    if not reports and not priors:
+        return _unmeasured(settings, task, candidate, "failed", NO_RUN_REASON), False
+    row = summarize_config(
+        candidate.label,
+        reports,
+        priors=[report for _, report in priors],
+        report_stems=[stem for stem, _ in priors] + _run_stems(reports),
+    )
+    return apply_guardrails(row, reference), False
