@@ -1,0 +1,2141 @@
+{
+  "budget_usd": 0.15,
+  "cost_per_verification_usd": 0.0007705505067567567,
+  "date": "2026-12-02",
+  "defect_detection": {
+    "true_distractor": {
+      "detected": 48,
+      "expected_code": 48,
+      "total": 48
+    },
+    "wrong_key": {
+      "detected": 50,
+      "expected_code": 50,
+      "total": 50
+    },
+    "wrong_passage": {
+      "detected": 10,
+      "expected_code": 4,
+      "total": 50
+    }
+  },
+  "metrics": {
+    "agreement": 0.7297297297297297,
+    "caught_by_code": {
+      "faithfulness": {
+        "rejected": 10,
+        "total": 50
+      },
+      "key_exact": {
+        "rejected": 98,
+        "total": 98
+      }
+    },
+    "errors": 0,
+    "extra_by_code": {},
+    "extra_rejections": 0,
+    "invalid_outputs": 0,
+    "items": 148,
+    "missed_critical": 40,
+    "reference_rejected": 148
+  },
+  "model": "openai/gpt-6-luna",
+  "outcomes": [
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 0,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Why did most geologists of Wegener's time reject his hypothesis that continents had once been joined and had drifted apart?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 1,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which statements correctly describe the gravity-based forces thought to move tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 2,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which description best matches the role of B cells in the adaptive immune response?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 3,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les événements de 1788-1789 entre eux ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 4,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les idées des Lumières et la Déclaration des droits de l'homme et du citoyen de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 5,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Dans la photosynthèse, où a lieu la phase claire et de quoi dépend-elle directement ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 6,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Un cactus, plante adaptée à un climat chaud et sec, limite ses pertes d'eau grâce à une stratégie particulière de ses stomates. Laquelle décrit correctement son fonctionnement ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 7,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which conclusions about the seafloor follow from combining the magnetic evidence with the evidence on the age of oceanic crust, for the idea that new crust forms at mid-ocean ridges and spreads outward on both sides?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 8,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A company wants to know whether a newly developed vaccine actually protects people from illness before regulators approve it. Which stage of testing would be designed to show how well the vaccine prevents disease in a very large group, often by comparing it against a dummy treatment or an existing vaccine?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 9,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A coastal city sits above a place where an oceanic plate is sliding beneath a continental plate. Which conclusion best follows from what is known about plate boundaries and earthquake risk for this city?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 10,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly explain how magnetic stripes and crust ages support the idea that new seafloor forms at mid-ocean ridges and moves outward?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 11,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Why does the chain of Hawaiian islands become older with increasing distance from the currently active hotspot?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 12,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Dans une feuille de plante, quelles structures permettent l'entrée du dioxyde de carbone et la sortie du dioxygène ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 13,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "À la veille de la Révolution, quelles affirmations sont exactes au sujet de la situation du tiers état et de la diffusion des idées critiques ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 14,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quel texte la Assemblée constituante adopte-t-elle le 26 août 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 15,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "When a dense oceanic plate dives beneath a continental plate at a convergent boundary, what typically forms on the overriding continental side?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 16,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which statements about the evidence for seafloor spreading and the forces that move tectonic plates are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 17,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quelle assemblée abolit la royauté en France en septembre 1792 et proclame la République ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 18,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi le tiers état réclamait-il le vote par tête lors de l'ouverture des états généraux en 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 19,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements about mRNA vaccines and vaccine adjuvants are accurate?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 20,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état se retrouvent-ils dans la salle du Jeu de paume le 20 juin 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 21,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Un maïs subit une forte chaleur et ferme en partie ses stomates pour limiter la perte d'eau. Quelle est la conséquence la plus directe sur sa photosynthèse ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 22,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quels événements sont mentionnés comme liés à la prise de la Bastille ou à la période qui l'a précédée en juillet 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 23,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi la quantité de dioxyde de carbone de l'atmosphère diminue-t-elle légèrement chaque été dans l'hémisphère nord ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 24,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 25,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which statements correctly describe how mRNA COVID-19 vaccines work in the body?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 26,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Concernant le statut de l'esclavage en France après la Révolution, quelles affirmations sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 27,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A vaccine candidate is being evaluated in a large trial where a group receives the vaccine and another receives a placebo, with the aim of checking whether people who get the shot are protected from the illness. Which trial phase best matches this design and goal?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 28,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 29,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 30,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Van Helmont a planté un saule de quelques kilogrammes dans un pot de terre et a constaté un gain d'environ soixante-quatre kilogrammes en cinq ans. Quelle est la source principale de cette masse gagnée par l'arbre, que son interprétation initiale n'avait pas identifiée ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 31,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which statements correctly describe how mRNA-based vaccines act inside the body?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 32,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Lors de la photolyse de l'eau pendant la phase claire de la photosynthèse, quel gaz est libéré par les plantes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 33,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 34,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which statements about the forces that move tectonic plates match the current understanding of how they work?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 35,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which geological setting produces the largest earthquakes, known as megathrust quakes?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 36,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Dans l'expérience du jeune saule plantée par van Helmont au dix-septième siècle, d'où provenait principalement la masse de près de soixante-quatre kilogrammes gagnée par l'arbre, sachant que la plante absorbe du dioxyde de carbone par ses feuilles et que les stomates laissent entrer ce gaz ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 37,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 38,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A manufacturer is designing a vaccine against a bacterium whose protective target is a sugar on its surface, for infants whose immune systems respond poorly to sugars alone. Which design best achieves a lasting protective memory, and why does it need a later dose?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 39,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about how mRNA vaccines work in the body are accurate?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 40,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quelles transformations la Révolution française a-t-elle concrètement produites en France ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 41,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 42,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 43,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly describe the immune system's memory and its response when the body meets the same antigen again?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 44,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which conclusions about the seafloor follow from combining the magnetic evidence with the evidence on the age of oceanic crust, for the idea that new crust forms at mid-ocean ridges and spreads outward on both sides?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 45,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following are gravity-driven mechanisms that researchers now think move tectonic plates?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 46,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles affirmations sur la Bastille et sa prise le 14 juillet 1789 sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 47,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A health team wants to find out whether a vaccine that has already been licensed and widely given causes a very rare problem, one that would appear in only a tiny fraction of recipients. Which activity is best suited to detect such a problem?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 48,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "In the clinical trial process for a vaccine, which phase mainly checks safety in a small group of volunteers before larger testing of immune response and dose?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 49,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following statements correctly describe what drives the motion of Earth's tectonic plates?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 50,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pendant la nuit, lorsque la lumière est absente et que la photosynthèse ne peut plus avoir lieu, quel processus une plante continue-t-elle d'effectuer ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 51,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following statements about the components and mechanisms of certain vaccines are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 52,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following statements about the components and mechanisms of certain vaccines are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 53,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Why do the islands in a hotspot chain such as Hawaii become older the farther they lie from the currently active volcano?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 54,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Un élève place un brin d'élodée, plante d'aquarium, sous un entonnoir immergé, selon la méthode ancienne de mesure de la photosynthèse, et compte les bulles de gaz qui montent. Quelle prédiction est la mieux fondée sur ce que l'on sait de la photosynthèse ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 55,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles conclusions peut-on tirer de la situation de la France à la veille de la réunion des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 56,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A vaccine candidate is being evaluated in a large trial where a group receives the vaccine and another receives a placebo, with the aim of checking whether people who get the shot are protected from the illness. Which trial phase best matches this design and goal?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 57,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "What can seismologists trace by studying the pattern of earthquake depths along subduction zones?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 58,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about the immune system's response when the body meets the same pathogen a second time are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 59,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi la photosynthèse est-elle considérée comme la base de presque toutes les chaînes alimentaires ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 60,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "What does the Ring of Fire, the horseshoe-shaped zone surrounding the Pacific Ocean, correspond to in terms of plate boundaries?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 61,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which statements about the immune system's response to a first exposure to an antigen, a repeated exposure, and vaccination are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 62,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the seven major tectonic plates is the largest of all?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 63,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "The oldest oceanic crust still preserved on the seafloor is about 180 million years old, while the breakup of the supercontinent Pangaea began roughly 200 million years ago. What does this timing imply?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 64,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur l'héritage de la Révolution française, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 65,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which measurement shows that the oldest oceanic crust sits far from any mid-ocean ridge, supporting the idea that the seafloor spreads from ridges?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 66,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "At which type of plate boundary do two tectonic plates move apart, with magma rising to fill the gap and create new crust?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 67,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following are gravity-driven mechanisms that researchers now think move tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 68,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following statements about the immune system's memory after an infection or vaccination are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 69,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which human disease is the only one that has been eradicated so far through a global vaccination campaign?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 70,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 71,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Two large landmasses made of light, continental rock meet head-on at a plate boundary and neither sinks easily into the mantle. What landform is most likely to result from this collision?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 72,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Comment nomme-t-on les organismes capables de fabriquer eux-mêmes leur matière organique à partir de substances minérales, comme le font les plantes vertes lors de la photosynthèse ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 73,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles affirmations relient correctement les idées politiques, la situation fiscale et les événements survenus entre 1788 et octobre 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 74,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Comment nomme-t-on les organismes capables de fabriquer eux-mêmes leur matière organique à partir de substances minérales, comme le font les plantes vertes lors de la photosynthèse ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 75,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following statements correctly describe what drives the motion of Earth's tectonic plates?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 76,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which conclusions follow from combining how the age of seafloor changes with distance from mid-ocean ridges and how gravity-driven forces act on plates at ridges and subduction zones?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 77,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A coastal city sits above a place where an oceanic plate is sliding beneath a continental plate. Which conclusion best follows from what is known about plate boundaries and earthquake risk for this city?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 78,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "A disease has a basic reproduction number (R0) of 5. Using the standard rule for the herd immunity threshold, what share of the population must be immune to stop its spread?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 79,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Concernant le statut de l'esclavage en France après la Révolution, quelles affirmations sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 80,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "En 1789, pourquoi le vote par tête aurait-il permis au tiers état de peser sur une réforme fiscale que les privilégiés combattaient ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 81,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "What does the finding that ocean floor becomes older the farther it lies from mid-ocean ridges help establish?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 82,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quels faits concernent la prise de la Bastille et la Grande Peur en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 83,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "En quelle année l'Assemblée constituante a-t-elle adopté la Déclaration des droits de l'homme et du citoyen ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 84,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de l'été 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 85,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles transformations la Révolution française a-t-elle durablement introduites en France ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 86,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Lors de sa tentative de fuite de Paris dans la nuit du 20 au 21 juin 1791, en quel lieu Louis XVI est-il reconnu et arrêté ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 87,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quel texte la Constituante adopte-t-elle le 26 août 1789 pour proclamer que les hommes naissent et demeurent libres et égaux en droits ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 88,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following statements about how the immune system responds to a vaccine or to repeated exposure to the same pathogen are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 89,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which two observations, taken together, support the idea that new oceanic crust forms at mid-ocean ridges and then moves away on both sides of them?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 90,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Que se passe-t-il dans les échanges gazeux d'une plante pendant la nuit, quand la photosynthèse ne peut pas avoir lieu ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 91,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Parmi les transformations issues de la Révolution française, lesquelles sont correctement décrites ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 92,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which type of white blood cell finds and kills the body's own cells after a virus has taken over those cells?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 93,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "For a contagious disease with a basic reproduction number of 5, what share of the population must be immune before the infection can no longer spread easily?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 94,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Parmi les faits liés à la prise de la Bastille et à la Grande Peur de 1789, lesquels sont exacts ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 95,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A virus has entered some of a person's own body cells. Which type of white blood cell is most directly responsible for locating those infected cells and killing them?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 96,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which disease was the first to be eradicated through a global vaccination campaign, as declared by the World Health Organization in 1980?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 97,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de l'été 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 98,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles transformations la Révolution française a-t-elle durablement introduites en France ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 99,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Lors de sa tentative de fuite de Paris dans la nuit du 20 au 21 juin 1791, en quel lieu Louis XVI est-il reconnu et arrêté ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 100,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following statements about the immune system's memory after an infection or vaccination are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 101,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Oceanic crust is dated across the seafloor. What pattern does its age show relative to the mid-ocean ridges, and what does that imply about where the youngest seafloor is found?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 102,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état se proclament-ils Assemblée nationale le 17 juin 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 103,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about how fast tectonic plates move and what powers their motion are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 104,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelle forme de pouvoir exécutif la Constitution de 1795 (an III) a-t-elle instaurée, et comment était-elle encadrée ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 105,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles conclusions peut-on tirer de la situation de la France à la veille de la réunion des états généraux de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 106,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which conclusions can be drawn by combining the magnetic stripe evidence in seafloor rocks with the pattern of how old oceanic crust is at different distances from mid-ocean ridges?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 107,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelle est la cause la plus directe de la marche des Parisiennes sur Versailles les 5 et 6 octobre 1789, en reliant la situation des subsistances aux événements de l'année précédente ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 108,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles transformations la Révolution française a-t-elle durablement introduites en France ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 109,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 110,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Present-day oceanic crust is at most about 180 million years old, even though Pangaea began breaking apart roughly 200 million years ago and the continents contain rocks billions of years old. What best explains why no older seafloor survives at the surface?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 111,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les idées des Lumières et la Déclaration des droits de l'homme et du citoyen de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 112,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quelles mesures concrètes la Révolution française a-t-elle réellement mises en œuvre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 113,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following are gravity-driven mechanisms that researchers now think move tectonic plates?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 114,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Parmi les transformations issues de la Révolution française, lesquelles sont correctement décrites ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 115,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about how mRNA vaccines work in the body are accurate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 116,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 117,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which statements correctly describe how mRNA-based vaccines act inside the body?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 118,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les événements de 1788-1789 entre eux ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 119,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A child receives a tetanus vaccine, and a booster dose is given years later. Which description best explains what the immune system learns from the vaccine and why the booster helps?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 120,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the lithosphere's seven major plates is the largest of all, lying almost entirely beneath the ocean?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact",
+        "self_contained"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 121,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which of the following statements about the immune response to a vaccine or a pathogen are supported by the description of the primary and secondary responses to an antigen?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 122,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles conclusions peut-on tirer de la situation de la France à la veille de la réunion des états généraux de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 123,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 124,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which of the following statements about vaccination and the body's immune response are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 125,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 126,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Why does the chain of Hawaiian islands become older with increasing distance from the currently active hotspot?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 127,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which statements correctly describe what happens to messenger RNA vaccine instructions once they reach a person's cells?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 128,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "What does the finding that ocean floor becomes older the farther it lies from mid-ocean ridges help establish?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 129,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A person is exposed to a new virus, and their body takes several days to mount a response that is tailored specifically to that virus and that remembers it for future encounters. Which part of the immune system does this describe, and what sets it apart?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 130,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements about the forces that move Earth's tectonic plates reflect current scientific understanding?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 131,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly describe the immune system's memory and its response when the body meets the same antigen again?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 132,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi le taux de CO2 atmosphérique de l'hémisphère nord recule-t-il légèrement durant l'été ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 133,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which two observations, taken together, support the idea that new oceanic crust forms at mid-ocean ridges and then moves away on both sides of them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 134,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état se proclament-ils Assemblée nationale le 17 juin 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 135,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements about mRNA vaccines and vaccine adjuvants are accurate?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 136,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which statements correctly describe the gravity-driven forces that move tectonic plates?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 137,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi la Convention a-t-elle créé le Comité de salut public en avril 1793 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 138,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelle combinaison de facteurs explique la position du tiers état lors des états généraux de 1789, qui le conduit à revendiquer la représentation de la nation et à rejeter le vote par ordre ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 139,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles affirmations décrivent correctement l'héritage de la Révolution française ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 140,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles affirmations relient correctement les idées politiques, la situation fiscale et les événements survenus entre 1788 et octobre 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 141,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following is the largest tectonic plate of the lithosphere?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 142,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly describe how mRNA vaccines against COVID-19 work once they are given to a person?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 143,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which statements correctly describe what happens to messenger RNA vaccine instructions once they reach a person's cells?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 144,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Lors de la photolyse de l'eau pendant la phase claire de la photosynthèse, quel gaz est libéré par les plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 145,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Un cactus, plante adaptée à un climat chaud et sec, limite ses pertes d'eau grâce à une stratégie particulière de ses stomates. Laquelle décrit correctement son fonctionnement ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 146,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "When two continental plates run into each other, why does the crust rise into mountains instead of one plate sinking beneath the other?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 147,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which layer of the Earth lies directly beneath the rigid lithosphere and is hot and weak enough to let the tectonic plates move over it, even though it is not liquid?"
+    }
+  ],
+  "output_tokens_per_call": 1015.6959459459459,
+  "per_kind": 50,
+  "reasoning": null,
+  "seed": 0,
+  "sources": [
+    "2026-12-01_9630741d_nojudge_r1",
+    "2026-12-01_9630741d_nojudge_r2",
+    "2026-12-01_9630741d_nojudge_r3",
+    "2026-12-01_5fcda47c_nojudge_r1",
+    "2026-12-01_5fcda47c_nojudge_r2",
+    "2026-12-01_5fcda47c_nojudge_r3",
+    "2026-12-01_5fcda47c"
+  ],
+  "spent_usd": 0.114820595,
+  "stopped_by_budget": false,
+  "suite": "mini",
+  "wrong_passage_mean_distance": 1.0616666666666668
+}

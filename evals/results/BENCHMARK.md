@@ -207,3 +207,23 @@ Coût total du benchmark : environ 4,58 $ de crédits OpenRouter.
 | Étape 5 | 0,20 $ |
 | Étape 6 | 0,66 $ |
 | Étape 7 | 1,02 $ |
+
+## Contrôle sur défauts plantés (après la décision)
+
+Le rejeu de l'étape 4 ne disait pas lequel des deux vérifieurs avait raison quand ils divergeaient. On plante donc des défauts connus dans des questions acceptées par la référence (`quiztonic replay-verifier --plant`, design `docs/superpowers/specs/2026-12-02-verifier-ground-truth-design.md`), puis on compte ce que chaque vérifieur rejette. Rapports : `evals/benchmark/2026-12-02_replay_*_plant-true_distractor+wrong_key+wrong_passage_b18b24ba.md`. Dépense : 0,20 $.
+
+| Défaut planté | Éléments | `gpt-oss-120b` : rejetés (motif attendu) | `gpt-6-luna` : rejetés (motif attendu) |
+|---|---|---|---|
+| `wrong_key` : la clé désigne un distracteur | 50 | 50 (50) | 50 (50) |
+| `true_distractor` : une seconde option vraie hors de la clé | 48 | 48 (48) | 48 (48) |
+| `wrong_passage` : le passage cité est remplacé par son voisin | 50 | 12 (0) | 10 (4) |
+| Coût par vérification | | 0,00055 $ | 0,00077 $ |
+
+Lecture :
+- **Les erreurs de clé sont toutes attrapées par les deux vérifieurs**, soit 98 sur 98 chacun. C'est le défaut le plus grave : une mauvaise réponse présentée comme bonne. `gpt-oss-120b` le détecte aussi bien que `gpt-6-luna`. La réserve de l'étape 4 sur les clés est levée.
+- **Les rejets critiques « manqués » de l'étape 4 relevaient donc surtout du bruit de la référence.** `gpt-6-luna` rejoué contre lui-même en manquait déjà 6.
+- **Le passage voisin n'est presque jamais détecté**, par aucun des deux vérifieurs. Ce taux est une borne basse :
+  - le voisin (distance moyenne de 1,06 passage) chevauche le passage d'origine de 150 caractères ;
+  - les preuves récupérées dans tout le document contiennent souvent le passage d'origine.
+
+  En production, ce cas est en grande partie couvert avant le vérifieur : un extrait cité qui ne figure pas dans son passage est rejeté de façon déterministe (`citation_not_found`). La faiblesse commune aux deux vérifieurs porte sur un cas plus subtil, qu'aucune mesure ne couvre encore : un extrait présent dans le passage mais insuffisant pour justifier la réponse.
