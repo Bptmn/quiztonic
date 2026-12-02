@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-02 |
-| **Statut** | Étude. Les gains rapides QW1 à QW7 (§7.1) sont livrés (PRD 0.11, DESIGN 0.12). Les décisions D-C, D-D et D-E sont reportées dans le PRD 0.12 et DESIGN 0.13 ; D-B reste ouverte. Le reste de la P1 n'est pas implémenté. Les sections 1 et 2 décrivent l'état du commit de base. |
+| **Statut** | Étude. Les gains rapides QW1 à QW7 (§7.1) sont livrés (PRD 0.11, DESIGN 0.12). Les décisions D-B à D-E sont reportées dans le PRD (0.12 et 0.13) et DESIGN (0.13 et 0.14). Le reste de la P1 n'est pas implémenté. Les sections 1 et 2 décrivent l'état du commit de base. |
 | **Base** | branche `feat/mvp`, commit `6a20603`, PRD 0.10, DESIGN 0.11 |
 | **Mesures payantes** | environ 0,06 $ en tout (OpenRouter, fixtures synthétiques uniquement, aucun document personnel envoyé) |
 | **Version lisible** | [artifact privé](https://claude.ai/artifact/VaQHToX6nV1xiL2G7Nkvis) |
@@ -20,10 +20,10 @@
 **Décisions de Baptiste**
 
 - **D-A.** Erreur des PDF sans assez de texte : réutiliser `pdf_no_text_layer` avec la liste des pages, ou créer un nouveau code ? **Tranchée : réutilisation**, livrée avec les gains rapides (§7.1).
-- **D-B.** Garder D13 (vision page par page) plutôt que le moteur `mistral-ocr` d'OpenRouter ? Je recommande de garder D13 (§5.4). **Ouverte.**
+- **D-B.** Garder D13 (vision page par page) plutôt que le moteur `mistral-ocr` d'OpenRouter ? **Tranchée : garder D13** (PRD 0.13, DESIGN C-24) ; le moteur sert de témoin au benchmark OCR.
 - **D-C.** Ajouter DOCX et PPTX en P1, avec python-docx et python-pptx (MIT) plutôt que MarkItDown ? **Tranchée : oui** (PRD F-39, DESIGN §4.7 et C-23).
 - **D-D.** Écarter de la v1 YouTube, l'audio et la vidéo, les tableurs et les jobs asynchrones ? **Tranchée : oui** (PRD §4.1 et Q-14).
-- **D-E.** Valider les modifications proposées du PRD et de DESIGN (§8). **Tranchée : oui**, appliquées sauf celles qui dépendent de D-B (D13, C-24).
+- **D-E.** Valider les modifications proposées du PRD et de DESIGN (§8). **Tranchée : oui**, appliquées (D13 et C-24 après D-B).
 
 ---
 
@@ -445,7 +445,7 @@ Chaque adaptateur produit une liste `(localisation, texte, origine)`. La normali
 
 ## 8. Modifications proposées du PRD et de DESIGN
 
-**Appliquées le 2026-12-02** dans le PRD 0.11 et 0.12 et DESIGN 0.12 et 0.13, sauf la justification de D13 et la décision C-24, qui attendent D-B. Deux précisions à l'application : `FileSource` a été retenu plutôt qu'un type par format (DESIGN §4.1), et les plafonds d'archive renvoient 413 `payload_too_large`.
+**Appliquées le 2026-12-02** dans le PRD 0.11 à 0.13 et DESIGN 0.12 à 0.14 ; la justification de D13 et la décision C-24 ont suivi D-B. Deux précisions à l'application : `FileSource` a été retenu plutôt qu'un type par format (DESIGN §4.1), et les plafonds d'archive renvoient 413 `payload_too_large`.
 
 ### PRD (vers la v0.11)
 
