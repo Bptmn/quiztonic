@@ -312,7 +312,7 @@ def _eligibility(row: ConfigRow) -> str:
     return {True: "oui", False: "non", None: "non évalué"}[row.eligible]
 
 
-def _markdown_row(row: ConfigRow) -> list[str]:
+def _markdown_row(row: ConfigRow, *, is_reference: bool = False) -> list[str]:
     label = f"`{row.label}`"
     if row.status != "measured":
         status = row.status if row.reason is None else f"{row.status} ({row.reason})"
@@ -337,7 +337,7 @@ def _markdown_row(row: ConfigRow) -> list[str]:
         _fmt(row, "key_exact", judge=True),
         _fmt(row, "difficulty_matches", judge=True),
         _fmt(row, "distractors_plausible", judge=True),
-        _eligibility(row),
+        "référence" if is_reference else _eligibility(row),
     ]
 
 
@@ -378,7 +378,7 @@ def benchmark_to_markdown(report: BenchmarkReport) -> str:
             "Distracteurs",
             "Éligible",
         ],
-        [_markdown_row(r) for r in ordered],
+        [_markdown_row(r, is_reference=r is report.reference) for r in ordered],
     )
     lines += [
         "## Décision",

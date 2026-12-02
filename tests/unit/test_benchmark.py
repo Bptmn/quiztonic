@@ -307,6 +307,9 @@ def test_benchmark_markdown_lists_rows_by_cost() -> None:
     md = benchmark_to_markdown(report)
     assert md.index("`cheap`") < md.index("`dear`") < md.index("`skipped`")
     assert "non mesuré" in md
+    reference_line = next(line for line in md.splitlines() if line.startswith("| `ref`"))
+    assert reference_line.endswith("| référence |")
+    assert "non évalué" not in reference_line
     assert report.decision.reason in md
     assert "0.001" in md
     assert benchmark_stem(report) == "2026-12-02_generation_deadbeef"
@@ -317,3 +320,78 @@ def test_benchmark_json_is_sorted_and_newline_terminated() -> None:
     out = benchmark_to_json(_benchmark([_guarded(_row("a", 0.001))], None))
     assert out.endswith("}\n")
     assert out.index('"base_models"') < out.index('"decision"')
+
+
+@pytest.mark.parametrize(
+    ("winner_kwargs", "loser_kwargs"),
+    [
+        ({"key_exact": 0.99}, {"key_exact": 0.96}),
+        ({"faithfulness": 0.99}, {"faithfulness": 0.96}),
+        ({"difficulty": 0.90}, {"difficulty": 0.80}),
+        ({"distractors": 0.90}, {"distractors": 0.80}),
+        ({"p95": 20.0}, {"p95": 60.0}),
+    ],
+)
+def test_decide_tie_break_each_key_alone(
+    winner_kwargs: dict[str, float], loser_kwargs: dict[str, float]
+) -> None:
+    reference = _row("ref", 0.002)
+    # the loser is the cheaper row, so only the tie-break can make the other one win
+    rows = [
+        _guarded(_row("loser", 0.0009, low=0.0008, high=0.0011, **loser_kwargs), reference),
+        _guarded(_row("winner", 0.0010, low=0.0009, high=0.0012, **winner_kwargs), reference),
+    ]
+    assert decide(rows, reference).choice == "winner"
+    assert decide(rows[::-1], reference).choice == "winner"
+
+
+def test_decide_tie_break_order_is_quality_mean_then_difficulty_then_distractors_then_latency() -> (
+    None
+):
+    reference = _row("ref", 0.002)
+
+    def pair(strong: dict[str, float], weak: dict[str, float]) -> str | None:
+        rows = [
+            _guarded(_row("weak", 0.0009, low=0.0008, high=0.0011, **weak), reference),
+            _guarded(_row("strong", 0.0010, low=0.0009, high=0.0012, **strong), reference),
+        ]
+        return decide(rows, reference).choice
+
+    # higher faithfulness/key_exact mean beats every lower-priority key
+    assert (
+        pair(
+            {"faithfulness": 0.98, "key_exact": 0.98, "difficulty": 0.76, "distractors": 0.75},
+            {"faithfulness": 0.96, "key_exact": 0.96, "difficulty": 0.95, "distractors": 0.95},
+        )
+        == "strong"
+    )
+    # equal quality mean: difficulty beats distractors and latency
+    assert (
+        pair(
+            {"difficulty": 0.90, "distractors": 0.75, "p95": 80.0},
+            {"difficulty": 0.80, "distractors": 0.95, "p95": 10.0},
+        )
+        == "strong"
+    )
+    # equal quality and difficulty: distractors beat latency
+    assert pair({"distractors": 0.90, "p95": 80.0}, {"distractors": 0.80, "p95": 10.0}) == "strong"
+
+
+def test_decide_tie_group_is_anchored_on_the_cheapest_row() -> None:
+    reference = _row("ref", 0.002)
+    rows = [
+        _guarded(_row("a", 0.0008, low=0.0007, high=0.0010, faithfulness=0.96), reference),
+        _guarded(_row("b", 0.0011, low=0.0009, high=0.0013, faithfulness=0.97), reference),
+        # overlaps only b, not the cheapest row a
+        _guarded(_row("c", 0.0015, low=0.0012, high=0.0017, faithfulness=0.99), reference),
+    ]
+    assert decide(rows, reference).choice == "b"
+
+
+def test_decide_pricier_row_wins_the_group_over_cheaper_lower_quality() -> None:
+    reference = _row("ref", 0.002)
+    rows = [
+        _guarded(_row("cheap", 0.0008, low=0.0007, high=0.0011, faithfulness=0.96), reference),
+        _guarded(_row("pricey", 0.0010, low=0.0009, high=0.0012, faithfulness=0.99), reference),
+    ]
+    assert decide(rows, reference).choice == "pricey"
