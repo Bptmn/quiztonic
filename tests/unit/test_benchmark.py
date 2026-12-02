@@ -1,9 +1,25 @@
+from datetime import date
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from evals.benchmark import Candidate, apply_candidate, candidate_exclusion, load_candidates
+from evals.benchmark import (
+    BenchmarkReport,
+    Candidate,
+    ConfigRow,
+    Decision,
+    apply_candidate,
+    apply_guardrails,
+    benchmark_stem,
+    benchmark_to_json,
+    benchmark_to_markdown,
+    candidate_exclusion,
+    decide,
+    load_candidates,
+    summarize_config,
+)
+from evals.report import DocumentReport, MetricSpread, SuiteReport, build_report
 from quiztonic.config import Settings
 
 
@@ -77,3 +93,227 @@ def test_candidate_exclusion_honours_allow_same_family() -> None:
         allow_same_family=True,
     )
     assert candidate_exclusion(settings, "generation", Candidate(model="openai/z")) is None
+
+
+def _report(
+    cost_per_q: float,
+    delivery: float = 1.0,
+    p95: float = 30.0,
+    judge: dict[str, float] | None = None,
+    citations: float = 1.0,
+    total_cost: float = 0.1,
+) -> SuiteReport:
+    delivered = round(delivery * 10)
+    document = DocumentReport(
+        id="doc",
+        language="fr",
+        format="pdf",
+        requested=10,
+        delivered=delivered,
+        cost_by_task={"generation": cost_per_q * delivered},
+        latency_s=p95,
+        metrics={"citations_valid": citations},
+        judge=judge or {},
+        judged=delivered if judge else 0,
+    )
+    report = build_report(
+        suite="s",
+        day=date(2026, 12, 2),
+        config_hash="abc",
+        models={"generation": "a/x"},
+        prompt_versions={},
+        documents=[document],
+        judge_skipped=judge is None,
+    )
+    return report.model_copy(update={"total_cost_usd": total_cost})
+
+
+JUDGE_OK = {
+    "faithfulness": 0.97,
+    "key_exact": 0.97,
+    "distractors_plausible": 0.80,
+    "difficulty_matches": 0.80,
+    "self_contained": 0.90,
+}
+
+
+def _spread(mean: float, low: float | None = None, high: float | None = None) -> MetricSpread:
+    return MetricSpread(
+        mean=mean, min=mean if low is None else low, max=mean if high is None else high
+    )
+
+
+def _row(
+    label: str,
+    cost: float,
+    *,
+    low: float | None = None,
+    high: float | None = None,
+    judged: bool = True,
+    faithfulness: float = 0.97,
+    key_exact: float = 0.97,
+    difficulty: float = 0.80,
+    distractors: float = 0.80,
+    delivery: float = 1.0,
+    p95: float = 30.0,
+    citations: float = 1.0,
+    eligible: bool | None = None,
+) -> ConfigRow:
+    metrics = {
+        "cost_per_delivered_usd": _spread(cost, low, high),
+        "delivery_rate": _spread(delivery),
+        "latency_p95_s": _spread(p95),
+    }
+    if judged:
+        metrics |= {
+            "faithfulness": _spread(faithfulness),
+            "key_exact": _spread(key_exact),
+            "difficulty_matches": _spread(difficulty),
+            "distractors_plausible": _spread(distractors),
+        }
+    return ConfigRow(
+        label=label,
+        models={"generation": label},
+        reasoning={"generation": None},
+        status="measured",
+        runs=1,
+        metrics=metrics,
+        judged=judged,
+        citations_valid_min=citations,
+        eligible=eligible,
+    )
+
+
+def _guarded(row: ConfigRow, reference: ConfigRow | None = None) -> ConfigRow:
+    return apply_guardrails(row, reference)
+
+
+def test_summarize_config_aggregates_runs() -> None:
+    reports = [_report(0.0010), _report(0.0012), _report(0.0014)]
+    row = summarize_config("a/x", reports)
+    assert row.status == "measured"
+    assert row.metrics["cost_per_delivered_usd"].mean == pytest.approx(0.0012)
+    assert row.runs == 3
+    assert row.spent_usd == pytest.approx(0.3)
+    assert row.citations_valid_min == 1.0
+    assert row.judged is False
+    assert len(row.report_stems) == 3
+
+
+def test_guardrails_unmeasured_without_judge() -> None:
+    row = _guarded(_row("a", 0.001, judged=False))
+    by_name = {g.name: g for g in row.guardrails}
+    assert by_name["faithfulness"].passed is None
+    assert by_name["delivery_rate"].passed is True
+    assert row.eligible is None
+    assert _guarded(_row("a", 0.001, judged=False, delivery=0.90)).eligible is False
+
+
+def test_guardrails_distractors_relative_to_reference() -> None:
+    reference = _row("ref", 0.002, distractors=0.80)
+    assert _guarded(_row("a", 0.001, distractors=0.74), reference).eligible is True
+    assert _guarded(_row("a", 0.001, distractors=0.72), reference).eligible is False
+
+
+def test_guardrails_citations_must_all_be_valid() -> None:
+    reference = _row("ref", 0.002)
+    assert _guarded(_row("a", 0.001, citations=0.98), reference).eligible is False
+    assert _guarded(_row("a", 0.001), reference).eligible is True
+
+
+def test_decide_picks_cheapest_eligible() -> None:
+    reference = _row("ref", 0.002)
+    rows = [_guarded(_row(n, c), reference) for n, c in [("a", 0.0015), ("b", 0.0008)]]
+    decision = decide(rows, reference)
+    assert decision.choice == "b"
+    assert decision.provisional is False
+
+
+def test_decide_tie_breaks_on_quality_when_ranges_overlap() -> None:
+    reference = _row("ref", 0.002)
+    rows = [
+        _guarded(_row("cheap", 0.0008, low=0.0007, high=0.0011, faithfulness=0.96), reference),
+        _guarded(_row("good", 0.0010, low=0.0009, high=0.0012, faithfulness=0.99), reference),
+        _guarded(_row("far", 0.0013, low=0.0013, high=0.0014, faithfulness=1.0), reference),
+    ]
+    assert decide(rows, reference).choice == "good"
+
+
+def test_decide_keeps_reference_when_nothing_is_cheaper() -> None:
+    reference = _row("ref", 0.0010)
+    rows = [_guarded(_row("a", 0.0012), reference)]
+    decision = decide(rows, reference)
+    assert decision.choice == "ref"
+    assert decision.provisional is False
+
+
+def test_decide_is_provisional_without_judge() -> None:
+    reference = _row("ref", 0.002)
+    rows = [_guarded(_row("a", 0.0008, judged=False), reference)]
+    decision = decide(rows, reference)
+    assert decision.choice == "a"
+    assert decision.provisional is True
+
+
+def test_decide_without_eligible_row_keeps_reference() -> None:
+    reference = _row("ref", 0.002)
+    rows = [_guarded(_row("a", 0.0008, delivery=0.5), reference)]
+    assert decide(rows, reference).choice == "ref"
+    assert decide(rows, None).choice is None
+
+
+def test_row_without_cost_is_never_eligible() -> None:
+    row = _row("a", 0.001)
+    row.metrics.pop("cost_per_delivered_usd")
+    assert _guarded(row).eligible is False
+
+
+def test_decide_reports_cost_target() -> None:
+    reference = _row("ref", 0.002)
+    cheap = decide([_guarded(_row("a", 0.0009), reference)], reference)
+    dear = decide([_guarded(_row("a", 0.0015), reference)], reference)
+    assert cheap.meets_cost_target is True
+    assert dear.meets_cost_target is False
+
+
+def _benchmark(rows: list[ConfigRow], reference: ConfigRow | None) -> BenchmarkReport:
+    return BenchmarkReport(
+        date="2026-12-02",
+        suite="s",
+        task="generation",
+        candidates_file="c.toml",
+        candidates_sha256="deadbeef",
+        base_models={"generation": "ref"},
+        budget_usd=5.0,
+        spent_usd=1.0,
+        reference=reference,
+        rows=rows,
+        decision=decide(rows, reference),
+    )
+
+
+def test_benchmark_markdown_lists_rows_by_cost() -> None:
+    reference = _guarded(_row("ref", 0.002))
+    dear = _guarded(_row("dear", 0.0015), reference)
+    cheap = _guarded(_row("cheap", 0.0008), reference)
+    skipped = ConfigRow(
+        label="skipped",
+        models={"generation": "skipped"},
+        reasoning={"generation": None},
+        status="budget_skipped",
+        reason="budget épuisé",
+    )
+    report = _benchmark([dear, skipped, cheap], reference)
+    md = benchmark_to_markdown(report)
+    assert md.index("`cheap`") < md.index("`dear`") < md.index("`skipped`")
+    assert "non mesuré" in md
+    assert report.decision.reason in md
+    assert "0.001" in md
+    assert benchmark_stem(report) == "2026-12-02_generation_deadbeef"
+    assert isinstance(report.decision, Decision)
+
+
+def test_benchmark_json_is_sorted_and_newline_terminated() -> None:
+    out = benchmark_to_json(_benchmark([_guarded(_row("a", 0.001))], None))
+    assert out.endswith("}\n")
+    assert out.index('"base_models"') < out.index('"decision"')

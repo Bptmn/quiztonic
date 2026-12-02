@@ -1,11 +1,14 @@
 """Model benchmark: candidate lists and per-task configuration overrides."""
 
+import json
 import tomllib
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from evals.report import MetricSpread, SuiteReport, _pct, _table, report_stem, summarize_runs
 from quiztonic.config import ReasoningEffort, Settings, model_family
 
 BenchmarkTask = Literal["generation", "verification"]
@@ -63,3 +66,329 @@ def candidate_exclusion(
             "la règle de familles distinctes l'interdit"
         )
     return None
+
+
+COST_TARGET_USD = 0.001
+"""Target cost per delivered question, in USD (PRD 0.7)."""
+
+MIN_FAITHFULNESS = 0.95
+MIN_KEY_EXACT = 0.95
+MIN_DIFFICULTY_MATCHES = 0.75
+DISTRACTORS_MARGIN = 0.07
+MIN_DELIVERY_RATE = 0.95
+MAX_LATENCY_P95_S = 90.0
+
+RowStatus = Literal["measured", "catalog_rejected", "excluded", "budget_skipped", "failed"]
+
+
+class Guardrail(BaseModel):
+    """One pass/fail check; ``passed`` is ``None`` when the metric was not measured."""
+
+    name: str
+    value: float | None
+    threshold: float | None
+    passed: bool | None
+
+
+class ConfigRow(BaseModel):
+    """One benchmarked configuration (a candidate, or the reference) and its measurements."""
+
+    label: str
+    models: dict[str, str]
+    reasoning: dict[str, str | None]
+    status: RowStatus
+    reason: str | None = None
+    config_hash: str | None = None
+    runs: int = 0
+    report_stems: list[str] = []
+    metrics: dict[str, MetricSpread] = {}
+    judged: bool = False
+    citations_valid_min: float | None = None
+    spent_usd: float = 0.0
+    guardrails: list[Guardrail] = []
+    eligible: bool | None = None
+
+
+class Decision(BaseModel):
+    choice: str | None
+    provisional: bool
+    meets_cost_target: bool | None
+    reason: str
+
+
+class BenchmarkReport(BaseModel):
+    date: str
+    suite: str
+    task: str
+    candidates_file: str
+    candidates_sha256: str
+    base_models: dict[str, str]
+    budget_usd: float
+    spent_usd: float
+    reference: ConfigRow | None
+    rows: list[ConfigRow]
+    decision: Decision
+
+
+def summarize_config(label: str, reports: Sequence[SuiteReport]) -> ConfigRow:
+    """Aggregate the repeated runs of one configuration into a measured row."""
+    summary = summarize_runs(reports)
+    first = reports[0]
+    citations = [r.averages["citations_valid"] for r in reports if "citations_valid" in r.averages]
+    return ConfigRow(
+        label=label,
+        models=first.models,
+        reasoning=first.reasoning,
+        status="measured",
+        config_hash=first.config_hash,
+        runs=summary.runs,
+        report_stems=summary.report_stems if summary.runs > 1 else [report_stem(first)],
+        metrics=summary.metrics,
+        judged=any(not r.judge_skipped for r in reports),
+        citations_valid_min=min(citations) if citations else None,
+        spent_usd=sum(r.total_cost_usd for r in reports),
+    )
+
+
+def _check(name: str, value: float | None, threshold: float | None, *, at_least: bool) -> Guardrail:
+    if value is None or threshold is None:
+        return Guardrail(name=name, value=value, threshold=threshold, passed=None)
+    passed = value >= threshold if at_least else value <= threshold
+    return Guardrail(name=name, value=value, threshold=threshold, passed=passed)
+
+
+def _mean(row: ConfigRow, name: str) -> float | None:
+    spread = row.metrics.get(name)
+    return None if spread is None else spread.mean
+
+
+def apply_guardrails(row: ConfigRow, reference: ConfigRow | None) -> ConfigRow:
+    """Fill the guardrails and eligibility; ``reference`` is ``None`` for the reference itself."""
+    judge = row.judged
+    distractors_floor = None
+    if reference is not None and reference.judged:
+        reference_distractors = _mean(reference, "distractors_plausible")
+        if reference_distractors is not None:
+            distractors_floor = reference_distractors - DISTRACTORS_MARGIN
+
+    def judged_value(name: str) -> float | None:
+        return _mean(row, name) if judge else None
+
+    guardrails = [
+        _check("faithfulness", judged_value("faithfulness"), MIN_FAITHFULNESS, at_least=True),
+        _check("key_exact", judged_value("key_exact"), MIN_KEY_EXACT, at_least=True),
+        _check(
+            "difficulty_matches",
+            judged_value("difficulty_matches"),
+            MIN_DIFFICULTY_MATCHES,
+            at_least=True,
+        ),
+        _check(
+            "distractors_plausible",
+            judged_value("distractors_plausible"),
+            distractors_floor,
+            at_least=True,
+        ),
+        _check("delivery_rate", _mean(row, "delivery_rate"), MIN_DELIVERY_RATE, at_least=True),
+        _check("latency_p95_s", _mean(row, "latency_p95_s"), MAX_LATENCY_P95_S, at_least=False),
+        _check("citations_valid", row.citations_valid_min, 1.0, at_least=True),
+    ]
+    if "cost_per_delivered_usd" not in row.metrics:
+        guardrails.append(
+            Guardrail(name="cost_per_delivered_usd", value=None, threshold=None, passed=False)
+        )
+    results = [g.passed for g in guardrails]
+    eligible = False if False in results else None if None in results else True
+    return row.model_copy(update={"guardrails": guardrails, "eligible": eligible})
+
+
+def _cost_range(row: ConfigRow) -> MetricSpread:
+    return row.metrics["cost_per_delivered_usd"]
+
+
+def _quality_key(row: ConfigRow) -> tuple[float, float, float, float]:
+    faithfulness = _mean(row, "faithfulness") or 0.0
+    key_exact = _mean(row, "key_exact") or 0.0
+    return (
+        (faithfulness + key_exact) / 2,
+        _mean(row, "difficulty_matches") or 0.0,
+        _mean(row, "distractors_plausible") or 0.0,
+        -(_mean(row, "latency_p95_s") or 0.0),
+    )
+
+
+def _pick_best(pool: Sequence[ConfigRow]) -> ConfigRow:
+    """Cheapest row, then the best quality among the rows whose cost range overlaps its own."""
+    ranked = sorted(pool, key=lambda r: _cost_range(r).mean)
+    cheapest = _cost_range(ranked[0])
+    group = [
+        r
+        for r in ranked
+        if _cost_range(r).min <= cheapest.max and cheapest.min <= _cost_range(r).max
+    ]
+    return max(group, key=_quality_key)
+
+
+def _decision(
+    choice: ConfigRow, *, provisional: bool, reason: str, reference: ConfigRow | None
+) -> Decision:
+    cost = _mean(choice, "cost_per_delivered_usd")
+    return Decision(
+        choice=choice.label,
+        provisional=provisional,
+        meets_cost_target=None if cost is None else cost <= COST_TARGET_USD,
+        reason=reason,
+    )
+
+
+def decide(rows: Sequence[ConfigRow], reference: ConfigRow | None) -> Decision:
+    """Pick the cheapest configuration that passes every guardrail, else keep the reference."""
+    measured = [r for r in rows if r.status == "measured" and "cost_per_delivered_usd" in r.metrics]
+    pool = [r for r in measured if r.eligible is True]
+    provisional = False
+    if not pool:
+        pool = [r for r in measured if r.eligible is None]
+        provisional = True
+    if not pool:
+        reason = "Aucune configuration ne respecte tous les garde-fous."
+        if reference is None:
+            return Decision(choice=None, provisional=False, meets_cost_target=None, reason=reason)
+        return _decision(
+            reference,
+            provisional=False,
+            reason=f"{reason} La configuration actuelle `{reference.label}` est conservée.",
+            reference=reference,
+        )
+    best = _pick_best(pool)
+    best_cost = _cost_range(best).mean
+    reference_cost = _mean(reference, "cost_per_delivered_usd") if reference else None
+    note = " Décision provisoire : les critères du juge ne sont pas mesurés." if provisional else ""
+    if reference is not None and reference_cost is not None and best_cost >= reference_cost:
+        return _decision(
+            reference,
+            provisional=provisional,
+            reason=(
+                f"Aucune configuration éligible ne coûte moins que la référence "
+                f"(`{best.label}` : {best_cost:.4f} $ contre {reference_cost:.4f} $ par question)."
+                f" La configuration actuelle `{reference.label}` est conservée.{note}"
+            ),
+            reference=reference,
+        )
+    return _decision(
+        best,
+        provisional=provisional,
+        reason=(
+            f"`{best.label}` est la configuration éligible la moins chère "
+            f"({best_cost:.4f} $ par question livrée).{note}"
+        ),
+        reference=reference,
+    )
+
+
+def benchmark_stem(report: BenchmarkReport) -> str:
+    return f"{report.date}_{report.task}_{report.candidates_sha256}"
+
+
+def benchmark_to_json(report: BenchmarkReport) -> str:
+    return (
+        json.dumps(report.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)
+        + "\n"
+    )
+
+
+_NOT_MEASURED = "non mesuré"
+
+
+def _fmt(row: ConfigRow, name: str, *, judge: bool = False, pct: bool = True) -> str:
+    spread = row.metrics.get(name)
+    if spread is None or (judge and not row.judged):
+        return _NOT_MEASURED
+    return _pct(spread.mean) if pct else f"{spread.mean:.1f}"
+
+
+def _eligibility(row: ConfigRow) -> str:
+    if row.status != "measured":
+        return "non"
+    return {True: "oui", False: "non", None: "non évalué"}[row.eligible]
+
+
+def _markdown_row(row: ConfigRow) -> list[str]:
+    label = f"`{row.label}`"
+    if row.status != "measured":
+        status = row.status if row.reason is None else f"{row.status} ({row.reason})"
+        return [label, status, *[_NOT_MEASURED] * 9, _eligibility(row)]
+    cost = row.metrics.get("cost_per_delivered_usd")
+    cost_cell = (
+        _NOT_MEASURED if cost is None else f"{cost.mean:.5f} $ ({cost.min:.5f} - {cost.max:.5f})"
+    )
+    return [
+        label,
+        f"mesuré ({row.runs} passes)",
+        cost_cell,
+        _fmt(row, "delivery_rate"),
+        _fmt(row, "first_pass_rejection_rate"),
+        (
+            _NOT_MEASURED
+            if "attempts_per_delivered" not in row.metrics
+            else f"{row.metrics['attempts_per_delivered'].mean:.2f}"
+        ),
+        "-" if "latency_p95_s" not in row.metrics else f"{row.metrics['latency_p95_s'].mean:.1f} s",
+        _fmt(row, "faithfulness", judge=True),
+        _fmt(row, "key_exact", judge=True),
+        _fmt(row, "difficulty_matches", judge=True),
+        _fmt(row, "distractors_plausible", judge=True),
+        _eligibility(row),
+    ]
+
+
+def _sort_cost(row: ConfigRow) -> float:
+    spread = row.metrics.get("cost_per_delivered_usd") if row.status == "measured" else None
+    return float("inf") if spread is None else spread.mean
+
+
+def benchmark_to_markdown(report: BenchmarkReport) -> str:
+    decision = report.decision
+    lines = [
+        f"# Benchmark de modèles QuizTonic, tâche `{report.task}`, suite `{report.suite}`",
+        "",
+        f"- Date : {report.date}",
+        f"- Candidats : `{report.candidates_file}` (empreinte `{report.candidates_sha256}`)",
+        "- Modèles de base : "
+        + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.base_models.items())),
+        f"- Budget : {report.spent_usd:.4f} $ dépensés sur {report.budget_usd:.2f} $",
+        "",
+        "## Configurations (triées par coût moyen par question livrée)",
+        "",
+    ]
+    ordered = sorted(
+        [*([report.reference] if report.reference else []), *report.rows], key=_sort_cost
+    )
+    lines += _table(
+        [
+            "Configuration",
+            "Statut",
+            "Coût / question (moyenne, min - max)",
+            "Livraison",
+            "Rejet 1re passe",
+            "Tentatives / question",
+            "p95",
+            "Fidélité",
+            "Clé",
+            "Difficulté",
+            "Distracteurs",
+            "Éligible",
+        ],
+        [_markdown_row(r) for r in ordered],
+    )
+    lines += [
+        "## Décision",
+        "",
+        decision.reason,
+        "",
+        f"Choix : `{decision.choice}`" if decision.choice else "Choix : aucun",
+        "",
+    ]
+    if decision.meets_cost_target is not None:
+        verdict = "atteint" if decision.meets_cost_target else "non atteint"
+        lines += [f"Objectif de coût ({COST_TARGET_USD} $ par question livrée) : {verdict}.", ""]
+    return "\n".join(lines)
