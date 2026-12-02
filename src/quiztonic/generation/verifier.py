@@ -2,7 +2,10 @@
 
 from collections.abc import Sequence
 
+from langchain_core.messages import BaseMessage
+
 from quiztonic.domain.document import Document
+from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.domain.quiz import Citation
 from quiztonic.generation.checks import Failure, FailureCode, Outcome
 from quiztonic.generation.generator import format_passage, target_definition
@@ -41,6 +44,26 @@ async def gather_evidence(
     return [format_passage(document, p.id) for p in document.passages if p.id in found]
 
 
+def build_verification_messages(
+    document: Document,
+    candidate: CandidateQuestion,
+    cited_passage_ids: Sequence[str],
+    evidence: Sequence[str],
+    *,
+    difficulty: Difficulty,
+    question_type: QuestionType,
+) -> list[BaseMessage]:
+    """Render the verification prompt for a candidate and its evidence."""
+    return render(
+        "verification",
+        question=format_question(candidate),
+        cited_passages="\n\n".join(format_passage(document, pid) for pid in cited_passage_ids),
+        evidence="\n\n".join(evidence),
+        difficulty=difficulty,
+        difficulty_definition=target_definition(difficulty, question_type),
+    )
+
+
 async def verify_candidate(
     ctx: GenerationContext,
     candidate: CandidateQuestion,
@@ -54,13 +77,13 @@ async def verify_candidate(
     """
     cited_ids = list(dict.fromkeys(citation.passage_id for citation in citations))
     evidence = await gather_evidence(ctx.index, ctx.document, candidate.stem, candidate.options)
-    messages = render(
-        "verification",
-        question=format_question(candidate),
-        cited_passages="\n\n".join(format_passage(ctx.document, pid) for pid in cited_ids),
-        evidence="\n\n".join(evidence),
+    messages = build_verification_messages(
+        ctx.document,
+        candidate,
+        cited_ids,
+        evidence,
         difficulty=slot.difficulty,
-        difficulty_definition=target_definition(slot.difficulty, slot.type),
+        question_type=slot.type,
     )
     return await ctx.models.verification.ainvoke(
         messages,
