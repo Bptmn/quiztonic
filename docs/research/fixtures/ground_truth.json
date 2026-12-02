@@ -1,0 +1,113 @@
+{
+  "vector_text.pdf": [
+    [
+      "Un agent combine un modèle de langage et des outils. Le modèle",
+      "décide de l'action suivante, puis l'outil l'exécute, par exemple",
+      "un appel à search_docs(query)",
+      "Le résultat revient au modèle, qui choisit de continuer ou de répondre.",
+      "La boucle s'arrête quand le modèle produit une réponse finale ou quand",
+      "le nombre maximal d'étapes, fixé par max_steps",
+      "est atteint. Chaque étape est tracée pour pouvoir être rejouée."
+    ],
+    [
+      "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau",
+      "renferme l'ADN, organisé en chromosomes. Les mitochondries produisent",
+      "l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la",
+      "respiration cellulaire qui consomme du dioxygène et rejette du dioxyde",
+      "de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment",
+      "ensemble le système qui fabrique, modifie puis expédie les protéines.",
+      "La membrane plasmique, faite d'une double couche de lipides, contrôle",
+      "les échanges entre l'intérieur de la cellule et son environnement."
+    ]
+  ],
+  "scanned.pdf": [
+    [
+      "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau",
+      "renferme l'ADN, organisé en chromosomes. Les mitochondries produisent",
+      "l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la",
+      "respiration cellulaire qui consomme du dioxygène et rejette du dioxyde",
+      "de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment",
+      "ensemble le système qui fabrique, modifie puis expédie les protéines.",
+      "La membrane plasmique, faite d'une double couche de lipides, contrôle",
+      "les échanges entre l'intérieur de la cellule et son environnement."
+    ],
+    [
+      "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis",
+      "d'actionner des métiers à tisser loin des cours d'eau. Les usines se",
+      "sont alors installées près des mines de charbon et des villes, ce qui",
+      "a accéléré l'exode rural. Le chemin de fer, développé au XIXe siècle,",
+      "a réduit le coût du transport des marchandises et des voyageurs, et",
+      "il a contribué à unifier les marchés nationaux en quelques décennies."
+    ]
+  ],
+  "sandwich_bad_ocr.pdf": [
+    [
+      "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau",
+      "renferme l'ADN, organisé en chromosomes. Les mitochondries produisent",
+      "l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la",
+      "respiration cellulaire qui consomme du dioxygène et rejette du dioxyde",
+      "de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment",
+      "ensemble le système qui fabrique, modifie puis expédie les protéines.",
+      "La membrane plasmique, faite d'une double couche de lipides, contrôle",
+      "les échanges entre l'intérieur de la cellule et son environnement."
+    ]
+  ],
+  "no_tounicode.pdf": [
+    [
+      "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau",
+      "renferme l'ADN, organisé en chromosomes. Les mitochondries produisent",
+      "l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la",
+      "respiration cellulaire qui consomme du dioxygène et rejette du dioxyde",
+      "de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment",
+      "ensemble le système qui fabrique, modifie puis expédie les protéines.",
+      "La membrane plasmique, faite d'une double couche de lipides, contrôle",
+      "les échanges entre l'intérieur de la cellule et son environnement."
+    ],
+    [
+      "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis",
+      "d'actionner des métiers à tisser loin des cours d'eau. Les usines se",
+      "sont alors installées près des mines de charbon et des villes, ce qui",
+      "a accéléré l'exode rural. Le chemin de fer, développé au XIXe siècle,",
+      "a réduit le coût du transport des marchandises et des voyageurs, et",
+      "il a contribué à unifier les marchés nationaux en quelques décennies."
+    ]
+  ],
+  "two_columns.pdf": [
+    [
+      "Les volcans se forment là où",
+      "le magma remonte vers la surface.",
+      "Aux dorsales océaniques, les",
+      "plaques s'écartent et la lave",
+      "crée une nouvelle croûte.",
+      "Les séismes libèrent l'énergie",
+      "accumulée le long des failles.",
+      "Leur magnitude se mesure sur",
+      "une échelle logarithmique, si",
+      "bien qu'un degré vaut dix fois plus."
+    ]
+  ],
+  "figure_with_text.pdf": [
+    [
+      "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau",
+      "renferme l'ADN, organisé en chromosomes. Les mitochondries produisent",
+      "l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la",
+      "Glucose -> (glycolyse) -> Pyruvate -> (mitochondrie) -> Acétyl-CoA",
+      "Bilan de la glycolyse : 2 ATP et 2 NADH par glucose",
+      "Figure 1. Les premières étapes de la dégradation du glucose."
+    ]
+  ],
+  "slides.pdf": [
+    [
+      "Révolution industrielle"
+    ],
+    [
+      "Trois moteurs",
+      "- la vapeur",
+      "- le charbon",
+      "- le rail"
+    ],
+    [
+      "Conséquences sociales : exode rural, essor des villes ouvrières, travail des enfants."
+    ]
+  ]
+}
