@@ -254,7 +254,8 @@ async def test_replay_item_aggregates_the_verdict() -> None:
     model = ScriptedStructuredModel("m", script)
     ok = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=3)
     bad = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=4)
-    assert ok.model_copy(update={"evidence_ids": None, "option_verdicts": []}) == ReplayOutcome(
+    blank = {"evidence_ids": None, "option_verdicts": [], "latency_s": None}
+    assert ok.model_copy(update=blank) == ReplayOutcome(
         item_index=3,
         accepted=True,
         codes=[],
@@ -1330,3 +1331,46 @@ def test_replay_cli_passes_the_evidence_options(
     both = runner.invoke(cli_module.app, [*base, "--full-document", "--evidence-k", "5"])
     assert both.exit_code == 2
     assert runner.invoke(cli_module.app, [*base, "--evidence-k", "0"]).exit_code == 2
+
+
+async def test_replay_item_records_the_call_latency_even_on_a_timeout() -> None:
+    document, index = await _item_env()
+    ok = await replay_item(
+        ScriptedStructuredModel("m", _passing),
+        document,
+        index,
+        _item(),
+        timeout_s=5.0,
+        item_index=0,
+    )
+    late = await replay_item(
+        ScriptedStructuredModel("m", lambda *_: TimeoutError()),
+        document,
+        index,
+        _item(),
+        timeout_s=5.0,
+        item_index=1,
+    )
+    assert ok.latency_s is not None and ok.latency_s >= 0
+    assert late.error == "TimeoutError" and late.latency_s is not None
+
+
+def test_percentile_of_call_latencies() -> None:
+    from evals.replay import _percentile
+
+    assert _percentile([], 95) is None
+    assert _percentile([2.0], 95) == 2.0
+    assert _percentile([float(v) for v in range(1, 101)], 50) == pytest.approx(50.5)
+    assert _percentile([1.0, 2.0, 3.0, 100.0], 95) == pytest.approx(85.45)
+
+
+async def test_run_replay_reports_the_timeout_and_latency_percentiles(
+    tmp_path: Path, datasets: Path
+) -> None:
+    report = await _replay(tmp_path, datasets, _passing)
+    assert report.timeout_s == 5.0
+    assert report.latency_p50_s is not None and report.latency_p95_s is not None
+    assert all(o.latency_s is not None for o in report.outcomes)
+    [name] = {p.stem for p in (tmp_path / "out").glob("*.md")}
+    markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
+    assert "Latence de l'appel p50 / p95" in markdown and "délai par appel : 5 s" in markdown

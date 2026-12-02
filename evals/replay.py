@@ -6,6 +6,8 @@ import itertools
 import json
 import random
 import re
+import statistics
+import time
 from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import date
@@ -91,6 +93,7 @@ class ReplayOutcome(BaseModel):
     evidence_ids: list[str] | None = None
     # Per-option verdicts of a returned verification (empty when the call failed).
     option_verdicts: list[OptionRecord] = []
+    latency_s: float | None = None  # duration of the verification call, failed ones included
 
 
 def evidence_label(evidence_k: int | None) -> str:
@@ -213,6 +216,7 @@ async def replay_item(
         "reference_codes": item.reference_codes,
     }
     cited_ids = list(dict.fromkeys(c.passage_id for c in candidate.citations))
+    started: float | None = None
     try:
         if evidence_k is None:
             evidence = full_evidence(document)
@@ -229,6 +233,7 @@ async def replay_item(
             difficulty=item.difficulty,
             question_type=item.type,
         )
+        started = time.monotonic()
         verification = await model.ainvoke(
             messages,
             Verification,
@@ -236,7 +241,10 @@ async def replay_item(
             tags=["task:verification", "replay"],
         )
     except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
+        if started is not None:
+            identity["latency_s"] = time.monotonic() - started
         return ReplayOutcome(**identity, accepted=None, codes=[], error=type(exc).__name__)
+    identity["latency_s"] = time.monotonic() - started
     identity["option_verdicts"] = [
         OptionRecord(
             index=verdict.index,
@@ -331,6 +339,9 @@ class ReplayReport(BaseModel):
     # Evidence given to the verifier: ``top<k>`` passages per option, or ``full`` (document).
     evidence: str = DEFAULT_EVIDENCE
     input_tokens_per_call: float | None = None
+    timeout_s: float | None = None  # per verification call
+    latency_p50_s: float | None = None  # verification calls, failed ones included
+    latency_p95_s: float | None = None
     outcomes: list[ReplayOutcome]
     # Per planted kind: items judged, rejected for any reason, rejected with the expected code.
     defect_detection: dict[str, dict[str, int]] = {}
@@ -629,6 +640,7 @@ async def run_replay(
     renumbered = [outcomes[i].model_copy(update={"item_index": n}) for n, i in enumerate(launched)]
     breakdown = tracker.breakdown()
     usage = breakdown.by_task.get("verification")
+    latencies = [o.latency_s for o in outcomes.values() if o.latency_s is not None]
     reasoning = settings.reasoning.verification
     report = ReplayReport(
         date=(today or date.today()).isoformat(),
@@ -643,6 +655,9 @@ async def run_replay(
         output_tokens_per_call=usage.output_tokens / usage.calls if usage and usage.calls else None,
         input_tokens_per_call=usage.input_tokens / usage.calls if usage and usage.calls else None,
         evidence=evidence_label(evidence_k),
+        timeout_s=timeout_s,
+        latency_p50_s=_percentile(latencies, 50),
+        latency_p95_s=_percentile(latencies, 95),
         metrics=replay_metrics(launched_items, renumbered),
         outcomes=[outcomes[i] for i in launched],
         defect_detection={
@@ -663,6 +678,15 @@ async def run_replay(
     )
     write_replay_reports(report, out_dir, total=len(items))
     return report
+
+
+def _percentile(values: Sequence[float], q: int) -> float | None:
+    """The ``q``-th percentile (inclusive method), ``None`` without values."""
+    if not values:
+        return None
+    if len(values) == 1:
+        return values[0]
+    return statistics.quantiles(values, n=100, method="inclusive")[q - 1]
 
 
 def _check_cited_passages(items: Sequence[ReplayItem], documents: dict[str, Document]) -> None:
@@ -751,6 +775,13 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             if report.output_tokens_per_call is None
             else f"{report.output_tokens_per_call:.0f}"
         ),
+        "- Latence de l'appel p50 / p95 : "
+        + (
+            "n/d"
+            if report.latency_p50_s is None or report.latency_p95_s is None
+            else f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"
+        )
+        + ("" if report.timeout_s is None else f" (délai par appel : {report.timeout_s:.0f} s)"),
         f"- Plafond : {report.budget_usd:.4f} $ ("
         + ("atteint, rejeu interrompu" if report.stopped_by_budget else "non atteint")
         + ")",
