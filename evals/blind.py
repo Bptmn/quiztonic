@@ -259,18 +259,24 @@ def items_from_runs(reports: Sequence[tuple[str, SuiteReport]]) -> list[BlindIte
     ]
 
 
-def items_from_replay(report: ReplayReport, items: Sequence[ReplayItem]) -> list[BlindItem]:
-    """Replayed items whose only blocking verdict is an undetermined option."""
+def items_from_replay(
+    report: ReplayReport, items: Sequence[ReplayItem], all_planted: Sequence[str] = ()
+) -> list[BlindItem]:
+    """Replayed items whose only blocking verdict is an undetermined option.
+
+    Items planted with a kind in ``all_planted`` are taken whatever their verdict, to measure how
+    often the solver itself finds the planted defect.
+    """
     found = []
     for outcome in report.outcomes:
         if outcome.accepted is None or not outcome.option_verdicts:
             continue
-        if set(outcome.codes) & (VERIFIER_CODES - {"key_exact"}):
-            continue
         item = items[outcome.item_index]
         statuses = {v.index: v.status for v in outcome.option_verdicts}
         verdict = verdict_from_statuses(item.candidate.correct_indices, statuses)
-        if not needs_blind(verdict):
+        forced = item.defect is not None and item.defect in all_planted
+        others = set(outcome.codes) & (VERIFIER_CODES - {"key_exact"})
+        if not forced and (others or not needs_blind(verdict)):
             continue
         found.append(
             BlindItem(

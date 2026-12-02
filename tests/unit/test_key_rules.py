@@ -183,11 +183,13 @@ def test_simulation_truncates_histories_and_saves_replacements() -> None:
         "delivered": 4,
         "blind_calls": 0,
         "missing_blind": 0,
+        "relaxed_deliveries": 0,
     }
     lenient = simulate_document("lenient", "d", slots, {})
     assert lenient.first_pass_rejections == 2  # s-03 (true distractor) and s-05
     assert lenient.attempts == 1 + 1 + 2 + 2  # s-03 delivers at attempt 2, s-04 never runs
     assert lenient.delivered == 4
+    assert lenient.relaxed_deliveries == 2  # s-02 and s-03 deliver an undetermined option
 
 
 def test_blind_simulation_counts_calls_and_uses_the_verdicts() -> None:
@@ -235,7 +237,7 @@ def test_simulate_suite_measures_the_cost_per_attempt() -> None:
             replays=[],
         )
     )
-    assert "| (a) indéterminable accepté | 0 / 1 (0.0 %) | 1 | 1 | 0 | 0.00250 $ |" in markdown
+    assert "| (a) indéterminable accepté | 0 / 1 (0.0 %) | 1 | 1 | 1 | 0 | 0.00250 $ |" in markdown
 
 
 def _replay_item(key: list[int], defect: str | None, accepted: bool, stem: str) -> ReplayItem:

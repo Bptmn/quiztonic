@@ -517,6 +517,14 @@ def blind_solve_command(
         Path, typer.Option(help="Directory of the run reports replays refer to.")
     ] = Path("evals/results"),
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
+    all_planted: Annotated[
+        list[DefectKind] | None,
+        typer.Option(
+            "--all-planted",
+            help="Also solve every replayed item planted with this defect, whatever its verdict "
+            "(repeatable): measures the solver's own recall.",
+        ),
+    ] = None,
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Count the candidates to solve and spend nothing.")
     ] = False,
@@ -540,7 +548,7 @@ def blind_solve_command(
     from quiztonic.config import model_family
 
     configure_logging()
-    base = _eval_settings()
+    base = _offline_settings() if dry_run else _eval_settings()
     family = model_family(model)
     taken = {model_family(base.models.generation), model_family(base.models.verification)}
     if family in taken:
@@ -551,7 +559,7 @@ def blind_solve_command(
     grouped = group_runs(runs)
     items = [item for reports in grouped.values() for item in items_from_runs(reports)]
     for _, report, replayed in load_replays(replays, results_dir, base, DATASETS_DIR):
-        items += items_from_replay(report, replayed)
+        items += items_from_replay(report, replayed, [k.value for k in all_planted or []])
     items = unique_items(items)
     counts = Counter(f"{item.suite}/{item.origin}" for item in items)
     typer.echo(

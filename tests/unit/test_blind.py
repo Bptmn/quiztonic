@@ -274,3 +274,60 @@ def test_blind_cli_refuses_a_solver_of_the_generator_or_verifier_family(
         )
         assert result.exit_code != 0
         assert "family" in result.output
+
+
+def test_all_planted_takes_planted_items_whatever_their_verdict() -> None:
+    candidate = _candidate()
+    planted = ReplayItem(
+        source="r1",
+        document_id="d",
+        difficulty="easy",
+        type="single",
+        candidate=candidate,
+        reference_accepted=False,
+        reference_codes=["key_exact"],
+        defect="uncited_true_distractor",
+    )
+    caught = ReplayOutcome(
+        item_index=0,
+        accepted=False,
+        codes=["key_exact"],
+        error=None,
+        source="r1",
+        document_id="d",
+        stem=candidate.stem,
+        reference_codes=["key_exact"],
+        option_verdicts=[
+            OptionRecord(index=i, status=s, evidence_passage_ids=[])
+            for i, s in enumerate(["correct", "correct", "incorrect", "incorrect"])
+        ],
+    )
+    replay = ReplayReport.model_validate(
+        {
+            "date": "2026-12-03",
+            "suite": "mini",
+            "model": "m",
+            "reasoning": None,
+            "sources": ["r1"],
+            "budget_usd": 1.0,
+            "spent_usd": 0.0,
+            "stopped_by_budget": False,
+            "cost_per_verification_usd": None,
+            "output_tokens_per_call": None,
+            "metrics": ReplayMetrics(
+                items=1,
+                errors=0,
+                invalid_outputs=0,
+                agreement=None,
+                reference_rejected=1,
+                caught_by_code={},
+                missed_critical=0,
+                extra_rejections=0,
+                extra_by_code={},
+            ),
+            "outcomes": [caught],
+        }
+    )
+    assert items_from_replay(replay, [planted]) == []
+    [forced] = items_from_replay(replay, [planted], ["uncited_true_distractor"])
+    assert forced.origin == "uncited_true_distractor" and forced.undetermined == []

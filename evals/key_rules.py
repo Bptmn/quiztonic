@@ -160,6 +160,8 @@ class RuleRun(BaseModel):
     delivered: int = 0
     blind_calls: int = 0
     missing_blind: int = 0  # lenient_blind decisions taken as rejections for want of a verdict
+    # Deliveries whose accepted attempt the strict rule rejected: they carry an undetermined option.
+    relaxed_deliveries: int = 0
 
 
 def attempt_passes(
@@ -204,6 +206,7 @@ def _walk(
                 return number, True
             continue  # an unrecorded rejected attempt: it fails under every rule
         if attempt_passes(rule, row, document_id, blind, tally):
+            tally.relaxed_deliveries += 1
             return number, True
     return slot.attempts, False
 
@@ -511,6 +514,7 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
                     "Rejet au 1er passage",
                     "Tentatives",
                     "Livrées",
+                    "dont avec une option indéterminable",
                     "Appels du solveur",
                     "Coût / question livrée",
                 ],
@@ -520,6 +524,7 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
                         _ratio(run.first_pass_rejections, run.initial_slots),
                         str(run.attempts),
                         str(run.delivered),
+                        str(run.relaxed_deliveries),
                         str(run.blind_calls)
                         + (f" ({run.missing_blind} sans verdict)" if run.missing_blind else ""),
                         _cost(cost_per_delivered(suite, rule, report.blind_cost_per_call_usd)),
