@@ -29,9 +29,18 @@ def main() -> None:
 
 
 @app.command("hash-key")
-def hash_key() -> None:
+def hash_key(
+    plain: Annotated[
+        bool,
+        typer.Option("--plain", help="Print only the key, then its hash, one per line (scripts)."),
+    ] = False,
+) -> None:
     """Generate an API key and its SHA-256 hash."""
     key = generate_api_key()
+    if plain:
+        typer.echo(key)
+        typer.echo(hash_api_key(key))
+        return
     typer.echo(f"API key (give it to the client, shown only once): {key}")
     typer.echo(f"Hash: {hash_api_key(key)}")
     typer.echo("Store only the hash, in QUIZTONIC_API_KEY_HASHES (comma-separated); never the key.")

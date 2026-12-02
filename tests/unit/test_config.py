@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
 
@@ -175,3 +177,25 @@ def test_empty_reasoning_env_means_model_default(monkeypatch: pytest.MonkeyPatch
     assert s.reasoning.generation is None
     assert s.reasoning.verification is None
     assert s.reasoning.judge is None
+
+
+def test_environment_variable_beats_the_env_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # start_demo.sh relies on this: its ephemeral hash, set in the environment, must win over
+    # the hashes of `.env` (uv's --env-file never overrides an existing variable either).
+    env_file = tmp_path / ".env"
+    env_file.write_text(f"OPENROUTER_API_KEY=sk-or-test\nQUIZTONIC_API_KEY_HASHES={HASH_B}\n")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    assert Settings(_env_file=env_file).api_key_hashes == [HASH_A]
+
+
+def test_log_format_defaults_to_auto_and_reads_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    assert Settings(_env_file=None).log_format == "auto"
+    monkeypatch.setenv("QUIZTONIC_LOG_FORMAT", "console")
+    assert Settings(_env_file=None).log_format == "console"
+    monkeypatch.setenv("QUIZTONIC_LOG_FORMAT", "pretty")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

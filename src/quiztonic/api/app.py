@@ -30,7 +30,7 @@ def create_app(
     client is built and no network call is made, which is how the tests inject scripted models.
     """
     settings = settings or Settings()
-    configure_logging()
+    configure_logging(log_format=settings.log_format)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:

@@ -6,6 +6,8 @@ from typing import Annotated, Literal, Self
 from pydantic import AliasChoices, BaseModel, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+from quiztonic.observability.logging import LogFormat
+
 
 def model_family(model_id: str) -> str:
     """Return the provider prefix of a model id (the part before the first ``/``)."""
@@ -91,6 +93,7 @@ class Settings(BaseSettings):
     limits: Limits = Field(default_factory=Limits)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     demo_enabled: bool = True
+    log_format: LogFormat = "auto"
 
     @field_validator("api_key_hashes", "cors_origins", mode="before")
     @classmethod

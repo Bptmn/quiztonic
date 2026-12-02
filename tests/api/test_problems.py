@@ -197,3 +197,11 @@ def test_cli_hash_key_prints_key_and_matching_hash() -> None:
     key = next(w for w in result.output.split() if w.startswith("qt_"))
     digest = next(w for w in result.output.split() if len(w) == 64)
     assert hash_api_key(key) == digest
+
+
+def test_cli_hash_key_plain_prints_only_the_key_then_its_hash() -> None:
+    # Machine-readable form read by start_demo.sh: exactly two lines, nothing else.
+    result = CliRunner().invoke(cli_app, ["hash-key", "--plain"])
+    assert result.exit_code == 0
+    key, digest = result.output.splitlines()
+    assert key.startswith("qt_") and hash_api_key(key) == digest
