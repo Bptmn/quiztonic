@@ -80,7 +80,7 @@ def load_manifest(suite: str, datasets_dir: Path = DATASETS_DIR) -> list[Manifes
     return [ManifestEntry.model_validate(item) for item in raw]
 
 
-def _source(entry: ManifestEntry, suite_dir: Path) -> Source:
+def source_for(entry: ManifestEntry, suite_dir: Path) -> Source:
     path = suite_dir / entry.path
     if entry.format == "pdf":
         return PdfSource(data=path.read_bytes(), filename=path.name)
@@ -120,7 +120,7 @@ class CatalogCheckFailed(Exception):
 
 
 @contextmanager
-def _tracked(tracker: CostTracker) -> Iterator[None]:
+def tracked(tracker: CostTracker) -> Iterator[None]:
     """Make model calls inside the block report their cost to ``tracker``."""
     current = dict(var_child_runnable_config.get() or {})
     config = cast("RunnableConfig", {**current, "callbacks": [tracker]})
@@ -182,7 +182,7 @@ class _Evaluator:
         started = time.monotonic()
         slot_results: list[SlotResult] = []
         try:
-            source = _source(entry, self._suite_dir)
+            source = source_for(entry, self._suite_dir)
             document = ingest(source, self._settings.limits)
             result = await self._service.generate(
                 source,
@@ -244,7 +244,7 @@ class _Evaluator:
         tracker = CostTracker()
         verdicts: list[dict[str, bool]] = []
         errors = 0
-        with _tracked(tracker):
+        with tracked(tracker):
             index = await PassageIndex.build(
                 document, cast("Embeddings", self._embeddings.with_tracker(tracker))
             )

@@ -1,13 +1,14 @@
 import asyncio
 import sys
+from datetime import date
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 
 import typer
 from pydantic import ValidationError
 
 from quiztonic.api.auth import generate_api_key, hash_api_key
-from quiztonic.config import Settings
+from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.observability.logging import configure_logging
 
 app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
@@ -147,4 +148,81 @@ def benchmark_command(
     typer.echo(
         f"Decision: {decision.choice}, provisional={decision.provisional}, "
         f"meets_cost_target={decision.meets_cost_target}"
+    )
+
+
+@app.command("replay-verifier")
+def replay_verifier_command(
+    sources: Annotated[
+        list[Path],
+        typer.Option("--from", help="Report JSON of a recorded run (repeat for several)."),
+    ],
+    model: Annotated[str, typer.Option(help="Verifier model to replay the candidates with.")],
+    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap in USD.")],
+    reasoning: Annotated[
+        ReasoningEffort | None, typer.Option(help="Reasoning effort of the verifier.")
+    ] = None,
+    suite: Annotated[str, typer.Option(help="Evaluation suite of the recorded runs.")] = "mini",
+    out: Annotated[Path, typer.Option(help="Directory of the replay reports.")] = Path(
+        "evals/benchmark"
+    ),
+    concurrency: Annotated[int, typer.Option(min=1, help="Parallel verifications.")] = 10,
+) -> None:
+    """Replay recorded candidates through another verifier model (costs real money)."""
+    if budget_usd <= 0:
+        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    # The ``evals`` package lives at the repository root, outside the installed package.
+    sys.path.insert(0, str(Path.cwd()))
+    from evals.benchmark import Candidate, apply_candidate
+    from evals.replay import replay_stem, run_replay
+    from evals.runner import load_manifest
+
+    try:
+        load_manifest(suite)
+    except FileNotFoundError:
+        raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
+    missing = [path for path in sources if not path.is_file()]
+    if missing:
+        raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
+    configure_logging()
+    settings = apply_candidate(
+        _eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
+    )
+
+    async def _run() -> object:
+        from quiztonic.wiring import open_wiring
+
+        async with open_wiring(settings) as wiring:
+            check = await wiring.catalog.current()
+            if not check.ok:
+                typer.echo("Catalog check failed, replay aborted:", err=True)
+                for error in check.errors:
+                    typer.echo(f"  - {error}", err=True)
+                raise typer.Exit(code=1)
+            return await run_replay(
+                sources=sources,
+                suite=suite,
+                settings=settings,
+                model=wiring.models.verification,
+                embeddings=wiring.embeddings,
+                budget_usd=budget_usd,
+                concurrency=concurrency,
+                timeout_s=settings.generation.llm_timeout_s,
+                out_dir=out,
+            )
+
+    report = asyncio.run(_run())
+    from evals.replay import ReplayReport
+
+    report = cast("ReplayReport", report)
+    stem = replay_stem(
+        date.fromisoformat(report.date), report.model, report.reasoning, report.sources
+    )
+    metrics = report.metrics
+    cost = report.cost_per_verification_usd
+    typer.echo(f"Replay written: {out / f'{stem}.md'} (and the .json next to it)")
+    typer.echo(
+        f"Agreement {metrics.agreement:.1%}, errors {metrics.errors}, "
+        f"missed critical {metrics.missed_critical}, extra rejections {metrics.extra_rejections}, "
+        f"cost per verification {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )

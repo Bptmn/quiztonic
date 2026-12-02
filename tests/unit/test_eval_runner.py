@@ -14,7 +14,6 @@ from evals.runner import load_manifest, run_suite
 from quiztonic.config import Settings
 from quiztonic.llm.catalog import CatalogCheck
 from quiztonic.llm.port import StructuredModel
-from tests.graph.conftest import SECTIONS, markdown_course
 from tests.graph.test_graph import always_invalid_quote, always_pass
 from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
 from tests.support.service import CostedEmbeddings, CostedModel, build_service
@@ -25,27 +24,6 @@ TODAY = date(2026, 11, 27)
 @pytest.fixture
 def settings() -> Settings:
     return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
-
-
-@pytest.fixture
-def datasets(tmp_path: Path) -> Path:
-    """A one-document ``mini`` suite built from the fixture course."""
-    suite_dir = tmp_path / "datasets" / "mini"
-    suite_dir.mkdir(parents=True)
-    (suite_dir / "course.md").write_text(markdown_course(SECTIONS), encoding="utf-8")
-    manifest = [
-        {
-            "id": "course-fr",
-            "path": "course.md",
-            "format": "markdown",
-            "language": "fr",
-            "license": "CC0-1.0 (written for QuizTonic)",
-            "source_url": None,
-            "options": {"count": 2, "types": {"single": 0.5, "multiple": 0.5}},
-        }
-    ]
-    (suite_dir / "manifest.yaml").write_text(yaml.safe_dump(manifest), encoding="utf-8")
-    return tmp_path / "datasets"
 
 
 def _judge() -> StructuredModel:

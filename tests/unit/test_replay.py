@@ -312,3 +312,160 @@ def test_replay_metrics_counts_agreement_missed_and_extra() -> None:
 
 def test_replay_metrics_empty() -> None:
     assert replay_metrics([], []).agreement == 0.0
+
+
+# --- run_replay and the replay-verifier command ---------------------------------------------
+
+import json  # noqa: E402
+from datetime import date  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import pytest  # noqa: E402
+from typer.testing import CliRunner  # noqa: E402
+
+from evals.replay import ReplayReport, run_replay  # noqa: E402
+from evals.report import build_report  # noqa: E402
+from quiztonic.config import Settings  # noqa: E402
+from tests.support.service import CostedEmbeddings, CostedModel  # noqa: E402
+
+TODAY = date(2026, 12, 2)
+
+
+def _settings() -> Settings:
+    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
+
+
+def _question(n: int) -> dict[str, Any]:
+    question = _question_dict()
+    question["id"] = f"q-{n}"
+    question["type"] = "single"
+    question["correct_indices"] = [0]
+    question["citations"][0]["supports_options"] = [0]
+    question["stem"] = f"Stem {n} ?"
+    question["citations"][0]["passage_id"] = "p-0001"
+    return question
+
+
+def _source_file(tmp_path: Path, name: str, *, document_id: str = "course-fr", n: int = 3) -> Path:
+    document = DocumentReport(
+        id=document_id,
+        language="fr",
+        format="markdown",
+        requested=n,
+        questions=[_question(i) for i in range(n)],
+    )
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="h",
+        models={},
+        prompt_versions={},
+        documents=[document],
+    )
+    path = tmp_path / f"{name}.json"
+    path.write_text(report.model_dump_json(), encoding="utf-8")
+    return path
+
+
+def _passing(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> BaseModel:
+    return _verification()
+
+
+async def _replay(
+    tmp_path: Path, datasets: Path, script: Any, *, budget: float = 1.0, n: int = 3, **kwargs: Any
+) -> ReplayReport:
+    return await run_replay(
+        sources=kwargs.pop("sources", [_source_file(tmp_path, "run-a", n=n)]),
+        suite="mini",
+        settings=_settings(),
+        model=CostedModel("vendor/model", script, "verification"),
+        embeddings=CostedEmbeddings(),
+        budget_usd=budget,
+        concurrency=kwargs.pop("concurrency", 2),
+        timeout_s=5.0,
+        out_dir=tmp_path / "out",
+        today=TODAY,
+        datasets_dir=datasets,
+        **kwargs,
+    )
+
+
+async def test_run_replay_writes_reports_and_metrics(tmp_path: Path, datasets: Path) -> None:
+    report = await _replay(tmp_path, datasets, _passing)
+    assert report.metrics.items == 3 and report.metrics.errors == 0
+    assert report.metrics.agreement == 1.0
+    assert [o.item_index for o in report.outcomes] == [0, 1, 2]
+    assert not report.stopped_by_budget
+    assert report.model == "vendor/model" or report.model == _settings().models.verification
+    assert report.cost_per_verification_usd == pytest.approx(0.001)
+    assert report.output_tokens_per_call == pytest.approx(50)
+    assert report.spent_usd >= 0.003
+    stems = list((tmp_path / "out").glob("2026-12-02_replay_*"))
+    assert sorted(p.suffix for p in stems) == [".json", ".md"]
+    name = stems[0].stem
+    assert name.startswith("2026-12-02_replay_") and len(name.rsplit("_", 1)[1]) == 8
+    raw = (tmp_path / "out" / f"{name}.json").read_text(encoding="utf-8")
+    assert raw.endswith("\n") and json.loads(raw)["metrics"]["items"] == 3
+    markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
+    assert "run-a" in markdown and "accord" in markdown.lower()
+
+
+async def test_run_replay_keeps_going_after_a_model_error(tmp_path: Path, datasets: Path) -> None:
+    calls = iter(range(10))
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel | Exception:
+        return ModelOutputError("bad") if next(calls) == 1 else _verification()
+
+    report = await _replay(tmp_path, datasets, script, concurrency=1)
+    assert report.metrics.errors == 1 and len(report.outcomes) == 3
+    assert [o.accepted for o in report.outcomes] == [True, None, True]
+
+
+async def test_run_replay_stops_launching_at_the_budget(tmp_path: Path, datasets: Path) -> None:
+    report = await _replay(tmp_path, datasets, _passing, budget=0.0025, n=6, concurrency=1)
+    assert report.stopped_by_budget
+    assert 1 <= len(report.outcomes) < 6
+    assert report.metrics.items == len(report.outcomes)
+    assert report.spent_usd <= 0.0025 + 0.0011
+
+
+async def test_run_replay_rejects_unknown_document_before_spending(
+    tmp_path: Path, datasets: Path
+) -> None:
+    source = _source_file(tmp_path, "run-b", document_id="ghost")
+    model = CostedModel("vendor/model", _passing, "verification")
+    with pytest.raises(ValueError, match="ghost"):
+        await run_replay(
+            sources=[source],
+            suite="mini",
+            settings=_settings(),
+            model=model,
+            embeddings=CostedEmbeddings(),
+            budget_usd=1.0,
+            concurrency=1,
+            timeout_s=5.0,
+            out_dir=tmp_path / "out",
+            today=TODAY,
+            datasets_dir=datasets,
+        )
+    assert model.calls == []
+
+
+def test_replay_cli_requires_from_model_and_budget() -> None:
+    from quiztonic.cli import app
+
+    runner = CliRunner()
+    assert runner.invoke(app, ["replay-verifier"]).exit_code == 2
+    assert (
+        runner.invoke(app, ["replay-verifier", "--model", "m", "--budget-usd", "1"]).exit_code == 2
+    )
+    result = runner.invoke(app, ["replay-verifier", "--from", "x.json", "--model", "m"])
+    assert result.exit_code == 2
+    result = runner.invoke(
+        app, ["replay-verifier", "--from", "x.json", "--model", "m", "--budget-usd", "0"]
+    )
+    assert result.exit_code == 2
