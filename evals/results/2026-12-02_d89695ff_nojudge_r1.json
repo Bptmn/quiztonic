@@ -1,0 +1,2544 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "cost_per_delivered_usd": 0.0018661004687499998,
+    "cost_usd": 0.01675063325,
+    "coverage": 0.85625,
+    "delivery_rate": 1.0,
+    "first_pass_rejection_rate": 0.2875,
+    "latency_s": 72.1565
+  },
+  "config_hash": "d89695ff",
+  "date": "2026-12-02",
+  "documents": [
+    {
+      "attempts": 14,
+      "cost_by_task": {
+        "embeddings": 0.0001326,
+        "generation": 0.015679000000000002,
+        "verification": 0.006543254
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "text",
+      "id": "revolution-francaise",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 60.33,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0022354854,
+        "cost_usd": 0.022354854,
+        "coverage": 0.8,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.3,
+        "latency_s": 60.33
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 1264,
+              "char_start": 1165,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.",
+              "supports_options": [
+                0,
+                1
+              ]
+            },
+            {
+              "char_end": 4299,
+              "char_start": 4178,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Les 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 1949,
+              "char_start": 1822,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Louis XVI convoque les états généraux, une assemblée des représentants des trois ordres qui ne s'était plus réunie depuis 1614.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "La mauvaise récolte de 1788 fait monter le prix du pain, qui pèse lourdement sur les ouvriers urbains, et les Parisiennes qui marchent sur Versailles en octobre 1789 réclament du pain : les deux faits se combinent dans une même crise de subsistance. Les états généraux, convoqués pour résoudre la crise financière, n'avaient pas siégé depuis 1614. En revanche, les ouvriers consacraient plus de la moitié de leur salaire au pain, et les ministres se heurtaient à la résistance des privilégiés.",
+          "id": "q-01",
+          "options": [
+            "La hausse du prix du pain après la mauvaise récolte de 1788 a nourri une tension sociale qui se traduit, en octobre 1789, par la marche de Parisiennes sur Versailles pour réclamer du pain",
+            "Les ouvriers urbains consacraient en moyenne moins d'un quart de leur salaire à l'achat de pain",
+            "Les états généraux, convoqués en 1789 pour résoudre la crise financière, ne s'étaient plus réunis depuis 1614",
+            "Les ministres Turgot, Necker et Calonne réussirent sans difficulté à réformer la fiscalité grâce à l'appui des privilégiés"
+          ],
+          "stem": "Parmi les propositions suivantes, lesquelles décrivent correctement la crise qui précède la Révolution française et ses conséquences immédiates ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2529,
+              "char_start": 2411,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Le 17 juin 1789, les députés du tiers état se proclament Assemblée nationale, affirmant qu'ils représentent la nation.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1499,
+              "char_start": 1410,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Rousseau développe l'idée de souveraineté du peuple dans Du contrat social, paru en 1762.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "En se proclamant Assemblée nationale et en affirmant représenter la nation, le tiers état met en pratique l'idée de souveraineté du peuple, que Rousseau développe dans Du contrat social. Les autres options correspondent à d'autres idées des Lumières ou à la position des privilégiés, sans lien direct avec cette proclamation.",
+          "id": "q-02",
+          "options": [
+            "La séparation des pouvoirs, défendue par Montesquieu dans De l'esprit des lois",
+            "La souveraineté du peuple, développée par Rousseau dans Du contrat social",
+            "La critique de l'intolérance religieuse et de l'arbitraire, portée par Voltaire",
+            "Le vote par ordre, qui préserve le poids des privilégiés dans les états généraux"
+          ],
+          "stem": "Lorsque les députés du tiers état se proclament Assemblée nationale le 17 juin 1789 en affirmant représenter la nation, quelle idée des Lumières fonde le plus directement cette prétention ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2721,
+              "char_start": 2530,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Trois jours plus tard, le 20 juin, trouvant leur salle fermée, ils se réunissent dans la salle du Jeu de paume et jurent de ne pas se séparer avant d'avoir donné une constitution à la France.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Réunis au Jeu de paume, les députés jurent de ne pas se séparer tant qu'ils n'ont pas doté la France d'une constitution : c'est le serment du Jeu de paume. Les trois autres options contredisent cette décision ou la position du tiers état.",
+          "id": "q-03",
+          "options": [
+            "Se dissoudre dès que le roi l'exige, en laissant la décision à la couronne",
+            "Accepter le vote par ordre défendu par les privilégiés pour sortir de l'impasse",
+            "Ne pas se séparer avant d'avoir donné une constitution à la France",
+            "Se séparer provisoirement en attendant qu'une décision du roi rouvre leur salle"
+          ],
+          "stem": "Que décident les députés du tiers état lorsqu'ils se retrouvent dans la salle du Jeu de paume le 20 juin 1789, après avoir trouvé leur salle habituelle fermée ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3196,
+              "char_start": 3031,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 3030,
+              "char_start": 2898,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 3502,
+              "char_start": 3360,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Dans les campagnes, la peur de complots aristocratiques provoque à la fin de juillet un mouvement de panique collective appelé la Grande Peur.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1,
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "La Bastille est tombée le 14 juillet 1789, le roi a renvoyé Necker le 11 juillet, et la Grande Peur a éclaté à la fin de juillet dans les campagnes. La signature de la Déclaration des droits de l'homme n'est pas mentionnée dans les passages.",
+          "id": "q-04",
+          "options": [
+            "La prise de la Bastille le 14 juillet 1789",
+            "La Grande Peur, mouvement de panique dans les campagnes à la fin de juillet",
+            "Le renvoi de Necker par le roi, le 11 juillet",
+            "La signature de la Déclaration des droits de l'homme en août 1789"
+          ],
+          "stem": "Quels événements sont associés à la période révolutionnaire de juillet 1789 en France ? Plusieurs réponses sont possibles. (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4299,
+              "char_start": 4178,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Les 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "Le texte indique que des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles les 5 et 6 octobre 1789. Les autres groupes ne sont pas à l'origine de cette marche.",
+          "id": "q-05",
+          "options": [
+            "Des milliers de Parisiennes parties des marchés",
+            "Les députés de l'Assemblée constituante",
+            "Le roi et sa famille",
+            "Des nobles de la cour royale"
+          ],
+          "stem": "Qui a marché sur Versailles les 5 et 6 octobre 1789 pour réclamer du pain ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5055,
+              "char_start": 4930,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "le clergé se divise entre prêtres qui prêtent serment à la Constitution, dits jureurs, et prêtres réfractaires, qui refusent.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Le texte indique que le clergé se divise entre prêtres qui prêtent serment à la Constitution (jureurs) et prêtres réfractaires qui refusent. Les autres options contredisent le passage : le pape condamne la Constitution, les évêques sont élus par les citoyens, et la vente des biens de l'Église sert à garantir les assignats.",
+          "id": "q-06",
+          "options": [
+            "Elle a uni le clergé derrière le pape, qui l'avait approuvée.",
+            "Elle a scindé les ecclésiastiques en deux camps : ceux qui acceptent le serment et ceux qui le rejettent.",
+            "Elle a rétabli le droit du roi de nommer lui-même les évêques.",
+            "Elle a interdit la vente des biens ecclésiastiques mis à la disposition de la nation."
+          ],
+          "stem": "Quel effet la Constitution civile du clergé, votée en juillet 1790, a-t-elle eu sur les membres du clergé ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6609,
+              "char_start": 6404,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "le lendemain, la Convention nationale, élue au suffrage universel masculin, abolit la royauté. La République est proclamée, et le calendrier révolutionnaire prend pour point de départ le 22 septembre 1792.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "Le texte indique que la Convention nationale, élue au suffrage universel masculin, abolit la royauté le lendemain de la victoire de Valmy, puis la République est proclamée.",
+          "id": "q-07",
+          "options": [
+            "La Convention nationale, élue au suffrage universel masculin",
+            "L'Assemblée législative, élue par les seuls citoyens actifs",
+            "Les États généraux, réunis à Versailles",
+            "Le Directoire, installé après la Terreur"
+          ],
+          "stem": "Quelle assemblée abolit la royauté en France en septembre 1792 et proclame la République ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8037,
+              "char_start": 7873,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "La Terreur s'achève avec la chute de Robespierre. Le 9 thermidor an II, soit le 27 juillet 1794, des députés qui craignent d'être à leur tour visés le font arrêter.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La Terreur s'achève avec la chute de Robespierre : arrêté par des députés craignant d'être visés, il est guillotiné le lendemain avec ses proches, après le 9 thermidor an II (27 juillet 1794). Les autres options correspondent à des événements antérieurs de la période révolutionnaire.",
+          "id": "q-08",
+          "options": [
+            "L'exécution de Louis XVI place de la Révolution",
+            "L'arrestation puis l'exécution de Robespierre après le 9 thermidor an II",
+            "La création du Comité de salut public en avril 1793",
+            "Le vote de la loi du Maximum pour contrôler les prix"
+          ],
+          "stem": "Quel événement met fin à la Terreur en juillet 1794 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8705,
+              "char_start": 8619,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "Le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, met fin au Directoire.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 8817,
+              "char_start": 8706,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "Bonaparte renverse le régime avec l'aide de son frère Lucien et de l'abbé Sieyès, et il devient Premier consul.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Le 18 brumaire an VIII (9 novembre 1799), Bonaparte renverse le régime avec l'aide de Lucien et de l'abbé Sieyès, ce qui met fin au Directoire. La Constitution de 1795 avait au contraire établi ce régime, et les victoires en Italie comme la lutte contre les complots étaient des épisodes de son existence.",
+          "id": "q-09",
+          "options": [
+            "Le coup d'État du 18 brumaire an VIII, mené par Bonaparte avec l'appui de Sieyès et de son frère Lucien",
+            "L'adoption de la Constitution de l'an III, qui avait créé le Directoire en 1795",
+            "La victoire de Bonaparte en Italie lors des campagnes de 1796 et 1797",
+            "La répression des complots royalistes et jacobins menés contre le Directoire"
+          ],
+          "stem": "Quel événement mit fin au régime du Directoire en novembre 1799 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9173,
+              "char_start": 9101,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Elle a créé un système administratif uniforme fondé sur les départements",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 9253,
+              "char_start": 9178,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "elle a adopté le système métrique en 1795 pour unifier les poids et mesures",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La Révolution a créé un système administratif uniforme reposant sur les départements et a adopté le système métrique en 1795 pour unifier les poids et mesures. En revanche, Olympe de Gouges a défendu la cause des femmes sans obtenir le droit de vote, et l'esclavage, rétabli par Bonaparte en 1802, n'a été définitivement aboli qu'en 1848.",
+          "id": "q-10",
+          "options": [
+            "Un découpage administratif uniforme fondé sur les départements",
+            "L'adoption d'un système de mesures unifié dès 1795",
+            "L'octroi du droit de vote aux femmes dès 1791",
+            "Le rétablissement définitif de l'esclavage en 1802"
+          ],
+          "stem": "Parmi les changements durables attribués à la Révolution française, lesquels concernent l'organisation administrative ou la standardisation de la vie pratique ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        }
+      ],
+      "regenerations": 4,
+      "rejections": {
+        "difficulty_matches": 1,
+        "distractors_plausible": 1,
+        "key_exact": 4
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "le tiers état, qui regroupe plus de neuf Français sur dix, le troisième",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le tiers état représente plus de neuf Français sur dix, et il compte autant de députés que les deux autres ordres réunis. Dans un vote par tête, chaque député pèserait donc de manière à favoriser le tiers état face aux privilégiés, alors que le vote par ordre lui donnerait une seule voix sur trois.",
+                "options": [
+                  "Parce qu'il comptait autant de députés que les deux autres ordres réunis, ce qui lui assurait un poids décisif dans un vote où chaque député compte pour une voix",
+                  "Parce que le vote par tête permettait aux privilégiés de conserver leurs privilèges fiscaux sur le tiers état",
+                  "Parce qu'il voulait obtenir la suppression immédiate des privilèges fiscaux avant même la réunion des états généraux",
+                  "Parce que le vote par ordre aurait donné au tiers état la majorité des députés de l'assemblée"
+                ],
+                "stem": "Lors de l'ouverture des états généraux de 1789, pourquoi le tiers état réclamait-il le vote par tête plutôt que le vote par ordre ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is a direct restatement of a single sentence in passage p-0003; no synthesis or inference across multiple passages is required, so the question is not hard."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Pour trouver une solution à la crise financière, Louis XVI convoque les états généraux",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La dette creusée par la guerre d'indépendance américaine et l'échec des ministres successifs à réformer la fiscalité, face aux privilégiés, conduisent le roi à convoquer les états généraux pour trouver une solution à la crise financière. Les autres options correspondent à des événements ou objectifs attribués à la Révolution ou à d'autres causes dans les textes.",
+                "options": [
+                  "Pour sortir d'une crise financière aggravée par le coût de la guerre d'indépendance américaine et par la résistance des privilégiés aux réformes fiscales",
+                  "Pour abolir la société d'ordres et proclamer l'égalité devant la loi, objectifs que la Constituante a ensuite poursuivis",
+                  "Pour appliquer le système métrique et unifier les poids et mesures du royaume",
+                  "Pour réduire le prix du pain après la mauvaise récolte de 1788"
+                ],
+                "stem": "Pourquoi Louis XVI convoque-t-il les états généraux en 1789, compte tenu des difficultés financières accumulées sous son règne ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 2 (metric system) is unrelated to the historical context and not mentioned in any passage, making it an implausible distractor."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "il compte autant de députés que les deux autres ordres réunis",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le tiers état compte autant de députés que les deux autres ordres réunis : avec le vote par tête, il pourrait donc l'emporter sur les privilégiés, qui défendaient au contraire le vote par ordre.",
+                "options": [
+                  "Parce que leur nombre de représentants égale la somme de ceux du clergé et de la noblesse, ce qui leur garantirait la prépondérance",
+                  "Parce que ce mode de vote permettrait au roi de contrôler directement les débats",
+                  "Parce qu'ils souhaitaient conserver le vote par ordre, qui leur était plus favorable",
+                  "Parce qu'ils voulaient que le clergé et la noblesse soient seuls habilités à représenter la nation"
+                ],
+                "stem": "Pourquoi les députés du tiers état réclament-ils le vote par tête lors de l'ouverture des états généraux en mai 1789 ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1]"
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Le texte proclame que les hommes naissent et demeurent libres et égaux en droits, et il affirme les droits naturels à la liberté, à la propriété, à la sûreté et à la résistance à l'oppression.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La Déclaration des droits de l'homme et du citoyen, adoptée le 26 août 1789, proclame que les hommes naissent et demeurent libres et égaux en droits.",
+                "options": [
+                  "La Déclaration des droits de l'homme et du citoyen",
+                  "La Constitution de l'an III",
+                  "Le Code civil de 1804",
+                  "La Charte constitutionnelle de 1814"
+                ],
+                "stem": "Quel texte proclamé par l'Assemblée constituante le 26 août 1789 affirme que les hommes naissent et demeurent libres et égaux en droits ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 25.0,
+          "cost_usd": 0.0001326,
+          "input_tokens": 6630.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 14.0,
+          "cost_usd": 0.015679000000000002,
+          "input_tokens": 42040.0,
+          "output_tokens": 22950.0
+        },
+        "verification": {
+          "calls": 14.0,
+          "cost_usd": 0.006543254,
+          "input_tokens": 32591.0,
+          "output_tokens": 15257.0
+        }
+      }
+    },
+    {
+      "attempts": 11,
+      "cost_by_task": {
+        "embeddings": 8.823999999999998e-05,
+        "generation": 0.010053999999999999,
+        "verification": 0.003939496000000001
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 1,
+      "format": "markdown",
+      "id": "plate-tectonics",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 40.575,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0014081736,
+        "cost_usd": 0.014081736,
+        "coverage": 1.0,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.1,
+        "latency_s": 40.575
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 512,
+              "char_start": 360,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "identical fossils, such as those of the freshwater reptile Mesosaurus and the plant Glossopteris, were found on continents now separated by wide oceans.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 6691,
+              "char_start": 6604,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "Pangaea began to break apart roughly 200 million years ago, opening the Atlantic Ocean.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 8462,
+              "char_start": 8396,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "show, for example, that North America and Europe are moving apart.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Fossils of the same species on continents now separated by ocean suggest those continents were once joined, as in Pangaea. Pangaea began breaking apart about 200 million years ago, and GPS measurements show that continents such as North America and Europe are still moving apart, so the separation is ongoing.",
+          "id": "q-01",
+          "options": [
+            "The fossils prove the continents have stayed in their current positions since the reptile lived.",
+            "The shared fossils mark where the landmasses were once joined, and the continents are still drifting apart today.",
+            "The fossils show the continents were always separated by ocean, so they could never have been joined in the past.",
+            "The fossils were carried across the ocean by animals, so they say nothing about the continents' past positions."
+          ],
+          "stem": "Identical fossils of the freshwater reptile Mesosaurus are found on South America and Africa, which are now separated by a wide ocean. Which conclusion is best supported by combining this fossil evidence with the timing of Pangaea's breakup and modern GPS measurements of plate motion?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1549,
+              "char_start": 1458,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 8575,
+              "char_start": 8507,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "the age of the oceanic crust increases with distance from the ridges",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 8901,
+              "char_start": 8730,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 3738,
+              "char_start": 3597,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Symmetrical magnetic bands on either side of a ridge, combined with the fact that crust gets older with distance from ridges, imply that matching distances on both sides carry crust of matching age. Earthquake depth patterns trace the descending slab, and the sinking of a cold, dense slab is what pulls the plate behind it through slab pull. The fossil argument belongs to Wegener's continental drift, not seafloor spreading, and GPS shows the continents moving apart, not closing.",
+          "id": "q-02",
+          "options": [
+            "Crust at equal distances on opposite sides of a mid-ocean ridge should have the same age, so the magnetic banding should mirror itself across the ridge.",
+            "Earthquake depths along subduction zones help locate where a dense, cold slab is sinking, which is the place where slab pull acts on a plate.",
+            "Matching fossils such as Mesosaurus prove that seafloor spreading, rather than continental drift, carried the continents apart.",
+            "GPS records showing North America and Europe drawing closer together indicate that ridge push is currently closing the Atlantic Ocean."
+          ],
+          "stem": "Which conclusions follow from the passages about magnetic and age patterns at mid-ocean ridges and about how subduction zones relate to plate movement? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2768,
+              "char_start": 2609,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Beneath it lies the asthenosphere, a layer of the upper mantle that is hot and weak enough to flow very slowly over geological time, although it is not liquid.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 2553,
+              "char_start": 2417,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The lithosphere is the rigid outer shell made of the crust and the uppermost part of the mantle, and it is roughly 100 kilometres thick.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The asthenosphere is a layer of the upper mantle that is hot and weak enough to flow very slowly over geological time, though it is not liquid. The rigid outer shell described in another option is the lithosphere, and the liquid iron-nickel layer is the outer core.",
+          "id": "q-03",
+          "options": [
+            "A rigid shell of crust and uppermost mantle broken into plates",
+            "A hot, weak layer of the upper mantle that flows very slowly without being liquid",
+            "A liquid layer of iron and nickel surrounding the solid inner core",
+            "A thin layer of dense basalt forming the floor of the oceans"
+          ],
+          "stem": "Which description best fits the asthenosphere, the layer on which the tectonic plates move?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3960,
+              "char_start": 3896,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "Slab pull is generally considered the stronger of the two forces",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 3895,
+              "char_start": 3740,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The passages state that slab pull is generally considered the stronger of the two gravity-based forces, and that ridge push occurs because newly formed lithosphere at a mid-ocean ridge stands higher than older seafloor and slides downhill. The claim that mantle convection is now seen as dominant reverses the passage, which says convection was once favoured but gravity acting on the plates is now thought dominant. The 7 to 10 centimetres per year figure belongs to the Pacific plate, while the Atlantic widens by about 2.5 centimetres per year.",
+          "id": "q-04",
+          "options": [
+            "Slab pull is generally regarded as the stronger of the two gravity-based forces acting on plates.",
+            "Ridge push happens because new seafloor at mid-ocean ridges sits higher than older crust and slides downhill under its own weight.",
+            "Convection currents in the mantle are now considered the dominant force moving the plates.",
+            "The Atlantic Ocean widens at about 7 to 10 centimetres per year."
+          ],
+          "stem": "Which statements correctly describe the forces that move tectonic plates? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4342,
+              "char_start": 4244,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "At a divergent boundary the two plates move apart, magma rises to fill the gap, and new crust is created, as along the Mid-Atlantic Ridge.",
+          "id": "q-05",
+          "options": [
+            "Divergent boundary",
+            "Convergent boundary",
+            "Transform boundary",
+            "Subduction boundary"
+          ],
+          "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5273,
+              "char_start": 5124,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0008",
+              "quote": "When two continental plates collide, neither one subducts easily because both are light, so the crust is crumpled and uplifted into a mountain range.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "When two continental plates meet, neither subducts easily because both are light, so the crust is crumpled and uplifted into mountains, as with the Himalayas. The other options describe subduction trenches or transform-boundary behavior instead.",
+          "id": "q-06",
+          "options": [
+            "Both plates are too light for either to sink easily, so the crust crumples and is pushed upward",
+            "The denser plate always slides beneath the lighter one, creating a deep ocean trench",
+            "The plates slide horizontally past each other, locking and releasing stress as earthquakes",
+            "Crust is destroyed at the boundary, so material is pushed out as a chain of volcanoes"
+          ],
+          "stem": "At a plate boundary where two continental plates collide, why does the crust form a mountain range rather than one plate sliding under the other?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6182,
+              "char_start": 6011,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "The Pacific plate is the largest of all and lies almost entirely beneath the ocean, whereas the African plate contains both a large continent and a great deal of seafloor.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "The Pacific plate is the largest of all the plates and lies almost entirely beneath the ocean, whereas the African plate contains a large continent as well as seafloor.",
+          "id": "q-07",
+          "options": [
+            "The African plate",
+            "The North American plate",
+            "The Pacific plate",
+            "The Eurasian plate"
+          ],
+          "stem": "Which of the seven major lithospheric plates is the largest of all, lying almost entirely beneath the ocean?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7512,
+              "char_start": 7413,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "The largest earthquakes, called megathrust earthquakes, occur where one plate slides under another.",
+              "supports_options": [
+                2,
+                0
+              ]
+            },
+            {
+              "char_end": 9472,
+              "char_start": 9261,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0012",
+              "quote": "Understanding plate boundaries allows scientists to map earthquake hazards and to design buildings that can resist shaking, although it still does not make it possible to predict the exact time of an earthquake.",
+              "supports_options": [
+                2,
+                0,
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Subduction zones are where the largest megathrust earthquakes occur, and knowing plate boundaries lets scientists map earthquake hazards and design resistant buildings. However, plate tectonics does not allow the exact time of an earthquake to be predicted. The other options either claim exact prediction is possible, deny any link between boundaries and hazard, or wrongly attribute earthquakes to hotspots rather than boundaries.",
+          "id": "q-08",
+          "options": [
+            "Its largest earthquakes are likely to be megathrust events, so the boundary helps map hazard, but the exact date of the next quake can be forecast in advance.",
+            "Its earthquake risk is spread evenly across the region, so mapping the plate boundary offers no guidance for designing buildings.",
+            "Its largest earthquakes are likely to be megathrust events, so the boundary helps map hazard for building design, though the exact timing of a future quake cannot be predicted.",
+            "Its earthquakes are mostly small hotspot quakes, so the plate boundary location is irrelevant to hazard mapping."
+          ],
+          "stem": "A coastal city sits directly above a subduction zone, where one tectonic plate slides beneath another. Which conclusion about its earthquake risk is best supported by what is known about plate boundaries?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8075,
+              "char_start": 7878,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Hotspot volcanoes form above a stationary plume of hot material. As the Pacific plate moves over it, older volcanoes are carried away from the hotspot and new ones form over it, so the islands grow older with distance from the active hotspot. Subduction zones and a migrating plume are not the cause, and the oldest islands are not the active ones.",
+          "id": "q-09",
+          "options": [
+            "Hawaiian volcanoes form where one plate slides beneath another, so the chain follows a subduction zone",
+            "The hot plume migrates across the seafloor, leaving its older volcanoes behind as it moves",
+            "The moving tectonic plate carries earlier volcanoes off the stationary heat source, while new ones form over it",
+            "The active hotspot lies beneath the oldest islands, which is why they remain the most volcanically active"
+          ],
+          "stem": "Along the Hawaiian island chain, the islands get older the farther they are from the currently active volcanic area. What best explains this pattern?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8462,
+              "char_start": 8266,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Networks of Global Positioning System receivers record the position of stations on different plates with millimetre precision and show, for example, that North America and Europe are moving apart.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Networks of Global Positioning System receivers record the positions of stations on different plates with millimetre precision, which measures plate motion directly. The other methods named in the passage (crust ages, earthquake depth patterns, continental rock ages) are indirect lines of evidence.",
+          "id": "q-10",
+          "options": [
+            "Dating the oceanic crust, which becomes older with distance from the ridges",
+            "Tracing earthquake depths along subduction zones to follow the descending slab",
+            "A worldwide network of satellite-navigation receivers tracking station positions to millimetre accuracy",
+            "Measuring the age of continental rocks that are billions of years old"
+          ],
+          "stem": "Which present-day technique allows scientists to measure the movement of tectonic plates directly?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 1,
+      "rejections": {
+        "difficulty_matches": 1
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "As lava cools, iron-rich minerals lock in the direction of the Earth's magnetic field, and because the field reverses its polarity from time to time, the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "new oceanic crust forms at the ridges and then moves away on both sides",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "the age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "Symmetrical magnetic bands arise because iron-rich minerals in cooling lava lock in the reversing field direction. Since new crust forms at ridges and spreads outward, crust gets older with distance from ridges, and the oldest oceanic crust is about 180 million years old. Mantle convection is no longer considered the dominant force, and slab pull, not ridge push, is generally considered the stronger force.",
+                "options": [
+                  "Magnetic stripes on either side of a mid-ocean ridge form symmetrical bands because cooling lava records reversals of Earth's magnetic field.",
+                  "Mantle convection is now regarded as the main force moving plates, with rising hot material dragging the plates along.",
+                  "Because new oceanic crust forms at ridges and moves away on both sides, seafloor should get older with distance from ridges, and the oldest oceanic crust is about 180 million years old.",
+                  "Ridge push is the stronger driving force, and plates attached to large subducting slabs move fastest because of ridge push."
+                ],
+                "stem": "Which statements are supported by the passages about the evidence for seafloor spreading and the forces that move tectonic plates?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Each correct option restates a single sentence from a passage; no inference or synthesis across multiple passages is required, so the question does not meet the ‘hard’ difficulty definition."
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 22.0,
+          "cost_usd": 8.823999999999998e-05,
+          "input_tokens": 4412.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 11.0,
+          "cost_usd": 0.010053999999999999,
+          "input_tokens": 30705.0,
+          "output_tokens": 13967.0
+        },
+        "verification": {
+          "calls": 11.0,
+          "cost_usd": 0.003939496000000001,
+          "input_tokens": 20311.0,
+          "output_tokens": 11428.0
+        }
+      }
+    },
+    {
+      "attempts": 13,
+      "cost_by_task": {
+        "embeddings": 0.00012444000000000002,
+        "generation": 0.0115635,
+        "verification": 0.005318300000000001
+      },
+      "delivered": 8,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "pdf",
+      "id": "photosynthese",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 100.146,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0021257800000000003,
+        "cost_usd": 0.017006240000000002,
+        "coverage": 0.75,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.375,
+        "latency_s": 100.146
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 868,
+              "char_start": 742,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres êtres vivants.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Les animaux et les champignons sont hétérotrophes : ils ne fabriquent pas leur matière organique et dépendent de celle produite par d'autres êtres vivants, contrairement aux organismes autotrophes qui la synthétisent à partir de substances minérales.",
+          "id": "q-01",
+          "options": [
+            "Ils fabriquent leur propre matière organique à partir de substances minérales, comme les plantes vertes.",
+            "Ils captent la lumière pour fabriquer directement leurs sucres.",
+            "Ils ne savent pas fabriquer leur matière organique et doivent consommer celle d'autres êtres vivants.",
+            "Ils libèrent du dioxygène qui permet ensuite aux plantes de produire leurs sucres."
+          ],
+          "stem": "Qu'est-ce qui distingue le mode de nutrition des animaux et des champignons de celui des plantes vertes, selon la photosynthèse ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 868,
+              "char_start": 742,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres êtres vivants.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Les animaux sont hétérotrophes parce qu'ils ne produisent pas eux-mêmes leur matière organique : ils dépendent de celle fabriquée par d'autres êtres vivants. Fabriquer sa matière organique à partir de minéraux caractérise au contraire les organismes autotrophes, et la capture de la lumière et la fixation du dioxyde de carbone relèvent de la photosynthèse.",
+          "id": "q-02",
+          "options": [
+            "Parce qu'ils fabriquent leur propre matière organique à partir de substances minérales",
+            "Parce qu'ils se nourrissent de composés organiques synthétisés par d'autres organismes",
+            "Parce qu'ils captent directement l'énergie lumineuse pour produire du glucose",
+            "Parce qu'ils utilisent le dioxyde de carbone de l'air pour fabriquer des sucres"
+          ],
+          "stem": "Pourquoi les animaux sont-ils qualifiés d'hétérotrophes ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1445,
+              "char_start": 1333,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Leur surface est protégée par une cuticule cireuse et par l'épiderme, percé de petits orifices appelés stomates.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 1728,
+              "char_start": 1512,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau, c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "Les stomates sont les pores de l'épiderme des feuilles qui laissent entrer le dioxyde de carbone et sortir le dioxygène ; les autres options désignent d'autres structures de la feuille ou de la plante.",
+          "id": "q-03",
+          "options": [
+            "Les stomates",
+            "Les thylakoïdes",
+            "Le phloème",
+            "La cuticule cireuse"
+          ],
+          "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2494,
+              "char_start": 2343,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, et réfléchit la lumière verte, ce qui explique la couleur verte des plantes.",
+          "id": "q-04",
+          "options": [
+            "La lumière verte",
+            "La lumière bleue",
+            "La lumière rouge",
+            "La lumière jaune"
+          ],
+          "stem": "Quelle lumière la chlorophylle réfléchit-elle, ce qui donne aux plantes leur couleur ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4157,
+              "char_start": 3987,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "Le terme de phase sombre est un peu trompeur, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 7660,
+              "char_start": 7496,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 7771,
+              "char_start": 7661,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "Les mitochondries sont le siège de la respiration, alors que les chloroplastes sont celui de la photosynthèse.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Le cycle de Calvin, qui a lieu dans le stroma, a besoin de l'ATP et du NADPH produits par la phase claire ; sans lumière, il s'arrête. En revanche, la respiration, dont le siège est la mitochondrie, continue la nuit, la plante consommant alors des sucres et rejetant du dioxyde de carbone.",
+          "id": "q-05",
+          "options": [
+            "Le cycle de Calvin continue dans le stroma grâce aux réserves d'ATP accumulées pendant le jour, et la respiration cellulaire s'arrête.",
+            "Le cycle de Calvin s'arrête faute d'ATP et de NADPH fournis en continu par la phase claire, tandis que la respiration cellulaire se poursuit dans les mitochondries.",
+            "Le cycle de Calvin se poursuit dans les thylakoïdes en utilisant le dioxyde de carbone stocké, tandis que la respiration cesse.",
+            "La Rubisco fixe le dioxygène dans les mitochondries, ce qui maintient la production de sucres pendant la nuit."
+          ],
+          "stem": "Une plante verte passe une nuit entière dans l'obscurité complète. Que se passe-t-il alors dans ses cellules ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6862,
+              "char_start": 6683,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0008",
+              "quote": "dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Dans l'hémisphère nord, la quantité de dioxyde de carbone baisse légèrement en été, quand la végétation est la plus active, puis remonte en hiver. Elle n'est donc ni constante, ni au plus bas en hiver, ni en baisse durant cette saison.",
+          "id": "q-06",
+          "options": [
+            "Elle diminue, comme pendant l'été",
+            "Elle augmente de nouveau",
+            "Elle reste constante tout au long de l'année",
+            "Elle atteint son minimum annuel"
+          ],
+          "stem": "Comment évolue la quantité de dioxyde de carbone de l'atmosphère dans l'hémisphère nord pendant la saison hivernale ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9089,
+              "char_start": 8963,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0010",
+              "quote": "Après cinq ans, l'arbre avait gagné environ soixante-quatre kilogrammes alors que la terre n'avait presque pas perdu de masse.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Après cinq ans, le saule avait gagné environ soixante-quatre kilogrammes alors que la terre n'avait presque pas perdu de masse : la matière de l'arbre ne vient donc pas principalement de la terre.",
+          "id": "q-07",
+          "options": [
+            "L'arbre a gagné environ soixante-quatre kilogrammes, alors que la terre a presque perdu la même masse, ce qui prouve que la matière vient du sol",
+            "L'arbre a gagné environ soixante-quatre kilogrammes, alors que la terre a presque gardé sa masse, ce qui suggère que la matière de l'arbre provient d'autre chose que de la terre",
+            "L'arbre a perdu environ soixante-quatre kilogrammes, car la terre a absorbé la matière de la plante pendant la croissance",
+            "L'arbre et la terre ont chacun gagné environ soixante-quatre kilogrammes, ce qui montre que le pot participait à la nutrition de la plante"
+          ],
+          "stem": "Au XVIIe siècle, Jan Baptist van Helmont a planté un jeune saule dans un pot de terre pesée. Qu'a-t-il observé après cinq ans, et qu'en a-t-il conclu sur l'origine de la matière de l'arbre ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9089,
+              "char_start": 8963,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "Après cinq ans, l'arbre avait gagné environ soixante-quatre kilogrammes alors que la terre n'avait presque pas perdu de masse.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 9618,
+              "char_start": 9494,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "Au dix-neuvième siècle, on comprit que la plante absorbe le dioxyde de carbone et que l'amidon s'accumule dans ses feuilles.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1604,
+              "char_start": 1512,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "La masse gagnée ne provient pas principalement de la terre, qui n'a presque rien perdu. Au dix-neuvième siècle, on comprit que la plante absorbe le dioxyde de carbone de l'air, et les stomates des feuilles laissent entrer ce gaz, ce qui explique la majeure partie de la matière produite.",
+          "id": "q-08",
+          "options": [
+            "La plante a construit l'essentiel de sa masse à partir de l'eau absorbée par ses racines, comme van Helmont l'avait cru.",
+            "La plante a surtout fixé le dioxyde de carbone de l'air par ses feuilles, un échange gazeux que van Helmont ne pouvait pas identifier.",
+            "La plante a prélevé progressivement la matière de la terre du pot, ce qui explique la masse gagnée par l'arbre.",
+            "La lumière a été transformée directement en matière solide, sans aucun échange de gaz avec l'air ambiant."
+          ],
+          "stem": "Après cinq ans de croissance d'un saule planté dans un pot de terre pesée, l'arbre avait gagné environ soixante-quatre kilogrammes alors que la terre avait presque gardé sa masse. Quelle explication de cette masse gagnée est la plus conforme à ce que l'on comprit ensuite du fonctionnement des feuilles ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 4,
+      "rejections": {
+        "citation_not_found": 2,
+        "distractors_plausible": 1,
+        "key_exact": 2,
+        "timeout": 1
+      },
+      "replacements": 1,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Cette énergie sert à casser des molécules d'eau, un phénomène appelé photolyse de l'eau, qui libère du dioxygène.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Le dioxygène rejeté par les plantes provient donc de l'eau, et non du dioxyde de carbone, comme l'ont montré des expériences utilisant de l'eau marquée par un isotope de",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le dioxygène libéré par les plantes provient de la photolyse de l'eau, qui a lieu pendant la phase claire dans les thylakoïdes, et non du dioxyde de carbone.",
+                "options": [
+                  "De la photolyse de l'eau lors de la phase claire",
+                  "De la réduction du dioxyde de carbone dans le stroma",
+                  "De la dégradation de la chlorophylle dans les grana",
+                  "De la absorption de la lumière verte par les caroténoïdes"
+                ],
+                "stem": "Lors de la photosynthèse, d'où provient le dioxygène libéré par les plantes ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0003"
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Les plantes dites CAM, comme les cactus, ouvrent leurs stomates la nuit pour stocker le dioxyde de carbone et les referment le jour, afin d'économiser l'eau.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Les plantes CAM ouvrent leurs stomates la nuit pour emmagasiner du dioxyde de carbone, puis les referment le jour afin d'économiser l'eau. La concentration autour de la Rubisco est le mécanisme des plantes en C4, et la sécheresse conduit au contraire à fermer les stomates.",
+                "options": [
+                  "Pour concentrer le dioxyde de carbone autour de la Rubisco, comme le font les plantes en C4",
+                  "Pour stocker le dioxyde de carbone et limiter les pertes d'eau pendant la journée",
+                  "Pour éliminer le dioxygène accumulé pendant le jour",
+                  "Pour augmenter l'entrée de dioxyde de carbone pendant les périodes de sécheresse"
+                ],
+                "stem": "Pourquoi les plantes CAM, comme les cactus, ouvrent-elles leurs stomates pendant la nuit plutôt que le jour ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "À haute température, les enzymes se dénaturent et la photosynthèse chute.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "À température élevée, les enzymes impliquées dans la photosynthèse, comme la Rubisco, se dénaturent, ce qui fait chuter la photosynthèse. La température agit donc directement sur les enzymes, et non seulement sur l'eau du sol.",
+                "options": [
+                  "Elle augmente régulièrement, car les enzymes travaillent plus vite",
+                  "Elle chute, car les enzymes se dénaturent",
+                  "Elle reste stable, car la chaleur n'agit que sur l'eau du sol",
+                  "Elle devient plus efficace, car les enzymes gagnent en stabilité"
+                ],
+                "stem": "Qu'advient-il de la photosynthèse d'une plante de région tempérée lorsque la température devient très élevée, bien au-delà de son optimum ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0006"
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Pendant l'été de l'hémisphère nord, la végétation est la plus active ; sa photosynthèse prélève du dioxyde de carbone dans l'atmosphère, ce qui fait baisser légèrement sa quantité, avant qu'elle ne remonte en hiver.",
+                "options": [
+                  "Les océans absorbent davantage de chaleur pendant la saison estivale",
+                  "La végétation est la plus active pendant l'été et consomme davantage de carbone",
+                  "Les émissions industrielles chutent systématiquement pendant les mois chauds",
+                  "Les forêts tropicales cessent d'effectuer la photosynthèse durant l'été boréal"
+                ],
+                "stem": "Pourquoi la quantité de dioxyde de carbone de l'atmosphère diminue-t-elle légèrement chaque été dans l'hémisphère nord ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0, 2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "No option is shown to be definitively false by the passages; the non‑correct options are not contradicted, so they do not meet the requirement that distractors be disproved by evidence."
+                }
+              ]
+            }
+          ],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": "s-05",
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 20.0,
+          "cost_usd": 0.00012444000000000002,
+          "input_tokens": 6222.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 13.0,
+          "cost_usd": 0.0115635,
+          "input_tokens": 39460.0,
+          "output_tokens": 15235.0
+        },
+        "verification": {
+          "calls": 10.0,
+          "cost_usd": 0.005318300000000001,
+          "input_tokens": 23103.0,
+          "output_tokens": 9879.0
+        }
+      }
+    },
+    {
+      "attempts": 11,
+      "cost_by_task": {
+        "embeddings": 8.824000000000002e-05,
+        "generation": 0.009324200000000001,
+        "verification": 0.004147263
+      },
+      "delivered": 8,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "pdf",
+      "id": "how-vaccines-work",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 87.575,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0016949628750000001,
+        "cost_usd": 0.013559703000000001,
+        "coverage": 0.875,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.375,
+        "latency_s": 87.575
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 1096,
+              "char_start": 1018,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "cytotoxic T cells find and destroy the body's own cells once they are infected",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 1096,
+              "char_start": 972,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "helper T cells coordinate the response, while cytotoxic T cells find and destroy the body's own cells once they are infected",
+              "supports_options": [
+                0,
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Cytotoxic T cells are a type of lymphocyte that find the body's own cells once they are infected and destroy them. Coordinating the response is the role of helper T cells, antibodies are made by B cells, and physical barriers belong to the innate system.",
+          "id": "q-01",
+          "options": [
+            "Coordinating the overall immune response by directing other immune cells",
+            "Producing antibodies that bind to a specific part of a pathogen",
+            "Locating and destroying the body's own cells after they have become infected",
+            "Forming physical barriers such as the skin that stop microbes from entering"
+          ],
+          "stem": "Which job do cytotoxic T cells perform in the adaptive immune response?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1924,
+              "char_start": 1849,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "The secondary response, after a second exposure, is faster and much larger.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 1848,
+              "char_start": 1724,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "The passage states that the secondary response is faster and much larger than the primary response, and that antibody levels in the primary response peak after one or two weeks. The claim that memory cells need no boosters contradicts the statement that booster doses reinforce memory, and the Jenner claim misstates that he inoculated a boy with cowpox material.",
+          "id": "q-02",
+          "options": [
+            "The secondary response after a second exposure is faster and much larger than the primary response",
+            "The primary response to a first encounter with an antigen peaks in antibody levels after one or two weeks",
+            "Most memory cells survive long after infection, and the body needs no booster doses to keep protection",
+            "Edward Jenner inoculated a boy in 1796 with a smallpox sample to prove immunity"
+          ],
+          "stem": "Which of the following statements about the immune response to a vaccine or a repeated exposure to a pathogen are supported by the explanation of vaccination? (Select all that apply.) (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2754,
+              "char_start": 2562,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Smallpox was eventually eradicated through a global vaccination campaign: the World Health Organization declared it eliminated in 1980, and it remains the only human disease eradicated so far.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "The passage states that smallpox was eradicated through a global vaccination campaign, that the World Health Organization declared it eliminated in 1980, and that it remains the only human disease eradicated so far. Measles, rabies and yellow fever are mentioned only as diseases targeted by vaccines, not as eradicated.",
+          "id": "q-03",
+          "options": [
+            "Measles",
+            "Rabies",
+            "Smallpox",
+            "Yellow fever"
+          ],
+          "stem": "Which human disease is the only one that has been eradicated so far through a global vaccination campaign?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3981,
+              "char_start": 3826,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0004",
+              "quote": "Conjugate vaccines link a sugar from the surface of a bacterium to a protein, because sugars alone do not trigger a good memory response in young children.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1924,
+              "char_start": 1849,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "The secondary response, after a second exposure, is faster and much larger.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 2057,
+              "char_start": 1925,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+              "supports_options": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "char_end": 3730,
+              "char_start": 3636,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0004",
+              "quote": "contain only a piece of the pathogen, such as a protein or a sugar, and not the whole organism",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Conjugate vaccines pair a sugar with a protein because sugars alone do not trigger a good memory response in young children, and a booster strengthens the memory built by the first dose, since the secondary response is faster and larger. The other statements contradict the passages: memory is central to vaccination, boosters reinforce rather than replace memory, and conjugate vaccines contain only a piece of the pathogen, not a living organism.",
+          "id": "q-04",
+          "options": [
+            "The vaccine works without memory cells, so antibodies alone protect the child indefinitely and boosters are never needed",
+            "The first dose builds memory cells that respond faster and more strongly on later exposure, and the protein link helps young children form this memory, while the booster reinforces it",
+            "The second dose mainly introduces a different strain of the bacterium, so the child is protected against a new variety each time",
+            "Boosters are only needed for live vaccines, because conjugate vaccines contain a living bacterium that weakens over time"
+          ],
+          "stem": "A toddler receives a conjugate vaccine against Haemophilus influenzae type b, in which a bacterial surface sugar is linked to a protein, and later gets a booster dose. Which statement best explains the roles of the conjugate design and of the booster?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4533,
+              "char_start": 4428,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "They deliver a small piece of genetic instructions, wrapped in tiny lipid particles, to a person's cells.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 4692,
+              "char_start": 4534,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "The cells use these instructions to produce a single viral protein, for example the spike protein of the coronavirus, which the immune system then recognises.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 4817,
+              "char_start": 4693,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "The messenger RNA does not enter the cell nucleus, does not change the person's DNA, and is quickly broken down by the body.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "mRNA vaccines carry a small piece of genetic instructions, packaged in lipid particles, to the body's cells, which then make one viral protein that the immune system recognises. The messenger RNA does not enter the nucleus or change DNA, and the body breaks it down quickly. Permanent DNA changes and harmless-virus carriers describe other things, not mRNA vaccines.",
+          "id": "q-05",
+          "options": [
+            "They insert genes into the cell nucleus, permanently changing the person's DNA.",
+            "They deliver genetic instructions wrapped in tiny lipid particles so that cells can make a single viral protein.",
+            "The messenger RNA is quickly broken down by the body and does not alter the person's DNA.",
+            "They contain a harmless virus that carries the genetic instructions into the cells."
+          ],
+          "stem": "Which of the following statements correctly describe how mRNA vaccines work in the body? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6357,
+              "char_start": 6288,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "A simple rule says that the threshold is one minus one divided by R0.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "The simple rule sets the threshold at one minus one divided by R0. With R0 equal to 5, one divided by 5 is 0.2, so the threshold is 80 percent, the same method that gives 75 percent for a disease with an R0 of 4.",
+          "id": "q-06",
+          "options": [
+            "80 percent",
+            "20 percent",
+            "50 percent",
+            "95 percent"
+          ],
+          "stem": "A disease has a basic reproduction number (R0, the average number of people one infected person infects in a fully susceptible population) of 5. Using the simple rule for the herd immunity threshold, what share of the population must be immune to stop the infection from spreading easily?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6430,
+              "char_start": 6288,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "A simple rule says that the threshold is one minus one divided by R0. For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 8054,
+              "char_start": 7835,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0008",
+              "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "hard",
+          "explanation": "The threshold for herd immunity is one minus one divided by R0, which gives 75 percent for an R0 of 4. Because the pathogen mutates continuously, its vaccine must be updated each year to match the strains in circulation. The 95 percent figure belongs to measles, and the other options contradict these rules.",
+          "id": "q-07",
+          "options": [
+            "About 75 percent of a fully susceptible population must be immune to stop spread, and the vaccine must be reviewed and reformulated each year to match circulating strains.",
+            "About 95 percent of the population must be immune, and a single dose gives protection for decades.",
+            "About 25 percent of the population must be immune, and one lifelong dose is enough.",
+            "About 50 percent of the population must be immune, and the vaccine needs updating only after an outbreak has occurred."
+          ],
+          "stem": "A pathogen has a basic reproduction number (R0) of 4 and mutates continuously, as influenza does. Which statement correctly combines the herd immunity threshold for this disease with how its vaccine would need to be managed?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6744,
+              "char_start": 6666,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0007",
+              "quote": "Phase 1 trials involve a small number of volunteers and look mainly at safety.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "The earliest phase of clinical trials enrolls a small number of volunteers and looks mainly at safety. The other options describe the aims of later phases or of post-approval monitoring.",
+          "id": "q-08",
+          "options": [
+            "Measuring how well the vaccine prevents disease across a very large population",
+            "Finding the right dose by testing the immune response in hundreds of people",
+            "Checking the vaccine's safety in a small number of volunteers",
+            "Detecting very rare problems by analysing reports collected after the vaccine is licensed"
+          ],
+          "stem": "What is the main aim of the earliest stage of human testing for a new vaccine, the one that involves only a small number of volunteers?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 3,
+      "rejections": {
+        "distractors_plausible": 1,
+        "key_exact": 2,
+        "timeout": 1
+      },
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "He inoculated a boy named James Phipps with material from a cowpox sore, and later showed that the boy did not develop smallpox when exposed to it.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The passage states that the English physician Edward Jenner inoculated a boy named James Phipps with material from a cowpox sore, and later showed the boy did not develop smallpox when exposed to it.",
+                "options": [
+                  "Louis Pasteur",
+                  "Edward Jenner",
+                  "Robert Koch",
+                  "Joseph Lister"
+                ],
+                "stem": "Which British physician is credited with first using material from a cowpox sore to protect a boy against smallpox?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or with another vaccine, and they measure how well the vaccine prevents disease.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or another vaccine, and they measure how well the vaccine prevents disease. The other options describe different stages with different aims.",
+                "options": [
+                  "Phase 1, which uses a small group of volunteers to check safety",
+                  "Phase 2, which uses hundreds of people to test immune response and dose",
+                  "Phase 3, which compares the vaccine with a placebo or another vaccine across a large group",
+                  "Post-approval safety monitoring, which collects reports of adverse events"
+                ],
+                "stem": "In vaccine trials, which phase enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [0, 1, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "All four options are true statements; there are no incorrect options to serve as plausible distractors."
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 20.0,
+          "cost_usd": 8.824000000000002e-05,
+          "input_tokens": 4412.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 11.0,
+          "cost_usd": 0.009324200000000001,
+          "input_tokens": 31497.0,
+          "output_tokens": 12349.0
+        },
+        "verification": {
+          "calls": 10.0,
+          "cost_usd": 0.004147263,
+          "input_tokens": 20733.0,
+          "output_tokens": 10368.0
+        }
+      }
+    }
+  ],
+  "generation_cost_usd": 0.067002533,
+  "judge_averages": {},
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.0,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": true,
+  "latency_p50_s": 73.9525,
+  "latency_p95_s": 98.26035,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-oss-120b"
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reasoning": {
+    "generation": null,
+    "judge": null,
+    "verification": null
+  },
+  "suite": "mini",
+  "total_cost_usd": 0.067002533,
+  "totals": {
+    "attempts": 49,
+    "cost_by_task": {
+      "embeddings": 0.00043352,
+      "generation": 0.0466207,
+      "verification": 0.019948313000000002
+    },
+    "cost_per_delivered_usd": 0.0018611814722222222,
+    "delivered": 36,
+    "delivery_rate": 1.0,
+    "first_pass_by_difficulty": {
+      "easy": {
+        "rejected": 3,
+        "slots": 9
+      },
+      "hard": {
+        "rejected": 3,
+        "slots": 9
+      },
+      "medium": {
+        "rejected": 4,
+        "slots": 18
+      }
+    },
+    "first_pass_rejections": 10,
+    "regenerations": 12,
+    "rejections": {
+      "citation_not_found": 2,
+      "difficulty_matches": 2,
+      "distractors_plausible": 3,
+      "key_exact": 8,
+      "timeout": 2
+    },
+    "rejections_by_difficulty": {
+      "easy": {
+        "citation_not_found": 1,
+        "key_exact": 2
+      },
+      "hard": {
+        "difficulty_matches": 2,
+        "distractors_plausible": 1,
+        "key_exact": 2,
+        "timeout": 1
+      },
+      "medium": {
+        "citation_not_found": 1,
+        "distractors_plausible": 2,
+        "key_exact": 4,
+        "timeout": 1
+      }
+    },
+    "replacements": 1,
+    "requested": 36,
+    "tokens_by_task": {
+      "embeddings": {
+        "calls": 87.0,
+        "cost_usd": 0.00043352,
+        "input_tokens": 21676.0,
+        "output_tokens": 0.0
+      },
+      "generation": {
+        "calls": 49.0,
+        "cost_usd": 0.0466207,
+        "input_tokens": 143702.0,
+        "output_tokens": 64501.0
+      },
+      "verification": {
+        "calls": 45.0,
+        "cost_usd": 0.019948313000000002,
+        "input_tokens": 96738.0,
+        "output_tokens": 46932.0
+      }
+    }
+  }
+}
