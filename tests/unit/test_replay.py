@@ -40,7 +40,7 @@ from quiztonic.generation.verifier import build_verification_messages, gather_ev
 from quiztonic.ingestion.sources import TextSource, ingest
 from quiztonic.llm.port import ModelOutputError
 from quiztonic.retrieval.index import PassageIndex
-from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
+from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel, prompt_passages
 from tests.support.service import CostedEmbeddings, CostedModel
 
 TEXT = (
@@ -254,7 +254,8 @@ async def test_replay_item_aggregates_the_verdict() -> None:
     model = ScriptedStructuredModel("m", script)
     ok = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=3)
     bad = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=4)
-    assert ok == ReplayOutcome(
+    blank = {"evidence_ids": None, "option_verdicts": [], "latency_s": None}
+    assert ok.model_copy(update=blank) == ReplayOutcome(
         item_index=3,
         accepted=True,
         codes=[],
@@ -264,6 +265,13 @@ async def test_replay_item_aggregates_the_verdict() -> None:
         stem="Que contient le noyau ?",
         reference_codes=[],
     )
+    assert ok.evidence_ids == [p.id for p in document.passages]  # 3 passages, k=3 per option
+    assert [(v.index, v.status) for v in ok.option_verdicts] == [
+        (0, "correct"),
+        (1, "incorrect"),
+        (2, "incorrect"),
+        (3, "incorrect"),
+    ]
     assert bad.accepted is False and bad.codes == ["faithfulness"] and bad.item_index == 4
     assert list(seen_tags[0]) == ["task:verification", "replay"]
     assert model.calls[0][0] == "Verification"
@@ -1169,3 +1177,210 @@ async def test_run_replay_records_seed_and_per_kind_for_plant_runs_only(
     (tmp_path / "x").mkdir()
     plain = await _replay(tmp_path / "x", datasets, _passing)
     assert (plain.seed, plain.per_kind) == (None, None)
+
+
+# --- evidence modes: top-k and the whole document (RETRIEVAL.md) ----------------------------
+
+
+def _evidence_section(messages: Sequence[BaseMessage]) -> str:
+    return str(messages[-1].content).split("Evidence retrieved from the whole document")[1]
+
+
+async def test_replay_item_full_document_gives_every_passage_as_evidence() -> None:
+    document = _three_passage_document()
+    index = await PassageIndex.build(document, FakeEmbeddings())
+    captured: list[Sequence[BaseMessage]] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        captured.append(messages)
+        return _verification()
+
+    model = ScriptedStructuredModel("m", script)
+    full = await replay_item(
+        model, document, index, _item(), timeout_s=5.0, item_index=0, evidence_k=None
+    )
+    top1 = await replay_item(
+        model, document, index, _item(), timeout_s=5.0, item_index=1, evidence_k=1
+    )
+    full_ids = [pid for pid, _ in prompt_passages([captured[0][-1]])]
+    assert _evidence_section(captured[0]).count("<passage ") == 3
+    assert full_ids[-3:] == ["p-0001", "p-0002", "p-0003"]  # after the cited passage
+    assert full.evidence_ids is None and full.accepted is True
+    assert top1.evidence_ids is not None and 1 <= len(top1.evidence_ids) <= 3
+    assert _evidence_section(captured[1]).count("<passage ") == len(top1.evidence_ids)
+
+
+def test_full_evidence_matches_the_formatted_passages_in_document_order() -> None:
+    from evals.replay import full_evidence
+
+    document = _three_passage_document()
+    assert full_evidence(document) == [format_passage(document, p.id) for p in document.passages]
+
+
+async def test_replay_item_records_no_verdicts_when_the_call_fails() -> None:
+    document, index = await _item_env()
+    model = ScriptedStructuredModel("m", lambda *_: ModelOutputError("bad"))
+    outcome = await replay_item(model, document, index, _item(), timeout_s=5.0, item_index=0)
+    assert outcome.accepted is None and outcome.option_verdicts == []
+
+
+def test_replay_stem_marks_non_default_evidence_only() -> None:
+    from evals.replay import DEFAULT_EVIDENCE, evidence_label
+
+    day = date(2026, 12, 2)
+    base = replay_stem(day, "v/m", None, ["a"])
+    assert DEFAULT_EVIDENCE == evidence_label(3) == "top3"
+    assert replay_stem(day, "v/m", None, ["a"], evidence="top3") == base
+    full = replay_stem(day, "v/m", None, ["a"], ["wrong_key"], evidence="full")
+    assert full.startswith("2026-12-02_replay_v-m_full_plant-wrong_key_")
+    assert "_v-m_top5_" in replay_stem(day, "v/m", None, ["a"], evidence="top5")
+
+
+def test_old_replay_json_loads_with_the_default_evidence() -> None:
+    raw = json.loads(replay_to_json(_replay_report([], [])))
+    for key in ("evidence", "input_tokens_per_call"):
+        raw.pop(key)
+    report = ReplayReport.model_validate(raw)
+    assert report.evidence == "top3" and report.input_tokens_per_call is None
+    outcome = ReplayOutcome.model_validate(
+        {
+            "item_index": 0,
+            "accepted": True,
+            "codes": [],
+            "error": None,
+            "source": "r",
+            "document_id": "d",
+            "stem": "s",
+            "reference_codes": [],
+        }
+    )
+    assert outcome.evidence_ids is None and outcome.option_verdicts == []
+
+
+async def test_run_replay_full_document_records_the_mode_and_input_tokens(
+    tmp_path: Path, datasets: Path
+) -> None:
+    report = await _replay(tmp_path, datasets, _passing, evidence_k=None)
+    assert report.evidence == "full"
+    assert report.input_tokens_per_call == pytest.approx(100)
+    assert all(o.evidence_ids is None for o in report.outcomes)
+    [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
+    assert "_vendor-model_full_" in name
+    markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
+    assert "Preuves : document entier" in markdown
+    assert "Tokens d'entrée par appel : 100" in markdown
+
+
+async def test_run_replay_default_evidence_keeps_the_file_name(
+    tmp_path: Path, datasets: Path
+) -> None:
+    report = await _replay(tmp_path, datasets, _passing)
+    assert report.evidence == "top3"
+    [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
+    assert "_top3" not in name and "_full" not in name
+    markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
+    assert "Preuves : 3 passages par option" in markdown
+
+
+def test_replay_cli_passes_the_evidence_options(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+
+    import evals.replay as replay_module
+    import quiztonic.cli as cli_module
+    import quiztonic.wiring as wiring_module
+
+    class _Catalog:
+        async def current(self) -> Any:
+            return SimpleNamespace(ok=True, errors=[])
+
+    @asynccontextmanager
+    async def fake_wiring(settings: Settings) -> Any:
+        yield SimpleNamespace(
+            catalog=_Catalog(),
+            models=SimpleNamespace(verification=object()),
+            embeddings=object(),
+        )
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_replay(**kwargs: Any) -> ReplayReport:
+        captured.update(kwargs)
+        return _replay_report([], [])
+
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
+    monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
+    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
+    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
+    runner = CliRunner()
+    assert runner.invoke(cli_module.app, base).exit_code == 0
+    assert captured["evidence_k"] == 3
+    assert runner.invoke(cli_module.app, [*base, "--evidence-k", "5"]).exit_code == 0
+    assert captured["evidence_k"] == 5
+    result = runner.invoke(cli_module.app, [*base, "--full-document"])
+    assert result.exit_code == 0, result.output
+    assert captured["evidence_k"] is None
+    assert "evidence top3" in result.output  # the faked report keeps the default
+    both = runner.invoke(cli_module.app, [*base, "--full-document", "--evidence-k", "5"])
+    assert both.exit_code == 2
+    assert runner.invoke(cli_module.app, [*base, "--evidence-k", "0"]).exit_code == 2
+
+
+async def test_replay_item_records_the_call_latency_even_on_a_timeout() -> None:
+    document, index = await _item_env()
+    ok = await replay_item(
+        ScriptedStructuredModel("m", _passing),
+        document,
+        index,
+        _item(),
+        timeout_s=5.0,
+        item_index=0,
+    )
+    late = await replay_item(
+        ScriptedStructuredModel("m", lambda *_: TimeoutError()),
+        document,
+        index,
+        _item(),
+        timeout_s=5.0,
+        item_index=1,
+    )
+    assert ok.latency_s is not None and ok.latency_s >= 0
+    assert late.error == "TimeoutError" and late.latency_s is not None
+
+
+def test_percentile_of_call_latencies() -> None:
+    from evals.replay import _percentile
+
+    assert _percentile([], 95) is None
+    assert _percentile([2.0], 95) == 2.0
+    assert _percentile([float(v) for v in range(1, 101)], 50) == pytest.approx(50.5)
+    assert _percentile([1.0, 2.0, 3.0, 100.0], 95) == pytest.approx(85.45)
+
+
+async def test_run_replay_reports_the_timeout_and_latency_percentiles(
+    tmp_path: Path, datasets: Path
+) -> None:
+    report = await _replay(tmp_path, datasets, _passing)
+    assert report.timeout_s == 5.0
+    assert report.latency_p50_s is not None and report.latency_p95_s is not None
+    assert all(o.latency_s is not None for o in report.outcomes)
+    [name] = {p.stem for p in (tmp_path / "out").glob("*.md")}
+    markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
+    assert "Latence de l'appel p50 / p95" in markdown and "délai par appel : 5 s" in markdown
+
+
+def test_replay_stem_names_suites_other_than_mini() -> None:
+    day = date(2026, 12, 2)
+    mini = replay_stem(day, "v/m", None, ["2026-12-02_h_nojudge_r1"])
+    fiction = replay_stem(day, "v/m", None, ["2026-12-02_h_nojudge_r1"], suite="fiction")
+    assert mini.startswith("2026-12-02_replay_v-m_")
+    assert fiction.startswith("2026-12-02_replay_fiction_v-m_") and fiction != mini
+    default = replay_stem(day, "v/m", None, ["a"])
+    assert replay_stem(day, "v/m", None, ["a"], suite="mini") == default

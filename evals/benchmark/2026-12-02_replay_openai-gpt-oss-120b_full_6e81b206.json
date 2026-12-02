@@ -1,0 +1,2158 @@
+{
+  "budget_usd": 0.06,
+  "cost_per_verification_usd": 0.00073062,
+  "date": "2026-12-02",
+  "defect_detection": {},
+  "evidence": "full",
+  "input_tokens_per_call": 3497.8333333333335,
+  "latency_p50_s": 4.723504249937832,
+  "latency_p95_s": 7.530783583200536,
+  "metrics": {
+    "agreement": 0.875,
+    "caught_by_code": {
+      "difficulty_matches": {
+        "rejected": 4,
+        "total": 7
+      },
+      "distractors_plausible": {
+        "rejected": 1,
+        "total": 2
+      },
+      "faithfulness": {
+        "rejected": 0,
+        "total": 1
+      },
+      "key_exact": {
+        "rejected": 4,
+        "total": 6
+      }
+    },
+    "errors": 1,
+    "extra_by_code": {
+      "key_exact": 1
+    },
+    "extra_rejections": 1,
+    "invalid_outputs": 0,
+    "items": 49,
+    "missed_critical": 3,
+    "reference_rejected": 12
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 0,
+      "latency_s": 5.2476798329735175,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le tiers état réclamait-il un vote par tête lors de l'ouverture des états généraux de 1789, alors que les privilégiés défendaient le vote par ordre ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 1,
+      "latency_s": 7.530462333001196,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 2,
+      "latency_s": 5.3491317089647055,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "faithfulness"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle bataille, remportée contre les Prussiens le 20 septembre 1792, est une victoire de l'armée française ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 3,
+      "latency_s": 3.8069257920142263,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle mesure prise par la Convention a déclenché l'insurrection en Vendée au printemps 1793 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 4,
+      "latency_s": 4.816641625016928,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel événement a mis fin au régime du Directoire en novembre 1799 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 5,
+      "latency_s": 5.9674413750180975,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quels éléments, pris ensemble, permettent d'expliquer les tensions qui mènent à la crise de 1789 et aux événements de l'automne de la même année ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 6,
+      "latency_s": 7.530997750000097,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle combinaison de deux faits explique le mieux pourquoi le tiers état réclamait un vote par tête aux états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 7,
+      "latency_s": 5.99755858303979,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les députés du tiers état se réunissent-ils dans la salle du Jeu de paume le 20 juin 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 8,
+      "latency_s": 5.97645287506748,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet 1789, lesquelles correspondent aux faits rapportés ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 9,
+      "latency_s": 3.6824049999704584,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle assemblée a adopté la Déclaration des droits de l'homme et du citoyen le 26 août 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 10,
+      "latency_s": 4.04148716700729,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel principe la Constitution civile du clergé, votée en juillet 1790, établit-elle pour la désignation et le statut des ecclésiastiques ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 11,
+      "latency_s": 4.558682166971266,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel événement du 10 août 1792 a entraîné la suspension de la monarchie ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 12,
+      "latency_s": 4.9827558329561725,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle loi adoptée pendant la Terreur permettait d'arrêter toute personne jugée hostile à la Révolution ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 13,
+      "latency_s": 3.966875458951108,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Qui exerçait le pouvoir exécutif sous le régime établi par la Constitution de l'an III, en 1795 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 14,
+      "latency_s": 4.263810291071422,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les propositions suivantes, lesquelles correspondent à des transformations apportées par la Révolution française ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 15,
+      "latency_s": 4.400143083068542,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements about the evidence for seafloor spreading and the forces moving tectonic plates are supported by the passages?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 16,
+      "latency_s": 5.46204629202839,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements are supported by the passages about how the age of the seafloor and the forces driving plates can be inferred from the evidence?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 17,
+      "latency_s": 6.044413916999474,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why does the chain of Hawaiian islands become older the farther they are from the currently active volcanic site?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 18,
+      "latency_s": 180.03441416600253,
+      "option_verdicts": [],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which kind of earthquake is produced where one tectonic plate dives beneath another, and is among the most powerful earthquakes on Earth?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 19,
+      "latency_s": 4.831010832916945,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Iceland has many volcanoes and geysers. Which geological setting best explains this activity?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 20,
+      "latency_s": 3.3700183749897406,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which layer of the Earth is rigid, roughly 100 kilometres thick, and broken into large moving pieces known as tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 21,
+      "latency_s": 4.515947959036566,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which of the following describe forces that most researchers today consider responsible for moving tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 22,
+      "latency_s": 3.3450733330100775,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "At a divergent plate boundary, what happens as the two plates move apart?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 23,
+      "latency_s": 5.33301850000862,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What typically happens at a plate boundary where two landmasses made of light continental crust push into each other?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 24,
+      "latency_s": 3.881036250037141,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which of the seven major tectonic plates is the largest of all and lies almost entirely beneath the ocean?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 25,
+      "latency_s": 6.115445167059079,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "The oldest oceanic crust still found today is about 180 million years old, while Pangaea began to break apart roughly 200 million years ago. Which conclusion do these two facts, together with how subduction zones work, best support?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 26,
+      "latency_s": 5.320588666014373,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010",
+            "p-0012"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "A coastal city sits directly above a zone where one tectonic plate slides beneath another. Which conclusion about the city's earthquake risk is best supported by the passages?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 27,
+      "latency_s": 4.265359124983661,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why do the volcanic islands in a hotspot chain such as Hawaii become older the farther they lie from the currently active volcano?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 28,
+      "latency_s": 4.425901332986541,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which measurement method allows scientists today to observe the movement of tectonic plates directly, rather than inferring it indirectly?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 29,
+      "latency_s": 12.505460791988298,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow when the passages' facts about where new seafloor forms, how seafloor age varies, and what drives plates are combined?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 30,
+      "latency_s": 5.54550875001587,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le cycle de Calvin, dit phase sombre parce qu'il ne nécessite pas directement de lumière, s'arrête-t-il pendant la nuit ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 31,
+      "latency_s": 6.061092666001059,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans un climat chaud et sec, quel mécanisme permet au maïs de limiter les pertes liées à la photosynthèse ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 32,
+      "latency_s": 5.667978334007785,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi la combustion du charbon, du pétrole ou du gaz naturel contribue-t-elle au réchauffement climatique ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 33,
+      "latency_s": 4.723504249937832,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi ces êtres vivants, lequel dépend de la matière organique fabriquée par d'autres êtres vivants pour se nourrir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 34,
+      "latency_s": 4.417831500060856,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 35,
+      "latency_s": 4.472707458073273,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans la photosynthèse, où a lieu la phase claire (photochimique) et d'où provient le dioxygène rejeté par les plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 36,
+      "latency_s": 5.823658999986947,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Une plante est laissée toute la nuit dans l'obscurité. Quel processus se poursuit dans ses cellules, et lequel s'interrompt, et pourquoi ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 37,
+      "latency_s": 6.144382750033401,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lors d'une sécheresse, pourquoi une plante ralentit-elle sa photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 38,
+      "latency_s": 4.139278874965385,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Selon les mesures de l'atmosphère, quelle est l'évolution saisonnière du dioxyde de carbone dans l'hémisphère nord ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 39,
+      "latency_s": 3.1189043750055134,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Que se passe-t-il dans une plante la nuit, lorsque la lumière ne permet plus la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 40,
+      "latency_s": 3.9827992080245167,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Van Helmont a constaté que son saule avait gagné environ soixante-quatre kilogrammes sans que la terre perde presque de masse. Quelle est la source principale de cette masse, en tenant compte à la fois de l'absorption par la plante et du rôle des feuilles ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 41,
+      "latency_s": 4.4917218330083415,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Within the adaptive immune system, what is the role of cytotoxic T cells?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 42,
+      "latency_s": 3.806483916938305,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements about the immune response to an antigen are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 43,
+      "latency_s": 3.9206337090581656,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which human disease was declared eliminated by the World Health Organization in 1980 through a global vaccination campaign?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 44,
+      "latency_s": 4.573816290940158,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "A patient with a severely weakened immune system needs a vaccine against polio. Which type of vaccine is suitable for this patient, and why?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 45,
+      "latency_s": 5.178325833985582,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements correctly describe how mRNA vaccines work in a person's body?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 46,
+      "latency_s": 4.613886915962212,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "A disease has a basic reproduction number (R0) of 5, meaning one infected person infects on average 5 people in a fully susceptible population. Using the standard threshold rule for herd immunity, what share of the population must be immune to stop the infection from spreading easily?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 47,
+      "latency_s": 6.248009582981467,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "A hypothetical virus has a basic reproduction number (R0) of 4 and mutates continuously, as influenza does. What share of the population would need to be immune to stop its spread, and how would the vaccine need to be handled over time?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 48,
+      "latency_s": 4.3246591669740155,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In vaccine testing, which phase typically enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease, often by comparison with a placebo?"
+    }
+  ],
+  "output_tokens_per_call": 1145.875,
+  "per_kind": null,
+  "reasoning": null,
+  "seed": null,
+  "sources": [
+    "2026-12-02_4627ea8a_nojudge_r1"
+  ],
+  "spent_usd": 0.0352667,
+  "stopped_by_budget": false,
+  "suite": "mini",
+  "timeout_s": 180.0,
+  "wrong_passage_mean_distance": null
+}

@@ -1,0 +1,1505 @@
+{
+  "budget_usd": 0.04,
+  "cost_per_verification_usd": 0.0006221139393939395,
+  "date": "2026-12-02",
+  "defect_detection": {},
+  "evidence": "full",
+  "input_tokens_per_call": 2314.181818181818,
+  "latency_p50_s": 4.616454936971422,
+  "latency_p95_s": 7.697990836948156,
+  "metrics": {
+    "agreement": 0.8787878787878788,
+    "caught_by_code": {
+      "difficulty_matches": {
+        "rejected": 5,
+        "total": 6
+      },
+      "key_exact": {
+        "rejected": 7,
+        "total": 8
+      }
+    },
+    "errors": 1,
+    "extra_by_code": {
+      "key_exact": 1,
+      "self_contained": 1
+    },
+    "extra_rejections": 2,
+    "invalid_outputs": 0,
+    "items": 34,
+    "missed_critical": 1,
+    "reference_rejected": 14
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 0,
+      "latency_s": 4.744814999983646,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans quelles conditions de salinité la verrine peut-elle survivre ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 1,
+      "latency_s": 6.43669758294709,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel événement a provoqué la baisse de salinité des lagunes de Port-Hélice lors de la crise du sel de 1743 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 2,
+      "latency_s": 5.542776416987181,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi un brouillard épais recouvre-t-il presque chaque matin les îles de Kerstal pendant l'été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 3,
+      "latency_s": 9.689637582981959,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans l'archipel de Kerstal, où la verrine ne survit que dans une eau salée au-delà d'un certain seuil, quelles affirmations sur la salinité des lagunes et ses conséquences sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 4,
+      "latency_s": 6.625565666006878,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans l'archipel de Kerstal, la verrine ne survit que au-delà d'un seuil de salinité, et les eaux de la mer ont changé au fil du temps. Quelles affirmations combinant ces seuils, la digue de 1888 et l'usage actuel du verre de brume sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "self_contained"
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 5,
+      "latency_s": 4.530507500050589,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel est le statut de l'archipel de Kerstal, de ses habitants et des faits qui les concernent dans ce texte ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 6,
+      "latency_s": 4.350074624991976,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Avant le milieu du XVIIIe siècle, dans quelle partie de l'archipel de Kerstal les eaux très salées venues des hauts-fonds de Grise-Mer baignaient-elles surtout ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 7,
+      "latency_s": 5.072357499971986,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans l'archipel de Kerstal, quelles affirmations sont exactes au sujet du seuil de salinité de la verrine, des lagunes des îles du sud et des fours à verre de brume aujourd'hui ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 8,
+      "latency_s": 5.0001226250315085,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans une lagune où la salinité atteint 39 grammes par litre, quelle situation décrit correctement la verrine et la réglementation de la récolte ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 9,
+      "latency_s": 4.560352999949828,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "À quel moment de l'année les tiges de verrine sont-elles récoltées ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 10,
+      "latency_s": 5.155588540947065,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles affirmations sur les débuts de Port-Hélice, première capitale de l'archipel, sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 11,
+      "latency_s": 4.607743083033711,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles conséquences de la crise de 1743 sur les lagunes du sud de l'archipel de Kerstal peut-on déduire des faits donnés sur la verrine et sur les verriers ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 12,
+      "latency_s": 4.045243499916978,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle ville est devenue la capitale de l'archipel en 1752 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 13,
+      "latency_s": 4.289522166014649,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle était la raison principale de l'adoption de la Charte des marées en 1801 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 14,
+      "latency_s": 4.625166790909134,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "En quelle année le Conseil a-t-il classé les dernières lagunes à verrine d'Ilvèse en réserve protégée ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 15,
+      "latency_s": 180.02439741697162,
+      "option_verdicts": [],
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What advantage of the printed tide tables that the Guild began publishing from 1840 outweighed their lower precision compared with the fixed clock in the pilots' hall?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 16,
+      "latency_s": 6.067910625017248,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "The Guild's clock at Callan Ferry never worked well. Why would a float-based tide clock like the Brelwick one give unreliable readings in that harbour?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 17,
+      "latency_s": 4.811830000020564,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Mara Telloway's Halvren clock originally used a water pipe a quarter of an inch wide, and she later switched to one half that width. What was the main trade-off of the narrower pipe?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 18,
+      "latency_s": 4.080339249921963,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow from the design of the Halvren tide clock built by Mara Telloway?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 19,
+      "latency_s": 5.120416125049815,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow from how the Halvren tide clock's float, pipe and ratchet work, and from the conditions at the Callan Ferry harbour where a similar clock was installed?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 20,
+      "latency_s": 6.599775000009686,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Telloway replaced the copper parts with a tin and lead alloy because it resisted brackish water. What drawback did the alloy's softness create for the clock's design?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 21,
+      "latency_s": 4.692518332973123,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What was the main practical advantage of the printed tide tables the Guild began publishing in 1840 over the harbour clock?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 22,
+      "latency_s": 3.9774952080333605,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which two effects followed from the changes that Mara Telloway made to the float pipe and float chamber of the Halvren tide clock?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 23,
+      "latency_s": 3.939002375002019,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which part of the Halvren tide clock keeps short waves and wakes from making the recorded water level jump, so that the float follows the average river level instead?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 24,
+      "latency_s": 4.548251583008096,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "The Guild later ordered a tide clock of this design for Callan Ferry, a harbour where the water rises and falls for reasons other than the tide. Why would that clock be expected to give the least reliable reading of the tide there?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 25,
+      "latency_s": 3.8619562089443207,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In what year did the merchant ship Corran Belle run aground at the mouth of the river Halvren?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 26,
+      "latency_s": 4.141404499998316,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "The Halvren tide clock was installed in the pilots' hall in 1772 and kept running until 1859. Roughly how many years was it in service there?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 27,
+      "latency_s": 3.9677754160948098,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In the tide clock, the slow wheel is driven by the climbing wheel and has four times as many teeth. If the water rises by eight feet, through what part of a full turn does the slow wheel move?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 28,
+      "latency_s": 6.578146500047296,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which two conclusions follow when the gear ratio and float design of the Halvren tide clock are combined with its later history?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 29,
+      "latency_s": 3.7828896660357714,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why was the pipe connecting the float chamber to the river made narrow in this tide clock?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 30,
+      "latency_s": 4.471808083006181,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why did the first float chamber and pipe of the Brelwick tide clock need to be replaced with pewterine parts?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 31,
+      "latency_s": 3.6666686669923365,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which of the following statements about the pilots' clocks and their history are true?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 32,
+      "latency_s": 6.566022082930431,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow from how the Halvren tide clock's float, pipe and gears work, and from the conditions at Brelwick and Callan Ferry?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 33,
+      "latency_s": 4.604143167030998,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why did the harbour clock installed at Callan Ferry never work well?"
+    }
+  ],
+  "output_tokens_per_call": 1174.3030303030303,
+  "per_kind": null,
+  "reasoning": null,
+  "seed": null,
+  "sources": [
+    "2026-12-02_4627ea8a_nojudge_r1"
+  ],
+  "spent_usd": 0.0205783,
+  "stopped_by_budget": false,
+  "suite": "fiction",
+  "timeout_s": 180.0,
+  "wrong_passage_mean_distance": null
+}
