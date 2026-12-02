@@ -1,0 +1,108 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+QuizTonic is a FastAPI + LangGraph API that turns text, Markdown or PDF into verified multiple-choice quizzes. Each question cites the passage that justifies it, and a second model, from another family, re-checks the answers before delivery. `PRD.md` covers what and why, and `DESIGN.md` covers how. They are in French, like `README.md` and the reports in `evals/results/` and `docs/research/`. Code, comments, tests and commit messages are in English.
+
+## Commands
+
+Python 3.14 with uv.
+
+```bash
+make install     # uv sync
+make lint        # ruff check, ruff format --check, shellcheck start_demo.sh
+make format      # ruff fix and format
+make typecheck   # mypy --strict on src and evals
+make test        # pytest, offline (scripted models, fake embeddings, respx)
+make run         # uvicorn with reload; loads .env when present
+make demo        # start_demo.sh: ephemeral client key, opens /demo, readable logs (PORT=, ARGS=--no-open)
+```
+
+- **One test:** `uv run pytest tests/unit/test_pdf.py::test_name -q`.
+- **Intended OpenAPI contract change:** `UPDATE_SNAPSHOT=1 uv run pytest tests/api/test_openapi_contract.py`.
+- **Client key:** `uv run quiztonic hash-key` prints the key once, with its SHA-256. Only the hash goes in `QUIZTONIC_API_KEY_HASHES`.
+- **Container:** `docker compose up -d --build`. Compose reads `.env`.
+- **CI** (`.github/workflows/ci.yml`) runs these checks, gitleaks and `docker build`. It runs only on pull requests and on `main`, so run `make lint typecheck test` before any push to another branch.
+- **Free offline commands:**
+  - `make corpus` downloads the multi-format test corpus listed in `evals/datasets/corpus/`, checks the SHA-256 of each file and generates the synthetic files.
+  - `make corpus-check` runs that corpus through the current ingestion.
+
+### Paid commands (real OpenRouter credits)
+
+- **Evals:** `make eval` runs `quiztonic eval --suite mini`. Use `--suite fiction` for the other suite. Options: `--no-judge`, `--repeat N`, `--no-langsmith`.
+- **Other paid commands:** `quiztonic benchmark`, `quiztonic replay-verifier` (`--plant wrong_key|true_distractor|wrong_passage` measures planted defects) and `quiztonic answer-check`.
+- **Reports:** written to `evals/results/` and versioned.
+- **Before running any of them:** estimate the total cost of the whole task and state it. Ask Baptiste before the task as a whole goes above about 1 $.
+
+## Secrets, git and dependencies
+
+- **`.env` holds real keys.** Never read, print, copy or edit it. Commands that need it load it themselves: `make run`, `make eval`, `uv run --env-file .env …`.
+- **Several Claude sessions can share this checkout.**
+  - Stage files one by one, never with `git add -A` or `git add .`.
+  - Leave alone the files another session is changing.
+- **Commits:** the author email is `184835227+Bptmn@users.noreply.github.com`. Messages follow `type(scope): summary` (see `git log`).
+- **Pushing:** never push to `main` or `master`, and never force-push. `main` changes only through a pull request.
+- **Dependencies:** ask before adding one. Permissive licenses only, no GPL or AGPL.
+  - LangGraph 1.x and langchain-openrouter change quickly: check their current docs before using an API.
+- **Eval and test documents:** CC0, CC-BY or public domain only, with the license recorded in the suite manifest. Never the user's personal documents.
+
+## Architecture
+
+**Request flow** (DESIGN §3): `api/routes.py` → `QuizService.generate` (`service.py`) → ingestion → passage index → LangGraph graph → assembled quiz with a `GenerationReport` (cost, coverage, warnings).
+
+**Layering** (DESIGN §2)
+- `domain` depends on nothing. `ingestion`, `retrieval` and `llm` depend on `domain`, and `generation` on those three.
+- `service` orchestrates.
+- `api` and `cli` use only `service` and `domain`.
+- The API DTOs (`api/schemas.py`) are separate from the domain models.
+
+**Wiring:** `wiring.py` builds the real dependencies once (httpx clients, model catalog, models per task, embeddings). The API lifespan and the eval CLI share them. `create_app(settings=None, *, service=None, catalog=None)` takes fakes in tests.
+
+**Ingestion:** `ingestion/sources.py` → `normalize.py` (NFKC) → `segment.py` → `language.py` (FR/EN).
+- Markdown headings delimit sections.
+- Passages are 1,200 characters with 150 of overlap, and never cross a section boundary.
+- Offsets are absolute in `Document.text`, and citations resolve against them.
+- PDFs are read page by page with pypdfium2 (`pdf.py`). A page without usable text is skipped with a reason, and the report names it.
+
+**Index:** `retrieval/index.py` `PassageIndex` is a numpy matrix with cosine similarity, built per request and never persisted. It has three uses:
+- related passages for hard questions;
+- evidence for each option, for the verifier;
+- duplicate detection (cosine ≥ 0.92).
+
+**Graph** (`generation/graph.py`)
+- The parent graph runs `plan`, then one `Send("solve_slot")` per slot, then `replan` (replacement waves), then finalize.
+- `solve_slot` is a subgraph: generate → deterministic prechecks (`checks.py`) → LLM verification (`verifier.py`) → regeneration on failure.
+- The plan (`planner.py`) is deterministic and seeded: N equal-size zones for N questions. This is what guarantees coverage, and it does not use retrieval.
+- Objects that cannot be serialized (document, index, models, budget, deadline, collector) live in the LangGraph runtime context (`GenerationContext`, passed through `context_schema`), not in the state.
+- The collector records each question as soon as it is accepted, so a deadline yields a partial quiz without losing accepted questions.
+
+**Models** (`llm/`)
+- Models are routed per task: `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS` and `__JUDGE`.
+- Generation and verification must come from different model families, unless `QUIZTONIC_ALLOW_SAME_FAMILY` is set.
+- `CostTracker` is a LangChain callback, one per request, that adds up the cost per `task:*` tag. A cost is never a silent zero: when the provider omits it, it is estimated and flagged as estimated.
+- Prompts are versioned Markdown files in `llm/prompts/`.
+
+**Errors:** domain exceptions carry a stable machine code (`domain/errors.py`) and become RFC 9457 problems (`api/problems.py`). Any exception from a model call is turned into a domain error.
+
+**Logs:**
+- structlog writes JSON, or aligned console lines on a terminal (`QUIZTONIC_LOG_FORMAT`).
+- Every line carries `request_id` and `trace_id`.
+- Logs never contain document content or keys, and tests check this.
+
+## Tests
+
+- **Test doubles:** `tests/support/fakes.py` provides scripted structured models and deterministic `FakeEmbeddings`. `tests/support/service.py` builds a `QuizService` from them.
+- **Test folders:**
+  - `tests/graph/` drives the graph with scripts.
+  - `tests/api/` goes through `httpx.ASGITransport`, with no server and no port.
+- **OpenRouter HTTP:** mocked with `respx`.
+- **PDF fixtures:** generated by `tests/fixtures/make_pdfs.py`.
+
+## Docs and decisions
+
+- **Identifiers:**
+  - `F-n` for functional and `N-n` for non-functional requirements, and `D-n` for product decisions, all in the PRD;
+  - `C-n` for design choices, in DESIGN §22;
+  - `Q-n` for open questions.
+- **Behavior changes:** update `DESIGN.md`, and `PRD.md` if a requirement moves. Bump the version in the header and add a row to the version history at the end of the file.
+- **Measurements and their conclusions:** in `evals/results/*.md` (`COST.md`, `BENCHMARK.md`, `TUNING.md`) and `docs/research/`.
