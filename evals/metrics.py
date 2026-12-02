@@ -1,7 +1,14 @@
 """Deterministic metrics of one generated quiz (PRD section 10.1)."""
 
 from quiztonic.domain.document import Document
+from quiztonic.domain.quiz import Question
 from quiztonic.domain.report import QuizResult
+
+
+def _correct_is_longest(question: Question) -> bool:
+    """The correct option of a single-answer question is (one of) the longest options."""
+    longest = max(len(option) for option in question.options)
+    return len(question.options[question.correct_indices[0]]) == longest
 
 
 def deterministic_metrics(result: QuizResult, document: Document) -> dict[str, float]:
@@ -23,4 +30,12 @@ def deterministic_metrics(result: QuizResult, document: Document) -> dict[str, f
     }
     if report.delivered > 0:
         metrics["cost_per_delivered_usd"] = report.cost.total_usd / report.delivered
+    single = [q for q in result.quiz.questions if q.type == "single"]
+    if single:
+        metrics["correct_first_option_rate"] = sum(q.correct_indices[0] == 0 for q in single) / len(
+            single
+        )
+        metrics["correct_longest_option_rate"] = sum(_correct_is_longest(q) for q in single) / len(
+            single
+        )
     return metrics

@@ -366,7 +366,11 @@ async def test_report_describes_a_full_quiz(run: GraphRunner, document: Document
     for question in r.quiz.questions:
         citation = question.citations[0]
         assert document.text[citation.char_start : citation.char_end] == citation.quote
-        assert question.correct_indices == [0] and not question.stem.endswith(")")
+        assert not question.stem.endswith(")")
+        # Options are shuffled at assembly: the key follows the content, not a fixed position.
+        assert len(question.correct_indices) == 1
+        assert question.options[question.correct_indices[0]] in citation.quote
+        assert citation.supports_options == question.correct_indices
 
 
 async def test_english_quiz_gets_english_multiple_suffix(run: GraphRunner) -> None:

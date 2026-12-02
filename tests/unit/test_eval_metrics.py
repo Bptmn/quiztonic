@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from typing import Literal
 
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
@@ -78,6 +79,8 @@ def test_deterministic_metrics_on_known_result() -> None:
         "cost_usd": 0.042,
         "latency_s": 12.5,
         "cost_per_delivered_usd": 0.014,  # 0.042 over 3 delivered questions
+        "correct_first_option_rate": 1.0,  # option A is correct in each helper question
+        "correct_longest_option_rate": 1.0,  # all options have the same length (tie)
     }
 
 
@@ -180,3 +183,31 @@ def test_cost_per_delivered_metric_only_when_something_is_delivered() -> None:
     assert metrics["cost_per_delivered_usd"] == 0.021
     empty = deterministic_metrics(_result([], requested=2, first_pass=0), DOCUMENT)
     assert "cost_per_delivered_usd" not in empty
+
+
+def _typed_question(
+    options: list[str], correct: list[int], qtype: Literal["single", "multiple"] = "single"
+) -> Question:
+    return _question([_citation(DOCUMENT, 0, 20)]).model_copy(
+        update={"options": options, "correct_indices": correct, "type": qtype}
+    )
+
+
+def test_bias_metrics_cover_single_questions_only() -> None:
+    questions = [
+        _typed_question(["court", "le plus long ici", "mid", "xx"], [0]),  # first, not longest
+        _typed_question(["a", "bb", "ccc", "dddd"], [3]),  # last, longest
+        _typed_question(["aa", "aa", "b", "c"], [1]),  # tie for longest, not first
+        _typed_question(["a", "bb", "c", "d"], [1]),  # not first, longest
+        _typed_question(["zz", "y", "x", "w"], [0, 1], "multiple"),  # ignored
+    ]
+    metrics = deterministic_metrics(_result(questions, requested=5, first_pass=0), DOCUMENT)
+    assert metrics["correct_first_option_rate"] == 0.25
+    assert metrics["correct_longest_option_rate"] == 0.75
+
+
+def test_bias_metrics_are_omitted_without_single_question() -> None:
+    questions = [_typed_question(["a", "b", "c", "d"], [0, 1], "multiple")]
+    metrics = deterministic_metrics(_result(questions, requested=1, first_pass=0), DOCUMENT)
+    assert "correct_first_option_rate" not in metrics
+    assert "correct_longest_option_rate" not in metrics

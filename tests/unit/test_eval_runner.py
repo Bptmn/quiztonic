@@ -608,3 +608,39 @@ async def test_run_eval_delegates_to_evaluate_configuration(
     summary = runner_module.summarize_runs([report] * 3)
     assert path == tmp_path / f"{summary_stem(summary)}.md"
     assert [s["repeat"] for s in seen] == [1, 3]
+
+
+def test_markdown_shows_correct_answer_position_distribution() -> None:
+    from evals.report import DocumentReport, build_report, to_markdown
+
+    def single(options: list[str], correct: int) -> dict[str, Any]:
+        return {"type": "single", "options": options, "correct_indices": [correct]}
+
+    document = DocumentReport(
+        id="d",
+        language="fr",
+        format="text",
+        requested=4,
+        delivered=4,
+        questions=[
+            single(["bb", "a", "c", "d"], 0),
+            single(["a", "bbb", "c", "d"], 1),
+            single(["a", "b", "cc", "d"], 1),
+            {"type": "multiple", "options": ["a", "b", "c", "d"], "correct_indices": [0, 3]},
+        ],
+    )
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[document],
+        judge_skipped=True,
+    )
+    markdown = to_markdown(report)
+    assert "## Position de la bonne réponse (réponse unique)" in markdown
+    assert "| A | 1 | 33.3 % |" in markdown
+    assert "| B | 2 | 66.7 % |" in markdown
+    assert "| C | 0 | 0.0 % |" in markdown
+    assert "Bonne réponse la plus longue : 2 / 3 (66.7 %)" in markdown

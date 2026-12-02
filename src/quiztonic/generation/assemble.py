@@ -4,13 +4,14 @@ Questions and the attempt count come from the run context (collector and budget)
 quiz can still be assembled after a hard timeout, when the graph returned no ``results``.
 """
 
+import random
 from collections import Counter
 from collections.abc import Sequence
 from typing import Literal
 
 from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
 from quiztonic.domain.options import Difficulty, QuestionType
-from quiztonic.domain.quiz import Question, Quiz
+from quiztonic.domain.quiz import Citation, Question, Quiz
 from quiztonic.domain.report import CostBreakdown, GenerationReport, PartialReason, QuizResult
 from quiztonic.generation.planner import coverage_at_n
 from quiztonic.generation.runtime import AcceptedQuestion, GenerationContext, SlotResult
@@ -24,8 +25,31 @@ _DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
 _TYPES: tuple[QuestionType, ...] = ("single", "multiple")
 
 
-def _question(number: int, accepted: AcceptedQuestion, language: Literal["fr", "en"]) -> Question:
+def _shuffle_options(
+    accepted: AcceptedQuestion, seed: int
+) -> tuple[list[str], list[int], list[Citation]]:
+    """Options, key and citations after the seeded per-slot shuffle (supports follow)."""
     candidate = accepted.candidate
+    order = list(range(len(candidate.options)))
+    # Reproducible, not security-sensitive: same seed and slot give the same order.
+    random.Random(f"{seed}:options:{accepted.slot.id}").shuffle(order)  # noqa: S311
+    new_index = {old: new for new, old in enumerate(order)}
+
+    def remap(indices: Sequence[int]) -> list[int]:
+        return sorted(new_index[i] for i in indices)
+
+    citations = [
+        c.model_copy(update={"supports_options": remap(c.supports_options)})
+        for c in accepted.citations
+    ]
+    return [candidate.options[i] for i in order], remap(candidate.correct_indices), citations
+
+
+def _question(
+    number: int, accepted: AcceptedQuestion, language: Literal["fr", "en"], seed: int
+) -> Question:
+    candidate = accepted.candidate
+    options, correct_indices, citations = _shuffle_options(accepted, seed)
     stem = candidate.stem
     if accepted.slot.type == "multiple" and not stem.endswith(MULTIPLE_SUFFIX[language]):
         stem += MULTIPLE_SUFFIX[language]
@@ -34,10 +58,10 @@ def _question(number: int, accepted: AcceptedQuestion, language: Literal["fr", "
         type=accepted.slot.type,
         difficulty=accepted.slot.difficulty,
         stem=stem,
-        options=list(candidate.options),
-        correct_indices=list(candidate.correct_indices),
+        options=options,
+        correct_indices=correct_indices,
         explanation=candidate.explanation,
-        citations=list(accepted.citations),
+        citations=citations,
     )
 
 
@@ -64,8 +88,11 @@ def assemble(
     quiz cut short by a credit limit carries the ``credit_limit_reached`` warning.
     """
     attempts = ctx.budget.used
+    seed = ctx.options.seed
+    if seed is None:  # guaranteed by GenerationContext, narrowed for the type checker
+        raise ValueError("options.seed must be resolved before assembly")
     accepted = sorted(ctx.collector.accepted, key=lambda a: (a.citations[0].char_start, a.slot.id))
-    questions = [_question(n, a, ctx.language) for n, a in enumerate(accepted, start=1)]
+    questions = [_question(n, a, ctx.language, seed) for n, a in enumerate(accepted, start=1)]
     delivered = len(questions)
     credit_limit = ctx.credit_limit_error
     if delivered == 0:
@@ -98,9 +125,6 @@ def assemble(
     warnings = list(warnings)
     if credit_limit is not None and CREDIT_LIMIT_WARNING not in warnings:
         warnings.append(CREDIT_LIMIT_WARNING)
-    seed = ctx.options.seed
-    if seed is None:  # guaranteed by GenerationContext, narrowed for the type checker
-        raise ValueError("options.seed must be resolved before assembly")
 
     report = GenerationReport(
         requested=requested,

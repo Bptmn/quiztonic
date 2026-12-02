@@ -242,6 +242,36 @@ def _table(header: list[str], rows: list[list[str]]) -> list[str]:
     return [*lines, ""]
 
 
+def _single_answer_position_section(documents: Sequence[DocumentReport]) -> list[str]:
+    """Position and length of the correct answer in single-answer questions."""
+    single = [
+        (q["options"], q["correct_indices"][0])
+        for d in documents
+        for q in d.questions
+        if q.get("type") == "single" and q.get("correct_indices")
+    ]
+    lines = ["## Position de la bonne réponse (réponse unique)", ""]
+    if not single:
+        return [*lines, "Aucune question à réponse unique.", ""]
+    positions = Counter(correct for _, correct in single)
+    lines += _table(
+        ["Position", "Questions", "Part"],
+        [
+            [chr(ord("A") + i), str(positions[i]), _pct(positions[i] / len(single))]
+            for i in range(max(4, max(positions) + 1))
+        ],
+    )
+    longest = sum(
+        len(options[correct]) == max(len(o) for o in options) for options, correct in single
+    )
+    lines += [
+        f"Bonne réponse la plus longue : {longest} / {len(single)} "
+        f"({_pct(longest / len(single))}), égalités comprises.",
+        "",
+    ]
+    return lines
+
+
 def to_markdown(report: SuiteReport) -> str:
     totals = report.totals
     avg = report.averages
@@ -380,6 +410,8 @@ def to_markdown(report: SuiteReport) -> str:
         )
     else:
         lines += ["Aucun rejet.", ""]
+
+    lines += _single_answer_position_section(report.documents)
 
     lines += ["## Juge (non calibré)", ""]
     if report.judge_skipped:
