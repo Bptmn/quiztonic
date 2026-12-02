@@ -25,6 +25,9 @@ class CostBreakdown(_Frozen):
     total_usd: float
     complete: bool
     by_task: dict[str, TaskUsage]
+    # Part of ``total_usd`` billed directly by the model provider, when the operator routes a
+    # model through its own provider key on OpenRouter (BYOK); 0 otherwise.
+    provider_billed_usd: float = 0.0
 
 
 class GenerationReport(_Frozen):

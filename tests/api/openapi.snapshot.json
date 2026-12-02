@@ -92,6 +92,11 @@
             "title": "Complete",
             "type": "boolean"
           },
+          "provider_billed_usd": {
+            "default": 0.0,
+            "title": "Provider Billed Usd",
+            "type": "number"
+          },
           "total_usd": {
             "title": "Total Usd",
             "type": "number"

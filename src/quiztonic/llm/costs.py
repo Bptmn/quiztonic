@@ -13,6 +13,26 @@ TASK_TAG_PREFIX = "task:"
 UNKNOWN_TASK = "unknown"
 
 
+def openrouter_call_cost(metadata: dict[str, Any]) -> tuple[float | None, float]:
+    """Real cost of one OpenRouter call and the part billed directly by the provider.
+
+    ``cost`` is what OpenRouter charges. ``cost_details.upstream_inference_cost`` is what the
+    provider charges: on a normal call it is already included in ``cost`` (the two are equal),
+    while on a call routed through the operator's own provider key (BYOK) ``cost`` only holds
+    OpenRouter's fee, 0 within its free quota. An upstream cost above ``cost`` therefore marks
+    a BYOK call, whose real cost is the sum. Returns ``(None, 0.0)`` when no cost is reported.
+    """
+    raw_cost = metadata.get("cost")
+    if not isinstance(raw_cost, int | float):
+        return None, 0.0
+    cost = float(raw_cost)
+    details = metadata.get("cost_details")
+    upstream = details.get("upstream_inference_cost") if isinstance(details, dict) else None
+    if isinstance(upstream, int | float) and float(upstream) > cost:
+        return cost + float(upstream), float(upstream)
+    return cost, 0.0
+
+
 class CostTracker(AsyncCallbackHandler):
     """Aggregates cost and token usage by task for one request.
 
@@ -25,6 +45,7 @@ class CostTracker(AsyncCallbackHandler):
         self._input_tokens: dict[str, int] = {}
         self._output_tokens: dict[str, int] = {}
         self._calls: dict[str, int] = {}
+        self._provider_billed = 0.0
         self._complete = True
 
     def record(
@@ -35,10 +56,12 @@ class CostTracker(AsyncCallbackHandler):
         output_tokens: int,
         *,
         estimated: bool = False,
+        provider_billed_usd: float = 0.0,
     ) -> None:
         """Add one call. An unknown cost (``None``) makes the breakdown incomplete.
 
-        ``estimated`` costs count as known: the total stays complete.
+        ``estimated`` costs count as known: the total stays complete. ``provider_billed_usd`` is
+        the part of ``cost_usd`` that the model provider bills directly (BYOK).
         """
         self._calls[task] = self._calls.get(task, 0) + 1
         self._input_tokens[task] = self._input_tokens.get(task, 0) + input_tokens
@@ -48,6 +71,7 @@ class CostTracker(AsyncCallbackHandler):
             self._complete = False
         else:
             self._cost[task] += cost_usd
+            self._provider_billed += provider_billed_usd
 
     def breakdown(self) -> CostBreakdown:
         by_task = {
@@ -60,7 +84,10 @@ class CostTracker(AsyncCallbackHandler):
             for task, calls in self._calls.items()
         }
         return CostBreakdown(
-            total_usd=sum(self._cost.values()), complete=self._complete, by_task=by_task
+            total_usd=sum(self._cost.values()),
+            complete=self._complete,
+            by_task=by_task,
+            provider_billed_usd=self._provider_billed,
         )
 
     async def on_chat_model_start(
@@ -90,17 +117,16 @@ class CostTracker(AsyncCallbackHandler):
     ) -> None:
         task = self._tasks_by_run.pop(run_id, UNKNOWN_TASK)
         cost: float | None = None
+        provider_billed = 0.0
         input_tokens = output_tokens = 0
         generation = response.generations[0][0] if response.generations else None
         if isinstance(generation, ChatGeneration):
-            raw_cost = generation.message.response_metadata.get("cost")
-            if isinstance(raw_cost, int | float):
-                cost = float(raw_cost)
+            cost, provider_billed = openrouter_call_cost(generation.message.response_metadata)
             usage = getattr(generation.message, "usage_metadata", None)
             if usage:
                 input_tokens = int(usage.get("input_tokens", 0))
                 output_tokens = int(usage.get("output_tokens", 0))
-        self.record(task, cost, input_tokens, output_tokens)
+        self.record(task, cost, input_tokens, output_tokens, provider_billed_usd=provider_billed)
 
     async def on_llm_error(
         self,
