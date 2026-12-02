@@ -268,3 +268,32 @@ Lecture :
 - **C'est la mesure qui manquait au juge, dont les 70 % de distracteurs plausibles étaient peu fiables.**
 - **L'échantillon est petit** : 20 questions, soit 14 à réponse unique. L'écart avec le hasard est net, mais les taux par difficulté restent indicatifs.
 - **La mesure ne coûte presque rien** : moins de 0,03 $ par configuration pour 20 questions, sans juge. Elle peut servir à évaluer une correction des distracteurs (étape 4) à moindre coût.
+
+## Étape 4 : correction des distracteurs et des longueurs (non retenue pour l'instant)
+
+**Changement testé.** Trois consignes du prompt de génération sont précisées :
+- **Règle 2** : la bonne réponse ne doit être ni la plus longue, ni la plus détaillée, ni la plus nuancée ; si elle porte une précision, chaque distracteur en reçoit une comparable.
+- **Règle 7** : avant d'écrire chaque distracteur, le générateur choisit la confusion précise qu'il représente. Aucun distracteur ne doit pouvoir être éliminé par la logique, le bon sens ou sa longueur.
+- **Règle 10** : les distracteurs d'une question difficile sont de fausses conclusions construites comme la bonne.
+
+**Mesure.** Suite `fiction`, 3 runs pour chaque version, et test de réponse avec les options seules. Rapports :
+- `evals/benchmark/2026-12-02_answer_openai-gpt-oss-120b_07803699.md` pour le prompt actuel (`d89695ff`) ;
+- `…_ada56fef.md` pour la variante (`4627ea8a`).
+
+Une vérification sur `mini` (3 runs sans juge, `2026-12-02_4627ea8a_nojudge_x3`) complète la mesure.
+
+| Mesure | Prompt actuel | Variante |
+|---|---|---|
+| Questions devinées avec les options seules (59 questions) | 57,6 % | 55,9 % |
+| Questions faciles / moyennes / difficiles devinées | 33 % / 71 % / 65 % | 22 % / 79 % / 59 % |
+| `mini` : bonne réponse = option la plus longue | 58,4 % (historique, 1 015 questions) | 35 % (3 runs) |
+| `mini` : livraison / rejet au premier passage / tentatives par question | 99,3 % / 27,3 % / 1,36 | 100 % / 24,4 % / 1,36 |
+
+Lecture :
+- **La variante ne rend pas les questions moins devinables.** L'écart reste dans le bruit sur 59 questions. Le modèle devine par le raisonnement, pas seulement par la longueur.
+- **Elle réduit nettement le biais de longueur sur `mini`.** La bonne réponse n'est plus la plus longue que dans 35 % des cas, au lieu de 58 %. Pour quatre options, le hasard donne environ 25 %, un peu plus avec les égalités.
+- **Elle ne dégrade ni l'acceptation par le vérifieur ni la livraison.** La qualité jugée n'a pas été mesurée, faute de run avec juge.
+
+**Anomalie de coût.** À partir des runs `fiction`, vers 15 h, OpenRouter renvoie un coût nul pour chaque appel à `claude-haiku-5.5` ; un test rapide le confirme (`cost_present=yes cost=0.0`). Le coût de génération manque donc dans ces runs, et leur coût par question est sous-estimé. Les runs du benchmark (étapes 1 à 7) ne sont pas touchés. Un coût nul renvoyé par OpenRouter correspond en général à un appel passé par une clé de fournisseur de l'utilisateur (BYOK), facturé directement par le fournisseur.
+
+Dépense enregistrée pour cette étape : environ 0,17 $, sans la génération par Haiku.
