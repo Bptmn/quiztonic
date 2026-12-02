@@ -14,9 +14,13 @@ from evals.replay import (
     ReplayMetrics,
     ReplayOutcome,
     ReplayReport,
+    defect_detection,
     extract_replay_items,
+    plant_defects,
     replay_item,
     replay_metrics,
+    replay_stem,
+    replay_to_json,
     replay_to_markdown,
     run_replay,
 )
@@ -713,3 +717,455 @@ def test_replay_cli_prints_an_unknown_agreement(
     assert result.exit_code == 0, result.output
     assert "Agreement n/a" in result.output
     assert "invalid outputs 0" in result.output
+
+
+# --- planted defects ------------------------------------------------------------------------
+
+
+def _accepted(
+    candidate: CandidateQuestion, *, document_id: str = "d", question_type: str = "single"
+) -> ReplayItem:
+    return ReplayItem(
+        source="r",
+        document_id=document_id,
+        difficulty="easy",
+        type=question_type,  # type: ignore[arg-type]
+        candidate=candidate,
+        reference_accepted=True,
+        reference_codes=[],
+    )
+
+
+def _three_passage_document() -> Document:
+    """The text split in three passages: p-0001 (noyau), p-0002 (mitochondries), p-0003 (volcan)."""
+    base = _document()
+    template = base.passages[0]
+    passages = []
+    start = 0
+    for number, chunk in enumerate(TEXT.split("\n\n"), start=1):
+        passages.append(
+            template.model_copy(
+                update={"id": f"p-{number:04d}", "start": start, "end": start + len(chunk)}
+            )
+        )
+        start += len(chunk) + 2
+    return base.model_copy(update={"passages": passages})
+
+
+def _multiple_candidate() -> CandidateQuestion:
+    return CandidateQuestion(
+        type="multiple",
+        stem="Que trouve-t-on dans la cellule ?",
+        options=["L'ADN", "Le magma", "L'énergie", "La lave"],
+        correct_indices=[0, 2],
+        explanation="e",
+        citations=[
+            CandidateCitation(passage_id="p-0001", quote="l'ADN", supports_options=[0]),
+            CandidateCitation(passage_id="p-0002", quote="l'énergie", supports_options=[2]),
+        ],
+    )
+
+
+def test_replay_item_defect_defaults_to_none_and_old_json_loads() -> None:
+    item = _item()
+    assert item.defect is None
+    raw = item.model_dump(mode="json")
+    del raw["defect"]
+    assert ReplayItem.model_validate(raw).defect is None
+
+
+def test_plant_wrong_key_swaps_one_correct_index_for_an_incorrect_one() -> None:
+    document = _three_passage_document()
+    items = [_accepted(_multiple_candidate(), question_type="multiple"), _accepted(_candidate())]
+    planted = plant_defects(items, {"d": document}, ["wrong_key"], per_kind=10, seed=1)
+    assert len(planted) == 2
+    by_stem = {item.candidate.stem: item for item in items}
+    for item in planted:
+        original = by_stem[item.candidate.stem]
+        assert item.defect == "wrong_key"
+        assert not item.reference_accepted and item.reference_codes == ["key_exact"]
+        before = set(original.candidate.correct_indices)
+        after = set(item.candidate.correct_indices)
+        assert len(item.candidate.correct_indices) == len(before)
+        assert len(before - after) == 1 and len(after - before) == 1
+        assert after != before
+        assert after <= set(range(len(original.candidate.options)))
+        assert item.candidate.citations == original.candidate.citations
+        assert item.candidate.stem == original.candidate.stem
+        assert item.candidate.options == original.candidate.options
+        assert (item.source, item.document_id, item.type) == ("r", "d", original.type)
+    assert items[0].defect is None and items[0].reference_accepted
+
+
+def test_plant_true_distractor_only_from_multiple_items() -> None:
+    document = _three_passage_document()
+    items = [_accepted(_candidate()), _accepted(_multiple_candidate(), question_type="multiple")]
+    planted = plant_defects(items, {"d": document}, ["true_distractor"], per_kind=10, seed=3)
+    assert len(planted) == 1
+    item = planted[0]
+    assert item.defect == "true_distractor" and item.type == "single"
+    assert item.candidate.type == "single"
+    assert item.reference_codes == ["key_exact"] and not item.reference_accepted
+    [kept] = item.candidate.correct_indices
+    assert kept in (0, 2)
+    other_true = {0, 2} - {kept}
+    assert other_true and other_true.isdisjoint(item.candidate.correct_indices)
+    assert item.candidate.options == _multiple_candidate().options
+
+
+def test_plant_wrong_passage_uses_neighbours_without_the_cited_quotes() -> None:
+    document = _three_passage_document()
+    candidate = _candidate("p-0001")
+    planted = plant_defects(
+        [_accepted(candidate)], {"d": document}, ["wrong_passage"], per_kind=5, seed=0
+    )
+    assert len(planted) == 1
+    item = planted[0]
+    assert item.defect == "wrong_passage" and item.reference_codes == ["faithfulness"]
+    ids = {c.passage_id for c in item.candidate.citations}
+    assert ids == {"p-0002"}  # the next passage first
+    for citation in item.candidate.citations:
+        for quote in (c.quote for c in candidate.citations):
+            assert quote.casefold() not in document.passage_text(citation.passage_id).casefold()
+    assert [c.quote for c in item.candidate.citations] == [c.quote for c in candidate.citations]
+    assert item.candidate.correct_indices == candidate.correct_indices
+
+
+def test_plant_wrong_passage_skips_neighbours_with_a_quote_and_cited_ones() -> None:
+    document = _three_passage_document()
+    # p-0002 cited, p-0003 contains the quote "volcan", p-0001 does not: next is rejected,
+    # the previous one is taken.
+    candidate = _candidate("p-0002").model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id="p-0002", quote="mitochondries", supports_options=[0]),
+                CandidateCitation(passage_id="p-0002", quote="volcan", supports_options=[0]),
+            ]
+        }
+    )
+    [item] = plant_defects(
+        [_accepted(candidate)], {"d": document}, ["wrong_passage"], per_kind=5, seed=0
+    )
+    assert {c.passage_id for c in item.candidate.citations} == {"p-0001"}
+    # Every neighbour holds a quote: the item cannot be planted.
+    blocked = candidate.model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id="p-0002", quote="noyau", supports_options=[0]),
+                CandidateCitation(passage_id="p-0002", quote="volcan", supports_options=[0]),
+            ]
+        }
+    )
+    assert (
+        plant_defects([_accepted(blocked)], {"d": document}, ["wrong_passage"], per_kind=5, seed=0)
+        == []
+    )
+
+
+def test_plant_wrong_passage_looks_further_when_adjacent_passages_are_cited() -> None:
+    document = _three_passage_document()
+    candidate = _candidate("p-0001").model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id="p-0001", quote="noyau", supports_options=[0]),
+                CandidateCitation(passage_id="p-0002", quote="mitochondries", supports_options=[0]),
+            ]
+        }
+    )
+    [item] = plant_defects(
+        [_accepted(candidate)], {"d": document}, ["wrong_passage"], per_kind=5, seed=0
+    )
+    assert [c.passage_id for c in item.candidate.citations] == ["p-0003", "p-0003"]
+
+
+def test_plant_is_reproducible_by_seed_and_samples_min_of_per_kind_and_eligible() -> None:
+    document = _three_passage_document()
+    items = [
+        _accepted(_candidate().model_copy(update={"stem": f"Question {n} ?"})) for n in range(8)
+    ]
+    kwargs: dict[str, Any] = {"per_kind": 3}
+    first = plant_defects(items, {"d": document}, ["wrong_key"], seed=7, **kwargs)
+    again = plant_defects(items, {"d": document}, ["wrong_key"], seed=7, **kwargs)
+    other = plant_defects(items, {"d": document}, ["wrong_key"], seed=8, **kwargs)
+    assert first == again and len(first) == 3
+    assert first != other
+    assert len(plant_defects(items, {"d": document}, ["wrong_key"], per_kind=50, seed=7)) == 8
+
+
+def test_plant_ignores_items_the_reference_rejected_and_keeps_kind_order() -> None:
+    document = _three_passage_document()
+    rejected = _item().model_copy(update={"reference_accepted": False, "reference_codes": ["x"]})
+    planted = plant_defects(
+        [rejected, _accepted(_multiple_candidate(), question_type="multiple")],
+        {"d": document},
+        ["true_distractor", "wrong_key"],
+        per_kind=5,
+        seed=0,
+    )
+    assert [item.defect for item in planted] == ["true_distractor", "wrong_key"]
+
+
+def _planted_report(items: list[ReplayItem], outcomes: list[ReplayOutcome]) -> ReplayReport:
+    report = _replay_report(outcomes, items)
+    return report.model_copy(update={"defect_detection": defect_detection(items, outcomes)})
+
+
+def test_defect_detection_counts_detected_and_expected_code_without_non_verdicts() -> None:
+    def planted(kind: str, code: str) -> ReplayItem:
+        return _ritem(False, code).model_copy(update={"defect": kind})
+
+    items = [
+        planted("wrong_key", "key_exact"),
+        planted("wrong_key", "key_exact"),
+        planted("wrong_key", "key_exact"),
+        planted("wrong_key", "key_exact"),
+        planted("wrong_passage", "faithfulness"),
+        planted("wrong_passage", "faithfulness"),
+    ]
+    outcomes = [
+        _out(0, False, "key_exact"),  # detected, expected code
+        _out(1, False, "self_contained"),  # detected, other code
+        _out(2, True),  # missed
+        _out(3, None),  # error: excluded
+        _out(4, False, "faithfulness", "key_exact"),
+        _out(5, None, error="verifier_output_invalid"),  # invalid: excluded
+    ]
+    assert defect_detection(items, outcomes) == {
+        "wrong_key": {"total": 3, "detected": 2, "expected_code": 1},
+        "wrong_passage": {"total": 1, "detected": 1, "expected_code": 1},
+    }
+    assert defect_detection([_ritem(True)], [_out(0, True)]) == {}
+
+
+def test_replay_markdown_has_a_planted_defects_section_only_when_planting() -> None:
+    plain = replay_to_markdown(_replay_report([], []), total=0)
+    assert "Défauts plantés" not in plain
+    item = _ritem(False, "key_exact").model_copy(update={"defect": "wrong_key"})
+    md = replay_to_markdown(_planted_report([item], [_out(0, False, "key_exact")]), total=1)
+    assert "Défauts plantés" in md
+    line = next(line for line in md.splitlines() if "wrong_key" in line)
+    assert "1" in line
+    assert ReplayReport.model_validate_json(plain_json := replay_to_json(_replay_report([], [])))
+    assert json.loads(plain_json)["defect_detection"] == {}
+
+
+async def test_run_replay_with_plant_replays_only_planted_items(
+    tmp_path: Path, datasets: Path
+) -> None:
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        return _verification(correct=1)  # disagrees with the key: key_exact failure
+
+    report = await _replay(tmp_path, datasets, script, plant=["wrong_key"], per_kind=2, seed=5)
+    assert len(report.outcomes) == 2 and report.metrics.items == 2
+    assert all(o.reference_codes == ["key_exact"] for o in report.outcomes)
+    assert report.defect_detection["wrong_key"]["total"] == 2
+    assert report.defect_detection["wrong_key"]["detected"] == 2
+    [markdown] = (tmp_path / "out").glob("*.md")
+    assert "Défauts plantés" in markdown.read_text(encoding="utf-8")
+    [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
+    assert "plant" in name
+
+
+async def test_run_replay_without_plant_is_unchanged(tmp_path: Path, datasets: Path) -> None:
+    report = await _replay(tmp_path, datasets, _passing)
+    assert report.defect_detection == {}
+    assert len(report.outcomes) == 3
+    names = {p.stem for p in (tmp_path / "out").glob("*.json")}
+    assert all("plant" not in name for name in names)
+    [markdown] = (tmp_path / "out").glob("*.md")
+    assert "Défauts plantés" not in markdown.read_text(encoding="utf-8")
+
+
+def test_replay_cli_plant_options_validate(tmp_path: Path) -> None:
+    from quiztonic.cli import app
+
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
+    runner = CliRunner()
+    assert runner.invoke(app, [*base, "--plant", "nonsense"]).exit_code == 2
+    assert runner.invoke(app, [*base, "--per-kind", "0"]).exit_code == 2
+
+
+def test_replay_cli_passes_the_plant_options(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+
+    import evals.replay as replay_module
+    import quiztonic.cli as cli_module
+    import quiztonic.wiring as wiring_module
+
+    class _Catalog:
+        async def current(self) -> Any:
+            return SimpleNamespace(ok=True, errors=[])
+
+    @asynccontextmanager
+    async def fake_wiring(settings: Settings) -> Any:
+        yield SimpleNamespace(
+            catalog=_Catalog(),
+            models=SimpleNamespace(verification=object()),
+            embeddings=object(),
+        )
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_replay(**kwargs: Any) -> ReplayReport:
+        captured.update(kwargs)
+        return _replay_report([], [])
+
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
+    monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
+    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
+    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
+    result = CliRunner().invoke(cli_module.app, base)
+    assert result.exit_code == 0, result.output
+    assert (captured["plant"], captured["per_kind"], captured["seed"]) == ([], 50, 0)
+    result = CliRunner().invoke(
+        cli_module.app,
+        [
+            *base,
+            "--plant",
+            "wrong_key",
+            "--plant",
+            "wrong_passage",
+            "--per-kind",
+            "7",
+            "--seed",
+            "4",
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    assert captured["plant"] == ["wrong_key", "wrong_passage"]
+    assert (captured["per_kind"], captured["seed"]) == (7, 4)
+
+
+async def test_replay_item_renders_only_the_neighbour_passage_for_wrong_passage() -> None:
+    document = _three_passage_document()
+    index = await PassageIndex.build(document, FakeEmbeddings())
+    [item] = plant_defects(
+        [_accepted(_candidate("p-0001"))], {"d": document}, ["wrong_passage"], per_kind=1, seed=0
+    )
+    captured: list[str] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        captured.append(str(messages[-1].content))
+        return _verification()
+
+    model = ScriptedStructuredModel("m", script)
+    await replay_item(model, document, index, item, timeout_s=5.0, item_index=0)
+    cited = captured[0].split("Cited passages:")[1].split("Evidence retrieved")[0]
+    assert format_passage(document, "p-0002") in cited
+    assert "p-0001" not in cited and "p-0003" not in cited
+
+
+async def test_replay_item_renders_a_planted_true_distractor_as_single() -> None:
+    document = _three_passage_document()
+    index = await PassageIndex.build(document, FakeEmbeddings())
+    [item] = plant_defects(
+        [_accepted(_multiple_candidate(), question_type="multiple")],
+        {"d": document},
+        ["true_distractor"],
+        per_kind=1,
+        seed=0,
+    )
+    captured: list[str] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        captured.append(str(messages[-1].content))
+        return _verification()
+
+    await replay_item(
+        ScriptedStructuredModel("m", script), document, index, item, timeout_s=5.0, item_index=0
+    )
+    assert "Type: single" in captured[0] and "Type: multiple" not in captured[0]
+
+
+def test_cli_defect_kinds_match_the_evals() -> None:
+    from evals.replay import DEFECT_KINDS
+    from quiztonic.cli import DefectKind
+
+    assert tuple(kind.value for kind in DefectKind) == DEFECT_KINDS
+
+
+def test_plant_interleaves_the_kinds_round_robin() -> None:
+    document = _three_passage_document()
+    items = [
+        _accepted(
+            _multiple_candidate().model_copy(update={"stem": f"Q{n} ?"}), question_type="multiple"
+        )
+        for n in range(3)
+    ]
+    planted = plant_defects(
+        items,
+        {"d": document},
+        ["wrong_key", "true_distractor", "wrong_passage"],
+        per_kind=3,
+        seed=0,
+    )
+    assert [p.defect for p in planted] == ["wrong_key", "true_distractor", "wrong_passage"] * 3
+
+
+def test_plant_records_the_neighbour_distance() -> None:
+    document = _three_passage_document()
+    far = _candidate("p-0001").model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id="p-0001", quote="noyau", supports_options=[0]),
+                CandidateCitation(passage_id="p-0002", quote="mitochondries", supports_options=[0]),
+            ]
+        }
+    )
+    [near] = plant_defects(
+        [_accepted(_candidate("p-0001"))], {"d": document}, ["wrong_passage"], per_kind=1, seed=0
+    )
+    [wide] = plant_defects([_accepted(far)], {"d": document}, ["wrong_passage"], per_kind=1, seed=0)
+    assert near.neighbour_distance == 1.0
+    assert wide.neighbour_distance == 1.5  # p-0001 -> p-0003 (2), p-0002 -> p-0003 (1)
+    assert _item().neighbour_distance is None
+
+
+def test_planted_markdown_states_the_lower_bound_and_the_mean_distance() -> None:
+    item = _ritem(False, "faithfulness").model_copy(
+        update={"defect": "wrong_passage", "neighbour_distance": 1.5}
+    )
+    report = _planted_report([item], [_out(0, False, "faithfulness")]).model_copy(
+        update={"wrong_passage_mean_distance": 1.5}
+    )
+    md = replay_to_markdown(report, total=1)
+    assert "borne basse" in md
+    assert "1.50" in md
+
+
+def test_plant_stem_records_non_default_seed_and_per_kind() -> None:
+    day = date(2026, 12, 2)
+    base = replay_stem(day, "m", None, ["a"], ["wrong_key"])
+    assert base.endswith(f"_plant-wrong_key_{base.rsplit('_', 1)[1]}")
+    assert "_s" not in base.split("plant-")[1]
+    assert "_s0_n50" not in replay_stem(day, "m", None, ["a"], ["wrong_key"], 0, 50)
+    other = replay_stem(day, "m", None, ["a"], ["wrong_key"], 4, 7)
+    assert "_plant-wrong_key_s4_n7_" in other
+    assert replay_stem(day, "m", None, ["a"], ["wrong_key"], 0, 7) != base
+    assert replay_stem(day, "m", None, ["a"]) == replay_stem(day, "m", None, ["a"], (), 4, 7)
+
+
+async def test_run_replay_records_seed_and_per_kind_for_plant_runs_only(
+    tmp_path: Path, datasets: Path
+) -> None:
+    planted = await _replay(tmp_path, datasets, _passing, plant=["wrong_key"], per_kind=2, seed=5)
+    assert (planted.seed, planted.per_kind) == (5, 2)
+    [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
+    assert "_s5_n2_" in name
+    (tmp_path / "x").mkdir()
+    plain = await _replay(tmp_path / "x", datasets, _passing)
+    assert (plain.seed, plain.per_kind) == (None, None)

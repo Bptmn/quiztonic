@@ -1,6 +1,6 @@
 import asyncio
 import sys
-from datetime import date
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Literal, cast
 
@@ -10,6 +10,15 @@ from pydantic import ValidationError
 from quiztonic.api.auth import generate_api_key, hash_api_key
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.observability.logging import configure_logging
+
+
+class DefectKind(StrEnum):
+    """Mirrors ``evals.replay.DefectKind`` (``evals`` is importable only from the repo root)."""
+
+    wrong_key = "wrong_key"
+    true_distractor = "true_distractor"
+    wrong_passage = "wrong_passage"
+
 
 app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
 
@@ -180,6 +189,15 @@ def replay_verifier_command(
         "evals/benchmark"
     ),
     concurrency: Annotated[int, typer.Option(min=1, help="Parallel verifications.")] = 10,
+    plant: Annotated[
+        list[DefectKind] | None,
+        typer.Option(
+            "--plant",
+            help="Plant this defect in accepted questions and replay only those (repeatable).",
+        ),
+    ] = None,
+    per_kind: Annotated[int, typer.Option(min=1, help="Planted items per defect kind.")] = 50,
+    seed: Annotated[int, typer.Option(help="Seed of the planted-defect draw.")] = 0,
 ) -> None:
     """Replay recorded candidates through another verifier model (costs real money)."""
     if budget_usd <= 0:
@@ -187,7 +205,7 @@ def replay_verifier_command(
     # The ``evals`` package lives at the repository root, outside the installed package.
     sys.path.insert(0, str(Path.cwd()))
     from evals.benchmark import Candidate, apply_candidate
-    from evals.replay import replay_stem, run_replay
+    from evals.replay import report_stem, run_replay
     from evals.runner import load_manifest
 
     try:
@@ -222,15 +240,16 @@ def replay_verifier_command(
                 concurrency=concurrency,
                 timeout_s=settings.generation.llm_timeout_s,
                 out_dir=out,
+                plant=[kind.value for kind in plant or []],
+                per_kind=per_kind,
+                seed=seed,
             )
 
     report = asyncio.run(_run())
     from evals.replay import ReplayReport
 
     report = cast("ReplayReport", report)
-    stem = replay_stem(
-        date.fromisoformat(report.date), report.model, report.reasoning, report.sources
-    )
+    stem = report_stem(report)
     metrics = report.metrics
     cost = report.cost_per_verification_usd
     agreement = "n/a" if metrics.agreement is None else f"{metrics.agreement:.1%}"
@@ -240,4 +259,81 @@ def replay_verifier_command(
         f"invalid outputs {metrics.invalid_outputs}, missed critical {metrics.missed_critical}, "
         f"extra rejections {metrics.extra_rejections}, "
         f"cost per verification {'n/a' if cost is None else f'{cost:.6f} USD'}"
+    )
+
+
+@app.command("answer-check")
+def answer_check_command(
+    sources: Annotated[
+        list[Path],
+        typer.Option("--from", help="Report JSON of a recorded run (repeat for several)."),
+    ],
+    model: Annotated[str, typer.Option(help="Model that answers the delivered questions.")],
+    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap in USD.")],
+    reasoning: Annotated[
+        ReasoningEffort | None, typer.Option(help="Reasoning effort of the model.")
+    ] = None,
+    suite: Annotated[str, typer.Option(help="Evaluation suite of the recorded runs.")] = "mini",
+    out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
+    concurrency: Annotated[int, typer.Option(min=1, help="Parallel calls.")] = 10,
+    seed: Annotated[int, typer.Option(help="Seed of the option shuffle.")] = 0,
+) -> None:
+    """Measure whether delivered questions can be guessed (costs real money)."""
+    if budget_usd <= 0:
+        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    sys.path.insert(0, str(Path.cwd()))
+    from evals.answer import report_stem, run_answer_check
+    from evals.benchmark import Candidate, apply_candidate
+    from evals.runner import load_manifest
+
+    try:
+        load_manifest(suite)
+    except FileNotFoundError:
+        raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
+    missing = [path for path in sources if not path.is_file()]
+    if missing:
+        raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
+    configure_logging()
+    # The answering model is the verification-task model of these settings, so the catalog
+    # check below covers the model id given on the command line.
+    settings = apply_candidate(
+        _eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
+    )
+
+    async def _run() -> object:
+        from quiztonic.wiring import open_wiring
+
+        async with open_wiring(settings) as wiring:
+            check = await wiring.catalog.current()
+            if not check.ok:
+                typer.echo("Catalog check failed, answer check aborted:", err=True)
+                for error in check.errors:
+                    typer.echo(f"  - {error}", err=True)
+                raise typer.Exit(code=1)
+            return await run_answer_check(
+                sources=sources,
+                suite=suite,
+                settings=settings,
+                model=wiring.models.verification,
+                budget_usd=budget_usd,
+                concurrency=concurrency,
+                timeout_s=settings.generation.llm_timeout_s,
+                out_dir=out,
+                seed=seed,
+            )
+
+    report = asyncio.run(_run())
+    from evals.answer import AnswerReport
+
+    report = cast("AnswerReport", report)
+    metrics = report.metrics
+    cost = report.cost_per_call_usd
+    only = metrics.options_only.accuracy
+    typer.echo(f"Answer check written: {out / f'{report_stem(report)}.md'} (and the .json)")
+    typer.echo(
+        f"Options only {'n/a' if only is None else f'{only:.1%}'} over "
+        f"{metrics.options_only.total} calls, errors {metrics.errors}, "
+        f"hard multi-passage solved with one passage {metrics.single_passage_solved}"
+        f"/{metrics.single_passage_questions}, "
+        f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )

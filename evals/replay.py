@@ -2,12 +2,14 @@
 
 import asyncio
 import hashlib
+import itertools
 import json
+import random
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from datetime import date
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Literal, cast, get_args
 
 from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
@@ -34,6 +36,16 @@ _CRITICAL_CODES = frozenset({"faithfulness", "key_exact"})
 INVALID_OUTPUT = "verifier_output_invalid"
 _STEM_CHARS = 120
 
+DefectKind = Literal["wrong_key", "true_distractor", "wrong_passage"]
+DEFAULT_SEED = 0
+DEFAULT_PER_KIND = 50
+DEFECT_KINDS: tuple[DefectKind, ...] = get_args(DefectKind)
+_EXPECTED_CODE: dict[DefectKind, str] = {
+    "wrong_key": "key_exact",
+    "true_distractor": "key_exact",
+    "wrong_passage": "faithfulness",
+}
+
 
 class ReplayItem(BaseModel):
     source: str
@@ -43,6 +55,9 @@ class ReplayItem(BaseModel):
     candidate: CandidateQuestion
     reference_accepted: bool
     reference_codes: list[str]
+    defect: DefectKind | None = None  # set on items planted by ``plant_defects``
+    # wrong_passage only: mean distance, in passages, between each cited passage and its swap.
+    neighbour_distance: float | None = None
 
 
 class ReplayOutcome(BaseModel):
@@ -256,12 +271,225 @@ class ReplayReport(BaseModel):
     output_tokens_per_call: float | None
     metrics: ReplayMetrics
     outcomes: list[ReplayOutcome]
+    # Per planted kind: items judged, rejected for any reason, rejected with the expected code.
+    defect_detection: dict[str, dict[str, int]] = {}
+    seed: int | None = None  # planted runs only
+    per_kind: int | None = None  # planted runs only
+    wrong_passage_mean_distance: float | None = None
 
 
-def replay_stem(day: date, model: str, reasoning: str | None, source_stems: Sequence[str]) -> str:
+def replay_stem(
+    day: date,
+    model: str,
+    reasoning: str | None,
+    source_stems: Sequence[str],
+    planted: Sequence[str] = (),
+    seed: int | None = None,
+    per_kind: int | None = None,
+) -> str:
     slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
     digest = hashlib.sha256("\n".join(sorted(source_stems)).encode()).hexdigest()[:8]
-    return f"{day.isoformat()}_replay_{slug}_{digest}"
+    kinds = f"_plant-{'+'.join(sorted(planted))}" if planted else ""
+    if planted and (
+        (seed or 0) != DEFAULT_SEED or (per_kind or DEFAULT_PER_KIND) != DEFAULT_PER_KIND
+    ):
+        kinds += f"_s{seed or 0}_n{per_kind or DEFAULT_PER_KIND}"
+    return f"{day.isoformat()}_replay_{slug}{kinds}_{digest}"
+
+
+def _wrong_key(item: ReplayItem, rng: random.Random) -> ReplayItem | None:
+    candidate = item.candidate
+    correct = sorted(set(candidate.correct_indices))
+    wrong = [i for i in range(len(candidate.options)) if i not in correct]
+    if not correct or not wrong:
+        return None
+    dropped, added = rng.choice(correct), rng.choice(wrong)
+    key = sorted((set(correct) - {dropped}) | {added})
+    return _planted(item, "wrong_key", candidate.model_copy(update={"correct_indices": key}))
+
+
+def _true_distractor(item: ReplayItem, rng: random.Random) -> ReplayItem | None:
+    candidate = item.candidate
+    if item.type != "multiple" or len(set(candidate.correct_indices)) < 2:
+        return None
+    kept = rng.choice(sorted(set(candidate.correct_indices)))
+    update: dict[str, Any] = {"type": "single", "correct_indices": [kept]}
+    return _planted(item, "true_distractor", candidate.model_copy(update=update), "single")
+
+
+def _neighbour(
+    document: Document, passage_id: str, excluded: set[str], quotes: Sequence[str]
+) -> tuple[str, int] | None:
+    """Nearest passage in document order (next, then previous, then further) free of the quotes."""
+    ids = [p.id for p in document.passages]
+    position = ids.index(passage_id)
+    for distance in range(1, len(ids)):
+        for at in (position + distance, position - distance):
+            if not 0 <= at < len(ids) or ids[at] in excluded:
+                continue
+            text = document.passage_text(ids[at]).casefold()
+            if not any(quote.casefold() in text for quote in quotes):
+                return ids[at], distance
+    return None
+
+
+def _wrong_passage(item: ReplayItem, document: Document) -> ReplayItem | None:
+    candidate = item.candidate
+    cited = list(dict.fromkeys(c.passage_id for c in candidate.citations))
+    quotes = [c.quote for c in candidate.citations]
+    swaps: dict[str, str] = {}
+    distances: list[int] = []
+    for passage_id in cited:
+        found = _neighbour(document, passage_id, set(cited), quotes)
+        if found is None:
+            return None
+        swaps[passage_id] = found[0]
+        distances.append(found[1])
+    citations = [
+        c.model_copy(update={"passage_id": swaps[c.passage_id]}) for c in candidate.citations
+    ]
+    planted = _planted(item, "wrong_passage", candidate.model_copy(update={"citations": citations}))
+    return planted.model_copy(update={"neighbour_distance": sum(distances) / len(distances)})
+
+
+def _planted(
+    item: ReplayItem,
+    kind: DefectKind,
+    candidate: CandidateQuestion,
+    question_type: QuestionType | None = None,
+) -> ReplayItem:
+    return item.model_copy(
+        update={
+            "candidate": candidate,
+            "type": question_type or item.type,
+            "reference_accepted": False,
+            "reference_codes": [_EXPECTED_CODE[kind]],
+            "defect": kind,
+        }
+    )
+
+
+def plant_defects(
+    items: Sequence[ReplayItem],
+    documents: dict[str, Document],
+    kinds: Sequence[DefectKind],
+    *,
+    per_kind: int,
+    seed: int,
+) -> list[ReplayItem]:
+    """Damage reference-accepted items on purpose; the right verdict is a rejection.
+
+    For each kind (in the order given, once each), ``min(per_kind, eligible)`` items are drawn
+    with ``random.Random(f"{seed}:{kind}")``, so the same inputs plant the same defects. The
+    result interleaves the kinds round-robin, so a budget stop cuts every kind evenly.
+    ``wrong_key`` swaps one correct index for an incorrect one; ``true_distractor`` turns a
+    ``multiple`` item into a ``single`` one keeping one correct index, the others staying true
+    options; ``wrong_passage`` re-cites the nearest passage that is not cited and holds none of
+    the cited quotes (items without such neighbours are not eligible).
+    """
+    accepted = [item for item in items if item.reference_accepted and item.defect is None]
+    per: list[list[ReplayItem]] = []
+    for kind in dict.fromkeys(kinds):
+        planted: list[ReplayItem] = []
+        rng = random.Random(f"{seed}:{kind}")  # noqa: S311 - not crypto
+        if kind == "wrong_passage":
+            built = [_wrong_passage(item, documents[item.document_id]) for item in accepted]
+            eligible = [p for p in built if p is not None]
+            planted += rng.sample(eligible, min(per_kind, len(eligible)))
+            per.append(planted)
+            continue
+        maker = _wrong_key if kind == "wrong_key" else _true_distractor
+        pool = [item for item in accepted if kind != "true_distractor" or item.type == "multiple"]
+        for item in rng.sample(pool, min(per_kind, len(pool))):
+            if (made := maker(item, rng)) is not None:
+                planted.append(made)
+        per.append(planted)
+    rounds = itertools.zip_longest(*per)
+    return [item for row in rounds for item in row if item is not None]
+
+
+def defect_detection(
+    items: Sequence[ReplayItem], outcomes: Sequence[ReplayOutcome]
+) -> dict[str, dict[str, int]]:
+    """Per planted kind, the judged items, those rejected, and those rejected with the right code.
+
+    ``outcomes[i].item_index`` indexes ``items``. Non-verdicts (errors, invalid outputs) are
+    left out, like in ``replay_metrics``.
+    """
+    stats: dict[str, dict[str, int]] = {}
+    for outcome in outcomes:
+        item = items[outcome.item_index]
+        if outcome.accepted is None or item.defect is None:
+            continue
+        row = stats.setdefault(item.defect, {"total": 0, "detected": 0, "expected_code": 0})
+        row["total"] += 1
+        row["detected"] += not outcome.accepted
+        row["expected_code"] += (not outcome.accepted) and _EXPECTED_CODE[
+            item.defect
+        ] in outcome.codes
+    return dict(sorted(stats.items()))
+
+
+async def run_budgeted(
+    count: int,
+    run_one: Callable[[int], Awaitable[None]],
+    *,
+    tracker: CostTracker,
+    budget_usd: float,
+    concurrency: int,
+) -> bool:
+    """Run ``run_one(0..count-1)`` concurrently under a spend cap; True when the cap stopped it.
+
+    A job is launched while ``spent + mean cost per finished job`` fits the budget (no estimate
+    before the first one finished); in-flight jobs finish.
+    """
+    semaphore = asyncio.Semaphore(concurrency)
+    finished = 0
+    stopped = False
+
+    async def run(index: int) -> None:
+        nonlocal finished
+        try:
+            await run_one(index)
+        finally:
+            finished += 1
+            semaphore.release()
+
+    tasks: list[asyncio.Task[None]] = []
+    for index in range(count):
+        await semaphore.acquire()
+        spent = tracker.breakdown().total_usd
+        if finished and spent + spent / finished > budget_usd:
+            semaphore.release()
+            stopped = True
+            break
+        tasks.append(asyncio.create_task(run(index)))
+    await asyncio.gather(*tasks)
+    return stopped
+
+
+def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, SuiteReport]]]:
+    stems = [path.stem for path in sources]
+    reports = [
+        (stem, SuiteReport.model_validate_json(path.read_text(encoding="utf-8")))
+        for stem, path in zip(stems, sources, strict=True)
+    ]
+    return stems, reports
+
+
+def ingest_documents(
+    document_ids: Sequence[str], suite: str, settings: Settings, datasets_dir: Path
+) -> dict[str, Document]:
+    """Re-ingest the manifest documents (``ValueError`` for an id the manifest lacks)."""
+    entries = {entry.id: entry for entry in load_manifest(suite, datasets_dir)}
+    unique = list(dict.fromkeys(document_ids))
+    unknown = sorted(set(unique) - entries.keys())
+    if unknown:
+        raise ValueError(f"documents absent from the {suite!r} manifest: {', '.join(unknown)}")
+    return {
+        document_id: ingest(source_for(entries[document_id], datasets_dir / suite), settings.limits)
+        for document_id in unique
+    }
 
 
 async def run_replay(
@@ -277,68 +505,56 @@ async def run_replay(
     out_dir: Path,
     today: date | None = None,
     datasets_dir: Path = DATASETS_DIR,
+    plant: Sequence[DefectKind] = (),
+    per_kind: int = 50,
+    seed: int = 0,
 ) -> ReplayReport:
     """Replay the recorded candidates of ``sources`` through ``model`` under a spend cap.
 
     Every cited passage must exist in its re-ingested document (``ValueError`` before any
     verification otherwise). Items are launched while ``spent + mean cost per finished item``
-    fits the budget; in-flight items finish. The Markdown and JSON reports are written to
-    ``out_dir``.
+    fits the budget; in-flight items finish. With ``plant``, only the planted items (see
+    ``plant_defects``) are replayed and the report counts the defects caught. The Markdown and
+    JSON reports are written to ``out_dir``.
     """
-    stems = [path.stem for path in sources]
-    reports = [
-        (stem, SuiteReport.model_validate_json(path.read_text(encoding="utf-8")))
-        for stem, path in zip(stems, sources, strict=True)
-    ]
-    items = extract_replay_items(reports)
-    entries = {entry.id: entry for entry in load_manifest(suite, datasets_dir)}
-    unknown = sorted({item.document_id for item in items} - entries.keys())
-    if unknown:
-        raise ValueError(f"documents absent from the {suite!r} manifest: {', '.join(unknown)}")
+    stems, reports = read_reports(sources)
+    recorded = extract_replay_items(reports)
+    documents = ingest_documents(
+        [item.document_id for item in recorded], suite, settings, datasets_dir
+    )
+    _check_cited_passages(recorded, documents)
+    items = (
+        plant_defects(recorded, documents, plant, per_kind=per_kind, seed=seed)
+        if plant
+        else recorded
+    )
 
     tracker = CostTracker()
     outcomes: dict[int, ReplayOutcome] = {}
-    stopped = False
-    finished = 0
-    documents = {
-        document_id: ingest(source_for(entries[document_id], datasets_dir / suite), settings.limits)
-        for document_id in dict.fromkeys(item.document_id for item in items)
-    }
-    _check_cited_passages(items, documents)
     with tracked(tracker):
         tracked_embeddings = cast("Embeddings", embeddings.with_tracker(tracker))
         prepared: dict[str, tuple[Document, PassageIndex]] = {}
-        for document_id, document in documents.items():
+        for document_id in dict.fromkeys(item.document_id for item in items):
+            document = documents[document_id]
             prepared[document_id] = (
                 document,
                 await PassageIndex.build(document, tracked_embeddings),
             )
-        semaphore = asyncio.Semaphore(concurrency)
 
         async def run_one(index: int) -> None:
-            nonlocal finished
             item = items[index]
             document, passage_index = prepared[item.document_id]
-            try:
-                outcomes[index] = await replay_item(
-                    model, document, passage_index, item, timeout_s=timeout_s, item_index=index
-                )
-            finally:
-                finished += 1
-                semaphore.release()
+            outcomes[index] = await replay_item(
+                model, document, passage_index, item, timeout_s=timeout_s, item_index=index
+            )
 
-        tasks: list[asyncio.Task[None]] = []
-        for index in range(len(items)):
-            await semaphore.acquire()
-            spent = tracker.breakdown().total_usd
-            if finished and spent + spent / finished > budget_usd:
-                semaphore.release()
-                stopped = True
-                break
-            tasks.append(asyncio.create_task(run_one(index)))
-        await asyncio.gather(*tasks)
+        stopped = await run_budgeted(
+            len(items), run_one, tracker=tracker, budget_usd=budget_usd, concurrency=concurrency
+        )
 
     launched = sorted(outcomes)
+    launched_items = [items[i] for i in launched]
+    renumbered = [outcomes[i].model_copy(update={"item_index": n}) for n, i in enumerate(launched)]
     breakdown = tracker.breakdown()
     usage = breakdown.by_task.get("verification")
     reasoning = settings.reasoning.verification
@@ -353,11 +569,23 @@ async def run_replay(
         stopped_by_budget=stopped,
         cost_per_verification_usd=usage.cost_usd / usage.calls if usage and usage.calls else None,
         output_tokens_per_call=usage.output_tokens / usage.calls if usage and usage.calls else None,
-        metrics=replay_metrics(
-            [items[i] for i in launched],
-            [outcomes[i].model_copy(update={"item_index": n}) for n, i in enumerate(launched)],
-        ),
+        metrics=replay_metrics(launched_items, renumbered),
         outcomes=[outcomes[i] for i in launched],
+        defect_detection={
+            **{kind: {"total": 0, "detected": 0, "expected_code": 0} for kind in plant},
+            **defect_detection(launched_items, renumbered),
+        },
+        seed=seed if plant else None,
+        per_kind=per_kind if plant else None,
+        wrong_passage_mean_distance=(
+            sum(distances) / len(distances)
+            if (
+                distances := [
+                    i.neighbour_distance for i in launched_items if i.neighbour_distance is not None
+                ]
+            )
+            else None
+        ),
     )
     write_replay_reports(report, out_dir, total=len(items))
     return report
@@ -380,11 +608,21 @@ def _check_cited_passages(items: Sequence[ReplayItem], documents: dict[str, Docu
         )
 
 
+def report_stem(report: ReplayReport) -> str:
+    return replay_stem(
+        date.fromisoformat(report.date),
+        report.model,
+        report.reasoning,
+        report.sources,
+        list(report.defect_detection),
+        report.seed,
+        report.per_kind,
+    )
+
+
 def write_replay_reports(report: ReplayReport, out_dir: Path, *, total: int) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = replay_stem(
-        date.fromisoformat(report.date), report.model, report.reasoning, report.sources
-    )
+    stem = report_stem(report)
     (out_dir / f"{stem}.json").write_text(replay_to_json(report), encoding="utf-8")
     (out_dir / f"{stem}.md").write_text(replay_to_markdown(report, total=total), encoding="utf-8")
 
@@ -442,6 +680,32 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             ],
         ),
     ]
+    if report.defect_detection:
+        lines += [
+            "## Défauts plantés",
+            "",
+            "Le taux de détection de `wrong_passage` est une borne basse : le passage voisin peut "
+            "encore étayer la réponse (les passages se recouvrent de 150 caractères et seuls les "
+            "extraits sont exclus, pas les paraphrases) et les preuves que le vérifieur récupère "
+            "dans tout le document peuvent contenir le passage d'origine.",
+            "",
+            *_table(
+                ["Défaut", "Éléments", "Détectés", "Détectés avec le motif attendu"],
+                [
+                    [f"`{kind}`", str(c["total"]), str(c["detected"]), str(c["expected_code"])]
+                    for kind, c in report.defect_detection.items()
+                ],
+            ),
+            *(
+                [
+                    "Distance moyenne du passage voisin pour `wrong_passage` : "
+                    f"{report.wrong_passage_mean_distance:.2f} passage(s).",
+                    "",
+                ]
+                if report.wrong_passage_mean_distance is not None
+                else []
+            ),
+        ]
     if metrics.extra_by_code:
         lines += [
             "## Rejets en plus par motif",
