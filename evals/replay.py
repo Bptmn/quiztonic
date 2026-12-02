@@ -5,6 +5,7 @@ import hashlib
 import itertools
 import json
 import random
+import re
 from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from datetime import date
@@ -21,8 +22,14 @@ from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.assemble import MULTIPLE_SUFFIX
+from quiztonic.generation.generator import format_passage
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion, Verification
-from quiztonic.generation.verifier import aggregate, build_verification_messages, gather_evidence
+from quiztonic.generation.verifier import (
+    EVIDENCE_K,
+    aggregate,
+    build_verification_messages,
+    gather_evidence,
+)
 from quiztonic.ingestion.sources import ingest
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
@@ -60,6 +67,14 @@ class ReplayItem(BaseModel):
     neighbour_distance: float | None = None
 
 
+class OptionRecord(BaseModel):
+    """The verifier's verdict on one option, with the passages it says justify it."""
+
+    index: int
+    status: str
+    evidence_passage_ids: list[str]
+
+
 class ReplayOutcome(BaseModel):
     """One replayed item; the identity fields are copied from it for traceability."""
 
@@ -71,6 +86,24 @@ class ReplayOutcome(BaseModel):
     document_id: str
     stem: str
     reference_codes: list[str]
+    # Top-k mode: ids of the retrieved evidence passages, in document order. None in
+    # full-document mode (every passage) and when the evidence was never gathered.
+    evidence_ids: list[str] | None = None
+    # Per-option verdicts of a returned verification (empty when the call failed).
+    option_verdicts: list[OptionRecord] = []
+
+
+def evidence_label(evidence_k: int | None) -> str:
+    """``top<k>`` for top-k evidence per option, ``full`` for the whole document."""
+    return "full" if evidence_k is None else f"top{evidence_k}"
+
+
+DEFAULT_EVIDENCE = evidence_label(EVIDENCE_K)
+
+
+def full_evidence(document: Document) -> list[str]:
+    """Every passage of the document, formatted like retrieved evidence, in document order."""
+    return [format_passage(document, passage.id) for passage in document.passages]
 
 
 class ReplayMetrics(BaseModel):
@@ -163,13 +196,16 @@ async def replay_item(
     *,
     timeout_s: float,
     item_index: int,
+    evidence_k: int | None = EVIDENCE_K,
 ) -> ReplayOutcome:
     """Verify one recorded candidate with ``model``.
 
-    Model failures and an invalid verifier output are non-verdicts (``accepted=None``).
+    ``evidence_k`` passages are retrieved per option, as in the product (§5.3); ``None`` gives
+    the verifier every passage of the document instead, with the same prompt. Model failures
+    and an invalid verifier output are non-verdicts (``accepted=None``).
     """
     candidate = item.candidate
-    identity = {
+    identity: dict[str, Any] = {
         "item_index": item_index,
         "source": item.source,
         "document_id": item.document_id,
@@ -178,7 +214,13 @@ async def replay_item(
     }
     cited_ids = list(dict.fromkeys(c.passage_id for c in candidate.citations))
     try:
-        evidence = await gather_evidence(index, document, candidate.stem, candidate.options)
+        if evidence_k is None:
+            evidence = full_evidence(document)
+        else:
+            evidence = await gather_evidence(
+                index, document, candidate.stem, candidate.options, k=evidence_k
+            )
+            identity["evidence_ids"] = _block_ids(evidence)
         messages = build_verification_messages(
             document,
             candidate,
@@ -195,11 +237,27 @@ async def replay_item(
         )
     except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
         return ReplayOutcome(**identity, accepted=None, codes=[], error=type(exc).__name__)
+    identity["option_verdicts"] = [
+        OptionRecord(
+            index=verdict.index,
+            status=verdict.status,
+            evidence_passage_ids=list(verdict.evidence_passage_ids),
+        )
+        for verdict in verification.options
+    ]
     outcome = aggregate(candidate, verification)
     codes = sorted({failure.code for failure in outcome.failures})
     if INVALID_OUTPUT in codes:
         return ReplayOutcome(**identity, accepted=None, codes=[], error=INVALID_OUTPUT)
     return ReplayOutcome(**identity, accepted=outcome.accepted, codes=codes, error=None)
+
+
+_BLOCK_ID = re.compile(r'<passage id="([^"]+)"')
+
+
+def _block_ids(blocks: Sequence[str]) -> list[str]:
+    """Passage ids of formatted ``<passage id="...">`` blocks, in their order."""
+    return [match.group(1) for block in blocks if (match := _BLOCK_ID.match(block))]
 
 
 def _missed_critical(accepted: bool | None, reference_codes: Sequence[str]) -> bool:
@@ -270,6 +328,9 @@ class ReplayReport(BaseModel):
     cost_per_verification_usd: float | None
     output_tokens_per_call: float | None
     metrics: ReplayMetrics
+    # Evidence given to the verifier: ``top<k>`` passages per option, or ``full`` (document).
+    evidence: str = DEFAULT_EVIDENCE
+    input_tokens_per_call: float | None = None
     outcomes: list[ReplayOutcome]
     # Per planted kind: items judged, rejected for any reason, rejected with the expected code.
     defect_detection: dict[str, dict[str, int]] = {}
@@ -286,8 +347,11 @@ def replay_stem(
     planted: Sequence[str] = (),
     seed: int | None = None,
     per_kind: int | None = None,
+    evidence: str = DEFAULT_EVIDENCE,
 ) -> str:
     slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
+    if evidence != DEFAULT_EVIDENCE:
+        slug += f"_{evidence}"  # the default keeps the names of earlier reports
     digest = hashlib.sha256("\n".join(sorted(source_stems)).encode()).hexdigest()[:8]
     kinds = f"_plant-{'+'.join(sorted(planted))}" if planted else ""
     if planted and (
@@ -508,14 +572,16 @@ async def run_replay(
     plant: Sequence[DefectKind] = (),
     per_kind: int = 50,
     seed: int = 0,
+    evidence_k: int | None = EVIDENCE_K,
 ) -> ReplayReport:
     """Replay the recorded candidates of ``sources`` through ``model`` under a spend cap.
 
     Every cited passage must exist in its re-ingested document (``ValueError`` before any
     verification otherwise). Items are launched while ``spent + mean cost per finished item``
     fits the budget; in-flight items finish. With ``plant``, only the planted items (see
-    ``plant_defects``) are replayed and the report counts the defects caught. The Markdown and
-    JSON reports are written to ``out_dir``.
+    ``plant_defects``) are replayed and the report counts the defects caught. ``evidence_k``
+    is passed to ``replay_item`` (``None``: the whole document). The Markdown and JSON reports
+    are written to ``out_dir``.
     """
     stems, reports = read_reports(sources)
     recorded = extract_replay_items(reports)
@@ -545,7 +611,13 @@ async def run_replay(
             item = items[index]
             document, passage_index = prepared[item.document_id]
             outcomes[index] = await replay_item(
-                model, document, passage_index, item, timeout_s=timeout_s, item_index=index
+                model,
+                document,
+                passage_index,
+                item,
+                timeout_s=timeout_s,
+                item_index=index,
+                evidence_k=evidence_k,
             )
 
         stopped = await run_budgeted(
@@ -569,6 +641,8 @@ async def run_replay(
         stopped_by_budget=stopped,
         cost_per_verification_usd=usage.cost_usd / usage.calls if usage and usage.calls else None,
         output_tokens_per_call=usage.output_tokens / usage.calls if usage and usage.calls else None,
+        input_tokens_per_call=usage.input_tokens / usage.calls if usage and usage.calls else None,
+        evidence=evidence_label(evidence_k),
         metrics=replay_metrics(launched_items, renumbered),
         outcomes=[outcomes[i] for i in launched],
         defect_detection={
@@ -617,6 +691,7 @@ def report_stem(report: ReplayReport) -> str:
         list(report.defect_detection),
         report.seed,
         report.per_kind,
+        report.evidence,
     )
 
 
@@ -651,6 +726,12 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         f"- Modèle : `{report.model}`",
         f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
         "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
+        "- Preuves : "
+        + (
+            "document entier"
+            if report.evidence == "full"
+            else f"{report.evidence.removeprefix('top')} passages par option"
+        ),
         f"- Éléments rejoués : {len(report.outcomes)} / {total}",
         f"- Erreurs : {metrics.errors}",
         f"- Sorties invalides du vérifieur : {metrics.invalid_outputs}",
@@ -660,6 +741,10 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         f"- Rejets en plus : {metrics.extra_rejections}",
         f"- Coût total : {_usd(report.spent_usd)}",
         f"- Coût par vérification : {_usd(report.cost_per_verification_usd)}",
+        "- Tokens d'entrée par appel : "
+        + (
+            "n/d" if report.input_tokens_per_call is None else f"{report.input_tokens_per_call:.0f}"
+        ),
         "- Tokens de sortie par appel : "
         + (
             "n/d"

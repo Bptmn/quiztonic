@@ -209,15 +209,30 @@ def replay_verifier_command(
     ] = None,
     per_kind: Annotated[int, typer.Option(min=1, help="Planted items per defect kind.")] = 50,
     seed: Annotated[int, typer.Option(help="Seed of the planted-defect draw.")] = 0,
+    evidence_k: Annotated[
+        int | None,
+        typer.Option(min=1, help="Evidence passages retrieved per option (product default: 3)."),
+    ] = None,
+    full_document: Annotated[
+        bool,
+        typer.Option(
+            "--full-document", help="Give the verifier every passage instead of retrieved evidence."
+        ),
+    ] = False,
 ) -> None:
     """Replay recorded candidates through another verifier model (costs real money)."""
     if budget_usd <= 0:
         raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    if full_document and evidence_k is not None:
+        raise typer.BadParameter(
+            "--full-document replaces retrieved evidence", param_hint="--evidence-k"
+        )
     # The ``evals`` package lives at the repository root, outside the installed package.
     sys.path.insert(0, str(Path.cwd()))
     from evals.benchmark import Candidate, apply_candidate
     from evals.replay import report_stem, run_replay
     from evals.runner import load_manifest
+    from quiztonic.generation.verifier import EVIDENCE_K
 
     try:
         load_manifest(suite)
@@ -254,6 +269,7 @@ def replay_verifier_command(
                 plant=[kind.value for kind in plant or []],
                 per_kind=per_kind,
                 seed=seed,
+                evidence_k=None if full_document else (evidence_k or EVIDENCE_K),
             )
 
     report = asyncio.run(_run())
@@ -263,14 +279,82 @@ def replay_verifier_command(
     stem = report_stem(report)
     metrics = report.metrics
     cost = report.cost_per_verification_usd
+    tokens = report.input_tokens_per_call
     agreement = "n/a" if metrics.agreement is None else f"{metrics.agreement:.1%}"
     typer.echo(f"Replay written: {out / f'{stem}.md'} (and the .json next to it)")
     typer.echo(
         f"Agreement {agreement}, errors {metrics.errors}, "
         f"invalid outputs {metrics.invalid_outputs}, missed critical {metrics.missed_critical}, "
         f"extra rejections {metrics.extra_rejections}, "
-        f"cost per verification {'n/a' if cost is None else f'{cost:.6f} USD'}"
+        f"cost per verification {'n/a' if cost is None else f'{cost:.6f} USD'}, "
+        f"evidence {report.evidence}, "
+        f"input tokens per call {'n/a' if tokens is None else f'{tokens:.0f}'}"
     )
+
+
+@app.command("retrieval-check")
+def retrieval_check_command(
+    sources: Annotated[
+        list[Path],
+        typer.Option("--from", help="Report JSON of a recorded run (repeat for several)."),
+    ],
+    suite: Annotated[str, typer.Option(help="Evaluation suite of the recorded runs.")] = "long",
+    oracle: Annotated[
+        list[Path],
+        typer.Option(
+            help="Report JSON of a replay-verifier --full-document run of the same sources "
+            "(repeat for several)."
+        ),
+    ] = [],  # noqa: B006
+    k: Annotated[
+        list[int], typer.Option("--k", min=1, help="Evidence passages per option (repeatable).")
+    ] = [3, 5, 8],  # noqa: B006
+    out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
+) -> None:
+    """Measure the evidence recall of recorded questions (embeddings only, a fraction of a cent)."""
+    sys.path.insert(0, str(Path.cwd()))
+    from evals.retrieval import retrieval_stem, run_retrieval_check
+    from evals.runner import load_manifest
+
+    try:
+        load_manifest(suite)
+    except FileNotFoundError:
+        raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
+    missing = [path for path in [*sources, *oracle] if not path.is_file()]
+    if missing:
+        raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from/--oracle")
+    configure_logging()
+    settings = _eval_settings()
+
+    async def _run() -> object:
+        from quiztonic.wiring import open_wiring
+
+        async with open_wiring(settings) as wiring:
+            check = await wiring.catalog.current()
+            if not check.ok:
+                typer.echo("Catalog check failed, retrieval check aborted:", err=True)
+                for error in check.errors:
+                    typer.echo(f"  - {error}", err=True)
+                raise typer.Exit(code=1)
+            return await run_retrieval_check(
+                sources=sources,
+                suite=suite,
+                settings=settings,
+                embeddings=wiring.embeddings,
+                out_dir=out,
+                oracle=oracle,
+                ks=sorted(set(k)),
+            )
+
+    report = asyncio.run(_run())
+    from datetime import date
+
+    from evals.retrieval import RetrievalReport
+
+    report = cast("RetrievalReport", report)
+    stem = retrieval_stem(date.fromisoformat(report.date), report.suite, report.sources)
+    typer.echo(f"Retrieval check written: {out / f'{stem}.md'} (and the .json next to it)")
+    typer.echo(f"{report.questions} questions, embeddings cost {report.spent_usd:.6f} USD")
 
 
 @app.command("answer-check")
