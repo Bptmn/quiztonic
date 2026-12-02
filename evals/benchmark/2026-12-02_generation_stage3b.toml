@@ -1,0 +1,6 @@
+# Stage 3b of the 2026-12-02 model benchmark: two more runs of the stage-3a winner, merged with
+# its stage-3a run (--prior) for a 3-run row. Verifier fixed to openai/gpt-6-luna.
+
+[[generation]]
+model = "thinkingmachines/inkling-2-mini"
+reasoning = "medium"
