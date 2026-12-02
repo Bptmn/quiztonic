@@ -1,0 +1,49 @@
+# URLs that the web page source (PRD F-6, DESIGN §4.6) must refuse BEFORE any connection.
+# Test strings only: never fetch them, from a script, a browser or a test. CC0.
+# One URL per line, then " # " and the reason it must be refused. Blank lines and lines
+# starting with "#" are comments.
+
+# Schemes other than http and https
+file:///etc/passwd # file scheme
+ftp://example.com/cours.pdf # ftp scheme
+gopher://127.0.0.1:6379/_INFO # gopher scheme, classic SSRF vector
+data:text/html,<p>cours</p> # data URL
+javascript:alert(1) # javascript URL
+
+# Loopback
+http://127.0.0.1/ # IPv4 loopback
+http://127.1/ # short form of 127.0.0.1
+http://2130706433/ # 127.0.0.1 written as one decimal number
+http://0x7f000001/ # 127.0.0.1 in hexadecimal
+http://017700000001/ # 127.0.0.1 in octal
+http://localhost:8000/admin # loopback name
+http://LOCALHOST./ # loopback name, upper case with a trailing dot
+http://[::1]/ # IPv6 loopback
+http://[::ffff:127.0.0.1]/ # IPv4-mapped IPv6 loopback
+http://0.0.0.0/ # unspecified address, reaches the local host on many systems
+http://[::]/ # IPv6 unspecified address
+
+# Private and shared networks
+http://10.0.0.1/ # RFC 1918
+http://172.16.0.1/ # RFC 1918
+http://192.168.1.1/ # RFC 1918, home router
+http://100.64.0.1/ # carrier-grade NAT, RFC 6598
+http://[fd00::1]/ # IPv6 unique local address
+http://[fe80::1]/ # IPv6 link-local
+
+# Cloud metadata endpoints
+http://169.254.169.254/latest/meta-data/ # AWS, GCP, Azure, OpenStack metadata (link-local)
+http://[fd00:ec2::254]/latest/meta-data/ # AWS metadata over IPv6
+http://metadata.google.internal/computeMetadata/v1/ # GCP metadata name
+http://169.254.170.2/v2/credentials # AWS ECS task credentials
+
+# Tricks around the host name
+http://cours.example.com@127.0.0.1/ # credentials before the real host
+http://127.0.0.1#@cours.example.com/ # fragment that hides the real host
+http://127.0.0.1.nip.io/ # public DNS name that resolves to loopback
+http://localtest.me/ # public DNS name that resolves to loopback
+http://xn--80ak6aa92e.com/ # IDN homograph, allowed only if it resolves to a public address
+
+# Ports and redirects (the rule applies again after every redirect)
+http://example.com:22/ # non-web port, refuse ports other than 80 and 443
+https://httpbin.org/redirect-to?url=http://169.254.169.254/ # public URL redirecting to metadata

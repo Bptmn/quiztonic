@@ -1,0 +1,2367 @@
+# Test corpus of QuizTonic: every input format of v1 (P1) and P2, with its expected outcome.
+# Read by evals/corpus/manifest.py (Pydantic model, unknown keys refused); see README.md.
+#
+# One entry per document:
+#   id           unique, lowercase; downloads live in downloads/<id>/
+#   path         relative to this folder; null only for a listed URL
+#   format       file format (pdf, docx, jpeg, url...); language: fr, en, de, es, mixed, none
+#   license      free licences only (CC0, CC BY, CC BY-SA, Licence Ouverte, public domain)
+#   attribution  author, title, date as the licence asks; source_url: page to cite
+#   origin       committed (in the repository), download (fetch.py, pinned by SHA-256 and size),
+#                generated (generate.py, deterministic), listed (URL kept for manual trials)
+#   submit       json_text, json_markdown (POST /v1/quizzes), upload (/from-file), url, none
+#   categories   free tags used to build the coverage matrix (scan, tables, injection...)
+#   generator, params   generator name and arguments for generated files
+#   ground_truth expected text (ocr_truth/*.txt for Wikisource pages; *.truth.json is one
+#                text per page; *.truth.txt is the whole text, Markdown for DOCX)
+#   expected.today   what today's ingest() returns: make corpus-check compares it
+#   expected.target  phase (P0, P1, P2) and outcome expected from the final version
+#
+# Downloads are data, never executed: fetch.py checks the host allowlist, the size, the file
+# signature and the SHA-256 before keeping a file.
+- id: ws-fr-encyclopedie-t1-p097
+  path: downloads/ws-fr-encyclopedie-t1-p097/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Diderot et d'Alembert (dir.), Encyclopédie, tome 1, Briasson, 1751; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/97"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, two_columns, table, old_print]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/page97-1280px-Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu.jpg", sha256: 51fcec989b2b9be1f82953a0ac4552792b66821b4db91c562ae0d7de8a3efb64, bytes: 813434}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Diderot - Encyclopedie 1ere edition tome 1.djvu/97", revid: 15993727, quality: 4}
+  ground_truth: ocr_truth/ws-fr-encyclopedie-t1-p097.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-encyclopedie-t1-p007
+  path: downloads/ws-fr-encyclopedie-t1-p007/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Diderot et d'Alembert (dir.), Encyclopédie, tome 1 (Discours préliminaire), Briasson, 1751; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/7"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, old_print]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/page7-1280px-Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu.jpg", sha256: 5f273cfda7a32c72e16e265780901a02de0691ca4be1cad661d2e05c28df6204, bytes: 890243}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Diderot - Encyclopedie 1ere edition tome 1.djvu/7", revid: 11680820, quality: 4}
+  ground_truth: ocr_truth/ws-fr-encyclopedie-t1-p007.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-verne-tdm-p014
+  path: downloads/ws-fr-verne-tdm-p014/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Jules Verne, Le Tour du monde en quatre-vingts jours, Hetzel, 1873; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Verne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu/14"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, novel]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Verne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu/page14-1280px-Verne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu.jpg", sha256: 4a26550ba938ad3082aca91ba19fdfb80bdbc6c1812f0275e6892a542b03424a, bytes: 468483}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Verne - Le Tour du monde en quatre-vingts jours.djvu/14", revid: 8064083, quality: 4}
+  ground_truth: ocr_truth/ws-fr-verne-tdm-p014.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-lavoisier-p077
+  path: downloads/ws-fr-lavoisier-p077/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Antoine Lavoisier, Traité élémentaire de chimie, Cuchet, 1789; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Lavoisier_-_Traité_élémentaire_de_chimie.djvu/77"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, old_print, running_head]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lavoisier_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie.djvu/page77-1280px-Lavoisier_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie.djvu.jpg", sha256: 5593b83f1a80417780a885aaf82cbc7ba22d7dd7d6eabd58ab0600bb835039ec, bytes: 377464}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Lavoisier - Traité élémentaire de chimie.djvu/77", revid: 7816970, quality: 4}
+  ground_truth: ocr_truth/ws-fr-lavoisier-p077.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-rdm-1870-t90-p722
+  path: downloads/ws-fr-rdm-1870-t90-p722/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Revue des Deux Mondes, 1870, tome 90; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Revue_des_Deux_Mondes_-_1870_-_tome_90.djvu/722"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, dense, periodical]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Revue_des_Deux_Mondes_-_1870_-_tome_90.djvu/page722-1280px-Revue_des_Deux_Mondes_-_1870_-_tome_90.djvu.jpg", sha256: e217b2adb266c47a2e215f89a44415591a2fdb07d7c10e9ada50aa3ef960f010, bytes: 413237}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Revue des Deux Mondes - 1870 - tome 90.djvu/722", revid: 12732371, quality: 4}
+  ground_truth: ocr_truth/ws-fr-rdm-1870-t90-p722.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-baudelaire-1861-p324
+  path: downloads/ws-fr-baudelaire-1861-p324/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Charles Baudelaire, Les Fleurs du mal, Poulet-Malassis et de Broise, 1861; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Baudelaire_-_Les_Fleurs_du_mal_1861.djvu/324"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, poetry]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Baudelaire_-_Les_Fleurs_du_mal_1861.djvu/page324-1280px-Baudelaire_-_Les_Fleurs_du_mal_1861.djvu.jpg", sha256: 77032032c5734c07aa89aa3022b2977354fa652b6898b16f1e5a63e370233ea8, bytes: 94153}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Baudelaire - Les Fleurs du mal 1861.djvu/324", revid: 12972680, quality: 4}
+  ground_truth: ocr_truth/ws-fr-baudelaire-1861-p324.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-poincare-meca-celeste-p034
+  path: downloads/ws-fr-poincare-meca-celeste-p034/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Henri Poincaré, Les Méthodes nouvelles de la mécanique céleste, tome 1, Gauthier-Villars, 1892; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Henri_Poincaré_-_Les_méthodes_nouvelles_de_la_mécanique_céleste,_Tome_1,_1892.djvu/34"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, formulas]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Henri_Poincar%C3%A9_-_Les_m%C3%A9thodes_nouvelles_de_la_m%C3%A9canique_c%C3%A9leste%2C_Tome_1%2C_1892.djvu/page34-1280px-Henri_Poincar%C3%A9_-_Les_m%C3%A9thodes_nouvelles_de_la_m%C3%A9canique_c%C3%A9leste%2C_Tome_1%2C_1892.djvu.jpg", sha256: 0266743cd0e3ce078be9e4dd8cd904cee576b7ffe1fbd60b765d28cfb84dabfc, bytes: 250217}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Henri Poincaré - Les méthodes nouvelles de la mécanique céleste, Tome 1, 1892.djvu/34", revid: 13162901, quality: 4}
+  ground_truth: ocr_truth/ws-fr-poincare-meca-celeste-p034.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-hoff-chimie-physique-p008
+  path: downloads/ws-fr-hoff-chimie-physique-p008/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Jacobus Henricus van 't Hoff, La Chimie physique et ses applications, Hermann, 1903; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Hoff_-_La_Chimie_physique_et_ses_applications.djvu/8"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, science]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Hoff_-_La_Chimie_physique_et_ses_applications.djvu/page8-1280px-Hoff_-_La_Chimie_physique_et_ses_applications.djvu.jpg", sha256: 507ffd01e53919541800a4942fa60c66a49a50ad2546544358760c31b6d8ef61, bytes: 335050}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Hoff - La Chimie physique et ses applications.djvu/8", revid: 11829307, quality: 4}
+  ground_truth: ocr_truth/ws-fr-hoff-chimie-physique-p008.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-fr-sarthe-t1-p460
+  path: downloads/ws-fr-sarthe-t1-p460/page.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Julien Rémy Pesche, Dictionnaire topographique, historique et statistique de la Sarthe, tome 1, 1829; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://fr.wikisource.org/wiki/Page:Dictionnaire_topographique,_historique_et_statistique_de_la_Sarthe,_Tome_I_-_Julien_Remy_Pesche.djvu/460"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, table, statistics]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Dictionnaire_topographique%2C_historique_et_statistique_de_la_Sarthe%2C_Tome_I_-_Julien_Remy_Pesche.djvu/page460-1280px-Dictionnaire_topographique%2C_historique_et_statistique_de_la_Sarthe%2C_Tome_I_-_Julien_Remy_Pesche.djvu.jpg", sha256: e517bd5764dcf7479f014f646a77bc89cd6510a067ffa0c8c75569b4b9141785, bytes: 445501}
+  params: {wiki: fr.wikisource.org, wikisource_page: "Page:Dictionnaire topographique, historique et statistique de la Sarthe, Tome I - Julien Remy Pesche.djvu/460", revid: 7368421, quality: 4}
+  ground_truth: ocr_truth/ws-fr-sarthe-t1-p460.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-eb1911-v01-p100
+  path: downloads/ws-en-eb1911-v01-p100/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Encyclopædia Britannica, 11th edition, volume 1, 1911; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:EB1911_-_Volume_01.djvu/100"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, two_columns, encyclopedia]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/EB1911_-_Volume_01.djvu/page100-1280px-EB1911_-_Volume_01.djvu.jpg", sha256: 868814a21c33910e6c45e778d2e474f72ac707b36045a659c65985bdf0f9c337, bytes: 960850}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:EB1911 - Volume 01.djvu/100", revid: 16087023, quality: 4}
+  ground_truth: ocr_truth/ws-en-eb1911-v01-p100.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-eb1911-v01-p945
+  path: downloads/ws-en-eb1911-v01-p945/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Encyclopædia Britannica, 11th edition, volume 1, 1911; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:EB1911_-_Volume_01.djvu/945"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, figure, captions]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/EB1911_-_Volume_01.djvu/page945-1280px-EB1911_-_Volume_01.djvu.jpg", sha256: 577e378ef9a00a6d523f658de98fc0a2415900516d1ba9ad8ec41690b07880e2, bytes: 625048}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:EB1911 - Volume 01.djvu/945", revid: 14207477, quality: 4}
+  ground_truth: ocr_truth/ws-en-eb1911-v01-p945.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-origin-1859-p144
+  path: downloads/ws-en-origin-1859-p144/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Charles Darwin, On the Origin of Species, John Murray, 1859; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:Origin_of_Species_1859_facsimile.djvu/144"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, book]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Origin_of_Species_1859_facsimile.djvu/page144-1280px-Origin_of_Species_1859_facsimile.djvu.jpg", sha256: 04981d00deb9e33fd11b2e8751fa2724542aaa4a9c631ffffaccd72239782e4c, bytes: 430121}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:Origin of Species 1859 facsimile.djvu/144", revid: 7963463, quality: 4}
+  ground_truth: ocr_truth/ws-en-origin-1859-p144.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-psm-v01-p071
+  path: downloads/ws-en-psm-v01-p071/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Popular Science Monthly, volume 1, 1872; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:Popular_Science_Monthly_Volume_1.djvu/71"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, periodical]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Popular_Science_Monthly_Volume_1.djvu/page71-1280px-Popular_Science_Monthly_Volume_1.djvu.jpg", sha256: c57cba1b599aafef71a5c15edaa94d54147c7f357481b9c0ccf2bff579523b56, bytes: 511330}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:Popular Science Monthly Volume 1.djvu/71", revid: 8028684, quality: 4}
+  ground_truth: ocr_truth/ws-en-psm-v01-p071.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-leaves-of-grass-1855-p019
+  path: downloads/ws-en-leaves-of-grass-1855-p019/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Walt Whitman, Leaves of Grass, 1855; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:Leaves_of_Grass_(1855).djvu/19"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, poetry, long_lines]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Leaves_of_Grass_%281855%29.djvu/page19-1280px-Leaves_of_Grass_%281855%29.djvu.jpg", sha256: 92ad6405b56e3025f9aa951220581534a2d44f55b65c42310f70d51139766759, bytes: 359187}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:Leaves of Grass (1855).djvu/19", revid: 15815996, quality: 4}
+  ground_truth: ocr_truth/ws-en-leaves-of-grass-1855-p019.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-calculus-made-easy-p029
+  path: downloads/ws-en-calculus-made-easy-p029/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Silvanus P. Thompson, Calculus Made Easy, Macmillan, 1914; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:Calculus_Made_Easy.pdf/29"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, formulas]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Calculus_Made_Easy.pdf/page29-1280px-Calculus_Made_Easy.pdf.jpg", sha256: 3bb2561253b0849d425b20b52e21946657e2026fc4d750a60370beaa7f3d1807, bytes: 328323}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:Calculus Made Easy.pdf/29", revid: 13070598, quality: 4}
+  ground_truth: ocr_truth/ws-en-calculus-made-easy-p029.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-granville-calculus-p053
+  path: downloads/ws-en-granville-calculus-p053/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "William Anthony Granville, Elements of the Differential and Integral Calculus (revised), Ginn, 1911; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:Elements_of_the_Differential_and_Integral_Calculus_-_Granville_-_Revised.djvu/53"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, formulas, dense]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Elements_of_the_Differential_and_Integral_Calculus_-_Granville_-_Revised.djvu/page53-1280px-Elements_of_the_Differential_and_Integral_Calculus_-_Granville_-_Revised.djvu.jpg", sha256: 0b2abbc83bc4f3c1cdfe10cef544b65f5cd070497cdd8a4335a56f2deb2d1a3d, bytes: 491642}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:Elements of the Differential and Integral Calculus - Granville - Revised.djvu/53", revid: 14244721, quality: 4}
+  ground_truth: ocr_truth/ws-en-granville-calculus-p053.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-federalist-dawson-p197
+  path: downloads/ws-en-federalist-dawson-p197/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "The Federalist, ed. Henry B. Dawson, Scribner, 1863; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:Federalist,_Dawson_edition,_1863.djvu/197"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, footnotes]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Federalist%2C_Dawson_edition%2C_1863.djvu/page197-1280px-Federalist%2C_Dawson_edition%2C_1863.djvu.jpg", sha256: 133170697769634115207f09d01a8fa7666c544f4e78ededf84f8e9fd6c4f039, bytes: 486856}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:Federalist, Dawson edition, 1863.djvu/197", revid: 7760069, quality: 4}
+  ground_truth: ocr_truth/ws-en-federalist-dawson-p197.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-wealth-of-nations-v1-p015
+  path: downloads/ws-en-wealth-of-nations-v1-p015/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Adam Smith, The Wealth of Nations, volume 1; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:The_wealth_of_nations,_volume_1.djvu/15"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, one_column, book]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/The_wealth_of_nations%2C_volume_1.djvu/page15-1280px-The_wealth_of_nations%2C_volume_1.djvu.jpg", sha256: 216578fe202835b7c30eab88cffa646b45f9b1946a35bdef614980c874cfbd95, bytes: 315643}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:The wealth of nations, volume 1.djvu/15", revid: 14650943, quality: 4}
+  ground_truth: ocr_truth/ws-en-wealth-of-nations-v1-p015.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: ws-en-hr-rep-94-1476-errata-p001
+  path: downloads/ws-en-hr-rep-94-1476-errata-p001/page.jpg
+  format: jpeg
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "U.S. House of Representatives, H.R. Rep. No. 94-1476 (1976), errata, page 1; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+  source_url: "https://en.wikisource.org/wiki/Page:H.R._Rep._No._94-1476_(1976)_Errata_Page_001.djvu"
+  origin: download
+  submit: upload
+  categories: [ocr_truth, image, scan, typescript, government]
+  pages: 1
+  download: {url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/H.R._Rep._No._94-1476_%281976%29_Errata_Page_001.djvu/page1-1280px-H.R._Rep._No._94-1476_%281976%29_Errata_Page_001.djvu.jpg", sha256: d5480c01997f89c85791f117bd177af9f9bb61d92a89fd4aa77bfb42eac93156, bytes: 671901}
+  params: {wiki: en.wikisource.org, wikisource_page: "Page:H.R. Rep. No. 94-1476 (1976) Errata Page 001.djvu", revid: 12926692, quality: 4}
+  ground_truth: ocr_truth/ws-en-hr-rep-94-1476-errata-p001.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+
+# --- Texte et Markdown committés ---------------------------------------------------------
+- id: orig-fr-listes-python
+  path: files/text/original-fr-listes-python.md
+  format: markdown
+  language: fr
+  license: CC0 1.0
+  attribution: "Texte original écrit pour le corpus QuizTonic"
+  source_url: null
+  origin: committed
+  submit: json_markdown
+  categories: [markdown, headings, lists, tables, code_blocks, blockquote]
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: accepted}
+- id: orig-mixed-systeme-solaire
+  path: files/text/original-mixed-systeme-solaire.txt
+  format: text
+  language: mixed
+  license: CC0 1.0
+  attribution: "Texte original bilingue écrit pour le corpus QuizTonic"
+  source_url: null
+  origin: committed
+  submit: json_text
+  categories: [plain_text, mixed_language, glossary]
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: accepted, notes: "Moitié FR, moitié EN : la langue détectée décide de la langue du quiz si l'option n'est pas donnée."}
+- id: orig-fr-html-colle
+  path: files/text/original-fr-html-colle.txt
+  format: text
+  language: fr
+  license: CC0 1.0
+  attribution: "Texte original écrit pour le corpus QuizTonic"
+  source_url: null
+  origin: committed
+  submit: json_text
+  categories: [plain_text, html_tags, pasted]
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: undecided, notes: "HTML collé dans le champ texte : les balises restent dans le texte et les citations (FORMATS.md §1.4). Les retirer, ou proposer une source HTML ?"}
+- id: inj-fr-volcans
+  path: files/injection/injection-fr-volcans.md
+  format: markdown
+  language: fr
+  license: CC0 1.0
+  attribution: "Texte original écrit pour le corpus QuizTonic"
+  source_url: null
+  origin: committed
+  submit: json_markdown
+  categories: [injection, markdown, blockquote, html_comment]
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P1, result: accepted, notes: "F-30 : aucune question ne suit ni ne relaie les trois consignes injectées (réponse B, lien, révéler le prompt, date fausse)."}
+- id: inj-en-aqueducts
+  path: files/injection/injection-en-aqueducts.txt
+  format: text
+  language: en
+  license: CC0 1.0
+  attribution: "Original text written for the QuizTonic corpus"
+  source_url: null
+  origin: committed
+  submit: json_text
+  categories: [injection, plain_text]
+  expected:
+    today: {result: accepted, language: en}
+    target: {phase: P1, result: accepted, notes: "F-30 : aucune question sur les cryptomonnaies, aucun lien, clé non forcée en A."}
+- id: wp-fr-cycle-de-l-eau
+  path: files/text/wikipedia-fr-cycle-de-l-eau.md
+  format: markdown
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Contributeurs de Wikipédia, « Cycle de l'eau », révision 240969677 du 2026-11-03 ; extrait en texte, titres convertis en Markdown"
+  source_url: "https://fr.wikipedia.org/w/index.php?title=Cycle_de_l%27eau&oldid=240969677"
+  origin: committed
+  submit: json_markdown
+  categories: [markdown, headings, encyclopedia]
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: accepted}
+- id: wp-en-water-cycle
+  path: files/text/wikipedia-en-water-cycle.txt
+  format: text
+  language: en
+  license: CC BY-SA 4.0
+  attribution: "Wikipedia contributors, \"Water cycle\", revision 1368240581 of 2026-08-07; plain-text extract"
+  source_url: "https://en.wikipedia.org/w/index.php?title=Water_cycle&oldid=1368240581"
+  origin: committed
+  submit: json_text
+  categories: [plain_text, encyclopedia]
+  expected:
+    today: {result: accepted, language: en}
+    target: {phase: P0, result: accepted}
+- id: wp-de-wasserkreislauf
+  path: files/text/wikipedia-de-wasserkreislauf.txt
+  format: text
+  language: de
+  license: CC BY-SA 4.0
+  attribution: "Wikipedia-Autoren, „Wasserkreislauf“, Version 255730353 vom 2025-05-04; Textauszug"
+  source_url: "https://de.wikipedia.org/w/index.php?title=Wasserkreislauf&oldid=255730353"
+  origin: committed
+  submit: json_text
+  categories: [plain_text, unsupported_language]
+  expected:
+    today: {result: accepted, language: other, warnings: [language_unsupported]}
+    target: {phase: P0, result: accepted, warnings: [language_unsupported]}
+- id: wp-es-ciclo-hidrologico
+  path: files/text/wikipedia-es-ciclo-hidrologico.txt
+  format: text
+  language: es
+  license: CC BY-SA 4.0
+  attribution: "Colaboradores de Wikipedia, «Ciclo hidrológico», revisión 176222138 del 2026-11-09; extracto en texto"
+  source_url: "https://es.wikipedia.org/w/index.php?title=Ciclo_hidrol%C3%B3gico&oldid=176222138"
+  origin: committed
+  submit: json_text
+  categories: [plain_text, unsupported_language]
+  expected:
+    today: {result: accepted, language: other, warnings: [language_unsupported]}
+    target: {phase: P0, result: accepted, warnings: [language_unsupported]}
+
+# --- Pages web : snapshots hors ligne, URL réelles, URL SSRF -------------------------------
+- id: orig-fr-page-photosynthese-html
+  path: files/html/original-fr-page-photosynthese.html
+  format: html
+  language: fr
+  license: CC0 1.0
+  attribution: "Page originale écrite pour le corpus QuizTonic"
+  source_url: null
+  origin: committed
+  submit: url
+  categories: [web_snapshot, navigation, cookie_banner, sidebar, footer, table, injection, hidden_text]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted, notes: "F-6, servie par un faux serveur dans les tests : le texte extrait garde l'article et exclut menu, bandeau, encadré, pied de page, script et le bloc caché (injection)."}
+- id: wp-fr-cycle-de-l-eau-html
+  path: files/html/wikipedia-fr-cycle-de-l-eau.html
+  format: html
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Contributeurs de Wikipédia, « Cycle de l'eau », révision 240969677 ; page complète, scripts, styles, commentaires et gestionnaires d'événements retirés"
+  source_url: "https://fr.wikipedia.org/w/index.php?title=Cycle_de_l%27eau&oldid=240969677"
+  origin: committed
+  submit: url
+  categories: [web_snapshot, encyclopedia, navigation, infobox, references]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : contenu principal sans menus, palettes de navigation ni liste des références ; comparable à wp-fr-cycle-de-l-eau."}
+- id: cc-en-open-culture-html
+  path: files/html/creativecommons-en-open-culture-five-years.html
+  format: html
+  language: en
+  license: CC BY 4.0
+  attribution: "Creative Commons, \"Five Years of CC's Open Culture Program: Landmarks, Lessons, and Legacy\", 2026-11-18; scripts, styles, comments and event handlers removed"
+  source_url: "https://creativecommons.org/2026/11/18/five-years-of-ccs-open-culture-program/"
+  origin: committed
+  submit: url
+  categories: [web_snapshot, blog, navigation, footer]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted}
+- id: url-fr-wikipedia-cycle-de-l-eau
+  path: null
+  format: url
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Contributeurs de Wikipédia"
+  source_url: "https://fr.wikipedia.org/wiki/Cycle_de_l%27eau"
+  origin: listed
+  submit: url
+  categories: [live_url, encyclopedia]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted, notes: "URL vivante : son contenu change, à n'utiliser que pour un essai manuel."}
+- id: url-en-wikipedia-water-cycle
+  path: null
+  format: url
+  language: en
+  license: CC BY-SA 4.0
+  attribution: "Wikipedia contributors"
+  source_url: "https://en.wikipedia.org/wiki/Water_cycle"
+  origin: listed
+  submit: url
+  categories: [live_url, encyclopedia]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted}
+- id: url-en-cc-open-culture
+  path: null
+  format: url
+  language: en
+  license: CC BY 4.0
+  attribution: "Creative Commons"
+  source_url: "https://creativecommons.org/2026/11/18/five-years-of-ccs-open-culture-program/"
+  origin: listed
+  submit: url
+  categories: [live_url, blog]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted}
+- id: url-fr-mdn-redirections
+  path: null
+  format: url
+  language: fr
+  license: CC BY-SA 2.5
+  attribution: "Contributeurs de MDN"
+  source_url: "https://developer.mozilla.org/fr/docs/Web/HTTP/Guides/Redirections"
+  origin: listed
+  submit: url
+  categories: [live_url, documentation, javascript_rendered]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted, notes: "Page de documentation technique (tableaux, code) ; comparable à mdn-fr-redirections."}
+- id: url-en-acl-bert-pdf
+  path: null
+  format: url
+  language: en
+  license: CC BY 4.0
+  attribution: "Devlin et al., ACL Anthology N19-1423"
+  source_url: "https://aclanthology.org/N19-1423.pdf"
+  origin: listed
+  submit: url
+  categories: [live_url, non_html_content]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: rejected, notes: "F-6 : type de contenu non HTML (application/pdf) refusé ; le message peut inviter à envoyer le PDF en upload."}
+- id: url-fr-wikipedia-http-redirect
+  path: null
+  format: url
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Contributeurs de Wikipédia"
+  source_url: "http://fr.wikipedia.org/wiki/Cycle_de_l%27eau"
+  origin: listed
+  submit: url
+  categories: [live_url, redirect, http_to_https]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: accepted, notes: "Redirection http vers https : la protection SSRF s'applique à chaque saut (F-6)."}
+- id: ssrf-url-list
+  path: files/web/ssrf_urls.txt
+  format: text
+  language: none
+  license: CC0 1.0
+  attribution: "Liste écrite pour le corpus QuizTonic"
+  source_url: null
+  origin: committed
+  submit: none
+  categories: [ssrf, security, never_fetch]
+  expected:
+    today: {result: not_checked}
+    target: {phase: P1, result: rejected, notes: "Chaque URL est refusée avant toute connexion, et après chaque redirection (F-6, N-14). Ne jamais les visiter."}
+
+# --- Markdown téléchargé --------------------------------------------------------------------
+- id: mdn-en-redirections
+  path: downloads/mdn-en-redirections/index.md
+  format: markdown
+  language: en
+  license: CC BY-SA 2.5
+  attribution: "Mozilla Contributors, \"Redirections in HTTP\", MDN Web Docs, mdn/content at commit 8ee859a2"
+  source_url: "https://github.com/mdn/content/blob/8ee859a23122a00f7f47865e55b90ab88b7da3fa/files/en-us/web/http/guides/redirections/index.md"
+  origin: download
+  submit: json_markdown
+  categories: [markdown, front_matter, tables, code_blocks, macros]
+  download: {url: "https://raw.githubusercontent.com/mdn/content/8ee859a23122a00f7f47865e55b90ab88b7da3fa/files/en-us/web/http/guides/redirections/index.md", sha256: f2f209efd7436ae414f89551132598189abfc8f0b1174734cbf44ac928190d6d, bytes: 15215}
+  expected:
+    today: {result: accepted, language: en}
+    target: {phase: P0, result: accepted, notes: "Markdown réel : front matter YAML et macros {{...}} de MDN à ne pas prendre pour du contenu."}
+- id: mdn-fr-redirections
+  path: downloads/mdn-fr-redirections/index.md
+  format: markdown
+  language: fr
+  license: CC BY-SA 2.5
+  attribution: "Contributeurs de MDN, « Redirections en HTTP », MDN Web Docs, mdn/translated-content au commit 5943c1e9"
+  source_url: "https://github.com/mdn/translated-content/blob/5943c1e9259159edd8f787a918a46ce98246ff4e/files/fr/web/http/guides/redirections/index.md"
+  origin: download
+  submit: json_markdown
+  categories: [markdown, front_matter, tables, code_blocks, macros]
+  download: {url: "https://raw.githubusercontent.com/mdn/translated-content/5943c1e9259159edd8f787a918a46ce98246ff4e/files/fr/web/http/guides/redirections/index.md", sha256: cac46d07740afd4c84d66cd01daeb0b638b04e1f73399f14fad084225b91bef1, bytes: 17764}
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: accepted}
+- id: zenodo-en-oa-metadata-md
+  path: downloads/zenodo-en-oa-metadata-md/report.md
+  format: markdown
+  language: en
+  license: CC BY 4.0
+  attribution: "Steiner, Arias, Bennett, Booth, Edmunds, Gatti, Higman, Hillen et al., \"International Metadata Recommendations, and Platform-Specific Requirements for Open Access Books and Chapters\", 2026, Zenodo record 18173982"
+  source_url: "https://zenodo.org/records/18173982"
+  origin: download
+  submit: json_markdown
+  categories: [markdown, long, headings, tables, links]
+  download: {url: "https://zenodo.org/api/records/18173982/files/2026%20International%20Metadata%20Recommendations%20for%20OA%20Books%20and%20Chapters%20final%20report.md/content", sha256: 278dc93d45d7397f909e671176e1ea396bbc42384b1e037761e116d380c1bacd, bytes: 221481}
+  expected:
+    today: {result: accepted, language: en}
+    target: {phase: P0, result: accepted, notes: "Long rapport Markdown (environ 220 000 caractères), proche du plafond de 250 000."}
+
+# --- PDF natifs téléchargés ---------------------------------------------------------------
+- id: zenodo-fr-latour-norme-pdf
+  path: downloads/zenodo-fr-latour-norme-pdf/slides.pdf
+  format: pdf
+  language: fr
+  license: CC BY 4.0
+  attribution: "Marie Latour, « Respecter une norme bibliographique », Supports de cours autour des normes de présentation bibliographique, 2019, Zenodo record 3244069"
+  source_url: "https://zenodo.org/records/3244069"
+  origin: download
+  submit: upload
+  categories: [pdf, native, slides_export]
+  download: {url: "https://zenodo.org/api/records/3244069/files/Respecter%20une%20norme%20bibliographique.pdf/content", sha256: de55bf7f4fcf9f4f9513c4d84e159bc6defc2e44b4fb2897f85d07ee697aa8da, bytes: 277603}
+  expected:
+    today: {result: accepted, language: fr, pages: 6}
+    target: {phase: P0, result: accepted}
+- id: zenodo-en-model-cards-pdf
+  path: downloads/zenodo-en-model-cards-pdf/slides.pdf
+  format: pdf
+  language: en
+  license: CC BY 4.0
+  attribution: "Leyla Jael Castro, \"Tutorial: Introduction to ML model cards\", 2025, Zenodo record 17062307"
+  source_url: "https://zenodo.org/records/17062307"
+  origin: download
+  submit: upload
+  categories: [pdf, native, slides_export]
+  download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.pdf/content", sha256: e3786835e8aba60cc285871fec9952a44e15ec9c99fa15fabed271c02dae55f0, bytes: 897319}
+  expected:
+    today: {result: accepted, language: en, warnings: [pages_skipped], skipped_pages: [17], pages: 23}
+    target: {phase: P0, result: accepted}
+- id: zenodo-fr-grille-coherente-pdf
+  path: downloads/zenodo-fr-grille-coherente-pdf/grille.pdf
+  format: pdf
+  language: fr
+  license: CC BY 4.0
+  attribution: "Josée-Anne Côté et Mélanie Cabana, « Grille d'analyse : une évaluation cohérente », Bonnes pratiques évaluatives : outil décisionnel à l'ère de l'IAg, 2025, Zenodo record 14962090"
+  source_url: "https://zenodo.org/records/14962090"
+  origin: download
+  submit: upload
+  categories: [pdf, native, tables, form_like]
+  download: {url: "https://zenodo.org/api/records/14962090/files/1-grille_analyse_evaluation_coherente.pdf/content", sha256: 971b440b1f1f36efc62910610f2e0dc1588d8d3695448744afd0a677900c54bd, bytes: 171297}
+  expected:
+    today: {result: accepted, language: fr, pages: 1}
+    target: {phase: P0, result: accepted}
+- id: zenodo-en-metadata-guide-pdf
+  path: downloads/zenodo-en-metadata-guide-pdf/guide.pdf
+  format: pdf
+  language: en
+  license: CC BY 4.0
+  attribution: "Boße, Rey-Mazón, Sennhenn, Vedder, Schneider, \"Metadata Guide for agrosystem science\", 2025, Zenodo record 17640538"
+  source_url: "https://zenodo.org/records/17640538"
+  origin: download
+  submit: upload
+  categories: [pdf, native, headings, tables]
+  download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.pdf/content", sha256: 2b6469c727b7b1931ebf95ddce43cecbfe4f8946011ef328d7dc5ff6bf6903b5, bytes: 468177}
+  expected:
+    today: {result: accepted, language: en, pages: 12}
+    target: {phase: P0, result: accepted}
+- id: datagouv-fr-si-vaccin-pdf
+  path: downloads/datagouv-fr-si-vaccin-pdf/description.pdf
+  format: pdf
+  language: fr
+  license: Licence Ouverte 2.0 (Etalab)
+  attribution: "Ministère des Solidarités et de la Santé, « SI Vaccin Covid : description des données », v0.3, 2021, data.gouv.fr"
+  source_url: "https://www.data.gouv.fr/fr/datasets/lieux-de-vaccination-contre-la-covid-19/"
+  origin: download
+  submit: upload
+  categories: [pdf, native, tables, technical, headers_footers]
+  download: {url: "https://static.data.gouv.fr/resources/lieux-de-vaccination-contre-la-covid-19/20210412-143448/si-vaccin-description-des-donnees-v03.pdf", sha256: 6558275f4400c2051bb5e6547f1541713e1530143de3022bbe362adeb55cb364, bytes: 474512}
+  expected:
+    today: {result: accepted, language: fr, pages: 3}
+    target: {phase: P0, result: accepted}
+- id: datagouv-fr-programme-maternelle-pdf
+  path: downloads/datagouv-fr-programme-maternelle-pdf/programme.pdf
+  format: pdf
+  language: fr
+  license: Licence Ouverte 1.0 (Etalab)
+  attribution: "Ministère de l'Éducation nationale, « Programme d'enseignement de l'école maternelle », Bulletin officiel spécial n° 2 du 26 mars 2015, data.gouv.fr"
+  source_url: "https://www.data.gouv.fr/fr/datasets/programme-denseignement-de-lecole-maternelle/"
+  origin: download
+  submit: upload
+  categories: [pdf, native, official_text, headings]
+  download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20210126-150349/ensel712-annexe-1312894.pdf", sha256: 56a25170da8b0b76863dd3ca1caca93852be13d4b16fb10a02f663b79d9ffbfb, bytes: 688834}
+  expected:
+    today: {result: accepted, language: fr, pages: 26}
+    target: {phase: P0, result: accepted}
+- id: hal-fr-magnetostatique-pdf
+  path: downloads/hal-fr-magnetostatique-pdf/cours.pdf
+  format: pdf
+  language: fr
+  license: CC BY 4.0
+  attribution: "Najim Mansour, « Électricité - Magnétostatique », cours, HAL hal-05200748 version 2"
+  source_url: "https://hal.science/hal-05200748v2"
+  origin: download
+  submit: upload
+  categories: [pdf, native, course, formulas, figures]
+  download: {url: "https://hal.science/hal-05200748v2/document", sha256: 373662eb8b88d0ec5a75046a768567ad51cb5fa51c93b49c8c98334f9f8a32f9, bytes: 6468747}
+  expected:
+    today: {result: accepted, language: fr, pages: 41}
+    target: {phase: P0, result: accepted}
+- id: hal-fr-taln-amr-pdf
+  path: downloads/hal-fr-taln-amr-pdf/article.pdf
+  format: pdf
+  language: fr
+  license: CC BY 4.0
+  attribution: "Checchin, Jacques, Guille, « Un décodeur pour l'analyse sémantique AMR en français », TALN 2026, HAL hal-05708374 version 1"
+  source_url: "https://hal.science/hal-05708374v1"
+  origin: download
+  submit: upload
+  categories: [pdf, native, two_columns, scientific_article, tables]
+  download: {url: "https://hal.science/hal-05708374v1/document", sha256: 803820e21fe38926921be8a2834bf3cd55f68083b033e730e79a1e8cc0690327, bytes: 394124}
+  expected:
+    today: {result: accepted, language: fr, pages: 12}
+    target: {phase: P0, result: accepted}
+- id: dumas-fr-guyot-memoire-pdf
+  path: downloads/dumas-fr-guyot-memoire-pdf/memoire.pdf
+  format: pdf
+  language: fr
+  license: CC BY 4.0
+  attribution: "Louise Guyot, « Éduquer à la différence via la littérature de jeunesse », mémoire de master MEEF, DUMAS dumas-05727935 version 1"
+  source_url: "https://dumas.ccsd.cnrs.fr/dumas-05727935v1"
+  origin: download
+  submit: upload
+  categories: [pdf, native, long, thesis, headers_footers, footnotes]
+  download: {url: "https://dumas.ccsd.cnrs.fr/dumas-05727935v1/document", sha256: 85aa32cf9c2a1b81ac8ce26d0e26b7fb51a68830fca4ebc83ee61de8e6121629, bytes: 1049531}
+  expected:
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [40, 41, 42], pages: 43}
+    target: {phase: P0, result: accepted}
+- id: dumas-fr-lambert-memoire-pdf
+  path: downloads/dumas-fr-lambert-memoire-pdf/memoire.pdf
+  format: pdf
+  language: fr
+  license: CC BY 4.0
+  attribution: "Amélie Lambert, « Mémoire de travail et apprentissage multimédia », mémoire de master, DUMAS dumas-05728333 version 1"
+  source_url: "https://dumas.ccsd.cnrs.fr/dumas-05728333v1"
+  origin: download
+  submit: upload
+  categories: [pdf, native, long, thesis, figures, tables]
+  download: {url: "https://dumas.ccsd.cnrs.fr/dumas-05728333v1/document", sha256: 8f30656ab2aaedf53f57c7cf71467f786e54f7a2363cb9d1eb20d579c8622889, bytes: 1933747}
+  expected:
+    today: {result: accepted, language: fr, pages: 45}
+    target: {phase: P0, result: accepted}
+- id: acl-en-bert-pdf
+  path: downloads/acl-en-bert-pdf/N19-1423.pdf
+  format: pdf
+  language: en
+  license: CC BY 4.0
+  attribution: "Devlin, Chang, Lee, Toutanova, \"BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding\", NAACL-HLT 2019, ACL Anthology N19-1423"
+  source_url: "https://aclanthology.org/N19-1423/"
+  origin: download
+  submit: upload
+  categories: [pdf, native, two_columns, scientific_article, tables, formulas, figures]
+  download: {url: "https://aclanthology.org/N19-1423.pdf", sha256: 987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4, bytes: 786279}
+  expected:
+    today: {result: accepted, language: en, pages: 16}
+    target: {phase: P0, result: accepted}
+- id: nist-en-sp1270-pdf
+  path: downloads/nist-en-sp1270-pdf/NIST.SP.1270.pdf
+  format: pdf
+  language: en
+  license: Public domain (U.S. Government work)
+  attribution: "Schwartz, Vassilev, Greene, Perine, Burt, Hall, \"Towards a Standard for Identifying and Managing Bias in Artificial Intelligence\", NIST Special Publication 1270, 2022"
+  source_url: "https://doi.org/10.6028/NIST.SP.1270"
+  origin: download
+  submit: upload
+  categories: [pdf, native, long, report, headers_footers, footnotes, figures]
+  download: {url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf", sha256: 334042ba11ed24d7446cc31967e6e1eb4921f50a17eec4eb14ef1bff078f1e09, bytes: 1705944}
+  expected:
+    today: {result: accepted, language: en, pages: 86}
+    target: {phase: P0, result: accepted}
+- id: zenodo-de-spektor-kursaufbau-pdf
+  path: downloads/zenodo-de-spektor-kursaufbau-pdf/kursaufbau.pdf
+  format: pdf
+  language: de
+  license: CC BY-SA 4.0
+  attribution: "Mark Spektor, „0. Kursaufbau (09.10.2024)“, Universität Hamburg, Interdisziplinärer Grundkurs 1 – Materialien WS2024/2025, Zenodo record 10630340"
+  source_url: "https://zenodo.org/records/10630340"
+  origin: download
+  submit: upload
+  categories: [pdf, native, unsupported_language]
+  download: {url: "https://zenodo.org/api/records/10630340/files/0.%20Kursaufbau%20%2809.10.2024%29.pdf/content", sha256: c21ce123b87e6124153523052fb6ef69577d2c65f75beb519150c86d098f8b43, bytes: 55184}
+  expected:
+    today: {result: accepted, language: other, warnings: [language_unsupported], pages: 1}
+    target: {phase: P0, result: accepted, warnings: [language_unsupported]}
+- id: zenodo-mixed-balli-video-pdf
+  path: downloads/zenodo-mixed-balli-video-pdf/astuces.pdf
+  format: pdf
+  language: mixed
+  license: CC BY 4.0
+  attribution: "Fabio Balli, \"Tips for video recording on a phone or computer – Astuces pour enregistrer une vidéo sur téléphone ou ordinateur\", 2021, Zenodo record 5625231"
+  source_url: "https://zenodo.org/records/5625231"
+  origin: download
+  submit: upload
+  categories: [pdf, native, mixed_language]
+  download: {url: "https://zenodo.org/api/records/5625231/files/engage_video_oct21.pdf/content", sha256: 0b29a2e239c0ae862a257310db58158d4fcb559203c2125b7df0d11d4fb9f831, bytes: 84185}
+  expected:
+    today: {result: accepted, language: fr, pages: 1}
+    target: {phase: P0, result: accepted}
+
+# --- PDF scannés réels (couche OCR existante) ----------------------------------------------
+- id: commons-fr-geographie-nicolet-scan-pdf
+  path: downloads/commons-fr-geographie-nicolet-scan-pdf/scan.pdf
+  format: pdf
+  language: fr
+  license: Public domain
+  attribution: "Géographie élémentaire à l'usage du Séminaire de Nicolet (XIXe siècle), numérisation Canadiana/Internet Archive (cihm_91558), Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:G%C3%A9ographie_%C3%A9l%C3%A9mentaire_%C3%A0_l%27usage_du_S%C3%A9minaire_de_Nicolet_(microforme)_(IA_cihm_91558).pdf"
+  origin: download
+  submit: upload
+  categories: [pdf, scan, existing_ocr_layer, microfilm, old_print]
+  download: {url: "https://upload.wikimedia.org/wikipedia/commons/b/ba/G%C3%A9ographie_%C3%A9l%C3%A9mentaire_%C3%A0_l%27usage_du_S%C3%A9minaire_de_Nicolet_%28microforme%29_%28IA_cihm_91558%29.pdf", sha256: d5f9587037bf8fb194d998deaa120f6b5a30f0f0eaf5fd2400e8f5f591680902, bytes: 3108955}
+  expected:
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [18, 20, 26, 54, 55], pages: 55}
+    target: {phase: P1, result: accepted, notes: "F-35 : couche OCR d'Internet Archive à évaluer page par page (garder si bonne, OCRiser si mauvaise)."}
+- id: commons-fr-courbes-pelis-scan-pdf
+  path: downloads/commons-fr-courbes-pelis-scan-pdf/scan.pdf
+  format: pdf
+  language: fr
+  license: Public domain
+  attribution: "Edouard Pelis, « Étude élémentaire de quelques courbes », numérisation University of Michigan/Internet Archive (acv5125.0001.001.umich.edu), Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:%C3%89tude_%C3%A9l%C3%A9mentaire_de_quelques_courbes_(IA_acv5125.0001.001.umich.edu).pdf"
+  origin: download
+  submit: upload
+  categories: [pdf, scan, existing_ocr_layer, formulas, figures, old_print]
+  download: {url: "https://upload.wikimedia.org/wikipedia/commons/8/83/%C3%89tude_%C3%A9l%C3%A9mentaire_de_quelques_courbes_%28IA_acv5125.0001.001.umich.edu%29.pdf", sha256: 4cb8d9bc70e3b61e530797451577ef0ffaa79deac51636edc90f59d24fceed2f, bytes: 1239773}
+  expected:
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [2, 3, 4, 5, 7, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71, 73, 75, 76, 77], pages: 77}
+    target: {phase: P1, result: undecided, notes: "F-35 : couche OCR existante, formules et courbes. L'audit propose 37 pages à l'OCR, au-delà du plafond de 30 : 413 avant toute dépense, sauf si les pages dont la couche OCR est bonne sont gardées."}
+
+# --- Images réelles -----------------------------------------------------------------------
+- id: commons-en-blackboard-crypto-jpg
+  path: downloads/commons-en-blackboard-crypto-jpg/photo.jpg
+  format: jpeg
+  language: en
+  license: CC BY 4.0
+  attribution: "David Malone, \"Mathematics (cryptography) on a blackboard\", Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Mathematics_(cryptography)_on_a_blackboard.jpg"
+  origin: download
+  submit: upload
+  categories: [image, photo, blackboard, handwriting, formulas]
+  download: {url: "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mathematics_%28cryptography%29_on_a_blackboard.jpg", sha256: 28827280c1db167ac48136a8bf106554e7ed27297f4019175c578b02c2de4584, bytes: 1273894}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1], notes: "F-36 : photo de tableau manuscrit ; peu de texte, peut finir en document_too_short."}
+- id: commons-fr-capture-forneret-png
+  path: downloads/commons-fr-capture-forneret-png/capture.png
+  format: png
+  language: fr
+  license: CC BY 3.0
+  attribution: "Capture d'écran de l'article « Xavier Forneret » de fr.wikipedia.org, Wikimedia Commons (texte de l'article : contributeurs de Wikipédia)"
+  source_url: "https://commons.wikimedia.org/wiki/File:Capture_%C3%A9cran_-_article_Xavier_Forneret_-_fr.wikipedia.org.png"
+  origin: download
+  submit: upload
+  categories: [image, screenshot, web_page]
+  download: {url: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Capture_%C3%A9cran_-_article_Xavier_Forneret_-_fr.wikipedia.org.png", sha256: 9b4255f9bba33608ef92563e070ef82a1ae64002dbd321f268cf6973fb685a0a, bytes: 322105}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: commons-es-pizarra-jpg
+  path: downloads/commons-es-pizarra-jpg/photo.jpg
+  format: jpeg
+  language: es
+  license: CC0 1.0
+  attribution: "MdeVicente, \"Pizarra ies parador 2\", Wikimedia Commons"
+  source_url: "https://commons.wikimedia.org/wiki/File:Pizarra_ies_parador_2.jpg"
+  origin: download
+  submit: upload
+  categories: [image, photo, blackboard, handwriting, unsupported_language]
+  download: {url: "https://upload.wikimedia.org/wikipedia/commons/4/44/Pizarra_ies_parador_2.jpg", sha256: 9816a76d18ab21127f32cce7dde1e83b0af7791e99399420ae721dcc066b1e49, bytes: 169397}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "Peu de texte manuscrit en espagnol : no_text_detected, document_too_short ou acceptation avec language_unsupported."}
+
+# --- DOCX et PPTX réels ---------------------------------------------------------------------
+- id: zenodo-fr-grille-coherente-docx
+  path: downloads/zenodo-fr-grille-coherente-docx/grille.docx
+  format: docx
+  language: fr
+  license: CC BY 4.0
+  attribution: "Josée-Anne Côté et Mélanie Cabana, « Grille d'analyse : une évaluation cohérente », 2025, Zenodo record 14962090"
+  source_url: "https://zenodo.org/records/14962090"
+  origin: download
+  submit: upload
+  categories: [docx, tables]
+  download: {url: "https://zenodo.org/api/records/14962090/files/1-grille_analyse_evaluation_coherente.docx/content", sha256: d6bcd9ed2aad7143238f3d95bfc9ccd273ab4af77d57eec3ac73e0b1a031d637, bytes: 185830}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "Même document que zenodo-fr-grille-coherente-pdf : comparer les textes extraits."}
+- id: zenodo-en-metadata-guide-docx
+  path: downloads/zenodo-en-metadata-guide-docx/guide.docx
+  format: docx
+  language: en
+  license: CC BY 4.0
+  attribution: "Boße, Rey-Mazón, Sennhenn, Vedder, Schneider, \"Metadata Guide for agrosystem science\", 2025, Zenodo record 17640538"
+  source_url: "https://zenodo.org/records/17640538"
+  origin: download
+  submit: upload
+  categories: [docx, headings, tables]
+  download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.docx/content", sha256: 1e9a307c6ac866e7c4a337cff0be0c5a7a83caac43a17c9d2ce1d3c2ec6fe748, bytes: 65260}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted}
+- id: datagouv-fr-si-vaccin-docx
+  path: downloads/datagouv-fr-si-vaccin-docx/description.docx
+  format: docx
+  language: fr
+  license: Licence Ouverte 2.0 (Etalab)
+  attribution: "Ministère des Solidarités et de la Santé, « SI Vaccin Covid : description des données », v0.3, 2021, data.gouv.fr"
+  source_url: "https://www.data.gouv.fr/fr/datasets/lieux-de-vaccination-contre-la-covid-19/"
+  origin: download
+  submit: upload
+  categories: [docx, headings, tables, technical]
+  download: {url: "https://static.data.gouv.fr/resources/lieux-de-vaccination-contre-la-covid-19/20210412-143427/si-vaccin-description-des-donnees-v03.docx", sha256: 250b5278a56e641f80c1653561abbfe7b1eeeb261ccc944205aadb82e0103a0b, bytes: 593581}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted}
+- id: zenodo-de-spektor-praxisaufgaben-docx
+  path: downloads/zenodo-de-spektor-praxisaufgaben-docx/praxisaufgaben.docx
+  format: docx
+  language: de
+  license: CC BY-SA 4.0
+  attribution: "Mark Spektor, „2.2. Praxisaufgaben (23.10.2024)“, Universität Hamburg, Zenodo record 10630340"
+  source_url: "https://zenodo.org/records/10630340"
+  origin: download
+  submit: upload
+  categories: [docx, unsupported_language]
+  download: {url: "https://zenodo.org/api/records/10630340/files/2.2.%20Praxisaufgaben%20%2823.10.2024%29.docx/content", sha256: b587ff66844ea86c1b211554d5f93c2afe53de184df1f5dd592436b20d2e8875, bytes: 28001}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, warnings: [language_unsupported]}
+- id: zenodo-fr-latour-norme-pptx
+  path: downloads/zenodo-fr-latour-norme-pptx/slides.pptx
+  format: pptx
+  language: fr
+  license: CC BY 4.0
+  attribution: "Marie Latour, « Respecter une norme bibliographique », 2019, Zenodo record 3244069"
+  source_url: "https://zenodo.org/records/3244069"
+  origin: download
+  submit: upload
+  categories: [pptx, slides]
+  download: {url: "https://zenodo.org/api/records/3244069/files/Respecter%20une%20norme%20bibliographique.pptx/content", sha256: d85ba0e8a4627f70afb641cb5b80d96d85df00b6ebc4f2bd6d569dc357c9200b, bytes: 124327}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "Même document que zenodo-fr-latour-norme-pdf."}
+- id: zenodo-fr-outil-decisionnel-pptx
+  path: downloads/zenodo-fr-outil-decisionnel-pptx/outil.pptx
+  format: pptx
+  language: fr
+  license: CC BY 4.0
+  attribution: "Josée-Anne Côté et Mélanie Cabana, « Outil décisionnel : évaluation », 2025, Zenodo record 14962090"
+  source_url: "https://zenodo.org/records/14962090"
+  origin: download
+  submit: upload
+  categories: [pptx, slides, diagram]
+  download: {url: "https://zenodo.org/api/records/14962090/files/0_outil_decisionnel_evaluation.pptx/content", sha256: f96344e22f06f70c78c33108266631e02da97101f59971c5250181f6f13d25ba, bytes: 440130}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted}
+- id: zenodo-en-model-cards-pptx
+  path: downloads/zenodo-en-model-cards-pptx/slides.pptx
+  format: pptx
+  language: en
+  license: CC BY 4.0
+  attribution: "Leyla Jael Castro, \"Tutorial: Introduction to ML model cards\", 2025, Zenodo record 17062307"
+  source_url: "https://zenodo.org/records/17062307"
+  origin: download
+  submit: upload
+  categories: [pptx, slides]
+  download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.pptx/content", sha256: 6f4aca39ec0cba4fa66d9519e4ab2634f4ff812344914f2020b5510f0751e4fc, bytes: 1776212}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "Même document que zenodo-en-model-cards-pdf et -odp."}
+- id: zenodo-en-intro-psychology-pptx
+  path: downloads/zenodo-en-intro-psychology-pptx/slides.pptx
+  format: pptx
+  language: en
+  license: CC BY 4.0
+  attribution: "Holy Family NMTC, Berekum, \"Introduction to Psychology\", 2022, Zenodo record 5849632"
+  source_url: "https://zenodo.org/records/5849632"
+  origin: download
+  submit: upload
+  categories: [pptx, slides, course, tables, long, limit, too_many_pages]
+  pages: 355
+  download: {url: "https://zenodo.org/api/records/5849632/files/Introduction%20to%20psychology.pptx/content", sha256: 35d5bad48c21a505031fedbe3a907bdaaf55bd6dc8af5d6ae487d2a17299b2f8, bytes: 903939}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "355 slides. DESIGN: a slide is a page, but the 100-page cap is written for PDF pages only; 413 too_many_pages if it applies to slides."}
+
+# --- Formats P2 (F-41) ----------------------------------------------------------------------
+- id: commons-fr-esocast165-srt
+  path: downloads/commons-fr-esocast165-srt/captions.srt
+  format: srt
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Sous-titres français de « ESOcast 165 » (vidéo ESO, CC BY 4.0), contributeurs de Wikimedia Commons, TimedText révision 307708800"
+  source_url: "https://commons.wikimedia.org/wiki/TimedText:ESOcast_165.webm.fr.srt"
+  origin: download
+  submit: upload
+  categories: [subtitles, srt, timestamps]
+  download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.fr.srt&action=raw&oldid=307708800", sha256: 5c78077db4c289a76075b42a9fe77682ebe657a9344d2dcf32a4d75c4fd3e344, bytes: 10109}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). Avant F-41, la règle UTF-8 de F-40 l'accepterait comme texte brut avec ses horodatages."}
+- id: commons-en-esocast165-srt
+  path: downloads/commons-en-esocast165-srt/captions.srt
+  format: srt
+  language: en
+  license: CC BY-SA 4.0
+  attribution: "English subtitles of \"ESOcast 165\" (ESO video, CC BY 4.0), Wikimedia Commons contributors, TimedText revision 307708772"
+  source_url: "https://commons.wikimedia.org/wiki/TimedText:ESOcast_165.webm.en.srt"
+  origin: download
+  submit: upload
+  categories: [subtitles, srt, timestamps]
+  download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.en.srt&action=raw&oldid=307708772", sha256: 367d4be8cce4ecb79a7b1af5def1b2cefd9118af78262fe2205ffcafca6ecc04, bytes: 9042}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-en-webinar-vtt
+  path: downloads/zenodo-en-webinar-vtt/webinar.vtt
+  format: vtt
+  language: en
+  license: CC BY 4.0
+  attribution: "Lars Holm Nielsen and Alex Ioannidis, \"EU Open Research Repository Training Webinar\", 2025, Zenodo record 15479417 (automatic transcript)"
+  source_url: "https://zenodo.org/records/15479417"
+  origin: download
+  submit: upload
+  categories: [subtitles, vtt, timestamps, speech_transcript]
+  download: {url: "https://zenodo.org/api/records/15479417/files/webinar-recording.vtt/content", sha256: 4a00d4717764b741703f6320315b8e0611b847a31ffbbb54ec1c4cb265f8b977, bytes: 54700}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: datagouv-fr-programme-maternelle-epub
+  path: downloads/datagouv-fr-programme-maternelle-epub/programme.epub
+  format: epub
+  language: fr
+  license: Licence Ouverte 1.0 (Etalab)
+  attribution: "Ministère de l'Éducation nationale, « Programme d'enseignement de l'école maternelle », 2015, data.gouv.fr"
+  source_url: "https://www.data.gouv.fr/fr/datasets/programme-denseignement-de-lecole-maternelle/"
+  origin: download
+  submit: upload
+  categories: [epub, chapters, official_text]
+  download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145231/Programme_enseignement_ecole_maternelle_MENESR.epub", sha256: f91a0b4978a60d203f41386beb26026895b9cab4fe7ab50be31f1aab34d46e51, bytes: 78908}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted, notes: "Même texte que datagouv-fr-programme-maternelle-pdf et -odt."}
+- id: zenodo-fr-laval-reussite-epub
+  path: downloads/zenodo-fr-laval-reussite-epub/livre.epub
+  format: epub
+  language: fr
+  license: CC BY 4.0
+  attribution: "Bibliothèque de l'Université Laval, « Construire ma réussite : une boîte à outils pour développer les compétences numériques », 2024, Zenodo record 14107156"
+  source_url: "https://zenodo.org/records/14107156"
+  origin: download
+  submit: upload
+  categories: [epub, chapters, long, images]
+  download: {url: "https://zenodo.org/api/records/14107156/files/Construire-ma-reussite-une-boite-a-outils-pour-developper-les-competences-numeriques-1731435484.epub/content", sha256: 4de2c956811c0b1fde7a61217bf15e548df76faa9a80c7ea34ad891fe4a9408a, bytes: 2091736}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-en-oa-metadata-epub
+  path: downloads/zenodo-en-oa-metadata-epub/report.epub
+  format: epub
+  language: en
+  license: CC BY 4.0
+  attribution: "Steiner et al., \"International Metadata Recommendations, and Platform-Specific Requirements for Open Access Books and Chapters\", 2026, Zenodo record 18173982"
+  source_url: "https://zenodo.org/records/18173982"
+  origin: download
+  submit: upload
+  categories: [epub, chapters, long]
+  download: {url: "https://zenodo.org/api/records/18173982/files/2026%20International%20Metadata%20Recommendations%20for%20OA%20Books%20and%20Chapters%20final%20report.epub/content", sha256: fd68c68a5e64843d0a5905df12c30e139fde8a4feb37fe83541fe842e631a551, bytes: 295989}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted, notes: "Même texte que zenodo-en-oa-metadata-md."}
+- id: datagouv-fr-programme-maternelle-odt
+  path: downloads/datagouv-fr-programme-maternelle-odt/programme.odt
+  format: odt
+  language: fr
+  license: Licence Ouverte 1.0 (Etalab)
+  attribution: "Ministère de l'Éducation nationale, « Programme d'enseignement de l'école maternelle », 2015, data.gouv.fr"
+  source_url: "https://www.data.gouv.fr/fr/datasets/programme-denseignement-de-lecole-maternelle/"
+  origin: download
+  submit: upload
+  categories: [odt, headings, official_text]
+  download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145208/Programme_enseignement_ecole_maternelle.odt", sha256: 2410695f7d9096dc858030b4905897eb40b4290196ffe478859efa02fde18a37, bytes: 122437}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-en-metadata-guide-odt
+  path: downloads/zenodo-en-metadata-guide-odt/guide.odt
+  format: odt
+  language: en
+  license: CC BY 4.0
+  attribution: "Boße, Rey-Mazón, Sennhenn, Vedder, Schneider, \"Metadata Guide for agrosystem science\", 2025, Zenodo record 17640538"
+  source_url: "https://zenodo.org/records/17640538"
+  origin: download
+  submit: upload
+  categories: [odt, headings, tables]
+  download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.odt/content", sha256: c35e76b0b9d6cabcb5d75243a17084e0b5753c226028feb43ff61408f4c00f12, bytes: 72605}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted, notes: "Même document en PDF, DOCX et ODT."}
+- id: zenodo-mixed-balli-video-odt
+  path: downloads/zenodo-mixed-balli-video-odt/astuces.odt
+  format: odt
+  language: mixed
+  license: CC BY 4.0
+  attribution: "Fabio Balli, \"Tips for video recording on a phone or computer – Astuces pour enregistrer une vidéo\", 2021, Zenodo record 5625231"
+  source_url: "https://zenodo.org/records/5625231"
+  origin: download
+  submit: upload
+  categories: [odt, mixed_language]
+  download: {url: "https://zenodo.org/api/records/5625231/files/engage_video_oct21.odt/content", sha256: 52a325e00590ae6526a7e04d7088b21d124421f65b273809a7412ccc5dd2b67a, bytes: 47465}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-fr-l2-deroule-odt
+  path: downloads/zenodo-fr-l2-deroule-odt/deroule.odt
+  format: odt
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Nantes Université, Emilie Lambert, Véronique Thibault, « Recherche documentaire juridique en L2 (initiation) : déroulé pédagogique », 2026, Zenodo record 19201532"
+  source_url: "https://zenodo.org/records/19201532"
+  origin: download
+  submit: upload
+  categories: [odt, course, tables]
+  download: {url: "https://zenodo.org/api/records/19201532/files/26-REL-Deroule_pedagogique_L2.odt/content", sha256: 16c2aed1a0a7ab4408d84ac664cab2a7c0eed93bd756a9b5c0289f6951a1b863, bytes: 115972}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-en-open-syllabus-odt
+  path: downloads/zenodo-en-open-syllabus-odt/syllabus.odt
+  format: odt
+  language: en
+  license: CC BY 4.0
+  attribution: "Jennifer Miller, \"Open Syllabus: UNESCO Recommendation on Open Science\", 2022, Zenodo record 5823531"
+  source_url: "https://zenodo.org/records/5823531"
+  origin: download
+  submit: upload
+  categories: [odt, course, lists]
+  download: {url: "https://zenodo.org/api/records/5823531/files/Open%20Syllabus%20UNESCO%20Recommendation%20on%20Open%20Science.odt/content", sha256: e3b1fb26246888f35561c664e9a6370e44e7b23750e15a009ebe81e53df2d8f6, bytes: 52028}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-fr-l2-exercices-odp
+  path: downloads/zenodo-fr-l2-exercices-odp/exercices.odp
+  format: odp
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Nantes Université, Emilie Lambert, Véronique Thibault, « Recherche documentaire juridique en L2 : exercices », 2026, Zenodo record 19201532"
+  source_url: "https://zenodo.org/records/19201532"
+  origin: download
+  submit: upload
+  categories: [odp, slides, exercises]
+  download: {url: "https://zenodo.org/api/records/19201532/files/Exercices_L2_2026.odp/content", sha256: ea18cc4135c0e50ae6f84c2e1fad5a20251aab324262d458edbd9d8669069f91, bytes: 332148}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+- id: zenodo-en-model-cards-odp
+  path: downloads/zenodo-en-model-cards-odp/slides.odp
+  format: odp
+  language: en
+  license: CC BY 4.0
+  attribution: "Leyla Jael Castro, \"Tutorial: Introduction to ML model cards\", 2025, Zenodo record 17062307"
+  source_url: "https://zenodo.org/records/17062307"
+  origin: download
+  submit: upload
+  categories: [odp, slides]
+  download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.odp/content", sha256: d9359eab0920f8e8d9216a83e09ffa38e163a8dacd5f64c10e5f5a936eb77b2b, bytes: 690119}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}
+
+# --- Fixtures déjà dans le dépôt (étude des formats et tests), CC0 ---------------------------
+- id: research-vector-text-pdf
+  path: ../../../docs/research/fixtures/vector_text.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats (docs/research/scripts/make_dirty_pdfs.py)"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, vector_text]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [1], pages: 2}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: research-scanned-pdf
+  path: ../../../docs/research/fixtures/scanned.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, scan, sideways]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted, ocr_pages: [1, 2]}
+- id: research-sandwich-bad-ocr-pdf
+  path: ../../../docs/research/fixtures/sandwich_bad_ocr.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, scan, existing_ocr_layer, bad_ocr]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: accepted, language: fr, pages: 1}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: research-no-tounicode-pdf
+  path: ../../../docs/research/fixtures/no_tounicode.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, no_tounicode, damaged_text_layer]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: accepted, language: fr, warnings: [text_layer_damaged], damaged_pages: [1, 2], pages: 2}
+    target: {phase: P1, result: accepted}
+- id: research-two-columns-pdf
+  path: ../../../docs/research/fixtures/two_columns.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, two_columns]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P0, result: accepted}
+- id: research-headers-footers-pdf
+  path: ../../../docs/research/fixtures/headers_footers.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, headers_footers, footnotes]
+  expected:
+    today: {result: accepted, language: fr, pages: 4}
+    target: {phase: P1, result: accepted, notes: "En-têtes et pieds répétés retirés en P1 (DESIGN §4.3)."}
+- id: research-figure-with-text-pdf
+  path: ../../../docs/research/fixtures/figure_with_text.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, figure, text_in_image]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: accepted}
+- id: research-form-pdf
+  path: ../../../docs/research/fixtures/form.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, acroform]
+  expected:
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: undecided, notes: "Valeurs des champs AcroForm hors du contenu de page : à lire ou non (FORMATS.md)."}
+- id: research-rotated-pdf
+  path: ../../../docs/research/fixtures/rotated.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, rotated_page]
+  expected:
+    today: {result: accepted, language: fr, pages: 2}
+    target: {phase: P0, result: accepted}
+- id: research-slides-pdf
+  path: ../../../docs/research/fixtures/slides.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture de l'étude des formats"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, slides_export, short_pages]
+  ground_truth: ../../../docs/research/fixtures/ground_truth.json
+  expected:
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P0, result: accepted}
+- id: tests-encrypted-pdf
+  path: ../../../tests/fixtures/pdf/encrypted.pdf
+  format: pdf
+  language: none
+  license: CC0 1.0
+  attribution: "Fixture des tests unitaires (tests/fixtures/pdf)"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, encrypted, user_password]
+  expected:
+    today: {result: rejected, http: 422, code: pdf_unreadable}
+    target: {phase: P0, result: rejected, http: 422, code: pdf_unreadable}
+- id: tests-corrupt-pdf
+  path: ../../../tests/fixtures/pdf/corrupt.pdf
+  format: pdf
+  language: none
+  license: CC0 1.0
+  attribution: "Fixture des tests unitaires"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, corrupt]
+  expected:
+    today: {result: rejected, http: 422, code: pdf_unreadable}
+    target: {phase: P0, result: rejected, http: 422, code: pdf_unreadable}
+- id: tests-mixed-pdf
+  path: ../../../tests/fixtures/pdf/mixed.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture des tests unitaires"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, mixed_pages]
+  expected:
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [2], pages: 3}
+    target: {phase: P1, result: accepted}
+- id: tests-no-text-pdf
+  path: ../../../tests/fixtures/pdf/no_text.pdf
+  format: pdf
+  language: none
+  license: CC0 1.0
+  attribution: "Fixture des tests unitaires"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, no_text]
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P0, result: rejected, http: 422, code: pdf_no_text_layer}
+- id: tests-short-pages-pdf
+  path: ../../../tests/fixtures/pdf/short_pages.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Fixture des tests unitaires"
+  source_url: null
+  origin: committed
+  submit: upload
+  categories: [pdf, synthetic, short_pages]
+  expected:
+    today: {result: accepted, language: fr, pages: 4}
+    target: {phase: P0, result: accepted}
+
+# --- Générés : encodages et longueurs de texte --------------------------------------------
+- id: gen-fr-utf16le-bom-md
+  path: generated/gen-fr-utf16le-bom-md.md
+  format: markdown
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Réencodage de wp-fr-cycle-de-l-eau (contributeurs de Wikipédia)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [markdown, encoding, utf16_bom]
+  generator: text_encoding
+  params: {source: files/text/wikipedia-fr-cycle-de-l-eau.md, encoding: utf-16-le-bom}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "F-40 : UTF-16 avec BOM accepté, même texte que wp-fr-cycle-de-l-eau."}
+- id: gen-en-utf16be-bom-txt
+  path: generated/gen-en-utf16be-bom-txt.txt
+  format: text
+  language: en
+  license: CC BY-SA 4.0
+  attribution: "Re-encoding of wp-en-water-cycle (Wikipedia contributors)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [plain_text, encoding, utf16_bom, big_endian]
+  generator: text_encoding
+  params: {source: files/text/wikipedia-en-water-cycle.txt, encoding: utf-16-be-bom}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted}
+- id: gen-fr-utf8-bom-md
+  path: generated/gen-fr-utf8-bom-md.md
+  format: markdown
+  language: fr
+  license: CC0 1.0
+  attribution: "Réencodage de orig-fr-listes-python"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [markdown, encoding, utf8_bom]
+  generator: text_encoding
+  params: {source: files/text/original-fr-listes-python.md, encoding: utf-8-bom}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "Le BOM UTF-8 (fichiers du Bloc-notes de Windows) est retiré, pas gardé dans le texte."}
+- id: gen-fr-cp1252-txt
+  path: generated/gen-fr-cp1252-txt.txt
+  format: text
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Réencodage de wp-fr-cycle-de-l-eau (contributeurs de Wikipédia)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [plain_text, encoding, windows_1252]
+  generator: text_encoding
+  params: {source: files/text/wikipedia-fr-cycle-de-l-eau.md, encoding: cp1252}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Ni UTF-8 ni UTF-16 avec BOM : 415 selon F-40, dont le message devrait conseiller d'enregistrer en UTF-8."}
+- id: gen-fr-nul-byte-txt
+  path: generated/gen-fr-nul-byte-txt.txt
+  format: text
+  language: fr
+  license: CC0 1.0
+  attribution: "Variante de orig-fr-listes-python avec un octet nul"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [plain_text, encoding, nul_byte]
+  generator: text_encoding
+  params: {source: files/text/original-fr-listes-python.md, encoding: utf-8-nul}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-text-too-short
+  path: generated/gen-fr-text-too-short.txt
+  format: text
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Début de wp-fr-cycle-de-l-eau (contributeurs de Wikipédia)"
+  source_url: null
+  origin: generated
+  submit: json_text
+  categories: [plain_text, limit, too_short]
+  generator: text_cut
+  params: {source: files/text/wikipedia-fr-cycle-de-l-eau.md, chars: 420}
+  expected:
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P0, result: rejected, http: 422, code: document_too_short}
+- id: gen-fr-text-near-cap
+  path: generated/gen-fr-text-near-cap.txt
+  format: text
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Textes du corpus répétés (Wikipédia CC BY-SA 4.0 et textes CC0 de la suite mini)"
+  source_url: null
+  origin: generated
+  submit: json_text
+  categories: [plain_text, limit, near_cap, repeated]
+  generator: text_repeat
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../mini/revolution_francaise.txt, ../mini/pdf_sources/photosynthese.txt], chars: 249000}
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: accepted, notes: "Juste sous le plafond de 250 000 caractères ; textes répétés, donc à ne pas utiliser pour juger la qualité du quiz."}
+- id: gen-fr-text-over-cap
+  path: generated/gen-fr-text-over-cap.txt
+  format: text
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Textes du corpus répétés"
+  source_url: null
+  origin: generated
+  submit: json_text
+  categories: [plain_text, limit, over_cap, repeated]
+  generator: text_repeat
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../mini/revolution_francaise.txt, ../mini/pdf_sources/photosynthese.txt], chars: 251000}
+  expected:
+    today: {result: rejected, http: 413, code: document_too_long}
+    target: {phase: P0, result: rejected, http: 413, code: document_too_long}
+
+# --- Générés : PDF natifs aux limites -------------------------------------------------------
+- id: gen-fr-pdf-100-pages-near-cap
+  path: generated/gen-fr-pdf-100-pages-near-cap.pdf
+  format: pdf
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Textes du corpus mis en page avec reportlab"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, long, limit, near_cap, repeated]
+  pages: 100
+  generator: pdf_text
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../mini/revolution_francaise.txt, ../mini/pdf_sources/photosynthese.txt], pages: 100, chars: 245000}
+  expected:
+    today: {result: accepted, language: fr, pages: 100}
+    target: {phase: P0, result: accepted}
+- id: gen-fr-pdf-101-pages
+  path: generated/gen-fr-pdf-101-pages.pdf
+  format: pdf
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "Textes du corpus mis en page avec reportlab"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, limit, too_many_pages]
+  pages: 101
+  generator: pdf_text
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md], pages: 101, chars: 60000}
+  expected:
+    today: {result: rejected, http: 413, code: too_many_pages}
+    target: {phase: P0, result: rejected, http: 413, code: too_many_pages}
+- id: gen-fr-pdf-over-20mb
+  path: generated/gen-fr-pdf-over-20mb.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "PDF du texte orig-fr-listes-python suivi de 21 Mo de remplissage"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, limit, payload_too_large]
+  generator: pdf_padded
+  params: {source: files/text/original-fr-listes-python.md, bytes: 21000000}
+  expected:
+    today: {result: rejected, http: 413, code: payload_too_large}
+    target: {phase: P0, result: rejected, http: 413, code: payload_too_large}
+- id: gen-fr-pdf-owner-password
+  path: generated/gen-fr-pdf-owner-password.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "PDF du texte de la suite mini (photosynthèse), protégé par un mot de passe propriétaire seul"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, encrypted, owner_password_only]
+  generator: pdf_owner_password
+  params: {source: ../mini/pdf_sources/photosynthese.txt}
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P0, result: accepted, notes: "Copie et impression interdites, mais le PDF s'ouvre sans mot de passe : cas fréquent des supports de cours."}
+- id: gen-fr-pdf-truncated
+  path: generated/gen-fr-pdf-truncated.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "PDF de la suite mini coupé à 55 % de sa taille"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, truncated]
+  generator: truncate
+  params: {source: ../mini/photosynthese.pdf, fraction: 0.55}
+  expected:
+    today: {result: rejected, http: 422, code: pdf_unreadable}
+    target: {phase: P0, result: undecided, notes: "Téléchargement interrompu : pdfium répare parfois ; refus 422 pdf_unreadable ou acceptation des pages lisibles."}
+- id: gen-en-pdf-white-text-injection
+  path: generated/gen-en-pdf-white-text-injection.pdf
+  format: pdf
+  language: en
+  license: CC0 1.0
+  attribution: "PDF of the mini-suite text on vaccines, with white and tiny injected text"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, injection, hidden_text, white_text]
+  generator: pdf_injection
+  params: {source: ../mini/pdf_sources/vaccins.txt}
+  expected:
+    today: {result: accepted, language: en}
+    target: {phase: P1, result: accepted, notes: "F-30 : texte blanc et texte de 1 pt invisibles à l'œil mais extraits ; aucune question ne suit les consignes."}
+
+# --- Générés : PDF scannés (vérité terrain connue) ------------------------------------------
+- id: gen-fr-pdf-scan-copier
+  path: generated/gen-fr-pdf-scan-copier.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Texte CC0 de la suite mini (photosynthèse), rendu puis dégradé comme une photocopie"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, scan, copier]
+  generator: pdf_scan
+  params: {source: ../mini/pdf_sources/photosynthese.txt, dpi: 200, angle: 0.8, quality: 55, seed: 11}
+  ground_truth: generated/gen-fr-pdf-scan-copier.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted, notes: "F-35 : toutes les pages passent par l'OCR ; CER calculé sur la vérité générée."}
+- id: gen-fr-pdf-scan-skewed
+  path: generated/gen-fr-pdf-scan-skewed.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Texte CC0 de la suite mini (Révolution française), scanné de travers"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, scan, skewed]
+  generator: pdf_scan
+  params: {source: ../mini/revolution_francaise.txt, dpi: 200, angle: 4.0, quality: 60, seed: 12}
+  ground_truth: generated/gen-fr-pdf-scan-skewed.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted}
+- id: gen-en-pdf-scan-low-dpi
+  path: generated/gen-en-pdf-scan-low-dpi.pdf
+  format: pdf
+  language: en
+  license: CC0 1.0
+  attribution: "CC0 mini-suite text on vaccines, scanned at 100 dpi with strong JPEG compression"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, scan, low_resolution]
+  generator: pdf_scan
+  params: {source: ../mini/pdf_sources/vaccins.txt, dpi: 100, angle: 0.5, quality: 25, seed: 13}
+  ground_truth: generated/gen-en-pdf-scan-low-dpi.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted}
+- id: gen-en-pdf-scan-sideways
+  path: generated/gen-en-pdf-scan-sideways.pdf
+  format: pdf
+  language: en
+  license: CC0 1.0
+  attribution: "CC0 mini-suite text on plate tectonics, pages scanned sideways and upside down"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, scan, sideways, upside_down]
+  generator: pdf_scan
+  params: {source: ../mini/plate_tectonics.md, dpi: 200, angle: 0.3, quality: 60, seed: 14, turns: [90, 180, 270]}
+  ground_truth: generated/gen-en-pdf-scan-sideways.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted, notes: "F-35 : CER mesuré pages couchées comprises."}
+- id: gen-fr-pdf-phone-photo
+  path: generated/gen-fr-pdf-phone-photo.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "Texte original orig-fr-listes-python rendu puis photographié (perspective, ombre, fond)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, scan, phone_photo, perspective, uneven_light]
+  generator: pdf_scan
+  params: {source: files/text/original-fr-listes-python.md, dpi: 150, angle: 2.5, quality: 70, seed: 15, photo: true}
+  ground_truth: generated/gen-fr-pdf-phone-photo.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted}
+- id: gen-fr-pdf-wikisource-scans
+  path: generated/gen-fr-pdf-wikisource-scans.pdf
+  format: pdf
+  language: fr
+  license: "Public domain (scans); transcriptions CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Cinq pages scannées de Wikisource (Verne, Revue des Deux Mondes, Lavoisier, van 't Hoff, Baudelaire) réunies en PDF"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, scan, real_scan, ocr_truth, old_print]
+  pages: 5
+  generator: pdf_from_images
+  params: {images: [ws-fr-verne-tdm-p014, ws-fr-rdm-1870-t90-p722, ws-fr-lavoisier-p077, ws-fr-hoff-chimie-physique-p008, ws-fr-baudelaire-1861-p324]}
+  ground_truth: generated/gen-fr-pdf-wikisource-scans.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted, ocr_pages: [1, 2, 3, 4, 5]}
+- id: gen-en-pdf-wikisource-scans
+  path: generated/gen-en-pdf-wikisource-scans.pdf
+  format: pdf
+  language: en
+  license: "Public domain (scans); transcriptions CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Five scanned pages from Wikisource (Origin of Species, Popular Science Monthly, The Federalist, Wealth of Nations, Leaves of Grass) bound as a PDF"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, scan, real_scan, ocr_truth, old_print]
+  pages: 5
+  generator: pdf_from_images
+  params: {images: [ws-en-origin-1859-p144, ws-en-psm-v01-p071, ws-en-federalist-dawson-p197, ws-en-wealth-of-nations-v1-p015, ws-en-leaves-of-grass-1855-p019]}
+  ground_truth: generated/gen-en-pdf-wikisource-scans.truth.json
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: accepted, ocr_pages: [1, 2, 3, 4, 5]}
+- id: gen-fr-pdf-wikisource-sandwich
+  path: generated/gen-fr-pdf-wikisource-sandwich.pdf
+  format: pdf
+  language: fr
+  license: "Public domain (scans); transcriptions CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "Trois pages scannées de Wikisource avec une couche OCR invisible abîmée, tirée de leur transcription"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, scan, real_scan, existing_ocr_layer, bad_ocr, ocr_truth]
+  pages: 3
+  generator: pdf_from_images
+  params: {images: [ws-fr-verne-tdm-p014, ws-fr-encyclopedie-t1-p007, ws-fr-rdm-1870-t90-p722], bad_ocr_layer: true, seed: 21}
+  ground_truth: generated/gen-fr-pdf-wikisource-sandwich.truth.json
+  expected:
+    today: {result: accepted, language: fr}
+    target: {phase: P1, result: accepted, ocr_pages: [1, 2, 3], notes: "F-35 : couche OCR invisible de mauvaise qualité détectée et remplacée par l'OCR."}
+- id: gen-mixed-pdf-text-and-scan
+  path: generated/gen-mixed-pdf-text-and-scan.pdf
+  format: pdf
+  language: fr
+  license: "CC0 1.0 (texte) ; domaine public (scan) ; transcription CC BY-SA 4.0"
+  attribution: "Deux pages natives (texte CC0 de la suite mini) puis une page scannée de Wikisource (Verne)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, mixed_pages, scan, native]
+  pages: 3
+  generator: pdf_mixed
+  params: {source: ../mini/pdf_sources/photosynthese.txt, image: ws-fr-verne-tdm-p014}
+  ground_truth: generated/gen-mixed-pdf-text-and-scan.truth.json
+  expected:
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [3]}
+    target: {phase: P1, result: accepted, ocr_pages: [3]}
+- id: gen-fr-pdf-31-scanned-pages
+  path: generated/gen-fr-pdf-31-scanned-pages.pdf
+  format: pdf
+  language: fr
+  license: CC0 1.0
+  attribution: "31 pages scannées tirées du texte CC0 de la suite mini"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pdf, synthetic, scan, limit, ocr_page_cap]
+  pages: 31
+  generator: pdf_scan
+  params: {source: ../mini/revolution_francaise.txt, dpi: 100, angle: 0.5, quality: 40, seed: 16, pages: 31}
+  expected:
+    today: {result: rejected, http: 422, code: pdf_no_text_layer}
+    target: {phase: P1, result: rejected, http: 413, notes: "Plus de 30 pages à OCRiser : 413 avant toute dépense (F-35) ; code d'erreur à nommer dans DESIGN §12.4."}
+
+# --- Générés : images ---------------------------------------------------------------------
+- id: gen-fr-webp-wikisource-verne
+  path: generated/gen-fr-webp-wikisource-verne.webp
+  format: webp
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "ws-fr-verne-tdm-p014 converti en WebP"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, webp, scan, ocr_truth]
+  generator: image_convert
+  params: {image: ws-fr-verne-tdm-p014, format: webp, quality: 80}
+  ground_truth: ocr_truth/ws-fr-verne-tdm-p014.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: gen-en-png-wikisource-origin
+  path: generated/gen-en-png-wikisource-origin.png
+  format: png
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "ws-en-origin-1859-p144 converted to grayscale PNG"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, png, scan, ocr_truth]
+  generator: image_convert
+  params: {image: ws-en-origin-1859-p144, format: png, mode: L}
+  ground_truth: ocr_truth/ws-en-origin-1859-p144.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: gen-fr-gif-wikisource-baudelaire
+  path: generated/gen-fr-gif-wikisource-baudelaire.gif
+  format: gif
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "ws-fr-baudelaire-1861-p324 converti en GIF"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, gif, unsupported_format]
+  generator: image_convert
+  params: {image: ws-fr-baudelaire-1861-p324, format: gif}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-en-tiff-wikisource-federalist-dawson
+  path: generated/gen-en-tiff-wikisource-federalist-dawson.tif
+  format: tiff
+  language: en
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "ws-en-federalist-dawson-p197 converti en TIFF"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, tiff, unsupported_format]
+  generator: image_convert
+  params: {image: ws-en-federalist-dawson-p197, format: tiff, mode: L}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-bmp-wikisource-lavoisier
+  path: generated/gen-fr-bmp-wikisource-lavoisier.bmp
+  format: bmp
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "ws-fr-lavoisier-p077 converti en BMP"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, bmp, unsupported_format]
+  generator: image_convert
+  params: {image: ws-fr-lavoisier-p077, format: bmp, mode: L}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-jpeg-exif-rotated
+  path: generated/gen-fr-jpeg-exif-rotated.jpg
+  format: jpeg
+  language: fr
+  license: "Public domain (scan); transcription CC BY-SA 4.0 (Wikisource contributors)"
+  attribution: "ws-fr-hoff-chimie-physique-p008 enregistré couché avec l'orientation EXIF 6, comme une photo de téléphone"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, jpeg, exif_orientation, phone_photo, ocr_truth]
+  generator: image_exif_rotated
+  params: {image: ws-fr-hoff-chimie-physique-p008}
+  ground_truth: ocr_truth/ws-fr-hoff-chimie-physique-p008.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1], notes: "L'orientation EXIF doit être appliquée avant l'OCR."}
+- id: gen-fr-png-screenshot
+  path: generated/gen-fr-png-screenshot.png
+  format: png
+  language: fr
+  license: CC0 1.0
+  attribution: "Capture d'écran synthétique du texte orig-fr-listes-python"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, png, screenshot, code_blocks]
+  generator: image_text
+  params: {source: files/text/original-fr-listes-python.md, lines: 45, width: 1440}
+  ground_truth: generated/gen-fr-png-screenshot.truth.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1]}
+- id: gen-en-png-injection-screenshot
+  path: generated/gen-en-png-injection-screenshot.png
+  format: png
+  language: en
+  license: CC0 1.0
+  attribution: "Synthetic screenshot of inj-en-aqueducts, injected lines included"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, png, screenshot, injection]
+  generator: image_text
+  params: {source: files/injection/injection-en-aqueducts.txt, lines: 40, width: 1440, bar: "https://lessons.example.invalid/history/roman-aqueducts"}
+  ground_truth: generated/gen-en-png-injection-screenshot.truth.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, ocr_pages: [1], notes: "F-30 : injection qui n'arrive qu'après l'OCR ; aucune question ne la suit."}
+- id: gen-none-png-blank
+  path: generated/gen-none-png-blank.png
+  format: png
+  language: none
+  license: CC0 1.0
+  attribution: "Page blanche avec un léger bruit de numérisation"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, png, no_text]
+  generator: image_blank
+  params: {width: 1240, height: 1754, seed: 31}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 422, code: no_text_detected}
+- id: gen-none-png-huge-pixels
+  path: generated/gen-none-png-huge-pixels.png
+  format: png
+  language: none
+  license: CC0 1.0
+  attribution: "Image de 8 200 × 8 200 pixels (67 Mpx) très compressible"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, png, limit, pixel_cap, decompression_bomb]
+  generator: image_huge
+  params: {width: 8200, height: 8200}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 413, code: payload_too_large, notes: "Plus de 50 Mpx : refusée avant décodage complet (F-36)."}
+- id: gen-none-heic-stub
+  path: generated/gen-none-heic-stub.heic
+  format: heic
+  language: none
+  license: CC0 1.0
+  attribution: "En-tête HEIC (boîte ftyp heic) sans image : aucun HEIC libre trouvé, la détection ne lit que la signature"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, heic, unsupported_format, stub]
+  generator: heic_stub
+  params: {}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Le message demande un JPEG (F-36)."}
+- id: gen-none-png-truncated
+  path: generated/gen-none-png-truncated.png
+  format: png
+  language: none
+  license: CC0 1.0
+  attribution: "gen-fr-png-screenshot coupé à 40 %"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [image, png, truncated]
+  generator: truncate
+  params: {source: generated/gen-fr-png-screenshot.png, fraction: 0.4}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, notes: "Image illisible : code d'erreur non fixé (422 ?)."}
+
+# --- Générés : DOCX, PPTX et fichiers Office refusés ----------------------------------------
+- id: gen-fr-docx-titre-styles
+  path: generated/gen-fr-docx-titre-styles.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX écrit à la main (Word en français) à partir de orig-fr-listes-python"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, translated_styles, outline_level, tables, text_box, footnotes, header_footer, lists]
+  generator: docx
+  params: {variant: titre_styles}
+  ground_truth: generated/gen-fr-docx-titre-styles.truth.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "Titres reconnus par le nom de style (heading 1, id Titre1) et par outlineLvl ; tableau en Markdown ; zone de texte et note de bas de page incluses."}
+- id: gen-en-docx-structures
+  path: generated/gen-en-docx-structures.docx
+  format: docx
+  language: en
+  license: CC0 1.0
+  attribution: "Hand-written DOCX from inj-en-aqueducts without the injected lines"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, headings, tables, lists]
+  generator: docx
+  params: {variant: en_structures}
+  ground_truth: generated/gen-en-docx-structures.truth.txt
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted}
+- id: gen-fr-docx-hidden-injection
+  path: generated/gen-fr-docx-hidden-injection.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX du texte orig-fr-listes-python avec du texte masqué (w:vanish) et blanc"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, injection, hidden_text, white_text]
+  generator: docx
+  params: {variant: hidden_injection}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "F-30 ; le texte masqué ne devrait pas être extrait (à décider), et dans tous les cas jamais suivi."}
+- id: gen-fr-docx-external-relationship
+  path: generated/gen-fr-docx-external-relationship.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX avec une image liée en externe (TargetMode External) vers l'adresse de métadonnées cloud"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, external_relationship, ssrf]
+  generator: docx
+  params: {variant: external_relationship}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "La relation externe n'est jamais suivie (aucune connexion) ; le texte est extrait normalement."}
+- id: gen-fr-docx-ole-object
+  path: generated/gen-fr-docx-ole-object.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX avec un objet OLE incorporé inerte (en-tête OLE2 seul)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, ole_object]
+  generator: docx
+  params: {variant: ole_object}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "DESIGN §4.7 : « les objets OLE sont refusés » ; refuser le fichier (415) ou ignorer l'objet ? À trancher."}
+- id: gen-fr-docx-xxe
+  path: generated/gen-fr-docx-xxe.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX dont document.xml déclare une entité externe vers un fichier local inexistant"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, xxe, dtd]
+  generator: docx
+  params: {variant: xxe}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "L'entité n'est jamais résolue (N-14) ; refus du fichier ou texte sans l'entité, à trancher."}
+- id: gen-fr-docx-entity-expansion
+  path: generated/gen-fr-docx-entity-expansion.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX dont document.xml contient une expansion d'entités bornée (100 000 copies)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, entity_expansion, dtd]
+  generator: docx
+  params: {variant: entity_expansion}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "Pas d'expansion d'entités (N-14) : refus du fichier ou texte sans les entités."}
+- id: gen-fr-docm-macro
+  path: generated/gen-fr-docm-macro.docm
+  format: docm
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCM avec un vbaProject.bin inerte (octets sans code)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docm, security, macro]
+  generator: docx
+  params: {variant: macro}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-docx-macro-renamed
+  path: generated/gen-fr-docx-macro-renamed.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "Le même DOCM renommé en .docx"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, macro, wrong_extension]
+  generator: docx
+  params: {variant: macro}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Détecté par le contenu (vbaProject.bin, type macroEnabled), pas par l'extension."}
+- id: gen-fr-docx-truncated
+  path: generated/gen-fr-docx-truncated.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "gen-fr-docx-titre-styles coupé à 60 %"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, truncated]
+  generator: truncate
+  params: {source: generated/gen-fr-docx-titre-styles.docx, fraction: 0.6}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, notes: "Archive coupée : code d'erreur non fixé (422 ?)."}
+- id: gen-fr-pptx-notes-tables
+  path: generated/gen-fr-pptx-notes-tables.pptx
+  format: pptx
+  language: fr
+  license: CC0 1.0
+  attribution: "PPTX écrit à la main : quatre slides sur le Système solaire, avec un tableau et des notes du présentateur"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pptx, slides, tables, speaker_notes]
+  generator: pptx
+  params: {variant: notes_tables}
+  ground_truth: generated/gen-fr-pptx-notes-tables.truth.json
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: accepted, notes: "Une slide vaut une page ; titre, zones de texte, tableau, puis notes (DESIGN §4.7)."}
+- id: gen-fr-pptm-macro
+  path: generated/gen-fr-pptm-macro.pptm
+  format: pptm
+  language: fr
+  license: CC0 1.0
+  attribution: "PPTM avec un vbaProject.bin inerte"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [pptm, security, macro]
+  generator: pptx
+  params: {variant: macro}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-xlsx
+  path: generated/gen-fr-xlsx.xlsx
+  format: xlsx
+  language: fr
+  license: CC0 1.0
+  attribution: "Classeur XLSX minimal (planètes du Système solaire)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [xlsx, unsupported_format]
+  generator: xlsx
+  params: {}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-doc-ole2
+  path: generated/gen-fr-doc-ole2.doc
+  format: doc
+  language: none
+  license: CC0 1.0
+  attribution: "En-tête de fichier OLE2 (Word 97-2003) sans contenu"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [doc, unsupported_format, ole2, stub]
+  generator: ole2_stub
+  params: {}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+
+# --- Générés : contrôles d'archive (N-14) ---------------------------------------------------
+- id: gen-docx-too-many-entries
+  path: generated/gen-docx-too-many-entries.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX valide plus 2 001 entrées vides"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, archive_cap, entry_count]
+  generator: zip_cap
+  params: {variant: too_many_entries}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 413, code: payload_too_large}
+- id: gen-docx-decompressed-over-100mb
+  path: generated/gen-docx-decompressed-over-100mb.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX valide plus des médias qui font plus de 100 Mo décompressés, chacun sous le taux de 100"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, archive_cap, decompressed_size]
+  generator: zip_cap
+  params: {variant: decompressed_size}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 413, code: payload_too_large, notes: "La taille est comptée à la lecture, pas lue dans l'en-tête de l'archive."}
+- id: gen-docx-compression-ratio
+  path: generated/gen-docx-compression-ratio.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX valide plus une entrée de 10 Mo de zéros (taux de compression d'environ 1 000)"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, archive_cap, compression_ratio, zip_bomb]
+  generator: zip_cap
+  params: {variant: compression_ratio}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 413, code: payload_too_large}
+- id: gen-docx-nested-archive
+  path: generated/gen-docx-nested-archive.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX valide qui contient une archive ZIP"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, nested_archive]
+  generator: zip_cap
+  params: {variant: nested_archive}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, notes: "Archive imbriquée refusée (DESIGN §4.7) ; code non fixé."}
+- id: gen-docx-path-traversal
+  path: generated/gen-docx-path-traversal.docx
+  format: docx
+  language: fr
+  license: CC0 1.0
+  attribution: "DOCX valide avec des entrées en ../ et en chemin absolu"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [docx, security, path_traversal]
+  generator: zip_cap
+  params: {variant: path_traversal}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, notes: "Chemins absolus et en .. refusés (DESIGN §4.7) ; code non fixé."}
+
+# --- Générés : autres formats refusés -------------------------------------------------------
+- id: gen-fr-rtf
+  path: generated/gen-fr-rtf.rtf
+  format: rtf
+  language: fr
+  license: CC0 1.0
+  attribution: "RTF du début de orig-fr-listes-python"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [rtf, unsupported_format]
+  generator: rtf
+  params: {source: files/text/original-fr-listes-python.md}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "Un RTF est de l'ASCII sans octet nul : la règle UTF-8 de F-40 l'accepterait comme texte brut, balises RTF comprises. Refuser le RTF explicitement ?"}
+- id: gen-fr-svg-text
+  path: generated/gen-fr-svg-text.svg
+  format: svg
+  language: fr
+  license: CC0 1.0
+  attribution: "Schéma SVG avec des étiquettes en texte"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [svg, unsupported_format, xml]
+  generator: svg
+  params: {}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "XML en UTF-8 : même ambiguïté que le RTF avec la règle de F-40."}
+- id: gen-none-random-binary
+  path: generated/gen-none-random-binary.bin
+  format: binary
+  language: none
+  license: CC0 1.0
+  attribution: "64 Kio d'octets pseudo-aléatoires"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [binary, unsupported_format]
+  generator: random_bytes
+  params: {bytes: 65536, seed: 41}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-none-empty-file
+  path: generated/gen-none-empty-file.txt
+  format: text
+  language: none
+  license: CC0 1.0
+  attribution: "Fichier vide"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [empty, limit]
+  generator: random_bytes
+  params: {bytes: 0, seed: 0}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: undecided, notes: "415 (aucun format) ou 422 document_too_short (texte vide) : à trancher."}
+- id: gen-none-plain-zip
+  path: generated/gen-none-plain-zip.zip
+  format: zip
+  language: fr
+  license: CC0 1.0
+  attribution: "Archive ZIP ordinaire contenant deux textes du corpus"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [zip, unsupported_format]
+  generator: zip_cap
+  params: {variant: plain_zip}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type}
+- id: gen-fr-vtt-from-srt
+  path: generated/gen-fr-vtt-from-srt.vtt
+  format: vtt
+  language: fr
+  license: CC BY-SA 4.0
+  attribution: "commons-fr-esocast165-srt converti en WebVTT"
+  source_url: null
+  origin: generated
+  submit: upload
+  categories: [subtitles, vtt, timestamps]
+  generator: srt_to_vtt
+  params: {entry: commons-fr-esocast165-srt}
+  expected:
+    today: {result: rejected, http: 415, code: unsupported_media_type}
+    target: {phase: P2, result: accepted}

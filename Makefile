@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test run demo eval
+.PHONY: install lint format typecheck test run demo eval corpus corpus-check
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
@@ -32,3 +32,14 @@ demo:
 
 eval:
 	uv run $(ENV_FILE) quiztonic eval --suite mini
+
+# Test corpus (evals/datasets/corpus): download the listed files and check their SHA-256, then
+# generate the synthetic ones. Free, no model, no .env: python -I, untrusted files as data.
+corpus:
+	uv run python -I evals/corpus/fetch.py
+	uv run python -I evals/corpus/generate.py
+
+# Run every corpus document through today's ingestion, compare with the manifest and write
+# evals/datasets/corpus/results/ingestion_check.md (local, offline, free).
+corpus-check:
+	uv run python -I evals/corpus/check.py
