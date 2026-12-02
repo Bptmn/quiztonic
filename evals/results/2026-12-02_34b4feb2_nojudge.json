@@ -1,0 +1,2952 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "cost_per_delivered_usd": 0.004802106491071429,
+    "cost_usd": 0.02466037875,
+    "coverage": 0.7392857142857143,
+    "delivery_rate": 0.5875,
+    "first_pass_rejection_rate": 0.6,
+    "latency_s": 116.26625
+  },
+  "config_hash": "34b4feb2",
+  "date": "2026-12-02",
+  "documents": [
+    {
+      "attempts": 20,
+      "cost_by_task": {
+        "embeddings": 0.0001162,
+        "generation": 0.01868124,
+        "verification": 0.011585050000000003
+      },
+      "delivered": 7,
+      "error": null,
+      "first_pass_rejections": 6,
+      "format": "text",
+      "id": "revolution-francaise",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 120.032,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.004340355714285715,
+        "cost_usd": 0.030382490000000005,
+        "coverage": 0.8571428571428571,
+        "delivery_rate": 0.7,
+        "first_pass_rejection_rate": 0.6,
+        "latency_s": 120.032
+      },
+      "partial_reason": "deadline_exceeded",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 878,
+              "char_start": 682,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Le royaume traverse également une grave crise financière. La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 2409,
+              "char_start": 2161,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "La réponse qui mentionne la crise financière provoquée par la guerre d'indépendance et les mauvaises récoltes, et qui explique qu'elle a conduit la convocation des états généraux, est justifiée par le passage où ces éléments sont décrits. La réponse qui décrit le conflit sur le mode de vote entre le tiers état et les privilégiés, aboutissant à la proclamation de l'Assemblée nationale, est justifiée par le passage où ce désaccord est détaillé.",
+          "id": "q-01",
+          "options": [
+            "La crise financière due à la guerre d'indépendance américaine et aux mauvaises récoltes de 1788 a conduit Louis XVI à convoquer les états généraux en 1789.",
+            "Les députés du tiers état réclamaient un vote par tête alors que les privilégiés défendaient le vote par ordre, ce qui a mené à la proclamation de l'Assemblée nationale.",
+            "Le tiers état a toujours soutenu les privilèges fiscaux de la noblesse, ce qui a déclenché la révolte.",
+            "Louis XVI a pu imposer de nouvelles taxes sans opposition des privilégiés."
+          ],
+          "stem": "Quelles sont les affirmations exactes concernant les raisons qui ont conduit le tiers état à se proclamer Assemblée nationale en 1789 ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2257,
+              "char_start": 2219,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "le tiers état réclame un vote par tête",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "L'option qui parle d'un désaccord sur la façon de voter entre les trois ordres reflète la dispute décrite dans le texte, où le Tiers état réclame un vote par tête.",
+          "id": "q-02",
+          "options": [
+            "Un désaccord sur la façon de voter entre les trois ordres",
+            "La décision du roi de convoquer les états généraux",
+            "Le jurament réalisé dans la salle du Jeu de paume",
+            "La rédaction des cahiers de doléances par les électeurs"
+          ],
+          "stem": "Quel sujet de désaccord a conduit les députés du Tiers état à se proclamer Assemblée nationale ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3196,
+              "char_start": 3123,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 3611,
+              "char_start": 3503,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "L'option qui décrit que la Bastille est une forteresse qui sert de prison d'État et symbolise l'arbitraire royal est correcte, car le passage indique ce fait. L'option qui mentionne que des paysans attaquent des châteaux et brûlent les registres des redevances seigneuriales est également correcte, car le passage décrit ce mouvement de la Grande Peur.",
+          "id": "q-03",
+          "options": [
+            "Une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+            "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+            "La prise de la Bastille a eu lieu le 14 juillet 1790.",
+            "Le roi a ordonné la prise de la Bastille le 14 juillet."
+          ],
+          "stem": "Quelles affirmations suivantes sont exactes? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3736,
+              "char_start": 3640,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "L'option « août » est la bonne réponse, car le passage indique clairement que l'événement s'est produit dans la nuit du 4 août 1789.",
+          "id": "q-04",
+          "options": [
+            "août",
+            "septembre",
+            "octobre",
+            "novembre"
+          ],
+          "stem": "En quel mois de 1789 l'Assemblée a-t-elle aboli les privilèges féodaux ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5548,
+              "char_start": 5423,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "Le suffrage reste censitaire : seuls les citoyens qui paient un certain montant d'impôt, dits citoyens actifs, peuvent voter.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "La réponse décrit correctement le suffrage censitaire instauré par la Constitution de 1791, qui ne concernait que les contribuables actifs.",
+          "id": "q-05",
+          "options": [
+            "Un régime où le droit de vote est limité aux contribuables capables de payer un impôt fixé.",
+            "Un suffrage universel accordé à tous les hommes de plus de 21 ans.",
+            "Un système où le roi nomme directement les électeurs.",
+            "Un vote obligatoire pour chaque citoyen lors des élections législatives."
+          ],
+          "stem": "Comment était organisé le suffrage sous la Constitution de 1791 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6609,
+              "char_start": 6499,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "La République est proclamée, et le calendrier révolutionnaire prend pour point de départ le 22 septembre 1792.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "La réponse \"1792\" est correcte parce que le texte indique que la République est proclamée le 22 septembre 1792.",
+          "id": "q-06",
+          "options": [
+            "1790",
+            "1791",
+            "1792",
+            "1793"
+          ],
+          "stem": "En quelle année la République est proclamée en France?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9100,
+              "char_start": 8971,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Elle a mis fin à la société d'ordres et aux privilèges, proclamé l'égalité devant la loi et affirmé la souveraineté de la nation.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 9254,
+              "char_start": 9175,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "et elle a adopté le système métrique en 1795 pour unifier les poids et mesures.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La première option décrit correctement la fin des privilèges de la noblesse et la proclamation de l'égalité devant la loi, ce qui est affirmé dans le passage. La deuxième option mentionne l'adoption du système métrique en 1795, également explicitée dans le texte. La troisième option attribue à la Convention une déchéance de l'esclavage en 1802, ce qui contredit le passage qui indique que l'abolition a été décrétée en 1794 et rétablie en 1802. La quatrième option affirme qu'Olympe de Gouges a obtenu le droit de vote pour les femmes en 1791, ce qui n'est pas soutenu par le texte.",
+          "id": "q-07",
+          "options": [
+            "La Révolution a aboli les privilèges de la noblesse et instauré l'égalité devant la loi.",
+            "Le système métrique a été adopté en 1795 pour uniformiser les poids et mesures.",
+            "La Convention a décrété l'abolition de l'esclavage en 1802.",
+            "Olympe de Gouges a obtenu le droit de vote pour les femmes en 1791."
+          ],
+          "stem": "Lesquelles des affirmations suivantes sont vraies concernant les réformes et les héritages de la Révolution française ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        }
+      ],
+      "regenerations": 10,
+      "rejections": {
+        "citation_not_found": 2,
+        "difficulty_matches": 2,
+        "distractors_plausible": 4,
+        "faithfulness": 1,
+        "key_exact": 5,
+        "timeout": 4
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Les idées des Lumières jouent aussi un rôle important.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Cette réponse reflète que la crise financière, les idées des Lumières et la revendication du tiers état pour un vote par tête ont conduit à la proclamation de l'Assemblée nationale, ce qui s'appuie sur les passages concernant la crise financière et le désaccord sur le mode de vote.",
+                "options": [
+                  "La combinaison de la crise financière, les idées des Lumières et la revendication du tiers état pour un vote par tête ont conduit à la proclamation de l'Assemblée nationale.",
+                  "Le tiers état a accepté le vote par ordre, ce qui a évité la convocation des états généraux.",
+                  "Les idées des Lumières n'ont eu aucun impact sur les revendications du tiers état.",
+                  "La crise financière a été résolue par la hausse des impôts sur la noblesse."
+                ],
+                "stem": "Quel facteur combiné a conduit les représentants du tiers état, qui représentaient la majorité de la population, à proclamer l'Assemblée nationale en juin 1789?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0003"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Le royaume traverse également une grave crise financière. La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "La réponse qui mentionne la crise financière provoquée par la guerre d’inddependance et les mauvaises récoltes, ainsi que son influence sur la convocation des états généraux, est justifiée par le passage où la dette et les récoltes sont décrites. La réponse qui décrit le conflit sur le mode de vote entre le tiers état et les privilégiés, aboutissant à la proclamation de l’Assemblée nationale, est justifiée par le passage où le désaccord sur le vote est expliqué.",
+                "options": [
+                  "La crise financière due à la guerre d’inddependance américaine et aux mauvaises récoltes de 1788 a poussé Louis XVI à convoquer les états généraux en 1789.",
+                  "Les députés du tiers état réclamaient un vote par tête alors que les privilégiés préféraient le vote par ordre, ce qui a conduit à la proclamation de l’Assemblée nationale.",
+                  "Le tiers état a toujours soutenu les privilèges fiscaux de la noblesse, ce qui a déclenché la révolte.",
+                  "La prise de la Bastille a immédiatement résolu la crise financière de la France."
+                ],
+                "stem": "Quelles sont les affirmations correctes concernant les causes qui ont conduit à la transformation des états généraux en Assemblée nationale en 1789 ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [0]; not determinable: options [3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 3,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "L'option qui décrit que la Bastille symbolise l'arbitraire royal est correcte, car le passage indique que la Bastille est une forteresse qui sert de prison d'État et symbolise l'arbitraire royal. L'option qui mentionne que des paysans attaquent des châteaux et brûlent les registres des redevances seigneuriales est également correcte, car le passage décrit ce mouvement de la Grande Peur.",
+                "options": [
+                  "une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+                  "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+                  "La prise de la Bastille a eu lieu le 14 juillet 1790.",
+                  "Le roi a fait construire la Bastille en 1789."
+                ],
+                "stem": "Quelles sont les affirmations suivantes qui décrivent des faits exacts de la Révolution française?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "L'option 2 est une erreur de date plausible et contredite par le passage. L'option 3 n'est pas réfutée par les passages fournis : la date et l'auteur de la construction ne sont pas indiqués."
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La loi du Maximum, afin de lutter contre la vie chère.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse qui mentionne la fixation de prix maximum pour les denrées est la bonne.",
+                "options": [
+                  "La loi du Maximum fixait un prix plafond pour les denrées.",
+                  "Le Comité de salut public a décrété la mobilisation générale.",
+                  "La Convention a instauré la peine de mort pour les voleurs de blé.",
+                  "La Terreur a conduit à la création d'un ministère de la Marine."
+                ],
+                "stem": "Quel dispositif a été mis en place pour limiter les prix des denrées pendant la Révolution?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0009"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La Convention fixe également un prix maximum pour les denrées, c'est la loi du Maximum, afin de lutter contre la vie chère.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse qui mentionne l'instauration d'un prix plafond pour les denrées afin de combattre la hausse des prix est la bonne.",
+                "options": [
+                  "Un prix plafond a été instauré pour les denrées afin de combattre la hausse des prix.",
+                  "Le Comité de salut public a décrété la mobilisation générale.",
+                  "La Terreur a conduit à la création d'un ministère de la Marine.",
+                  "La Convention a instauré la peine de mort pour les voleurs de blé."
+                ],
+                "stem": "Quel dispositif a été instauré pour plafonner les prix des denrées pendant la Révolution?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "L’option 1 est une mesure révolutionnaire plausible, mais l’option 2 est hors sujet par rapport au plafonnement des prix et les passages ne permettent pas d’écarter clairement les options 2 et 3."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La Convention fixe également un prix maximum pour les denrées, c'est la loi du Maximum, afin de lutter contre la vie chère.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse qui mentionne la régulation des prix des denrées afin de combattre la vie chère correspond à lobjectif de la loi du Maximum, car la Convention voulait plafonner les prix pour lutter contre la vie chère. Les autres réponses décrivent des actions liées à la Terreur, à la formation du gouvernement ou à la levée de soldats, qui ne sont pas lobjectif de cette loi.",
+                "options": [
+                  "Réguler les prix des denrées afin de combattre la vie chère.",
+                  "Réduire la terreur politique en arrêtant les ennemis de la Révolution.",
+                  "Créer un nouveau gouvernement républicain après la chute de Robespierre.",
+                  "Organiser la levée de 300 000 soldats en Vendée."
+                ],
+                "stem": "Quel était l'objectif principal de la loi du Maximum adoptée par la Convention?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est donnée presque explicitement dans le passage : il suffit de retrouver l'information, sans véritable compréhension ou application."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, met fin au Directoire.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La réponse correcte est celle qui mentionne le putsch du 18 novembre 1799, qui met fin au Directoire, alors que les autres propositions évoquent des faits historiques différents.",
+                "options": [
+                  "La chute du monarchy en 1792",
+                  "La proclamation de la République en 1794",
+                  "Le putsch du 18 novembre 1799",
+                  "La bataille de Waterloo en 1815"
+                ],
+                "stem": "Quel événement politique a marqué la fin du Directoire en France ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [2]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "L’option déclarée correcte donne la mauvaise date : le passage situe le coup d’État au 9 novembre 1799, pas au 18 novembre."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La question demande surtout de retrouver une information explicite dans le passage, sans compréhension ou application nécessitant une reformulation ou un exemple."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Le Directoire, instable, doit affronter des difficultés financières, des complots royalistes et jacobins, et la poursuite de la guerre.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse correcte est celle qui évoque les complots contre le gouvernement, car le passage précise que le Directoire devait faire face à des complots royalistes et jacobins, ce qui l’obligeait à renforcer l’armée.",
+                "options": [
+                  "Des complots contre le gouvernement",
+                  "Une forte opposition populaire",
+                  "La découverte de nouvelles terres",
+                  "La victoire en bataille navale"
+                ],
+                "stem": "Quel facteur a conduit le Directoire à recourir de plus en plus à l’armée ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "L’opposition populaire est un distracteur d’une nature plausible, mais la découverte de nouvelles terres et la victoire en bataille navale sont peu crédibles dans ce contexte."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Il s’appuie de plus en plus sur l’armée.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse correcte indique que l’armée a été mise en avant pour soutenir le gouvernement, ce qui correspond à la información du passage selon laquelle le Directoire s’appuie de plus en plus sur l’armée.",
+                "options": [
+                  "Elle a été mise en avant pour soutenir le gouvernement",
+                  "Elle a été marginalisée et peu influente",
+                  "Elle a été remplacée par la diplomatie navale",
+                  "Elle a été désarmée suite à des accords de paix"
+                ],
+                "stem": "Quel rôle a joué l’armée dans la politique du Directoire ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "L'option sur la diplomatie navale est une alternative excessivement spécifique et peu plausible au rôle décrit, plutôt qu'un distracteur de même nature convaincant."
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 23.0,
+          "cost_usd": 0.0001162,
+          "input_tokens": 5810.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 17.0,
+          "cost_usd": 0.01868124,
+          "input_tokens": 28514.0,
+          "output_tokens": 70710.0
+        },
+        "verification": {
+          "calls": 14.0,
+          "cost_usd": 0.011585050000000003,
+          "input_tokens": 31514.0,
+          "output_tokens": 15293.0
+        }
+      }
+    },
+    {
+      "attempts": 20,
+      "cost_by_task": {
+        "embeddings": 6.835999999999999e-05,
+        "generation": 0.015699119999999997,
+        "verification": 0.008557825000000002
+      },
+      "delivered": 4,
+      "error": null,
+      "first_pass_rejections": 8,
+      "format": "markdown",
+      "id": "plate-tectonics",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 104.986,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.00608132625,
+        "cost_usd": 0.024325305,
+        "coverage": 0.5,
+        "delivery_rate": 0.4,
+        "first_pass_rejection_rate": 0.8,
+        "latency_s": 104.986
+      },
+      "partial_reason": "budget_exhausted",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 2807,
+              "char_start": 2769,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The plates move on this ductile layer.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct answer correctly identifies the asthenosphere as the layer that enables plates to move because it is ductile and allows slow flow.",
+          "id": "q-01",
+          "options": [
+            "Lithosphere",
+            "Asthenosphere",
+            "Outer core",
+            "Inner core"
+          ],
+          "stem": "Which of the following best explains why tectonic plates are able to move?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4342,
+              "char_start": 4244,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Option B correctly states that at a divergent boundary two plates move apart and magma rises to fill the gap, creating new crust, which matches the passage.",
+          "id": "q-02",
+          "options": [
+            "Plates collide and one is forced beneath the other.",
+            "Two plates move apart, magma rises, and new crust is formed.",
+            "Plates slide past each other, creating transform faults.",
+            "A plate subducts beneath another, forming a trench."
+          ],
+          "stem": "At a divergent plate boundary, what process occurs that creates new crust?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5659,
+              "char_start": 5543,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0008",
+              "quote": "The friction locks the plates for long periods, and stress builds up until it is suddenly released as an earthquake.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "It correctly describes how locked plates accumulate stress until it is released as an earthquake, which is the mechanism explained for transform boundaries.",
+          "id": "q-03",
+          "options": [
+            "The friction locks the plates, building stress until it is suddenly released as an earthquake.",
+            "The plates melt and form new crust as they slide past each other.",
+            "One plate subducts beneath the other, creating a volcanic island arc.",
+            "The plates collide and crumple, forming a mountain range."
+          ],
+          "stem": "What process leads to earthquakes at a transform boundary?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6182,
+              "char_start": 6011,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "The Pacific plate is the largest of all and lies almost entirely beneath the ocean, whereas the African plate contains both a large continent and a great deal of seafloor.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "The option that names the Pacific Plate as the largest plate under the ocean is correct because the passage explicitly says it is the largest and lies almost entirely beneath the ocean.",
+          "id": "q-04",
+          "options": [
+            "The Pacific Plate",
+            "The North American Plate",
+            "The African Plate",
+            "The Eurasian Plate"
+          ],
+          "stem": "Which tectonic plate is the largest and is mostly located beneath the ocean?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 10,
+      "rejections": {
+        "citation_not_found": 6,
+        "difficulty_matches": 2,
+        "distractors_plausible": 5,
+        "faithfulness": 1,
+        "key_exact": 3,
+        "timeout": 3
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Pangaea began to break apart roughly 200 million years ago, opening the Atlantic Ocean.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Pangaea began to break apart roughly 200 million years ago, opening the Atlantic Ocean.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct answer correctly links the breakup of Pangaea to the opening of the Atlantic Ocean and the separation of continents onto different plates, a relationship directly supported by the cited passages; the other options either overgeneralize or introduce mechanisms not supported by the texts.",
+                "options": [
+                  "The breakup of Pangaea led to the formation of the Atlantic Ocean and the separation of continents that now reside on different tectonic plates.",
+                  "All current continents are located on separate tectonic plates, and no plate contains more than one continent.",
+                  "The movement of continents was caused by the same forces that generate the Wadati‑Benioff zones observed in subduction areas.",
+                  "The oldest oceanic crust is younger than the oldest continental rocks, which explains why continents stay above sea level."
+                ],
+                "stem": "Which statement best describes the geological consequence of the breakup of the supercontinent Pangaea?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0002"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Pangaea began to break apart roughly 200 million years ago, opening the Atlantic Ocean.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0012",
+                    "quote": "It also concentrates valuable mineral resources, such as copper and gold, along ancient boundaries.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct answer correctly links the breakup of Pangaea to the creation of ocean basins that later concentrated mineral resources such as copper and gold along ancient margins, a synthesis drawn from multiple passages; the other options either overstate immediate effects, claim uniform fossil distribution, or attribute the movement to unrelated forces.",
+                "options": [
+                  "The breakup of Pangaea created ocean basins that later concentrated mineral resources such as copper and gold along ancient continental margins.",
+                  "The breakup of Pangaea caused the immediate formation of all current mountain ranges on Earth.",
+                  "The breakup of Pangaea resulted in the uniform distribution of fossil species across all continents.",
+                  "The breakup of Pangaea was driven solely by the same forces that produce the Wadati‑Benioff zones observed in subduction areas."
+                ],
+                "stem": "Which of the following statements best captures the long‑term geological consequence of the breakup of the supercontinent Pangaea?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [0]; not determinable: options [0, 2, 3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "The declared answer (option 0) is not fully established by the passages: the mineral-resource claim is about ancient boundaries, not specifically margins created by Pangaea’s breakup."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Option 0 attempts to combine information from two passages, but that combination does not establish its specific claim about resources along breakup-created continental margins. Thus the intended answer cannot be confirmed at the target level."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "new oceanic crust forms at the ridges and then moves away on both sides.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "ridge push: newly formed lithosphere at a mid‑ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "The option that describes how new oceanic crust is created at mid‑ocean ridges and spreads outward is backed by the passage stating that new crust forms at the ridges and moves away. The option that identifies ridge push as the driving mechanism is backed by the passage describing ridge push.",
+                "options": [
+                  "New oceanic crust is created at mid‑ocean ridges and spreads outward as the lithosphere moves away from the ridge crest.",
+                  "This spreading is driven mainly by ridge push, because the newly formed lithosphere stands higher than older seafloor and slides downhill.",
+                  "The newly created crust remains fixed in place while the continents drift over it.",
+                  "Plate motion away from ridges is caused primarily by gravity pulling the plates toward subduction zones."
+                ],
+                "stem": "How is new oceanic crust generated at mid‑ocean ridges and what mechanism causes the newly formed lithosphere to move away from the ridge crest?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0006"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "ridge push: newly formed lithosphere at a mid‑ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Slab pull is generally considered the stronger of the two forces, which explains why plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "The option that describes ridge push as the mechanism that drives the moving lithosphere is correct because the passage explains ridge push as a force that makes fresh lithosphere slide downhill. The option that identifies slab pull as the dominant pulling force is correct because the passage states that slab pull is generally considered the stronger of the two forces.",
+                "options": [
+                  "Ridge push moves newly formed lithosphere away from a mid‑ocean ridge because the fresh lithosphere stands higher than older seafloor and slides downhill under its own weight.",
+                  "Slab pull, caused by a dense subducting slab sinking into the mantle, is regarded as the dominant force pulling a plate toward a subduction zone.",
+                  "Mantle convection is the primary mechanism that pushes plates apart at spreading centers.",
+                  "The speed of plate motion is controlled mainly by the thickness of the lithosphere, with thicker lithosphere moving slower."
+                ],
+                "stem": "Which of the following statements correctly describe the mechanisms that drive movement of lithosphere at mid‑ocean ridges and the forces that pull plates at subduction zones?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0006"
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "The plates move on this ductile layer.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct answer correctly identifies the asthenosphere as the layer on which plates move.",
+                "options": [
+                  "Lithosphere",
+                  "Asthenosphere",
+                  "Outer core",
+                  "Inner core"
+                ],
+                "stem": "What layer of the Earth allows tectonic plates to move?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is a direct retrieval of an explicitly stated fact, requiring less than medium-level comprehension or application."
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "The Atlantic Ocean, for instance, widens by about 2.5 centimetres each year.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "The answer that identifies slab pull as the dominant force driving fast motion correctly reflects the passage’s description of slab pull as the stronger mechanism, and the answer that notes the Atlantic’s 2.5 cm yearly widening matches the stated expansion rate.",
+                "options": [
+                  "Slab pull is the dominant force that makes plates attached to subducting slabs, like the Pacific plate, move fastest.",
+                  "Ridge push is the main driver of plate motion, especially at mid‑ocean ridges.",
+                  "The Atlantic Ocean expands at roughly 2.5 cm per year.",
+                  "Plate speeds are unrelated to the temperature of the Earth's mantle."
+                ],
+                "stem": "Which of the following statements about plate motion are accurate?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0005"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "The Atlantic Ocean, for instance, widens by about 2.5 centimetres each year.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "The option that describes slab pull as the dominant force driving fast motion correctly reflects the passage, and the option that notes the Atlantic Ocean’s widening by about 2.5 centimetres each year matches the stated expansion.",
+                "options": [
+                  "Slab pull is the dominant force that makes plates attached to subducting slabs, such as the Pacific plate, move fastest.",
+                  "The Atlantic Ocean, for instance, widens by about 2.5 centimetres each year.",
+                  "Ridge push is the main driver of plate motion at mid‑ocean ridges.",
+                  "Plate speeds are unrelated to the temperature of the Earth's mantle."
+                ],
+                "stem": "Which of the following statements about plate motion are accurate?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0005"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Hotspot volcanoes, such as those of Hawaii, form above a stationary plume of hot material rising from deep in the mantle. As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct answer accurately describes hotspot volcanoes that create island chains that age with distance, which is exactly what the passage explains.",
+                "options": [
+                  "Hotspot volcanoes forming linear island chains",
+                  "Plate boundary volcanoes producing megathrust earthquakes",
+                  "Transform fault volcanoes that occur at strike‑slip boundaries",
+                  "Continental collision volcanoes that form ring structures"
+                ],
+                "stem": "Which volcanic feature creates a sequence of islands that get progressively older as you move away from the active center?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "The distractors do not closely match the requested feature: one concerns earthquakes, another describes a transform boundary without a volcanic feature, and the ring-structure claim is readily rejected."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Hotspot volcanoes, such as those of Hawaii, form above a stationary plume of hot material rising from deep in the mantle. As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The answer that mentions hotspot volcanism creating islands that age with distance correctly reflects the process described in the passage.",
+                "options": [
+                  "Hotspot volcanism that creates islands aging progressively farther from the active center",
+                  "Subduction‑zone megathrust earthquakes generating volcanic arcs along plate boundaries",
+                  "Transform‑strike slip fault volcanism forming linear volcanic ridges",
+                  "Continental collision resulting in ring‑shaped volcanic belts"
+                ],
+                "stem": "What geological process explains why the islands of the Hawaiian chain become progressively older away from the currently active volcano?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "The subduction-arc option is a plausible competing geological process, but the transform-fault and especially the continental-collision option are poor fits; the latter’s ring-shaped volcanic belts are an implausible mechanism."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Hotspot volcanoes, such as those of Hawaii, form above a stationary plume of hot material rising from deep in the mantle. As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The answer that describes hotspot volcanism producing islands that age with distance accurately matches the process explained in the passage.",
+                "options": [
+                  "Hotspot volcanism that creates islands aging progressively farther from the active center",
+                  "Subduction‑zone volcanism that forms volcanic arcs along convergent plate boundaries",
+                  "Intraplate volcanism that creates isolated volcanoes far from plate boundaries",
+                  "Shield volcano eruptions that build broad, gently sloping volcanic edifices"
+                ],
+                "stem": "What geological process creates a chain of islands that become progressively older away from the currently active volcano?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "The subduction option names a real volcanic process, but the other distractors are not established or ruled out by the cited evidence; in particular, the shield-volcano claim is not addressed."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati‑Benioff zone, to trace the path of the descending slab into the mantle.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option accurately reflects the passage's statement that the pattern of earthquake depths traces the path of the descending slab into the mantle.",
+                "options": [
+                  "It shows that plates are sinking into the mantle at convergent boundaries.",
+                  "It indicates that plates are moving horizontally at a constant speed.",
+                  "It proves that earthquakes occur only at plate boundaries.",
+                  "It demonstrates that mantle convection drives plate motion."
+                ],
+                "stem": "What does the pattern of earthquake depths along subduction zones reveal about the behavior of tectonic plates?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0011"
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "The largest earthquakes, called megathrust earthquakes, occur where one plate slides under another.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct answer correctly contrasts magma upwelling at divergent boundaries with subduction‑driven earthquakes and volcanoes at convergent boundaries, matching the facts from passages p-0007 and p-0010.",
+                "options": [
+                  "At divergent boundaries, plates slide past each other causing shallow earthquakes, while at convergent boundaries they collide forming subduction zones and megathrust earthquakes.",
+                  "At divergent boundaries, magma rises to fill the gap and creates new crust, whereas at convergent boundaries one plate subducts beneath another, generating intense pressure, earthquakes and volcanoes.",
+                  "At divergent boundaries, volcanic islands form due to hotspot activity, while at convergent boundaries, new crust is formed by sea floor spreading.",
+                  "At divergent boundaries, the lithosphere thickens dramatically, while at convergent boundaries the asthenosphere becomes completely solid."
+                ],
+                "stem": "Which of the following best contrasts the geological processes at a divergent boundary with those at a convergent boundary?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Options 0 and 2 are plausible boundary-process confusions, but option 3 is implausible: it asserts dramatic lithosphere thickening and a completely solid asthenosphere without a reasonable basis in the described processes."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "The largest earthquakes, called megathrust earthquakes, occur where one plate slides under another.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Hotspot volcanoes, such as those of Hawaii, form above a stationary plume of hot material rising from deep in the mantle. As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct answer correctly describes that volcanoes at plate boundaries are caused by magma upwelling or subduction, while those away from boundaries arise from mantle plumes, integrating information about boundary processes and hotspot volcanism.",
+                "options": [
+                  "Volcanoes only form where tectonic plates pull apart, creating new crust at mid‑ocean ridges.",
+                  "Volcanoes at plate boundaries result from magma upwelling or subduction, while those away from boundaries arise from mantle plumes that melt as a plate moves over them.",
+                  "All volcanoes are caused by the same type of magma that rises at divergent boundaries.",
+                  "Volcanoes form exclusively when one plate slides under another, producing megathrust earthquakes."
+                ],
+                "stem": "What geological process accounts for the observation that volcanoes can form both at plate boundaries and away from them?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Options 0 and 3 are relevant but contradicted by the passages. Option 2 is not established as false: the evidence distinguishes volcanic processes but does not say whether the magma types differ, so it is not a clearly contradicted distractor."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 16.0,
+          "cost_usd": 6.835999999999999e-05,
+          "input_tokens": 3418.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 17.0,
+          "cost_usd": 0.015699119999999997,
+          "input_tokens": 28432.0,
+          "output_tokens": 58305.0
+        },
+        "verification": {
+          "calls": 11.0,
+          "cost_usd": 0.008557825000000002,
+          "input_tokens": 20775.0,
+          "output_tokens": 11923.0
+        }
+      }
+    },
+    {
+      "attempts": 16,
+      "cost_by_task": {
+        "embeddings": 0.00011606000000000002,
+        "generation": 0.017821019999999996,
+        "verification": 0.011898600000000002
+      },
+      "delivered": 5,
+      "error": null,
+      "first_pass_rejections": 5,
+      "format": "pdf",
+      "id": "photosynthese",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 120.025,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.005967136,
+        "cost_usd": 0.02983568,
+        "coverage": 0.8,
+        "delivery_rate": 0.625,
+        "first_pass_rejection_rate": 0.625,
+        "latency_s": 120.025
+      },
+      "partial_reason": "deadline_exceeded",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 954,
+              "char_start": 869,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "La photosynthèse se trouve donc à la base de presque toutes les chaînes alimentaires.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "L'option qui indique que la photosynthèse crée la matière organique qui constitue la base des chaînes alimentaires est correcte, car le texte indique explicitement que la photosynthèse se trouve à la base de presque toutes les chaînes alimentaires.",
+          "id": "q-01",
+          "options": [
+            "Elle crée la matière organique qui forme le fondement des chaînes alimentaires.",
+            "Elle augmente la quantité de dioxygène consommée par les plantes.",
+            "Elle transforme le glucose en dioxyde de carbone.",
+            "Elle fournit de l'énergie aux herbivores uniquement."
+          ],
+          "stem": "Quel rôle joue la photosynthèse dans les chaînes alimentaires ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1332,
+              "char_start": 1264,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Chez les plantes, la photosynthèse a lieu surtout dans les feuilles.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "Les feuilles sont l'organe où la photosynthèse se déroule, comme le précise la phrase citée.",
+          "id": "q-02",
+          "options": [
+            "Les feuilles",
+            "Les racines",
+            "Les stomates",
+            "Les chloroplastes"
+          ],
+          "stem": "Quel organe des plantes est le principal site de la photosynthèse?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2494,
+              "char_start": 2343,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "L'option qui indique que la chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, est correcte parce que cette affirmation est directement tirée du passage.",
+          "id": "q-03",
+          "options": [
+            "La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes.",
+            "La chlorophylle absorbe surtout la lumière verte.",
+            "La chlorophylle absorbe surtout la lumière jaune.",
+            "La chlorophylle absorbe surtout la lumière infrarouge."
+          ],
+          "stem": "Quel phénomène explique la couleur verte des feuilles?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5520,
+              "char_start": 5404,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "ouvrent leurs stomates la nuit pour stocker le dioxyde de carbone et les referment le jour, afin d'économiser l'eau.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Cette réponse décrit l'ouverture nocturne des stomates pour capter le dioxyde de carbone et la fermeture diurne afin de limiter la perte d'eau, ce qui correspond au mécanisme expliqué dans le passage.",
+          "id": "q-04",
+          "options": [
+            "Elles ouvrent leurs stomates pendant la nuit afin de capter le dioxyde de carbone et les referment le jour pour limiter la perte d'eau.",
+            "Elles ferment leurs stomates pendant la nuit afin de capturer le dioxyde de carbone.",
+            "Elles ferment leurs stomates pendant la journée pour augmenter la photosynthèse.",
+            "Elles ouvrent leurs stomates pendant la journée pour économiser l'eau."
+          ],
+          "stem": "Comment les plantes CAM évitent-elles la perte d'eau tout en capturant le dioxyde de carbone ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6862,
+              "char_start": 6683,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0008",
+              "quote": "dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Cette réponse indique que l’augmentation de la photosynthèse des plantes et du phytoplancton absorbe davantage de CO2, ce qui explique la baisse observée chaque été.",
+          "id": "q-05",
+          "options": [
+            "L’augmentation de la photosynthèse des plantes et du phytoplancton absorbe davantage de CO2.",
+            "La respiration des plantes libère du CO2 chaque été, augmentant ainsi sa concentration.",
+            "Les éruptions volcaniques émettent plus de CO2 pendant l’été, ce qui le fait augmenter.",
+            "La décomposition des feuilles libère du CO2 chaque été, ce qui le fait monter."
+          ],
+          "stem": "Pourquoi la concentration de dioxyde de carbone dans l'atmosphère diminue-t-elle chaque été dans l'hémisphère nord ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 8,
+      "rejections": {
+        "citation_not_found": 2,
+        "difficulty_matches": 3,
+        "distractors_plausible": 6,
+        "faithfulness": 1,
+        "key_exact": 7,
+        "timeout": 1
+      },
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'option correcte explique que l'arrêt du cycle de Calvin pendant la nuit résulte de son besoin d'ATP et de NADPH fournis uniquement par la phase claire, condition qui disparaît en l'absence de lumière, ce qui est précisé dans le passage p-0005.",
+                "options": [
+                  "Parce qu'il dépend de l'ATP et du NADPH produits uniquement par la phase claire, qui ne sont générés que lorsqu'il y a de la lumière.",
+                  "Parce que la lumière est nécessaire directement pour ses réactions chimiques.",
+                  "Parce que le dioxygène produit pendant la journée le bloque.",
+                  "Parce que les stomates se ferment la nuit, empêchant l'entrée de dioxyde de carbone."
+                ],
+                "stem": "Pourquoi le cycle de Calvin s'arrête-t-il pendant la nuit ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0005"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "La concentration en dioxyde de carbone agit de la même façon.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau, c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse qui évoque une limitation par le dioxyde de carbone décrit la situation où la vitesse atteint un plateau, comme indiqué dans les passages concernant à la fois l'effet de la lumière et la régulation de l’entrée de CO2 par les stomates.",
+                "options": [
+                  "La concentration en dioxyde de carbone devient insuffisante pour soutenir la fixation du carbone.",
+                  "Les stomates se ferment systématiquement la nuit, limitant l'apport de dioxyde de carbone.",
+                  "La Rubisco devient saturée et ne peut plus catalyser de nouvelles réactions.",
+                  "L'ATP et le NADPH sont consommés plus rapidement que produits."
+                ],
+                "stem": "Quel phénomène explique que la vitesse de photosynthèse ne continue pas à augmenter lorsque l'intensité lumineuse est très élevée ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les options 2 et 3 proposent des mécanismes plausibles que les passages ne réfutent pas. Elles ne sont donc pas établies comme incorrectes par la source, ce qui rend la réponse moins univoque."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "dioxyde de carbone",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La réponse correcte décrit que les plantes CAM ouvrent leurs stomates la nuit pour capturer le dioxyde de carbone, ce qui leur permet d'économiser l'eau.",
+                "options": [
+                  "Les plantes CAM ouvrent leurs stomates pendant la nuit afin de capturer le dioxyde de carbone",
+                  "Les plantes C4 ferment leurs stomates la nuit pour économiser l'eau",
+                  "La mesure de la fluorescence de la chlorophylle indique la quantité de dioxyde de carbone absorbé",
+                  "Les chercheurs utilisent uniquement la méthode du brin d'élodée pour estimer la photosynthèse"
+                ],
+                "stem": "Quel mécanisme permet aux plantes CAM de limiter la perte d'eau ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "L’option 1 n’est pas contredite par les passages : le comportement nocturne des stomates des plantes C4 n’y est pas précisé. Elle ne constitue donc pas un distracteur dont la fausseté est établie."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La bonne réponse reprend presque mot pour mot une phrase du passage ; la trouver demande surtout une reconnaissance directe, plutôt qu’une compréhension ou une application de difficulté moyenne."
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Cette réponse, qui indique que l'augmentation de la photosynthèse pendant l'été absorbe du CO2, puis sa libération en hiver augmente à nouveau, explique correctement la variation saisonnière décrite.",
+                "options": [
+                  "La décomposition des feuilles mortes libère du CO2 chaque hiver.",
+                  "L'augmentation de la photosynthèse pendant l'été absorbe du CO2, puis sa libération en hiver augmente à nouveau.",
+                  "Les éruptions volcaniques augmentent le CO2 chaque printemps.",
+                  "Les courants océaniques transportent le CO2 du sud vers le nord."
+                ],
+                "stem": "Quel phénomène explique la variation saisonnière du dioxyde de carbone observée dans l'hémisphère nord?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [1]; not determinable: options [0, 1, 2, 3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "L’option déclarée correcte est cohérente avec la baisse estivale associée à une végétation active, mais l’affirmation d’une libération hivernale n’est pas établie par les passages."
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les passages ne contredisent pas les autres mécanismes proposés; ils ne fournissent pas assez d’éléments pour les écarter comme distracteurs."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Cette réponse indique que la photosynthèse accrue pendant l'été capte le CO2 atmosphérique, ce qui explique la baisse observée.",
+                "options": [
+                  "La photosynthèse accrue pendant l'été capte le CO2 atmosphérique.",
+                  "La photosynthèse augmente le CO2 chaque été.",
+                  "Les éruptions volcaniques libèrent plus de CO2 chaque été.",
+                  "Les courants océaniques transportent le CO2 du sud vers le nord."
+                ],
+                "stem": "Quel phénomène est à l'origine de la baisse du dioxyde de carbone dans l'atmosphère pendant l'été en hémisphère nord ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les options 2 et 3 ne sont pas contredites par les passages : les éléments fournis ne permettent pas de les établir comme fausses."
+                }
+              ]
+            }
+          ],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Les mitochondries sont le siège de la respiration",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "La réponse « Dans les mitochondries » est correcte parce que les mitochondries sont le siège de la respiration, ce qui correspond à la citation fournie.",
+                "options": [
+                  "Dans les chloroplastes",
+                  "Dans les mitochondries",
+                  "Dans le cytoplasme",
+                  "Dans les vacuoles"
+                ],
+                "stem": "Où se déroule la respiration cellulaire chez les plantes?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les options sont des compartiments cellulaires plausibles, mais le passage ne contredit pas explicitement les options 2 et 3; elles ne sont donc pas établies comme distracteurs incorrects par la source."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse repose sur le rappel direct d’un fait explicitement énoncé, plutôt que sur une compréhension ou une application de niveau moyen."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Les forêts et les océans, où le phytoplancton réalise environ la moitié de la photosynthèse mondiale, constituent de grands puits de carbone, c'est-à-dire des réservoirs qui absorbent plus de carbone qu'ils n'en rejettent.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'option « Elles retiennent plus de carbone qu'elles n'en libèrent » est correcte car le passage indique que les forêts sont de grands puits de carbone, c’est‑à‑dire des réservoirs qui absorbent plus de carbone qu’ils n’en rejettent.",
+                "options": [
+                  "Elles retiennent plus de carbone qu'elles n'en libèrent",
+                  "Elles rejettent plus de carbone qu'elles n'en absorbent",
+                  "Elles n'ont aucun rôle dans le cycle du carbone",
+                  "Elles convertissent le carbone en oxygène uniquement"
+                ],
+                "stem": "Quel est l'effet des forêts sur le dioxyde de carbone atmosphérique?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "leur combustion libère rapidement le carbone qui avait été fixé il y a très longtemps, ce qui augmente la teneur de l'atmosphère en dioxyde de carbone et contribue au réchauffement climatique.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "on peut aussi mesurer la quantité de dioxyde de carbone absorbée par une feuille grâce à un analyseur de gaz",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'option qui décrit l'augmentation du dioxyde de carbone par la libération de carbone ancien et l'absorption de CO2 par les plantes est justifiée par les passages qui expliquent la combustion des combustibles fossiles et la mesure de l'absorption de CO2.",
+                "options": [
+                  "Elle augmente la concentration de dioxyde de carbone en réintroduisant du carbone qui avait été fixé par la photosynthèse il y a des millions d'années, d'après les observations de libération de carbone lors de la combustion et de l'absorption de CO2 par les plantes.",
+                  "Elle diminue la quantité de dioxyde de carbone en le transformant en matière organique stockée dans les sols.",
+                  "Elle consomme l'oxygène produit par les plantes, réduisant ainsi la disponibilité d'air respirable.",
+                  "Elle favorise la croissance des algues marines en fournissant une source supplémentaire de nutriments."
+                ],
+                "stem": "Quel effet la combustion des combustibles fossiles a-t-elle sur la concentration de dioxyde de carbone dans l'atmosphère ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0010"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Quelques années plus tard, le médecin néerlandais Jan Ingenhousz établit que cet effet n'apparaît qu'à la lumière et seulement avec les parties vertes de la plante.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau, c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'option qui indique que la photosynthèse absorbe le dioxyde de carbone et libère de l'oxygène uniquement dans les parties vertes exposées à la lumière correspond aux affirmations selon lesquelles l'effet ne se produit qu'à la lumière et avec les parties vertes, et que les stomates laissent entrer le CO2 et sortir l'O2.",
+                "options": [
+                  "La photosynthèse absorbe le dioxyde de carbone et libère de l'oxygène, un processus qui ne se produit que dans les parties vertes exposées à la lumière.",
+                  "La photosynthèse ne libère que du dioxyde de carbone et consomme de l'oxygène, ce qui augmente la teneur en CO2 de l'atmosphère.",
+                  "Les plantes effectuent la photosynthèse en permanence, jour et nuit, sans dépendre de la lumière.",
+                  "La photosynthèse ne nécessite que l'eau et le dioxyde de carbone, sans implication de la lumière."
+                ],
+                "stem": "Comment la lumière influence-t-elle le processus de photosynthèse, d'après les travaux de Priestley et Ingenhousz ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La caractéristique demandée — l'effet observé uniquement à la lumière et dans les parties vertes — est directement énoncée dans un seul passage. La réponse ne nécessite pas une inférence ou une synthèse suffisamment exigeante pour le niveau difficile."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Au dix-neuvième siècle, on comprit que la plante absorbe le dioxyde de carbone et que l'amidon s'accumule dans ses feuilles.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Quelques années plus tard, le médecin néerlandais Jan Ingenhousz établit que cet effet n'apparaît qu'à la lumière et seulement avec les parties vertes de la plante.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'option qui décrit que la transformation du dioxyde de carbone en amidon, rendue possible par la lumière, explique la prise de masse de l'arbre observée par Van Helmont, correspond aux affirmations selon lesquelles la plante absorbe le dioxyde de carbone, que l'amidon s'accumule dans ses feuilles, et que cet effet ne se produit qu'à la lumière et dans les parties vertes.",
+                "options": [
+                  "La transformation du dioxyde de carbone en amidon dans les feuilles, rendue possible par la lumière, explique la prise de masse de l'arbre observée par Van Helmont.",
+                  "L'arbre a gagné en masse grâce à l'eau absorbée par les racines, sans influence du dioxyde de carbone.",
+                  "La photosynthèse se produit la nuit, lorsque les stomates sont fermés, ce qui augmente la masse de l'arbre.",
+                  "La masse supplémentaire provient de la libération de dioxygène, qui se combine avec la sève minérale pour former du bois."
+                ],
+                "stem": "Quel phénomène explique que l'augmentation de masse de l'arbre observée par Van Helmont puisse être attribuée à l'absorption de dioxyde de carbone plutôt qu'à l'eau seule ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les options 1 et 2 sont des explications concurrentes pertinentes mais contredites par le passage. En revanche, le document ne permet pas de décider si l’affirmation précise de l’option 3 est fausse, alors qu’un distracteur doit être contredit par les éléments fournis."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 19.0,
+          "cost_usd": 0.00011606000000000002,
+          "input_tokens": 5803.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 15.0,
+          "cost_usd": 0.017821019999999996,
+          "input_tokens": 28353.0,
+          "output_tokens": 67166.0
+        },
+        "verification": {
+          "calls": 13.0,
+          "cost_usd": 0.011898600000000002,
+          "input_tokens": 27314.0,
+          "output_tokens": 16970.0
+        }
+      }
+    },
+    {
+      "attempts": 13,
+      "cost_by_task": {
+        "embeddings": 6.0120000000000014e-05,
+        "generation": 0.010601219999999998,
+        "verification": 0.0034367
+      },
+      "delivered": 5,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "pdf",
+      "id": "how-vaccines-work",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 120.022,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0028196079999999995,
+        "cost_usd": 0.014098039999999997,
+        "coverage": 0.8,
+        "delivery_rate": 0.625,
+        "first_pass_rejection_rate": 0.375,
+        "latency_s": 120.022
+      },
+      "partial_reason": "deadline_exceeded",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 2420,
+              "char_start": 2363,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "The word vaccine comes from the Latin vacca, meaning cow.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "The correct answer accurately states that the term vaccine is derived from the Latin vacca, meaning cow.",
+          "id": "q-01",
+          "options": [
+            "The word vaccine comes from the Latin vacca, meaning cow.",
+            "The word vaccine comes from the Latin vacca, meaning horse.",
+            "The word vaccine comes from the Latin vaca, meaning cow.",
+            "The word vaccine comes from the Greek word for cow."
+          ],
+          "stem": "What is the origin of the word vaccine?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4692,
+              "char_start": 4428,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "They deliver a small piece of genetic instructions, wrapped in tiny lipid particles, to a person's cells. The cells use these instructions to produce a single viral protein, for example the spike protein of the coronavirus, which the immune system then recognises.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Option B correctly describes how mRNA vaccines deliver genetic instructions that cells use to make a viral protein, which then triggers memory immune cells.",
+          "id": "q-02",
+          "options": [
+            "Messenger RNA vaccines use a harmless virus to deliver genetic material into cells.",
+            "Messenger RNA vaccines deliver a small fragment of genetic instructions that cells use to make a viral protein, which then triggers memory immune cells.",
+            "Messenger RNA vaccines contain killed pathogens that cannot multiply, making them safe for immunocompromised individuals.",
+            "Messenger RNA vaccines are subunit vaccines that present only a protein fragment of the pathogen to the immune system."
+          ],
+          "stem": "Which of the following vaccine technologies works by delivering genetic instructions that cause cells to produce a viral protein, thereby triggering the formation of memory immune cells that protect against future infection?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4533,
+              "char_start": 4428,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "They deliver a small piece of genetic instructions, wrapped in tiny lipid particles, to a person's cells.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 4692,
+              "char_start": 4534,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "The cells use these instructions to produce a single viral protein, for example the spike protein of the coronavirus, which the immune system then recognises.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 5229,
+              "char_start": 5149,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "The most common adjuvants are aluminium salts, which have been used for decades.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "The statements about lipid particle delivery, about cellular production of a viral protein that triggers an immune response, and about aluminium salts being adjuvants are all accurate, whereas the claim that mRNA enters the nucleus and integrates into DNA is not supported by the passages.",
+          "id": "q-03",
+          "options": [
+            "They use lipid particles to deliver genetic material into cells.",
+            "The genetic instructions cause cells to produce a viral protein that triggers an immune response.",
+            "The mRNA enters the cell nucleus and integrates into the host DNA.",
+            "Aluminium salts are used as adjuvants to boost the immune response."
+          ],
+          "stem": "Which of the following statements accurately describes a feature of vaccines that use messenger RNA or of vaccine ingredients that enhance immune response? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6744,
+              "char_start": 6722,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0007",
+              "quote": "look mainly at safety.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "It matches the description that they ‘look mainly at safety.’",
+          "id": "q-04",
+          "options": [
+            "They primarily assess safety.",
+            "They test how well the vaccine prevents disease.",
+            "They compare the vaccine to a placebo.",
+            "They evaluate long-term effectiveness over years."
+          ],
+          "stem": "What is the main focus of Phase 1 clinical trials for a vaccine?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8117,
+              "char_start": 7835,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0008",
+              "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine, which is why people are advised to get a flu shot every year.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 6287,
+              "char_start": 6139,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "Measles is one of the most contagious diseases, with an R0 of 12 to 18, so about 95 percent of the population needs to be immune to stop its spread.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "hard",
+          "explanation": "The answer correctly links yearly flu vaccine updates to viral mutation and measles control to the high immunity threshold needed to stop its spread, facts drawn from the sources.",
+          "id": "q-05",
+          "options": [
+            "Because flu viruses undergo frequent antigenic changes while measles is stable, so the former requires yearly updates and the latter needs a large proportion of the population to be immune to halt transmission.",
+            "Because both diseases are caused by viruses that mutate at the same rate, necessitating the same vaccination schedule for both.",
+            "Because the World Health Organization recommends updating all vaccines every year regardless of the pathogen’s characteristics.",
+            "Because herd immunity is only relevant for bacterial infections, not viral ones, making measles control dependent on different strategies."
+          ],
+          "stem": "What explains the need for both annual flu vaccinations and the high immunity threshold required to stop measles outbreaks?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 5,
+      "rejections": {
+        "citation_not_found": 2,
+        "difficulty_matches": 1,
+        "key_invalid": 2,
+        "timeout": 3
+      },
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "The adaptive immune system reacts more slowly, taking days to build a response the first time it meets a pathogen, but it is highly specific and it has memory.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct answer correctly states that the adaptive immune response takes days to develop and is highly specific, which aligns with the passage's description of the adaptive immune system.",
+                "options": [
+                  "It is immediate and non‑specific.",
+                  "It takes days to develop and is highly specific.",
+                  "It relies only on barriers such as skin.",
+                  "It eliminates pathogens without creating memory cells."
+                ],
+                "stem": "Which of the following best describes the timing of the adaptive immune response compared with the innate immune response?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct option repeats the passage’s description almost verbatim, requiring only straightforward recall rather than medium-level comprehension or application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "Helper T cells coordinate the response, while cytotoxic T cells find and destroy the body's own cells once they are infected.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The option that states helper T cells organize the immune reaction and cytotoxic T cells kill infected cells accurately reflects the passage’s description of these cells’ functions.",
+                "options": [
+                  "They act as physical barriers that prevent pathogen entry.",
+                  "Helper T cells organize the immune reaction, and cytotoxic T cells kill cells that have been infected.",
+                  "Both cell types generate antibodies that neutralize viruses.",
+                  "They belong to the innate immune system and respond within minutes."
+                ],
+                "stem": "Which of the following best describes the distinct roles of helper T cells and cytotoxic T cells during an immune response?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0001"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "Helper T cells coordinate",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "The option that describes helper T cells coordinating the adaptive immune response and helping activate other immune cells matches the passage’s statement that helper T cells coordinate the response.",
+                "options": [
+                  "They directly kill infected cells.",
+                  "They produce antibodies that neutralize pathogens.",
+                  "They coordinate the adaptive immune response and help activate other immune cells.",
+                  "They act as physical barriers on body surfaces."
+                ],
+                "stem": "What is the primary role of helper T cells during an adaptive immune response?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0001"
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 3,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "A vaccine trains the adaptive immune system without causing the disease. It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "The principle of vaccination A vaccine trains the adaptive immune system without causing the disease. It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "The secondary response, after a second exposure, is faster and much larger.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The passage explains that a vaccine trains the adaptive immune system without causing disease, which matches the option stating that fact.",
+                "options": [
+                  "It trains the adaptive immune system without causing disease.",
+                  "It directly destroys pathogens with antibodies.",
+                  "It replaces the body's memory cells with new ones.",
+                  "It suppresses the immune response to prevent inflammation."
+                ],
+                "stem": "What does a vaccine do to the adaptive immune system?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_invalid",
+                  "detail": "type 'single' does not match slot 'multiple'"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "It correctly reflects the passage’s statement that memory B and T cells remain and enable a quicker response upon re‑exposure.",
+                "options": [
+                  "Memory B and T cells persist after infection and enable a quicker immune response upon re‑exposure.",
+                  "Vaccines directly destroy pathogens using antibodies produced by the body.",
+                  "The primary immune response is faster than the secondary response.",
+                  "Antigens are only presented by dendritic cells during the secondary response."
+                ],
+                "stem": "What mechanism allows the body to mount a faster immune response upon re‑exposure to a pathogen?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_invalid",
+                  "detail": "multiple question needs at least 2 correct indices"
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 4
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 12.0,
+          "cost_usd": 6.0120000000000014e-05,
+          "input_tokens": 3006.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 10.0,
+          "cost_usd": 0.010601219999999998,
+          "input_tokens": 15795.0,
+          "output_tokens": 40223.0
+        },
+        "verification": {
+          "calls": 6.0,
+          "cost_usd": 0.0034367,
+          "input_tokens": 11776.0,
+          "output_tokens": 3930.0
+        }
+      }
+    }
+  ],
+  "generation_cost_usd": 0.098641515,
+  "judge_averages": {},
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.0,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": true,
+  "latency_p50_s": 120.02350000000001,
+  "latency_p95_s": 120.03095,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "nvidia/nemotron-3-nano-30b-a3b",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-6-luna"
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reasoning": {
+    "generation": null,
+    "judge": null,
+    "verification": null
+  },
+  "suite": "mini",
+  "total_cost_usd": 0.098641515,
+  "totals": {
+    "attempts": 69,
+    "cost_by_task": {
+      "embeddings": 0.00036074,
+      "generation": 0.06280259999999999,
+      "verification": 0.03547817500000001
+    },
+    "cost_per_delivered_usd": 0.004697215,
+    "delivered": 21,
+    "delivery_rate": 0.5833333333333334,
+    "first_pass_by_difficulty": {
+      "easy": {
+        "rejected": 3,
+        "slots": 9
+      },
+      "hard": {
+        "rejected": 7,
+        "slots": 9
+      },
+      "medium": {
+        "rejected": 12,
+        "slots": 18
+      }
+    },
+    "first_pass_rejections": 22,
+    "regenerations": 33,
+    "rejections": {
+      "citation_not_found": 12,
+      "difficulty_matches": 8,
+      "distractors_plausible": 15,
+      "faithfulness": 3,
+      "key_exact": 15,
+      "key_invalid": 2,
+      "timeout": 11
+    },
+    "rejections_by_difficulty": {
+      "easy": {
+        "distractors_plausible": 1,
+        "key_exact": 1,
+        "key_invalid": 2,
+        "timeout": 3
+      },
+      "hard": {
+        "citation_not_found": 6,
+        "difficulty_matches": 2,
+        "distractors_plausible": 4,
+        "faithfulness": 1,
+        "key_exact": 5,
+        "timeout": 3
+      },
+      "medium": {
+        "citation_not_found": 6,
+        "difficulty_matches": 6,
+        "distractors_plausible": 10,
+        "faithfulness": 2,
+        "key_exact": 9,
+        "timeout": 5
+      }
+    },
+    "replacements": 0,
+    "requested": 36,
+    "tokens_by_task": {
+      "embeddings": {
+        "calls": 70.0,
+        "cost_usd": 0.00036074,
+        "input_tokens": 18037.0,
+        "output_tokens": 0.0
+      },
+      "generation": {
+        "calls": 59.0,
+        "cost_usd": 0.06280259999999999,
+        "input_tokens": 101094.0,
+        "output_tokens": 236404.0
+      },
+      "verification": {
+        "calls": 44.0,
+        "cost_usd": 0.03547817500000001,
+        "input_tokens": 91379.0,
+        "output_tokens": 48116.0
+      }
+    }
+  }
+}

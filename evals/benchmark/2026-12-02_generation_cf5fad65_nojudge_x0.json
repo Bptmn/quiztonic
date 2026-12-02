@@ -1,0 +1,1070 @@
+{
+  "base_models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-6-luna"
+  },
+  "budget_usd": 0.01,
+  "candidates_file": "evals/benchmark/2026-12-02_generation_stage2.toml",
+  "candidates_sha256": "cf5fad65",
+  "date": "2026-12-02",
+  "decision": {
+    "choice": "référence",
+    "meets_cost_target": false,
+    "provisional": false,
+    "reason": "Aucune configuration ne respecte tous les garde-fous. La configuration actuelle `référence` est conservée."
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reference": {
+    "citations_valid_min": 1.0,
+    "config_hash": "9630741d",
+    "eligible": false,
+    "guardrails": [
+      {
+        "name": "faithfulness",
+        "passed": true,
+        "threshold": 0.95,
+        "value": 1.0
+      },
+      {
+        "name": "key_exact",
+        "passed": true,
+        "threshold": 0.95,
+        "value": 0.9696969696969697
+      },
+      {
+        "name": "difficulty_matches",
+        "passed": true,
+        "threshold": 0.75,
+        "value": 0.8484848484848485
+      },
+      {
+        "name": "distractors_plausible",
+        "passed": null,
+        "threshold": null,
+        "value": 0.696969696969697
+      },
+      {
+        "name": "delivery_rate",
+        "passed": true,
+        "threshold": 0.95,
+        "value": 0.9583333333333333
+      },
+      {
+        "name": "latency_p95_s",
+        "passed": false,
+        "threshold": 90.0,
+        "value": 106.1737125
+      },
+      {
+        "name": "citations_valid",
+        "passed": true,
+        "threshold": 1.0,
+        "value": 1.0
+      }
+    ],
+    "judged": true,
+    "label": "référence",
+    "metrics": {
+      "attempts_per_delivered": {
+        "max": 1.878787878787879,
+        "mean": 1.6691017316017316,
+        "min": 1.5
+      },
+      "cost_per_delivered_usd": {
+        "max": 0.0034011542424242426,
+        "mean": 0.002920828459999151,
+        "min": 0.002596435555555556
+      },
+      "delivery_rate": {
+        "max": 1.0,
+        "mean": 0.9583333333333333,
+        "min": 0.9166666666666666
+      },
+      "difficulty_matches": {
+        "max": 0.8484848484848485,
+        "mean": 0.8484848484848485,
+        "min": 0.8484848484848485
+      },
+      "distractors_plausible": {
+        "max": 0.696969696969697,
+        "mean": 0.696969696969697,
+        "min": 0.696969696969697
+      },
+      "faithfulness": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "first_pass_rejection_rate": {
+        "max": 0.425,
+        "mean": 0.34687500000000004,
+        "min": 0.225
+      },
+      "first_pass_rejection_rate_global": {
+        "max": 0.4166666666666667,
+        "mean": 0.3472222222222222,
+        "min": 0.2222222222222222
+      },
+      "generation_cost_usd": {
+        "max": 0.11223809,
+        "mean": 0.10052347874999999,
+        "min": 0.08895067999999999
+      },
+      "key_exact": {
+        "max": 0.9696969696969697,
+        "mean": 0.9696969696969697,
+        "min": 0.9696969696969697
+      },
+      "latency_p50_s": {
+        "max": 89.267,
+        "mean": 71.877125,
+        "min": 51.088
+      },
+      "latency_p95_s": {
+        "max": 116.3441,
+        "mean": 106.1737125,
+        "min": 87.0303
+      },
+      "self_contained": {
+        "max": 0.9696969696969697,
+        "mean": 0.9696969696969697,
+        "min": 0.9696969696969697
+      }
+    },
+    "models": {
+      "embeddings": "openai/text-embedding-3-small",
+      "generation": "anthropic/claude-haiku-5.5",
+      "judge": "google/gemini-4-hydrogen",
+      "verification": "openai/gpt-6-luna"
+    },
+    "prior_runs": 0,
+    "reason": null,
+    "reasoning": {},
+    "report_stems": [
+      "2026-12-01_9630741d_nojudge_r1",
+      "2026-12-01_9630741d_nojudge_r2",
+      "2026-12-01_9630741d_nojudge_r3",
+      "2026-12-02_9630741d"
+    ],
+    "runs": 4,
+    "spent_usd": 0.991946515,
+    "status": "measured"
+  },
+  "reference_prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "repeat": 0,
+  "rows": [
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "ca77c78b",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.8888888888888888
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": false,
+          "threshold": 106.1737125,
+          "value": 120.04145
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "deepseek/deepseek-v4.1-flash-1017",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 1.625,
+          "mean": 1.625,
+          "min": 1.625
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.002990424525,
+          "mean": 0.002990424525,
+          "min": 0.002990424525
+        },
+        "delivery_rate": {
+          "max": 0.8888888888888888,
+          "mean": 0.8888888888888888,
+          "min": 0.8888888888888888
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.34375,
+          "mean": 0.34375,
+          "min": 0.34375
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.3333333333333333,
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333
+        },
+        "generation_cost_usd": {
+          "max": 0.0956935848,
+          "mean": 0.0956935848,
+          "min": 0.0956935848
+        },
+        "latency_p50_s": {
+          "max": 120.024,
+          "mean": 120.024,
+          "min": 120.024
+        },
+        "latency_p95_s": {
+          "max": 120.04145,
+          "mean": 120.04145,
+          "min": 120.04145
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "deepseek/deepseek-v4.1-flash-1017",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_ca77c78b_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "8ccfed6d",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.8888888888888888
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": false,
+          "threshold": 106.1737125,
+          "value": 119.72035
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "deepseek/deepseek-v4-flash-0731",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 1.71875,
+          "mean": 1.71875,
+          "min": 1.71875
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.00235251821875,
+          "mean": 0.00235251821875,
+          "min": 0.00235251821875
+        },
+        "delivery_rate": {
+          "max": 0.8888888888888888,
+          "mean": 0.8888888888888888,
+          "min": 0.8888888888888888
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.3875,
+          "mean": 0.3875,
+          "min": 0.3875
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.3888888888888889,
+          "mean": 0.3888888888888889,
+          "min": 0.3888888888888889
+        },
+        "generation_cost_usd": {
+          "max": 0.075280583,
+          "mean": 0.075280583,
+          "min": 0.075280583
+        },
+        "latency_p50_s": {
+          "max": 111.6225,
+          "mean": 111.6225,
+          "min": 111.6225
+        },
+        "latency_p95_s": {
+          "max": 119.72035,
+          "mean": 119.72035,
+          "min": 119.72035
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "deepseek/deepseek-v4-flash-0731",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_8ccfed6d_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "b2169166",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.6666666666666666
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": true,
+          "threshold": 106.1737125,
+          "value": 94.59825000000001
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "upstage/solar-mini4",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 3.0,
+          "mean": 3.0,
+          "min": 3.0
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.0026191818749999995,
+          "mean": 0.0026191818749999995,
+          "min": 0.0026191818749999995
+        },
+        "delivery_rate": {
+          "max": 0.6666666666666666,
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.525,
+          "mean": 0.525,
+          "min": 0.525
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.5277777777777778,
+          "mean": 0.5277777777777778,
+          "min": 0.5277777777777778
+        },
+        "generation_cost_usd": {
+          "max": 0.06286036499999999,
+          "mean": 0.06286036499999999,
+          "min": 0.06286036499999999
+        },
+        "latency_p50_s": {
+          "max": 86.47800000000001,
+          "mean": 86.47800000000001,
+          "min": 86.47800000000001
+        },
+        "latency_p95_s": {
+          "max": 94.59825000000001,
+          "mean": 94.59825000000001,
+          "min": 94.59825000000001
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "upstage/solar-mini4",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_b2169166_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "18f2a68b",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.6666666666666666
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": false,
+          "threshold": 106.1737125,
+          "value": 108.65759999999997
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "upstage/solar-mini-4-5",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 2.875,
+          "mean": 2.875,
+          "min": 2.875
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.0022757262083333333,
+          "mean": 0.0022757262083333333,
+          "min": 0.0022757262083333333
+        },
+        "delivery_rate": {
+          "max": 0.6666666666666666,
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.5375,
+          "mean": 0.5375,
+          "min": 0.5375
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.5555555555555556,
+          "mean": 0.5555555555555556,
+          "min": 0.5555555555555556
+        },
+        "generation_cost_usd": {
+          "max": 0.054617428999999995,
+          "mean": 0.054617428999999995,
+          "min": 0.054617428999999995
+        },
+        "latency_p50_s": {
+          "max": 43.601,
+          "mean": 43.601,
+          "min": 43.601
+        },
+        "latency_p95_s": {
+          "max": 108.65759999999997,
+          "mean": 108.65759999999997,
+          "min": 108.65759999999997
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "upstage/solar-mini-4-5",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_18f2a68b_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "c6a81f2d",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.5277777777777778
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": true,
+          "threshold": 106.1737125,
+          "value": 70.81309999999999
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "mistralai/mistral-small-3.2-24b-instruct",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 3.789473684210526,
+          "mean": 3.789473684210526,
+          "min": 3.789473684210526
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.003121440394736842,
+          "mean": 0.003121440394736842,
+          "min": 0.003121440394736842
+        },
+        "delivery_rate": {
+          "max": 0.5277777777777778,
+          "mean": 0.5277777777777778,
+          "min": 0.5277777777777778
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.675,
+          "mean": 0.675,
+          "min": 0.675
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.6666666666666666,
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666
+        },
+        "generation_cost_usd": {
+          "max": 0.05930736749999999,
+          "mean": 0.05930736749999999,
+          "min": 0.05930736749999999
+        },
+        "latency_p50_s": {
+          "max": 48.9505,
+          "mean": 48.9505,
+          "min": 48.9505
+        },
+        "latency_p95_s": {
+          "max": 70.81309999999999,
+          "mean": 70.81309999999999,
+          "min": 70.81309999999999
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "mistralai/mistral-small-3.2-24b-instruct",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_c6a81f2d_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "0ffe1f64",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.75
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": false,
+          "threshold": 106.1737125,
+          "value": 120.0334
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "inclusionai/ling-3.0-flash",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 2.5925925925925926,
+          "mean": 2.5925925925925926,
+          "min": 2.5925925925925926
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.002802642592592593,
+          "mean": 0.002802642592592593,
+          "min": 0.002802642592592593
+        },
+        "delivery_rate": {
+          "max": 0.75,
+          "mean": 0.75,
+          "min": 0.75
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.55625,
+          "mean": 0.55625,
+          "min": 0.55625
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.5555555555555556,
+          "mean": 0.5555555555555556,
+          "min": 0.5555555555555556
+        },
+        "generation_cost_usd": {
+          "max": 0.07567135000000001,
+          "mean": 0.07567135000000001,
+          "min": 0.07567135000000001
+        },
+        "latency_p50_s": {
+          "max": 119.864,
+          "mean": 119.864,
+          "min": 119.864
+        },
+        "latency_p95_s": {
+          "max": 120.0334,
+          "mean": 120.0334,
+          "min": 120.0334
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "inclusionai/ling-3.0-flash",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_0ffe1f64_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "34b4feb2",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": false,
+          "threshold": 0.95,
+          "value": 0.5833333333333334
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": false,
+          "threshold": 106.1737125,
+          "value": 120.03095
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "nvidia/nemotron-3-nano-30b-a3b",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 3.2857142857142856,
+          "mean": 3.2857142857142856,
+          "min": 3.2857142857142856
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.004697215,
+          "mean": 0.004697215,
+          "min": 0.004697215
+        },
+        "delivery_rate": {
+          "max": 0.5833333333333334,
+          "mean": 0.5833333333333334,
+          "min": 0.5833333333333334
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.6,
+          "mean": 0.6,
+          "min": 0.6
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.6111111111111112,
+          "mean": 0.6111111111111112,
+          "min": 0.6111111111111112
+        },
+        "generation_cost_usd": {
+          "max": 0.098641515,
+          "mean": 0.098641515,
+          "min": 0.098641515
+        },
+        "latency_p50_s": {
+          "max": 120.02350000000001,
+          "mean": 120.02350000000001,
+          "min": 120.02350000000001
+        },
+        "latency_p95_s": {
+          "max": 120.03095,
+          "mean": 120.03095,
+          "min": 120.03095
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "nvidia/nemotron-3-nano-30b-a3b",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_34b4feb2_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    },
+    {
+      "citations_valid_min": 1.0,
+      "config_hash": "a0dc911b",
+      "eligible": false,
+      "guardrails": [
+        {
+          "name": "faithfulness",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "key_exact",
+          "passed": null,
+          "threshold": 0.95,
+          "value": null
+        },
+        {
+          "name": "difficulty_matches",
+          "passed": null,
+          "threshold": 0.75,
+          "value": null
+        },
+        {
+          "name": "distractors_plausible",
+          "passed": null,
+          "threshold": 0.626969696969697,
+          "value": null
+        },
+        {
+          "name": "delivery_rate",
+          "passed": true,
+          "threshold": 0.95,
+          "value": 0.9722222222222222
+        },
+        {
+          "name": "latency_p95_s",
+          "passed": false,
+          "threshold": 106.1737125,
+          "value": 114.3616
+        },
+        {
+          "name": "citations_valid",
+          "passed": true,
+          "threshold": 1.0,
+          "value": 1.0
+        }
+      ],
+      "judged": false,
+      "label": "thinkingmachines/inkling-2-mini",
+      "metrics": {
+        "attempts_per_delivered": {
+          "max": 1.457142857142857,
+          "mean": 1.457142857142857,
+          "min": 1.457142857142857
+        },
+        "cost_per_delivered_usd": {
+          "max": 0.0029717368857142858,
+          "mean": 0.0029717368857142858,
+          "min": 0.0029717368857142858
+        },
+        "delivery_rate": {
+          "max": 0.9722222222222222,
+          "mean": 0.9722222222222222,
+          "min": 0.9722222222222222
+        },
+        "first_pass_rejection_rate": {
+          "max": 0.26875,
+          "mean": 0.26875,
+          "min": 0.26875
+        },
+        "first_pass_rejection_rate_global": {
+          "max": 0.2777777777777778,
+          "mean": 0.2777777777777778,
+          "min": 0.2777777777777778
+        },
+        "generation_cost_usd": {
+          "max": 0.104010791,
+          "mean": 0.104010791,
+          "min": 0.104010791
+        },
+        "latency_p50_s": {
+          "max": 83.568,
+          "mean": 83.568,
+          "min": 83.568
+        },
+        "latency_p95_s": {
+          "max": 114.3616,
+          "mean": 114.3616,
+          "min": 114.3616
+        }
+      },
+      "models": {
+        "embeddings": "openai/text-embedding-3-small",
+        "generation": "thinkingmachines/inkling-2-mini",
+        "judge": "google/gemini-4-hydrogen",
+        "verification": "openai/gpt-6-luna"
+      },
+      "prior_runs": 1,
+      "reason": null,
+      "reasoning": {
+        "generation": null,
+        "judge": null,
+        "verification": null
+      },
+      "report_stems": [
+        "2026-12-02_a0dc911b_nojudge"
+      ],
+      "runs": 1,
+      "spent_usd": 0.0,
+      "status": "measured"
+    }
+  ],
+  "spent_includes_estimates": false,
+  "spent_usd": 0.0,
+  "suite": "mini",
+  "task": "generation",
+  "use_judge": false
+}
