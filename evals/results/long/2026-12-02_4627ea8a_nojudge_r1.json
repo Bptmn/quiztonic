@@ -1,0 +1,4308 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "correct_first_option_rate": 0.2673992673992674,
+    "correct_longest_option_rate": 0.489010989010989,
+    "cost_per_delivered_usd": 0.0029918991754385965,
+    "cost_usd": 0.059067243333333325,
+    "coverage": 0.8807017543859649,
+    "delivery_rate": 0.9833333333333334,
+    "first_pass_rejection_rate": 0.39999999999999997,
+    "latency_s": 85.95233333333333
+  },
+  "config_hash": "4627ea8a",
+  "date": "2026-12-02",
+  "documents": [
+    {
+      "attempts": 24,
+      "cost_by_task": {
+        "embeddings": 0.0005222200000000002,
+        "generation": 0.03019659999999999,
+        "verification": 0.01321337
+      },
+      "delivered": 19,
+      "error": null,
+      "first_pass_rejections": 4,
+      "format": "text",
+      "id": "maspero-egyptologie",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 106.044,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.23076923076923078,
+        "correct_longest_option_rate": 0.5384615384615384,
+        "cost_per_delivered_usd": 0.002312220526315789,
+        "cost_usd": 0.04393218999999999,
+        "coverage": 0.8421052631578947,
+        "delivery_rate": 0.95,
+        "first_pass_rejection_rate": 0.2,
+        "latency_s": 106.044
+      },
+      "partial_reason": "deadline_exceeded",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 112,
+              "char_start": 60,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0001",
+              "quote": "CHAMPOLLION le Jeune (1790-1832) en fut le fondateur",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1371,
+              "char_start": 1328,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "où il avait fondé le service des Antiquités",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Le texte indique que Champollion le Jeune en fut le fondateur et que Mariette, en Égypte même, avait fondé le service des Antiquités. Chabas travaillait en province, à Chalon-sur-Saône, et la première traduction française du Livre des Morts est l'œuvre de Paul Pierret, non de Jacques de Rougé.",
+          "id": "q-01",
+          "options": [
+            "Mariette a fondé le service des Antiquités en Égypte.",
+            "Champollion le Jeune est le fondateur de l'égyptologie.",
+            "Chabas a travaillé surtout à Paris, dans l'école d'Emmanuel de Rougé.",
+            "Jacques de Rougé a publié la première traduction française du Livre des Morts."
+          ],
+          "stem": "Parmi les affirmations suivantes sur des égyptologues français du XIXe siècle, lesquelles sont exactes ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4110,
+              "char_start": 4009,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Lefébure s'enferma dans un enseignement très technique et s'isola si complètement du reste de l'École",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Le texte explique que Lefébure s'est confiné dans un enseignement très technique et s'est coupé du reste de l'École, ce qui a limité son influence malgré la qualité de ses travaux. Les autres propositions contredisent les passages : ses articles parurent dans une demi-douzaine de revues, il resta à l'École des hautes études, et ses copies furent jugées exactes.",
+          "id": "q-02",
+          "options": [
+            "Ses copies de tombeaux manquaient d'exactitude en comparaison de celles de ses confrères.",
+            "Il s'est enfermé dans un enseignement très technique et s'est isolé du reste de l'École.",
+            "Il a abandonné la recherche dès 1880 pour se consacrer entièrement à la politique.",
+            "Il a publié ses travaux dans une seule revue spécialisée, peu lue par les chercheurs."
+          ],
+          "stem": "Pourquoi Lefébure, malgré sa connaissance approfondie des textes religieux égyptiens, a-t-il eu presque aucune influence sur le développement de l'Égyptologie ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6479,
+              "char_start": 6420,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0008",
+              "quote": "et presque aussitôt après comme professeur titulaire (1874)",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Maspero a d'abord été chargé de cours dans la chaire de Champollion en 1873, puis presque aussitôt professeur titulaire en 1874. L'année 1869 correspond à la publication de l'Hymne au Nil, 1873 au début de sa charge de cours seulement, et 1875 à la parution de son Histoire ancienne des peuples de l'Orient.",
+          "id": "q-03",
+          "options": [
+            "1875",
+            "1869",
+            "1874",
+            "1873"
+          ],
+          "stem": "En quelle année Maspero est-il devenu professeur titulaire de la chaire de Champollion, après avoir été chargé de cours ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8904,
+              "char_start": 8801,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Le premier qui se manifesta brillamment fut M. Grébaut, avec sa thèse pour le diplôme des Hautes Études",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 17334,
+              "char_start": 17244,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0019",
+              "quote": "Celui-ci, après avoir prié M. Grébaut de le suppléer au Collège de France, emmena avec lui",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Eugène Grébaut a soutenu une thèse sur l'Hymne à Ammon Râ, puis Maspero, avant de partir au Caire, l'a prié de le suppléer au Collège de France. Berend a soutenu une thèse sur les monuments de Florence, Ledrain sur des monuments de la Bibliothèque nationale, et Bouriant a suivi Maspero au Caire sans le suppléer.",
+          "id": "q-04",
+          "options": [
+            "Urbain Bouriant",
+            "Eugène Ledrain",
+            "William Berend",
+            "Eugène Grébaut"
+          ],
+          "stem": "Quel élève de Maspero, auteur d'une thèse sur un hymne égyptien aux papyrus du Musée de Boulaq, a assuré le cours de Maspero au Collège de France lorsque celui-ci est parti fonder la mission du Caire ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 12454,
+              "char_start": 12370,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0014",
+              "quote": "la _Revue égyptologique_ que M. REVILLOUT édita depuis 1880 jusqu'à sa mort, en 1912",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Revillout a édité La Revue égyptologique de 1880 jusqu'à sa mort en 1912. Le Recueil de travaux a été relancé par Maspero, la Zeitschrift est une revue berlinoise et le Journal asiatique a publié ses mémoires entre 1872 et 1875.",
+          "id": "q-05",
+          "options": [
+            "Le Journal asiatique",
+            "La Zeitschrift für Aegyptische Sprache",
+            "Le Recueil de travaux",
+            "La Revue égyptologique"
+          ],
+          "stem": "Quel périodique d'égyptologie M. Revillout a-t-il édité depuis 1880 jusqu'à sa mort en 1912 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 16931,
+              "char_start": 16766,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0019",
+              "quote": "Déjà, en 1873, M. Maspero avait proposé au gouvernement français de créer au Caire une école analogue à celle qui existait à Athènes pour l'étude des monuments grecs",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Le passage indique qu'en 1873 Maspero proposa de créer au Caire une école analogue à celle qui existait à Athènes pour l'étude des monuments grecs. Le projet fut rejeté à l'époque, puis repris plus tard.",
+          "id": "q-06",
+          "options": [
+            "Sur l'école française d'Athènes consacrée aux monuments grecs",
+            "Sur l'École des hautes études consacrée aux textes anciens",
+            "Sur le musée de Boulaq consacré aux papyrus égyptiens",
+            "Sur le Collège de France consacré aux langues orientales"
+          ],
+          "stem": "En 1873, M. Maspero proposa au gouvernement français de créer au Caire une institution. Sur quel modèle étranger voulait-il la fonder ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 18862,
+              "char_start": 18673,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0021",
+              "quote": "comme les individus faisaient défaut pour composer un personnel compétent d'inspecteurs indigènes, il fonda à Boulaq une petite école d'Égyptologie (1882-1886) où il essaya d'en former six.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Maspero manquait de personnel compétent parmi les Égyptiens pour occuper les postes d'inspecteurs du Service des antiquités ; l'école de Boulaq visait donc à en former six. Les autres réponses correspondent à d'autres initiatives de Maspero, distinctes de cette école.",
+          "id": "q-07",
+          "options": [
+            "Rédiger une loi encadrant l'industrie des fouilles étrangères",
+            "Offrir un musée gréco-romain aux visiteurs d'Alexandrie",
+            "Former des inspecteurs indigènes capables de seconder le Service des antiquités",
+            "Préparer des étrangers aux fouilles, que Mariette avait écartés"
+          ],
+          "stem": "Pourquoi Maspero a-t-il fondé à Boulaq une petite école d'Égyptologie entre 1882 et 1886 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 22088,
+              "char_start": 21896,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0024",
+              "quote": "tandis que M. Maspero assignait aux arabisants de l'école la tâche de restituer sur le terrain la topographie du Caire de Makrîzî, et de recueillir la littérature populaire de l'Egypte moderne",
+              "supports_options": [
+                2,
+                3
+              ]
+            },
+            {
+              "char_end": 22253,
+              "char_start": 22090,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0024",
+              "quote": "il occupait les égyptologues à explorer les temples et les tombeaux thébains ou à rechercher dans les monastères du Said les pauvres débris de la littérature copte",
+              "supports_options": [
+                0,
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Maspero confiait aux arabisants de l'école la restitution sur le terrain de la topographie du Caire de Makrîzî et la collecte de la littérature populaire de l'Égypte moderne. L'exploration des temples et tombeaux thébains et la recherche de littérature copte dans les monastères relevaient, elles, des égyptologues.",
+          "id": "q-08",
+          "options": [
+            "Rechercher dans les monastères du Said les débris de la littérature copte",
+            "Explorer les temples et les tombeaux thébains",
+            "Recueillir la littérature populaire de l'Égypte moderne",
+            "Restituer sur le terrain la topographie du Caire de Makrîzî"
+          ],
+          "stem": "Quelles tâches étaient confiées aux arabisants de l'école de Maspero au sein de la Mission archéologique du Caire ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 23855,
+              "char_start": 23720,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0026",
+              "quote": "M. Grébaut, directeur de l'École française, lui succéda à la direction du Service des Antiquités, à partir du 1er juin de la même année",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Après le départ de M. Maspero pour raisons de santé, M. Grébaut, directeur de l'École française, lui succéda à la direction du Service des Antiquités à partir du 1er juin 1886.",
+          "id": "q-09",
+          "options": [
+            "M. Georges Daressy, élève de l'École",
+            "M. Grébaut, directeur de l'École française",
+            "M. Victor Loret, remplaçant de M. Lefébure",
+            "M. Urbain Bouriant, conservateur adjoint de Boulaq"
+          ],
+          "stem": "Qui a succédé à Gaston Maspero à la direction du Service des Antiquités en Égypte lorsqu'il a quitté l'Égypte en 1886 pour raisons de santé ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 28261,
+              "char_start": 28111,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0031",
+              "quote": "quelques ouvrages de vulgarisation qui firent plus que beaucoup de mémoires scientifiques pour répandre le goût des choses du Nil dans le grand public",
+              "supports_options": [
+                0,
+                2
+              ]
+            },
+            {
+              "char_end": 28360,
+              "char_start": 28263,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0031",
+              "quote": "les _Moines égyptiens_ d'Amélineau (1889), ainsi que les _Lectures historiques_ de Maspero (1888)",
+              "supports_options": [
+                0,
+                2
+              ]
+            },
+            {
+              "char_end": 26327,
+              "char_start": 26013,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0029",
+              "quote": "l'on vit paraître les thèses de M. Virey: _Études sur le papyrus Prisse_ (1886); de M. GAYET, _Stèles de la XIIe Dynastie du Musée du Louvre;_ de M. Mallet, _le Culte de Néith à Sais;_ de M. PATURET, _la Condition juridique de la femme dans l'ancienne Egypte;_ de M. Amélineau, _Essai sur le Gnosticisme égyptien._",
+              "supports_options": [
+                1,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Les Moines égyptiens d'Amélineau et les Lectures historiques de Maspero sont cités comme ouvrages de vulgarisation qui ont fait plus que les mémoires scientifiques pour diffuser le goût de l'Égypte auprès du grand public. L'Essai sur le Gnosticisme égyptien et les Stèles de la XIIe Dynastie sont au contraire présentés parmi les thèses publiées à cette période.",
+          "id": "q-10",
+          "options": [
+            "Lectures historiques de Maspero (1888)",
+            "Stèles de la XIIe Dynastie du Musée du Louvre de Gayet",
+            "Les Moines égyptiens d'Amélineau (1889)",
+            "Essai sur le Gnosticisme égyptien d'Amélineau"
+          ],
+          "stem": "Parmi ces ouvrages de l'égyptologie française de la fin du XIXe siècle, lesquels relevaient de la vulgarisation destinée au grand public plutôt que de la recherche savante présentée comme thèse ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 29556,
+              "char_start": 29483,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0032",
+              "quote": "M. Grébaut surveillait de près l'administration du Service des Antiquités",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 29989,
+              "char_start": 29862,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0033",
+              "quote": "opérait heureusement, en 1890-1891, le transfert du Musée égyptien, de l'édifice étriqué de Boulaq au palais grandiose de Gizéh",
+              "supports_options": [
+                0,
+                1
+              ]
+            },
+            {
+              "char_end": 30198,
+              "char_start": 30116,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0034",
+              "quote": "Il eut pour successeur à la Direction générale des antiquités M. Jacques DE MORGAN",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 36245,
+              "char_start": 36152,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0041",
+              "quote": "M. Victor Loret le remplaça en Égypte à la direction du Service des antiquités (juillet 1897)",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 37075,
+              "char_start": 36916,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0041",
+              "quote": "le Ier novembre 1899, M. Maspero se voyait renvoyé par le Ministère des Affaires étrangères de France à son ancien poste de directeur du Service des Antiquités",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Grébaut administrait le Service lorsqu'il réalisa le transfert du Musée de Boulaq à Gizéh en 1890-1891, avant son départ en 1892 et la nomination de Jacques de Morgan. Victor Loret remplaça de Morgan, parti en Perse, en juillet 1897, et Maspero fut renvoyé à son ancien poste le 1er novembre 1899. Lefébure n'occupa la direction officielle qu'en 1881-1883, et de Morgan n'a pas cédé la direction à Lefébure.",
+          "id": "q-11",
+          "options": [
+            "Grébaut dirigeait le Service lors du transfert du Musée à Gizéh (1890-1891), puis de Morgan lui succéda",
+            "Lefébure dirigeait le Service lors du transfert du Musée à Gizéh (1890-1891), avant Grébaut",
+            "De Morgan céda la direction à Lefébure en 1897, avant le retour de Maspero en 1899",
+            "Loret succéda à de Morgan en juillet 1897, avant le retour de Maspero le 1er novembre 1899"
+          ],
+          "stem": "Quelle affirmation sur la succession des directeurs du Service des antiquités égyptiennes à la fin du XIXe siècle est exacte ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 32335,
+              "char_start": 32240,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0035",
+              "quote": "montra qu'il s'agissait, en réalité, des générations antérieures à l'âge des grandes Pyramides.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "M. de Morgan montre que ces vestiges appartiennent à des générations antérieures à l'âge des grandes Pyramides. L'idée d'une race nouvelle venue vers le Moyen Empire est celle de Petrie, que de Morgan corrige.",
+          "id": "q-12",
+          "options": [
+            "Ils remontaient à des générations antérieures à l'âge des grandes Pyramides",
+            "Ils étaient postérieurs à la construction des grandes Pyramides",
+            "Ils étaient l'œuvre d'une race nouvelle apparue vers le Moyen Empire",
+            "Ils prouvaient que l'Égypte n'avait jamais connu d'âge de la pierre"
+          ],
+          "stem": "Quelle conclusion M. de Morgan tire-t-il des vestiges grossiers de civilisation trouvés près de Haggadah et dans d'autres localités du Saïd, lorsqu'il reprend et étend les fouilles de Petrie ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 36572,
+              "char_start": 36492,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0041",
+              "quote": "surtout à Thèbes où, de 1898 à 1899, il découvrit les hypogées de Thoutmôsis Ier",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "Victor Loret a découvert ces hypogées à Thèbes, où il a fouillé de 1898 à 1899. Saqqarah est le site de la pyramide d'une reine Apet, Deir-el-Bahari est celui d'une trouvaille antérieure de dix-sept ans, et Édfou est le sujet de l'ouvrage de Rochemonteix.",
+          "id": "q-13",
+          "options": [
+            "Thèbes",
+            "Saqqarah",
+            "Deir-el-Bahari",
+            "Édfou"
+          ],
+          "stem": "Dans quelle localité Victor Loret a-t-il découvert, entre 1898 et 1899, les hypogées de Thoutmôsis Ier et de Thoutmôsis III ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 39484,
+              "char_start": 39215,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0044",
+              "quote": "il réunit dans trois livres différents intitulés _Causeries d'Égypte_ (1906), _Ruines et Souvenirs d'Égypte_ (1909) et _Essais d'Art égyptien_ (1911), les articles de vulgarisation qu'il avait écrits pour le _Journal des Débats_, pour le _Temps_ et pour diverses revues",
+              "supports_options": [
+                1,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Maspero a réuni les articles de vulgarisation écrits pour le Journal des Débats, le Temps et diverses revues dans Causeries d'Égypte (1906) et Ruines et Souvenirs d'Égypte (1909). Les Mémoires de Sinouhit sont une édition critique publiée dans la Bibliothèque d'Étude, et Égypte (1912) est un traité pour la collection Ars una.",
+          "id": "q-14",
+          "options": [
+            "Mémoires de Sinouhit (1908), édition critique",
+            "Ruines et Souvenirs d'Égypte (1909)",
+            "Égypte (1912), traité de la collection Ars una",
+            "Causeries d'Égypte (1906)"
+          ],
+          "stem": "Quels ouvrages de M. Maspero regroupent des articles de vulgarisation qu'il avait d'abord écrits pour des journaux et des revues ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 40848,
+              "char_start": 40675,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0045",
+              "quote": "au mois de septembre 1897, il fut frappé d'hémiplégie, et, après une sorte d'interrègne où Chassinat, alors membre de l'École, exerça ses fonctions, il fut mis à la retraite",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 43077,
+              "char_start": 42983,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0047",
+              "quote": "Son activité fut ralentie vers 1905, 1906,1907 par une campagne delà presse française d'Egypte",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Bouriant fut frappé d'hémiplégie en septembre 1897, puis mis à la retraite après un intérim de Chassinat, qui lui succéda en 1898. La campagne de presse eut lieu plus tard, vers 1905-1907, et ne provoqua pas son départ ; Bouriant n'avait pas non plus achevé son ouvrage sur Médinet-abou.",
+          "id": "q-15",
+          "options": [
+            "Sa nomination comme subordonné de M. Loret à la tête du Service des Antiquités",
+            "Une attaque d'hémiplégie survenue en septembre 1897, suivie de sa mise à la retraite",
+            "L'achèvement de son grand ouvrage sur Médinet-abou, terminé juste avant son départ en 1898",
+            "Une campagne de presse française d'Égypte qui l'a contraint à quitter le Caire en 1898"
+          ],
+          "stem": "Pourquoi Chassinat a-t-il remplacé Bouriant à la direction de la Mission du Caire en 1898 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 44943,
+              "char_start": 44727,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0050",
+              "quote": "Lorsque, du 13 février au 13 juillet 1902, M. Maspero transporta la collection égyptienne de Gizéh au Caire dans l'édifice construit spécialement au Kasr-en-Nil pour la recevoir, sa lourde tâche ne fut point terminée",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "Le transfert de la collection égyptienne de Gizéh au Caire, dans le bâtiment du Kasr-en-Nil, a eu lieu du 13 février au 13 juillet 1902, sous la conduite de M. Maspero.",
+          "id": "q-16",
+          "options": [
+            "1897",
+            "1912",
+            "1902",
+            "1907"
+          ],
+          "stem": "En quelle année le Musée du Caire a-t-il été transféré de Gizéh au Kasr-en-Nil sous la direction de M. Maspero ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 46279,
+              "char_start": 46228,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0051",
+              "quote": "a été imprimé par l'Institut français d'archéologie",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 46980,
+              "char_start": 46885,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0052",
+              "quote": "en 1900, il obtint du gouvernement égyptien les fonds nécessaires pour bien éditer ce catalogue",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Le Guide du visiteur a été imprimé par l'Institut français d'archéologie, et c'est en 1900 que le gouvernement égyptien a accordé les fonds nécessaires à l'édition du Catalogue général. Le Guide compte quatre éditions françaises, et la commission initiale était présidée par un Allemand, Ludwig Borchardt.",
+          "id": "q-17",
+          "options": [
+            "Le Guide du visiteur a été imprimé par l'Institut français d'archéologie.",
+            "Le gouvernement égyptien a financé en 1900 l'édition du Catalogue général.",
+            "Le Guide du visiteur a connu cinq éditions en français entre 1902 et 1915.",
+            "Le Catalogue général a été lancé par une commission présidée par un Français."
+          ],
+          "stem": "Parmi les affirmations suivantes sur la publication des ouvrages du Musée du Caire au début du XXe siècle, lesquelles sont exactes ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 49984,
+              "char_start": 49817,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0055",
+              "quote": "M. Georges FOUCART, professeur d'abord d'Histoire ancienne à la Faculté des lettres de Bordeaux (1898-1906), puis d'Histoire des religions à la Faculté d'Aix-Marseille",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 50198,
+              "char_start": 50140,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0055",
+              "quote": "dont il est un des directeurs depuis la mort de Karl Piehl",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 50419,
+              "char_start": 50343,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0056",
+              "quote": "il est, depuis janvier 1915, directeur de l'Institut archéologique du Caire.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Georges Foucart a enseigné l'histoire des religions à Aix-Marseille, est l'un des directeurs du Sphinx depuis la mort de Karl Piehl, et dirige l'Institut archéologique du Caire depuis janvier 1915. Victor Loret enseigne à Lyon, M. Montet s'est distingué au Caire sans en diriger l'institut, et Gaston Maspero a dirigé la série des volumes de la mission.",
+          "id": "q-18",
+          "options": [
+            "Victor Loret",
+            "Georges Foucart",
+            "Gaston Maspero",
+            "M. Montet"
+          ],
+          "stem": "Quel égyptologue, qui codirigeait la revue Sphinx depuis la mort de Karl Piehl et avait enseigné l'histoire des religions à la Faculté d'Aix-Marseille, a pris en janvier 1915 la direction de l'Institut archéologique du Caire ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 52365,
+              "char_start": 52097,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0057",
+              "quote": "Comme M. Sottas, M. Weill est officier de carrière. Il débuta en 1898 par un article inséré au _Journal asiatique_, article que sa compétence sur les questions militaires rendait spécialement intéressant, _l'Art de la fortification dans la haute antiquité égyptienne_.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "L'article de 1898 était spécialement intéressant parce que la compétence de Weill sur les questions militaires, lui qui était officier de carrière, le rendait pertinent. Les autres réponses renvoient à des travaux postérieurs (fouilles de Coptos, thèse sur le Sinaï parue en 1908, décrets royaux de 1911 et critiques qui s'y rapportent).",
+          "id": "q-19",
+          "options": [
+            "Parce que ce travail répondait aux critiques de Gardner, de Moret et de Kurt Sethe sur les décrets royaux",
+            "Parce que ce travail constituait la thèse consacrée à la presqu'île du Sinaï et à ses inscriptions",
+            "Parce que sa compétence en matière militaire, en tant qu'officier de carrière, rendait le sujet particulièrement pertinent",
+            "Parce que ce travail présentait les premières découvertes de fouilles faites à Coptos avec A.-J. Reinach"
+          ],
+          "stem": "Pourquoi l'article que Weill a publié en 1898 sur la fortification dans la haute antiquité égyptienne était-il particulièrement intéressant ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 4,
+      "rejections": {
+        "difficulty_matches": 1,
+        "key_exact": 3,
+        "timeout": 2
+      },
+      "replacements": 0,
+      "requested": 20,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "ouvrage qui devint bientôt populaire, fut réédité huit fois et traduit en plusieurs langues",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Maspero a publié en 1875 une Histoire ancienne des peuples de l'Orient destinée aux lycées ; le livre devint populaire, fut réédité huit fois et traduit en plusieurs langues. Les autres titres sont des travaux de nature différente : des Mémoires réunis, un commentaire inachevé et une thèse en latin.",
+                "options": [
+                  "Une Histoire ancienne des peuples de l'Orient",
+                  "Les Études égyptiennes",
+                  "Le Commentaire sur le livre II d'Hérodote",
+                  "La thèse latine De Carchemis oppidi situ et historia antiquissima"
+                ],
+                "stem": "Quel ouvrage historique de Maspero, conçu pour les élèves des lycées, a connu un grand succès et de nombreuses rééditions ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0019",
+                    "quote": "M. Alfred Rambaud, alors chef du cabinet de M. Jules Ferry, ministre de l'Instruction publique, décida, le 13 novembre 1880, M. Maspero à aller établir une Mission permanente au Caire.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "C'est Alfred Rambaud, alors chef du cabinet du ministre Jules Ferry, qui prit la décision le 13 novembre 1880, à l'instigation de Xavier Charmes, après que le projet de 1873 avait été écarté. Jules Ferry était le ministre, mais la décision est attribuée à son chef de cabinet ; Duruy avait fondé l'École pratique sans décider de la mission du Caire, et Grébaut fut celui qui suppléa Maspero au Collège de France.",
+                "options": [
+                  "Jules Ferry, ministre de l'Instruction publique",
+                  "Victor Duruy, fondateur de l'École pratique",
+                  "Alfred Rambaud, chef de cabinet de Jules Ferry",
+                  "Eugène Grébaut, suppléant de Maspero au Collège"
+                ],
+                "stem": "Quel haut fonctionnaire a décidé, le 13 novembre 1880, d'envoyer Maspero établir une mission permanente au Caire, après que le projet d'une école de ce type, proposé en 1873, avait été rejeté ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 3]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is stated explicitly in a single sentence of passage p-0019; no inference or synthesis across multiple passages is required."
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 7
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 9
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-11",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 10
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-12",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 11
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-13",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 12
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            }
+          ],
+          "id": "s-14",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 13
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-15",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 14
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-16",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 15
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-17",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 16
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-18",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 17
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-19",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 18
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": null,
+              "failures": [
+                {
+                  "code": "timeout",
+                  "detail": "the model call timed out"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0062",
+                    "quote": "En Égypte, elle a organisé le Service des antiquités et elle a si bien assuré la protection de celles-ci que toutes les nations européennes, et même l'Allemagne, ont dû lui reconnaître de ce chef un véritable droit de préséance",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le passage explique que cette génération a organisé le Service des antiquités en Égypte et protégé les vestiges avec tant de succès que les autres nations européennes, même l'Allemagne, lui ont reconnu une véritable préséance. Les autres options correspondent à des travaux attribués à d'autres auteurs ou à d'autres lieux.",
+                "options": [
+                  "la mise en place d'un service chargé de l'administration des antiquités égyptiennes",
+                  "la fondation d'une chaire d'égyptologie à l'Université catholique de Paris",
+                  "la première publication scientifique des ruines de la ville d'Antinoé",
+                  "la rédaction d'un ouvrage de synthèse sur la morale égyptienne"
+                ],
+                "stem": "Pour quelle réalisation menée en Égypte la génération d'égyptologues française de la fin du XIXe siècle obtient-elle une reconnaissance des autres nations européennes, y compris l'Allemagne ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-20",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 19
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 44.0,
+          "cost_usd": 0.0005222200000000002,
+          "input_tokens": 26111.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 24.0,
+          "cost_usd": 0.03019659999999999,
+          "input_tokens": 98606.0,
+          "output_tokens": 40672.0
+        },
+        "verification": {
+          "calls": 22.0,
+          "cost_usd": 0.01321337,
+          "input_tokens": 64197.0,
+          "output_tokens": 23258.0
+        }
+      }
+    },
+    {
+      "attempts": 35,
+      "cost_by_task": {
+        "embeddings": 0.0007824999999999999,
+        "generation": 0.0501992,
+        "verification": 0.024512009999999997
+      },
+      "delivered": 20,
+      "error": null,
+      "first_pass_rejections": 10,
+      "format": "pdf",
+      "id": "thiers-revolution",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 88.153,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.35714285714285715,
+        "correct_longest_option_rate": 0.5,
+        "cost_per_delivered_usd": 0.0037746854999999996,
+        "cost_usd": 0.07549370999999999,
+        "coverage": 0.9,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 88.153
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 3248,
+              "char_start": 3177,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Les députés du tiers, vêtus de simples manteaux noirs, venaient ensuite",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 3176,
+              "char_start": 3053,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Princes, ducs et pairs, gentilshommes, prélats, étaient parés de pourpre, et avaient la tête couverte de chapeaux à plumes.",
+              "supports_options": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Les députés du tiers-état portaient de simples manteaux noirs, en contraste avec la pompe des princes, ducs, gentilshommes et prélats, parés de pourpre et coiffés de chapeaux à plumes.",
+          "id": "q-01",
+          "options": [
+            "De simples manteaux noirs, sans ornement",
+            "Des chapeaux à plumes, comme les gentilshommes",
+            "Des habits identiques à ceux de la noblesse",
+            "De la pourpre, comme les princes et les ducs"
+          ],
+          "stem": "Quelle était la tenue des députés du tiers-état lors de la procession du 4 mai 1789 à Notre-Dame, par rapport aux deux premiers ordres ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4116,
+              "char_start": 4051,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "L'ouverture des états-généraux eut lieu le lendemain, 5 mai 1789.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 2849,
+              "char_start": 2781,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Le 4 mai, veille de l'ouverture, une procession solennelle eut lieu.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "L'ouverture des états-généraux a eu lieu le lendemain de la procession, le 5 mai 1789. La procession solennelle à Notre-Dame s'est déroulée la veille, le 4 mai. Le trône élevé était réservé au roi, la reine se tenant auprès de lui, tandis que le tiers-état siégeait dans le fond de la salle.",
+          "id": "q-02",
+          "options": [
+            "La procession solennelle à Notre-Dame a eu lieu le 5 mai 1789.",
+            "L'ouverture des états-généraux a eu lieu le 5 mai 1789.",
+            "La procession solennelle à Notre-Dame a eu lieu le 4 mai 1789.",
+            "Le tiers-état a siégé sur un trône élevé, aux côtés de la reine."
+          ],
+          "stem": "Quelles affirmations sur les journées d'ouverture des états-généraux de 1789 sont exactes ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6298,
+              "char_start": 6191,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0007",
+              "quote": "Les députés du tiers-état demeurèrent assemblés dans la salle commune, s'abstenant de prendre aucune mesure",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 6903,
+              "char_start": 6766,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0008",
+              "quote": "C'est pourquoi, en adressant quelques-uns de ses membres aux deux autres chambres, il eut soin de ne leur donner aucune mission expresse.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Le tiers-état est resté assemblé dans la salle commune, sans prendre de décision, et lorsqu'il a envoyé des membres auprès de la noblesse et du clergé, il ne leur a donné aucune mission expresse pour éviter de paraître constitué en ordre séparé. Les commissaires de conciliation ont été nommés par le clergé, et la vérification séparée a été votée par le clergé et la noblesse, non par le tiers-état.",
+          "id": "q-03",
+          "options": [
+            "Il s'est installé dans une salle distincte pour délibérer seul sur la vérification",
+            "Il a désigné des commissaires chargés de concilier les différends entre les ordres",
+            "Il a voté en faveur de la vérification séparée des pouvoirs à la majorité",
+            "Il est resté réuni dans la salle commune sans prendre de mesure, en envoyant des membres sans mission expresse"
+          ],
+          "stem": "Afin de ne pas être perçu comme un ordre constitué à part lors de la querelle sur la vérification des pouvoirs, quelle conduite le tiers-état a-t-il adoptée ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9262,
+              "char_start": 9167,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "Il refusait d'ouvrir les lettres qui lui étaient adressées, et il déclarait former non un ordre",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 7693,
+              "char_start": 7660,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0008",
+              "quote": "il offrit une espèce de médiation",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 9823,
+              "char_start": 9706,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "Le clergé, tout au contraire, fidèle à son rôle, avait suspendu la vérification déjà commencée dans sa propre chambre",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Le tiers-état évitait toute mesure qui l'aurait fait passer pour un ordre constitué et se disait assemblée de citoyens en attente. Le clergé avait offert une médiation, puis suspendit sa vérification en se déclarant non constitué. Le tiers-état demandait la vérification commune, et la noblesse refusa d'abord de nommer des commissaires.",
+          "id": "q-04",
+          "options": [
+            "Le clergé, après avoir proposé une médiation, suspendit la vérification qu'il avait commencée dans sa propre chambre",
+            "Le tiers-état réclamait une vérification séparée par ordre afin de se distinguer nettement de la noblesse",
+            "Le tiers-état refusait de se constituer en ordre séparé et se déclarait assemblée de citoyens attendant leurs collègues",
+            "La noblesse acceptait dès le début de nommer des commissaires conciliateurs pour apaiser le différend"
+          ],
+          "stem": "Lors du conflit initial sur la vérification des pouvoirs aux états-généraux, quelles affirmations décrivent correctement les positions du tiers-état et du clergé ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 11173,
+              "char_start": 10981,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0012",
+              "quote": "Le même jour, la noblesse prit un arrêté par lequel elle déclarait de nouveau que, pour cette session, on vérifierait séparément, en laissant aux états le soin de déterminer un autre mode pour",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 11233,
+              "char_start": 11184,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0013",
+              "quote": "Cet arrêté fut communiqué aux communes le 27 mai.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "La noblesse adopta un arrêté déclarant que, pour cette session, on vérifierait séparément, en renvoyant aux états la détermination d'un autre mode pour l'avenir. Les autres options contredisent le déroulement rapporté dans les passages.",
+          "id": "q-05",
+          "options": [
+            "Suspendre toute vérification jusqu'à la fin des conférences avec le clergé",
+            "Accepter une vérification commune des pouvoirs par des commissaires pris dans les trois ordres",
+            "Confier immédiatement la vérification des pouvoirs au roi et à son garde-des-sceaux",
+            "Maintenir que la vérification des pouvoirs se ferait séparément pour cette session, en laissant aux états le choix d'un autre mode pour l'avenir"
+          ],
+          "stem": "Quelle décision la noblesse a-t-elle prise le 27 mai 1789 concernant la façon de vérifier les pouvoirs des députés pour cette session ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 16484,
+              "char_start": 16390,
+              "origin": "text_layer",
+              "page": 4,
+              "passage_id": "p-0018",
+              "quote": "si la décision des divers ordres n'était pas conforme, le roi devait juger en dernier ressort.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 17922,
+              "char_start": 17712,
+              "origin": "text_layer",
+              "page": 5,
+              "passage_id": "p-0019",
+              "quote": "en persistant dans la vérification séparée, et en ne déférant aux ordres réunis et à la juridiction suprême du roi que les difficultés qui pourraient s'élever sur les députations entières de toute une province.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Le projet royal prévoyait que chaque ordre vérifie séparément les pouvoirs, puis que le roi tranche en dernier ressort si les décisions divergent. La noblesse, dans sa version modifiée, gardait la vérification séparée et ne renvoyait au roi et aux ordres réunis que les difficultés concernant des députations entières de province, ce qui limitait l'arbitrage royal.",
+          "id": "q-06",
+          "options": [
+            "Le projet royal supprimait la vérification séparée des pouvoirs, que la noblesse maintenait intégralement sans aucun recours possible au roi.",
+            "La noblesse réservait au roi tout désaccord sur les pouvoirs, alors que le projet royal confiait l'arbitrage final aux seuls commissaires des communes.",
+            "Le roi devait trancher en dernier ressort tout désaccord entre les ordres, et la noblesse acceptait que le clergé et les communes décident ensemble de toutes les difficultés.",
+            "Le roi devait trancher en dernier ressort tout désaccord entre les ordres, alors que la noblesse réservait cet arbitrage royal aux seules difficultés touchant des députations entières de province."
+          ],
+          "stem": "Pour la vérification des pouvoirs, quelle est la différence essentielle entre le projet de conciliation présenté au nom du roi par Necker et la version amendée adoptée par la noblesse ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 21873,
+              "char_start": 21782,
+              "origin": "text_layer",
+              "page": 6,
+              "passage_id": "p-0024",
+              "quote": "à la majorité de 491 voix contre 90, les communes se constituèrent en _assemblée nationale_",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "La proposition de se constituer en assemblée nationale a été adoptée à la majorité de 491 voix contre 90, selon le passage.",
+          "id": "q-07",
+          "options": [
+            "491 voix contre 109",
+            "481 voix contre 90",
+            "491 voix contre 90",
+            "490 voix contre 91"
+          ],
+          "stem": "Le 17 juin, les communes se sont constituées en assemblée nationale. Quel a été le résultat du vote à la majorité ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 24360,
+              "char_start": 24150,
+              "origin": "text_layer",
+              "page": 6,
+              "passage_id": "p-0026",
+              "quote": "voulant tout à la fois faire un acte de sa puissance, et prouver qu'elle n'entendait point arrêter la marche de l'administration, légalisa la perception des impôts, quoique établis sans le consentement national",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "L'assemblée légalise la perception des impôts pour montrer qu'elle ne veut pas arrêter la marche de l'administration, tout en affirmant son pouvoir. Les autres options contredisent le texte : l'assemblée refuse tout veto royal, met les créanciers sous sa protection au lieu d'organiser la banqueroute, et ce sont les parlements qui proposent de consentir les impôts, non l'assemblée.",
+          "id": "q-08",
+          "options": [
+            "Pour prouver qu'elle ne voulait pas bloquer le fonctionnement de l'administration",
+            "Pour organiser immédiatement la banqueroute de l'État et se passer des créanciers",
+            "Pour obtenir du roi un droit de veto sur ses propres décisions",
+            "Pour confier aux parlements le droit de consentir seuls les impôts"
+          ],
+          "stem": "Pourquoi l'assemblée a-t-elle décidé de légaliser la perception des impôts déjà établis sans le consentement national, tout en affirmant sa puissance ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 35383,
+              "char_start": 35302,
+              "origin": "text_layer",
+              "page": 9,
+              "passage_id": "p-0038",
+              "quote": "Aussitôt après son discours, il ordonne à l'assemblée de se séparer sur-le-champ.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 34746,
+              "char_start": 34516,
+              "origin": "text_layer",
+              "page": 9,
+              "passage_id": "p-0038",
+              "quote": "Il maintenait tous les droits féodaux, tant utiles, qu'honorifiques, comme propriétés inviolables; il n'ordonnait pas la réunion pour les matières d'intérêt général, mais il la faisait espérer de la modération des premiers ordres.",
+              "supports_options": [
+                0,
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Le roi enjoignit aux députés de se séparer sur-le-champ et maintint tous les droits féodaux, utiles comme honorifiques, en les présentant comme des propriétés inviolables. Il ne décida pas d'abolir immédiatement les privilèges pécuniaires, dont il promit seulement la sanction une fois abandonnés par leurs possesseurs, et il ne prescrivit pas la réunion des ordres, qu'il se contenta d'espérer.",
+          "id": "q-09",
+          "options": [
+            "Il imposa la réunion des trois ordres pour toutes les matières d'intérêt général",
+            "Il déclara que les droits féodaux étaient des propriétés inviolables",
+            "Il décida l'abolition immédiate des privilèges pécuniaires",
+            "Il ordonna aux députés de se séparer immédiatement"
+          ],
+          "stem": "Quelles décisions le roi a-t-il prises ou annoncées lors de la séance royale du 23 juin ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 39618,
+              "char_start": 39469,
+              "origin": "text_layer",
+              "page": 10,
+              "passage_id": "p-0043",
+              "quote": "L'archevêque de Paris, Juigné, prélat vertueux, bienfaiteur du peuple, mais privilégié opiniâtre, fut poursuivi, et contraint de promettre sa réunion",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "C'est Juigné, archevêque de Paris, qui fut poursuivi et contraint de promettre sa réunion à l'assemblée. d'Espréménil était un agitateur de la noblesse, le duc d'Orléans appuyait une proposition de réunion, et Necker était ministre.",
+          "id": "q-10",
+          "options": [
+            "Le duc d'Orléans",
+            "Juigné",
+            "Necker",
+            "d'Espréménil"
+          ],
+          "stem": "Quel prélat, archevêque de Paris, fut poursuivi puis contraint de promettre sa réunion à l'assemblée nationale ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 42191,
+              "char_start": 42037,
+              "origin": "text_layer",
+              "page": 10,
+              "passage_id": "p-0045",
+              "quote": "Le consentement fut arraché au milieu du désordre, et la majorité de la noblesse, accompagnée de la minorité du clergé, se rendit le 27 juin à l'assemblée",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 42035,
+              "char_start": 41984,
+              "origin": "text_layer",
+              "page": 10,
+              "passage_id": "p-0045",
+              "quote": "des troupes s'approchent, cédez pour sauver le roi.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 43834,
+              "char_start": 43723,
+              "origin": "text_layer",
+              "page": 11,
+              "passage_id": "p-0047",
+              "quote": "il était certain que le vote par tête devenait inévitable; toute réclamation était donc inutile et impolitique.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Le ralliement de la noblesse fut obtenu au milieu du désordre, sous la menace de troupes approchant, ce qui montre qu'il ne fut pas volontaire. Une fois ce ralliement acquis, le vote par tête devint certain, et toute réclamation fut jugée inutile. En revanche, la protestation de la minorité du clergé ne fit pas reconnaître un ordre distinct, et Bailly garda la présidence.",
+          "id": "q-11",
+          "options": [
+            "La protestation de la minorité du clergé obtint la reconnaissance d'un ordre distinct dans l'assemblée.",
+            "Bailly abandonna la présidence aux grands du royaume et de l'église après le ralliement de la noblesse.",
+            "Le ralliement de la noblesse fut arraché sous la pression du désordre et de la menace de troupes.",
+            "Le vote par tête apparut inévitable, ce qui rendait toute réclamation inutile aux députés."
+          ],
+          "stem": "Après le ralliement de la majorité de la noblesse à l'assemblée générale le 27 juin 1789, quelles conclusions peut-on raisonnablement tirer de la manière dont ce ralliement fut obtenu et de la situation qui en résulta ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 51655,
+              "char_start": 51434,
+              "origin": "text_layer",
+              "page": 13,
+              "passage_id": "p-0056",
+              "quote": "soit pour donner des instructions à leurs députés, soit par ce besoin de se réunir, de s'agiter, qui est toujours dans le coeur des hommes, et qui éclate avec d'autant plus de violence qu'il a été plus longtemps comprimé.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 51921,
+              "char_start": 51847,
+              "origin": "text_layer",
+              "page": 13,
+              "passage_id": "p-0056",
+              "quote": "et là ils continuaient de se réunir et de correspondre avec leurs députés.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Les électeurs restèrent assemblés pour donner des instructions à leurs députés, et par besoin de se réunir et de s'agiter, besoin longtemps contenu. Ils se rassemblaient aussi pour s'informer des événements, faute de feuilles publiques. Les autres options contredisent le texte : le comité des subsistances est formé par l'assemblée elle-même, aucune feuille publique n'existait encore, et les électeurs continuèrent de se réunir à l'Hôtel-de-ville.",
+          "id": "q-12",
+          "options": [
+            "Pour transmettre des consignes à leurs députés et suivre les événements de l'assemblée",
+            "Pour publier eux-mêmes les feuilles rendant compte des séances de l'assemblée",
+            "Pour désigner les membres du comité des subsistances de l'assemblée nationale",
+            "Pour se disperser dès que l'Hôtel-de-ville leur fut ouvert"
+          ],
+          "stem": "Pourquoi les électeurs parisiens, répartis en soixante districts, sont-ils restés réunis après les élections de 1789 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 55564,
+              "char_start": 55521,
+              "origin": "text_layer",
+              "page": 14,
+              "passage_id": "p-0061",
+              "quote": "une grâce du roi les en fit aussitôt sortir",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Après que l'assemblée eut demandé la clémence du roi, celui-ci accorda une grâce qui fit sortir aussitôt les gardes-françaises de prison. L'assemblée n'avait fait que implorer cette clémence, et Necker et Mirabeau n'interviennent pas dans cette décision.",
+          "id": "q-13",
+          "options": [
+            "Necker",
+            "Le roi",
+            "L'assemblée nationale",
+            "Mirabeau"
+          ],
+          "stem": "Quelle autorité accorda la grâce qui fit sortir de prison les gardes-françaises enfermés à l'Abbaye après leur indiscipline ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 62532,
+              "char_start": 62451,
+              "origin": "text_layer",
+              "page": 15,
+              "passage_id": "p-0068",
+              "quote": "Camille Desmoulins, monte sur une table, montre des pistolets en criant aux armes",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 60723,
+              "char_start": 60640,
+              "origin": "text_layer",
+              "page": 15,
+              "passage_id": "p-0066",
+              "quote": "il la transférerait à Soissons ou à Noyon, et que lui-même se rendrait à Compiègne.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Camille Desmoulins monte sur une table au Palais-Royal, montre des pistolets et crie « aux armes ». Lorsque l'assemblée demande des garanties, le roi répond qu'il transférerait l'assemblée à Soissons ou à Noyon. En revanche, Mirabeau ne propose pas Compiègne, lieu où le roi dit qu'il se rendrait lui-même, et le comte de Crillon propose au contraire de s'en fier à la parole du roi.",
+          "id": "q-14",
+          "options": [
+            "Mirabeau propose de transférer l'assemblée à Compiègne",
+            "Le roi propose de transférer l'assemblée à Soissons ou à Noyon",
+            "Le comte de Crillon propose de rejeter la parole du roi",
+            "Camille Desmoulins monte sur une table et montre des pistolets en criant « aux armes »"
+          ],
+          "stem": "Pendant la journée de juillet 1789 à Paris et à Versailles, quelles actions ou propositions sont attribuées respectivement à Camille Desmoulins ou au roi ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 67003,
+              "char_start": 66863,
+              "origin": "text_layer",
+              "page": 16,
+              "passage_id": "p-0073",
+              "quote": "les caisses d'artillerie annoncées par Flesselles sont conduites à l'Hôtel-de-Ville; on les ouvre, et on les trouve pleines de vieux linges.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Les caisses annoncées par le prévôt, censées contenir des armes, sont pleines de vieux linges à leur ouverture. Ce constat provoque l'indignation de la foule contre Flesselles.",
+          "id": "q-15",
+          "options": [
+            "De vieux linges",
+            "Des piques fabriquées pour la foule",
+            "Des fusils destinés aux gardes",
+            "Des armures antiques prises au Garde-Meuble"
+          ],
+          "stem": "Que découvre-t-on dans les coffres d'artillerie attendus de la part du prévôt Flesselles, lorsqu'on les ouvre à l'Hôtel-de-Ville le soir ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 68401,
+              "char_start": 68269,
+              "origin": "text_layer",
+              "page": 16,
+              "passage_id": "p-0074",
+              "quote": "un électeur, le courageux Moreau de Saint-Méry, chargé d'y veiller, fît apporter des barils de poudre, et menaça de le faire sauter.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "C'est Moreau de Saint-Méry, électeur chargé de veiller à l'Hôtel-de-Ville, qui fit apporter des barils de poudre et menaça de les faire sauter, ce qui éloigna les brigands.",
+          "id": "q-16",
+          "options": [
+            "Lally-Tolendal",
+            "Lafayette",
+            "Mounier",
+            "Moreau de Saint-Méry"
+          ],
+          "stem": "Pendant la nuit, quel électeur, chargé de veiller à l'Hôtel-de-Ville, fit apporter des barils de poudre et menaça de les faire sauter pour faire fuir les brigands ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 75384,
+              "char_start": 75162,
+              "origin": "text_layer",
+              "page": 18,
+              "passage_id": "p-0081",
+              "quote": "Le commandant, M. de Sombreuil, en fait défendre l'entrée, disant qu'il doit demander des ordres à Versailles. Le peuple ne veut rien entendre, se précipite dans l'Hôtel, enlève les canons et une grande quantité de fusils.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 76359,
+              "char_start": 76230,
+              "origin": "text_layer",
+              "page": 18,
+              "passage_id": "p-0082",
+              "quote": "Deux hommes montent avec intrépidité sur le toit du corps-de-garde, et brisent à coups de hache les chaînes du pont, qui retombe.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Des assaillants ont enlevé des canons et de nombreux fusils aux Invalides, après que le commandant avait interdit l'entrée en disant devoir attendre des ordres de Versailles. Deux hommes ont ensuite brisé à coups de hache les chaînes du pont, qui est retombé. En revanche, le commandant n'a pas autorisé la prise d'armes, et la garnison avait promis de ne pas faire feu si elle n'était pas attaquée.",
+          "id": "q-17",
+          "options": [
+            "Elle a emporté des canons et une grande quantité de fusils à l'Hôtel des Invalides.",
+            "Elle a obtenu du commandant des Invalides l'autorisation de prendre les armes.",
+            "Elle a brisé à coups de hache les chaînes du pont-levis de la Bastille.",
+            "Elle a forcé la garnison de la Bastille à ouvrir la première le feu sur elle."
+          ],
+          "stem": "Quelles actions la foule parisienne a-t-elle accomplies le 14 juillet, lors de sa marche sur les lieux de stockage d'armes et lors de l'attaque de la Bastille ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 77659,
+              "char_start": 77577,
+              "origin": "text_layer",
+              "page": 18,
+              "passage_id": "p-0084",
+              "quote": "Besenval engageait Delaunay à résister, lui assurant qu'il serait bientôt secouru.",
+              "supports_options": [
+                0,
+                3
+              ]
+            },
+            {
+              "char_end": 77935,
+              "char_start": 77888,
+              "origin": "text_layer",
+              "page": 19,
+              "passage_id": "p-0085",
+              "quote": "La garnison s'y oppose, et l'oblige à se rendre",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "hard",
+          "explanation": "Besenval avait assuré Delaunay qu'il serait bientôt secouru, mais aucun secours n'arriva. Delaunay voulut alors faire sauter la place, et c'est la garnison qui s'y opposa et l'obligea à se rendre. Les autres propositions sont contredites : aucun renfort n'arriva, la place ne fut pas détruite, et les Suisses parvinrent à se sauver.",
+          "id": "q-18",
+          "options": [
+            "Il n'avait reçu aucun secours, et la garnison s'opposa à sa mèche, l'obligeant à se rendre",
+            "Il avait fait sauter une partie de la place, mais la garnison se rendit avant l'explosion",
+            "Les Suisses de la garnison furent massacrés par la foule, et Delaunay se rendit seul",
+            "Il avait reçu les renforts annoncés par Besenval, mais la garnison refusa de les laisser entrer"
+          ],
+          "stem": "Pourquoi le gouverneur Delaunay dut-il finalement se rendre à la foule, alors que Besenval l'avait encouragé à résister ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 83939,
+              "char_start": 83871,
+              "origin": "text_layer",
+              "page": 20,
+              "passage_id": "p-0091",
+              "quote": "Vous avez craint, leur dit-il; eh bien! c'est moi qui me fie à vous.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 83868,
+              "char_start": 83737,
+              "origin": "text_layer",
+              "page": 20,
+              "passage_id": "p-0091",
+              "quote": "Il rassure l'assemblée, qu'il nomme pour la première fois assemblée nationale; se plaint avec douceur des méfiances qu'on a conçues",
+              "supports_options": [
+                0,
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Le roi répond à la méfiance exprimée par une phrase qui place sa propre confiance en premier : il se fie aux députés, ce qui provoque des applaudissements. Les autres propositions sont contredites par le récit : il nomme l'Assemblée nationale au lieu de la dissoudre, et il se plaint avec douceur, non avec sévérité, des méfiances.",
+          "id": "q-19",
+          "options": [
+            "Il se plaint avec sévérité de la méfiance des députés à son égard.",
+            "Il demande aux députés de dissoudre l'Assemblée nationale qu'il vient de nommer.",
+            "Il marque sa confiance envers l'Assemblée en s'en remettant à elle le premier.",
+            "Il exige que l'Assemblée lui prouve d'abord sa loyauté avant toute négociation."
+          ],
+          "stem": "Lorsque Louis XVI s'adresse à l'Assemblée après la crise parisienne et qu'il répond à la méfiance qu'on lui a témoignée, que signifie sa réponse ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 86676,
+              "char_start": 86638,
+              "origin": "text_layer",
+              "page": 21,
+              "passage_id": "p-0094",
+              "quote": "Un cri général le proclama commandant.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 86525,
+              "char_start": 86438,
+              "origin": "text_layer",
+              "page": 20,
+              "passage_id": "p-0093",
+              "quote": "Il y avait dans la salle un buste envoyé par l'Amérique affranchie à la ville de Paris.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Lafayette fut acclamé commandant par un cri général de l'assemblée, au moment où l'on présenta un buste offert à la ville de Paris par l'Amérique affranchie. Les autres options attribuent sa désignation à des acteurs qui ne la décident pas dans le texte.",
+          "id": "q-20",
+          "options": [
+            "Bailly le désigna lui-même dès son élection comme maire de la capitale",
+            "Une acclamation générale le proclama, après qu'on eut montré un buste envoyé par l'Amérique",
+            "Il fut proclamé par l'archevêque de Paris, lors de la cérémonie célébrée à Notre-Dame",
+            "Le roi le nomma directement depuis Versailles, sans consulter les nouveaux magistrats"
+          ],
+          "stem": "Comment le marquis de Lafayette fut-il désigné pour commander la milice parisienne lors de la séance à l'Hôtel-de-Ville ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 13,
+      "rejections": {
+        "citation_not_found": 1,
+        "difficulty_matches": 3,
+        "distractors_plausible": 6,
+        "key_exact": 11
+      },
+      "replacements": 2,
+      "requested": 20,
+      "slots": [
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "L'ouverture des états-généraux eut lieu le lendemain, 5 mai 1789.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Les députés du tiers, vêtus de simples manteaux noirs, venaient ensuite, et, malgré leur extérieur modeste, semblaient forts de leur nombre et de leur avenir.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "L'ouverture des états-généraux a eu lieu le 5 mai 1789, et les députés du tiers-état portaient de simples manteaux noirs, par contraste avec le faste des deux premiers ordres. La procession a eu lieu la veille, le 4 mai, et le tiers-état siégeait dans le fond de la salle, non sur le trône.",
+                "options": [
+                  "L'ouverture des états-généraux a lieu le 5 mai 1789.",
+                  "La procession solennelle à Notre-Dame a lieu le 5 mai 1789.",
+                  "Les députés du tiers-état sont vêtus de simples manteaux noirs.",
+                  "Le tiers-état siège sur un trône élevé, aux côtés de la reine."
+                ],
+                "stem": "Quelles affirmations sur l'ouverture des états-généraux de 1789 sont exactes ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0003"
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "La noblesse et le clergé, voulant maintenir la division des ordres, soutenaient qu'ils devaient se constituer chacun à part.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le clergé et la noblesse voulaient maintenir la division des ordres et soutenaient qu'ils devaient se constituer chacun à part, alors que le tiers-état demandait une vérification commune afin de contrôler la légitimité des deux autres ordres.",
+                "options": [
+                  "Ils voulaient conserver la séparation des trois ordres en se constituant chacun à part",
+                  "Ils craignaient que le roi ne reconnaisse pas la légitimité de leurs pouvoirs",
+                  "Ils souhaitaient régler immédiatement la question du vote par tête",
+                  "Ils espéraient obtenir l'appui du tiers-état pour leurs propres réformes"
+                ],
+                "stem": "Pourquoi la noblesse et le clergé refusaient-ils la vérification des pouvoirs en commun lors de l'ouverture des états-généraux ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0030",
+                    "quote": "on ferme la salle des états, sous le prétexte des préparatifs qu'exige la présence du roi.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0031",
+                    "quote": "d'autres proposent la salle du jeu de paume; on s'y rend aussitôt; le maître la cède avec joie.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Les séances ayant été suspendues par ordre du roi et la salle des états fermée, les députés se rendent dans la salle du jeu de paume, dont le propriétaire accepte de céder les lieux, pour poursuivre leur délibération.",
+                "options": [
+                  "Parce que la salle des états venait d'être fermée, et qu'ils voulaient quand même délibérer.",
+                  "Parce que le roi leur avait ordonné de siéger sous ses fenêtres pour la séance royale.",
+                  "Parce que le clergé avait réclamé cette salle pour se réunir séparément des communes.",
+                  "Parce que la prévôté de l'hôtel avait proposé un lieu plus vaste pour accueillir l'assemblée."
+                ],
+                "stem": "Pourquoi les députés, après la fermeture de la salle des états, ont-ils décidé de se réunir dans la salle du jeu de paume ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 ('prévôté ...') is not contradicted by any passage; there is no evidence it was proposed, so it is not a valid, passage‑based distractor."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0032",
+                    "quote": "Bailly est épouvanté des violences que pourrait essuyer l'assemblée pendant la route; redoutant d'ailleurs une scission, il s'oppose à ce projet.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0032",
+                    "quote": "Alors Mounier propose aux députés de s'engager par serment à ne pas se séparer avant l'établissement d'une constitution.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Bailly, effrayé par les violences possibles pendant la route vers Paris et craignant une scission, s'oppose au projet de départ ; Mounier propose alors le serment de ne pas se séparer avant l'établissement d'une constitution. Les autres options contredisent le récit : le clergé avait au contraire résolu de se réunir aux communes, Martin d'Auch a prêté serment avant d'ajouter son mot d'opposant, et les séances restaient suspendues.",
+                "options": [
+                  "Parce que Bailly craignait des violences pendant le trajet et une scission de l'assemblée.",
+                  "Parce que le clergé venait de refuser de se réunir aux communes.",
+                  "Parce que Martin d'Auch avait refusé de prêter serment devant l'assemblée.",
+                  "Parce que Bailly avait obtenu du roi la levée de la suspension des séances."
+                ],
+                "stem": "Pourquoi l'assemblée, empêchée de siéger, a-t-elle choisi de prêter serment de ne pas se séparer plutôt que de se rendre à Paris en corps ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Options 1 and 3 are not contradicted by the evidence, so they cannot be confirmed as incorrect distractors as required."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0030",
+                    "quote": "Ces préparatifs pouvaient se faire en une demi-journée; mais le clergé avait résolu la veille de se réunir aux communes, et on voulait empêcher cette réunion.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0030",
+                    "quote": "Un ordre du roi suspend aussitôt les séances jusqu'au 22.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Les préparatifs de la présence du roi n'auraient pris qu'une demi-journée : la suspension visait en réalité à empêcher la réunion du clergé avec les communes, que le clergé venait de décider la veille. La préparation de la salle n'était qu'un prétexte, le plan de Necker avait été défiguré et le serment de Martin d'Auch est postérieur à la suspension.",
+                "options": [
+                  "Empêcher le clergé de se réunir aux communes",
+                  "Laisser le temps de préparer la salle pour la séance royale",
+                  "Permettre à Necker de faire adopter son plan initial",
+                  "Sanctionner le serment prêté par Martin d'Auch"
+                ],
+                "stem": "Quel était le motif réel de la suspension des séances ordonnée par le roi jusqu'au 22 juin, au moment où le clergé était sur le point de rejoindre le tiers état ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 is not contradicted nor supported by any passage, making it an implausible distractor; distractors should be contradicted by the text."
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 7
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0040",
+                    "quote": "Mirabeau reparaît à la tribune et propose de décréter l'inviolabilité de chaque député.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "C'est Mirabeau qui, revenu à la tribune, propose de décréter l'inviolabilité de chaque député, proposition aussitôt adoptée par l'assemblée.",
+                "options": [
+                  "Barnave",
+                  "Bailly",
+                  "Mirabeau",
+                  "Necker"
+                ],
+                "stem": "Lors de la séance où les troupes armées entourent la salle de l'assemblée, quel orateur propose de décréter l'inviolabilité de chaque député ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0, 1, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0045",
+                    "quote": "la majorité de la noblesse, accompagnée de la minorité du clergé, se rendit le 27 juin à l'assemblée",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0043",
+                    "quote": "Le 24, la majorité du clergé se rendit à l'assemblée, et demanda la vérification en commun pour délibérer ensuite",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "La majorité du clergé se rendit à l'assemblée le 24 juin et demanda la vérification en commun, tandis que la majorité de la noblesse, accompagnée de la minorité du clergé, ne s'y rendit que le 27 juin. La noblesse n'a donc pas précédé le clergé. Le titre d'assemblée nationale fut proposé par le député Legrand, et non par Mirabeau, qui avait proposé celui de représentants du peuple français.",
+                "options": [
+                  "La majorité de la noblesse rejoignit l'assemblée le 27 juin, accompagnée de la minorité du clergé.",
+                  "La majorité du clergé avait déjà rejoint l'assemblée le 24 juin, avant la noblesse.",
+                  "La noblesse rejoignit l'assemblée dès le 24 juin, tandis que le clergé attendit le 27 juin.",
+                  "Le titre d'assemblée nationale fut proposé par Mirabeau, puis adopté après une longue discussion."
+                ],
+                "stem": "Lors de la réunion des ordres à l'assemblée en juin 1789, quelles affirmations sur l'ordre dans lequel le clergé et la noblesse rejoignirent l'assemblée générale sont exactes ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Each correct answer can be verified from a single passage; no inference or synthesis across multiple passages is required, so the question does not meet the hard difficulty definition."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 9
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0052",
+                    "quote": "Ils avaient unanimement prescrit le gouvernement monarchique, l'hérédité de mâle en mâle, l'attribution exclusive du pouvoir exécutif au roi, la responsabilité de tous les agens, le concours de la nation et du roi pour la confection des lois, le vote de l'impôt, et la liberté individuelle.",
+                    "supports_options": [
+                      0,
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0052",
+                    "quote": "Mais ils étaient divisés sur la création d'une ou de deux chambres législatives; sur la permanence, la périodicité, la dissolution du corps législatif; sur l'existence politique du clergé et des parlemens; sur l'étendue de la liberté de la presse.",
+                    "supports_options": [
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "Les cahiers s'accordaient unanimement sur le gouvernement monarchique à hérédité de mâle en mâle et sur la responsabilité de tous les agents. En revanche, ils étaient divisés sur le nombre de chambres législatives et sur l'étendue de la liberté de la presse.",
+                "options": [
+                  "Le gouvernement monarchique à hérédité masculine",
+                  "La création d'une ou de deux chambres législatives",
+                  "La responsabilité de tous les agents du pouvoir",
+                  "L'étendue de la liberté de la presse"
+                ],
+                "stem": "Parmi les points suivants, lesquels les cahiers de doléances de 1789 ont-ils unanimement prescrits pour la future constitution de la France ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answers are directly listed in a single passage (p-0052), requiring only literal extraction, not inference or synthesis across multiple sources."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0049",
+                    "quote": "Cette sage opinion fut adoptée. L'assemblée, en contraignant les opposans, leur eût fourni des prétextes, tandis qu'en les laissant libres, elle était sûre de les amener à elle, car sa victoire était désormais certaine.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0049",
+                    "quote": "Ceux qui se croient obligés par leurs cachiers, dit-il, seront regardés comme absens, tout comme ceux qui avaient refusé de faire vérifier leurs pouvoirs en assemblée générale.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "L'assemblée a rejeté la contrainte : les députés restent libres de tout mandat impératif, car contraindre les opposants leur aurait fourni des prétextes, alors que la liberté devait les rallier. La proposition de Sieyès, adoptée, assimile à des absents ceux qui se disent liés par leurs cahiers. Le vote par tête, et non par ordre, devenait inévitable.",
+                "options": [
+                  "Laisser les députés libres de tout mandat impératif, pour mieux amener à l'assemblée les opposants",
+                  "Obliger les députés à suivre strictement leurs cahiers, sous peine de sanction disciplinaire",
+                  "Considérer comme absents les députés qui se disaient liés par leurs cahiers, sans les contraindre",
+                  "Maintenir le vote par ordre pour que la noblesse et le clergé conservent leur poids dans les décisions"
+                ],
+                "stem": "Lorsque la question des mandats impératifs fut tranchée à l'assemblée de 1789, quelles mesures furent retenues à l'égard des députés qui se croyaient liés par leurs cahiers, et pourquoi ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 is off‑topic; it does not address the question about deputies bound by cahiers, making it an implausible distractor."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answers are directly stated in a single passage; no inference across multiple sources or fine distinction is required, so the question is not hard."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0048",
+                    "quote": "Si on croit en effet ne pouvoir faire la loi que dans un conseil général, soit parce qu'on trouve plus de lumières en s'élevant, soit parce qu'on ne peut avoir un avis que lorsque toutes les parties de la nation se sont réciproquement entendues, il s'ensuit qu'alors les députés doivent être libres et sans mandat obligatoire.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0049",
+                    "quote": "Ceux qui se croient obligés par leurs cachiers, dit-il, seront regardés comme absens, tout comme ceux qui avaient refusé de faire vérifier leurs pouvoirs en assemblée générale.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "La question des mandats impératifs a été tranchée par la liberté des députés : si la loi ne se fait qu'en conseil général, les députés doivent être libres de tout mandat obligatoire. La proposition de Sieyès, adoptée, traite les députés qui invoquent leurs cahiers comme absents, sans les contraindre. En revanche, les cahiers étaient divisés sur les chambres législatives, et le tiers-état a refusé les pièges du clergé.",
+                "options": [
+                  "Laisser les députés libres de tout mandat, car une loi se forme mieux dans un conseil général où les lumières se réunissent",
+                  "Reconnaître que les cahiers s'accordaient sur la création d'une ou de deux chambres législatives, ce point étant donc réglé",
+                  "Traiter comme absents les députés qui se réclamaient de leurs cahiers, sur proposition de Sieyès adoptée par l'assemblée",
+                  "Accepter la proposition du clergé de former un ordre constitué avec le tiers-état, afin d'obtenir des actes communs"
+                ],
+                "stem": "Quelles affirmations rendent compte de la position finalement retenue à l'assemblée de 1789 sur les députés qui se disaient liés par leurs cahiers ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1]"
+                }
+              ]
+            }
+          ],
+          "id": "s-11",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 10
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0058",
+                    "quote": "D'ailleurs, soldats et sous-officiers sentaient que toute carrière leur était fermée; ils étaient blessés de voir leurs jeunes officiers ne faire presque aucun service, ne figurer que les jours de parade",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Les soldats et sous-officiers estimaient qu'aucune carrière ne leur était ouverte, et ils étaient blessés de voir leurs jeunes officiers presque absents du service, ne paraissant que lors des parades. Les autres options contredisent le texte, qui décrit au contraire une discipline jugée barbare et des officiers peu présents.",
+                "options": [
+                  "Ils voyaient leur avancement bloqué et supportaient mal que leurs jeunes officiers fassent presque aucun service",
+                  "Ils reprochaient à leurs jeunes officiers de multiplier les services et les déplacements à Versailles",
+                  "Ils jugeaient leur colonel trop indulgent envers une troupe qui devait pourtant rester disciplinée",
+                  "Ils se plaignaient d'un régime de discipline trop souple qui relâchait la garde du roi"
+                ],
+                "stem": "Pourquoi les soldats et sous-officiers des gardes-françaises étaient-ils mécontents de leur situation à Paris et à Versailles ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-12",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 11
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0062",
+                    "quote": "le vieux maréchal de Broglie en avait reçu le commandement général",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le texte indique que le vieux maréchal de Broglie avait reçu le commandement général des troupes approchant de Paris. Le baron de Besenval ne recevait que le commandement particulier de celles qui entouraient la capitale, et les deux autres noms désignent des députés, non des chefs militaires.",
+                "options": [
+                  "Le maréchal de Broglie",
+                  "Le baron de Besenval",
+                  "Lally-Tolendal",
+                  "Clermont-Tonnerre"
+                ],
+                "stem": "Quel militaire avait reçu le commandement général des troupes qui approchaient de Paris à la veille de l'insurrection ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Options 2 and 3 are not military figures, making them trivially false given the stem's requirement for a 'militaire'."
+                }
+              ]
+            }
+          ],
+          "id": "s-13",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 12
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-14",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 13
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-15",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 14
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-16",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 15
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-17",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 16
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0086",
+                    "quote": "On prétendait qu'il avait trompé le peuple en lui promettant plusieurs fois des armes qu'il ne voulait pas lui donner.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0087",
+                    "quote": "On prétend qu'on avait saisi une lettre sur Delaunay, dans laquelle Flesselles lui disait: «Tenez bon, tandis que j'amuse les Parisiens avec des cocardes.»",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Flesselles était soupçonné parce que le peuple croyait qu'il l'avait trompé en lui promettant plusieurs fois des armes qu'il ne voulait pas donner, et parce qu'une lettre saisie sur Delaunay lui prêtait des propos destinés à amuser les Parisiens. Les autres propositions attribuent à Flesselles des actes ou des documents qui ne le concernent pas ou que les passages contredisent.",
+                "options": [
+                  "Il avait promis à plusieurs reprises des armes qu'il ne livrait pas, et une lettre saisie semblait montrer qu'il temporisait pour tromper les Parisiens",
+                  "Il avait remis aux Suisses de la Bastille les clés de la forteresse, et une lettre saisie montrait qu'il avait ordonné la résistance des invalides",
+                  "Il avait ordonné la destruction de l'Hôtel-de-Ville pour empêcher les électeurs de se réunir, et un billet de Besenval l'avait compromis",
+                  "Il avait fait sauter la poudrière de la Bastille après avoir négocié avec le roi, et une lettre saisie l'accusait d'avoir trahi la garnison"
+                ],
+                "stem": "Pourquoi la foule accusa-t-elle le prévôt des marchands Flesselles de trahison au moment de la prise de la Bastille ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Incorrect options are not contradicted by the passages; they are merely unsupported, so they do not meet the requirement that distractors be contradicted by evidence."
+                }
+              ]
+            }
+          ],
+          "id": "s-18",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 17
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0090",
+                    "quote": "il arrive de son propre mouvement, sans garde et sans escorte",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le texte indique que le roi arrive à l'Assemblée de son propre mouvement, sans garde et sans escorte, ce qui constitue un acte de confiance envers les députés. Les autres propositions contredisent ce récit : le roi se présente seul, et ce sont les députés qui le raccompagnent ensuite au château.",
+                "options": [
+                  "Il s'y rend de son propre mouvement, sans garde ni escorte.",
+                  "Il s'y rend sous la protection d'une forte escorte militaire.",
+                  "Il y envoie d'abord ses ministres pour négocier les conditions de sa venue.",
+                  "Il attend que les députés viennent le trouver au château."
+                ],
+                "stem": "Lorsque le roi Louis XVI se rend devant l'Assemblée nationale au moment de la crise de Paris, de quelle manière sa démarche est-elle accomplie ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-19",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 18
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-20",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 19
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Les hommes ne sont pas moins jaloux de leur dignité que de leurs droits: par une fierté bien juste, les cahiers défendaient aux députés de condescendre à tout cérémonial outrageant.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Les cahiers défendaient aux députés du tiers-état de se plier à tout cérémonial outrageant, par fierté de leur dignité ; l'étiquette imposée était perçue comme une humiliation.",
+                "options": [
+                  "Parce que ses cahiers de doléances lui interdisaient toute cérémonie jugée humiliante pour sa dignité",
+                  "Parce que le clergé avait obtenu le droit de siéger seul au centre de la salle",
+                  "Parce que la noblesse militaire avait exigé de porter des manteaux noirs pendant la procession",
+                  "Parce que le roi avait refusé de recevoir les députés avant la procession de Notre-Dame"
+                ],
+                "stem": "Pourquoi le tiers-état refusait-il de se soumettre à l'étiquette imposée par la cour avant l'ouverture des états-généraux ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-21",
+          "replacement_of": "s-07",
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-22",
+          "replacement_of": "s-11",
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 55.0,
+          "cost_usd": 0.0007824999999999999,
+          "input_tokens": 39125.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 35.0,
+          "cost_usd": 0.0501992,
+          "input_tokens": 177927.0,
+          "output_tokens": 64813.0
+        },
+        "verification": {
+          "calls": 34.0,
+          "cost_usd": 0.024512009999999997,
+          "input_tokens": 100596.0,
+          "output_tokens": 40607.0
+        }
+      }
+    },
+    {
+      "attempts": 30,
+      "cost_by_task": {
+        "embeddings": 0.00071744,
+        "generation": 0.039320400000000005,
+        "verification": 0.017737989999999995
+      },
+      "delivered": 20,
+      "error": null,
+      "first_pass_rejections": 10,
+      "format": "markdown",
+      "id": "ball-great-astronomers",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 63.66,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.21428571428571427,
+        "correct_longest_option_rate": 0.42857142857142855,
+        "cost_per_delivered_usd": 0.0028887915,
+        "cost_usd": 0.05777583,
+        "coverage": 0.9,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 63.66
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 3889,
+              "char_start": 3767,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "It was for\nthis purpose that he devised the indispensable method of calculation\nwhich we now know so well as trigonometry.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 3073,
+              "char_start": 2911,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "He compiled a catalogue of the principal fixed stars, which is of\nspecial value to astronomers, as being the earliest work of its kind\nwhich has been handed down.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Hipparchus devised the method of calculation now known as trigonometry and compiled the earliest catalogue of principal fixed stars that has been handed down. He lived and worked at Rhodes, not Alexandria, and the recognition of Mercury as a planet is attributed to the early astronomers in general.",
+          "id": "q-01",
+          "options": [
+            "He compiled the earliest surviving catalogue of principal fixed stars",
+            "He invented trigonometry as a method of calculation",
+            "He worked chiefly at Alexandria under the Ptolemies",
+            "He was the first to recognize Mercury as a planet"
+          ],
+          "stem": "Which two achievements are credited to the astronomer Hipparchus in the early history of astronomy? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6669,
+              "char_start": 6438,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "he was led to the conclusion that\neach equinox was moving relatively to the stars, though that movement\nwas so slow that twenty five thousand years would necessarily elapse\nbefore a complete circuit of the heavens was accomplished.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Hipparchus found that each equinox moves relative to the stars, but so slowly that a complete circuit of the heavens takes about twenty-five thousand years. This is the precession of the equinoxes. The other options describe a fixed position, a yearly circuit, or a rapid drift, none of which the passages support.",
+          "id": "q-02",
+          "options": [
+            "Each equinox drifts quickly among the stars, returning to its starting place within about one century.",
+            "Each equinox slowly shifts against the nearby stars, completing a full circuit in about twenty-five thousand years.",
+            "Each equinox circles the heavens once a year, keeping pace with the changing seasons of the sun.",
+            "Each equinox stays fixed among the nearby stars, and the apparent change comes only from the sun's own motion."
+          ],
+          "stem": "What did the astronomer Hipparchus conclude about the two equinox points when he compared their positions against nearby stars at different periods?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 13628,
+              "char_start": 13592,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0015",
+              "quote": "gradually sank lower in the heavens.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 13790,
+              "char_start": 13734,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0015",
+              "quote": "did set and rise when a sufficient southern latitude had",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Travellers heading south saw the familiar northern stars sink lower, and the Great Bear, which never sets in northern skies, began to set and rise once they were far enough south. Ptolemy took this shift as evidence that the earth is not flat.",
+          "id": "q-03",
+          "options": [
+            "New constellations appeared above the northern horizon, and the Great Bear vanished from view entirely",
+            "Familiar northern stars sank lower in the sky, and the Great Bear began to set and rise",
+            "The night sky looked unchanged, and the Great Bear still never dipped below the horizon",
+            "Familiar northern stars climbed higher in the sky, and the Great Bear kept circling above the pole"
+          ],
+          "stem": "When travellers journeyed far to the south, what change in the night sky did they report that pointed to the earth being curved rather than flat?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 24270,
+              "char_start": 24095,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0027",
+              "quote": "Indeed, the phenomena of the movements of the stars, so far\nas he could observe them, could not be called upon to pronounce which\nof these views was true, and which was false.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 25218,
+              "char_start": 25100,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0028",
+              "quote": "The evidence of the senses appeared\ndirectly to controvert the supposition that this earth is anything\nbut stationary.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 28552,
+              "char_start": 28459,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0032",
+              "quote": "there was no\ncourse open except to believe that this very improbable thing did\nreally happen.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Both hypotheses explain the daily motion equally well, so observations of the stars could not settle the matter. Ptolemy rejected a spinning earth because the senses seemed to show it stationary, and he accepted the very improbable spin of the vast celestial sphere instead. The option claiming observations proved the sphere turned misreads the evidence, the option reversing the choice ignores the sense objection, and the option about star distances answers a different question.",
+          "id": "q-04",
+          "options": [
+            "Star observations showed the stars at varied distances, so he placed them all on a single sphere with a uniform period.",
+            "Star observations could not decide, so he set the earth spinning, judging the senses' testimony decisive over the sphere's speed.",
+            "Star observations could not decide, so he kept the earth still, accepting a sphere's improbable spin over the senses' testimony.",
+            "Star observations proved the sphere turned daily, leaving the earth's stillness as the only option."
+          ],
+          "stem": "Ptolemy saw two ways to explain the daily turning of the sky: the whole heavens spinning around a still earth, or the earth spinning under still heavens. Given what the observed star movements could settle and the objections each way faced, which reasoning best explains why he chose a stationary earth?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 28457,
+              "char_start": 28411,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0032",
+              "quote": "spinning round once in every twenty-four hours",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "Ptolemy's system required the celestial sphere to spin round once in every twenty-four hours, a rotation he accepted even though he thought it improbable, because he held that the earth did not turn. The other durations are not the period the passages give.",
+          "id": "q-05",
+          "options": [
+            "About one month",
+            "About seven days",
+            "About twenty-four hours",
+            "About twelve hours"
+          ],
+          "stem": "In Ptolemy's system, how long does the celestial sphere take to make one complete turn around the stationary earth?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 36495,
+              "char_start": 36353,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0041",
+              "quote": "Venus is supposed to\nrevolve uniformly in this small circle, while the circle itself is\ncarried round continuously by the movement of the sun.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "Ptolemy had Venus revolve uniformly in a small circle, and that circle was itself carried along by the sun's motion around the earth. The moving centre of the small circle lies on the line from the earth to the sun, which keeps Venus near the sun.",
+          "id": "q-06",
+          "options": [
+            "Venus moves in a small circle whose centre travels along the line from the earth to the sun",
+            "Venus moves in a small circle whose centre stays fixed on a line from the earth to a point beyond the sun",
+            "Venus moves in a large circle centred on the earth, with the sun fixed at its outer edge",
+            "Venus moves in a circle centred on the sun, with the earth carried around its outer rim"
+          ],
+          "stem": "In Ptolemy's model, how was the motion of Venus arranged so that the planet always stayed close to the sun in the sky?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 40663,
+              "char_start": 40513,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0046",
+              "quote": "If the latter movement be less\nrapid than the former, then we shall have the backward movement of\nMars on the heavens which it was desired to explain.",
+              "supports_options": [
+                1,
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Mars's revolution within its own circle is the component that carries it westward on the sky. When that revolution is faster than the forward movement of the circle carrying it, the planet appears to move backward, as the passage describes.",
+          "id": "q-07",
+          "options": [
+            "The earth is fixed at the centre, so Mars moves backward only when its own circle stops turning.",
+            "Mars turns in its own circle faster than the carrier circle moves forward, so it appears to move backward.",
+            "The carrier circle turns faster than Mars turns in its own circle, so it appears to move backward.",
+            "Mars turns in its own circle faster than the carrier circle moves forward, so it keeps a steady eastward course."
+          ],
+          "stem": "In Ptolemy's model of Mars, what produces the apparent backward (east-to-west) motion of the planet?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 48854,
+              "char_start": 48758,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0057",
+              "quote": "Such movements required that many\nof the stars should travel with almost inconceivable velocity.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 50110,
+              "char_start": 49894,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0059",
+              "quote": "If, therefore, the earth were rotating uniformly, we\ndwellers upon the earth, oblivious of our own movement, would wrongly\nattribute to the stars the displacement which was actually the\nconsequence of our own motion.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Copernicus judged that a spinning celestial sphere would require stars to travel at enormous speeds, which he considered harder to accept than a spinning earth. He also noted that people on a turning earth would wrongly attribute the stars' apparent displacement to the stars, just as passengers on a moving ship see the shore seem to move. Pythagoras gave no rational demonstration, and a rotating earth makes the stars appear to move, not stand still.",
+          "id": "q-08",
+          "options": [
+            "Pythagoras had already proved with observations that the sun is the centre of the system",
+            "A rotating earth would make the stars appear to stand perfectly still at all times",
+            "Observers on a uniformly turning earth would mistake their own motion for motion of the stars",
+            "A rotating celestial sphere would force the stars to move with almost inconceivable speed"
+          ],
+          "stem": "Copernicus concluded that the daily motion of the heavens is caused by the earth turning rather than by the whole celestial sphere turning. Which reasons did he give for this view? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 53295,
+              "char_start": 53160,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0063",
+              "quote": "From these\nconsiderations Copernicus deduced the important fact that the stars\nand the other celestial bodies must all be vast objects.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Copernicus deduced that the stars and other celestial bodies must all be vast objects, since the celestial sphere must have a diameter many thousands of times greater than the earth.",
+          "id": "q-09",
+          "options": [
+            "They must all lie at exactly equal distances from the earth.",
+            "They must all be vast objects.",
+            "They must all be attached to a single material sphere.",
+            "They must all be small points of light."
+          ],
+          "stem": "According to the passage, what did Copernicus conclude about the stars and celestial bodies, based on their required size and the earth's diameter?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 67675,
+              "char_start": 67518,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0080",
+              "quote": "The compass\nwas then brought down to a divided circle, by which means the number\nof degrees in the apparent angular distance of the two stars was\ndetermined.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 69092,
+              "char_start": 68894,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0082",
+              "quote": "This having been\naccomplished, the length from A to the cross-bar is read off on the\nscale, and then, by means of a table previously prepared, the value\nof the required angular distance is obtained.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 70347,
+              "char_start": 70255,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0083",
+              "quote": "he ascertained their amount and allowed for their\ninfluence on the results which he deduced.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Tycho's compass gave degrees directly from a divided circle, while the cross-staff reading on a scale had to be converted through a previously prepared table, a contrast drawn from two separate passages. He also recognised the errors of his small instrument, measured their amount and allowed for them, a method the passages say is still used at Greenwich. The tutor opposed his observing, so the claim of open approval is contradicted, and the claim that no correction was needed conflicts with his careful allowance for errors.",
+          "id": "q-10",
+          "options": [
+            "His compass method read the angle in degrees directly from a divided circle, whereas his cross-staff needed a prepared table to convert a scale reading into an angular distance.",
+            "He trusted his cross-staff readings without any correction, because a simple instrument used by a skilled observer needed no allowance for workmanship errors.",
+            "He measured the size of the known faults in his homemade instruments and corrected his results for them, a principle still used by modern astronomers.",
+            "He carried out his cross-staff measurements openly in daylight, with his tutor Vedel's approval, since Vedel supported practical astronomy."
+          ],
+          "stem": "Which statements correctly describe how Tycho Brahe handled measurement and his early observing work as a young man? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 71738,
+              "char_start": 71502,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0084",
+              "quote": "Presently\nnews did arrive of the death of the Sultan, and Tycho was accordingly\ntriumphant; but a little later it appeared that the decease had taken\nplace BEFORE the eclipse, a circumstance which caused many a laugh at\nTycho's expense.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "News of the Sultan's death arrived after Tycho's verses, but it later emerged that the death had occurred before the eclipse, so the claimed sign came too late and caused public mockery.",
+          "id": "q-11",
+          "options": [
+            "The Sultan had already died before the eclipse happened",
+            "The Sultan had recovered and lived on after the eclipse",
+            "The eclipse was a solar eclipse rather than a lunar one",
+            "The eclipse was never observed by anyone in Rostock"
+          ],
+          "stem": "In 1566 at Rostock, Tycho Brahe publicly claimed that a lunar eclipse foretold the death of a powerful Turkish ruler. Why did this prediction later embarrass him?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 71676,
+              "char_start": 71594,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0084",
+              "quote": "but a little later it appeared that the decease had taken\nplace BEFORE the eclipse",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 64053,
+              "char_start": 63865,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0077",
+              "quote": "His ardour and astonishment in\nconnection with the circumstance were chiefly excited by the fact\nthat the time of the occurrence of the phenomenon could be predicted\nwith so much accuracy.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 67101,
+              "char_start": 66914,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0080",
+              "quote": "With the insight of genius he saw\nthat the only true method of investigating the movements of the\nheavenly bodies would be to carry on a protracted series of\nmeasurements of their places.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "The Rostock prognostication collapsed because the Sultan's death came before the eclipse, so the eclipse could not have foreshadowed it. Tycho's early fascination with eclipse prediction, combined with his later insight that planetary positions required protracted measurement, links his first interest in astronomy to his observational method. The claim that observations began after Rostock is contradicted by the account that he began measuring before seventeen, while Rostock came after his uncle's death when he was nineteen. The claim that the Sultan died after the eclipse reverses the stated sequence.",
+          "id": "q-12",
+          "options": [
+            "His observations of planetary positions began only after the Rostock episode of 1566 exposed the weakness of his astrology and turned him toward measurement",
+            "The Rostock verses were ridiculed because the Sultan had died after the lunar eclipse, so the eclipse seemed to have predicted nothing at all",
+            "The Rostock prophecy failed because the Sultan had died before the lunar eclipse, so the eclipse could not have been the sign announced in his verses",
+            "His interest in astronomy grew from wanting to understand how an eclipse could be predicted, and he later pursued planetary positions through long series of measurements"
+          ],
+          "stem": "Which conclusions about Tycho Brahe's early path into astronomy follow from the accounts of his youthful eclipse interest, his Rostock prognostication and his first measurements? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 76613,
+              "char_start": 76472,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0090",
+              "quote": "Tycho\nthus showed conclusively that the body was so remote that the\ndiameter of the earth bore an insignificant ratio to the star's\ndistance.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 76370,
+              "char_start": 76075,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0090",
+              "quote": "It\nwas speedily demonstrated that the new star could not be as near as\nthe moon, by the simple fact that its apparent place, as compared\nwith the stars in its neighbourhood, was not appreciably altered when\nit was observed below the pole, and again above the pole at an\ninterval of twelve hours.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "Because the star's position relative to its neighbouring stars did not noticeably change between the two observations, Tycho concluded that it was so remote that the Earth's diameter was an insignificant fraction of its distance, so the distance could not be measured.",
+          "id": "q-13",
+          "options": [
+            "It was nearer to Earth than the stars around it",
+            "It was about as near to Earth as the moon is",
+            "It was too distant for any measurable shift against nearby stars",
+            "It moved steadily across the heavens from night to night"
+          ],
+          "stem": "What did Tycho Brahe conclude about the 1572 new star's distance from its unchanged apparent position against nearby stars, observed below and above the celestial pole twelve hours apart?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 87602,
+              "char_start": 87473,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0105",
+              "quote": "Galileo was born at Pisa, on 18th February, 1564. He was the eldest\nson of Vincenzo de' Bonajuti de' Galilei, a Florentine noble.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 88520,
+              "char_start": 88322,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0105",
+              "quote": "Accordingly,\nwe find that when Galileo was seventeen years of age, and had added a\nknowledge of Greek and Latin to his acquaintance with the fine arts,\nhe was duly entered at the University of Pisa.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Galileo was born at Pisa on 18th February, 1564, as the eldest son of a Florentine noble, and when he was seventeen he was entered at the University of Pisa, where his father wanted him to study medicine. The Florence birth in 1576 and the Padua theology option contradict the passages.",
+          "id": "q-14",
+          "options": [
+            "He entered the University of Pisa at seventeen years of age to study medicine",
+            "He was born in Florence in 1576 and trained as a painter from childhood",
+            "He began his university career by studying theology at Padua",
+            "He was born at Pisa in 1564 and was the eldest son of a Florentine noble"
+          ],
+          "stem": "Which of the following facts about Galileo's early life and education are correct? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 92969,
+              "char_start": 92813,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0110",
+              "quote": "In\nthe sight of a large concourse of people the simple fact was\ndemonstrated that the two bodies fell side by side, and reached the\nground at the same time.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Galileo dropped a large heavy body and a small light body at the same time, and in front of a crowd they fell side by side and reached the ground together. This showed that unequal weights do not change the time of fall, contradicting Aristotle's prediction that the heavy body would land much sooner.",
+          "id": "q-15",
+          "options": [
+            "The light body hits the ground well before the heavy body, reversing Aristotle's view",
+            "Bodies of unequal weight dropped together land at the same moment",
+            "Two bodies land together only when their weights are exactly equal",
+            "The heavy body hits the ground well before the light body, as Aristotle had said"
+          ],
+          "stem": "What did Galileo's experiment of dropping a large weight and a small weight together from the top of the Leaning Tower of Pisa show about how falling bodies behave?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 100031,
+              "char_start": 99938,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0121",
+              "quote": "was the detection of the system of four satellites\nrevolving around the great planet Jupiter.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Galileo's telescope revealed a system of four satellites revolving around Jupiter, which was the greatest discovery of the telescope in its early days.",
+          "id": "q-16",
+          "options": [
+            "Three moons",
+            "Seven moons",
+            "Two moons",
+            "Four moons"
+          ],
+          "stem": "How many moons did Galileo's telescope reveal orbiting the planet Jupiter?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 103951,
+              "char_start": 103896,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0125",
+              "quote": "unfortunately, however, all his letters have been lost.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 104293,
+              "char_start": 104233,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0125",
+              "quote": "to her father have happily been preserved, and most touching",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 104645,
+              "char_start": 104578,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0126",
+              "quote": "some gift, trifling it may be, but always the best the poor nun had",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Galileo's letters to his daughter have been lost, probably destroyed, while her letters to him were preserved. Her notes were usually accompanied by a gift. The daughter lived in the Franciscan convent at Arcetri and never left it, so her letters were not written from Padua, and his letters to her did not survive.",
+          "id": "q-17",
+          "options": [
+            "Her letters to Galileo survived, but his letters to her were lost.",
+            "His letters to her survived intact in the convent.",
+            "Her notes to Galileo often came with a small gift.",
+            "Her letters were written while she lived in Padua."
+          ],
+          "stem": "Which statements about the letters exchanged between Galileo and his daughter Sister Maria Celeste are correct? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 110583,
+              "char_start": 110495,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0132",
+              "quote": "duly\nadmonished that he was on no account to teach or to defend the\nobnoxious doctrines.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 120986,
+              "char_start": 120861,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0144",
+              "quote": "by\nthe publication of the Dialogue he had distinctly disobeyed the\ninjunction of silence laid upon him by the decree of 1616.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 114050,
+              "char_start": 113896,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0137",
+              "quote": "The Pope himself thought that, if a few\nconditions which he laid down were duly complied with, there could be\nno objection to the publication of the work.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 124274,
+              "char_start": 124149,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0149",
+              "quote": "neither on the first occasion, in 1616, nor on\nthe second in 1633, did the reigning Pope sign the decrees concerning\nGalileo.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 110293,
+              "char_start": 110233,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0132",
+              "quote": "After due examination it was condemned as heretical in 1615.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "hard",
+          "explanation": "Galileo was privately admonished in 1616 not to teach or defend the Copernican doctrines. The Dialogue, published after the papal conditions were met, defended that doctrine, so the court treated it as a breach of the 1616 injunction. The other options contradict the passages: the 1616 order concerned teaching and defending, neither pope signed the decrees, and the treatise was condemned in 1615.",
+          "id": "q-18",
+          "options": [
+            "The 1616 admonition forbade him to teach or defend Copernican doctrine, and the Dialogue defended it despite the papal conditions.",
+            "The Pope had personally signed the 1616 decree, so the approval given to the Dialogue could not override it.",
+            "The Index had condemned Copernicus's treatise in 1633, after the Dialogue was written, so the book was judged retrospectively.",
+            "The 1616 admonition forbade him to observe the planets with a telescope, and the Dialogue relied on such observations."
+          ],
+          "stem": "Galileo's 1633 defence relied on his earlier acquittal, and the Dialogue had been prepared under conditions the Pope set. What made that earlier acquittal and the papal approval insufficient to protect him?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 117478,
+              "char_start": 117203,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0140",
+              "quote": "The Pope's argument had been put into the mouth of\none of the characters in the Dialogue named \"Simplicio.\" Galileo's\nenemies maintained that by adopting such a method for the expression\nof his Holiness's opinion, Galileo had intended to hold the Pope\nhimself up to ridicule.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Galileo's enemies read the placing of the Pope's argument in Simplicio's mouth as an attempt to ridicule the Pope himself. The other options contradict the passages: one of the Pope's arguments was in fact included, it was voiced by a character rather than printed as a footnote, and the Grand Duke protested the suppression rather than ordering any removal.",
+          "id": "q-19",
+          "options": [
+            "The Grand Duke of Tuscany had ordered that the Pope's argument be removed from every copy",
+            "Galileo left out the Pope's arguments entirely so that the book would look one-sided",
+            "Simplicio, the character who voiced the Pope's view, was portrayed so as to appear to mock the Pope",
+            "The Pope's view was printed in the margins as a footnote that undermined the main text"
+          ],
+          "stem": "Why did Galileo's enemies believe that giving the Pope's argument to the character Simplicio in the Dialogue was a deliberate insult?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 125595,
+              "char_start": 125509,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0150",
+              "quote": "Galileo was allowed to reside in qualified durance in the\narchbishop's house at Siena.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The Pope first read the imprisonment sentence leniently, and Galileo was allowed to reside in qualified durance in the archbishop's house at Siena. The other places are contradicted by the passages: he was ordered into the Holy Office's custody rather than kept there, he was separated from his daughter rather than living with her, and his later confinement was at his own house only after his return.",
+          "id": "q-20",
+          "options": [
+            "His own villa, under constant guard",
+            "The archbishop's house at Siena",
+            "The Holy Office prison in Rome",
+            "The convent where his daughter Maria Celeste lived"
+          ],
+          "stem": "After the 1633 sentence, where was Galileo first allowed to live under the imprisonment ordered by the court, once the Pope began interpreting that sentence leniently?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 10,
+      "rejections": {
+        "difficulty_matches": 2,
+        "distractors_plausible": 3,
+        "key_exact": 8
+      },
+      "replacements": 0,
+      "requested": 20,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0013",
+                    "quote": "There was no geometrical figure so simple and so symmetrical as a circle, and as it was apparent that the heavenly bodies pursued tracks which were not straight lines, the conclusion obviously followed that their movements ought to be circular.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0014",
+                    "quote": "This seemed to reconcile so completely the scheme of things celestial with the geometrical instincts which pointed to the circle as the type of perfect movement, that we can hardly wonder Ptolemy's theory met with the astonishing success that attended it.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The passages explain that early philosophers, lacking accurate mechanics, assumed heavenly motion must be circular because the circle was the simplest, most symmetrical figure and circular motion was thought 'perfect'. Ptolemy's scheme of circular movements fit this belief so completely that it was widely accepted.",
+                "options": [
+                  "It relied on precise measurements of mechanics that were available in his time",
+                  "It matched the belief that heavenly bodies must move in circles, the most perfect and symmetrical shape",
+                  "It was the first theory to prove that the earth is globular",
+                  "It was supported by royal families in Egypt who spread his ideas"
+                ],
+                "stem": "Why did Ptolemy's astronomical theory, built on combinations of circular movements, seem so convincing to people for many centuries?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0018",
+                    "quote": "Ptolemy's ingenuity, however, pointed out a thoroughly",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0019",
+                    "quote": "the more easterly a place the later its time. Suppose there were a",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0018",
+                    "quote": "chronometer or watch which could be transported from place to place;",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Ptolemy knew the moon's light comes from the sun and that a lunar eclipse is caused by the earth's shadow. Because an eclipse begins at the same instant for every observer who can see the moon, comparing the reported local hours of its start revealed how the time of day differs between places. The passages state that no transportable clock existed, and the star-rising observations were used for a different argument about the earth's shape.",
+                "options": [
+                  "Recording when a lunar eclipse began, since it starts at one moment for every place that can see the moon",
+                  "Recording when the Great Bear began to rise at each station along the southward route",
+                  "Carrying a portable timepiece from one city to another to check the local hour",
+                  "Timing how long the sun stayed above the horizon on the longest day of the year"
+                ],
+                "stem": "Without clocks that could be carried between places, how did Ptolemy compare the times of sunset at two distant locations?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0029",
+                    "quote": "It was argued that if the earth were rotating, there\nis nothing to make the air participate in this motion, mankind would\ntherefore be swept from the earth by the furious blasts which would\narise from the movement of the earth through an atmosphere at rest.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Ptolemy argued that if the earth turned, the air would not be carried along with it, so furious winds would sweep mankind from the earth. The other options attribute to Ptolemy consequences of rotation that the passages do not state.",
+                "options": [
+                  "Because a rotating earth would leave the air behind, producing violent blasts that would sweep people off the ground",
+                  "Because a rotating earth would make the stars move at uneven speeds across the sphere of the heavens",
+                  "Because the stars would be seen to change their relative places over the centuries if the earth turned",
+                  "Because a rotating earth would shift the constellations to a different spherical surface each night"
+                ],
+                "stem": "According to Ptolemy's reasoning, why did he conclude that the earth does not rotate?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 7
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0074",
+                    "quote": "thus it was in Uncle George's home that the future astronomer passed his childhood.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0080",
+                    "quote": "He was not a little surprised to find that the actual positions of the planets differed very widely from those which were assigned to them by calculations from the best existing works of astronomers.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0077",
+                    "quote": "On the 21st October, 1560, an eclipse of the sun occurred, which was partially visible at Copenhagen. Tycho, boy though he was, took the utmost interest in this event.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2,
+                  3
+                ],
+                "explanation": "Tycho grew up in his uncle George's home because of the earlier agreement over his birth, which is stated in the account of his childhood. His measurements began before he was seventeen, when he found that planetary positions differed from those given by the best existing tables, and his interest in astronomy started with the 1560 eclipse and his search for a book explaining it. The claim of exceptional childhood talent is wrong: the account explicitly says that early university entry was customary and does not show that the boys were precociously gifted.",
+                "options": [
+                  "He was raised in his uncle George's household after an earlier family agreement gave the uncle a claim to him",
+                  "He entered university at thirteen because he had already shown exceptional astronomical talent as a child",
+                  "He began systematic measurements of planetary positions after finding that existing calculations disagreed with observed positions",
+                  "He turned to astronomy as a schoolboy after a solar eclipse in 1560 led him to seek a book that could explain it"
+                ],
+                "stem": "Which of the following statements about the early life and first scientific steps of the Danish astronomer Tycho Brahe are supported by the historical account?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Each correct statement is directly stated in a single passage; the question does not require inference or synthesis across multiple passages, so it does not meet the 'hard' difficulty definition."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 9
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0080",
+                    "quote": "The compass was then brought down to a divided circle, by which means the number of degrees in the apparent angular distance of the two stars was determined.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0082",
+                    "quote": "This having been accomplished, the length from A to the cross-bar is read off on the scale, and then, by means of a table previously prepared, the value of the required angular distance is obtained.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0081",
+                    "quote": "It must, of course, be remembered that in those days there were no telescopes.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "Tycho's first instrument was a pair of compasses whose legs were set on two stars and then transferred to a divided circle to read the angle in degrees. His cross-staff worked differently: the position of the sliding crossbar was read on a scale and then converted to an angle using a previously prepared table. Telescopes did not exist in that period, and the cross-staff needed the table conversion rather than giving degrees directly.",
+                "options": [
+                  "A pair of compasses read against a divided circle gave the angular separation between two stars.",
+                  "A sliding crossbar read on a scale, converted through a prepared table, gave the angular separation between two stars.",
+                  "A telescope with lenses magnified distant stars so that their separation could be measured directly.",
+                  "A sighting rod with a scale gave the star separation directly, since the readings were already expressed in degrees."
+                ],
+                "stem": "Which of the following correctly describe how Tycho Brahe measured the angular distance between two stars with his early instruments, before any optical aids such as telescopes were available?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 2 is trivially false because the stem already specifies \"before any optical aids such as telescopes were available,\" making it an obvious elimination rather than a plausible distractor."
+                }
+              ]
+            }
+          ],
+          "id": "s-11",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 10
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0087",
+                    "quote": "An event, however, occurred in 1572 which stimulated Tycho's astronomical labours, and started him on his life's work.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0087",
+                    "quote": "he happened to lift his face to the sky, and there he beheld a brilliant new star.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "In 1572 Tycho saw a brilliant new star in Cassiopeia while walking home to supper, and this sighting stimulated his astronomical labours and started his life's work. The other options are events from his earlier or other activities, not the 1572 turning point.",
+                "options": [
+                  "A bright new star suddenly seen in the constellation Cassiopeia",
+                  "A lunar eclipse observed by students at the University of Rostock",
+                  "A royal promise of a canonry from the King of Denmark",
+                  "A huge wooden quadrant built for observing the heavens at Augsburg"
+                ],
+                "stem": "In 1572, which occurrence led the Danish astronomer Tycho Brahe to commit himself to astronomy as his life's work?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 introduces an element (a wooden quadrant at Augsburg) that is not mentioned anywhere in the source material, making it implausible and effectively trivial compared to the historically grounded distractors."
+                }
+              ]
+            }
+          ],
+          "id": "s-12",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 11
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0096",
+                    "quote": "A whisper of this intention was conveyed to the large-hearted King of Denmark, Frederick II.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0097",
+                    "quote": "The king further promised that he would provide the funds necessary for building a house and for founding the greatest observatory that had ever yet been reared for the study of the heavens.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The passage states that the King of Denmark, Frederick II, offered Tycho the Island of Hven in the Sound near Elsinore after Tycho explained he wanted the means to study unmolested.",
+                "options": [
+                  "Frederick II of Denmark",
+                  "Christian IV of Denmark",
+                  "Frederick I of Denmark",
+                  "Eric XIV of Denmark"
+                ],
+                "stem": "In 1576, which Danish king offered the astronomer Tycho Brahe the Island of Hven so he could pursue his studies unmolested?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 (Eric XIV) is not a Danish king, making it an implausible distractor compared to the other plausible Danish monarchs."
+                }
+              ]
+            }
+          ],
+          "id": "s-13",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 12
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-14",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 13
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0108",
+                    "quote": "It struck him as a significant point, that whether the arc through which the pendulum oscillated was a long one or a short one, the time occupied in each vibration was sensibly the same.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Galileo saw that a pendulum's swing took about the same time whether its arc was long or short. He reasoned that this regular, predictable timing could be used to regulate a clock.",
+                "options": [
+                  "The time of each swing stayed nearly the same whether the arc was wide or narrow",
+                  "The swings became faster as the arc grew wider, so speed could be read off",
+                  "The heavier the lamp, the longer each swing took, so weight could be measured",
+                  "The swings all stopped at the same moment regardless of how far they travelled"
+                ],
+                "stem": "What did Galileo notice about a swinging lamp in a cathedral that led him to think a pendulum could control a timekeeping device?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-15",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 14
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-16",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 15
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-17",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 16
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0137",
+                    "quote": "In the first place, the title of the book was to be so carefully worded as to show plainly that the Copernican doctrine was merely to be regarded as an hypothesis, and not as a scientific fact.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0144",
+                    "quote": "by the publication of the Dialogue he had distinctly disobeyed the injunction of silence laid upon him by the decree of 1616. Nor was it admissible for Galileo to plead that his book had been sanctioned",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0132",
+                    "quote": "After due examination it was condemned as heretical in 1615.",
+                    "supports_options": [
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The Pope's conditions covered the title and the concluding arguments, but the book was still judged to break the 1616 order not to teach or defend Copernican doctrine, and the approval given to it was not accepted as an excuse. The other options misdate the Index condemnation, wrongly claim a papal signature on the 1633 decree, or misplace the condemnation of Copernicus's treatise.",
+                "options": [
+                  "Its publication disobeyed the 1616 injunction of silence, and the plea that the book had been sanctioned was not accepted.",
+                  "Its publication disobeyed the 1615 Index decree, and the plea that the book had been sanctioned was not accepted.",
+                  "Its publication disobeyed the 1616 injunction of silence, and the Pope had signed the decree condemning him in 1633.",
+                  "Its publication disobeyed the 1616 injunction of silence, and the Church had already condemned Copernicus's treatise as heretical in 1633."
+                ],
+                "stem": "Galileo wrote the Dialogue of the two Systems after the Pope had set conditions for its publication, such as a title presenting Copernicus's doctrine as a hypothesis. Why was the book nevertheless treated as an offence when he was tried in 1633?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is explicitly stated in a single passage; answering does not require synthesis across multiple passages or inference beyond the given text, so it does not meet the 'hard' difficulty criteria."
+                }
+              ]
+            }
+          ],
+          "id": "s-18",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 17
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-19",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 18
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0147",
+                    "quote": "It was accordingly decreed that he should be condemned to imprisonment in the Holy Office during the pleasure of the Papal authorities, and that he should recite once a week for three years the seven Penitential Psalms.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The sentence condemned Galileo to imprisonment in the Holy Office during the Pope's pleasure and to recite the seven Penitential Psalms once a week for three years; the other options describe penalties the passages never mention.",
+                "options": [
+                  "Imprisonment in the Holy Office at the Pope's pleasure, with weekly recitation of the seven Penitential Psalms for three years",
+                  "Permanent exile from Italy, with a ban on ever publishing any scientific work again",
+                  "Public burning of his telescope and all copies of his Dialogue in the Roman square",
+                  "A fine paid to the Church together with the loss of his professorship at Padua"
+                ],
+                "stem": "Which penalty was imposed on Galileo by the Inquisition's 1633 sentence, apart from the requirement to make a formal abjuration of his views?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-20",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 19
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 52.0,
+          "cost_usd": 0.00071744,
+          "input_tokens": 35872.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 30.0,
+          "cost_usd": 0.039320400000000005,
+          "input_tokens": 149229.0,
+          "output_tokens": 48795.0
+        },
+        "verification": {
+          "calls": 30.0,
+          "cost_usd": 0.017737989999999995,
+          "input_tokens": 70655.0,
+          "output_tokens": 31827.0
+        }
+      }
+    }
+  ],
+  "generation_cost_usd": 0.17720172999999997,
+  "judge_averages": {},
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.0,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": true,
+  "latency_p50_s": 88.153,
+  "latency_p95_s": 104.25489999999999,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-oss-120b"
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "2a1524afa9e1",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reasoning": {
+    "generation": null,
+    "judge": null,
+    "verification": null
+  },
+  "suite": "long",
+  "total_cost_usd": 0.17720172999999997,
+  "totals": {
+    "attempts": 89,
+    "cost_by_task": {
+      "embeddings": 0.0020221600000000003,
+      "generation": 0.1197162,
+      "verification": 0.05546336999999999
+    },
+    "cost_per_delivered_usd": 0.0030034191525423726,
+    "delivered": 59,
+    "delivery_rate": 0.9833333333333333,
+    "first_pass_by_difficulty": {
+      "easy": {
+        "rejected": 6,
+        "slots": 18
+      },
+      "hard": {
+        "rejected": 7,
+        "slots": 12
+      },
+      "medium": {
+        "rejected": 11,
+        "slots": 30
+      }
+    },
+    "first_pass_rejections": 24,
+    "regenerations": 27,
+    "rejections": {
+      "citation_not_found": 1,
+      "difficulty_matches": 6,
+      "distractors_plausible": 9,
+      "key_exact": 22,
+      "timeout": 2
+    },
+    "rejections_by_difficulty": {
+      "easy": {
+        "citation_not_found": 1,
+        "distractors_plausible": 2,
+        "key_exact": 4,
+        "timeout": 1
+      },
+      "hard": {
+        "difficulty_matches": 6,
+        "distractors_plausible": 3,
+        "key_exact": 4
+      },
+      "medium": {
+        "distractors_plausible": 4,
+        "key_exact": 14,
+        "timeout": 1
+      }
+    },
+    "replacements": 2,
+    "requested": 60,
+    "tokens_by_task": {
+      "embeddings": {
+        "calls": 151.0,
+        "cost_usd": 0.0020221600000000003,
+        "input_tokens": 101108.0,
+        "output_tokens": 0.0
+      },
+      "generation": {
+        "calls": 89.0,
+        "cost_usd": 0.1197162,
+        "input_tokens": 425762.0,
+        "output_tokens": 154280.0
+      },
+      "verification": {
+        "calls": 86.0,
+        "cost_usd": 0.05546336999999999,
+        "input_tokens": 235448.0,
+        "output_tokens": 95692.0
+      }
+    }
+  }
+}
