@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-02 |
-| **Statut** | Étude. Les gains rapides QW1 à QW7 (§7.1) sont livrés depuis (PRD 0.11, DESIGN 0.12) ; le reste n'est pas implémenté. Les sections 1 et 2 décrivent l'état du commit de base. |
+| **Statut** | Étude. Les gains rapides QW1 à QW7 (§7.1) sont livrés (PRD 0.11, DESIGN 0.12). Les décisions D-C, D-D et D-E sont reportées dans le PRD 0.12 et DESIGN 0.13 ; D-B reste ouverte. Le reste de la P1 n'est pas implémenté. Les sections 1 et 2 décrivent l'état du commit de base. |
 | **Base** | branche `feat/mvp`, commit `6a20603`, PRD 0.10, DESIGN 0.11 |
 | **Mesures payantes** | environ 0,06 $ en tout (OpenRouter, fixtures synthétiques uniquement, aucun document personnel envoyé) |
 | **Version lisible** | [artifact privé](https://claude.ai/artifact/VaQHToX6nV1xiL2G7Nkvis) |
@@ -17,13 +17,13 @@
 5. **La vision par page via OpenRouter tient l'échéance et coûte peu.** Mesure faite sur 8 pages synthétiques et 5 modèles : 0,0004 à 0,0007 $ par page, 1,3 à 3,6 s de latence médiane, et 1,7 à 4,7 s pour 8 pages en parallèle. Le texte sort sans erreur sur les pages lisibles. Le modèle reste à choisir sur des pages réelles annotées (N-2), car ces fixtures sont trop propres pour départager les modèles. Deux modèles ratent une page couchée.
 6. **Recommandation :** livrer d'abord les gains rapides (§7.1, environ une journée, coût nul), puis en P1 l'audit de page, l'OCR par vision (F-35, F-36) et les adaptateurs DOCX et PPTX. Docling, MarkItDown et l'OCR local ne valent pas leur poids pour une instance à 20 $ par mois.
 
-**Décisions à prendre par Baptiste**
+**Décisions de Baptiste**
 
 - **D-A.** Erreur des PDF sans assez de texte : réutiliser `pdf_no_text_layer` avec la liste des pages, ou créer un nouveau code ? **Tranchée : réutilisation**, livrée avec les gains rapides (§7.1).
-- **D-B.** Garder D13 (vision page par page) plutôt que le moteur `mistral-ocr` d'OpenRouter ? Je recommande de garder D13 (§5.4).
-- **D-C.** Ajouter DOCX et PPTX en P1, avec python-docx et python-pptx (MIT) plutôt que MarkItDown ? Je recommande oui (§5.5).
-- **D-D.** Écarter de la v1 YouTube, l'audio et la vidéo, les tableurs et les jobs asynchrones ? Je recommande oui (§7.4).
-- **D-E.** Valider les modifications proposées du PRD et de DESIGN (§8).
+- **D-B.** Garder D13 (vision page par page) plutôt que le moteur `mistral-ocr` d'OpenRouter ? Je recommande de garder D13 (§5.4). **Ouverte.**
+- **D-C.** Ajouter DOCX et PPTX en P1, avec python-docx et python-pptx (MIT) plutôt que MarkItDown ? **Tranchée : oui** (PRD F-39, DESIGN §4.7 et C-23).
+- **D-D.** Écarter de la v1 YouTube, l'audio et la vidéo, les tableurs et les jobs asynchrones ? **Tranchée : oui** (PRD §4.1 et Q-14).
+- **D-E.** Valider les modifications proposées du PRD et de DESIGN (§8). **Tranchée : oui**, appliquées sauf celles qui dépendent de D-B (D13, C-24).
 
 ---
 
@@ -305,6 +305,8 @@ Je recommande quand même de **garder D13**, pour quatre raisons :
 3. Il traite tout le PDF : il faudrait extraire les seules pages à OCRiser dans un nouveau PDF (`PdfDocument.new()` et `import_pages`).
 4. On perd le choix du modèle par benchmark (F-38). Le moteur reste un bon repli à évaluer sur N-2 si les tableaux ou les formules comptent.
 
+Un point en sa faveur, relevé en relisant les résultats bruts : sur la page couchée de `scanned.pdf`, que deux modèles de vision sur cinq ratent, le début de la transcription du moteur est juste (seuls les 160 premiers caractères ont été conservés).
+
 ### 5.5 Verdict sur les outils
 
 - **PDF : garder pypdfium2 (C-1 confirmé).** Il expose tout ce qu'il faut pour l'audit : types d'objets, boîtes, mode de rendu du texte, polices, rotation, formulaires et rendu en image. Aucun autre outil n'apporte plus pour un coût d'image nul.
@@ -441,7 +443,9 @@ Chaque adaptateur produit une liste `(localisation, texte, origine)`. La normali
 
 ---
 
-## 8. Modifications proposées du PRD et de DESIGN (non appliquées)
+## 8. Modifications proposées du PRD et de DESIGN
+
+**Appliquées le 2026-12-02** dans le PRD 0.11 et 0.12 et DESIGN 0.12 et 0.13, sauf la justification de D13 et la décision C-24, qui attendent D-B. Deux précisions à l'application : `FileSource` a été retenu plutôt qu'un type par format (DESIGN §4.1), et les plafonds d'archive renvoient 413 `payload_too_large`.
 
 ### PRD (vers la v0.11)
 

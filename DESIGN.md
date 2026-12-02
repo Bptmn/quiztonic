@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.12 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; 0.11 → 0.12 : gains rapides de l'étude des formats ; voir l'historique en fin de document) |
+| **Version** | 0.13 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; 0.11 → 0.12 : gains rapides de l'étude des formats ; 0.12 → 0.13 : formats d'entrée de la v1 ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -160,10 +160,10 @@ L'échéance part de la réception de la requête : l'ingestion et l'indexation 
 
 ### 4.1 Sources
 
-Une source est un type somme (`TextSource | PdfSource`, puis `ImageSource | UrlSource` en P1). L'ingestion produit un `Document` immuable :
+Une source est un type somme : `TextSource | PdfSource` au MVP. En P1, `PdfSource` devient un `FileSource` (octets et nom de fichier) dont le format est détecté par signature (§4.7) puis confié à l'adaptateur du format, et `UrlSource` s'ajoute. `source_type` gagne `docx`, `pptx`, `image` et `url`. L'ingestion produit un `Document` immuable :
 
 - `text` : le texte normalisé complet, unique référence pour toutes les positions (offsets) ;
-- `pages` : liste de `(numéro, start, end, origin)` où `origin ∈ {text_layer, ocr}` ;
+- `pages` : liste de `(numéro, start, end, origin)` où `origin ∈ {text_layer, ocr}`. En P1, une « page » est l'unité de localisation du format : page d'un PDF, slide d'une présentation, image ; `text_layer` désigne aussi la structure native d'un DOCX ou d'un PPTX ;
 - `sections` : liste de `(titre, niveau, start, end)` ;
 - `passages` : liste de `Passage(id, start, end, page_start, page_end, section_id, origin)` ;
 - `language`, `fingerprint` (SHA-256 du contenu source), `stats` (pages, caractères, pages ignorées, pages à la couche texte abîmée).
@@ -178,6 +178,7 @@ Bibliothèque : **pypdfium2** (BSD-3 / Apache-2.0, bindings de PDFium) *(C-1)*. 
 - Une page de moins de 50 caractères non blancs *(choix par défaut)* n'est ignorée que si son contenu est ailleurs que dans la couche texte ; sans dessin, elle est gardée (titre de slide, page de section). La cause est notée par page, d'après les objets de la page : `vector_text` (au moins 100 tracés de la taille d'un glyphe, 24 pt au plus, et plus de tracés que de caractères : texte dessiné en contours, typique d'une impression en PDF), `image` (images sur au moins 50 % de la page), `figure` (images sur au moins 10 %, ou au moins 30 tracés), `no_text` (aucun caractère). Seuils tirés de l'étude des formats ([docs/research/FORMATS.md](docs/research/FORMATS.md), §4).
 - Couche texte abîmée : une page gardée dont au moins 1 % des caractères visibles sont des caractères de contrôle ou `U+FFFD` (glyphes sans valeur Unicode, par exemple une police sans table ToUnicode) est notée dans `stats.damaged_pages`, compté **avant** la normalisation qui supprime ces caractères ; avertissement `text_layer_damaged`. La page reste utilisée.
 - MVP : aucune page gardée, ou texte gardé sous `MIN_CHARS` alors qu'au moins une page a été ignorée pour une autre cause que `no_text` → `pdf_no_text_layer` (422), dont le message nomme les pages par cause et dit quoi envoyer à la place (un PDF exporté avec sa couche texte, ou le texte en JSON). Si seules des pages `no_text` manquent, le texte est simplement trop court : `document_too_short`. Pages ignorées d'un PDF mixte → avertissement `pages_skipped`, numéros dans `report.skipped_pages`.
+- **P1 (F-35)** : l'audit de chaque page route vers la couche texte ou vers la vision. Vont en vision les pages ignorées pour `vector_text`, `image` ou `figure`, les pages à la couche texte abîmée (caractères de contrôle, `U+FFFD` ou zone privée), et les pages scannées dont la couche OCR invisible est mauvaise (part de mots plausibles, de tokens mêlant lettres et chiffres). Les signaux et le tableau de routage sont ceux de l'étude des formats (§4.1 et §4.2 de [FORMATS.md](docs/research/FORMATS.md)). Les formulaires sont aplatis avant l'extraction (`init_forms()` puis `page.flatten()`), sans quoi les valeurs des champs AcroForm manquent.
 - PDF chiffré ou illisible → `pdf_unreadable` (422).
 - Type réel contrôlé par la signature du fichier (`%PDF-`), pas par l'extension ni par le `Content-Type` déclaré → sinon 415, dont le message renvoie le texte et le Markdown vers `POST /v1/quizzes`.
 - Plafonds vérifiés **avant** l'extraction complète : taille de l'upload (en-tête `Content-Length`, puis lecture bornée en flux), nombre de pages (lu à l'ouverture du document).
@@ -199,6 +200,7 @@ La suppression des en-têtes et pieds de page répétés est une amélioration P
 - **Texte brut et PDF** : une section implicite par document au MVP (Q-8 pour les titres PDF).
 - **Passages** : chaque section est découpée avec `RecursiveCharacterTextSplitter` (langchain-text-splitters) avec `chunk_size=1200` caractères, `chunk_overlap=150`, `add_start_index=True` *(choix par défaut)*. L'offset absolu d'un passage est l'offset de la section plus `start_index`. Un passage ne franchit jamais une limite de section.
 - Le chevauchement ne gêne pas les citations : une citation est résolue en offsets absolus dans `Document.text`, pas dans le passage.
+- **P1 (F-35)** : un passage ne franchit pas non plus une frontière entre pages d'origines différentes (`text_layer` et `ocr`). Aujourd'hui, `build_passages` donne au passage l'origine de sa première page.
 
 ### 4.5 Langue (F-5)
 
@@ -212,6 +214,27 @@ La suppression des en-têtes et pieds de page répétés est une amélioration P
 | Pages PDF | 100 | 413 `too_many_pages` |
 | Caractères après extraction | 250 000 | 413 `document_too_long` |
 | Texte vide ou trop court (< 500 caractères) | — | 422 `document_too_short` |
+| Pages à OCRiser (P1, F-35) | 30 | 413, vérifié avant toute dépense |
+| Budget de temps de l'OCR (P1, F-35) | 25 s | aucune : pages restantes signalées (`pages_ocr_failed`) |
+| Pixels par image (P1, F-36) | 50 Mpx | 413 `payload_too_large` |
+| Archive DOCX ou PPTX (P1, F-39) | 2 000 entrées, 100 Mo décompressés comptés à la lecture, taux de 100 par entrée | 413 `payload_too_large` |
+
+### 4.7 Formats d'upload (P1 : F-36, F-39, F-40)
+
+Le format vient du contenu, jamais du `Content-Type` déclaré ; l'extension ne sert qu'à distinguer Markdown et texte brut. Un détecteur maison d'une vingtaine de règles suffit pour une liste blanche *(C-22)* :
+
+| Signature | Format |
+|---|---|
+| `%PDF-` | PDF (§4.2) |
+| `PK\x03\x04` et `[Content_Types].xml` qui déclare `word/document.xml` ou `ppt/presentation.xml` | DOCX ou PPTX ; XLSX et fichiers à macros (`vbaProject.bin`, `.docm`, `.pptm`) refusés en 415 |
+| `\x89PNG`, `\xFF\xD8\xFF`, `RIFF....WEBP` | image PNG, JPEG ou WebP (une image vaut une page) |
+| `ftypheic` | HEIC : 415 qui demande un JPEG |
+| UTF-8 (ou UTF-16 avec BOM) sans octet nul | Markdown si l'extension est `.md` ou s'il y a des titres ATX, texte brut sinon |
+| tout le reste | 415, dont le message liste les formats acceptés |
+
+- **DOCX** : python-docx *(C-23)*. Titres reconnus par le nom interne du style (`heading 1`…) ou le niveau de plan (`outlineLvl`), car l'identifiant de style est traduit par Word (`Titre1`). Tableaux rendus en Markdown (un DOCX réel de l'étude y portait 18 % de son texte), zones de texte incluses. Une seule « page » : les sections portent la localisation.
+- **PPTX** : python-pptx *(C-23)*. Une slide vaut une page : titre, zones de texte, tableaux, puis notes du présentateur.
+- **Sécurité** : l'archive est contrôlée avant le parseur (entrées, taille lue, taux de compression, pas d'archive imbriquée, ni de chemin absolu ou en `..`) ; les relations `TargetMode="External"` ne sont jamais suivies et les objets OLE sont refusés ; le XML est lu sans résolution d'entités ni accès réseau, et la version d'expat de l'image est vérifiée.
 
 ---
 
@@ -584,7 +607,7 @@ Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`)
 | 405 | `method_not_allowed` (avec l'en-tête `Allow`) |
 | 413 | `payload_too_large`, `too_many_pages`, `document_too_long` |
 | 415 | `unsupported_media_type` (le fichier n'est pas un PDF ; le message renvoie le texte et le Markdown vers `POST /v1/quizzes`) |
-| 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer` (aucune page avec une couche texte exploitable, ou trop peu de texte parce que des pages ont leur contenu hors de la couche texte ; le message nomme les pages et leur cause, §4.2), `pdf_unreadable`, `focus_empty`, `no_valid_question` |
+| 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer` (aucune page avec une couche texte exploitable, ou trop peu de texte parce que des pages ont leur contenu hors de la couche texte ; le message nomme les pages et leur cause, §4.2), `pdf_unreadable`, `focus_empty`, `no_valid_question`, puis `no_text_detected` (P1, F-36 : image sans texte lisible) |
 | 429 | `rate_limited` (P1, avec `Retry-After`) |
 | 503 | `upstream_unavailable` (OpenRouter injoignable, ou aucune question validée à cause d'erreurs fournisseur), `credit_limit_reached` (HTTP 402, ou 403 dont le message parle d'une limite de clé ou de crédit) |
 
@@ -718,7 +741,8 @@ Le paquet `langchain` (agents) n'est pas nécessaire : le projet n'utilise ni `c
 
 | Exigence | Ancrage prévu dès le MVP |
 |---|---|
-| OCR (F-35, F-36) | `Page.origin` et `Passage.origin` existent déjà ; pypdfium2 rend les pages en image ; tâche `ocr` prévue dans le routage ; sortie structurée `{text}` par page, en parallèle via `Send`, température 0 |
+| OCR (F-35, F-36) | `Page.origin` et `Passage.origin` existent déjà ; l'extraction note déjà la cause de chaque page ignorée et les pages abîmées (§4.2) ; pypdfium2 rend les pages en JPEG (100 ou 150 dpi) ; tâche `ocr` du routage, validée au démarrage (entrée image et sortie structurée) ; sortie structurée `{text, has_text}` par page, en parallèle sous un sémaphore (10), température 0 quand le modèle l'accepte ; budget de temps propre et `pages_ocr_failed` dans le rapport (§4.6) |
+| DOCX, PPTX, upload texte (F-39, F-40) | `FileSource` et détection par signature (§4.7) ; adaptateurs qui produisent des pages localisées, puis normalisation, sections et passages communs |
 | URL web (F-6) | `UrlSource` dans le type somme ; client httpx avec validation des IP résolues à chaque redirection |
 | Flashcards (F-29) | le planificateur, les slots et la boucle sont génériques ; seuls le schéma de sortie, les pré-contrôles et les critères changent |
 | Limitation (F-23) | middleware dédié, compteurs en mémoire par empreinte de clé, sémaphores de simultanéité |
@@ -756,6 +780,7 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | Extraits cités légèrement reformulés par le générateur | rejets `citation_not_found` en série | mesuré dès les premiers essais ; consigne renforcée, au besoin tolérance contrôlée (distance d'édition minime) consignée dans le PRD. **Constat : `citation_not_found` rare (1 rejet sur 72 tentatives dans la référence, 0 dans la mesure finale), aucune tolérance nécessaire** |
 | Latence des vagues de remplacement | p95 au-dessus de 90 s | mesurée par l'évaluation minimale ; levier C-8. **Constat : p95 de 84 à 114 s selon la configuration (114 s en référence, 109 s puis 84 s en réglage) ; environ 15 s par tentative, et un document dépasse 90 s dès qu'un créneau échoue plusieurs fois puis son remplaçant aussi. La cible n'est pas tenue de façon fiable ; levier C-8 à envisager en itération 1** |
 | Texte PDF mal ordonné (colonnes, en-têtes) | passages incohérents | fixtures multi-colonnes ; amélioration de normalisation en itération 1 |
+| Couche texte PDF trompeuse | pages perdues ou texte faux sans signal | **Constat (étude des formats, 2026-12-02) : un cours en Markdown imprimé en PDF depuis macOS a son texte dessiné en contours (193 caractères sur 9 pages) ; une page `/Rotate` sort ses lignes à l'envers ; une police sans ToUnicode perd ses accents en silence.** Les deux derniers cas et l'explication du premier sont livrés (v0.12) ; le texte vectorisé attend l'OCR (F-35) |
 | Rejets de difficulté et de distracteurs dominants | livraison basse, coût et latence en hausse | **Constat (tâche 12b) : rejet au premier passage de 47,5 % (cible de réglage 35 %, manquée). Motifs dominants : `difficulty_matches` (14) puis `distractors_plausible` (11). Cause principale : les définitions « facile » et « moyen » du PRD se chevauchent (PRD Q-13) ; le vérifieur qui voit toute la rubrique classe au lieu de vérifier (C-12). Juge non calibré, écart non expliqué sur les distracteurs (80,6 %). Constat du 2026-12-01 (3 runs, `evals/results/COST.md`) : rejet au premier passage de 33,5 % (22,5 à 42,5 % selon le run). Les questions difficiles ont le taux de rejet au premier passage le plus élevé (13 sur 27, contre 16 sur 54 pour les moyennes) et concentrent 25 des 37 rejets de difficulté, car la réponse tient dans un seul passage malgré deux citations. Les leviers indépendants du modèle testés n'ont rien gagné au-delà du bruit (C-20) ; le levier restant est le choix des modèles (F-38)** |
 | Paquet `langchain-openrouter` en 0.x | changements cassants | version mineure épinglée, tests d'intégration au moment des mises à jour |
 
@@ -765,7 +790,7 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 
 | # | Décision | Alternative écartée | Raison |
 |---|---|---|---|
-| C-1 | pypdfium2 pour les PDF | PyMuPDF (AGPL), pdfplumber (lent), Docling (lourd) | Licence permissive, rapide, rendu d'image pour l'OCR |
+| C-1 | pypdfium2 pour les PDF | PyMuPDF (AGPL), pdfplumber (lent), Docling (lourd) | Licence permissive, rapide, rendu d'image pour l'OCR ; confirmé par l'étude des formats : il expose aussi tout ce que l'audit des pages demande (objets, boîtes, mode de rendu du texte, rotation, formulaires) |
 | C-2 | py3langid (modèle complet, FR/EN retenus, le reste « autre ») | lingua (170 Mo), fast-langdetect (téléchargement à l'exécution) | Léger, hors ligne, suffisant pour deux langues |
 | C-3 | Adaptateur d'embeddings maison | `OpenAIEmbeddings(base_url=…)` | Remonte usage et coût ; aucun tokenizer OpenAI imposé |
 | C-4 | Matrice numpy et similarité cosinus dans `PassageIndex`, portée par le contexte LangGraph *(révisé en v0.3)* | `InMemoryVectorStore` de langchain-core, FAISS, vector store persistant | Cohérent avec D2 ; volumes faibles (≤ ~250 passages) ; les vecteurs servent au centroïde et aux doublons |
@@ -786,6 +811,8 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | C-19 | Comparer des séries de 3 runs (`--repeat 3`) sur le coût par question livrée | Un run unique par configuration | Bruit mesuré d'environ 10 points sur le rejet au premier passage d'un run à l'autre |
 | C-20 | Retour de régénération, justifications et rubrique inchangés après le tour du 2026-12-01 | Retour cumulatif avec la justification par option (1a) ; justifications d'une phrase (2b) ; pré-contrôle de recopie (1b) ; rubrique « moyen » opérationnelle (1c) | Mesurés dans `evals/results/COST.md` : 1a sans gain et garde-fou de difficulté manqué ; 2b déplace les tokens vers le raisonnement et fait baisser l'acceptation ; 1b, la recopie ne sépare pas les rejets des questions acceptées ; 1c, gain attendu sous le bruit, reporté avec Q-13 |
 | C-21 | Benchmark un facteur à la fois, coût par question livrée sous garde-fous PRD v1, rejeu du vérifieur sur les candidats enregistrés | Protocole manuel ; expériences LangSmith seules | Le protocole manuel n'est pas rejouable en une commande, laisse F-38 ouvert et compare des vérifieurs sur des questions différentes (bruit) ; LangSmith seul n'apporte ni règle de décision, ni plafond de dépense, ni résultat versionné dans le dépôt (spec du 2026-12-02, §4) |
+| C-22 | Détection du format par un détecteur de signatures maison (§4.7) | Magika (onnxruntime) ; `Content-Type` ou extension | Une liste blanche d'une vingtaine de règles suffit, sans dépendance ; le type déclaré ne prouve rien |
+| C-23 | python-docx et python-pptx (MIT) pour DOCX et PPTX | MarkItDown ; Docling ; Unstructured | Légers, et ils donnent la main sur les titres, les tableaux, les notes de slides et la localisation. MarkItDown tirerait magika et onnxruntime sans mieux faire ; Docling et Unstructured pèsent jusqu'à plus d'un Go pour une instance à 20 $ par mois |
 
 ---
 
@@ -804,3 +831,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.10 | 2026-12-02 | Mélange reproductible des options à l'assemblage. §9.5 : les quatre options sont permutées après la vérification, avec un générateur initialisé par le seed et l'identifiant du créneau ; `correct_indices` et `supports_options` sont renumérotés. Mesure des biais de position et de longueur dans les évals (`correct_first_option_rate`, `correct_longest_option_rate`, répartition des positions dans le rapport Markdown). §15 : outils d'évaluation `replay-verifier --plant` (défauts plantés `wrong_key`, `true_distractor`, `wrong_passage`) et `answer-check` (test de réponse avec options seules ou un seul passage). Prompt de génération (règles 2, 7 et 10) : la bonne réponse n'est ni la plus longue ni la plus détaillée, chaque distracteur incarne une confusion précise et les distracteurs d'une question difficile sont de fausses conclusions construites comme la bonne ; sur `mini`, la part de bonnes réponses les plus longues passe de 58 % à 35 % (`evals/results/BENCHMARK.md`). §11.1 : coût des appels passés par une clé fournisseur (BYOK), `cost.provider_billed_usd` dans le rapport. |
 | 0.11 | 2026-12-02 | Démo locale en une commande : `start_demo.sh` (cible `make demo`) génère une clé client éphémère (`quiztonic hash-key --plain`), passe son empreinte au seul serveur lancé, par variable d'environnement, attend `/v1/ready`, vérifie la clé par une requête gratuite (422), affiche la page et la clé, suit les journaux et arrête tout le groupe de processus au Ctrl+C. §13 : `QUIZTONIC_LOG_FORMAT`. §14 : logs lisibles dans un terminal, JSON sinon. §17 : ShellCheck dans `make lint` et la CI. |
 | 0.12 | 2026-12-02 | Gains rapides de l'étude des formats ([docs/research/FORMATS.md](docs/research/FORMATS.md), §7.1). §4.2 : page remise à l'endroit avant l'extraction ; seuil de 50 caractères appliqué aux seules pages dont le contenu est dessiné (cause `vector_text`, `image`, `figure` ou `no_text`) ; couche texte abîmée (`stats.damaged_pages`, avertissement `text_layer_damaged`) ; `pdf_no_text_layer` élargi au texte insuffisant à cause de pages ignorées, avec les pages et leur cause dans le message. §12.3 : `skipped_pages` et `damaged_pages` dans le rapport, liste des codes d'avertissement. §12.4 : messages de la 415 et de `pdf_no_text_layer`. Page `/demo` : l'onglet Fichier accepte aussi `.md` et `.txt`, lus par le navigateur et envoyés en JSON à `POST /v1/quizzes`. |
+| 0.13 | 2026-12-02 | Formats d'entrée de la v1 (PRD 0.12). §4.1 : `FileSource` et types de source P1, page comme unité de localisation. §4.2 : routage P1 des pages vers la vision, aplatissement des formulaires. §4.4 : passages coupés aux changements d'origine. §4.6 : plafonds P1 (pages à OCRiser, budget OCR, pixels, archives). Nouveau §4.7 : détection par signature, adaptateurs DOCX et PPTX, contrôles de sécurité. §12.4 : `no_text_detected`. §19 : ancrages OCR et formats. §21 : constat sur les couches texte trompeuses. §22 : C-1 confirmé, C-22 et C-23. La décision sur le moteur `mistral-ocr` (future C-24) reste en attente. |
