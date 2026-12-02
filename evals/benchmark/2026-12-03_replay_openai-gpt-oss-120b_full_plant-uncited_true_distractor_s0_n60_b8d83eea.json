@@ -1,0 +1,2520 @@
+{
+  "budget_usd": 0.06,
+  "cost_per_verification_usd": 0.0006782454901960782,
+  "date": "2026-12-03",
+  "defect_detection": {
+    "uncited_true_distractor": {
+      "detected": 51,
+      "expected_code": 50,
+      "total": 51
+    }
+  },
+  "evidence": "full",
+  "input_tokens_per_call": 3775.6666666666665,
+  "latency_p50_s": 6.517702416982502,
+  "latency_p95_s": 9.214034375036135,
+  "metrics": {
+    "agreement": 1.0,
+    "caught_by_code": {
+      "key_exact": {
+        "rejected": 51,
+        "total": 51
+      }
+    },
+    "errors": 0,
+    "extra_by_code": {},
+    "extra_rejections": 0,
+    "invalid_outputs": 0,
+    "items": 51,
+    "missed_critical": 0,
+    "reference_rejected": 51
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 0,
+      "latency_s": 7.08834541705437,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r1",
+      "stem": "Which of the following statements about the evidence and mechanisms behind the movement of tectonic plates are supported by the source material?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 1,
+      "latency_s": 9.059837291948497,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r1",
+      "stem": "Parmi les facteurs de la crise qui précède la convocation des états généraux de 1789, lesquels sont exacts ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 2,
+      "latency_s": 5.902317750034854,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r1",
+      "stem": "Which of the following statements about the forces that move tectonic plates are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 3,
+      "latency_s": 8.189467583084479,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les idées des Lumières et la Déclaration des droits de l'homme et du citoyen de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 4,
+      "latency_s": 9.23076712503098,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Which conclusions can be drawn by combining the evidence for seafloor spreading with the forces that drive plate motion?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 5,
+      "latency_s": 9.059178167022765,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r3",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui conduit Louis XVI à convoquer les états généraux en 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 6,
+      "latency_s": 9.095555000007153,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r2",
+      "stem": "Which statements correctly connect the historical rejection of continental drift with today's explanation of plate motion and the evidence for seafloor spreading?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 7,
+      "latency_s": 4.449518208974041,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Que peut-on conclure de la situation financière et fiscale de la monarchie française à la veille de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 8,
+      "latency_s": 6.517702416982502,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les événements de 1788-1789 entre eux ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 9,
+      "latency_s": 7.758863833034411,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r3",
+      "stem": "Researchers mapping the seafloor on both flanks of a mid-ocean ridge find symmetrical bands of normal and reversed magnetism, and they know that old oceanic lithosphere sinks into the mantle at subduction zones. Which conclusions follow from these facts?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 10,
+      "latency_s": 6.18175433401484,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly explain how magnetic stripes and crust ages support the idea that new seafloor forms at mid-ocean ridges and moves outward?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 11,
+      "latency_s": 5.822044875007123,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les causes de la crise et les événements de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 12,
+      "latency_s": 6.814996542059816,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r2",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 13,
+      "latency_s": 6.098557541961782,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r1",
+      "stem": "Which statements about seafloor spreading and plate-driving forces are supported?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 14,
+      "latency_s": 9.69561979197897,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r3",
+      "stem": "Quelles affirmations relient correctement les idées des Lumières aux événements de la fin de l'Ancien Régime et du début de la Révolution française ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 15,
+      "latency_s": 7.380483707995154,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r3",
+      "stem": "Which statements are consistent with the passages about how plate tectonics explains crust formation and plate motion?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 16,
+      "latency_s": 5.988762457971461,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r2",
+      "stem": "Which statements about how Earth’s plates move are accurate?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 17,
+      "latency_s": 4.27369729091879,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r3",
+      "stem": "Which statements about the forces that move tectonic plates are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 18,
+      "latency_s": 7.096428000018932,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r2",
+      "stem": "Quels facteurs, combinés, expliquent la colère du tiers état à la veille de la Révolution française ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 19,
+      "latency_s": 4.351461582933553,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "A tectonic plate has a young mid-ocean ridge along one edge and a long subduction zone along its opposite edge, where old, cold, dense seafloor sinks into the mantle. Which conclusions about this plate follow from current understanding of plate motion and seafloor age?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 20,
+      "latency_s": 6.206045458093286,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r3",
+      "stem": "Which of the following conclusions about the evidence and forces behind plate motion can be drawn by combining the observations of magnetic bands on the seafloor with the mechanisms that drive plates today?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 21,
+      "latency_s": 8.56790995807387,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r1",
+      "stem": "Which statements connect Wegener’s continental-drift idea with the seafloor evidence and the modern force model?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 22,
+      "latency_s": 6.700848625041544,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles affirmations relient correctement les idées politiques, la situation fiscale et les événements survenus entre 1788 et octobre 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 23,
+      "latency_s": 7.252732208929956,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r2",
+      "stem": "Which statements correctly link seafloor-spreading evidence with the forces and observations used to support plate tectonics today?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 24,
+      "latency_s": 5.988368958001956,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les difficultés de la France à la veille de 1789, lesquelles sont correctes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 25,
+      "latency_s": 6.796672124997713,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement la crise financière et alimentaire, les privilèges et les Lumières à la contestation de l'Ancien Régime en 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 26,
+      "latency_s": 5.866989375092089,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r1",
+      "stem": "Which conclusions follow from the passages about magnetic and age patterns at mid-ocean ridges and about how subduction zones relate to plate movement?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 27,
+      "latency_s": 3.88351779198274,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r1",
+      "stem": "Which statements about plate motion are accurate?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 28,
+      "latency_s": 7.2056551249697804,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r3",
+      "stem": "Based on how new oceanic crust forms at mid-ocean ridges and how the seafloor's age and magnetic record are arranged on either side, which statements are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 29,
+      "latency_s": 5.329631958040409,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which conclusions follow from combining how the age of seafloor changes with distance from mid-ocean ridges and how gravity-driven forces act on plates at ridges and subduction zones?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 30,
+      "latency_s": 4.657881916034967,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Quelles affirmations découlent de la combinaison de la crise économique et des événements politiques de la France en 1788-1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 31,
+      "latency_s": 6.830681666964665,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 32,
+      "latency_s": 7.674935417016968,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which two observations, taken together, support the idea that new oceanic crust forms at mid-ocean ridges and then moves away on both sides of them?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 33,
+      "latency_s": 6.84738633397501,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r1",
+      "stem": "Parmi les propositions suivantes, lesquelles décrivent correctement la crise qui précède la Révolution française et ses conséquences immédiates ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 34,
+      "latency_s": 9.197301625041291,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow when the passages' facts about where new seafloor forms, how seafloor age varies, and what drives plates are combined?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 35,
+      "latency_s": 6.768372792052105,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles conclusions peut-on tirer de la situation de la France à la veille de la réunion des états généraux de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 36,
+      "latency_s": 4.510418416932225,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r2",
+      "stem": "If new oceanic crust forms at a mid-ocean ridge and then moves away on both sides, which observations would a geologist expect to make across the seafloor on either side of that ridge?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 37,
+      "latency_s": 5.436953959055245,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r2",
+      "stem": "Which of the following statements about plate motion and the evidence for it are supported by the accounts of how plates move and how the seafloor records that motion?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 38,
+      "latency_s": 4.680963416933082,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r2",
+      "stem": "Which conclusions follow from combining the magnetic stripe evidence on the seafloor with the measured ages of oceanic crust?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 39,
+      "latency_s": 6.439206250011921,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r2",
+      "stem": "Quelles affirmations décrivent correctement le contexte de la réunion des états généraux de 1789 et le désaccord qui apparaît aussitôt à leur ouverture ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 40,
+      "latency_s": 4.886522416956723,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r3",
+      "stem": "Quelles affirmations relient correctement les causes de la crise et la sortie des états généraux en Assemblée nationale?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 41,
+      "latency_s": 6.611758333980106,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r2",
+      "stem": "Which conclusions follow from combining how new seafloor forms at mid-ocean ridges with the age and magnetic evidence of oceanic crust?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 42,
+      "latency_s": 5.095935041899793,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which conclusions about the seafloor follow from combining the magnetic evidence with the evidence on the age of oceanic crust, for the idea that new crust forms at mid-ocean ridges and spreads outward on both sides?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 43,
+      "latency_s": 6.173111082985997,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r1",
+      "stem": "Which statements about Alfred Wegener's continental drift idea and the later evidence for plate motion are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 44,
+      "latency_s": 7.266779000055976,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quels éléments, pris ensemble, permettent d'expliquer les tensions qui mènent à la crise de 1789 et aux événements de l'automne de la même année ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 45,
+      "latency_s": 11.835710917017423,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r1",
+      "stem": "Au point de départ de la Révolution française, comment les idées des Lumières et les revendications sociales se rejoignent-elles ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 46,
+      "latency_s": 5.059355958015658,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 47,
+      "latency_s": 5.3768584579229355,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r1",
+      "stem": "Which of the following statements about the evidence from the seafloor and the forces moving tectonic plates are supported by the current scientific account?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 48,
+      "latency_s": 3.7616726249689236,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following statements correctly describe what drives the motion of Earth's tectonic plates?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 49,
+      "latency_s": 5.587400499964133,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which statements about the evidence for seafloor spreading and the forces that move tectonic plates are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 50,
+      "latency_s": 7.328811542014591,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r1",
+      "stem": "En 1789, quelles propositions relient correctement la crise sociale et la montée des contestations politiques ?"
+    }
+  ],
+  "output_tokens_per_call": 1429.8431372549019,
+  "per_kind": 60,
+  "reasoning": null,
+  "seed": 0,
+  "sources": [
+    "2026-12-01_2be39812_nojudge_r1",
+    "2026-12-01_2be39812_nojudge_r2",
+    "2026-12-01_2be39812_nojudge_r3",
+    "2026-12-01_3ab6efb1_nojudge_r1",
+    "2026-12-01_3ab6efb1_nojudge_r2",
+    "2026-12-01_3ab6efb1_nojudge_r3",
+    "2026-12-01_5fcda47c_nojudge_r1",
+    "2026-12-01_5fcda47c_nojudge_r2",
+    "2026-12-01_5fcda47c_nojudge_r3",
+    "2026-12-01_9630741d_nojudge_r1",
+    "2026-12-01_9630741d_nojudge_r2",
+    "2026-12-01_9630741d_nojudge_r3",
+    "2026-12-01_c7ab54a1_nojudge_r1",
+    "2026-12-01_c7ab54a1_nojudge_r2",
+    "2026-12-01_c7ab54a1_nojudge_r3",
+    "2026-12-02_18eeb1f8_nojudge_r1",
+    "2026-12-02_18eeb1f8_nojudge_r2",
+    "2026-12-02_81db9bf5_nojudge_r1",
+    "2026-12-02_81db9bf5_nojudge_r2",
+    "2026-12-02_81db9bf5_nojudge_r3",
+    "2026-12-02_d89695ff_nojudge_r1",
+    "2026-12-02_d89695ff_nojudge_r2",
+    "2026-12-02_d89695ff_nojudge_r3",
+    "2026-12-02_4627ea8a_nojudge_r1",
+    "2026-12-02_4627ea8a_nojudge_r2",
+    "2026-12-02_4627ea8a_nojudge_r3"
+  ],
+  "spent_usd": 0.03468701999999999,
+  "stopped_by_budget": false,
+  "suite": "mini",
+  "timeout_s": 180.0,
+  "wrong_passage_mean_distance": null
+}

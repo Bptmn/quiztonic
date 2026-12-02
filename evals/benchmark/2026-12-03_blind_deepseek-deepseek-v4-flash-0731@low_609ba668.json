@@ -1,0 +1,2785 @@
+{
+  "budget_usd": 0.08,
+  "cost_per_call_usd": 0.0004837743247058823,
+  "date": "2026-12-03",
+  "input_tokens_per_call": 1727.0823529411764,
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "outcomes": [
+    {
+      "accepted": null,
+      "correct_indices": [
+        2
+      ],
+      "defensible": null,
+      "document_id": "halvren-tide-clock",
+      "error": "TimeoutError",
+      "key": "4abb1d36de1e1462",
+      "options": [
+        "Its float chamber could be made thinner than the copper original, keeping the clock lighter and allowing the old oak frame to be reused.",
+        "It would show readings lagging the true tide by about six minutes, yet its pewterine parts would resist the brackish water better than copper did.",
+        "A four-foot rise of the water would still turn the slow wheel through one quarter of a circle, so the main hand would read feet as the original did.",
+        "It would react to every wave on the river, because its narrower pipe admits water more quickly than the original pipe did."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "The Halvren tide clock's gear train is copied exactly, but the copy's float pipe is half as wide as the original quarter-inch pipe, its float chamber is made of pewterine instead of copper, and it is installed where the river water is brackish. Which statements about this copy are correct?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "74469e9068965f68",
+      "options": [
+        "La verrine fleurit surtout en été, entre juin et septembre, pendant la saison des brumes provoquée par le courant de Vaskel.",
+        "Dès 1650, le verre de brume était surtout vendu comme objet d'art dans les ports de Sélande.",
+        "Avant le milieu du XVIIIe siècle, les lagunes du sud de l'archipel dépassaient le seuil de salinité nécessaire à la verrine.",
+        "La digue de 1888 a rendu les lagunes de Mirande trop peu salées pour la verrine, ce qui a interdit la récolte pendant onze ans."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "La verrine fleurit en hiver, de décembre à février, et non en été pendant la saison des brumes.",
+        "En 1650, le verre de brume était vendu dans les ports de Sélande surtout pour fabriquer des lanternes, non comme objet d'art.",
+        "Le texte précise que jusqu'au milieu du XVIIIe siècle la salinité des lagunes du sud dépassait régulièrement 42 g/L, donc au-dessus du seuil de 38 g/L nécessaire à la verrine.",
+        "Le passage indique qu'en 1888 la digue a inondé les lagunes de l'ouest de Mirande avec une eau de mer peu salée, ce qui a obligé à interdire la récolte pendant onze ans, cohérent avec le seuil de salinité vital de la verrine."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles conclusions peut-on tirer de l'histoire des lagunes à verrine de l'archipel de Kerstal, en combinant le seuil de salinité vital pour la plante et l'évolution de la salinité des eaux ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "5e813dec2dfadbdb",
+      "options": [
+        "Après 1743, la verrine ne survit plus nulle part dans l'archipel, car le courant a rendu toutes les eaux trop douces.",
+        "Après le changement de courant de 1743, les lagunes de Port-Hélice passent sous le seuil de salinité nécessaire à la verrine.",
+        "Après le changement de courant de 1743, les lagunes du sud deviennent plus salées et plus favorables à la verrine.",
+        "Avant le milieu du XVIIIe siècle, les lagunes du sud de l'archipel dépassaient le seuil de salinité nécessaire à la verrine."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage précise qu'après 1743 les eaux salées longent les îles du nord et que des verriers s'installent à Ilvèse et Mirande, donc la verrine survit encore dans l'archipel.",
+        "Le passage indique qu'en deux ans la salinité des lagunes de Port-Hélice tombe à 31 g/L, soit sous le seuil de 38 g/L requis par la verrine.",
+        "Le passage affirme au contraire qu'après 1743 les lagunes du sud reçoivent des eaux plus douces et deviennent moins salées, donc moins favorables à la verrine.",
+        "Le passage indique qu'avant le milieu du XVIIIe siècle, la salinité des lagunes du sud dépassait régulièrement 42 g/L, donc au-dessus du seuil de 38 g/L nécessaire à la verrine."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles conclusions peut-on tirer de l'évolution de la salinité des lagunes de l'archipel de Kerstal pour la survie de la verrine ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "7bdf7141fca3b125",
+      "options": [
+        "Halving the pipe width made readings steadier but delayed by about six minutes",
+        "Switching to pewterine made the float chamber lighter and easier to move",
+        "A rise of eight feet turns the main hand through half a circle",
+        "The red memory hand falls back whenever the water level drops"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that a pipe half as wide gave a steadier reading at the cost of a delay of about six minutes.",
+        "The passage says pewterine required a chamber twice as thick, making the clock heavier, not lighter.",
+        "The passage says a four-foot rise turns the main hand through a quarter circle, so an eight-foot rise turns it through half a circle.",
+        "The ratchet lets the memory wheel turn only forwards, so the red hand stays at the highest level rather than falling back when water drops."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Which statements about the Halvren tide clock's mechanism and its float pipe are correct?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "fdd3b7955ec2c38a",
+      "options": [
+        "Le gouvernement de l'archipel a déplacé sa capitale de Port-Hélice vers Ilvèse dès l'hiver 1743.",
+        "Les lagunes de Port-Hélice ne peuvent plus faire pousser la verrine, leur salinité étant passée sous le seuil de survie de la plante.",
+        "Le courant de Vaskel a quitté les îles du nord pour longer désormais les îles du sud, de Calbe à Ténu.",
+        "Les verriers de Port-Hélice se sont installés à Ilvèse et à Mirande, où ils ont replanté de nouvelles lagunes."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que la capitale est déplacée à Mirande en 1752, et non à Ilvèse dès l'hiver 1743.",
+        "La salinité des lagunes de Port-Hélice tombe à 31 g/L, sous le seuil de 38 g/L nécessaire à la survie de la verrine, donc elles ne peuvent plus la faire pousser.",
+        "Le courant de Vaskel a au contraire quitté les îles du sud pour longer désormais les îles du nord, d'Orne-Haute à Mirande.",
+        "Le passage dit que la plupart des familles de verriers s'installent à Ilvèse et à Mirande, où l'on plante de nouvelles lagunes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Quelles conclusions peut-on tirer de la crise du sel de 1743 pour la culture de la verrine et pour les verriers de l'archipel de Kerstal ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "48d13a789b093247",
+      "options": [
+        "A copper float chamber would stay unchanged for decades in that water, because the corrosion came from the narrow pipe rather than from the brackish water.",
+        "A replica would need a float chamber not made of copper, and its slow wheel would turn through three-quarters of a circle over that rise.",
+        "Fitting a pipe half as wide as Telloway's first pipe would remove the delay, so the clock would follow every wave as it arrived.",
+        "Fitting a pipe half as wide as Telloway's first pipe would give a steadier reading, but the clock would then lag the true tide by about six minutes."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says the copper turned green and brittle because the brackish river water corroded it, not because of the narrow pipe alone.",
+        "The passage says copper corroded in brackish water, so a replica for brackish water should avoid a copper float chamber, and since four feet of rise turns the slow wheel a quarter circle, a twelve-foot rise turns it three-quarters of a circle.",
+        "A half-width pipe gave a steadier reading at the cost of a delay, not a removal of delay, and it made the clock follow the average level rather than every wave.",
+        "The passage states that a pipe half as wide as Telloway's first pipe gave a steadier reading but lagged the true tide by about six minutes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "A replica of the Halvren tide clock is to be built for a harbour with brackish water and a tidal rise of twelve feet. Which conclusions follow from how the original clock was designed and what went wrong with it?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "2cb5bbaba270ffba",
+      "options": [
+        "La verrine fleurit pendant la saison des brumes, de juin à septembre",
+        "Les lagunes de Port-Hélice deviennent trop peu salées pour que la verrine y survive après 1743",
+        "Les tiges de verrine noircissent dès que la salinité descend sous quarante-deux grammes par litre",
+        "Les verriers de Port-Hélice et de Calbe perdent leurs récoltes après le changement de 1743"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "La verrine fleurit en hiver, de décembre à février, et non pendant la saison des brumes de juin à septembre.",
+        "Le passage indique que la salinité des lagunes de Port-Hélice tombe à 31 g/L après 1743, alors que la verrine ne survit qu'au-dessus de 38 g/L.",
+        "Les tiges noircissent quand la salinité descend sous 38 g/L, et non sous 42 g/L.",
+        "Le passage affirme explicitement que les verriers de Port-Hélice et de Calbe perdent leurs récoltes après le changement de 1743."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles conséquences de la crise de 1743 sur les lagunes du sud de l'archipel de Kerstal peut-on déduire des faits donnés sur la verrine et sur les verriers ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "c07352adcd95c6a9",
+      "options": [
+        "The pewterine float chamber needed no extra thickness, because the alloy resists brackish water so well that its softness did not matter",
+        "At Callan Ferry the clock's float would follow mainly the rain-driven lake level rather than the tide, so its readings would mislead pilots about the sea",
+        "Narrowing the pipe to half its width would remove the lag behind the true tide, since the float would then track the real level without any delay",
+        "At Brelwick a rise of twelve feet would turn the slow wheel through three quarters of a circle, since four feet turns it through one quarter"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says pewterine is soft and the float chamber had to be made twice as thick, so the claim that no extra thickness was needed is contradicted.",
+        "Because Callan Ferry's water level changes with rain far more than with the tide, the float would track the rain-driven lake level and thus give pilots misleading information about the sea.",
+        "The passage says a pipe half as wide gave a steadier reading at the cost of a delay of about six minutes, so narrowing the pipe would not remove the lag.",
+        "Since four feet of rise turns the slow wheel through one quarter of a circle, a twelve-foot rise would turn it through three quarters of a circle."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow from how the Halvren tide clock's float, pipe and gears work, and from the conditions at Brelwick and Callan Ferry?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "d146b22925dd64ac",
+      "options": [
+        "A rise of eight feet would turn the main hand through a full circle, and the original quarter-inch pipe would lag the true tide by about six minutes.",
+        "The Callan Ferry clock struggled because its harbour lies on a short canal, so the tide barely reached its float at all.",
+        "A rise of eight feet would turn the main hand through half a circle, and the narrower pipe later adopted would lag the true tide by about six minutes.",
+        "The Callan Ferry clock struggled because its harbour's water level follows rainfall more than the tide, so its float mostly tracked rain rather than tides."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "An 8-foot rise would turn the main hand half a circle, not a full circle, and the six-minute lag is attributed to the later narrower pipe, not the original quarter-inch pipe.",
+        "The passages never mention the Callan Ferry clock or a short canal, so this claim is unsupported.",
+        "The gear ratio means a 4-foot rise turns the main hand a quarter circle, so an 8-foot rise turns it half a circle, and the later narrower pipe is explicitly said to lag the true tide by about six minutes.",
+        "The passages contain no information about the Callan Ferry clock or rainfall affecting its float, so this conclusion is unsupported."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which two conclusions follow when the gear ratio and float design of the Halvren tide clock are combined with its later history?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "830bc2e6821c1057",
+      "options": [
+        "Le seuil de survie de la verrine est de quarante-deux grammes par litre, valeur que dépassaient les lagunes du sud au XVIIIe siècle.",
+        "Aujourd'hui, les quatre fours encore en activité se trouvent tous à Port-Hélice, où le verre de brume sert à fabriquer des lanternes.",
+        "Avant le milieu du XVIIIe siècle, les lagunes des îles du sud avaient une salinité supérieure au seuil de survie de la verrine.",
+        "Aujourd'hui, les quatre fours encore en activité se trouvent tous à Ilvèse, où le verre de brume sert d'objet d'art."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le seuil de survie de la verrine est de trente-huit grammes par litre, et non de quarante-deux.",
+        "Les quatre fours encore en activité se trouvent tous à Ilvèse, et le verre de brume y sert d'objet d'art, non de lanternes à Port-Hélice.",
+        "Le texte indique que jusqu'au milieu du XVIIIe siècle, la salinité des lagunes du sud dépassait régulièrement quarante-deux grammes par litre, donc supérieure au seuil de survie de trente-huit grammes par litre.",
+        "Le texte affirme qu'aujourd'hui seuls quatre fours fonctionnent encore, tous à Ilvèse, et que le verre de brume y est vendu comme objet d'art."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans l'archipel de Kerstal, quelles affirmations sont exactes au sujet du seuil de salinité de la verrine, des lagunes des îles du sud et des fours à verre de brume aujourd'hui ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "b00144c70b8583a4",
+      "options": [
+        "Les quatre fours encore en activité aujourd'hui se trouvent à Calbe, où le verre de brume est fabriqué avec le sable local.",
+        "Une lagune où la salinité descend à 35 grammes par litre ne peut plus abriter la verrine, qui y meurt en une saison.",
+        "Après la digue de 1888, les lagunes de Mirande sont devenues plus salées, ce qui a favorisé une récolte plus abondante de verrine.",
+        "Avant le milieu du XVIIIe siècle, la verrine pouvait prospérer dans les lagunes de Calbe, où l'eau dépassait 42 grammes par litre."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que les quatre fours encore en activité se trouvent tous à Ilvèse, non à Calbe.",
+        "La verrine ne survit qu'au-dessus de 38 g/L et meurt en une saison en dessous de ce seuil, donc 35 g/L lui est fatal.",
+        "La digue de 1888 a au contraire inondé les lagunes de l'ouest de Mirande d'eau peu salée et a fait chuter la production.",
+        "Avant le milieu du XVIIIe siècle, les lagunes de Calbe dépassaient régulièrement 42 g/L, bien au-dessus du seuil de survie de la verrine."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Quelles conclusions peut-on raisonnablement tirer au sujet de la verrine et de ses lagunes à Kerstal ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "f65fd7578b0deb9a",
+      "options": [
+        "Pilots could tell from the two hands whether the tide was rising, but a rain-fed harbour like Callan Ferry would mislead.",
+        "Each full turn of the main hand would mark four feet of rising tide, since the slow wheel has four times the teeth.",
+        "On stormy days the Brelwick clock was judged more exact than the printed tide tables, which were easier to carry.",
+        "Pewterine being harder than copper would have allowed a thinner float chamber, making the clock lighter overall."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The two hands show whether the tide is rising or has turned, but at Callan Ferry the water level is driven by rain rather than tide, so the clock would mislead there.",
+        "A four-foot rise turns the slow wheel only a quarter circle, so a full turn of the main hand corresponds to sixteen feet, not four.",
+        "The passage states the printed tables were less exact than the clock on stormy days but could be carried on board, which the clock could not.",
+        "Pewterine is described as soft, not harder than copper, and it required a thicker, heavier float chamber."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which conclusions about the Halvren tide clock follow from combining how its hands work with its later history?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        0,
+        3
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "cb7340bfaa6ede89",
+      "options": [
+        "Le comte de Crillon propose de s'en remettre à la parole du roi",
+        "Necker quitte Versailles en annonçant publiquement son départ à l'assemblée",
+        "Mirabeau propose de transférer l'assemblée à Compiègne",
+        "Camille Desmoulins monte sur une table au Palais-Royal et appelle aux armes"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le texte indique que le comte de Crillon proposa de s'en fier à la parole d'un roi honnête homme.",
+        "Necker part secrètement, sans avertir personne, et non en annonçant publiquement son départ à l'assemblée.",
+        "C'est le roi qui propose d'aller à Compiègne et de transférer l'assemblée à Soissons ou à Noyon, non Mirabeau.",
+        "Le texte dit que Camille Desmoulins monte sur une table au Palais-Royal, montre des pistolets et crie aux armes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet à Versailles et à Paris, lesquelles sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        1,
+        2
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "caf124b9bc08ba62",
+      "options": [
+        "Le Rituel funéraire de Pamonth et le Cours de Droit égyptien",
+        "Les Contes populaires de l'Égypte ancienne et les Lectures historiques",
+        "Le Guide du visiteur au Musée de Boulaq et le Catalogue du Musée égyptien de Marseille",
+        "Les Moines égyptiens et les Actes des Martyrs de l'Église copte"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le Rituel funéraire de Pamonth et le Cours de Droit égyptien sont attribués à Revillout dans le passage.",
+        "Les Lectures historiques sont attribuées à Maspero dans le passage, et Les Contes populaires de l'Égypte ancienne sont une œuvre bien connue de Maspero.",
+        "Le passage indique que Maspero a conçu le Guide du visiteur au Musée de Boulaq et le Catalogue du Musée égyptien de Marseille.",
+        "Les Moines égyptiens est attribué à Amélineau dans le passage, non à Maspero."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi ces couples d'ouvrages égyptologiques de la fin du XIXe siècle, lesquels ont été rédigés par Maspero ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "f3b642897918ccee",
+      "options": [
+        "La protestation de la minorité du clergé obtint la reconnaissance d'un ordre distinct dans l'assemblée.",
+        "Bailly abandonna la présidence aux grands du royaume et de l'église après le ralliement de la noblesse.",
+        "Le ralliement de la noblesse fut arraché sous la pression du désordre et de la menace de troupes.",
+        "Le vote par tête apparut inévitable, ce qui rendait toute réclamation inutile aux députés."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "La protestation de la minorité du clergé fut contestée par l'archevêque de Vienne et par Mirabeau, et n'obtint pas la reconnaissance d'un ordre distinct dans l'assemblée.",
+        "Le texte montre au contraire que Bailly, simple citoyen, présida tous les grands du royaume et de l'église, sans abandonner la présidence.",
+        "Le passage rapporte que le consentement de la noblesse fut arraché au milieu du désordre et que l'on invoquait l'approche des troupes pour obtenir sa réunion.",
+        "Le passage affirme explicitement qu'après la réunion le vote par tête devenait inévitable et que toute réclamation était inutile et impolitique."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Après le ralliement de la majorité de la noblesse à l'assemblée générale le 27 juin 1789, quelles conclusions peut-on raisonnablement tirer de la manière dont ce ralliement fut obtenu et de la situation qui en résulta ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        1
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "ac6668a2c83c82b0",
+      "options": [
+        "He was about seventeen when an 1560 solar eclipse first drew his keen interest.",
+        "He was about twenty-four when he posted astrological verses at Rostock, after his uncle died.",
+        "He was about fourteen when an 1560 solar eclipse first drew his keen interest.",
+        "He was about twenty when he posted astrological verses at Rostock, after his uncle died."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Born in 1546, Tycho was about fourteen, not seventeen, at the 1560 solar eclipse.",
+        "The Rostock verses were posted around 1566, when Tycho was about twenty, not twenty-four.",
+        "The 1560 eclipse occurred when Tycho, born in 1546, was about fourteen, matching the passage's description of him as a boy taking great interest.",
+        "The Rostock verses were posted in connection with the 1566 lunar eclipse, when Tycho, born in 1546, was about twenty, and the passage places this after his uncle's death."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Tycho Brahe was born in 1546. Which statements about his age during key events of his youth are correct?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": null,
+      "correct_indices": [
+        0
+      ],
+      "defensible": null,
+      "document_id": "thiers-revolution",
+      "error": "TimeoutError",
+      "key": "1d45e319dea46433",
+      "options": [
+        "Les députés qui se croyaient liés par leurs cahiers étaient tenus pour absents de l'assemblée.",
+        "Les députés ont été contraints de suivre leurs cahiers sous peine d'exclusion de l'assemblée.",
+        "Le vote par tête a été écarté afin de préserver le vote séparé par ordres.",
+        "La question des mandats impératifs devait être tranchée avant tout examen du fond des réformes."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles conséquences l'assemblée de 1789 a-t-elle tirées de sa décision sur les mandats impératifs, c'est-à-dire sur les cahiers qui liaient les députés à leurs électeurs ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "943c08f232a49aa6",
+      "options": [
+        "La foule a pris de force canons et fusils à l'Hôtel des Invalides, malgré le refus du commandant.",
+        "Le commandant des Invalides a remis aussitôt les armes sans attendre d'ordres de Versailles.",
+        "Le gouverneur de la Bastille avait fait sortir la plupart de ses meubles, ne gardant que l'indispensable.",
+        "La garnison de la Bastille comptait plusieurs centaines d'hommes, dont une majorité de soldats suisses."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage rapporte que le peuple, malgré le refus du commandant, s'est précipité dans l'Hôtel des Invalides et en a enlevé canons et fusils.",
+        "Le commandant des Invalides n'a pas remis les armes aussitôt : il a fait défendre l'entrée en disant qu'il devait demander des ordres à Versailles.",
+        "Le passage indique que le gouverneur de la Bastille avait déménagé, ne laissant que quelques meubles indispensables.",
+        "La garnison de la Bastille comptait seulement trente-deux Suisses et quatre-vingt-deux invalides, soit un total d'environ 114 hommes, avec une majorité d'invalides et non de Suisses."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes, lesquelles décrivent correctement ce qui précède l'attaque de la Bastille le 14 juillet ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "0f11c3cb612019e9",
+      "options": [
+        "Pythagoras had already proved with observations that the sun is the centre of the system",
+        "A rotating earth would make the stars appear to stand perfectly still at all times",
+        "Observers on a uniformly turning earth would mistake their own motion for motion of the stars",
+        "A rotating celestial sphere would force the stars to move with almost inconceivable speed"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says Pythagoras may have stated that the sun is the centre but did not prove it with observations or provide any rational demonstration.",
+        "A rotating earth would make the stars appear to move across the sky, not stand perfectly still at all times.",
+        "The passage explicitly says Copernicus argued that observers on a uniformly rotating earth, oblivious to their own motion, would wrongly attribute to the stars the displacement caused by the earth's rotation.",
+        "The passage states that the celestial sphere's rotation would require many stars to travel with almost inconceivable velocity, a difficulty Copernicus weighed against the geocentric view."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Copernicus concluded that the daily motion of the heavens is caused by the earth turning rather than by the whole celestial sphere turning. Which reasons did he give for this view?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "f321ea9e7d4f75d4",
+      "options": [
+        "His observations of planetary positions began only after the Rostock episode of 1566 exposed the weakness of his astrology and turned him toward measurement",
+        "The Rostock verses were ridiculed because the Sultan had died after the lunar eclipse, so the eclipse seemed to have predicted nothing at all",
+        "The Rostock prophecy failed because the Sultan had died before the lunar eclipse, so the eclipse could not have been the sign announced in his verses",
+        "His interest in astronomy grew from wanting to understand how an eclipse could be predicted, and he later pursued planetary positions through long series of measurements"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says Tycho began planetary observations before he was seventeen, well before the 1566 Rostock episode.",
+        "The passage states the Sultan died before the eclipse, not after, so this option contradicts the source.",
+        "The passage says the Sultan's death had occurred before the eclipse, which made Tycho's prognostication appear false and caused laughter.",
+        "The passage says his interest was excited by the predictability of the eclipse and that he later saw the need for a protracted series of measurements of planetary positions."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions about Tycho Brahe's early path into astronomy follow from the accounts of his youthful eclipse interest, his Rostock prognostication and his first measurements?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "8a7de436d86e6c32",
+      "options": [
+        "Le Guide du visiteur a été imprimé par l'Institut français d'archéologie.",
+        "Le gouvernement égyptien a financé en 1900 l'édition du Catalogue général.",
+        "Le Guide du visiteur a connu cinq éditions en français entre 1902 et 1915.",
+        "Le Catalogue général a été lancé par une commission présidée par un Français."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage affirme explicitement que le Guide du visiteur a été imprimé par l'Institut français d'archéologie.",
+        "Le passage indique qu'en 1900 Maspero obtint du gouvernement égyptien les fonds nécessaires pour bien éditer le Catalogue général.",
+        "Le passage précise que le Guide a eu quatre éditions françaises entre 1902 et 1915, et non cinq.",
+        "Le passage indique que la commission était présidée par un Allemand, Ludwig Borchardt, et non par un Français."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur la publication des ouvrages du Musée du Caire au début du XXe siècle, lesquelles sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "af0814e1adb3e405",
+      "options": [
+        "Mirabeau propose de transférer l'assemblée à Compiègne",
+        "Le roi propose de transférer l'assemblée à Soissons ou à Noyon",
+        "Le comte de Crillon propose de rejeter la parole du roi",
+        "Camille Desmoulins monte sur une table et montre des pistolets en criant « aux armes »"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage p-0066 dit que c'est le roi qui se rendrait à Compiègne, et aucune source n'attribue cette proposition à Mirabeau.",
+        "Le passage p-0066 rapporte que le roi proposa de transférer l'assemblée à Soissons ou à Noyon.",
+        "Le passage p-0066 indique que Crillon proposa de s'en fier à la parole du roi, non de la rejeter.",
+        "Le passage p-0068 décrit Camille Desmoulins montant sur une table, montrant des pistolets et criant « aux armes »."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pendant la journée de juillet 1789 à Paris et à Versailles, quelles actions ou propositions sont attribuées respectivement à Camille Desmoulins ou au roi ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "ead6d942ab00566a",
+      "options": [
+        "La procession solennelle à Notre-Dame a eu lieu le 5 mai 1789.",
+        "L'ouverture des états-généraux a eu lieu le 5 mai 1789.",
+        "La procession solennelle à Notre-Dame a eu lieu le 4 mai 1789.",
+        "Le tiers-état a siégé sur un trône élevé, aux côtés de la reine."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The procession to Notre-Dame occurred on 4 May, not 5 May, so this claim is contradicted by the text.",
+        "The passage explicitly states that the opening of the Estates-General took place on 5 May 1789.",
+        "The passage states that on 4 May, the eve of the opening, a solemn procession took place to Notre-Dame.",
+        "The passage states the king sat on an elevated throne with the queen beside him, while the third estate sat in the back of the hall on lower seats, so this claim is false."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles affirmations sur les journées d'ouverture des états-généraux de 1789 sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "c56e59c0ceb188ae",
+      "options": [
+        "He measured star positions mainly with a telescope borrowed from his tutor",
+        "He used a cross-staff to observe stars secretly, at times when his tutor was asleep",
+        "He gave up observing at Leipzig to concentrate on law and rhetoric",
+        "He judged that repeated measurements of celestial positions were the only sound way to investigate planetary motion"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that there were no telescopes in those days and that Tycho used mechanical instruments like the cross-staff, not a telescope borrowed from his tutor.",
+        "The passage states that Tycho used a cross-staff and observed when his tutor Vedel was asleep, so this accurately describes how he carried out his observations.",
+        "The passages show Tycho continued observing at Leipzig despite his tutor's opposition, not that he gave up observing to concentrate on law and rhetoric.",
+        "The passage explicitly says Tycho saw that the only true method of investigating heavenly movements was a protracted series of measurements of their places."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "During his student years, how did Tycho Brahe's observing practice reflect his view of how astronomy should be studied, and how did he carry it out?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "adb7c07d6e4c1d04",
+      "options": [
+        "His compass method read the angle in degrees directly from a divided circle, whereas his cross-staff needed a prepared table to convert a scale reading into an angular distance.",
+        "He trusted his cross-staff readings without any correction, because a simple instrument used by a skilled observer needed no allowance for workmanship errors.",
+        "He measured the size of the known faults in his homemade instruments and corrected his results for them, a principle still used by modern astronomers.",
+        "He carried out his cross-staff measurements openly in daylight, with his tutor Vedel's approval, since Vedel supported practical astronomy."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage supports the compass reading directly from a divided circle, but it nowhere states that the cross-staff required a prepared table to convert a scale reading into an angle.",
+        "The passage explicitly says Tycho recognized the inevitable errors of workmanship, ascertained their amount, and allowed for their influence, so he did not trust his cross-staff readings without correction.",
+        "The passage states that Tycho measured the amount of workmanship errors in his instrument and corrected his results for them, a principle still used by modern astronomers.",
+        "The passage says Tycho had to evade his tutor Vedel, who interdicted such observations as a frivolous waste of time, and worked while Vedel slept, not openly with approval."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements correctly describe how Tycho Brahe handled measurement and his early observing work as a young man?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "4139f0db1c61767b",
+      "options": [
+        "Le catalogue a été commencé par une commission internationale de cinq membres présidée par un savant allemand, sur un plan peu clair.",
+        "M. Daressy a ouvert la série des volumes du catalogue dès l'année 1900.",
+        "Les Cercueils de la XXIIe dynastie ont été publiés par M. Gauthier, qui a aussi traité les cercueils du Moyen Empire.",
+        "M. Maspero a obtenu dès 1902 les fonds du gouvernement égyptien nécessaires à l'édition du catalogue."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage dit que le catalogue avait été commencé « sur un plan un peu confus, par les soins d'une commission internationale de cinq membres que présidait un Allemand, M. Ludwig Borchardt ».",
+        "Le passage indique que M. Daressy « ouvrit la série en 1900 », ce qui correspond exactement à l'affirmation.",
+        "Le passage attribue les Cercueils de la XXIIe dynastie à M. Moret et les Cercueils du Moyen Empire à M. Lacau, non à M. Gauthier.",
+        "Le passage précise que M. Maspero obtint les fonds du gouvernement égyptien en 1900, et non dès 1902."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles affirmations sur les débuts de la publication du Catalogue général des Antiquités égyptiennes du Musée du Caire sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "ea65de2d9381975d",
+      "options": [
+        "Fonder la science égyptologique en France",
+        "Fonder le service des Antiquités en Égypte",
+        "Publier la première traduction française du Livre des Morts",
+        "Compiler un Dictionnaire d'Archéologie en 1875"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage p-0001 indique que Champollion fut le fondateur de l'égyptologie en France.",
+        "Le passage p-0002 indique que Mariette fonda le service des Antiquités en Égypte.",
+        "Aucun passage n'attribue à Champollion ou à Mariette la première traduction française du Livre des Morts.",
+        "Aucun passage ne mentionne un Dictionnaire d'Archéologie compilé en 1875 par Champollion ou Mariette."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles réalisations peut-on attribuer à Champollion ou à Mariette ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "b994d50beaa58e1a",
+      "options": [
+        "Her letters to Galileo survived, but his letters to her were lost.",
+        "His letters to her survived intact in the convent.",
+        "Her notes to Galileo often came with a small gift.",
+        "Her letters were written while she lived in Padua."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage explicitly says that Sister Maria Celeste's letters to her father have been preserved, while all his letters to her have been lost.",
+        "The passage states that all of Galileo's letters to Sister Maria Celeste have been lost, so they did not survive intact in the convent.",
+        "The passage states that her loving little notes to Galileo were almost invariably accompanied by some gift.",
+        "Sister Maria Celeste lived in the convent at Arcetri and never left it, so her letters were not written while she lived in Padua."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements about the letters exchanged between Galileo and his daughter Sister Maria Celeste are correct?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "d231d6d42e844b0f",
+      "options": [
+        "He detected the precession of the equinoxes",
+        "He compiled the earliest surviving catalogue of the principal fixed stars",
+        "He worked mainly at Alexandria under the Ptolemies",
+        "He showed that the positions of the equinoxes never shift on the sky"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage explicitly credits Hipparchus with the detection of the precession of the equinoxes.",
+        "The passage states that Hipparchus compiled a catalogue of the principal fixed stars, the earliest work of its kind handed down.",
+        "The passage states that Hipparchus lived and worked at Rhodes, not mainly at Alexandria.",
+        "The passage says Hipparchus concluded that each equinox was moving relative to the stars, not that their positions never shift."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following were achievements of Hipparchus, the astronomer who lived and worked around 160 BC?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2,
+        3
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "82855ef2ccd3addf",
+      "options": [
+        "Elle a emporté des canons et une grande quantité de fusils à l'Hôtel des Invalides.",
+        "Elle a obtenu du commandant des Invalides l'autorisation de prendre les armes.",
+        "Elle a brisé à coups de hache les chaînes du pont-levis de la Bastille.",
+        "Elle a forcé la garnison de la Bastille à ouvrir la première le feu sur elle."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que le peuple se précipita dans l'Hôtel des Invalides et enleva les canons et une grande quantité de fusils.",
+        "Le passage précise que le commandant des Invalides fit défendre l'entrée et que le peuple se précipita sans autorisation, donc la foule n'obtint pas l'autorisation de prendre les armes.",
+        "Le passage rapporte que deux hommes brisèrent à coups de hache les chaînes du pont, qui retomba, ce qui correspond à l'action décrite.",
+        "Le passage montre que, après que la foule eut refusé de se retirer et brisé les chaînes du pont, une décharge de mousqueterie de la garnison arrêta les assaillants, qui firent feu ensuite, ce qui implique que la garnison ouvrit le feu en premier sous la pression de la foule."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles actions la foule parisienne a-t-elle accomplies le 14 juillet, lors de sa marche sur les lieux de stockage d'armes et lors de l'attaque de la Bastille ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "1b8670106c0bce21",
+      "options": [
+        "Mariette a fondé le service des Antiquités en Égypte.",
+        "Champollion le Jeune est le fondateur de l'égyptologie.",
+        "Chabas a travaillé surtout à Paris, dans l'école d'Emmanuel de Rougé.",
+        "Jacques de Rougé a publié la première traduction française du Livre des Morts."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique explicitement que Mariette, en Égypte, « avait fondé le service des Antiquités ».",
+        "Le passage affirme que Champollion le Jeune « fut le fondateur » de l'égyptologie.",
+        "Le passage précise que Chabas travaillait en province, à Chalon-sur-Saône, et non à Paris dans l'école d'Emmanuel de Rougé.",
+        "Le passage attribue la première traduction française du Livre des Morts à Pierret, non à Jacques de Rougé."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur des égyptologues français du XIXe siècle, lesquelles sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        3
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "a4ca4d6a7af47594",
+      "options": [
+        "Grébaut dirigeait le Service lors du transfert du Musée à Gizéh (1890-1891), puis de Morgan lui succéda",
+        "Lefébure dirigeait le Service lors du transfert du Musée à Gizéh (1890-1891), avant Grébaut",
+        "De Morgan céda la direction à Lefébure en 1897, avant le retour de Maspero en 1899",
+        "Loret succéda à de Morgan en juillet 1897, avant le retour de Maspero le 1er novembre 1899"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage précise que Grébaut dirigeait le Service lors du transfert du Musée à Gizéh en 1890-1891 et que de Morgan lui succéda.",
+        "Le passage attribue la direction du Service lors du transfert à Grébaut, non à Lefébure, et Lefébure n'était pas directeur du Service avant Grébaut.",
+        "Le passage indique que c'est Loret, et non Lefébure, qui succéda à de Morgan en 1897.",
+        "Le passage indique que Victor Loret remplaça de Morgan en juillet 1897 et que Maspero revint le 1er novembre 1899."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle affirmation sur la succession des directeurs du Service des antiquités égyptiennes à la fin du XIXe siècle est exacte ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "67043af1434cbf60",
+      "options": [
+        "He compiled the earliest surviving catalogue of principal fixed stars",
+        "He invented trigonometry as a method of calculation",
+        "He worked chiefly at Alexandria under the Ptolemies",
+        "He was the first to recognize Mercury as a planet"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that Hipparchus compiled a catalogue of the principal fixed stars, the earliest work of its kind handed down.",
+        "The passage explicitly says Hipparchus devised trigonometry as the indispensable method of calculation for his astronomical work.",
+        "The passage says Hipparchus lived and worked at Rhodes, not chiefly at Alexandria under the Ptolemies.",
+        "The passage credits early astronomers generally, not Hipparchus, with recognizing Mercury as a planet."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which two achievements are credited to the astronomer Hipparchus in the early history of astronomy?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        1,
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "0a1851d4fd5ac820",
+      "options": [
+        "Le tiers-état siégeait sur un trône élevé auprès du roi.",
+        "L'ouverture des états-généraux a eu lieu le 5 mai 1789.",
+        "La procession solennelle à Notre-Dame a eu lieu le 4 mai.",
+        "Le tiers-état portait des chapeaux à plumes et des habits de pourpre."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que le roi était sur un trône élevé et que le tiers-état siégeait dans le fond de la salle sur des sièges inférieurs, non sur un trône auprès du roi.",
+        "Le passage affirme explicitement que l'ouverture des états-généraux eut lieu le 5 mai 1789.",
+        "Le passage déclare que le 4 mai, veille de l'ouverture, une procession solennelle eut lieu et que les trois ordres se rendirent à l'église de Notre-Dame.",
+        "Le passage précise que les députés du tiers étaient vêtus de simples manteaux noirs, tandis que les chapeaux à plumes et habits de pourpre étaient portés par les deux premiers ordres."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les débuts des états-généraux de 1789, lesquelles sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "7eb90466e118251d",
+      "options": [
+        "Copernicus credited Pythagoras with a rational proof that the sun is the centre of the system.",
+        "Copernicus concluded that the earth turns on its axis, since spinning the whole heavens seemed harder to accept.",
+        "Copernicus argued that the stars must travel at enormous speed only if the earth itself were rotating.",
+        "Observers on a smoothly moving ship see the shore appear to glide past, which parallels how the earth's own turning could make the stars seem to move."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says Pythagoras did not provide any rational demonstration, and credits Copernicus, not Pythagoras, with the reasoning.",
+        "The passage states that Copernicus concluded the earth turns on its axis because the difficulties of the celestial sphere revolving seemed vastly greater.",
+        "The passage says enormous stellar speeds were a difficulty of the heavens revolving, not of the earth rotating.",
+        "The passage explicitly says Copernicus used the analogy of observers on a moving vessel seeing the shore appear to move past to explain how the earth's rotation could make the stars seem to move."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which statements describe how Copernicus argued that the daily apparent motion of the heavens might come from the earth's own rotation rather than from the heavens turning?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": null,
+      "correct_indices": [
+        2
+      ],
+      "defensible": null,
+      "document_id": "thiers-revolution",
+      "error": "TimeoutError",
+      "key": "8c93c5c816de2927",
+      "options": [
+        "Le clergé, après avoir proposé une médiation, suspendit la vérification qu'il avait commencée dans sa propre chambre",
+        "Le tiers-état réclamait une vérification séparée par ordre afin de se distinguer nettement de la noblesse",
+        "Le tiers-état refusait de se constituer en ordre séparé et se déclarait assemblée de citoyens attendant leurs collègues",
+        "La noblesse acceptait dès le début de nommer des commissaires conciliateurs pour apaiser le différend"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lors du conflit initial sur la vérification des pouvoirs aux états-généraux, quelles affirmations décrivent correctement les positions du tiers-état et du clergé ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "ad80212bdd67cbe2",
+      "options": [
+        "Lectures historiques de Maspero (1888)",
+        "Stèles de la XIIe Dynastie du Musée du Louvre de Gayet",
+        "Les Moines égyptiens d'Amélineau (1889)",
+        "Essai sur le Gnosticisme égyptien d'Amélineau"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage p-0031 désigne explicitement les Lectures historiques de Maspero (1888) comme un ouvrage de vulgarisation destiné au grand public.",
+        "Le passage p-0029 range explicitement les Stèles de la XIIe Dynastie du Musée du Louvre de Gayet parmi les thèses de doctorat, donc ce n'est pas un ouvrage de vulgarisation.",
+        "Le passage p-0031 cite Les Moines égyptiens d'Amélineau (1889) parmi les ouvrages de vulgarisation qui ont répandu le goût des choses du Nil dans le grand public.",
+        "Le passage p-0029 cite l'Essai sur le Gnosticisme égyptien d'Amélineau comme une thèse, donc il relève de la recherche savante et non de la vulgarisation."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi ces ouvrages de l'égyptologie française de la fin du XIXe siècle, lesquels relevaient de la vulgarisation destinée au grand public plutôt que de la recherche savante présentée comme thèse ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "9aa931c3932cd2f5",
+      "options": [
+        "Le cardinal de Larochefoucauld proteste au nom de la minorité, tout en gardant le droit de former un ordre.",
+        "Le duc de Luxembourg répond à Bailly que la famille est complète, le 27 juin.",
+        "Le titre d'« assemblée nationale », proposé par le député Legrand, est retenu après une longue discussion.",
+        "Le titre de « représentans du peuple français », proposé par Mounier, est finalement retenu après une longue discussion."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage rapporte que le cardinal de Larochefoucauld protesta au nom de la minorité en conservant toujours le droit de former un ordre.",
+        "Le passage montre que c'est Bailly qui répondit « La famille est complète », et non le duc de Luxembourg.",
+        "Le passage indique que le titre d'« assemblée nationale », proposé par le député Legrand, fut adopté après une discussion assez longue.",
+        "Le passage attribue la proposition « représentans du peuple français » à Mirabeau, non à Mounier, et ce titre ne fut pas retenu."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les débuts de l'assemblée en juin 1789, lesquelles sont exactes ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "5761892db6f0a2c8",
+      "options": [
+        "Magnetic stripes on either side of the mid-ocean ridge reflect the reversing polarity of Earth's magnetic field recorded when the rock cooled, while the oldest oceanic crust is found far from ridges",
+        "Wegener's continental drift was accepted by most geologists in 1912 because identical fossils were found on distant continents",
+        "Ridge push is the force that pulls an old, dense slab into the mantle, making it the strongest driver of plate motion",
+        "Plates attached to large subducting slabs tend to move fastest, because slab pull is considered the stronger of the two gravity-driven forces"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The source describes magnetic stripes recording Earth's reversing polarity as lava cooled, and states that oceanic crust age increases with distance from ridges, with the oldest crust found far from ridges.",
+        "The source says most geologists rejected Wegener's idea in 1912 because he could not explain a force strong enough to move continents.",
+        "The source says slab pull, not ridge push, is the force that pulls an old, dense slab into the mantle, and slab pull is considered the stronger force.",
+        "The source states that slab pull is generally considered the stronger force and explains why plates attached to large subducting slabs, such as the Pacific plate, move fastest."
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r1",
+      "stem": "Which of the following statements about the evidence and mechanisms behind the movement of tectonic plates are supported by the source material?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "ef93b0c7a06c2f2e",
+      "options": [
+        "La guerre d'indépendance américaine, menée par la France entre 1778 et 1783, a alourdi la dette de l'État.",
+        "Le tiers état payait l'essentiel des impôts, tandis que la noblesse et le clergé bénéficiaient de privilèges fiscaux.",
+        "Le clergé supportait l'essentiel des impôts comme la taille et la gabelle.",
+        "Les ouvriers des villes consacraient moins d'un quart de leur salaire à l'achat de pain."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que la participation de la France à la guerre d'indépendance américaine entre 1778 et 1783 a coûté très cher et a creusé la dette de l'État.",
+        "Le passage affirme que le tiers état supportait l'essentiel des impôts comme la taille et la gabelle, tandis que le clergé et la noblesse bénéficiaient de privilèges fiscaux.",
+        "Le texte précise que c'est le tiers état, et non le clergé, qui supportait l'essentiel des impôts comme la taille et la gabelle.",
+        "Le texte indique que les ouvriers des villes consacraient plus de la moitié de leur salaire à acheter du pain, et non moins d'un quart."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r1",
+      "stem": "Parmi les facteurs de la crise qui précède la convocation des états généraux de 1789, lesquels sont exacts ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "1a49bb35c9d10903",
+      "options": [
+        "Slab pull happens when old, dense oceanic lithosphere sinks into the mantle at a subduction zone and its weight drags the rest of the plate along",
+        "Ridge push happens because fresh lithosphere at a mid-ocean ridge sits higher than older seafloor and slides away downhill under gravity",
+        "Plate motion is ultimately fueled by heat from the Earth's interior, coming from radioactive decay and leftover heat from the planet's formation",
+        "Mantle convection is currently considered the main driver, with hot rock rising and cool rock sinking to carry the plates like a conveyor belt"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that old, cold, dense oceanic lithosphere sinks at a subduction zone and its weight pulls the rest of the plate behind it, which matches slab pull.",
+        "The passage states that newly formed lithosphere at a mid-ocean ridge stands higher than older seafloor and slides downhill under its own weight, which matches ridge push.",
+        "The passage states that plate motion is ultimately powered by heat escaping from Earth's interior, from radioactive decay and leftover heat from the planet's formation.",
+        "The passage says mantle convection was the former explanation and that today most researchers think gravity acting on the plates themselves is the dominant driver."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r1",
+      "stem": "Which of the following statements about the forces that move tectonic plates are correct?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "88a63eef4d639ae8",
+      "options": [
+        "Rousseau, dans Du contrat social (1762), fonde l'idée de souveraineté du peuple, alors que la Déclaration de 1789 proclame le principe de la souveraineté de la nation.",
+        "Montesquieu, auteur de De l'esprit des lois (1748), défend la souveraineté du peuple, principe que la Déclaration de 1789 reprend tel quel.",
+        "Voltaire critique à la fois l'intolérance religieuse et l'arbitraire de l'Ancien Régime.",
+        "La séparation des pouvoirs, défendue par Rousseau dans Du contrat social, est reprise par la Déclaration de 1789."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage attribue bien à Rousseau l'idée de souveraineté du peuple dans Du contrat social (1762) et indique que la Déclaration de 1789 proclame la souveraineté de la nation.",
+        "Montesquieu est présenté comme le défenseur de la séparation des pouvoirs, et la Déclaration proclame la souveraineté de la nation, non la souveraineté du peuple reprise telle quelle.",
+        "Le passage affirme que Voltaire critique l'intolérance religieuse et l'arbitraire, ce qui correspond à la critique de l'arbitraire de l'Ancien Régime.",
+        "La séparation des pouvoirs est défendue par Montesquieu, non par Rousseau, même si la Déclaration de 1789 peut y faire référence."
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les idées des Lumières et la Déclaration des droits de l'homme et du citoyen de 1789, lesquelles sont exactes ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "f36023a962825e6a",
+      "options": [
+        "GPS measurements of plate positions revealed the force Wegener lacked, showing that North America and Europe are being pushed apart by slab pull.",
+        "Crust far from ridges is oldest, and magnetic bands mirror each other across a ridge, so new crust must form at ridges and move outward on both sides.",
+        "Ridge push, the downhill sliding of new lithosphere from a ridge, is the stronger force, so plates attached to large slabs move fastest for that reason.",
+        "Wegener's missing force could be supplied by gravity acting on plates, since a sinking slab can pull the rest of the plate behind it."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "GPS measurements show plate motion, not the force itself, and the passage does not support the claim that slab pull is pushing North America and Europe apart.",
+        "The increasing age of oceanic crust away from ridges and the symmetrical magnetic bands directly support the conclusion that new crust forms at ridges and moves outward on both sides.",
+        "The passage explicitly states that slab pull, not ridge push, is the stronger force and explains why plates attached to large subducting slabs move fastest.",
+        "The passage says gravity acting on plates is the dominant driving force and that a sinking slab pulls the rest of the plate, so this could supply the mechanism Wegener lacked."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Which conclusions can be drawn by combining the evidence for seafloor spreading with the forces that drive plate motion?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "9e74873903212bde",
+      "options": [
+        "Le coût de la participation de la France à la guerre d'indépendance américaine, qui a creusé la dette de l'État",
+        "La hausse du prix du pain après les mauvaises récoltes, notamment celle de 1788",
+        "Le fait que le tiers état supporte l'essentiel des impôts alors que les deux premiers ordres bénéficient de privilèges fiscaux",
+        "La Déclaration des droits de l'homme et du citoyen, adoptée en août 1789, qui aurait provoqué la convocation des états généraux"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage affirme que la participation de la France à la guerre d'indépendance américaine a coûté très cher et a creusé la dette de l'État, contribuant à la grave crise financière.",
+        "Le passage mentionne que les mauvaises récoltes, notamment celle de 1788, ont fait monter le prix du pain, aggravant la crise sociale.",
+        "Le passage indique que le tiers état supporte l'essentiel des impôts tandis que les deux premiers ordres ont des privilèges fiscaux, une inégalité qui nourrit un profond ressentiment.",
+        "La Déclaration des droits de l'homme et du citoyen a été adoptée en août 1789, après la convocation des états généraux, et ne peut donc pas l'avoir provoquée."
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r3",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui conduit Louis XVI à convoquer les états généraux en 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "1c9ba9a8cb4bc0ab",
+      "options": [
+        "Wegener's hypothesis was rejected because he could not explain what force could move continents through solid rock, while today most researchers credit gravity acting on the plates themselves, via slab pull and ridge push, as the dominant driver.",
+        "Symmetrical magnetic bands flanking a ridge and the increase of oceanic crust age with distance from the ridge both serve as evidence for seafloor spreading.",
+        "Mantle convection currents are now considered the dominant force dragging plates along like a conveyor belt.",
+        "Wegener's continental drift was widely accepted because he provided a convincing explanation of the force that moved continents through the solid rock of the ocean floor."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "This directly matches the passage: Wegener was rejected for lacking a driving force, while today slab pull and ridge push, driven by gravity on the plates, are considered dominant.",
+        "The passages describe symmetrical magnetic bands on either side of ridges and increasing oceanic crust age with distance from ridges as supporting evidence for seafloor spreading.",
+        "The passage states that mantle convection was the older view and that today most researchers credit gravity acting on the plates themselves, not convection currents, as the dominant force.",
+        "The passage says Wegener's hypothesis was rejected because he could not explain the force moving continents through solid rock, not that it was widely accepted."
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r2",
+      "stem": "Which statements correctly connect the historical rejection of continental drift with today's explanation of plate motion and the evidence for seafloor spreading?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "f0240db51cb36677",
+      "options": [
+        "Le Contrat social de Rousseau, publié après la fin de la guerre d'indépendance américaine en 1783, a été le point de départ des réformes fiscales.",
+        "La résistance des privilégiés aux réformes fiscales empêche de combler la dette, et l'impôt continue de peser surtout sur le tiers état.",
+        "La hausse du prix du pain en 1788 provient surtout d'une réforme fiscale imposée par Necker aux privilégiés.",
+        "La participation à la guerre d'indépendance américaine, en creusant la dette, rend les réformes fiscales plus urgentes pour le pouvoir royal."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le Contrat social de Rousseau est daté de 1762 dans le texte, bien avant 1783, et il n'est pas présenté comme le point de départ des réformes fiscales.",
+        "Le texte affirme que les réformes fiscales se heurtent à la résistance des privilégiés et que le tiers état supporte l'essentiel des impôts, ce qui correspond à l'énoncé.",
+        "Le texte attribue la hausse du prix du pain en 1788 aux mauvaises récoltes, et non à une réforme fiscale de Necker contre les privilégiés.",
+        "Le texte indique que la guerre d'indépendance américaine a creusé la dette et que les ministres ont alors tenté de réformer la fiscalité, ce qui rend les réformes plus urgentes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Que peut-on conclure de la situation financière et fiscale de la monarchie française à la veille de 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "ab30bfe4a7677e09",
+      "options": [
+        "La hausse du prix du pain, après les mauvaises récoltes de 1788, a nourri la colère des femmes parisiennes qui marchèrent sur Versailles en octobre 1789.",
+        "Le vote par ordre, défendu par le tiers état, aurait donné à celui-ci davantage de poids face aux deux autres ordres réunis aux états généraux.",
+        "Le serment du Jeu de paume, prêté le 20 juin 1789, a précédé l'abolition des privilèges décidée dans la nuit du 4 août suivant.",
+        "Rousseau, auteur de Du contrat social, défendait la séparation des pouvoirs, idée reprise ensuite par les états généraux de 1789."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage relie la hausse du prix du pain due aux mauvaises récoltes de 1788 à la marche des femmes sur Versailles en octobre 1789 pour réclamer du pain.",
+        "Le passage indique que c'est le vote par tête que réclame le tiers état, tandis que le vote par ordre est défendu par les privilégiés.",
+        "Le serment du Jeu de paume est daté du 20 juin 1789 et l'abolition des privilèges de la nuit du 4 août 1789, donc le premier précède bien la seconde.",
+        "Le passage attribue la défense de la séparation des pouvoirs à Montesquieu, tandis que Rousseau y est associé à la souveraineté du peuple."
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les événements de 1788-1789 entre eux ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "ff6d238114e66daa",
+      "options": [
+        "Crust of equal age should lie at equal distances from the ridge on either side, because the crust moves outward from the ridge on both sides.",
+        "The oldest seafloor should be found right at the ridge, because crust formed there stays on the seafloor indefinitely.",
+        "Seafloor cannot be a long-term record of Earth's earliest history, since its oldest parts are about 180 million years old while continental rocks are billions of years old.",
+        "Seafloor spreading destroys crust at the ridges and creates it at subduction zones, which is why the magnetic stripes on the two flanks differ."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Symmetrical magnetic bands on both flanks and the statement that new crust moves away on both sides imply that crust of equal age lies at equal distances from the ridge.",
+        "The passages say new crust forms at ridges and moves away, while old oceanic lithosphere sinks at subduction zones, so the oldest seafloor is far from the ridge and does not stay there indefinitely.",
+        "The passages state that oceanic crust gets older with distance from ridges, the oldest is about 180 million years old, and old oceanic lithosphere sinks at subduction zones, so the seafloor cannot preserve Earth's earliest history.",
+        "Seafloor spreading creates crust at ridges and destroys it at subduction zones, and the magnetic stripes are symmetrical on the two flanks, not different."
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r3",
+      "stem": "Researchers mapping the seafloor on both flanks of a mid-ocean ridge find symmetrical bands of normal and reversed magnetism, and they know that old oceanic lithosphere sinks into the mantle at subduction zones. Which conclusions follow from these facts?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "a8acb9c385f4aaf0",
+      "options": [
+        "Symmetrical bands of normal and reversed magnetism on either side of a ridge indicate that new crust formed at the ridge and then moved away on both sides.",
+        "Because the oldest oceanic crust, about 180 million years old, lies close to the ridges, the magnetic stripes must have formed as plates slid downhill under their own weight.",
+        "Magnetic stripes record reversals of Earth's field locked into cooling lava, and combined with crust dating they show that seafloor becomes older the farther it lies from the ridge.",
+        "The magnetic stripes show that the ridge is where the Earth's magnetic field stopped reversing, so the crust there is the oldest on the planet."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages explicitly describe symmetrical bands of normal and reversed magnetism on either side of a ridge as evidence that new crust formed at the ridge and moved away on both sides.",
+        "The passages state the oldest oceanic crust is found far from any ridge, not close to ridges, and magnetic stripes form by cooling lava locking in the field, not by plates sliding downhill.",
+        "The passages say magnetic stripes record reversals locked into cooling lava and that oceanic crust age increases with distance from the ridges, so this statement is supported.",
+        "The passages state the field reverses over time and that crust is youngest at the ridge, not that the field stopped reversing or that ridge crust is oldest."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly explain how magnetic stripes and crust ages support the idea that new seafloor forms at mid-ocean ridges and moves outward?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "b34eecfd0c5dd145",
+      "options": [
+        "Les privilèges fiscaux des deux premiers ordres et le poids des impôts sur le tiers état, associés à la dette et aux idées des Lumières, préparent la contestation qui conduit le tiers état à réclamer un vote par tête.",
+        "La guerre d'indépendance américaine et les mauvaises récoltes de 1788 aggravent la situation sociale et financière, tandis que les états généraux ouvrent à Versailles le 5 mai 1789 et voient le tiers état se proclamer Assemblée nationale le 17 juin.",
+        "Le serment du Jeu de paume intervient le 17 juin 1789, juste après la proclamation de l'Assemblée nationale, et les élections ont lieu le 5 mai 1789 à Versailles.",
+        "La Révolution a définitivement abolie l'esclavage en 1794, et la place des femmes a été réglée par le droit de vote obtenu par Olympe de Gouges."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage établit que les privilèges fiscaux, le poids des impôts sur le tiers état, la dette et les idées des Lumières préparent la contestation et la revendication du vote par tête.",
+        "Le passage confirme que la guerre d'indépendance américaine et les mauvaises récoltes de 1788 aggravent la crise, que les états généraux s'ouvrent le 5 mai 1789 et que le tiers état se proclame Assemblée nationale le 17 juin.",
+        "Le serment du Jeu de paume a lieu le 20 juin 1789, non le 17 juin, et les élections ont lieu au printemps, tandis que le 5 mai 1789 est la date d'ouverture des états généraux.",
+        "L'abolition de 1794 n'est pas définitive (rétablie en 1802, abolie en 1848) et Olympe de Gouges n'a pas obtenu le droit de vote pour les femmes."
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les causes de la crise et les événements de 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "d23b31624c823ae9",
+      "options": [
+        "La dette de l'État creusée par le financement de la guerre d'indépendance américaine",
+        "Des privilèges fiscaux dont bénéficient deux ordres, alors que le tiers état supporte l'essentiel des impôts",
+        "La hausse du prix du pain, après une série de mauvaises récoltes",
+        "La baisse du prix du pain, rendue possible par les récoltes de 1788"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que la participation à la guerre d'indépendance américaine a coûté très cher et a creusé la dette de l'État.",
+        "Le passage affirme que les deux premiers ordres bénéficient de privilèges fiscaux tandis que le tiers état supporte l'essentiel des impôts, ce qui nourrit un profond ressentiment.",
+        "Le passage précise qu'une série de mauvaises récoltes, surtout celle de 1788, a fait monter le prix du pain, aggravant la crise sociale.",
+        "Le passage contredit cette option en affirmant que les mauvaises récoltes de 1788 ont fait monter le prix du pain, et non qu'une baisse du prix a été rendue possible par les récoltes de 1788."
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r2",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux de 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        0,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "f9d8b57fc26dd36b",
+      "options": [
+        "New oceanic crust forms at mid-ocean ridges and spreads away, and symmetrical magnetic stripes plus increasing crustal age away from ridges both support this.",
+        "The oldest oceanic crust is found close to ridges, and crustal age decreases with distance from them.",
+        "Ridge push is the stronger plate-driving force and dominates over slab pull.",
+        "New oceanic crust at ridges spreads away and, when higher than older seafloor, provides a gravity-driven ridge-push component that is weaker than slab pull."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage supports seafloor spreading with symmetrical magnetic stripes and increasing crustal age away from ridges as evidence.",
+        "The passage says crustal age increases with distance from ridges and the oldest crust is found far from ridges, not close to them.",
+        "The passage states that slab pull is generally considered the stronger force, not ridge push.",
+        "The passage supports that new crust spreads away from ridges, ridge push is gravity-driven because new lithosphere stands higher, and slab pull is stronger."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r1",
+      "stem": "Which statements about seafloor spreading and plate-driving forces are supported?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "c7a062df0585cf66",
+      "options": [
+        "La Déclaration des droits de l'homme et du citoyen de 1789 reprend, dans son principe de souveraineté de la nation, des idées diffusées par les Lumières dans les salons et les cafés.",
+        "Les idées des Lumières ont préparé une partie de l'opinion à contester l'Ancien Régime avant la crise de 1789.",
+        "Voltaire est l'auteur de Du contrat social, publié en 1762, où il développe l'idée de souveraineté du peuple.",
+        "Les états généraux se réunissaient régulièrement tous les dix ans depuis 1614, ce qui rendait leur convocation de 1789 routinière."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que la Déclaration de 1789 est inspirée des idées des Lumières et affirme la souveraineté de la nation, idées diffusées notamment dans les salons et les cafés.",
+        "Le passage affirme que les auteurs des Lumières, lus dans les salons, cafés et loges, ont habitué une partie de l'opinion à remettre en cause l'Ancien Régime.",
+        "Le texte attribue Du contrat social, publié en 1762, à Rousseau, et non à Voltaire.",
+        "Le texte indique que les états généraux ne s'étaient plus réunis depuis 1614, ce qui rend leur convocation de 1789 exceptionnelle et non routinière."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r3",
+      "stem": "Quelles affirmations relient correctement les idées des Lumières aux événements de la fin de l'Ancien Régime et du début de la Révolution française ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "091ca6d84a999e9e",
+      "options": [
+        "Symmetrical magnetic bands flanking a ridge and crust age increasing with distance from ridges both indicate crust forms at ridges and spreads outward.",
+        "Gravity acting on the plates themselves is now seen as dominant, with slab pull stronger than ridge push.",
+        "Mantle convection currents dragging plates like a conveyor belt remain the accepted dominant cause today.",
+        "Ridge push is stronger than slab pull and explains why plates with large subducting slabs move fastest."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages state that new oceanic crust forms at mid-ocean ridges and moves away on both sides, with symmetrical magnetic bands and oceanic crust age increasing with distance from ridges.",
+        "The passage says most researchers now think gravity acting on the plates themselves is dominant, and that slab pull is generally considered stronger than ridge push.",
+        "The passage says mantle convection dragging plates like a conveyor belt was the old view, while gravity acting on the plates is now seen as the dominant cause.",
+        "The passage states the opposite: slab pull is generally considered stronger than ridge push, and it explains why plates with large subducting slabs move fastest."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r3",
+      "stem": "Which statements are consistent with the passages about how plate tectonics explains crust formation and plate motion?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        0,
+        1,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "8d9aa5413d25d5ae",
+      "options": [
+        "Slab pull is generally the stronger gravity-driven force, so plates linked to large subducting slabs tend to move fastest.",
+        "The two gravity-driven mechanisms are slab pull at subduction zones and ridge push as new lithosphere slides downhill.",
+        "Convection currents in the mantle are now considered the dominant driver of plate motion.",
+        "Plates advance at centimetre-scale rates, with the Atlantic widening about 2.5 centimetres per year while the Pacific plate moves faster."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says slab pull is generally the stronger force and explains why plates attached to large subducting slabs, such as the Pacific plate, move fastest.",
+        "The passage identifies slab pull at subduction zones and ridge push from new lithosphere sliding downhill as the two gravity-driven mechanisms.",
+        "The passage states that convection currents were once thought dominant but that today most researchers think gravity acting on the plates plays the dominant role.",
+        "The passage directly states plates move at a few centimetres per year, the Atlantic widens about 2.5 centimetres per year, and the Pacific plate moves faster at 7–10 centimetres per year."
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r2",
+      "stem": "Which statements about how Earth’s plates move are accurate?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "99aa0ac029658e82",
+      "options": [
+        "Most researchers today regard gravity acting on the plates themselves as the main driver, rather than mantle convection alone",
+        "Slab pull happens when old, dense oceanic lithosphere sinks at a subduction zone and pulls the rest of the plate along behind it",
+        "Ridge push is produced by cold, dense seafloor sinking into the mantle at mid-ocean ridges",
+        "The Atlantic Ocean widens by roughly 7 to 10 centimetres each year, faster than the Pacific plate moves"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that today most researchers think gravity acting on the plates themselves plays the dominant role, rather than mantle convection alone.",
+        "The passage states that slab pull occurs when old, cold, dense oceanic lithosphere sinks at a subduction zone and its weight pulls the rest of the plate behind it.",
+        "The passage describes ridge push as newly formed lithosphere at a mid-ocean ridge sliding downhill under its own weight, not as cold, dense seafloor sinking into the mantle.",
+        "The passage says the Atlantic widens by about 2.5 centimetres per year and that the Pacific plate moves faster, at 7 to 10 centimetres per year, so the statement reverses the facts."
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r3",
+      "stem": "Which statements about the forces that move tectonic plates are correct?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "7d68546829944677",
+      "options": [
+        "Le paiement de l'essentiel des impôts, sans bénéficier des privilèges fiscaux accordés aux deux autres ordres",
+        "La défense du vote par ordre, qui lui aurait assuré la majorité aux états généraux",
+        "La hausse du prix du pain après une série de mauvaises récoltes, alors que le pain constitue la base de l'alimentation populaire",
+        "Une dette publique réduite grâce à des réformes fiscales imposées aux privilégiés"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages state that the third estate paid most taxes while the clergy and nobility enjoyed fiscal privileges, which nourished deep resentment.",
+        "The passages show that the privileged orders defended vote by order, while the third estate demanded vote by head; vote by order would not have assured the third estate a majority.",
+        "The passages explicitly cite bad harvests, rising bread prices, and bread as the basis of popular food as a cause of hardship and resentment.",
+        "The passages state the opposite: the state debt was heavy and fiscal reforms were blocked by the privileged orders, not reduced by reforms imposed on them."
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r2",
+      "stem": "Quels facteurs, combinés, expliquent la colère du tiers état à la veille de la Révolution française ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "ccb78a30c7536ea0",
+      "options": [
+        "Ridge push at the young ridge is stronger than slab pull, so the plate is driven mainly by the height of its ridge.",
+        "Slab pull at the subduction edge, where sinking dense crust drags the rest of the plate, is likely the dominant force moving this plate.",
+        "Convection currents rising beneath the ridge are the main force moving this plate, as most researchers now believe.",
+        "Crust near the subduction edge is older than crust near the ridge, because seafloor age rises with distance from the ridge."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that slab pull is generally considered stronger than ridge push, so the claim that ridge push is stronger is not supported.",
+        "The passage identifies slab pull as generally the dominant force, especially for plates with large subducting slabs, which matches the plate described.",
+        "The passage says convection currents were the older view and that most researchers now think gravity acting on the plates themselves is dominant.",
+        "The passage says seafloor age increases with distance from ridges, so crust near the subduction edge, far from the ridge, is older than crust near the ridge."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "A tectonic plate has a young mid-ocean ridge along one edge and a long subduction zone along its opposite edge, where old, cold, dense seafloor sinks into the mantle. Which conclusions about this plate follow from current understanding of plate motion and seafloor age?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "71e043017c780a85",
+      "options": [
+        "Symmetrical magnetic bands on either side of a ridge, combined with the known reversals of Earth's magnetic field, indicate that seafloor rock records a mirror-image history on both flanks of the ridge.",
+        "Because the oldest oceanic crust lies far from any ridge, the plates must be moved mainly by mantle plumes rising beneath the continents.",
+        "Plates attached to large subducting slabs tend to move fastest, because the sinking cold lithosphere pulls the rest of the plate along.",
+        "Ridge push, the downhill sliding of newly formed lithosphere, is the stronger force, since the seafloor at ridges stands higher than older seafloor."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that magnetic stripes on either side of a ridge show symmetrical bands of normal and reversed magnetism, directly supporting the conclusion that the seafloor records a mirror-image history on both flanks.",
+        "The passage mentions that the oldest oceanic crust lies far from ridges, but it does not support the claim that mantle plumes beneath continents mainly move plates.",
+        "The passage states that slab pull is the stronger force and explains why plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+        "The passage explicitly says slab pull is generally considered the stronger force, not ridge push."
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r3",
+      "stem": "Which of the following conclusions about the evidence and forces behind plate motion can be drawn by combining the observations of magnetic bands on the seafloor with the mechanisms that drive plates today?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "a515207289483636",
+      "options": [
+        "Wegener’s Pangaea idea was later given a mechanism by seafloor spreading, and today the dominant plate-driving forces are gravity-related slab pull and ridge push.",
+        "Magnetic stripes record polarity reversals as crust moves away from ridges, while GPS and crust-age data show spreading and divergence are still active.",
+        "Wegener’s fossil evidence alone proved that mantle convection dragged continents, and ridge push is now considered stronger than slab pull.",
+        "Continental fit and identical fossils showed that continents do not move, and GPS shows North America and Europe are converging."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "This accurately links Wegener's Pangaea hypothesis to seafloor spreading as the later mechanism and identifies slab pull and ridge push as the modern gravity-related driving forces.",
+        "Although magnetic stripes, GPS, and crust-age data support seafloor spreading, this option does not connect Wegener's continental-drift idea or the modern force model.",
+        "Wegener's fossil evidence alone did not prove mantle convection, and ridge push is not considered stronger than slab pull.",
+        "Continental fit and identical fossils indicated past continental connection and movement, not that continents do not move, and GPS shows North America and Europe moving apart, not converging."
+      ],
+      "source": "2026-12-02_18eeb1f8_nojudge_r1",
+      "stem": "Which statements connect Wegener’s continental-drift idea with the seafloor evidence and the modern force model?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "e79b8a1a2019cd4a",
+      "options": [
+        "Le tiers état, qui supportait l'essentiel des impôts, a pu s'appuyer sur l'idée de souveraineté du peuple défendue par Rousseau pour se proclamer Assemblée nationale le 17 juin 1789",
+        "Montesquieu, dans De l'esprit des lois, fonde la souveraineté du peuple qui inspire directement le serment du Jeu de paume",
+        "La hausse du prix du pain après la mauvaise récolte de 1788 a nourri la mobilisation des Parisiennes qui marchent sur Versailles en octobre 1789",
+        "La Déclaration des droits de l'homme et du citoyen du 26 août 1789 a précédé l'abolition des privilèges décidée dans la nuit du 4 août"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le tiers état, qui supportait l'essentiel des impôts, a pu s'appuyer sur l'idée de souveraineté du peuple de Rousseau pour affirmer représenter la nation en se proclamant Assemblée nationale le 17 juin 1789.",
+        "Le passage attribue la souveraineté du peuple à Rousseau, non à Montesquieu, et ne dit pas qu'elle a directement inspiré le serment du Jeu de paume.",
+        "Les passages indiquent que la mauvaise récolte de 1788 a fait monter le prix du pain et que les Parisiennes sont parties des marchés pour réclamer du pain en octobre 1789, ce qui établit le lien.",
+        "Le passage indique que l'abolition des privilèges de la nuit du 4 août a précédé la Déclaration du 26 août, donc l'affirmation inverse est fausse."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles affirmations relient correctement les idées politiques, la situation fiscale et les événements survenus entre 1788 et octobre 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "09b08ff1c8382650",
+      "options": [
+        "As crust spreads away from a ridge it becomes older with distance, and matched normal/reversed magnetic bands on either side record polarity reversals.",
+        "GPS shows separating plates such as North America and Europe, while gravity-driven slab pull, stronger than ridge push, helps drive large slab-attached plates such as the Pacific.",
+        "Oceanic crust is oldest at the ridge and becomes younger farther away, while continental rocks are mostly young.",
+        "Mantle convection remains the accepted dominant driver, and Wegener explained how continents could move through solid seafloor."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages directly support that oceanic crust ages with distance from ridges and that symmetrical normal/reversed magnetic bands record polarity reversals.",
+        "The passages state GPS shows North America and Europe moving apart, and that slab pull is stronger than ridge push and drives plates with large subducting slabs such as the Pacific.",
+        "The passages state oceanic crust becomes older with distance from the ridge and that continental rocks are billions of years old, the opposite of this option.",
+        "The passages state that mantle convection was the older view and that gravity-driven forces are now considered dominant, and Wegener is not credited with explaining movement through solid seafloor."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r2",
+      "stem": "Which statements correctly link seafloor-spreading evidence with the forces and observations used to support plate tectonics today?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "06b180809680245f",
+      "options": [
+        "La participation à la guerre d'indépendance américaine a creusé la dette de l'État.",
+        "Les privilégiés supportaient l'essentiel de la taille et de la gabelle, ce qui pesait sur le tiers état.",
+        "Le tiers état, qui paie l'essentiel des impôts, a été davantage frappé par la hausse du prix du pain après 1788.",
+        "La Déclaration des droits de l'homme et du citoyen a été adoptée avant la convocation des états généraux."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage affirme explicitement que la participation à la guerre d'indépendance américaine a coûté très cher et a creusé la dette de l'État.",
+        "Le texte indique au contraire que le tiers état supportait l'essentiel de la taille et de la gabelle, tandis que les privilégiés bénéficiaient d'exemptions fiscales.",
+        "Le texte montre que le tiers état supportait l'essentiel des impôts et que la mauvaise récolte de 1788 fit monter le prix du pain, frappant durement les milieux populaires.",
+        "La Déclaration des droits de l'homme et du citoyen a été adoptée le 26 août 1789, après la convocation et l'ouverture des états généraux en mai 1789."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les difficultés de la France à la veille de 1789, lesquelles sont correctes ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": null,
+      "correct_indices": [
+        0
+      ],
+      "defensible": null,
+      "document_id": "revolution-francaise",
+      "error": "TimeoutError",
+      "key": "915c8403d057a525",
+      "options": [
+        "La dette creusée par la guerre d'Amérique, les mauvaises récoltes et la hausse du pain, ainsi que la diffusion des Lumières dans les salons, cafés et loges, tendent à préparer la contestation de l'Ancien Régime.",
+        "Le tiers état, plus de neuf Français sur dix, supporte l'essentiel des impôts et réclame un vote par tête parce qu'il compterait autant de députés que les deux autres ordres réunis.",
+        "Les Parisiennes marchent sur Versailles pour obtenir la République et faire abolir la monarchie.",
+        "La Déclaration des droits est adoptée avec l'abolition des privilèges, et le roi demeure à Versailles sous le contrôle de la capitale."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [],
+      "source": "2026-12-02_81db9bf5_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement la crise financière et alimentaire, les privilèges et les Lumières à la contestation de l'Ancien Régime en 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "f0036088feb756b1",
+      "options": [
+        "Crust at equal distances on opposite sides of a mid-ocean ridge should have the same age, so the magnetic banding should mirror itself across the ridge.",
+        "Earthquake depths along subduction zones help locate where a dense, cold slab is sinking, which is the place where slab pull acts on a plate.",
+        "Matching fossils such as Mesosaurus prove that seafloor spreading, rather than continental drift, carried the continents apart.",
+        "GPS records showing North America and Europe drawing closer together indicate that ridge push is currently closing the Atlantic Ocean."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages state that new crust forms at ridges and moves away on both sides, with symmetrical magnetic bands and crust age increasing with distance, so equal distances on opposite sides should have the same age and mirrored magnetic banding.",
+        "The passages say earthquake depths along subduction zones trace the descending cold, dense slab, and slab pull acts where that slab sinks and pulls the plate.",
+        "The passages present matching fossils like Mesosaurus as evidence for Wegener's continental drift hypothesis, not as proof that seafloor spreading rather than continental drift carried continents apart.",
+        "The passages explicitly say GPS records show North America and Europe are moving apart, not drawing closer together, and ridge push is not described as closing the Atlantic."
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r1",
+      "stem": "Which conclusions follow from the passages about magnetic and age patterns at mid-ocean ridges and about how subduction zones relate to plate movement?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "7508950dcb64c0ab",
+      "options": [
+        "Plate gravity is viewed as the dominant driver, with slab pull generally stronger than ridge push.",
+        "Plate motion is slow, comparable to fingernail growth, with the Atlantic widening about 2.5 cm per year while the Pacific plate moves faster.",
+        "Mantle convection currents are still regarded as the main cause of plate motion.",
+        "Ridge push is the stronger force and explains why the Pacific plate moves the fastest."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states gravity acting on the plates is viewed as the dominant driver and that slab pull is generally stronger than ridge push.",
+        "The passage states plate motion is comparable to fingernail growth, with the Atlantic widening about 2.5 cm per year and the Pacific plate moving faster.",
+        "The passage says mantle convection was the old explanation and that today most researchers think gravity acting on the plates plays the dominant role.",
+        "The passage says slab pull, not ridge push, is generally considered the stronger force and explains why the Pacific plate moves fastest."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r1",
+      "stem": "Which statements about plate motion are accurate?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "14c1fd6a0b2893fe",
+      "options": [
+        "The oceanic crust nearest a mid-ocean ridge is the youngest, and its age rises as the distance from the ridge grows.",
+        "The oldest oceanic crust, about 180 million years old, lies directly beside the mid-ocean ridge where new crust forms.",
+        "Magnetic stripes on opposite sides of a ridge mirror each other because the Earth's magnetic field has reversed its polarity over time.",
+        "Magnetic stripes on opposite sides of a ridge differ because the crust on each side formed under a different, fixed magnetic field."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages state that the age of oceanic crust increases with distance from the ridges, so crust nearest a ridge is youngest and becomes older farther away.",
+        "The passages state that the oldest oceanic crust, about 180 million years old, is found far from any ridge, not directly beside the mid-ocean ridge.",
+        "The passages state that magnetic stripes on either side of a ridge are symmetrical bands of normal and reversed magnetism because Earth's magnetic field has reversed its polarity over time.",
+        "The passages describe the magnetic stripes on opposite sides as mirroring each other symmetrically, not differing due to different fixed magnetic fields."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r3",
+      "stem": "Based on how new oceanic crust forms at mid-ocean ridges and how the seafloor's age and magnetic record are arranged on either side, which statements are correct?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "4453e06a4a710a53",
+      "options": [
+        "Seafloor far from any ridge is the oldest, so when its cold, dense lithosphere reaches a subduction zone it can pull the rest of its plate into the mantle.",
+        "Ridge push acts because freshly formed lithosphere at a ridge stands higher than older seafloor, so it slides downhill under its own weight, a push present wherever new crust forms.",
+        "Mantle convection is now considered the dominant force moving plates, with hot rising material dragging plates like a conveyor belt, since gravity acting on the plates themselves plays only a minor role.",
+        "A plate with no subducting slab at its edge moves fastest, because ridge push alone is stronger than slab pull acting on the rest of the plate."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that oceanic crust is oldest far from ridges and that old, cold, dense lithosphere at a subduction zone sinks and pulls the rest of the plate behind it.",
+        "The passage directly describes ridge push as newly formed lithosphere at a ridge standing higher than older seafloor and sliding downhill under its own weight.",
+        "The passage says mantle convection was the older view and that today most researchers think gravity acting on the plates themselves is dominant, not minor.",
+        "The passage says slab pull is generally stronger than ridge push and that plates attached to large subducting slabs move fastest, so a plate with no subducting slab would not move fastest."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which conclusions follow from combining how the age of seafloor changes with distance from mid-ocean ridges and how gravity-driven forces act on plates at ridges and subduction zones?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "16b9fd67c41ff930",
+      "options": [
+        "La séparation des pouvoirs, défendue par Rousseau, a directement inspiré la Déclaration des droits de l'homme et du citoyen du 26 août 1789.",
+        "La hausse du prix du pain, due aux mauvaises récoltes, a poussé des Parisiennes à marcher sur Versailles en octobre 1789.",
+        "Le serment du Jeu de paume, prêté le 20 juin 1789, fut prononcé par les privilégiés pour défendre le vote par ordre contre le tiers état.",
+        "La guerre d'indépendance américaine a creusé la dette, ce qui a conduit Louis XVI à convoquer les états généraux en 1789."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "La séparation des pouvoirs est attribuée à Montesquieu, non à Rousseau, et le texte ne dit pas qu'elle a directement inspiré la Déclaration.",
+        "Le texte relie les mauvaises récoltes et la hausse du prix du pain à la marche des Parisiennes sur Versailles en octobre 1789 pour réclamer du pain.",
+        "Le serment du Jeu de paume a été prêté par les députés du tiers état, non par les privilégiés, et il visait à donner une constitution, non à défendre le vote par ordre.",
+        "Le texte indique que la guerre d'indépendance américaine a creusé la dette et que Louis XVI a convoqué les états généraux pour résoudre la crise financière."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Quelles affirmations découlent de la combinaison de la crise économique et des événements politiques de la France en 1788-1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "05de154248fc24cc",
+      "options": [
+        "Le tiers état réclamait le vote par tête parce que, comptant autant de députés que les deux autres ordres réunis, il y aurait trouvé un avantage décisif face aux privilégiés.",
+        "La hausse du prix du pain après la mauvaise récolte de 1788 touchait durement les ouvriers urbains, qui y consacraient plus de la moitié de leur salaire, et elle nourrit la colère populaire qui éclata à Paris.",
+        "Le serment du Jeu de paume a été prêté par les privilégiés qui refusaient le vote par tête, afin de empêcher les députés du tiers état de se constituer en assemblée.",
+        "La Déclaration des droits de l'homme et du citoyen, adoptée le 26 août 1789, a précédé l'abolition des privilèges décidée dans la nuit du 4 août."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage indique que le tiers état réclamait le vote par tête car il comptait autant de députés que les deux autres ordres réunis, ce qui lui serait favorable.",
+        "Le passage mentionne la mauvaise récolte de 1788, la hausse du prix du pain, plus de la moitié du salaire des ouvriers urbains, et la colère populaire à Paris, ce qui rend l'affirmation exacte.",
+        "Le serment du Jeu de paume a été prêté par les députés du tiers état pour se doter d'une constitution, non par les privilégiés pour empêcher cette constitution.",
+        "Le passage indique que l'abolition des privilèges (4 août) a précédé la Déclaration (26 août), donc l'affirmation est fausse."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789, lesquelles sont exactes ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "1fe48a4c220a0687",
+      "options": [
+        "Rocks on either side of a ridge show mirror-image bands of normal and reversed magnetism",
+        "Oceanic crust grows older with distance from the ridges, with the oldest crust about 180 million years old far from any ridge",
+        "Continental rocks are generally younger than the oldest oceanic crust, so the ocean floor is the older rock",
+        "Ridge push is the stronger force moving plates, because newly formed lithosphere slides downhill from the ridges"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage describes symmetrical bands of normal and reversed magnetism on either side of a ridge as supporting evidence for new crust forming at ridges and moving away.",
+        "The passage states that oceanic crust age increases with distance from ridges, with the oldest crust about 180 million years old far from any ridge, directly supporting seafloor spreading.",
+        "The passage states that continents contain rocks billions of years old, while the oldest oceanic crust is about 180 million years old, so continental rocks are older, not younger, than the oldest oceanic crust.",
+        "The passage says slab pull is generally considered the stronger force, not ridge push, and this option describes a proposed mechanism rather than an observation supporting seafloor spreading."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which two observations, taken together, support the idea that new oceanic crust forms at mid-ocean ridges and then moves away on both sides of them?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "8f76c38b084e61d4",
+      "options": [
+        "La hausse du prix du pain après la mauvaise récolte de 1788 a nourri une tension sociale qui se traduit, en octobre 1789, par la marche de Parisiennes sur Versailles pour réclamer du pain",
+        "Les ouvriers urbains consacraient en moyenne moins d'un quart de leur salaire à l'achat de pain",
+        "Les états généraux, convoqués en 1789 pour résoudre la crise financière, ne s'étaient plus réunis depuis 1614",
+        "Les ministres Turgot, Necker et Calonne réussirent sans difficulté à réformer la fiscalité grâce à l'appui des privilégiés"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le texte indique que la mauvaise récolte de 1788 fit monter le prix du pain et que, les 5 et 6 octobre 1789, des Parisiennes marchèrent sur Versailles pour réclamer du pain.",
+        "Le texte dit au contraire que les ouvriers des villes consacraient plus de la moitié de leur salaire à acheter du pain, et non moins d'un quart.",
+        "Le texte affirme que Louis XVI convoqua les états généraux pour résoudre la crise financière et qu'ils ne s'étaient plus réunis depuis 1614.",
+        "Le texte précise que Turgot, Necker et Calonne se heurtèrent à la résistance des privilégiés, donc ils ne réussirent pas sans difficulté grâce à leur appui."
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r1",
+      "stem": "Parmi les propositions suivantes, lesquelles décrivent correctement la crise qui précède la Révolution française et ses conséquences immédiates ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "d1232b4d5c7a7108",
+      "options": [
+        "Since the oldest crust lies far from any ridge, the mid-ocean ridge itself must be the oldest part of the seafloor, where crust has accumulated over the longest time.",
+        "Since the crust is youngest at the ridges and grows older with distance, crust must be carried outward from ridges over time, so distance from a ridge indicates crustal age.",
+        "Since slab pull is the stronger force, ridge push must be the main reason plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+        "Since new crust forms at ridges while old, cold lithosphere sinks at subduction zones, seafloor created at ridges must be balanced by seafloor lost at subduction zones."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages say crust is youngest at ridges and older with distance, so the ridge is the youngest, not the oldest, part of the seafloor.",
+        "The passages state that new crust forms at ridges and moves away, and that crustal age increases with distance from ridges, so distance from a ridge indicates age.",
+        "The passages say slab pull is the stronger force and explains why plates with large subducting slabs move fastest, so ridge push cannot be the main reason.",
+        "Combining continuous creation of new seafloor at ridges with loss of old lithosphere at subduction zones implies a balance between creation and destruction, a standard plate-tectonic conclusion."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow when the passages' facts about where new seafloor forms, how seafloor age varies, and what drives plates are combined?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "f4c2f6c1f069d5c1",
+      "options": [
+        "Le tiers état, qui paie l'essentiel des impôts, réclame le vote par tête, qui lui donnerait la majorité face aux deux autres ordres réunis.",
+        "Louis XVI convoque les états généraux après l'échec des tentatives de réforme fiscale, freinées par la résistance des privilégiés.",
+        "Les états généraux s'étaient réunis pour la dernière fois en 1748, année de publication de De l'esprit des lois.",
+        "Le tiers état défend le vote par ordre, qui lui aurait permis de peser davantage que les privilégiés dans l'assemblée."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages state the third estate paid most taxes and demanded vote by head because it had as many deputies as the other two orders combined, giving it a majority.",
+        "The passages say Louis XVI convoked the Estates-General to solve the financial crisis after reform attempts by ministers were blocked by privileged resistance.",
+        "The passage states the Estates-General had not met since 1614, not 1748, which is only the publication date of De l'esprit des lois.",
+        "The passage says the third estate demanded vote by head, while the privileged defended vote by order, so this option reverses the positions."
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles conclusions peut-on tirer de la situation de la France à la veille de la réunion des états généraux de 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "022a2c64412ea961",
+      "options": [
+        "Seafloor rock becomes older the farther it lies from the ridge crest.",
+        "Magnetic polarity bands on one side of the ridge mirror those on the other side.",
+        "The oldest seafloor rock is found directly beneath the ridge crest.",
+        "Continental rocks are generally younger than the oldest oceanic crust."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that the age of oceanic crust increases with distance from the ridges, so seafloor rock becomes older farther from the ridge crest.",
+        "The passage states that rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism, so magnetic polarity bands would mirror each other.",
+        "The youngest seafloor rock is found at the ridge crest, not the oldest, because new crust forms there and ages with distance.",
+        "Continental rocks are generally much older than the oldest oceanic crust, since continents contain rocks billions of years old while the oldest oceanic crust is about 180 million years old."
+      ],
+      "source": "2026-12-02_d89695ff_nojudge_r2",
+      "stem": "If new oceanic crust forms at a mid-ocean ridge and then moves away on both sides, which observations would a geologist expect to make across the seafloor on either side of that ridge?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "b286c864706ff7c8",
+      "options": [
+        "Plates attached to large subducting slabs tend to move fastest because the sinking of cold, dense lithosphere pulls the rest of the plate along",
+        "Oceanic crust is oldest far from mid-ocean ridges, and the ages of seafloor rocks grow with distance from the ridge crest",
+        "Magnetic bands on either side of a ridge are symmetrical because the field's reversals were recorded in cooling lava, and modern GPS networks now measure the separation of plates directly",
+        "Convection currents in the mantle are the dominant force moving plates today, because hot material rising and cooler material sinking carries plates like a conveyor belt"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage says slab pull from sinking cold, dense lithosphere is the stronger force and explains why plates attached to large subducting slabs move fastest.",
+        "The passage states that the age of oceanic crust increases with distance from ridges and that the oldest crust is found far from any ridge.",
+        "The passages state that magnetic bands are symmetrical because reversals were recorded in cooling lava, and that GPS networks directly measure plates moving apart.",
+        "The passage says scientists once attributed motion mainly to mantle convection, but today most researchers think gravity acting on the plates themselves is dominant."
+      ],
+      "source": "2026-12-01_3ab6efb1_nojudge_r2",
+      "stem": "Which of the following statements about plate motion and the evidence for it are supported by the accounts of how plates move and how the seafloor records that motion?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "0e508d35ffd0a8a8",
+      "options": [
+        "A magnetic band lying farther from a ridge on one side formed earlier than a band of either polarity lying closer to that ridge",
+        "The rock at a mid-ocean ridge is the oldest seafloor, because the magnetic bands are laid down there first and then spread outward",
+        "Each band records the direction of the Earth's field when its crust cooled, so the sequence of bands can be read as a dated record of crust formed at the ridge",
+        "Seafloor crust is never more than a few million years old, because the oceans are continually renewed by new crust"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Because the passages state that oceanic crust age increases with distance from the ridge, a band farther from the ridge formed earlier than any band closer to it, regardless of polarity.",
+        "The passages state that new crust forms at mid-ocean ridges and that age increases with distance, so ridge rocks are the youngest, not the oldest.",
+        "The passages say lava locks in the Earth's magnetic field direction at cooling and that field reversals create magnetic bands, so combining this with measured ages makes the bands a dated record of crust formed at the ridge.",
+        "The passages explicitly state that the oldest oceanic crust is about 180 million years old, contradicting the claim that seafloor crust is never more than a few million years old."
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r2",
+      "stem": "Which conclusions follow from combining the magnetic stripe evidence on the seafloor with the measured ages of oceanic crust?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "622a00f319d7388e",
+      "options": [
+        "Louis XVI convoque les états généraux pour tenter de résoudre la crise financière aggravée par le coût de la guerre d'indépendance américaine.",
+        "Le tiers état, qui regroupe plus de neuf Français sur dix, réclame le vote par tête, car il compte autant de députés que les deux autres ordres réunis.",
+        "Les privilégiés réclament le vote par tête, qui les avantagerait sur le plan fiscal face au tiers état.",
+        "Les états généraux ne s'étaient plus réunis depuis la fin de la guerre d'indépendance américaine, en 1783."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le texte indique que Louis XVI convoque les états généraux pour trouver une solution à la crise financière aggravée par le coût de la guerre d'indépendance américaine.",
+        "Le texte affirme que le tiers état regroupe plus de neuf Français sur dix et réclame le vote par tête parce qu'il compte autant de députés que les deux autres ordres réunis.",
+        "Les privilégiés défendent le vote par ordre, non par tête, et le vote par tête favoriserait le tiers état, pas les privilégiés.",
+        "Le texte précise que les états généraux ne s'étaient plus réunis depuis 1614, et non depuis la fin de la guerre d'indépendance américaine en 1783."
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r2",
+      "stem": "Quelles affirmations décrivent correctement le contexte de la réunion des états généraux de 1789 et le désaccord qui apparaît aussitôt à leur ouverture ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "d915ce59bcaa7e84",
+      "options": [
+        "Les mauvaises récoltes et la flambée du pain, la résistance des privilégiés aux réformes fiscales et la revendication d'un vote par tête préparent la rupture du tiers état.",
+        "Le serment du Jeu de paume repose sur l'abolition des privilèges et la Déclaration des droits, adoptés seulement après l'Assemblée constituante.",
+        "Le tiers état, qui supporte la taille et la gabelle et représente plus de neuf Français sur dix, réclame un vote par tête face au vote par ordre défendu par les privilégiés.",
+        "Les états généraux, convoqués pour la crise financière, ont été réunis pour imposer la taille et la gabelle au tiers état."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Les passages mentionnent les mauvaises récoltes, la hausse du prix du pain, la résistance des privilégiés aux réformes fiscales et le refus du vote par tête, autant de causes qui conduisent le tiers état à se constituer en Assemblée nationale.",
+        "Le serment du Jeu de paume est un engagement à donner une constitution, et non un acte reposant sur l'abolition des privilèges ou la Déclaration des droits, adoptés plus tard par l'Assemblée constituante.",
+        "Le texte indique que le tiers état supporte la taille et la gabelle, représente plus de neuf Français sur dix, et réclame le vote par tête contre le vote par ordre défendu par les privilégiés.",
+        "Les états généraux sont convoqués pour résoudre la crise financière, non pour imposer la taille et la gabelle au tiers état."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r3",
+      "stem": "Quelles affirmations relient correctement les causes de la crise et la sortie des états généraux en Assemblée nationale?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "704158efed642a11",
+      "options": [
+        "Oceanic crust is created at ridges and old lithosphere sinks back into the mantle at subduction zones, which is consistent with the oldest seafloor being only about 180 million years old while continental rocks reach billions of years",
+        "Symmetrical bands of normal and reversed magnetism on either side of a ridge indicate that the crust on both sides formed at the ridge and has moved apart from it over time",
+        "Ridge push is the stronger force driving plates, because newly formed lithosphere at a ridge slides down its own slope faster than old slabs sink into the mantle",
+        "Seafloor far from ridges is the youngest, since crust accumulates at the ridge and is pushed outward into the ocean basins over time"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Combining seafloor creation at ridges with subduction of old lithosphere explains why the oldest oceanic crust is only about 180 million years old while continental rocks are much older.",
+        "The passages state that symmetrical magnetic bands on either side of a ridge are evidence that crust formed at the ridge and moved away on both sides.",
+        "The passages explicitly say slab pull is generally considered the stronger force, not ridge push.",
+        "The passages state that oceanic crust age increases with distance from ridges, so seafloor far from ridges is oldest, not youngest."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r2",
+      "stem": "Which conclusions follow from combining how new seafloor forms at mid-ocean ridges with the age and magnetic evidence of oceanic crust?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "f5793c865c2e747b",
+      "options": [
+        "Rocks at equal distances on opposite sides of a ridge should have similar ages, because crust forms at the ridge and moves outward on both sides",
+        "Magnetic bands in a rock record the field direction at the time it cooled, so a reversed band marks crust formed while the field was reversed",
+        "Crust lying far from any ridge is younger than crust beside a ridge, because it has been moving away from the ridge for a longer time",
+        "The seafloor is created at subduction zones and destroyed at mid-ocean ridges, which is why the magnetic bands are symmetrical"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages state that new crust forms at ridges and moves outward on both sides, and that crustal age increases with distance from ridges, so equal distances on opposite sides should have similar ages.",
+        "The passages explain that cooling lava locks in the magnetic field direction and that reversed bands correspond to times when the field was reversed.",
+        "The passages state that crustal age increases with distance from ridges, so crust far from a ridge is older, not younger, than crust beside a ridge.",
+        "The passages say crust is created at mid-ocean ridges and destroyed at subduction zones, not the reverse."
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which conclusions about the seafloor follow from combining the magnetic evidence with the evidence on the age of oceanic crust, for the idea that new crust forms at mid-ocean ridges and spreads outward on both sides?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "bfb09f928d9a23a3",
+      "options": [
+        "Identical fossils of Mesosaurus and Glossopteris on widely separated continents, plus modern GPS data showing North America and Europe moving apart",
+        "Wegener's theory was rejected chiefly because the oldest oceanic crust is about 180 million years old, too young to have moved continents",
+        "Oceanic crust becomes older the closer it lies to the mid-ocean ridges, which shows that the seafloor formed long ago near the ridges",
+        "The supercontinent Wegener named Pangaea started to fragment about 200 million years ago, which opened the Atlantic Ocean"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage cites identical Mesosaurus and Glossopteris fossils on separated continents as early evidence and modern GPS data showing North America and Europe moving apart as later evidence.",
+        "The passage states Wegener's theory was rejected because he could not explain a force strong enough to move continents, not because of the age of oceanic crust.",
+        "The passage states that oceanic crust becomes older with increasing distance from the ridges, not closer to them, and that new seafloor forms at the ridges.",
+        "The passage says Pangaea, named by Wegener, began to break apart roughly 200 million years ago, opening the Atlantic Ocean."
+      ],
+      "source": "2026-12-01_c7ab54a1_nojudge_r1",
+      "stem": "Which statements about Alfred Wegener's continental drift idea and the later evidence for plate motion are correct?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "02fca0c3ad22831d",
+      "options": [
+        "Les états généraux s'ouvrent à Paris le 5 mai 1789, après des élections tenues à l'automne 1788, ce qui retarde la révolte des femmes parisiennes",
+        "Le poids des impôts reposant surtout sur le tiers état, face aux privilèges fiscaux des deux premiers ordres, qui ont fait échouer les réformes de Turgot, Necker et Calonne",
+        "Le vote par tête défendu par les privilégiés pour conserver la majorité des voix aux états généraux, avant la marche sur Versailles en octobre 1789",
+        "La hausse du prix du pain après la mauvaise récolte de 1788, qui a été l'un des motifs de la marche des Parisiennes sur Versailles en octobre 1789"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage précise que les états généraux s'ouvrent à Versailles le 5 mai 1789 après des élections tenues au printemps 1789, et rien n'indique que cela ait retardé la révolte des femmes parisiennes.",
+        "Les passages indiquent que le tiers état supportait l'essentiel des impôts face aux privilèges fiscaux des deux premiers ordres et que Turgot, Necker et Calonne échouèrent face à la résistance des privilégiés.",
+        "Le passage indique que c'est le tiers état qui réclame le vote par tête, tandis que les privilégiés défendent le vote par ordre, ce qui inverse le sens de l'option.",
+        "Le passage mentionne la mauvaise récolte de 1788, la hausse du prix du pain, et la marche des Parisiennes en octobre 1789 pour réclamer du pain."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quels éléments, pris ensemble, permettent d'expliquer les tensions qui mènent à la crise de 1789 et aux événements de l'automne de la même année ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "32c2aa80e2695567",
+      "options": [
+        "Les Lumières — séparation des pouvoirs, souveraineté du peuple, critique de l'intolérance — diffusées dans les salons et les cafés, préparent la remise en cause de l'Ancien Régime et inspirent la Déclaration des droits de l'homme et du citoyen.",
+        "Le tiers état, très majoritaire et chargé de l'essentiel des impôts, réclame le vote par tête parce qu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+        "Les cahiers de doléances, rédigés au printemps 1789, proclament déjà la souveraineté de la nation, reprenant mot pour mot l'idée de Rousseau.",
+        "Le serment du Jeu de paume est prononcé le 17 juin 1789, jour où les députés du tiers état se proclament Assemblée nationale."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le texte affirme que les idées des Lumières, diffusées dans les salons et cafés, préparent la remise en cause de l'Ancien Régime et inspirent la Déclaration des droits de l'homme et du citoyen.",
+        "Les passages confirment que le tiers état, très majoritaire et principal contributeur d'impôts, réclame le vote par tête car il a autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+        "Les passages indiquent seulement que les cahiers de doléances exposent des plaintes et souhaits, sans affirmer qu'ils proclament déjà la souveraineté de la nation ni qu'ils reprennent mot pour mot Rousseau.",
+        "Le serment du Jeu de paume a été prononcé le 20 juin 1789, et non le 17 juin, date à laquelle les députés du tiers état se sont proclamés Assemblée nationale."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r1",
+      "stem": "Au point de départ de la Révolution française, comment les idées des Lumières et les revendications sociales se rejoignent-elles ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1,
+        3
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "cdaba869a05de7d6",
+      "options": [
+        "Le coût de la participation de la France à la guerre d'indépendance américaine, qui a creusé la dette de l'État",
+        "La hausse du prix du pain après la mauvaise récolte de 1788, les ouvriers urbains consacrant plus de la moitié de leur salaire à l'achat de pain",
+        "La disposition des privilégiés à accepter sans résistance les réformes fiscales proposées par les ministres",
+        "La répartition inégale de l'impôt, les deux premiers ordres bénéficiant de privilèges fiscaux tandis que le tiers état supporte l'essentiel des impôts"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le passage précise que la participation de la France à la guerre d'indépendance américaine a coûté très cher et a creusé la dette de l'État.",
+        "Le passage indique que la mauvaise récolte de 1788 fait monter le prix du pain et que les ouvriers urbains y consacrent alors plus de la moitié de leur salaire.",
+        "Le passage affirme au contraire que les ministres se heurtent à la résistance des privilégiés lorsqu'ils tentent de réformer la fiscalité.",
+        "Le passage indique explicitement que les deux premiers ordres bénéficient de privilèges fiscaux tandis que le tiers état supporte l'essentiel des impôts, ce qui nourrit un profond ressentiment."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux de 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "6a8bcb99f1210b83",
+      "options": [
+        "Seafloor rocks become older with distance from a mid-ocean ridge, which fits the idea that new oceanic crust forms at ridges and then moves away on both sides",
+        "The symmetrical bands of normal and reversed magnetism on either side of a ridge result from the field's polarity reversals being recorded in iron-rich minerals as lava cools",
+        "Today convection currents in the mantle are considered the dominant force moving plates, with ridge push playing only a minor role",
+        "Wegener's continental drift was widely accepted in 1912 because he had identified a force strong enough to move continents"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that oceanic crust age increases with distance from ridges, consistent with seafloor spreading forming new crust at ridges and moving it away.",
+        "The passage explicitly describes symmetrical magnetic stripes as resulting from polarity reversals being recorded in iron-rich minerals as lava cools.",
+        "The passage states that convection currents were the former explanation and that today gravity acting on the plates, especially slab pull, is considered dominant, so this option contradicts the current account.",
+        "The passage says Wegener's idea was rejected because he could not identify a force strong enough to move continents, not that it was widely accepted for that reason."
+      ],
+      "source": "2026-12-01_2be39812_nojudge_r1",
+      "stem": "Which of the following statements about the evidence from the seafloor and the forces moving tectonic plates are supported by the current scientific account?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "9cd989798da64b2f",
+      "options": [
+        "Heat from the Earth's interior, produced by radioactive decay and left over from the planet's formation, powers plate motion",
+        "The weight of old, dense oceanic lithosphere sinking at subduction zones helps pull the rest of the plate along behind it",
+        "Mantle convection currents are now considered the dominant force moving the plates",
+        "Ridge push is generally considered a stronger force than slab pull"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage states that plate motion is ultimately powered by heat escaping from Earth's interior, produced by radioactive decay and leftover heat from the planet's formation.",
+        "The passage describes slab pull as the weight of old, cold, dense oceanic lithosphere sinking at subduction zones and pulling the rest of the plate behind it.",
+        "The passage says mantle convection was the old explanation and that today most researchers think gravity acting on the plates themselves plays the dominant role.",
+        "The passage explicitly states that slab pull is generally considered the stronger force, not ridge push."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following statements correctly describe what drives the motion of Earth's tectonic plates?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "4af5852b3ccc2bc3",
+      "options": [
+        "Bands of normal and reversed magnetism that mirror each other on either side of a mid-ocean ridge indicate that new crust forms at the ridge and moves outward.",
+        "The oldest seafloor lies close to mid-ocean ridges, so oceanic crust becomes older as it approaches the ridge crest.",
+        "Slab pull, in which dense old lithosphere sinking at a subduction zone drags the rest of the plate behind it, is generally considered the stronger of the forces moving plates.",
+        "Mantle convection currents, which carry plates like a conveyor belt, are now considered the dominant force moving plates."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passage describes symmetrical bands of normal and reversed magnetism on either side of a ridge as evidence that new crust forms at the ridge and moves outward.",
+        "The passage says oceanic crust age increases with distance from ridges, so the oldest seafloor is far from ridges, not close to them.",
+        "The passage states that slab pull is generally considered the stronger of the two forces moving plates.",
+        "The passage says mantle convection was the older view and that most researchers now think gravity acting on the plates is the dominant force."
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which statements about the evidence for seafloor spreading and the forces that move tectonic plates are correct?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": null,
+      "correct_indices": [
+        2
+      ],
+      "defensible": null,
+      "document_id": "revolution-francaise",
+      "error": "TimeoutError",
+      "key": "99be7bb93c34f24d",
+      "options": [
+        "Le tiers état supporte l'essentiel des impôts, tandis que la guerre américaine creuse la dette et les mauvaises récoltes de 1788 font monter le prix du pain.",
+        "Montesquieu, Rousseau et Voltaire sont lus dans les salons, les cafés et les loges maçonniques, et habituent une partie de l'opinion à remettre en cause l'Ancien Régime.",
+        "Les cahiers de doléances, le désaccord sur le vote par tête ou par ordre, puis la proclamation de l'Assemblée nationale et le serment du Jeu de paume, marquent le passage vers l'Assemblée constituante.",
+        "Les privilégiés réclament le vote par tête, car il leur permettrait de limiter la représentation du tiers état et de préserver leurs privilèges."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [],
+      "source": "2026-12-02_18eeb1f8_nojudge_r1",
+      "stem": "En 1789, quelles propositions relient correctement la crise sociale et la montée des contestations politiques ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "06c3e14e433f9901",
+      "options": [
+        "Les états généraux s'ouvrent à Paris le 5 mai 1789, après des élections tenues à l'automne 1788, ce qui retarde la révolte des femmes parisiennes",
+        "Le poids des impôts reposant surtout sur le tiers état, face aux privilèges fiscaux des deux premiers ordres, qui ont fait échouer les réformes de Turgot, Necker et Calonne",
+        "Le vote par tête défendu par les privilégiés pour conserver la majorité des voix aux états généraux, avant la marche sur Versailles en octobre 1789",
+        "La hausse du prix du pain après la mauvaise récolte de 1788, qui a été l'un des motifs de la marche des Parisiennes sur Versailles en octobre 1789"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le texte précise que les états généraux s'ouvrent à Versailles le 5 mai 1789 et que les élections ont eu lieu au printemps 1789, non à Paris ni à l'automne 1788.",
+        "Le texte montre que le tiers état supportait l'essentiel des impôts face aux privilèges fiscaux des deux premiers ordres et que les réformes de Turgot, Necker et Calonne se heurtèrent à la résistance des privilégiés.",
+        "Le texte affirme au contraire que c'est le tiers état qui réclame le vote par tête, tandis que les privilégiés défendent le vote par ordre.",
+        "Le texte indique que la mauvaise récolte de 1788 a fait monter le prix du pain et que les Parisiennes ont marché sur Versailles en octobre 1789 pour réclamer du pain."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quels éléments, pris ensemble, permettent d'expliquer les tensions qui mènent à la crise de 1789 et aux événements de l'automne de la même année ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": []
+    }
+  ],
+  "output_tokens_per_call": 1268.2941176470588,
+  "reasoning": "low",
+  "seed": 0,
+  "spent_usd": 0.043277017599999995,
+  "stopped_by_budget": false
+}
