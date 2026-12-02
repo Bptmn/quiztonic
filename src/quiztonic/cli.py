@@ -463,15 +463,41 @@ def key_rules_command(
         list[Path],
         typer.Option("--blind", help="Report JSON of a blind-solve run (repeatable)."),
     ] = [],  # noqa: B006
+    escalate: Annotated[
+        list[str],
+        typer.Option(
+            "--escalate",
+            help="TOP3.json=FULL.json: a top-3 replay and a whole-document replay of the same "
+            "candidates, to simulate escalation (repeatable).",
+        ),
+    ] = [],  # noqa: B006
+    whole: Annotated[
+        list[Path],
+        typer.Option(
+            "--whole",
+            help="Whole-document replay of run candidates, for escalation on runs (repeatable).",
+        ),
+    ] = [],  # noqa: B006
     results_dir: Annotated[
         Path, typer.Option(help="Directory of the run reports replays refer to.")
     ] = Path("evals/results"),
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
 ) -> None:
     """Compare key rules for undetermined options on recorded verdicts (offline, free)."""
-    if not runs and not replays:
-        raise typer.BadParameter("give at least one --runs or --replay", param_hint="--runs")
-    missing = [path for path in [*runs, *replays, *blind] if not path.is_file()]
+    if not runs and not replays and not escalate:
+        raise typer.BadParameter(
+            "give at least one --runs, --replay or --escalate", param_hint="--runs"
+        )
+    pairs: list[tuple[Path, Path]] = []
+    for value in escalate:
+        top3_path, sep, full_path = value.partition("=")
+        if not sep:
+            raise typer.BadParameter(
+                f"expected TOP3.json=FULL.json: {value}", param_hint="--escalate"
+            )
+        pairs.append((Path(top3_path), Path(full_path)))
+    paired = [path for pair in pairs for path in pair]
+    missing = [path for path in [*runs, *replays, *blind, *whole, *paired] if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--runs/--replay/--blind")
     sys.path.insert(0, str(Path.cwd()))
@@ -484,6 +510,12 @@ def key_rules_command(
     settings = _offline_settings()
     blind_reports = [BlindReport.model_validate_json(p.read_text(encoding="utf-8")) for p in blind]
     costs = [r.cost_per_call_usd for r in blind_reports if r.cost_per_call_usd is not None]
+    loaded = {
+        stem: (report, items)
+        for stem, report, items in load_replays(
+            list(dict.fromkeys([*paired, *whole])), results_dir, settings, DATASETS_DIR
+        )
+    }
     report = build_key_rules_report(
         group_runs(runs),
         load_replays(replays, results_dir, settings, DATASETS_DIR),
@@ -491,6 +523,11 @@ def key_rules_command(
         blind_model=blind_reports[-1].model if blind_reports else None,
         blind_cost_per_call_usd=sum(costs) / len(costs) if costs else 0.0,
         day=date.today().isoformat(),
+        escalations=[
+            (f"{top3.stem} + {full.stem}", loaded[top3.stem], loaded[full.stem])
+            for top3, full in pairs
+        ],
+        whole=[loaded[path.stem] for path in whole],
     )
     path = write_key_rules(report, out)
     typer.echo(f"Key rules written: {path} (and the .json next to it)")

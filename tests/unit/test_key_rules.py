@@ -5,10 +5,12 @@ import pytest
 
 from evals.key_rules import (
     KEY_RULES,
+    Judged,
     KeyRulesReport,
     KeyVerdict,
     MissingBlindVerdict,
     candidate_key,
+    escalation_on_replays,
     key_passes,
     key_rules_to_markdown,
     needs_blind,
@@ -184,6 +186,8 @@ def test_simulation_truncates_histories_and_saves_replacements() -> None:
         "blind_calls": 0,
         "missing_blind": 0,
         "relaxed_deliveries": 0,
+        "escalations": 0,
+        "missing_escalation": 0,
     }
     lenient = simulate_document("lenient", "d", slots, {})
     assert lenient.first_pass_rejections == 2  # s-03 (true distractor) and s-05
@@ -253,6 +257,30 @@ def _replay_item(key: list[int], defect: str | None, accepted: bool, stem: str) 
     )
 
 
+def test_escalation_judges_undetermined_attempts_on_the_whole_document() -> None:
+    row = _row(1, [_UNDETERMINED], [0])
+    slots = [_slot("s-01", "accepted", 2, [row])]
+    assert row.candidate is not None
+    key = candidate_key("d", CandidateQuestion.model_validate(row.candidate))
+    clean = Judged(
+        statuses={0: "correct", 1: "incorrect", 2: "incorrect", 3: "incorrect"}, others=frozenset()
+    )
+    still = Judged(
+        statuses={0: "correct", 1: "incorrect", 2: "not_determinable", 3: "incorrect"},
+        others=frozenset(),
+    )
+    escalated = simulate_document("escalate_strict", "d", slots, {}, {key: clean})
+    assert (escalated.attempts, escalated.escalations, escalated.first_pass_rejections) == (1, 1, 0)
+    assert escalated.relaxed_deliveries == 0  # the kept verdict leaves nothing undetermined
+    unknown = simulate_document("escalate_strict", "d", slots, {}, {})
+    assert (unknown.attempts, unknown.missing_escalation) == (2, 1)  # the top-3 verdict is kept
+    strict = simulate_document("escalate_strict", "d", slots, {}, {key: still})
+    lenient = simulate_document("escalate_lenient", "d", slots, {}, {key: still})
+    assert (strict.attempts, lenient.attempts, lenient.relaxed_deliveries) == (2, 1, 1)
+    blind = simulate_document("escalate_blind", "d", slots, {key: False}, {key: still})
+    assert (blind.attempts, blind.blind_calls) == (2, 1)
+
+
 def _outcome(index: int, statuses: list[str], codes: list[str], stem: str) -> ReplayOutcome:
     return ReplayOutcome(
         item_index=index,
@@ -319,3 +347,59 @@ def test_rules_on_replay_groups_outcomes_and_keeps_other_criteria() -> None:
     assert set(table.groups["wrong_key"].accepted.values()) == {0}
     assert (table.blind_calls, table.missing_blind) == (1, 0)
     assert set(KEY_RULES) == set(table.groups["wrong_key"].accepted)
+
+
+def test_escalation_on_replays_keeps_the_whole_document_verdict_when_top3_is_undetermined() -> None:
+    items = [_replay_item([0], None, False, "A ?"), _replay_item([0], None, True, "B ?")]
+    undetermined = ["correct", "incorrect", "not_determinable", "incorrect"]
+    clean = ["correct", "incorrect", "incorrect", "incorrect"]
+    true_distractor = ["correct", "correct", "incorrect", "incorrect"]
+
+    def report(outcomes: list[ReplayOutcome], evidence: str, cost: float) -> ReplayReport:
+        return ReplayReport.model_validate(
+            {
+                "date": "2026-12-03",
+                "suite": "long",
+                "model": "m",
+                "reasoning": None,
+                "sources": ["r"],
+                "budget_usd": 1.0,
+                "spent_usd": 0.0,
+                "stopped_by_budget": False,
+                "cost_per_verification_usd": cost,
+                "output_tokens_per_call": None,
+                "evidence": evidence,
+                "metrics": ReplayMetrics(
+                    items=2,
+                    errors=0,
+                    invalid_outputs=0,
+                    agreement=None,
+                    reference_rejected=1,
+                    caught_by_code={},
+                    missed_critical=0,
+                    extra_rejections=0,
+                    extra_by_code={},
+                ),
+                "outcomes": outcomes,
+            }
+        )
+
+    top3 = report(
+        [_outcome(0, undetermined, ["key_exact"], "A ?"), _outcome(1, clean, [], "B ?")],
+        "top3",
+        0.001,
+    )
+    # The whole document settles A, and would wrongly reject B, which top-3 accepted.
+    full = report(
+        [_outcome(0, clean, [], "A ?"), _outcome(1, true_distractor, ["key_exact"], "B ?")],
+        "full",
+        0.004,
+    )
+    table = escalation_on_replays("x", (top3, items), (full, items), {})
+    rejected = table.groups["reference_rejected"].accepted
+    accepted = table.groups["reference_accepted"].accepted
+    assert (rejected["strict"], rejected["full_strict"], rejected["escalate_strict"]) == (0, 1, 1)
+    assert (accepted["strict"], accepted["full_strict"], accepted["escalate_strict"]) == (1, 0, 1)
+    assert table.escalated == 1 and table.evidence == "top3+full"
+    assert table.cost_per_verification_usd["escalate_strict"] == pytest.approx(0.001 + 0.5 * 0.004)
+    assert table.cost_per_verification_usd["full_strict"] == 0.004
