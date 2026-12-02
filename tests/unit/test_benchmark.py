@@ -104,10 +104,9 @@ def test_shipped_candidate_files_are_valid(settings: Settings) -> None:
     paths = sorted(Path("evals/benchmark").glob("*.toml"))
     assert paths
     for path in paths:
-        for task in ("generation", "verification"):
-            candidates = load_candidates(path, task)
-            if task == "generation":
-                assert candidates, path
+        loaded = {task: load_candidates(path, task) for task in ("generation", "verification")}
+        assert any(loaded.values()), path
+        for task, candidates in loaded.items():
             for candidate in candidates:
                 assert candidate_exclusion(settings, task, candidate) is None, (path, candidate)
 

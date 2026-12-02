@@ -23,7 +23,7 @@ def _split_commas(value: object) -> object:
 
 class ModelSettings(BaseModel):
     generation: str = "anthropic/claude-haiku-5.5"
-    verification: str = "openai/gpt-6-luna"
+    verification: str = "openai/gpt-oss-120b"
     embeddings: str = "openai/text-embedding-3-small"
     judge: str = "google/gemini-4-hydrogen"
 

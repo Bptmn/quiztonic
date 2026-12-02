@@ -431,10 +431,10 @@ class StructuredModel(Protocol):
 
 ### 10.2 Routage par tâche (F-25)
 
-| Tâche | Usage | Modèle MVP provisoire *(Q-2 ; le benchmark F-38 décidera)* | Prix OpenRouter (entrée/sortie, $/M tokens, relevés le 2026-11-27) |
+| Tâche | Usage | Modèle par défaut *(benchmark du 2026-12-02, `evals/results/BENCHMARK.md`)* | Prix OpenRouter (entrée/sortie, $/M tokens) |
 |---|---|---|---|
 | `generation` | QCM candidats | `anthropic/claude-haiku-5.5` | 0,10 / 0,50 |
-| `verification` | verdicts | `openai/gpt-6-luna` | 0,10 / 0,50 |
+| `verification` | verdicts | `openai/gpt-oss-120b` (raisonnement obligatoire, effort `medium` par défaut ; `openai/gpt-6-luna` jusqu'au 2026-12-02) | 0,03 / 0,19 (relevé le 2026-12-02) |
 | `embeddings` | index, preuves, doublons | `openai/text-embedding-3-small` | 0,02 |
 | `judge` (évaluation uniquement) | notation hors production | `google/gemini-4-hydrogen` | 1,50 / 7,50 |
 | `ocr` (P1) | transcription des pages | candidats du benchmark OCR | — |
@@ -557,7 +557,7 @@ Les champs inconnus sont refusés à tous les niveaux (`source`, `options`, `foc
     "cost": { "total_usd": 0.0214, "complete": true,
               "by_task": { "generation": 0.0108, "verification": 0.0101, "embeddings": 0.0005 } },
     "latency_ms": 41250,
-    "models": { "generation": "anthropic/claude-haiku-5.5", "verification": "openai/gpt-6-luna",
+    "models": { "generation": "anthropic/claude-haiku-5.5", "verification": "openai/gpt-oss-120b",
                 "embeddings": "openai/text-embedding-3-small" },
     "seed": 81723, "partial_reason": null,
     "warnings": [],

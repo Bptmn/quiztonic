@@ -29,7 +29,7 @@ def test_nested_model_override(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("QUIZTONIC_MODELS__GENERATION", "mistralai/mistral-small-2603")
     s = Settings(_env_file=None)
     assert s.models.generation == "mistralai/mistral-small-2603"
-    assert s.models.verification == "openai/gpt-6-luna"
+    assert s.models.verification == "openai/gpt-oss-120b"
 
 
 def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -200,8 +200,9 @@ def test_structured_runnable_is_built_lazily_and_cached() -> None:
 
 
 def _settings(**overrides: Any) -> Settings:
-    return Settings.model_validate(
-        {"openrouter_api_key": "sk-test", "api_key_hashes": "0" * 64, **overrides}
+    # Never read the repository's .env: it holds real secrets and local model choices.
+    return Settings(
+        _env_file=None, openrouter_api_key="sk-test", api_key_hashes="0" * 64, **overrides
     )
 
 
@@ -219,7 +220,7 @@ def test_build_model_set_uses_configured_models_and_temperatures() -> None:
     models = build_model_set(_settings())
     assert isinstance(models.generation, OpenRouterStructuredModel)
     assert models.generation.model_id == "anthropic/claude-haiku-5.5"
-    assert models.verification.model_id == "openai/gpt-6-luna"
+    assert models.verification.model_id == "openai/gpt-oss-120b"
     assert models.judge.model_id == "google/gemini-4-hydrogen"
     assert models.generation._temperature == 0.7
     assert models.verification._temperature == 0
