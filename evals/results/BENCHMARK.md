@@ -269,7 +269,7 @@ Lecture :
 - **L'échantillon est petit** : 20 questions, soit 14 à réponse unique. L'écart avec le hasard est net, mais les taux par difficulté restent indicatifs.
 - **La mesure ne coûte presque rien** : moins de 0,03 $ par configuration pour 20 questions, sans juge. Elle peut servir à évaluer une correction des distracteurs (étape 4) à moindre coût.
 
-## Étape 4 : correction des distracteurs et des longueurs (non retenue pour l'instant)
+## Étape 4 : correction des distracteurs et des longueurs (retenue)
 
 **Changement testé.** Trois consignes du prompt de génération sont précisées :
 - **Règle 2** : la bonne réponse ne doit être ni la plus longue, ni la plus détaillée, ni la plus nuancée ; si elle porte une précision, chaque distracteur en reçoit une comparable.
@@ -297,3 +297,5 @@ Lecture :
 **Anomalie de coût.** À partir des runs `fiction`, vers 15 h, OpenRouter renvoie un coût nul pour chaque appel à `claude-haiku-5.5` ; un test rapide le confirme (`cost_present=yes cost=0.0`). Le coût de génération manque donc dans ces runs, et leur coût par question est sous-estimé. Les runs du benchmark (étapes 1 à 7) ne sont pas touchés. Un coût nul renvoyé par OpenRouter correspond en général à un appel passé par une clé de fournisseur de l'utilisateur (BYOK), facturé directement par le fournisseur.
 
 Dépense enregistrée pour cette étape : environ 0,17 $, sans la génération par Haiku.
+
+**Décision de l'auteur (2026-12-02) :** la variante est retenue telle qu'elle a été mesurée (les trois règles ensemble), pour la réduction du biais de longueur. La devinabilité reste un problème ouvert.
