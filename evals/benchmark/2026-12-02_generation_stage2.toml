@@ -1,0 +1,27 @@
+# Stage 2 of the 2026-12-02 model benchmark: one run without judge per generation candidate,
+# verifier fixed to openai/gpt-6-luna. Candidates from the catalog filter and smoke test
+# (docs/superpowers/specs/2026-12-02-model-benchmark-design.md, section 7).
+
+[[generation]]
+model = "deepseek/deepseek-v4.1-flash-1017"
+
+[[generation]]
+model = "deepseek/deepseek-v4-flash-0731"
+
+[[generation]]
+model = "upstage/solar-mini4"
+
+[[generation]]
+model = "upstage/solar-mini-4-5"
+
+[[generation]]
+model = "mistralai/mistral-small-3.2-24b-instruct"
+
+[[generation]]
+model = "inclusionai/ling-3.0-flash"
+
+[[generation]]
+model = "nvidia/nemotron-3-nano-30b-a3b"
+
+[[generation]]
+model = "thinkingmachines/inkling-2-mini"

@@ -98,6 +98,18 @@ def test_candidate_exclusion_honours_allow_same_family() -> None:
     assert candidate_exclusion(settings, "generation", Candidate(model="openai/z")) is None
 
 
+def test_shipped_candidate_files_are_valid(settings: Settings) -> None:
+    paths = sorted(Path("evals/benchmark").glob("*.toml"))
+    assert paths
+    for path in paths:
+        for task in ("generation", "verification"):
+            candidates = load_candidates(path, task)
+            if task == "generation":
+                assert candidates, path
+            for candidate in candidates:
+                assert candidate_exclusion(settings, task, candidate) is None, (path, candidate)
+
+
 def _report(
     cost_per_q: float,
     delivery: float = 1.0,
