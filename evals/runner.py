@@ -332,7 +332,7 @@ async def run_suite(
     return report
 
 
-async def run_eval(
+async def evaluate_configuration(
     suite: str,
     out_dir: Path,
     settings: Settings,
@@ -340,10 +340,11 @@ async def run_eval(
     use_langsmith: bool,
     use_judge: bool = True,
     repeat: int = 1,
-) -> Path:
-    """Wire the real services and run ``suite`` ``repeat`` times.
+) -> list[SuiteReport]:
+    """Wire the real services and run ``suite`` ``repeat`` times with ``settings``.
 
-    Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
+    Writes the per-run reports and, with ``repeat > 1``, the mean/min/max summary files.
+    Raises ``CatalogCheckFailed`` when the startup catalog check fails.
     """
     from quiztonic.wiring import open_wiring
 
@@ -371,10 +372,30 @@ async def run_eval(
                     run=k if repeat > 1 else None,
                 )
             )
+    if repeat > 1:
+        summary = summarize_runs(reports)
+        stem = summary_stem(summary)
+        (out_dir / f"{stem}.json").write_text(summary_to_json(summary), encoding="utf-8")
+        (out_dir / f"{stem}.md").write_text(summary_to_markdown(summary), encoding="utf-8")
+    return reports
+
+
+async def run_eval(
+    suite: str,
+    out_dir: Path,
+    settings: Settings,
+    *,
+    use_langsmith: bool,
+    use_judge: bool = True,
+    repeat: int = 1,
+) -> Path:
+    """Run ``suite`` ``repeat`` times.
+
+    Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
+    """
+    reports = await evaluate_configuration(
+        suite, out_dir, settings, use_langsmith=use_langsmith, use_judge=use_judge, repeat=repeat
+    )
     if repeat == 1:
         return out_dir / f"{report_stem(reports[0])}.md"
-    summary = summarize_runs(reports)
-    stem = summary_stem(summary)
-    (out_dir / f"{stem}.json").write_text(summary_to_json(summary), encoding="utf-8")
-    (out_dir / f"{stem}.md").write_text(summary_to_markdown(summary), encoding="utf-8")
-    return out_dir / f"{stem}.md"
+    return out_dir / f"{summary_stem(summarize_runs(reports))}.md"

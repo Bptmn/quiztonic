@@ -1,5 +1,6 @@
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import pytest
 from pydantic import ValidationError
@@ -17,9 +18,11 @@ from evals.benchmark import (
     candidate_exclusion,
     decide,
     load_candidates,
+    run_benchmark,
     summarize_config,
 )
-from evals.report import DocumentReport, MetricSpread, SuiteReport, build_report
+from evals.report import DocumentReport, MetricSpread, SuiteReport, build_report, to_json
+from evals.runner import CatalogCheckFailed
 from quiztonic.config import Settings
 
 
@@ -395,3 +398,215 @@ def test_decide_pricier_row_wins_the_group_over_cheaper_lower_quality() -> None:
         _guarded(_row("pricey", 0.0010, low=0.0009, high=0.0012, faithfulness=0.99), reference),
     ]
     assert decide(rows, reference).choice == "pricey"
+
+
+def _canned(settings: Settings, costs: dict[str, float]) -> Any:
+    """Fake ``evaluate``: one canned report per generation model id, recording the calls."""
+    calls: list[str] = []
+
+    async def evaluate(
+        suite: str, out_dir: Path, candidate_settings: Settings, **kwargs: Any
+    ) -> list[SuiteReport]:
+        model = candidate_settings.models.generation
+        calls.append(model)
+        if model not in costs:
+            raise CatalogCheckFailed([f"{model}: unknown"])
+        report = _report(0.001, judge=JUDGE_OK, total_cost=costs[model])
+        return [
+            report.model_copy(
+                update={
+                    "models": candidate_settings.models.model_dump(),
+                    "reasoning": candidate_settings.reasoning.model_dump(),
+                }
+            )
+        ]
+
+    evaluate.calls = calls  # type: ignore[attr-defined]
+    return evaluate
+
+
+def _candidates_file(tmp_path: Path, *models: str) -> Path:
+    path = tmp_path / "c.toml"
+    path.write_text("".join(f'[[generation]]\nmodel = "{m}"\n' for m in models))
+    return path
+
+
+async def _run(
+    settings: Settings, tmp_path: Path, candidates: Path, evaluate: Any, **kwargs: Any
+) -> BenchmarkReport:
+    options: dict[str, Any] = {
+        "suite": "mini",
+        "task": "generation",
+        "candidates_path": candidates,
+        "settings": settings,
+        "repeat": 1,
+        "budget_usd": 10.0,
+        "use_judge": True,
+        "use_langsmith": False,
+        "reference_paths": [],
+        "results_dir": tmp_path / "results",
+        "out_dir": tmp_path / "out",
+        "today": date(2026, 12, 2),
+        "evaluate": evaluate,
+    }
+    options.update(kwargs)
+    return await run_benchmark(**options)
+
+
+async def test_run_benchmark_measures_each_candidate_in_order(
+    settings: Settings, tmp_path: Path
+) -> None:
+    evaluate = _canned(settings, {"mistralai/a": 0.1, "qwen/b": 0.1})
+    path = _candidates_file(tmp_path, "mistralai/a", "qwen/b")
+    report = await _run(settings, tmp_path, path, evaluate)
+    assert [(r.label, r.status) for r in report.rows] == [
+        ("mistralai/a", "measured"),
+        ("qwen/b", "measured"),
+    ]
+    assert evaluate.calls == ["mistralai/a", "qwen/b"]
+    assert report.reference is None
+    assert report.date == "2026-12-02"
+    assert report.spent_usd == pytest.approx(0.2)
+    assert report.base_models == settings.models.model_dump()
+    stem = benchmark_stem(report)
+    assert (tmp_path / "out" / f"{stem}.json").exists()
+    assert (tmp_path / "out" / f"{stem}.md").exists()
+
+
+async def test_run_benchmark_records_catalog_rejection_and_continues(
+    settings: Settings, tmp_path: Path
+) -> None:
+    evaluate = _canned(settings, {"qwen/b": 0.1})
+    path = _candidates_file(tmp_path, "mistralai/a", "qwen/b")
+    report = await _run(settings, tmp_path, path, evaluate)
+    first, second = report.rows
+    assert first.status == "catalog_rejected"
+    assert first.reason is not None and "mistralai/a: unknown" in first.reason
+    assert first.models["generation"] == "mistralai/a"
+    assert first.spent_usd == 0.0
+    assert second.status == "measured"
+
+
+async def test_run_benchmark_marks_other_failures_without_leaking_the_message(
+    settings: Settings, tmp_path: Path
+) -> None:
+    async def evaluate(*args: Any, **kwargs: Any) -> list[SuiteReport]:
+        raise RuntimeError("sk-or-secret")
+
+    path = _candidates_file(tmp_path, "mistralai/a")
+    report = await _run(settings, tmp_path, path, evaluate)
+    row = report.rows[0]
+    assert row.status == "failed"
+    assert row.reason is not None and "RuntimeError" in row.reason
+    assert "sk-or-secret" not in row.reason
+
+
+async def test_run_benchmark_stops_before_exceeding_the_budget(
+    settings: Settings, tmp_path: Path
+) -> None:
+    evaluate = _canned(settings, {"mistralai/a": 0.4, "qwen/b": 0.4, "x-ai/c": 0.4})
+    path = _candidates_file(tmp_path, "mistralai/a", "qwen/b", "x-ai/c")
+    report = await _run(settings, tmp_path, path, evaluate, budget_usd=1.0)
+    assert [r.status for r in report.rows] == ["measured", "measured", "budget_skipped"]
+    assert evaluate.calls == ["mistralai/a", "qwen/b"]
+    assert report.rows[2].reason is not None
+
+
+async def test_run_benchmark_excludes_same_family_candidates_without_running_them(
+    settings: Settings, tmp_path: Path
+) -> None:
+    evaluate = _canned(settings, {"qwen/b": 0.1})
+    path = _candidates_file(tmp_path, "openai/z", "qwen/b")
+    report = await _run(settings, tmp_path, path, evaluate)
+    assert report.rows[0].status == "excluded"
+    assert report.rows[0].reason
+    assert evaluate.calls == ["qwen/b"]
+
+
+async def test_run_benchmark_reads_reference_reports(settings: Settings, tmp_path: Path) -> None:
+    ref = _report(0.002, judge=JUDGE_OK, total_cost=0.3)
+    ref_path = tmp_path / "ref.json"
+    ref_path.write_text(to_json(ref))
+    evaluate = _canned(settings, {"qwen/b": 0.1})
+    path = _candidates_file(tmp_path, "qwen/b")
+    report = await _run(settings, tmp_path, path, evaluate, reference_paths=[ref_path])
+    assert report.reference is not None
+    assert report.reference.label == "référence"
+    assert report.reference.status == "measured"
+    assert report.reference not in report.rows
+    assert report.spent_usd == pytest.approx(0.1)
+    assert report.decision.choice == "qwen/b"
+
+
+def _fake_benchmark_report() -> BenchmarkReport:
+    return BenchmarkReport(
+        date="2026-12-02",
+        suite="mini",
+        task="generation",
+        candidates_file="c.toml",
+        candidates_sha256="abcd1234",
+        base_models={},
+        budget_usd=1.0,
+        spent_usd=0.0,
+        reference=None,
+        rows=[],
+        decision=Decision(choice="a/x", provisional=False, meets_cost_target=True, reason="r"),
+    )
+
+
+def test_benchmark_cli_requires_a_budget(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    import quiztonic.cli as cli_module
+
+    path = tmp_path / "c.toml"
+    path.write_text('[[generation]]\nmodel = "a/x"\n')
+    result = CliRunner().invoke(
+        cli_module.app, ["benchmark", "--task", "generation", "--candidates", str(path)]
+    )
+    assert result.exit_code != 0
+    result = CliRunner().invoke(
+        cli_module.app,
+        ["benchmark", "--task", "generation", "--candidates", str(path), "--budget-usd", "0"],
+    )
+    assert result.exit_code != 0
+
+
+def test_benchmark_cli_passes_options(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from typer.testing import CliRunner
+
+    import evals.benchmark as benchmark_module
+    import quiztonic.cli as cli_module
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_benchmark(**kwargs: Any) -> BenchmarkReport:
+        captured.update(kwargs)
+        return _fake_benchmark_report()
+
+    monkeypatch.setattr(benchmark_module, "run_benchmark", fake_run_benchmark)
+    monkeypatch.setattr(cli_module, "_eval_settings", lambda: object())
+    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    path = tmp_path / "c.toml"
+    path.write_text('[[generation]]\nmodel = "a/x"\n')
+    ref = tmp_path / "ref.json"
+    out = tmp_path / "out"
+    result = CliRunner().invoke(
+        cli_module.app,
+        [
+            "benchmark", "--task", "generation", "--candidates", str(path),
+            "--budget-usd", "2.5", "--repeat", "2", "--no-judge", "--no-langsmith",
+            "--reference", str(ref), "--out", str(out),
+        ],
+    )  # fmt: skip
+    assert result.exit_code == 0, result.output
+    assert captured["task"] == "generation"
+    assert captured["budget_usd"] == 2.5
+    assert captured["repeat"] == 2
+    assert captured["use_judge"] is False
+    assert captured["use_langsmith"] is False
+    assert captured["reference_paths"] == [ref]
+    assert captured["out_dir"] == out
+    assert captured["suite"] == "mini"
+    assert "2026-12-02_generation_abcd1234.md" in result.output
+    assert "a/x" in result.output

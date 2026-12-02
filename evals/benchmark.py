@@ -1,15 +1,21 @@
 """Model benchmark: candidate lists and per-task configuration overrides."""
 
+import hashlib
 import json
 import tomllib
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Sequence
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
+import structlog
 from pydantic import BaseModel, ConfigDict
 
 from evals.report import MetricSpread, SuiteReport, _pct, _table, report_stem, summarize_runs
+from evals.runner import CatalogCheckFailed, evaluate_configuration
 from quiztonic.config import ReasoningEffort, Settings, model_family
+
+logger = structlog.get_logger("evals.benchmark")
 
 BenchmarkTask = Literal["generation", "verification"]
 
@@ -392,3 +398,153 @@ def benchmark_to_markdown(report: BenchmarkReport) -> str:
         verdict = "atteint" if decision.meets_cost_target else "non atteint"
         lines += [f"Objectif de coût ({COST_TARGET_USD} $ par question livrée) : {verdict}.", ""]
     return "\n".join(lines)
+
+
+REFERENCE_LABEL = "référence"
+
+
+def _unmeasured(
+    settings: Settings,
+    task: BenchmarkTask,
+    candidate: Candidate,
+    status: RowStatus,
+    reason: str,
+) -> ConfigRow:
+    overridden = apply_candidate(settings, task, candidate)
+    return ConfigRow(
+        label=candidate.label,
+        models=overridden.models.model_dump(),
+        reasoning=overridden.reasoning.model_dump(),
+        status=status,
+        reason=reason,
+    )
+
+
+def _file_digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def _write_benchmark(report: BenchmarkReport, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = benchmark_stem(report)
+    (out_dir / f"{stem}.json").write_text(benchmark_to_json(report), encoding="utf-8")
+    (out_dir / f"{stem}.md").write_text(benchmark_to_markdown(report), encoding="utf-8")
+
+
+async def run_benchmark(
+    *,
+    suite: str,
+    task: BenchmarkTask,
+    candidates_path: Path,
+    settings: Settings,
+    repeat: int,
+    budget_usd: float,
+    use_judge: bool,
+    use_langsmith: bool,
+    reference_paths: Sequence[Path],
+    results_dir: Path,
+    out_dir: Path,
+    today: date | None = None,
+    evaluate: Callable[..., Awaitable[list[SuiteReport]]] | None = None,
+) -> BenchmarkReport:
+    """Measure each candidate of ``task`` under a spend cap and write the benchmark report.
+
+    The cap is checked before each candidate: the run stops when the spend so far plus the
+    cost of the last measured candidate would exceed ``budget_usd``; every remaining
+    candidate is then ``budget_skipped``. A candidate whose catalog check fails is
+    ``catalog_rejected``; any other error marks it ``failed`` and the loop continues.
+    """
+    run = evaluate or evaluate_configuration
+    candidates_sha256 = _file_digest(candidates_path)
+    candidates = load_candidates(candidates_path, task)
+    reference: ConfigRow | None = None
+    if reference_paths:
+        reference_reports = [
+            SuiteReport.model_validate_json(path.read_text(encoding="utf-8"))
+            for path in reference_paths
+        ]
+        reference = apply_guardrails(summarize_config(REFERENCE_LABEL, reference_reports), None)
+
+    rows: list[ConfigRow] = []
+    spent = 0.0
+    last_spend: float | None = None
+    stopped = False
+    for candidate in candidates:
+        exclusion = candidate_exclusion(settings, task, candidate)
+        if exclusion is not None:
+            row = _unmeasured(settings, task, candidate, "excluded", exclusion)
+        else:
+            if not stopped and last_spend is not None and spent + last_spend > budget_usd:
+                stopped = True
+            if stopped:
+                row = _unmeasured(
+                    settings,
+                    task,
+                    candidate,
+                    "budget_skipped",
+                    f"budget de {budget_usd:.2f} $ atteint ({spent:.4f} $ dépensés)",
+                )
+            else:
+                row = await _measure(
+                    run, suite, settings, task, candidate, results_dir, reference,
+                    use_langsmith=use_langsmith, use_judge=use_judge, repeat=repeat,
+                )  # fmt: skip
+                if row.status == "measured":
+                    spent += row.spent_usd
+                    last_spend = row.spent_usd
+        logger.info(
+            "benchmark_candidate_done",
+            label=row.label,
+            status=row.status,
+            spent_usd=row.spent_usd,
+        )
+        rows.append(row)
+
+    report = BenchmarkReport(
+        date=(today or date.today()).isoformat(),
+        suite=suite,
+        task=task,
+        candidates_file=str(candidates_path),
+        candidates_sha256=candidates_sha256,
+        base_models=settings.models.model_dump(),
+        budget_usd=budget_usd,
+        spent_usd=sum(row.spent_usd for row in rows),
+        reference=reference,
+        rows=rows,
+        decision=decide(rows, reference),
+    )
+    _write_benchmark(report, out_dir)
+    return report
+
+
+async def _measure(
+    run: Callable[..., Awaitable[list[SuiteReport]]],
+    suite: str,
+    settings: Settings,
+    task: BenchmarkTask,
+    candidate: Candidate,
+    results_dir: Path,
+    reference: ConfigRow | None,
+    *,
+    use_langsmith: bool,
+    use_judge: bool,
+    repeat: int,
+) -> ConfigRow:
+    try:
+        reports = await run(
+            suite,
+            results_dir,
+            apply_candidate(settings, task, candidate),
+            use_langsmith=use_langsmith,
+            use_judge=use_judge,
+            repeat=repeat,
+        )
+    except CatalogCheckFailed as exc:
+        return _unmeasured(
+            settings, task, candidate, "catalog_rejected", "; ".join(exc.errors) or "catalogue"
+        )
+    except Exception as exc:  # one failing candidate must not lose the others' measurements
+        return _unmeasured(
+            settings, task, candidate, "failed", f"échec de l'évaluation ({type(exc).__name__})"
+        )
+    return apply_guardrails(summarize_config(candidate.label, reports), reference)

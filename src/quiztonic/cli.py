@@ -1,7 +1,7 @@
 import asyncio
 import sys
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 
 import typer
 from pydantic import ValidationError
@@ -87,3 +87,64 @@ def eval_command(
             typer.echo(f"  - {error}", err=True)
         raise typer.Exit(code=1) from None
     typer.echo(f"Report written: {report_path} (and the .json next to it)")
+
+
+@app.command("benchmark")
+def benchmark_command(
+    task: Annotated[
+        Literal["generation", "verification"],
+        typer.Option(help="Pipeline task whose model is benchmarked."),
+    ],
+    candidates: Annotated[Path, typer.Option(help="TOML file listing the candidate models.")],
+    budget_usd: Annotated[
+        float, typer.Option(min=0.0, help="Spend cap in USD, checked before each candidate.")
+    ],
+    repeat: Annotated[int, typer.Option(min=1, help="Runs per candidate (measures noise).")] = 1,
+    no_judge: Annotated[bool, typer.Option("--no-judge", help="Skip the LLM judge.")] = False,
+    no_langsmith: Annotated[
+        bool, typer.Option("--no-langsmith", help="Do not send LangSmith experiments.")
+    ] = False,
+    reference: Annotated[
+        list[Path],
+        typer.Option(help="Report JSON of the current configuration (repeat for several runs)."),
+    ] = [],  # noqa: B006
+    suite: Annotated[str, typer.Option(help="Evaluation suite to run (only 'mini').")] = "mini",
+    out: Annotated[Path, typer.Option(help="Directory of the benchmark reports.")] = Path(
+        "evals/benchmark"
+    ),
+) -> None:
+    """Benchmark candidate models for one task under a spend cap (costs real money)."""
+    if budget_usd <= 0:
+        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    # The ``evals`` package lives at the repository root, outside the installed package.
+    sys.path.insert(0, str(Path.cwd()))
+    import evals.benchmark as benchmark_module
+    from evals.runner import load_manifest
+
+    try:
+        load_manifest(suite)
+    except FileNotFoundError:
+        raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
+    configure_logging()
+    report = asyncio.run(
+        benchmark_module.run_benchmark(
+            suite=suite,
+            task=task,
+            candidates_path=candidates,
+            settings=_eval_settings(),
+            repeat=repeat,
+            budget_usd=budget_usd,
+            use_judge=not no_judge,
+            use_langsmith=not no_langsmith,
+            reference_paths=reference,
+            results_dir=Path("evals/results"),
+            out_dir=out,
+        )
+    )
+    stem = benchmark_module.benchmark_stem(report)
+    decision = report.decision
+    typer.echo(f"Benchmark written: {out / f'{stem}.md'} (and the .json next to it)")
+    typer.echo(
+        f"Decision: {decision.choice}, provisional={decision.provisional}, "
+        f"meets_cost_target={decision.meets_cost_target}"
+    )

@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 import evals.langsmith_experiment as ls_module
-from evals.report import SuiteReport
+from evals.report import SuiteReport, build_report
 from evals.runner import load_manifest, run_suite
 from quiztonic.config import Settings
 from quiztonic.llm.catalog import CatalogCheck
@@ -597,3 +597,36 @@ async def test_run_eval_aborts_when_the_catalog_check_fails(
         )
     assert "reasoning effort 'low'" in str(caught.value)
     assert not calls
+
+
+async def test_run_eval_delegates_to_evaluate_configuration(
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import evals.runner as runner_module
+    from evals.report import summary_stem
+
+    report = build_report(
+        suite="mini",
+        day=date(2026, 12, 2),
+        config_hash="abc12345",
+        models={"generation": "a/x"},
+        prompt_versions={},
+        documents=[],
+        judge_skipped=True,
+    )
+    seen: list[dict[str, Any]] = []
+
+    async def fake_evaluate(
+        suite: str, out_dir: Path, cfg: Settings, **kwargs: Any
+    ) -> list[SuiteReport]:
+        seen.append(kwargs)
+        return [report] * kwargs["repeat"]
+
+    monkeypatch.setattr(runner_module, "evaluate_configuration", fake_evaluate)
+
+    path = await runner_module.run_eval("mini", tmp_path, settings, use_langsmith=False)
+    assert path == tmp_path / f"{runner_module.report_stem(report)}.md"
+    path = await runner_module.run_eval("mini", tmp_path, settings, use_langsmith=False, repeat=3)
+    summary = runner_module.summarize_runs([report] * 3)
+    assert path == tmp_path / f"{summary_stem(summary)}.md"
+    assert [s["repeat"] for s in seen] == [1, 3]
