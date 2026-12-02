@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.6 (voir l'historique en fin de document) |
+| **Version** | 0.7 (voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Auteur** | Baptiste Veyrard |
 | **Statut** | Document vivant : il évolue au fil du développement |
@@ -49,7 +49,7 @@ Les démos RAG sont nombreuses et peu de projets publics montrent une **qualité
 | O1 | Livrer des QCM **fiables** : fondés sur la source, clé de réponse exacte, distracteurs plausibles | Taux de fidélité et de clé exacte ≥ 95 % (§10) |
 | O2 | **Couvrir** l'ensemble du document (ou de la zone ciblée), pas seulement quelques passages | Couverture@N ≥ 80 %, avec un gain mesuré face à une référence top-k naïve |
 | O3 | Rendre chaque question **traçable** jusqu'à sa source | 100 % des questions livrées ont au moins une citation localisée et valide |
-| O4 | **Maîtriser le coût** et le rendre visible | Coût réel par quiz renvoyé dans chaque réponse ; ≤ 0,10 $ pour un quiz de référence |
+| O4 | **Maîtriser le coût** et le rendre visible | Coût réel par quiz renvoyé dans chaque réponse ; ≤ 0,001 $ par question livrée, soit environ 0,01 $ pour un quiz de référence de 10 questions (§10.3) |
 | O5 | **Choisir les modèles sur des mesures** et non par défaut | Benchmark publié : frontière coût/qualité par tâche, configuration par défaut justifiée |
 | O6 | Rendre chaque génération **observable** | 100 % des générations tracées, trace retrouvable depuis l'identifiant renvoyé |
 | O7 | Rendre la qualité **rejouable** | Évaluation complète relançable en une commande ; résultats versionnés |
@@ -349,11 +349,17 @@ Quiz de référence : 10 questions, document d'environ 30 pages avec couche text
 | Couverture@N | ≥ 80 %, et supérieure d'au moins 20 points à la référence top-k *(choix par défaut pour l'écart)* |
 | Taux de livraison | ≥ 95 % *(choix par défaut)* |
 | Rappel du vérifieur | ≥ 80 % *(choix par défaut)* |
-| Coût par quiz | ≤ 0,10 $ (PDF avec couche texte ; le coût des documents OCRisés est publié à part) |
+| Coût par question livrée | ≤ 0,001 $, soit environ 0,01 $ pour le quiz de référence (PDF avec couche texte ; le coût des documents OCRisés est publié à part). Révisé en v0.7, voir ci-dessous |
 | Latence p95 | ≤ 90 s |
 | Accord juge/humain | ≥ 85 % par critère |
 | CER de l'OCR | ≤ 3 % sur des pages imprimées lisibles *(choix par défaut)* |
 | Citations valides (F-9) | 100 % |
+
+**Cible de coût (v0.7).** La cible passe de 0,10 $ par quiz à **0,001 $ par question livrée** :
+- Elle s'exprime par question, car le coût suit le nombre de questions demandées, et elle intègre les tentatives perdues (définition §10.1).
+- Le 2026-12-01, la configuration du MVP coûte environ 0,0028 $ par question livrée sur la suite `mini` (moyenne de 3 runs, `evals/results/COST.md`). L'ancienne cible était donc tenue avec une large marge, mais elle ne disait plus rien du coût réel.
+- La nouvelle cible demande de diviser ce coût par environ 3. Les leviers indépendants du modèle n'y suffisent pas (DESIGN C-20) : elle suppose des modèles moins chers à taux d'acceptation comparable, ce que le benchmark (F-38) doit trouver.
+- Les cibles de qualité restent prioritaires : la configuration par défaut est la moins chère qui les atteint toutes. Si aucune configuration candidate n'atteint 0,001 $ sans manquer une cible de qualité, la cible de coût sera révisée avec les chiffres du benchmark, et non l'inverse.
 
 ### 10.4 Succès « vitrine »
 
@@ -481,3 +487,4 @@ Calendrier indicatif pour 4 à 6 semaines à temps partiel. Chaque phase se term
 | 0.4 | 2026-11-27 | **Retour de l'implémentation du MVP** (identifiants inchangés). F-17 : champs `first_pass_rejections` et `models.embeddings` ; F-16 : `partial_reason` gagne `credit_limit_reached`, la limite de crédit n'est pas rejouable et arrête toute la requête ; Q-5 : les dépassements de délai des appels aux modèles comptent comme des échecs fournisseur (503 `upstream_unavailable`), et 503 `credit_limit_reached` si la limite de crédit est atteinte ; F-37 : précision sur les questions `multiple` faciles ; §10.1 : Couverture@N compte toutes les citations de chaque question ; Q-4 : la suite `mini` est faite de textes originaux CC0 ; nouvelle question ouverte Q-13 (frontière facile/moyen de F-10) ; §10.2 renvoie au README pour l'état des critères. | Exit check du MVP et réglage de la qualité (tâches 12b et 13) |
 | 0.5 | 2026-12-01 | Ajout d'une page de test minimale (`/demo`) pour essayer l'API depuis un navigateur : envoi d'un PDF ou d'un texte, affichage et correction du quiz. Outil de test, pas l'UI produit : D8 et les non-objectifs (§4.1) sont inchangés. | Demande de l'auteur |
 | 0.6 | 2026-12-01 | §10.1 : nouvelle métrique « coût par question livrée » (métrique principale du benchmark) ; le rejet au premier passage se mesure sur au moins 3 runs. Q-13 : constat du 2026-12-01, la question reste ouverte. Aucune exigence modifiée : les leviers de coût indépendants du modèle n'ont rien gagné au-delà du bruit (`evals/results/COST.md`). | Tour de réduction du coût par question |
+| 0.7 | 2026-12-02 | Cible de coût révisée (O4, §10.3) : **≤ 0,001 $ par question livrée** (environ 0,01 $ pour le quiz de référence de 10 questions), au lieu de ≤ 0,10 $ par quiz. Les cibles de qualité restent prioritaires : si aucune configuration du benchmark (F-38) ne tient le coût sans manquer une cible de qualité, la cible de coût sera révisée. | L'ancienne cible était tenue avec une marge d'un facteur 3 à 4 (environ 0,028 $ par quiz de 10 questions) et ne guidait plus le choix des modèles ; décision de l'auteur avant le benchmark |

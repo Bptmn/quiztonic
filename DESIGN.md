@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.7 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; voir l'historique en fin de document) |
+| **Version** | 0.8 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -473,9 +473,11 @@ Hypothèses : environ 19 000 tokens de document ; 13 générations (30 % de rég
 | Embeddings (index et requêtes) | ~25 000 | 0,0005 $ |
 | Génération | 65 000 / 9 000 | 0,011 $ |
 | Vérification | 65 000 / 8 000 | 0,011 $ |
-| **Total** | | **≈ 0,02 $** (cible : ≤ 0,10 $) |
+| **Total** | | **≈ 0,02 $** |
 
-Avec un modèle de milieu de gamme (2 / 10 $ par million de tokens) pour la génération et la vérification, le même quiz coûterait environ 0,44 $. Seuls des modèles légers tiennent donc la cible : c'est précisément ce que le benchmark devra confirmer en qualité. C'est un argument central pour le README.
+Avec un modèle de milieu de gamme (2 / 10 $ par million de tokens) pour la génération et la vérification, le même quiz coûterait environ 0,44 $. Seuls des modèles légers sont donc envisageables. C'est un argument central pour le README.
+
+Depuis le PRD 0.7, la cible est de **0,001 $ par question livrée**, soit environ 0,01 $ pour ce quiz. Les modèles du MVP ne la tiennent pas : ils coûtent environ 0,0028 $ par question livrée sur la suite `mini` (`evals/results/COST.md`). Le benchmark (F-38) doit trouver des modèles environ 3 fois moins chers à taux d'acceptation comparable, sans manquer les cibles de qualité.
 
 ### 11.3 Latence estimée
 
@@ -783,3 +785,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.5 | 2026-12-01 | Page de test minimale : `api/demo.py` sert `api/static/demo.html` sur `GET /demo` (et redirige `/`), hors contrat OpenAPI, désactivable par `QUIZTONIC_DEMO_ENABLED` (§13). Un seul fichier HTML sans ressource externe, simple client des endpoints publics avec la clé de l'opérateur : aucune logique côté serveur. Ce n'est pas l'UI produit (D8 inchangée). |
 | 0.6 | 2026-12-01 | Retour du premier test manuel : §14 (événement `slot_finished` par slot, `/v1/health` exclu du journal d'accès) ; prompt de génération (l'explication désigne les options par leur contenu, jamais par un numéro ou une lettre) ; icône déclarée par la page `/demo`. |
 | 0.7 | 2026-12-01 | Tour de réduction du coût par question (`evals/results/COST.md`). Décisions C-17 à C-20. §13 : `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE`. §14 : réglages de raisonnement dans les métadonnées de trace. §15 : historique des slots et questions livrées dans le JSON d'évaluation, ventilation des rejets par motif et par difficulté, coût par question livrée, `--repeat N` ; le hash de configuration couvre le raisonnement quand il est défini. Tableau des risques : nouveau constat sur les rejets. Retour de régénération et prompts inchangés (1a et 2b mesurés puis annulés). |
+| 0.8 | 2026-12-02 | §11.2 : cible de coût alignée sur le PRD 0.7 (≤ 0,001 $ par question livrée) ; les modèles du MVP ne la tiennent pas (environ 0,0028 $). |
