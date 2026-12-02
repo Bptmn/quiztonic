@@ -1,6 +1,6 @@
 # Options indéterminables : que faire quand le vérifieur ne tranche pas ? (2026-12-03)
 
-Le vérifieur juge chaque option `correct`, `incorrect` ou `not_determinable` (DESIGN §9.2). Aujourd'hui, le code rejette la question avec le motif `key_exact` dès qu'une option est `not_determinable`, même quand la clé est exacte (DESIGN §9.3). Ce rapport mesure ce que coûte cette règle, ce que cachent ces options, et ce que donneraient trois autres règles.
+Le vérifieur juge chaque option `correct`, `incorrect` ou `not_determinable` (DESIGN §9.2). Aujourd'hui, le code rejette la question avec le motif `key_exact` dès qu'une option est `not_determinable`, même quand la clé est exacte (DESIGN §9.3). Ce rapport mesure ce que coûte cette règle, ce que cachent ces options, et ce que donneraient trois autres règles. Il les compare aussi à l'escalade que recommande RETRIEVAL.md : revérifier avec le document entier quand une option reste indéterminable.
 
 Configuration mesurée `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b` (effort par défaut), preuves top-3 dense.
 
@@ -31,11 +31,18 @@ Configuration mesurée `4627ea8a` : génération `anthropic/claude-haiku-5.5`, v
   - Il coûte 0,00044 $ par appel, soit 3 à 10 % du coût par question livrée.
   - Il garde l'essentiel de la baisse de coût : −3 % sur `mini`, −5 % sur `fiction`, −17 % sur `long`.
 - **La règle selon le type (c) n'apporte rien :** elle est identique à (a) sur les questions `single`, un peu plus chère sur `long` (−17 % au lieu de −19 %), et elle ne protège pas contre le défaut planté, qui est une question `single`.
+- **L'escalade (RETRIEVAL.md) arrête aussi bien le défaut planté, mais coûte plus cher que la règle actuelle.**
+  - Sur les mêmes 88 éléments `uncited_true_distractor` vérifiés dans les deux modes, il en passe 1 sous l'escalade, comme sous la règle actuelle et sous (b). Il en passe 3 sous (a).
+  - Simulée sur les runs, l'escalade coûte +8 % (`mini`), +12 % (`fiction`) et +11 % (`long`) par question livrée par rapport à la règle actuelle. L'escalade coûte 11 à 33 % de plus que (b).
+  - L'escalade abaisse moins le rejet au premier passage : 27,4 %, contre 22,2 % pour (b).
+  - Combinée à (a), elle revient au coût actuel (−1 à +3 %), avec le rejet au premier passage le plus bas (20,8 %) ; 2 défauts plantés sur 88 passent.
 - **Recommandation :** (b), avec deux conditions :
   - une erreur ou un délai dépassé du solveur rejette la question ;
   - la latence du solveur est mesurée avant de changer le défaut.
 
-  Si Baptiste préfère ne pas ajouter de quatrième modèle au pipeline, (a) seule reste défendable. Sur les données réelles, elle ne s'est jamais trompée. Son risque est borné à environ 0,7 % des questions livrées sur les documents longs.
+  Deux alternatives défendables :
+  - l'escalade, si Baptiste ne veut pas de quatrième modèle et veut que le texte de F-13(b) reste vrai à la lettre (chaque option contrôlée contre le document entier). Elle coûte 11 à 33 % de plus que (b) par question livrée ;
+  - (a) seule, la moins chère. Sur les données réelles, elle ne s'est jamais trompée. Son risque est borné à environ 0,7 % des questions livrées sur les documents longs.
 - **La décision revient à Baptiste.** Aucun défaut du produit n'a changé. Le texte proposé pour PRD F-13(b) et DESIGN §9.3 est en fin de rapport.
 
 ## Protocole
@@ -48,7 +55,7 @@ Configuration mesurée `4627ea8a` : génération `anthropic/claude-haiku-5.5`, v
 | Rejeux du 2026-12-02 (RETRIEVAL.md) | 175 candidates `long` en top-3, top-8 et document entier, défauts plantés `long`, rejeux `mini` et `fiction` | `evals/benchmark/2026-12-02_replay_*` |
 | Rejeux du 2026-12-03 (ce rapport) | Défauts plantés `wrong_key`, `true_distractor` et `uncited_true_distractor` sur `mini` et `fiction`, `uncited_true_distractor` sur `long`, en top-3 et en document entier | `evals/benchmark/2026-12-03_replay_*` |
 | Solveur à l'aveugle | 2 modèles sur les mêmes 94 candidates ; rappel du meilleur sur 90 défauts plantés | `evals/benchmark/2026-12-03_blind_*` |
-| Recalcul | Toutes les règles, sur toutes les sources | `evals/benchmark/2026-12-03_key_rules_5bbbad9e.md` |
+| Recalcul | Toutes les règles et l'escalade, sur toutes les sources | `evals/benchmark/2026-12-03_key_rules_082e2199.md` (`5bbbad9e` : la même chose, sans l'escalade) |
 
 ### Recalcul hors ligne (`quiztonic key-rules`)
 
@@ -197,6 +204,79 @@ Même lot de 94 candidates pour les deux modèles :
   - `qwen/qwen3.5-flash-02-23` a répondu 404 à chaque appel sous notre politique de données.
 - **Délais dépassés.** 6 appels de deepseek sur 184 ont dépassé 180 s. La latence n'a pas été mesurée appel par appel. C'est un risque pour l'échéance de 120 s (F-16), à mesurer avant d'activer (b).
 
+### 6. Comparaison avec l'escalade (RETRIEVAL.md, section 7)
+
+L'escalade garde la règle stricte. Elle vérifie avec le top-3, puis revérifie une fois avec le document entier une candidate dont une option reste indéterminable, et retient ce second verdict.
+
+Elle est simulée comme dans RETRIEVAL.md (`quiztonic key-rules --escalate`). On apparie le rejeu top-3 et le rejeu en document entier des mêmes candidates. Le verdict retenu est celui du document entier si le verdict top-3 a une option indéterminable, sinon celui du top-3.
+
+Sur les runs, chaque tentative escaladée est jugée sur son verdict en document entier, et l'historique est tronqué comme pour les autres règles. Il fallait donc les verdicts en document entier de toutes les candidates des runs. Deux rejeux ont été ajoutés pour les runs r2 et r3 de `mini` et `fiction` (`--whole`, 0,073 $). Ceux des runs `long` et des runs r1 existaient déjà.
+
+Coût d'une revérification, mesuré sur ces rejeux : 0,00057 $ sur `mini`, 0,00050 $ sur `fiction`, 0,00251 $ sur `long`. Sur `long`, c'est plus qu'une tentative entière (0,00197 $).
+
+Les combinaisons appliquent (a) ou (b) au verdict que l'escalade retient :
+- « escalade + (a) » accepte une option encore indéterminable avec le document entier ;
+- « escalade + (b) » soumet cette option au solveur.
+
+**Runs** (288 créneaux, mêmes runs que la section 2) :
+
+| Stratégie | Rejet au 1er passage | Livrées | Revérifications | Coût / question livrée `mini` | `fiction` | `long` |
+|---|---|---|---|---|---|---|
+| actuelle (stricte) | 99 (34,4 %) | 277 | 0 | 0,00075 $ | 0,00078 $ | 0,00347 $ |
+| (a) | 63 (21,9 %) | 284 | 0 | −9 % | −15 % | −19 % |
+| (b) | 64 (22,2 %) | 284 | 0 | −3 % | −5 % | −17 % |
+| escalade (stricte) | 79 (27,4 %) | 281 | 77 | +8 % | +12 % | +11 % |
+| escalade + (a) | 60 (20,8 %) | 285 | 72 | +3 % | −1 % | 0 % |
+| escalade + (b) | 64 (22,2 %) | 285 | 72 | +8 % | +10 % | +1 % |
+
+- 3 revérifications sur 77 n'ont pas de verdict en document entier enregistré : elles gardent leur verdict top-3.
+- L'escalade se déclenche ici, comme dans RETRIEVAL.md, dès qu'une option est indéterminable, même si un autre critère échoue.
+- Si elle ne se déclenche que lorsque l'option indéterminable est le seul échec, elle revérifie moins et coûte moins :
+  - escalade seule : +6 % (`mini`), +8 % (`fiction`), +7 % (`long`) ;
+  - escalade + (a) : +2 %, −3,5 %, −1 %.
+
+  Elle reste plus chère que (b) dans les deux cas.
+- Ces chiffres confirment l'estimation de RETRIEVAL.md (environ +11 % vers 40 pages) sur les documents longs, mais pas sur les petits. RETRIEVAL.md y prévoyait un surcoût quasi nul ; la simulation sur les runs donne +8 % sur `mini`.
+
+**Candidates rejouées, `long`** (169 candidates vérifiées dans les deux modes, 43 escaladées, soit 25 %) :
+
+| Stratégie | Acceptées | Coût / vérification |
+|---|---|---|
+| actuelle (stricte) | 108 (63,9 %) | 0,00062 $ |
+| (a) et (b) | 137 (81,1 %) | 0,00062 $, plus le solveur pour (b) |
+| document entier partout (stricte) | 127 (75,1 %) | 0,00251 $ |
+| escalade (stricte) | 128 (75,7 %) | 0,00125 $ |
+| escalade + (a) ou + (b) | 140 (82,8 %) | 0,00125 $ |
+
+Ces chiffres retrouvent ceux de RETRIEVAL.md (63,9 %, 75,1 %, 75,7 %). L'écart entre (a) et l'escalade vient des options qui restent indéterminables même avec le document entier : l'escalade les rejette, (a) les accepte. D'après le classement à la main (section 1), ces options sont fausses.
+
+**Défauts plantés**, sur les éléments vérifiés dans les deux modes. Chaque cellule compte les défauts qui passent la vérification :
+
+| Défaut | Éléments | actuelle | (a) | (b) | document entier partout | escalade | escalade + (a) | escalade + (b) |
+|---|---|---|---|---|---|---|---|---|
+| `wrong_key` (`long`) | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `true_distractor` (`long`) | 30 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| `uncited_true_distractor`, toutes suites | 88 | 1 | 3 | 1 | 0 | 1 | 2 | 1 |
+| dont `long` | 26 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `wrong_passage` (`long`) | 29 | 22 | 24 | 24 | 29 | 29 | 29 | 29 |
+
+- **Sur le test clé, l'escalade fait aussi bien que (b), et pas mieux.**
+  - Sur `long`, elle revérifie 7 des 26 défauts plantés, et le document entier les rejette tous. Elle arrête ainsi le défaut que (a) laisse passer.
+  - Le seul défaut qui passe l'escalade, la règle actuelle et (b) est une question `mini` dont le vérifieur top-3 a jugé l'option vraie `incorrect`. Elle n'est donc pas escaladée. Seul le document entier partout l'arrête.
+- **`wrong_passage`** : l'escalade, comme le document entier partout, ne repère plus les citations déplacées. En production, le pré-contrôle `citation_not_found` les arrête avant le vérifieur (section 4).
+- Un des 6 défauts `mini` du rejeu `ada56fef` n'a pas de jumeau dans le rejeu en document entier, d'où 88 éléments et non 89.
+
+**Ce qui distingue (b) et l'escalade, à sécurité égale sur les défauts plantés :**
+
+| | (b) solveur à l'aveugle | escalade |
+|---|---|---|
+| Coût / question livrée par rapport à aujourd'hui | −3 à −17 % | +8 à +12 % |
+| Rejet au premier passage | 22,2 % | 27,4 % |
+| Modèles en production | un de plus (troisième famille, prompt et schéma propres) | aucun de plus |
+| Ce qui est vérifié | une option non tranchée passe si un lecteur indépendant ne peut pas la défendre | chaque option non tranchée est revue contre le document entier : F-13(b) à la lettre |
+| Coût selon la taille du document | constant : le solveur ne voit que les passages | croissant ; RETRIEVAL.md l'estime à environ 1,4 × au plafond de 250 000 caractères |
+| Délais dépassés | 6 appels sur 184 à 180 s | 2,6 % des appels en document entier sur `long` (RETRIEVAL.md) |
+
 ## Recommandation
 
 1. **Adopter (b)** :
@@ -211,10 +291,12 @@ Même lot de 94 candidates pour les deux modèles :
    - fixer son délai propre (court, par exemple 30 à 60 s) d'après cette mesure ;
    - vérifier que le taux de délais dépassés reste sous 2 %.
 3. **Si Baptiste préfère ne pas ajouter de modèle :**
-   - (a) seule donne la plus forte baisse de coût (−9 à −19 %) avec le code le plus simple, et elle ne s'est jamais trompée sur les données réelles ;
-   - son risque mesuré : 3,4 % des distracteurs vrais non cités plantés passent, soit au plus environ 0,7 % des questions livrées sur les documents longs.
-4. **Écarter (c)** : aucun gain mesurable, et sa justification est circulaire.
-5. Suites possibles, hors de ce rapport :
+   - **l'escalade** (RETRIEVAL.md) arrête les défauts plantés aussi bien que (b) et applique F-13(b) à la lettre. Elle coûte +8 à +12 % par question livrée par rapport à aujourd'hui, et 11 à 33 % de plus que (b) ;
+   - **(a) seule** donne la plus forte baisse de coût (−9 à −19 %) avec le code le plus simple, et elle ne s'est jamais trompée sur les données réelles. Son risque mesuré : 3 défauts plantés sur 88 passent, soit au plus environ 0,7 % des questions livrées sur les documents longs ;
+   - **escalade + (a)** est un compromis : le coût d'aujourd'hui, le rejet au premier passage le plus bas (20,8 %), 2 défauts plantés sur 88.
+4. **Ne pas combiner l'escalade et (b)** : cette combinaison coûte plus que (b) seule (+1 à +10 % par rapport à aujourd'hui), sans gain mesuré sur les défauts plantés.
+5. **Écarter (c)** : aucun gain mesurable, et sa justification est circulaire.
+6. Suites possibles, hors de ce rapport :
    - essayer deepseek sans raisonnement, ou un autre solveur moins cher, pour réduire les 945 tokens de sortie par appel ;
    - remplacer le classement à la main par l'annotation humaine de N-2.
 
@@ -223,6 +305,8 @@ Même lot de 94 candidates pour les deux modèles :
 ### PRD F-13, critère (b)
 
 > (b) **clé exacte** : la vérité de **chaque option** est contrôlée contre le document **entier**, et pas seulement contre le passage cité. Pour `single`, exactement une option est vraie ; pour `multiple`, l'ensemble des options vraies est exactement l'ensemble déclaré. Une option que le vérifieur ne peut pas trancher ne rejette pas la question à elle seule : un second modèle, d'une autre famille et qui ne connaît pas la clé, juge alors si une option hors de la clé est défendable. La question est rejetée s'il en trouve une, ou s'il ne répond pas.
+
+Si Baptiste choisit l'escalade, le texte à reprendre est celui de RETRIEVAL.md (« Changements proposés »).
 
 Critère d'acceptation, à compléter :
 
@@ -241,13 +325,13 @@ Critère d'acceptation, à compléter :
 
 ### DESIGN §15, commandes du benchmark
 
-> - `quiztonic key-rules --runs <rapport.json> --replay <rejeu.json> --blind <solveur.json>` recalcule hors ligne, sans appel de modèle, le rejet au premier passage, les tentatives, les questions livrées et le coût par question livrée sous plusieurs règles de clé, à partir des verdicts enregistrés.
+> - `quiztonic key-rules --runs <rapport.json> --replay <rejeu.json> --blind <solveur.json>` recalcule hors ligne, sans appel de modèle, le rejet au premier passage, les tentatives, les questions livrées et le coût par question livrée sous plusieurs règles de clé, à partir des verdicts enregistrés. `--escalate <top3.json>=<entier.json>` et `--whole <entier.json>` y ajoutent l'escalade vers le document entier, simulée sur les rejeux appariés et sur les runs.
 > - `quiztonic blind-solve --model <modèle> --budget-usd <plafond>` demande à un modèle d'une autre famille, qui ne voit ni la clé ni l'explication, quelles options sont défendables ; `--all-planted <défaut>` mesure son rappel sur des défauts plantés.
 > - `--plant uncited_true_distractor` plante un distracteur vrai sans citation.
 
 ### DESIGN §22, nouvelle décision
 
-> | C-25 | Une option indéterminable ne rejette pas seule ; contrôle à l'aveugle par un modèle d'une troisième famille | Règle stricte ; option indéterminable acceptée sans contrôle ; règle selon le type | Étude du 2026-12-03 (`evals/results/UNDETERMINED.md`) : la règle stricte explique 36 % des rejets au premier passage ; 0 distracteur indéterminable vrai sur 48 classés et 97 rejoués ; le contrôle à l'aveugle arrête les distracteurs vrais non cités que l'acceptation seule laisse passer, pour 3 à 10 % du coût par question livrée |
+> | C-25 | Une option indéterminable ne rejette pas seule ; contrôle à l'aveugle par un modèle d'une troisième famille | Règle stricte ; option indéterminable acceptée sans contrôle ; règle selon le type ; escalade vers le document entier (RETRIEVAL.md) | Étude du 2026-12-03 (`evals/results/UNDETERMINED.md`) : la règle stricte explique 36 % des rejets au premier passage ; 0 distracteur indéterminable vrai sur 48 classés et 97 rejoués ; le contrôle à l'aveugle arrête les distracteurs vrais non cités que l'acceptation seule laisse passer, comme l'escalade, pour 3 à 10 % du coût par question livrée, contre +8 à +12 % pour l'escalade |
 
 ## Limites
 
@@ -255,16 +339,18 @@ Critère d'acceptation, à compléter :
 - **Défaut synthétique.** `uncited_true_distractor` est construit à partir de questions `multiple` : l'option vraie vient du même document, souvent d'un passage voisin. Un distracteur vrai par la seule connaissance générale n'est pas testé. Le solveur, qui accepte les faits bien établis, devrait mieux le repérer que le vérifieur, mais ce n'est pas mesuré.
 - **Simulation des runs.** Elle suppose que les tentatives gardées auraient reçu les mêmes verdicts et que les régénérations n'auraient pas changé (voir le protocole).
 - **Solveur.** Il n'a pas été rejoué plusieurs fois : son bruit d'un appel à l'autre n'est pas mesuré. Sa latence ne l'est pas non plus. Son coût est mesuré sur des candidates d'évaluation, avec environ 1 800 tokens d'entrée par appel ; en production, avec le document entier pour les petits documents, l'entrée serait plus longue.
+- **Escalade simulée**, pas exécutée. Elle combine deux vérifications indépendantes : elle ne capte ni l'effet d'un second appel sur la même question, ni la latence réelle. Revérifier une question rejetée lui donne aussi une seconde chance, et une part du gain peut venir du bruit du vérifieur (RETRIEVAL.md, section 7).
 - **Classement fait par Claude**, pas par un humain.
 
 ## Dépenses
 
 | Poste | Coût |
 |---|---|
-| Rejeux du vérifieur (7 runs, 317 éléments) | 0,241 $ |
+| Rejeux du vérifieur avec défauts plantés (7 runs, 317 éléments) | 0,241 $ |
+| Rejeux en document entier des runs r2 et r3 de `mini` et `fiction`, pour l'escalade (156 éléments) | 0,073 $ |
 | Solveur à l'aveugle (mistral-small, 2 runs de deepseek, 1 essai qwen raté) | 0,110 $ |
 | Recalculs `key-rules` | 0 $ |
-| **Total** | **0,35 $** |
+| **Total** | **0,42 $** |
 
 Aucun run n'a dépassé 0,10 $.
 
@@ -304,10 +390,19 @@ uv run --env-file .env quiztonic blind-solve --model deepseek/deepseek-v4-flash-
 uv run --env-file .env quiztonic blind-solve --model deepseek/deepseek-v4-flash-0731 --reasoning low --budget-usd 0.08 $(for f in evals/benchmark/2026-12-03_replay_*uncited*.json; do echo --replay $f; done) --all-planted uncited_true_distractor
 ```
 
-Recalcul de toutes les règles, hors ligne :
+Rejeux en document entier des runs r2 et r3, pour l'escalade sur les runs (de même sur `fiction` avec `--suite fiction`) :
 
 ```bash
-uv run quiztonic key-rules ${=RUNS} ${=REPS} --blind evals/benchmark/2026-12-03_blind_deepseek-deepseek-v4-flash-0731@low_c07361bb.json
+uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/2026-12-02_4627ea8a_nojudge_r3.json --full-document
+```
+
+Recalcul de toutes les règles et de l'escalade, hors ligne :
+- `ESC` apparie chaque rejeu top-3 à son rejeu en document entier (`--escalate TOP3.json=FULL.json`, 8 paires) ;
+- `ESC` ajoute aussi les deux rejeux r2 et r3 (`--whole`) ;
+- les 8 paires sont les titres des tables d'escalade du rapport `evals/benchmark/2026-12-03_key_rules_082e2199.md`.
+
+```bash
+uv run quiztonic key-rules ${=RUNS} ${=REPS} ${=ESC} --blind evals/benchmark/2026-12-03_blind_deepseek-deepseek-v4-flash-0731@low_c07361bb.json
 ```
 
 `--dry-run` sur `blind-solve` compte les éléments sans appeler de modèle.
@@ -316,9 +411,10 @@ uv run quiztonic key-rules ${=RUNS} ${=REPS} --blind evals/benchmark/2026-12-03_
 
 1. **Règle de clé** :
    - (b), le contrôle à l'aveugle (recommandé) ;
+   - l'escalade de RETRIEVAL.md, ou l'escalade combinée à (a) ;
    - (a), l'option indéterminable acceptée sans contrôle ;
    - ou la règle stricte actuelle.
 2. **Si (b)** :
    - accord pour une quatrième tâche de modèle en production (`blind`, deepseek, effort `low`) ;
    - accord pour une mesure de latence sur `long` avant d'en faire le défaut.
-3. **Ordre avec RETRIEVAL.md** : appliquer d'abord le document entier sous 20 000 caractères, qui réduit le nombre d'options indéterminables, puis cette règle ; ou les deux ensemble.
+3. **Lien avec RETRIEVAL.md** : (b) et l'escalade répondent au même problème. En choisir une rend l'autre inutile, sauf « escalade + (a) ».
