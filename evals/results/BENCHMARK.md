@@ -227,3 +227,19 @@ Lecture :
   - les preuves récupérées dans tout le document contiennent souvent le passage d'origine.
 
   En production, ce cas est en grande partie couvert avant le vérifieur : un extrait cité qui ne figure pas dans son passage est rejeté de façon déterministe (`citation_not_found`). La faiblesse commune aux deux vérifieurs porte sur un cas plus subtil, qu'aucune mesure ne couvre encore : un extrait présent dans le passage mais insuffisant pour justifier la réponse.
+
+## Test de réponse
+
+`openai/gpt-oss-120b` répond aux 243 questions livrées le 2026-12-01 (`quiztonic answer-check`). Les options sont mélangées et la clé n'est pas montrée. Rapport : `evals/benchmark/2026-12-02_answer_openai-gpt-oss-120b_b18b24ba.md`. Dépense : 0,05 $.
+
+| Condition | Résultat |
+|---|---|
+| Options seules, sans aucun passage | 98,4 % de réponses justes (`single` : 195 / 195 ; `multiple` : 44 / 48). Le hasard donne 25 %. |
+| Réponse unique, bonne réponse la plus longue ou non | 100 % dans les deux cas |
+| Questions difficiles à deux passages ou plus, un seul passage fourni | 53 sur 54 résolues avec un passage seul (96,6 % des appels) |
+
+Lecture :
+- **Sur la suite `mini`, le modèle connaît les réponses sans lire le document.** Les quatre textes portent sur des sujets de manuel scolaire : photosynthèse, Révolution française, tectonique des plaques, vaccins. Ce test ne peut donc mesurer ici ni la devinabilité des questions, ni le besoin de synthèse des questions difficiles : la culture générale du modèle masque les deux.
+- **La longueur de la bonne réponse n'est pas l'indice utilisé** : le score est le même quand elle n'est pas la plus longue.
+- **Le résultat sur un passage seul va dans le même sens que le constat du 2026-12-01** (les questions difficiles tiennent dans un seul passage), mais il ne le prouve pas, pour la même raison.
+- **Pour que ces mesures aient un sens**, la suite d'évaluation doit contenir au moins un document aux faits inventés, que le modèle ne peut pas connaître. Sur des questions vraiment fondées sur ce document, la condition « options seules » devrait retomber près du hasard.
