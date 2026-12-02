@@ -42,6 +42,7 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
    ```
 
    Sans Docker : `make run` (ou `uv run --env-file .env uvicorn quiztonic.api.app:create_app --factory`).
+   Pour essayer la page de démo avec une clé jetable, sans toucher à `.env` : `make demo` (voir « Interface de test »).
    Les variables `QUIZTONIC_*` et `OPENROUTER_API_KEY` sont lues dans `.env` par l'application elle-même, mais le SDK LangSmith ne lit que les vraies variables d'environnement :
    hors Docker, chargez `.env` avec `uv run --env-file .env …` (ce que font `make run` et `make eval` quand `.env` existe), sinon les `LANGSMITH_*` sont ignorées.
    Avec Docker, `compose.yaml` charge déjà `.env`.
@@ -69,9 +70,33 @@ La génération est synchrone : une requête peut durer plusieurs dizaines de se
 
 ## Interface de test
 
-Une page minimale est servie par l'API elle-même : ouvrez <http://localhost:8000/demo> (la racine `/` y redirige).
+Une page minimale est servie par l'API elle-même sur `/demo` (la racine `/` y redirige).
 
-1. Collez la **clé client** générée à l'étape 1 (son empreinte doit figurer dans `QUIZTONIC_API_KEY_HASHES`).
+### En une commande
+
+```bash
+make demo
+```
+
+`make demo` lance `./start_demo.sh`, qui :
+
+1. vérifie que `uv` est installé, que `.env` existe (sans en lire le contenu) et que le port est libre. Si le port est pris, le script dit qui l'occupe, par exemple le conteneur `docker compose`, et propose de l'arrêter ou de changer de port ;
+2. génère une **clé client éphémère** avec `quiztonic hash-key --plain`. Seule son empreinte est transmise au serveur, par variable d'environnement : elle remplace pour ce serveur les empreintes de `.env`, qui n'est jamais modifié ;
+3. lance uvicorn sur `127.0.0.1`, avec rechargement à chaque modification de `src/`. Le serveur reçoit `.env` par `uv run --env-file`, donc les `LANGSMITH_*` sont prises en compte ;
+4. attend `/v1/ready`, puis vérifie gratuitement que la clé est acceptée : une requête vide est refusée en 422, sans appel de modèle ;
+5. affiche l'adresse de la page et la clé, qu'il copie aussi dans le presse-papiers (`pbcopy` sur macOS), puis ouvre la page dans le navigateur ;
+6. affiche les journaux du serveur en direct, en lignes lisibles et colorées ;
+7. au **Ctrl+C**, arrête uvicorn et tous ses processus, puis libère le port. La clé éphémère cesse alors de fonctionner.
+
+Options : `make demo PORT=8001` (ou `./start_demo.sh --port 8001`) pour un autre port, `ARGS=--no-open` (ou `--no-open`) pour ne pas ouvrir le navigateur. La variable `READY_TIMEOUT` règle le délai d'attente du serveur (60 s par défaut) et `NO_COLOR=1` retire les couleurs.
+
+### À la main
+
+Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://localhost:8000/demo>. Il vous faut alors une clé client dont l'empreinte figure dans `QUIZTONIC_API_KEY_HASHES` (étape 1 du démarrage rapide).
+
+### Utiliser la page
+
+1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
 2. Choisissez un **PDF** avec couche texte, ou collez un texte ou du Markdown (500 caractères minimum).
 3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
 

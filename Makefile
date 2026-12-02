@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test run eval
+.PHONY: install lint format typecheck test run demo eval
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
@@ -23,6 +23,11 @@ test:
 
 run:
 	uv run $(ENV_FILE) uvicorn quiztonic.api.app:create_app --factory --reload --no-access-log
+
+# One-command local demo: ephemeral client key, reload, /demo opened, live logs (start_demo.sh).
+# Options: make demo PORT=8001 ARGS=--no-open
+demo:
+	@./start_demo.sh $(ARGS)
 
 eval:
 	uv run $(ENV_FILE) quiztonic eval --suite mini
