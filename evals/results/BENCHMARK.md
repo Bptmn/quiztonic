@@ -185,7 +185,7 @@ Lecture :
 
 ## Décision et réserves
 
-**Configuration par défaut retenue : `anthropic/claude-haiku-5.5` en génération, `openai/gpt-oss-120b` en vérification** (commit `d36859b`). Le gain se résume ainsi :
+**Configuration par défaut retenue : `anthropic/claude-haiku-5.5` en génération, `openai/gpt-oss-120b` en vérification** (commit `d36859b`). L'auteur a confirmé ce choix le 2026-12-02, en connaissance de la réserve sur la permissivité du vérifieur. Le gain se résume ainsi :
 - de 0,0029 à 0,0019 $ par question livrée, soit environ 0,029 à 0,019 $ pour un quiz de 10 questions ;
 - 52 % de qualité par dollar en plus ;
 - aucune baisse mesurable par le juge.
