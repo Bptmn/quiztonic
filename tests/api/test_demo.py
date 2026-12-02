@@ -18,6 +18,12 @@ async def test_demo_page_is_served_as_html(api_client: httpx.AsyncClient) -> Non
     assert "/v1/quizzes" in page
 
 
+async def test_demo_file_field_accepts_markdown_and_text(api_client: httpx.AsyncClient) -> None:
+    # .md and .txt files are read by the browser and sent as JSON to /v1/quizzes.
+    page = (await api_client.get("/demo")).text
+    assert 'accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt"' in page
+
+
 async def test_demo_page_is_self_contained(api_client: httpx.AsyncClient) -> None:
     page = (await api_client.get("/demo")).text
     # No third-party script or stylesheet: the page must work offline next to the API.

@@ -81,6 +81,8 @@ def test_generation_report_serializes_design_shape() -> None:
         seed=1,
         partial_reason=None,
         warnings=[],
+        skipped_pages=[],
+        damaged_pages=[],
         request_id="req_1",
         trace_id="t",
     )

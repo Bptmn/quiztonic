@@ -60,6 +60,8 @@ def _result(questions: list[Question], *, requested: int, first_pass: int) -> Qu
         seed=1,
         partial_reason="budget_exhausted" if len(questions) < requested else None,
         warnings=[],
+        skipped_pages=[],
+        damaged_pages=[],
         request_id="r",
         trace_id="t",
     )

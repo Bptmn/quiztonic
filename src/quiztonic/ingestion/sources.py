@@ -9,7 +9,12 @@ from quiztonic.domain.document import Document, DocumentStats, Page
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.normalize import normalize_text
-from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.pdf import (
+    PdfPage,
+    describe_skipped_pages,
+    extract_pdf_pages,
+    pages_phrase,
+)
 from quiztonic.ingestion.segment import build_passages, single_section, split_markdown_sections
 
 
@@ -42,21 +47,39 @@ def _check_length(text: str, limits: Limits) -> None:
         )
 
 
+_NO_TEXT_ADVICE = (
+    "Send a PDF exported with its text layer, or the text itself as plain text or Markdown "
+    "to POST /v1/quizzes."
+)
+
+
+def _no_text_layer(pages: list[PdfPage], text: str | None, limits: Limits) -> PdfNoTextLayer:
+    """The 422 that names the pages without usable text, their likely cause and what to do."""
+    kept = [n for n, page in enumerate(pages, start=1) if page.text is not None]
+    if text is None:
+        intro = f"None of the {len(pages)} pages of the PDF has a usable text layer."
+    else:
+        verb = "has" if len(kept) == 1 else "have"
+        intro = (
+            f"Only {pages_phrase(kept)} of {len(pages)} {verb} a usable text layer "
+            f"({len(text)} characters, below the minimum of {limits.min_chars})."
+        )
+    return PdfNoTextLayer(f"{intro} {describe_skipped_pages(pages)} {_NO_TEXT_ADVICE}")
+
+
 def _ingest_pdf(source: PdfSource, limits: Limits) -> Document:
     raw_pages = extract_pdf_pages(source.data, limits)
-    skipped = [number for number, raw in enumerate(raw_pages, start=1) if raw is None]
+    skipped = [number for number, page in enumerate(raw_pages, start=1) if page.text is None]
     if len(skipped) == len(raw_pages):
-        raise PdfNoTextLayer(
-            f"None of the {len(raw_pages)} pages of the PDF has a text layer (scanned document?)."
-        )
+        raise _no_text_layer(raw_pages, None, limits)
 
     parts: list[str] = []
     pages: list[Page] = []
     offset = 0
     for number, raw in enumerate(raw_pages, start=1):
-        if raw is None:
+        if raw.text is None:
             continue
-        page_text = normalize_text(raw)
+        page_text = normalize_text(raw.text)
         if parts:
             offset += len(_PAGE_SEPARATOR)
         pages.append(
@@ -65,9 +88,16 @@ def _ingest_pdf(source: PdfSource, limits: Limits) -> Document:
         parts.append(page_text)
         offset += len(page_text)
     text = _PAGE_SEPARATOR.join(parts)
+    # Too short because pages hold their content outside the text layer (not merely blank):
+    # say which pages and why, rather than a bare "document too short".
+    if len(text) < limits.min_chars and any(
+        page.skip_reason not in (None, "no_text") for page in raw_pages
+    ):
+        raise _no_text_layer(raw_pages, text, limits)
     _check_length(text, limits)
 
     sections = single_section(text)
+    damaged = [n for n, page in enumerate(raw_pages, start=1) if page.damaged]
     return Document(
         text=text,
         source_type="pdf",
@@ -76,7 +106,9 @@ def _ingest_pdf(source: PdfSource, limits: Limits) -> Document:
         passages=build_passages(text, sections, pages),
         language=detect_language(text),
         fingerprint=hashlib.sha256(source.data).hexdigest(),
-        stats=DocumentStats(pages=len(raw_pages), chars=len(text), skipped_pages=skipped),
+        stats=DocumentStats(
+            pages=len(raw_pages), chars=len(text), skipped_pages=skipped, damaged_pages=damaged
+        ),
     )
 
 

@@ -151,6 +151,8 @@ def assemble(
         seed=seed,
         partial_reason=partial_reason,
         warnings=warnings,
+        skipped_pages=ctx.document.stats.skipped_pages,
+        damaged_pages=ctx.document.stats.damaged_pages,
         request_id=request_id,
         trace_id=trace_id,
     )

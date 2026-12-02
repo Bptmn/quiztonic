@@ -47,6 +47,9 @@ class GenerationReport(_Frozen):
     seed: int
     partial_reason: PartialReason | None
     warnings: list[str]
+    # PDF pages left out for lack of usable text, and kept pages with a damaged text layer.
+    skipped_pages: list[int]
+    damaged_pages: list[int]
     request_id: str
     trace_id: str
 

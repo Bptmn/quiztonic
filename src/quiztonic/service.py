@@ -74,6 +74,7 @@ def _summarize_document(document: Document | None) -> dict[str, Any]:
         "chars": document.stats.chars,
         "pages": document.stats.pages,
         "skipped_pages": document.stats.skipped_pages,
+        "damaged_pages": document.stats.damaged_pages,
         "sections": len(document.sections),
         "passages": len(document.passages),
         "language": document.language,
@@ -115,6 +116,8 @@ def _target_language(
     warnings: list[str] = []
     if document.stats.skipped_pages:
         warnings.append("pages_skipped")
+    if document.stats.damaged_pages:
+        warnings.append("text_layer_damaged")
     doc_language = document.language
     if options.language is not None:
         language = options.language

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-02 |
-| **Statut** | Étude. Rien n'est implémenté dans le produit : seuls des fixtures et des scripts de mesure ont été ajoutés (`docs/research/`). |
+| **Statut** | Étude. Les gains rapides QW1 à QW7 (§7.1) sont livrés depuis (PRD 0.11, DESIGN 0.12) ; le reste n'est pas implémenté. Les sections 1 et 2 décrivent l'état du commit de base. |
 | **Base** | branche `feat/mvp`, commit `6a20603`, PRD 0.10, DESIGN 0.11 |
 | **Mesures payantes** | environ 0,06 $ en tout (OpenRouter, fixtures synthétiques uniquement, aucun document personnel envoyé) |
 | **Version lisible** | [artifact privé](https://claude.ai/artifact/VaQHToX6nV1xiL2G7Nkvis) |
@@ -19,7 +19,7 @@
 
 **Décisions à prendre par Baptiste**
 
-- **D-A.** Erreur des PDF sans assez de texte : réutiliser `pdf_no_text_layer` avec la liste des pages, ou créer un nouveau code ? Je recommande la réutilisation (§7.1).
+- **D-A.** Erreur des PDF sans assez de texte : réutiliser `pdf_no_text_layer` avec la liste des pages, ou créer un nouveau code ? **Tranchée : réutilisation**, livrée avec les gains rapides (§7.1).
 - **D-B.** Garder D13 (vision page par page) plutôt que le moteur `mistral-ocr` d'OpenRouter ? Je recommande de garder D13 (§5.4).
 - **D-C.** Ajouter DOCX et PPTX en P1, avec python-docx et python-pptx (MIT) plutôt que MarkItDown ? Je recommande oui (§5.5).
 - **D-D.** Écarter de la v1 YouTube, l'audio et la vidéo, les tableurs et les jobs asynchrones ? Je recommande oui (§7.4).
@@ -398,11 +398,13 @@ Chaque adaptateur produit une liste `(localisation, texte, origine)`. La normali
 
 ### 7.1 Gains rapides (environ une journée en tout, coût nul, sans nouvelle dépendance)
 
+**Livrés le 2026-12-02.** Sur le cas réel, la 422 dit maintenant : « Only pages 6, 7 of 9 have a usable text layer (193 characters, below the minimum of 500). Pages 1-5, 8, 9 have their text drawn as vector shapes, as in some print-to-PDF exports. Send a PDF exported with its text layer, or the text itself as plain text or Markdown to POST /v1/quizzes. » Le conseil ne cite pas DOCX, qui n'est pas encore accepté.
+
 | # | Changement | Effort | Effet | Risque |
 |---|---|---|---|---|
 | QW1 | **Erreur claire pour un PDF sans assez de texte.** Quand le texte gardé passe sous `min_chars` et que des pages ont été ignorées, répondre 422 `pdf_no_text_layer` en nommant les pages et leur cause probable (texte dessiné en formes, ou image) et ce qu'il faut faire : par exemple « Only pages 6–7 have a usable text layer (193 characters). Pages 1–5, 8, 9 have their text drawn as vector shapes (print-to-PDF export). Send the source file (Markdown, DOCX) or a PDF exported with text. » | 2 à 3 h avec les tests | Le cas réel devient compréhensible. | Le sens du code s'élargit (« pas assez de couche texte ») : à documenter (DESIGN §12.4). L'alternative est un nouveau code `pdf_text_insufficient`. |
 | QW2 | **Numéros des pages ignorées dans le rapport**, en plus de l'avertissement `pages_skipped` | 1 h, plus l'instantané OpenAPI | L'intégrateur sait quelles pages manquent (F-2). | Changement additif du contrat |
-| QW3 | **Ne plus jeter les pages courtes sans dessin.** Le seuil de 50 caractères ne s'applique qu'aux pages qui contiennent des tracés de glyphe ou des images. | 1 à 2 h | Les slides de titre sont gardées (3 slides réelles sur 35, et la fixture `slides.pdf` qui passe de la 422 à un quiz). | Quasi nul |
+| QW3 | **Ne plus jeter les pages courtes sans dessin.** Le seuil de 50 caractères ne s'applique qu'aux pages qui contiennent des tracés de glyphe ou des images. | 1 à 2 h | Les slides de titre sont gardées (3 slides réelles sur 35). La fixture `slides.pdf` ne fait que 131 caractères : elle passe de `pdf_no_text_layer` à `document_too_short`, pas à un quiz (corrigé après la mise en œuvre). | Quasi nul |
 | QW4 | **Démo : charger un fichier `.md` ou `.txt`.** Le navigateur lit le fichier (`FileReader`) et l'envoie en JSON à `/v1/quizzes` (`markdown` ou `text`) ; l'onglet fichier accepte `.pdf,.md,.markdown,.txt`. | 1 à 2 h, sans changement côté serveur | Le cas réel passe par son Markdown d'origine, gratuitement. | Nul |
 | QW5 | **Pages tournées** : `page.set_rotation(0)` avant l'extraction | 30 min et un test | Lignes dans le bon ordre | Nul |
 | QW6 | **Couche texte abîmée** : compter les caractères de contrôle avant la normalisation et ajouter un avertissement `text_layer_damaged` avec les pages | 1 h | Les accents perdus ne sont plus silencieux. | Faux positifs à surveiller (seuil de 1 %) |

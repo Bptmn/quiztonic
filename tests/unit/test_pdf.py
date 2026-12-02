@@ -4,13 +4,14 @@ import pytest
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import (
+    DocumentTooShort,
     PayloadTooLarge,
     PdfNoTextLayer,
     PdfUnreadable,
     TooManyPages,
     UnsupportedMediaType,
 )
-from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.pdf import extract_pdf_pages, format_page_numbers
 from quiztonic.ingestion.sources import PdfSource, ingest
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
@@ -59,10 +60,75 @@ def test_mixed_pdf_skips_empty_page():
     assert doc.page_at(doc.pages[1].start) == 3
 
 
-def test_extract_pdf_pages_marks_pages_without_text_as_none():
+def test_extract_pdf_pages_marks_pages_without_text():
     pages = extract_pdf_pages(read("mixed.pdf"), Limits())
-    assert pages[1] is None
-    assert pages[0] is not None and pages[2] is not None
+    assert pages[1].text is None and pages[1].skip_reason == "no_text"
+    assert pages[0].text is not None and pages[2].text is not None
+    assert pages[0].skip_reason is None
+
+
+def test_short_pages_with_nothing_drawn_are_kept():
+    # Slide or section titles: below 50 characters, but their text is complete.
+    doc = ingest(PdfSource(data=read("short_pages.pdf")), Limits())
+    assert doc.stats.skipped_pages == []
+    assert [p.number for p in doc.pages] == [1, 2, 3, 4]
+    assert doc.text.startswith("Chapitre 1 : la photosynthèse")
+
+
+def test_skip_reason_comes_from_what_is_drawn_on_the_page():
+    pages = extract_pdf_pages(read("drawn.pdf"), Limits())
+    assert [p.skip_reason for p in pages] == [None, "vector_text", "image", "figure"]
+    assert pages[0].text is not None
+    assert all(p.text is None for p in pages[1:])  # the figure caption is not kept alone
+
+
+def test_too_little_text_names_the_pages_and_their_cause():
+    with pytest.raises(PdfNoTextLayer) as error:
+        ingest(PdfSource(data=read("drawn.pdf")), Limits())
+    detail = error.value.detail
+    assert "Only page 1 of 4 has a usable text layer" in detail
+    assert "below the minimum of 500" in detail
+    assert "Page 2 has its text drawn as vector shapes" in detail
+    assert "Page 3 is an image without a text layer" in detail
+    assert "Page 4 holds a figure or drawing" in detail
+    assert "POST /v1/quizzes" in detail  # what to do instead
+
+
+def test_pdf_without_any_text_names_its_pages():
+    with pytest.raises(PdfNoTextLayer) as error:
+        ingest(PdfSource(data=read("no_text.pdf")), Limits())
+    assert "None of the 2 pages" in error.value.detail
+    assert "Pages 1, 2 have no text." in error.value.detail
+
+
+def test_too_short_with_only_empty_pages_skipped_is_document_too_short():
+    # The skipped page holds no text at all: the text pages are simply too short.
+    with pytest.raises(DocumentTooShort):
+        ingest(PdfSource(data=read("mixed.pdf")), Limits(min_chars=1000))
+
+
+def test_rotated_page_is_read_in_line_order():
+    # Without set_rotation(0), PDFium returns the lines of a /Rotate 90 page from the last one.
+    doc = ingest(PdfSource(data=read("rotated.pdf")), Limits())
+    assert doc.text.startswith("La photosynthèse est le processus")
+    assert doc.text.index("La chlorophylle") < doc.text.index("Chaque feuille")
+
+
+def test_damaged_text_layer_is_reported_by_page():
+    # Fonts without ToUnicode: accented letters come out as control characters.
+    damaged = ingest(PdfSource(data=read("no_tounicode.pdf")), Limits())
+    assert damaged.stats.damaged_pages == [1, 2]
+    assert damaged.stats.skipped_pages == []
+    clean = ingest(PdfSource(data=read("text_3_pages.pdf")), Limits())
+    assert clean.stats.damaged_pages == []
+
+
+@pytest.mark.parametrize(
+    ("numbers", "expected"),
+    [([4], "4"), ([1, 2], "1, 2"), ([1, 2, 3, 5, 8, 9], "1-3, 5, 8, 9"), ([9, 1, 3, 2], "1-3, 9")],
+)
+def test_format_page_numbers(numbers, expected):
+    assert format_page_numbers(numbers) == expected
 
 
 @pytest.mark.parametrize(
@@ -78,9 +144,12 @@ def test_pdf_errors(name, exc):
         ingest(PdfSource(data=read(name)), Limits())
 
 
-def test_non_pdf_bytes_rejected():
-    with pytest.raises(UnsupportedMediaType):
+def test_non_pdf_bytes_rejected_with_the_accepted_formats():
+    with pytest.raises(UnsupportedMediaType) as error:
         ingest(PdfSource(data=b"PK\x03\x04docx..."), Limits())
+    assert "PDF" in error.value.detail
+    assert "plain text or Markdown" in error.value.detail
+    assert "POST /v1/quizzes" in error.value.detail
 
 
 def test_page_limit_states_value_and_limit():

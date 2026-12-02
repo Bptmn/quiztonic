@@ -182,6 +182,13 @@
             "title": "Coverage",
             "type": "number"
           },
+          "damaged_pages": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Damaged Pages",
+            "type": "array"
+          },
           "delivered": {
             "title": "Delivered",
             "type": "integer"
@@ -244,6 +251,13 @@
             "title": "Seed",
             "type": "integer"
           },
+          "skipped_pages": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Skipped Pages",
+            "type": "array"
+          },
           "trace_id": {
             "title": "Trace Id",
             "type": "string"
@@ -273,6 +287,8 @@
           "seed",
           "partial_reason",
           "warnings",
+          "skipped_pages",
+          "damaged_pages",
           "request_id",
           "trace_id"
         ],
@@ -715,7 +731,7 @@
                 }
               }
             },
-            "description": "The file is not a PDF."
+            "description": "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes)."
           },
           "422": {
             "content": {
@@ -809,7 +825,7 @@
                 }
               }
             },
-            "description": "The file is not a PDF."
+            "description": "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes)."
           },
           "422": {
             "content": {

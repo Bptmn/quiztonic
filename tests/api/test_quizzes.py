@@ -66,7 +66,20 @@ async def test_quiz_from_pdf(api_client: httpx.AsyncClient) -> None:
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["report"]["delivered"] == 2 and body["report"]["seed"] == 5
+    assert body["report"]["skipped_pages"] == [] and body["report"]["damaged_pages"] == []
     assert all(c["page"] is not None for q in body["quiz"]["questions"] for c in q["citations"])
+
+
+async def test_pdf_with_too_little_text_layer_names_pages_in_422(
+    api_client: httpx.AsyncClient,
+) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pdf", (PDF.parent / "drawn.pdf").read_bytes(), "application/pdf")},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "pdf_no_text_layer"
+    assert "Only page 1 of 4" in r.json()["detail"]
 
 
 async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
@@ -76,6 +89,7 @@ async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
         headers=AUTH,
     )
     assert r.status_code == 415 and r.json()["code"] == "unsupported_media_type"
+    assert "POST /v1/quizzes" in r.json()["detail"]  # where plain text and Markdown go
 
 
 async def test_unparsable_options_json_is_400(api_client: httpx.AsyncClient) -> None:

@@ -174,7 +174,7 @@ details pre {
 <main>
   <header>
     <h1>QuizTonic · interface de test</h1>
-    <p class="muted">Envoie un PDF ou un texte à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
+    <p class="muted">Envoie un PDF, un fichier Markdown ou un texte à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
   </header>
 
   <form id="demo-form" class="card" novalidate>
@@ -188,14 +188,15 @@ details pre {
     <div class="field">
       <span id="mode-label" style="font-weight:600;font-size:0.92rem">Source</span>
       <div class="tabs" role="radiogroup" aria-labelledby="mode-label">
-        <label><input type="radio" name="mode" value="pdf" checked><span>PDF</span></label>
+        <label><input type="radio" name="mode" value="file" checked><span>Fichier</span></label>
         <label><input type="radio" name="mode" value="text"><span>Texte</span></label>
       </div>
     </div>
 
-    <div class="field" id="pdf-field">
-      <label for="file">Fichier PDF (avec couche texte)</label>
-      <input id="file" name="file" type="file" accept="application/pdf,.pdf">
+    <div class="field" id="file-field">
+      <label for="file">Fichier PDF (avec couche texte), Markdown ou texte</label>
+      <input id="file" name="file" type="file" accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt">
+      <p class="muted">Un fichier <code>.md</code> ou <code>.txt</code> est lu par le navigateur et envoyé en JSON à <code>/v1/quizzes</code>.</p>
     </div>
 
     <div class="field" id="text-field" hidden>
@@ -284,7 +285,7 @@ details pre {
   function mode() { return document.querySelector('input[name="mode"]:checked').value; }
   for (const radio of document.querySelectorAll('input[name="mode"]')) {
     radio.addEventListener("change", () => {
-      $("pdf-field").hidden = mode() !== "pdf";
+      $("file-field").hidden = mode() !== "file";
       $("text-field").hidden = mode() !== "text";
     });
   }
@@ -312,11 +313,31 @@ details pre {
     return options;
   }
 
+  // Text files go to the JSON endpoint; everything else is uploaded and checked by the server.
+  function textFileType(file) {
+    const name = file.name.toLowerCase();
+    if (name.endsWith(".md") || name.endsWith(".markdown")) return "markdown";
+    if (name.endsWith(".txt")) return "text";
+    return null;
+  }
+
+  function postText(headers, type, text, options) {
+    headers["Content-Type"] = "application/json";
+    const body = JSON.stringify({ source: { type, text }, options });
+    return fetch("/v1/quizzes", { method: "POST", headers, body });
+  }
+
   async function callApi(key, options) {
     const headers = { Authorization: `Bearer ${key}` };
-    if (mode() === "pdf") {
+    if (mode() === "file") {
       const file = $("file").files[0];
-      if (!file) throw new Error("Choisis un fichier PDF.");
+      if (!file) throw new Error("Choisis un fichier PDF, Markdown ou texte.");
+      const type = textFileType(file);
+      if (type) {
+        const text = (await file.text()).trim();
+        if (!text) throw new Error("Le fichier est vide.");
+        return postText(headers, type, text, options);
+      }
       const form = new FormData();
       form.append("file", file);
       form.append("options", JSON.stringify(options));
@@ -324,9 +345,7 @@ details pre {
     }
     const text = $("text").value.trim();
     if (!text) throw new Error("Colle un texte à transformer en quiz.");
-    headers["Content-Type"] = "application/json";
-    const body = JSON.stringify({ source: { type: "markdown", text }, options });
-    return fetch("/v1/quizzes", { method: "POST", headers, body });
+    return postText(headers, "markdown", text, options);
   }
 
   function chip(text, warn = false) { return el("span", { class: warn ? "chip warn" : "chip" }, text); }
@@ -341,7 +360,12 @@ details pre {
       chip(`${report.attempts} tentatives · ${report.regenerations} régénérations · ${report.replacements} remplacements`),
     ];
     if (report.partial_reason) items.push(chip(`quiz partiel : ${report.partial_reason}`, true));
-    for (const warning of report.warnings || []) items.push(chip(`avertissement : ${warning}`, true));
+    const pagesOf = { pages_skipped: report.skipped_pages, text_layer_damaged: report.damaged_pages };
+    for (const warning of report.warnings || []) {
+      const pages = pagesOf[warning] || [];
+      const where = pages.length ? ` (${pages.length === 1 ? "page" : "pages"} ${pages.join(", ")})` : "";
+      items.push(chip(`avertissement : ${warning}${where}`, true));
+    }
     items.push(chip(`trace ${report.trace_id}`));
     $("summary").replaceChildren(...items);
   }

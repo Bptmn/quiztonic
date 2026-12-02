@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.11 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; voir l'historique en fin de document) |
+| **Version** | 0.12 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; 0.11 → 0.12 : gains rapides de l'étude des formats ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -166,7 +166,7 @@ Une source est un type somme (`TextSource | PdfSource`, puis `ImageSource | UrlS
 - `pages` : liste de `(numéro, start, end, origin)` où `origin ∈ {text_layer, ocr}` ;
 - `sections` : liste de `(titre, niveau, start, end)` ;
 - `passages` : liste de `Passage(id, start, end, page_start, page_end, section_id, origin)` ;
-- `language`, `fingerprint` (SHA-256 du contenu source), `stats` (pages, caractères, pages ignorées).
+- `language`, `fingerprint` (SHA-256 du contenu source), `stats` (pages, caractères, pages ignorées, pages à la couche texte abîmée).
 
 Le parsing est synchrone et CPU : il s'exécute dans un thread (`anyio.to_thread.run_sync`) pour ne pas bloquer la boucle asyncio.
 
@@ -174,10 +174,12 @@ Le parsing est synchrone et CPU : il s'exécute dans un thread (`anyio.to_thread
 
 Bibliothèque : **pypdfium2** (BSD-3 / Apache-2.0, bindings de PDFium) *(C-1)*. Elle est rapide, sans dépendance système, extrait le texte page par page et **rend les pages en image**, ce dont l'OCR aura besoin en P1. PyMuPDF est exclu (AGPL), pdfplumber/pdfminer sont nettement plus lents.
 
-- Extraction page par page. Une page est « sans texte exploitable » si elle contient moins de 50 caractères non blancs *(choix par défaut)*.
-- MVP : PDF sans aucune page exploitable → `pdf_no_text_layer` (422) ; pages sans texte d'un PDF mixte → ignorées, avertissement `pages_skipped` dans le rapport.
+- Extraction page par page (`get_text_bounded`), chaque page remise à l'endroit avant (`set_rotation(0)`) : sur une page qui porte `/Rotate`, PDFium rend sinon les lignes en commençant par la dernière.
+- Une page de moins de 50 caractères non blancs *(choix par défaut)* n'est ignorée que si son contenu est ailleurs que dans la couche texte ; sans dessin, elle est gardée (titre de slide, page de section). La cause est notée par page, d'après les objets de la page : `vector_text` (au moins 100 tracés de la taille d'un glyphe, 24 pt au plus, et plus de tracés que de caractères : texte dessiné en contours, typique d'une impression en PDF), `image` (images sur au moins 50 % de la page), `figure` (images sur au moins 10 %, ou au moins 30 tracés), `no_text` (aucun caractère). Seuils tirés de l'étude des formats ([docs/research/FORMATS.md](docs/research/FORMATS.md), §4).
+- Couche texte abîmée : une page gardée dont au moins 1 % des caractères visibles sont des caractères de contrôle ou `U+FFFD` (glyphes sans valeur Unicode, par exemple une police sans table ToUnicode) est notée dans `stats.damaged_pages`, compté **avant** la normalisation qui supprime ces caractères ; avertissement `text_layer_damaged`. La page reste utilisée.
+- MVP : aucune page gardée, ou texte gardé sous `MIN_CHARS` alors qu'au moins une page a été ignorée pour une autre cause que `no_text` → `pdf_no_text_layer` (422), dont le message nomme les pages par cause et dit quoi envoyer à la place (un PDF exporté avec sa couche texte, ou le texte en JSON). Si seules des pages `no_text` manquent, le texte est simplement trop court : `document_too_short`. Pages ignorées d'un PDF mixte → avertissement `pages_skipped`, numéros dans `report.skipped_pages`.
 - PDF chiffré ou illisible → `pdf_unreadable` (422).
-- Type réel contrôlé par la signature du fichier (`%PDF-`), pas par l'extension ni par le `Content-Type` déclaré → sinon 415.
+- Type réel contrôlé par la signature du fichier (`%PDF-`), pas par l'extension ni par le `Content-Type` déclaré → sinon 415, dont le message renvoie le texte et le Markdown vers `POST /v1/quizzes`.
 - Plafonds vérifiés **avant** l'extraction complète : taille de l'upload (en-tête `Content-Length`, puis lecture bornée en flux), nombre de pages (lu à l'ouverture du document).
 
 ### 4.3 Normalisation
@@ -562,11 +564,13 @@ Les champs inconnus sont refusés à tous les niveaux (`source`, `options`, `foc
     "models": { "generation": "anthropic/claude-haiku-5.5", "verification": "openai/gpt-oss-120b",
                 "embeddings": "openai/text-embedding-3-small" },
     "seed": 81723, "partial_reason": null,
-    "warnings": [],
+    "warnings": [], "skipped_pages": [], "damaged_pages": [],
     "request_id": "req_…", "trace_id": "…"
   }
 }
 ```
+
+Les avertissements sont des codes stables : `pages_skipped`, `text_layer_damaged`, `language_unsupported`, `credit_limit_reached`. `skipped_pages` et `damaged_pages` donnent les numéros des pages PDF concernées (§4.2) ; ils sont vides pour du texte.
 
 ### 12.4 Erreurs (F-19, RFC 9457)
 
@@ -579,8 +583,8 @@ Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`)
 | 404 | `not_found` (aucun endpoint à ce chemin) |
 | 405 | `method_not_allowed` (avec l'en-tête `Allow`) |
 | 413 | `payload_too_large`, `too_many_pages`, `document_too_long` |
-| 415 | `unsupported_media_type` |
-| 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer`, `pdf_unreadable`, `focus_empty`, `no_valid_question` |
+| 415 | `unsupported_media_type` (le fichier n'est pas un PDF ; le message renvoie le texte et le Markdown vers `POST /v1/quizzes`) |
+| 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer` (aucune page avec une couche texte exploitable, ou trop peu de texte parce que des pages ont leur contenu hors de la couche texte ; le message nomme les pages et leur cause, §4.2), `pdf_unreadable`, `focus_empty`, `no_valid_question` |
 | 429 | `rate_limited` (P1, avec `Retry-After`) |
 | 503 | `upstream_unavailable` (OpenRouter injoignable, ou aucune question validée à cause d'erreurs fournisseur), `credit_limit_reached` (HTTP 402, ou 403 dont le message parle d'une limite de clé ou de crédit) |
 
@@ -799,3 +803,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.9 | 2026-12-02 | Benchmark des modèles. §15 : commandes `quiztonic benchmark` (candidats en TOML versionné, plafond de dépense obligatoire avec estimation pour les candidats en échec, runs antérieurs `--prior` et `--repeat 0`, règle de décision appliquée par le code, seuil de latence relatif à la référence, garde-fous détaillés par configuration) et `quiztonic replay-verifier` (rejeu des questions enregistrées à travers un autre vérifieur, passages cités vérifiés avant toute dépense, sorties invalides comptées à part), sorties dans `evals/benchmark/`. Décision C-21. §11.2 : plus de cible de coût chiffrée (PRD 0.8), choix au meilleur rapport prix/qualité. |
 | 0.10 | 2026-12-02 | Mélange reproductible des options à l'assemblage. §9.5 : les quatre options sont permutées après la vérification, avec un générateur initialisé par le seed et l'identifiant du créneau ; `correct_indices` et `supports_options` sont renumérotés. Mesure des biais de position et de longueur dans les évals (`correct_first_option_rate`, `correct_longest_option_rate`, répartition des positions dans le rapport Markdown). §15 : outils d'évaluation `replay-verifier --plant` (défauts plantés `wrong_key`, `true_distractor`, `wrong_passage`) et `answer-check` (test de réponse avec options seules ou un seul passage). Prompt de génération (règles 2, 7 et 10) : la bonne réponse n'est ni la plus longue ni la plus détaillée, chaque distracteur incarne une confusion précise et les distracteurs d'une question difficile sont de fausses conclusions construites comme la bonne ; sur `mini`, la part de bonnes réponses les plus longues passe de 58 % à 35 % (`evals/results/BENCHMARK.md`). §11.1 : coût des appels passés par une clé fournisseur (BYOK), `cost.provider_billed_usd` dans le rapport. |
 | 0.11 | 2026-12-02 | Démo locale en une commande : `start_demo.sh` (cible `make demo`) génère une clé client éphémère (`quiztonic hash-key --plain`), passe son empreinte au seul serveur lancé, par variable d'environnement, attend `/v1/ready`, vérifie la clé par une requête gratuite (422), affiche la page et la clé, suit les journaux et arrête tout le groupe de processus au Ctrl+C. §13 : `QUIZTONIC_LOG_FORMAT`. §14 : logs lisibles dans un terminal, JSON sinon. §17 : ShellCheck dans `make lint` et la CI. |
+| 0.12 | 2026-12-02 | Gains rapides de l'étude des formats ([docs/research/FORMATS.md](docs/research/FORMATS.md), §7.1). §4.2 : page remise à l'endroit avant l'extraction ; seuil de 50 caractères appliqué aux seules pages dont le contenu est dessiné (cause `vector_text`, `image`, `figure` ou `no_text`) ; couche texte abîmée (`stats.damaged_pages`, avertissement `text_layer_damaged`) ; `pdf_no_text_layer` élargi au texte insuffisant à cause de pages ignorées, avec les pages et leur cause dans le message. §12.3 : `skipped_pages` et `damaged_pages` dans le rapport, liste des codes d'avertissement. §12.4 : messages de la 415 et de `pdf_no_text_layer`. Page `/demo` : l'onglet Fichier accepte aussi `.md` et `.txt`, lus par le navigateur et envoyés en JSON à `POST /v1/quizzes`. |

@@ -130,6 +130,17 @@ async def test_service_warns_when_pdf_pages_are_skipped(settings: Settings) -> N
     source = PdfSource(data=(PDF_DIR / "mixed.pdf").read_bytes(), filename="mixed.pdf")
     result = await generate(build_service(settings), source, QuizOptions(count=1))
     assert "pages_skipped" in result.report.warnings
+    assert result.report.skipped_pages == [2]
+    assert "text_layer_damaged" not in result.report.warnings
+    assert result.report.damaged_pages == []
+
+
+async def test_service_warns_when_the_text_layer_is_damaged(settings: Settings) -> None:
+    data = (PDF_DIR / "no_tounicode.pdf").read_bytes()
+    result = await generate(build_service(settings), PdfSource(data=data), QuizOptions(count=1))
+    assert "text_layer_damaged" in result.report.warnings
+    assert result.report.damaged_pages == [1, 2]
+    assert "pages_skipped" not in result.report.warnings
 
 
 async def test_domain_errors_propagate(settings: Settings) -> None:
@@ -251,6 +262,7 @@ async def test_ingestion_and_indexing_runs_summarize_their_outputs(settings: Set
         "chars": document.stats.chars,
         "pages": 0,
         "skipped_pages": [],
+        "damaged_pages": [],
         "sections": len(document.sections),
         "passages": len(document.passages),
         "language": "fr",

@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 TextOrigin = Literal["text_layer", "ocr"]
 Language = Literal["fr", "en", "other"]
@@ -41,6 +41,8 @@ class DocumentStats(_Frozen):
     pages: int
     chars: int
     skipped_pages: list[int]
+    # Kept pages whose text layer lost characters (glyphs without a Unicode value).
+    damaged_pages: list[int] = Field(default_factory=list)
 
 
 class Document(_Frozen):

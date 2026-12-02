@@ -7,7 +7,11 @@ All texts are short original sentences written for this project.
 import io
 from pathlib import Path
 
+import pypdfium2 as pdfium
 import reportlab
+from PIL import Image, ImageDraw
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
@@ -64,6 +68,48 @@ def _write_shapes(canvas: Canvas) -> None:
     canvas.showPage()
 
 
+def _write_glyph_shapes(canvas: Canvas) -> None:
+    """Letter-sized filled shapes, as when a print-to-PDF export draws text as outlines."""
+    for row in range(10):
+        for column in range(14):
+            x, y = LEFT + column * 30, TOP - row * LEADING
+            canvas.rect(x, y, 6, 9, stroke=0, fill=1)
+    canvas.showPage()
+
+
+def _write_scan(canvas: Canvas) -> None:
+    """A page covered by an image, as a scanned page without OCR."""
+    image = Image.new("L", (300, 400), 255)
+    draw = ImageDraw.Draw(image)
+    for y in range(20, 380, 12):
+        draw.line((20, y, 280, y), fill=0, width=2)
+    width, height = A4  # reportlab's default page size
+    canvas.drawImage(ImageReader(image), 0, 0, width, height)
+    canvas.showPage()
+
+
+def _write_figure(canvas: Canvas) -> None:
+    """A diagram made of large shapes, with a caption shorter than the page threshold."""
+    for i in range(40):
+        canvas.line(LEFT, 300 + i * 8, LEFT + 400, 320 + i * 8)
+    canvas.setFont(FONT, FONT_SIZE)
+    canvas.drawString(LEFT, 280, "Figure 1 : le cycle de Calvin.")
+    canvas.showPage()
+
+
+def _rotate_first_page(data: bytes) -> bytes:
+    pdf = pdfium.PdfDocument(data)
+    try:
+        page = pdf[0]
+        page.set_rotation(90)
+        page.close()
+        out = io.BytesIO()
+        pdf.save(out)
+    finally:
+        pdf.close()
+    return out.getvalue()
+
+
 def _text_3_pages() -> bytes:
     buffer = io.BytesIO()
     canvas = _canvas(buffer)
@@ -96,6 +142,41 @@ def main() -> None:
     canvas = _canvas(str(OUT / "encrypted.pdf"), encrypt="secret")
     _write_lines(canvas, PAGES[0])
     canvas.save()
+
+    # Short pages with nothing drawn (slide or section titles) are kept.
+    canvas = _canvas(str(OUT / "short_pages.pdf"))
+    _write_lines(canvas, ["Chapitre 1 : la photosynthèse"])
+    _write_lines(canvas, PAGES[0])
+    _write_lines(canvas, ["Chapitre 2 : les notes de cours"])
+    _write_lines(canvas, PAGES[1])
+    canvas.save()
+
+    # Page 1 is displayed rotated (/Rotate 90) with an upright content stream, as a scanner or
+    # viewer that rotates a page writes it.
+    buffer = io.BytesIO()
+    canvas = _canvas(buffer)
+    _write_lines(canvas, PAGES[0])
+    _write_lines(canvas, PAGES[1])
+    canvas.save()
+    (OUT / "rotated.pdf").write_bytes(_rotate_first_page(buffer.getvalue()))
+
+    # Too little text: one text page, then pages whose content is outside the text layer.
+    canvas = _canvas(str(OUT / "drawn.pdf"))
+    _write_lines(canvas, PAGES[0])
+    _write_glyph_shapes(canvas)
+    _write_scan(canvas)
+    _write_figure(canvas)
+    canvas.save()
+
+    # Fonts without their ToUnicode map: accented letters come out as control characters.
+    buffer = io.BytesIO()
+    canvas = _canvas(buffer)
+    _write_lines(canvas, PAGES[0])
+    _write_lines(canvas, PAGES[2])
+    canvas.save()
+    # Same length, so the xref offsets stay valid: the reader ignores the unknown key.
+    no_tounicode = buffer.getvalue().replace(b"/ToUnicode", b"/ToUnicodX")
+    (OUT / "no_tounicode.pdf").write_bytes(no_tounicode)
 
 
 if __name__ == "__main__":
