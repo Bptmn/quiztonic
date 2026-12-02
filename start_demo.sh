@@ -122,8 +122,10 @@ port_in_use() {
   (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null
 }
 
+# shellcheck disable=SC2329 # called from cleanup, which a trap runs
 group_alive() { kill -0 -- "-$server_pid" 2>/dev/null; }
 
+# shellcheck disable=SC2329 # called from cleanup, which a trap runs
 stop_server() {
   # uvicorn --reload runs a supervisor and a worker under `uv run`: all of them share the
   # process group created for the server (set -m below), so one signal reaches them all.
@@ -151,6 +153,7 @@ stop_server() {
   fi
 }
 
+# shellcheck disable=SC2329 # run by the EXIT trap
 cleanup() {
   ((cleaned_up)) && return 0
   cleaned_up=1
@@ -167,6 +170,7 @@ cleanup() {
   fi
 }
 
+# shellcheck disable=SC2329 # run by the INT, TERM and HUP trap
 on_signal() {
   trap '' INT TERM HUP # an impatient second Ctrl+C must not cut the cleanup short
   clear_line

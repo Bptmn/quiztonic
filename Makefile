@@ -10,6 +10,7 @@ install:
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
+	uv run shellcheck start_demo.sh
 
 format:
 	uv run ruff check --fix .

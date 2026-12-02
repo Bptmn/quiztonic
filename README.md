@@ -171,7 +171,7 @@ Hors Docker, ces variables ne sont prises en compte que si `.env` est chargé da
 
 ```bash
 uv sync
-make lint typecheck test   # ruff, mypy --strict, pytest (aucun appel réseau)
+make lint typecheck test   # ruff, shellcheck, mypy --strict, pytest (aucun appel réseau)
 ```
 
 Le contrat OpenAPI est figé dans `tests/api/openapi.snapshot.json` ; après un changement voulu :

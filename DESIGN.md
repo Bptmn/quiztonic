@@ -671,9 +671,9 @@ Les tests n'appellent aucun vrai modèle. L'évaluation, qui en appelle, est une
 
 ## 17. Outillage, CI et livraison
 
-- **uv** pour l'environnement et le lockfile ; **ruff** pour le lint et le formatage ; **mypy** en mode strict avec le plugin Pydantic ; **pytest** avec pytest-asyncio.
+- **uv** pour l'environnement et le lockfile ; **ruff** pour le lint et le formatage ; **ShellCheck** (paquet `shellcheck-py`, version figée par `uv.lock`) pour `start_demo.sh` ; **mypy** en mode strict avec le plugin Pydantic ; **pytest** avec pytest-asyncio.
 - **pre-commit** : ruff, gitleaks.
-- **GitHub Actions** (`ci.yml`) : installation `uv sync --frozen`, ruff, mypy (`src evals`, comme le Makefile), pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. Jeton en lecture seule (`permissions: contents: read`) ; déclenchement sur `push` vers `main` et sur les pull requests, sans exécution en double sur les branches. En P1 : audit des vulnérabilités des dépendances et smoke eval.
+- **GitHub Actions** (`ci.yml`) : installation `uv sync --frozen`, ruff, ShellCheck, mypy (`src evals`, comme le Makefile), pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. Jeton en lecture seule (`permissions: contents: read`) ; déclenchement sur `push` vers `main` et sur les pull requests, sans exécution en double sur les branches. En P1 : audit des vulnérabilités des dépendances et smoke eval.
 - **Docker** : build multi-étapes sur `python:3.14-slim` avec uv, image finale sans outils de build, utilisateur non-root, `HEALTHCHECK` sur `/v1/health`. `compose.yaml` charge `.env`.
 - **Démarrage local (US-16)** :
 
@@ -704,7 +704,7 @@ docker compose up
 | numpy | dernière | BSD-3 | similarité |
 | structlog | 26.1.0 | MIT / Apache-2.0 | logs |
 | typer | 0.29.3 | MIT | CLI |
-| *Dév.* pytest 9.2.0, pytest-asyncio 1.5.0, respx 0.23.1, mypy 2.4.1, ruff, pre-commit 4.7.0 | | MIT / Apache / BSD | |
+| *Dév.* pytest 9.2.0, pytest-asyncio 1.5.0, respx 0.23.1, mypy 2.4.1, ruff, pre-commit 4.7.0, shellcheck-py 0.11.0.1 (ShellCheck 0.11.0, GPL-3.0, outil de lint seulement, absent de l'image) | | MIT / Apache / BSD | |
 
 Le paquet `langchain` (agents) n'est pas nécessaire : le projet n'utilise ni `create_agent` ni middleware. Aucune dépendance AGPL.
 
@@ -798,4 +798,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.8 | 2026-12-02 | §11.2 : cible de coût alignée sur le PRD 0.7 (≤ 0,001 $ par question livrée) ; les modèles du MVP ne la tiennent pas (environ 0,0028 $). |
 | 0.9 | 2026-12-02 | Benchmark des modèles. §15 : commandes `quiztonic benchmark` (candidats en TOML versionné, plafond de dépense obligatoire avec estimation pour les candidats en échec, runs antérieurs `--prior` et `--repeat 0`, règle de décision appliquée par le code, seuil de latence relatif à la référence, garde-fous détaillés par configuration) et `quiztonic replay-verifier` (rejeu des questions enregistrées à travers un autre vérifieur, passages cités vérifiés avant toute dépense, sorties invalides comptées à part), sorties dans `evals/benchmark/`. Décision C-21. §11.2 : plus de cible de coût chiffrée (PRD 0.8), choix au meilleur rapport prix/qualité. |
 | 0.10 | 2026-12-02 | Mélange reproductible des options à l'assemblage. §9.5 : les quatre options sont permutées après la vérification, avec un générateur initialisé par le seed et l'identifiant du créneau ; `correct_indices` et `supports_options` sont renumérotés. Mesure des biais de position et de longueur dans les évals (`correct_first_option_rate`, `correct_longest_option_rate`, répartition des positions dans le rapport Markdown). §15 : outils d'évaluation `replay-verifier --plant` (défauts plantés `wrong_key`, `true_distractor`, `wrong_passage`) et `answer-check` (test de réponse avec options seules ou un seul passage). Prompt de génération (règles 2, 7 et 10) : la bonne réponse n'est ni la plus longue ni la plus détaillée, chaque distracteur incarne une confusion précise et les distracteurs d'une question difficile sont de fausses conclusions construites comme la bonne ; sur `mini`, la part de bonnes réponses les plus longues passe de 58 % à 35 % (`evals/results/BENCHMARK.md`). §11.1 : coût des appels passés par une clé fournisseur (BYOK), `cost.provider_billed_usd` dans le rapport. |
-| 0.11 | 2026-12-02 | Démo locale en une commande : `start_demo.sh` (cible `make demo`) génère une clé client éphémère (`quiztonic hash-key --plain`), passe son empreinte au seul serveur lancé, par variable d'environnement, attend `/v1/ready`, vérifie la clé par une requête gratuite (422), affiche la page et la clé, suit les journaux et arrête tout le groupe de processus au Ctrl+C. §13 : `QUIZTONIC_LOG_FORMAT`. §14 : logs lisibles dans un terminal, JSON sinon. |
+| 0.11 | 2026-12-02 | Démo locale en une commande : `start_demo.sh` (cible `make demo`) génère une clé client éphémère (`quiztonic hash-key --plain`), passe son empreinte au seul serveur lancé, par variable d'environnement, attend `/v1/ready`, vérifie la clé par une requête gratuite (422), affiche la page et la clé, suit les journaux et arrête tout le groupe de processus au Ctrl+C. §13 : `QUIZTONIC_LOG_FORMAT`. §14 : logs lisibles dans un terminal, JSON sinon. §17 : ShellCheck dans `make lint` et la CI. |
