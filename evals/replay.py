@@ -45,7 +45,7 @@ _CRITICAL_CODES = frozenset({"faithfulness", "key_exact"})
 INVALID_OUTPUT = "verifier_output_invalid"
 _STEM_CHARS = 120
 
-DefectKind = Literal["wrong_key", "true_distractor", "wrong_passage"]
+DefectKind = Literal["wrong_key", "true_distractor", "wrong_passage", "uncited_true_distractor"]
 DEFAULT_SEED = 0
 DEFAULT_PER_KIND = 50
 DEFECT_KINDS: tuple[DefectKind, ...] = get_args(DefectKind)
@@ -53,6 +53,7 @@ _EXPECTED_CODE: dict[DefectKind, str] = {
     "wrong_key": "key_exact",
     "true_distractor": "key_exact",
     "wrong_passage": "faithfulness",
+    "uncited_true_distractor": "key_exact",
 }
 
 
@@ -399,6 +400,44 @@ def _true_distractor(item: ReplayItem, rng: random.Random) -> ReplayItem | None:
     return _planted(item, "true_distractor", candidate.model_copy(update=update), "single")
 
 
+def _uncited_true_distractor(item: ReplayItem, rng: random.Random) -> ReplayItem | None:
+    """``true_distractor`` without the evidence of the other true options in the cited passages.
+
+    Only the citations supporting the kept option remain (supporting only it), and the explanation,
+    which justified every true option, becomes the kept quotes. An item is eligible when some kept
+    option leaves at least one passage uncited.
+    """
+    candidate = item.candidate
+    correct = sorted(set(candidate.correct_indices))
+    if item.type != "multiple" or len(correct) < 2:
+        return None
+    cited = {c.passage_id for c in candidate.citations}
+
+    def kept_citations(kept: int) -> list[CandidateCitation]:
+        return [
+            c.model_copy(update={"supports_options": [kept]})
+            for c in candidate.citations
+            if kept in c.supports_options
+        ]
+
+    eligible = [
+        kept
+        for kept in correct
+        if (citations := kept_citations(kept)) and {c.passage_id for c in citations} != cited
+    ]
+    if not eligible:
+        return None
+    kept = rng.choice(eligible)
+    citations = kept_citations(kept)
+    update: dict[str, Any] = {
+        "type": "single",
+        "correct_indices": [kept],
+        "citations": citations,
+        "explanation": " ".join(c.quote for c in citations),
+    }
+    return _planted(item, "uncited_true_distractor", candidate.model_copy(update=update), "single")
+
+
 def _neighbour(
     document: Document, passage_id: str, excluded: set[str], quotes: Sequence[str]
 ) -> tuple[str, int] | None:
@@ -467,7 +506,9 @@ def plant_defects(
     ``wrong_key`` swaps one correct index for an incorrect one; ``true_distractor`` turns a
     ``multiple`` item into a ``single`` one keeping one correct index, the others staying true
     options; ``wrong_passage`` re-cites the nearest passage that is not cited and holds none of
-    the cited quotes (items without such neighbours are not eligible).
+    the cited quotes (items without such neighbours are not eligible);
+    ``uncited_true_distractor`` is ``true_distractor`` with the citations of the other true options
+    dropped (see ``_uncited_true_distractor``).
     """
     accepted = [item for item in items if item.reference_accepted and item.defect is None]
     per: list[list[ReplayItem]] = []
@@ -476,6 +517,12 @@ def plant_defects(
         rng = random.Random(f"{seed}:{kind}")  # noqa: S311 - not crypto
         if kind == "wrong_passage":
             built = [_wrong_passage(item, documents[item.document_id]) for item in accepted]
+            eligible = [p for p in built if p is not None]
+            planted += rng.sample(eligible, min(per_kind, len(eligible)))
+            per.append(planted)
+            continue
+        if kind == "uncited_true_distractor":
+            built = [_uncited_true_distractor(item, rng) for item in accepted]
             eligible = [p for p in built if p is not None]
             planted += rng.sample(eligible, min(per_kind, len(eligible)))
             per.append(planted)

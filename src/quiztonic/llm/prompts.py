@@ -20,7 +20,7 @@ def prompt_version(name: str) -> str:
 
 
 def render(
-    name: Literal["generation", "verification", "judge", "answer"], **variables: str
+    name: Literal["generation", "verification", "judge", "answer", "blind"], **variables: str
 ) -> list[BaseMessage]:
     """Render a prompt into a system and a user message.
 

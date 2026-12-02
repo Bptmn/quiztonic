@@ -18,6 +18,7 @@ class DefectKind(StrEnum):
     wrong_key = "wrong_key"
     true_distractor = "true_distractor"
     wrong_passage = "wrong_passage"
+    uncited_true_distractor = "uncited_true_distractor"
 
 
 app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
@@ -58,6 +59,20 @@ def _eval_settings() -> Settings:
         if not only_hashes_missing:
             raise
     return Settings(api_key_hashes=[])
+
+
+def _offline_settings() -> Settings:
+    """Settings for commands that call no model: the OpenRouter key may be absent."""
+    try:
+        return _eval_settings()
+    except ValidationError as exc:
+        allowed = {"OPENROUTER_API_KEY", "openrouter_api_key", "api_key_hashes"}
+        if any(
+            error["type"] != "missing" or str(error["loc"][0]) not in allowed
+            for error in exc.errors()
+        ):
+            raise
+    return Settings(openrouter_api_key="unused-offline", api_key_hashes=[])
 
 
 @app.command("eval")
@@ -430,5 +445,159 @@ def answer_check_command(
         f"{metrics.options_only.total} calls, errors {metrics.errors}, "
         f"hard multi-passage solved with one passage {metrics.single_passage_solved}"
         f"/{metrics.single_passage_questions}, "
+        f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
+    )
+
+
+@app.command("key-rules")
+def key_rules_command(
+    runs: Annotated[
+        list[Path],
+        typer.Option("--runs", help="Report JSON of a recorded run (repeat for several)."),
+    ] = [],  # noqa: B006
+    replays: Annotated[
+        list[Path],
+        typer.Option("--replay", help="Report JSON of a replay-verifier run (repeatable)."),
+    ] = [],  # noqa: B006
+    blind: Annotated[
+        list[Path],
+        typer.Option("--blind", help="Report JSON of a blind-solve run (repeatable)."),
+    ] = [],  # noqa: B006
+    results_dir: Annotated[
+        Path, typer.Option(help="Directory of the run reports replays refer to.")
+    ] = Path("evals/results"),
+    out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
+) -> None:
+    """Compare key rules for undetermined options on recorded verdicts (offline, free)."""
+    if not runs and not replays:
+        raise typer.BadParameter("give at least one --runs or --replay", param_hint="--runs")
+    missing = [path for path in [*runs, *replays, *blind] if not path.is_file()]
+    if missing:
+        raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--runs/--replay/--blind")
+    sys.path.insert(0, str(Path.cwd()))
+    from datetime import date
+
+    from evals.blind import BlindReport, blind_verdicts
+    from evals.key_rules import build_key_rules_report, group_runs, load_replays, write_key_rules
+    from evals.runner import DATASETS_DIR
+
+    settings = _offline_settings()
+    blind_reports = [BlindReport.model_validate_json(p.read_text(encoding="utf-8")) for p in blind]
+    costs = [r.cost_per_call_usd for r in blind_reports if r.cost_per_call_usd is not None]
+    report = build_key_rules_report(
+        group_runs(runs),
+        load_replays(replays, results_dir, settings, DATASETS_DIR),
+        blind_verdicts(blind_reports),
+        blind_model=blind_reports[-1].model if blind_reports else None,
+        blind_cost_per_call_usd=sum(costs) / len(costs) if costs else 0.0,
+        day=date.today().isoformat(),
+    )
+    path = write_key_rules(report, out)
+    typer.echo(f"Key rules written: {path} (and the .json next to it)")
+
+
+@app.command("blind-solve")
+def blind_solve_command(
+    model: Annotated[str, typer.Option(help="Blind solver model (another family).")],
+    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap in USD.")],
+    runs: Annotated[
+        list[Path],
+        typer.Option("--runs", help="Report JSON of a recorded run (repeat for several)."),
+    ] = [],  # noqa: B006
+    replays: Annotated[
+        list[Path],
+        typer.Option("--replay", help="Report JSON of a replay-verifier run (repeatable)."),
+    ] = [],  # noqa: B006
+    reasoning: Annotated[
+        ReasoningEffort | None, typer.Option(help="Reasoning effort of the solver.")
+    ] = None,
+    seed: Annotated[int, typer.Option(help="Seed of the option shuffle.")] = 0,
+    concurrency: Annotated[int, typer.Option(min=1, help="Parallel calls.")] = 10,
+    results_dir: Annotated[
+        Path, typer.Option(help="Directory of the run reports replays refer to.")
+    ] = Path("evals/results"),
+    out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Count the candidates to solve and spend nothing.")
+    ] = False,
+) -> None:
+    """Ask a blind solver about candidates rejected only for undetermined options (paid)."""
+    if not runs and not replays:
+        raise typer.BadParameter("give at least one --runs or --replay", param_hint="--runs")
+    if budget_usd <= 0:
+        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    missing = [path for path in [*runs, *replays] if not path.is_file()]
+    if missing:
+        raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--runs/--replay")
+    sys.path.insert(0, str(Path.cwd()))
+    from collections import Counter
+
+    from evals.benchmark import Candidate, apply_candidate
+    from evals.blind import items_from_replay, items_from_runs, run_blind, unique_items
+    from evals.key_rules import group_runs, load_replays
+    from evals.replay import ingest_documents
+    from evals.runner import DATASETS_DIR
+    from quiztonic.config import model_family
+
+    configure_logging()
+    base = _eval_settings()
+    family = model_family(model)
+    taken = {model_family(base.models.generation), model_family(base.models.verification)}
+    if family in taken:
+        raise typer.BadParameter(
+            f"the solver must not share a family with the generator or the verifier ({family})",
+            param_hint="--model",
+        )
+    grouped = group_runs(runs)
+    items = [item for reports in grouped.values() for item in items_from_runs(reports)]
+    for _, report, replayed in load_replays(replays, results_dir, base, DATASETS_DIR):
+        items += items_from_replay(report, replayed)
+    items = unique_items(items)
+    counts = Counter(f"{item.suite}/{item.origin}" for item in items)
+    typer.echo(
+        f"{len(items)} candidates to solve: "
+        + ", ".join(f"{key} {n}" for key, n in sorted(counts.items()))
+    )
+    if dry_run:
+        return
+    documents = {}
+    for suite in dict.fromkeys(item.suite for item in items):
+        ids = [item.document_id for item in items if item.suite == suite]
+        for document_id, document in ingest_documents(ids, suite, base, DATASETS_DIR).items():
+            documents[(suite, document_id)] = document
+    settings = apply_candidate(base, "verification", Candidate(model=model, reasoning=reasoning))
+
+    async def _run() -> object:
+        from quiztonic.wiring import open_wiring
+
+        async with open_wiring(settings) as wiring:
+            check = await wiring.catalog.current()
+            if not check.ok:
+                typer.echo("Catalog check failed, blind solve aborted:", err=True)
+                for error in check.errors:
+                    typer.echo(f"  - {error}", err=True)
+                raise typer.Exit(code=1)
+            return await run_blind(
+                items=items,
+                documents=documents,
+                model=wiring.models.verification,
+                embeddings=wiring.embeddings,
+                reasoning=reasoning,
+                budget_usd=budget_usd,
+                concurrency=concurrency,
+                timeout_s=settings.generation.llm_timeout_s,
+                seed=seed,
+                out_dir=out,
+            )
+
+    from evals.blind import BlindReport, blind_stem
+
+    solved = cast("BlindReport", asyncio.run(_run()))
+    judged = [o for o in solved.outcomes if o.accepted is not None]
+    cost = solved.cost_per_call_usd
+    typer.echo(f"Blind solve written: {out / f'{blind_stem(solved)}.md'} (and the .json)")
+    typer.echo(
+        f"Judged {len(judged)}/{len(solved.outcomes)}, accepted "
+        f"{sum(bool(o.accepted) for o in judged)}, spent {solved.spent_usd:.4f} USD, "
         f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )

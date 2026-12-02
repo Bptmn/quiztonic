@@ -1384,3 +1384,40 @@ def test_replay_stem_names_suites_other_than_mini() -> None:
     assert fiction.startswith("2026-12-02_replay_fiction_v-m_") and fiction != mini
     default = replay_stem(day, "v/m", None, ["a"])
     assert replay_stem(day, "v/m", None, ["a"], suite="mini") == default
+
+
+def test_plant_uncited_true_distractor_drops_the_citation_of_the_other_true_option() -> None:
+    document = _three_passage_document()
+    items = [_accepted(_candidate()), _accepted(_multiple_candidate(), question_type="multiple")]
+    planted = plant_defects(
+        items, {"d": document}, ["uncited_true_distractor"], per_kind=10, seed=3
+    )
+    assert len(planted) == 1
+    item = planted[0]
+    assert item.defect == "uncited_true_distractor" and item.type == "single"
+    assert item.reference_codes == ["key_exact"] and not item.reference_accepted
+    candidate = item.candidate
+    assert candidate.type == "single" and candidate.options == _multiple_candidate().options
+    [kept] = candidate.correct_indices
+    assert kept in (0, 2)
+    # Only the citations of the kept option remain, and they support only it.
+    assert candidate.citations and all(c.supports_options == [kept] for c in candidate.citations)
+    original = {c.passage_id for c in _multiple_candidate().citations if kept in c.supports_options}
+    assert {c.passage_id for c in candidate.citations} == original
+    # The explanation, which named both true options, is reduced to the kept quotes.
+    assert candidate.explanation == " ".join(c.quote for c in candidate.citations)
+
+
+def test_plant_uncited_true_distractor_needs_a_passage_cited_only_for_the_other_option() -> None:
+    shared = _multiple_candidate().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id="p-0001", quote="l'ADN", supports_options=[0, 2]),
+            ]
+        }
+    )
+    items = [_accepted(shared, question_type="multiple")]
+    document = _three_passage_document()
+    assert (
+        plant_defects(items, {"d": document}, ["uncited_true_distractor"], per_kind=5, seed=0) == []
+    )
