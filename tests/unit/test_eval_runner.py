@@ -10,7 +10,7 @@ import yaml
 
 import evals.langsmith_experiment as ls_module
 from evals.report import SuiteReport, build_report
-from evals.runner import load_manifest, run_suite
+from evals.runner import DATASETS_DIR, load_manifest, run_suite
 from quiztonic.config import Settings
 from quiztonic.llm.catalog import CatalogCheck
 from quiztonic.llm.port import StructuredModel
@@ -155,6 +155,15 @@ def test_shipped_mini_manifest_is_valid() -> None:
         assert 8 <= entry.options.count <= 10
         assert entry.source_url is None and "CC0" in entry.license
     assert sum(e.options.type_counts()["multiple"] > 0 for e in entries) >= 2
+
+
+def test_shipped_fiction_manifest_is_valid() -> None:
+    entries = load_manifest("fiction")
+    assert sorted(e.language for e in entries) == ["en", "fr"]
+    for entry in entries:
+        assert entry.options.count == 10
+        assert entry.source_url is None and "CC0" in entry.license and "invented" in entry.license
+        assert (DATASETS_DIR / "fiction" / entry.path).is_file()
 
 
 async def test_langsmith_experiment_runs_target_and_evaluators(

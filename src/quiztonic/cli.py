@@ -53,7 +53,7 @@ def _eval_settings() -> Settings:
 
 @app.command("eval")
 def eval_command(
-    suite: Annotated[str, typer.Option(help="Evaluation suite to run (only 'mini').")],
+    suite: Annotated[str, typer.Option(help="Evaluation suite to run ('mini' or 'fiction').")],
     out: Annotated[Path, typer.Option(help="Directory of the JSON and Markdown reports.")] = Path(
         "evals/results"
     ),
@@ -130,7 +130,9 @@ def benchmark_command(
             "hash it matches (repeat for several)."
         ),
     ] = [],  # noqa: B006
-    suite: Annotated[str, typer.Option(help="Evaluation suite to run (only 'mini').")] = "mini",
+    suite: Annotated[
+        str, typer.Option(help="Evaluation suite to run ('mini' or 'fiction').")
+    ] = "mini",
     out: Annotated[Path, typer.Option(help="Directory of the benchmark reports.")] = Path(
         "evals/benchmark"
     ),
