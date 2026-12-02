@@ -300,7 +300,7 @@ async def run_replay(
     report = ReplayReport(
         date=(today or date.today()).isoformat(),
         suite=suite,
-        model=settings.models.verification,
+        model=model.model_id,
         reasoning=reasoning,
         sources=stems,
         budget_usd=budget_usd,

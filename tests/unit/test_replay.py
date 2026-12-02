@@ -1,19 +1,26 @@
+import json
 from collections.abc import Sequence
+from datetime import date
+from pathlib import Path
 from typing import Any
 
+import pytest
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
+from typer.testing import CliRunner
 
 from evals.replay import (
     ReplayItem,
     ReplayMetrics,
     ReplayOutcome,
+    ReplayReport,
     extract_replay_items,
     replay_item,
     replay_metrics,
+    run_replay,
 )
-from evals.report import AttemptRow, DocumentReport, SlotRecord, SuiteReport
-from quiztonic.config import Limits
+from evals.report import AttemptRow, DocumentReport, SlotRecord, SuiteReport, build_report
+from quiztonic.config import Limits, Settings
 from quiztonic.domain.document import Document
 from quiztonic.generation.generator import format_passage
 from quiztonic.generation.planner import Slot
@@ -29,6 +36,7 @@ from quiztonic.ingestion.sources import TextSource, ingest
 from quiztonic.llm.port import ModelOutputError
 from quiztonic.retrieval.index import PassageIndex
 from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
+from tests.support.service import CostedEmbeddings, CostedModel
 
 TEXT = (
     "Le noyau contient l'ADN de la cellule.\n\n"
@@ -316,17 +324,6 @@ def test_replay_metrics_empty() -> None:
 
 # --- run_replay and the replay-verifier command ---------------------------------------------
 
-import json  # noqa: E402
-from datetime import date  # noqa: E402
-from pathlib import Path  # noqa: E402
-
-import pytest  # noqa: E402
-from typer.testing import CliRunner  # noqa: E402
-
-from evals.replay import ReplayReport, run_replay  # noqa: E402
-from evals.report import build_report  # noqa: E402
-from quiztonic.config import Settings  # noqa: E402
-from tests.support.service import CostedEmbeddings, CostedModel  # noqa: E402
 
 TODAY = date(2026, 12, 2)
 
@@ -398,7 +395,7 @@ async def test_run_replay_writes_reports_and_metrics(tmp_path: Path, datasets: P
     assert report.metrics.agreement == 1.0
     assert [o.item_index for o in report.outcomes] == [0, 1, 2]
     assert not report.stopped_by_budget
-    assert report.model == "vendor/model" or report.model == _settings().models.verification
+    assert report.model == "vendor/model"
     assert report.cost_per_verification_usd == pytest.approx(0.001)
     assert report.output_tokens_per_call == pytest.approx(50)
     assert report.spent_usd >= 0.003
