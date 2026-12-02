@@ -243,3 +243,28 @@ Lecture :
 - **La longueur de la bonne réponse n'est pas l'indice utilisé** : le score est le même quand elle n'est pas la plus longue.
 - **Le résultat sur un passage seul va dans le même sens que le constat du 2026-12-01** (les questions difficiles tiennent dans un seul passage), mais il ne le prouve pas, pour la même raison.
 - **Pour que ces mesures aient un sens**, la suite d'évaluation doit contenir au moins un document aux faits inventés, que le modèle ne peut pas connaître. Sur des questions vraiment fondées sur ce document, la condition « options seules » devrait retomber près du hasard.
+
+## Suite `fiction` : un test de réponse qui a un sens
+
+Deux documents originaux aux faits inventés forment la suite `evals/datasets/fiction/` : l'archipel de Kerstal en français, l'horloge à marée de Halvren en anglais. Un modèle ne peut pas en connaître les faits.
+
+On génère 20 questions avec la configuration par défaut (Haiku + `gpt-oss-120b`, 1 run sans juge, `2026-12-02_d89695ff_nojudge`) : 20 sur 20 sont livrées, pour 0,00081 $ par question. `gpt-oss-120b` y répond ensuite (rapport `evals/benchmark/2026-12-02_answer_openai-gpt-oss-120b_81da4525.md`). Dépense : 0,02 $.
+
+| Condition | Justes | Lecture |
+|---|---|---|
+| Options seules, ensemble | 11 / 20 (55 %) | Le hasard donne 25 %. La probabilité d'obtenir au moins 11 bonnes réponses en devinant au hasard est de 0,4 %. |
+| Options seules, `easy` | 1 / 6 | Questions bien ancrées dans le document |
+| Options seules, `medium` | 5 / 8 | Devinables |
+| Options seules, `hard` | 5 / 6 | Très devinables |
+| Options seules, bonne réponse la plus longue | 5 / 6 | |
+| Options seules, bonne réponse qui n'est pas la plus longue | 3 / 8 | |
+| Questions difficiles, un seul passage fourni | 4 sur 6 résolues | |
+
+Lecture :
+- **Plus de la moitié des questions se devinent sans le document** quand le modèle ne peut pas s'appuyer sur sa culture générale. Il s'agit surtout des questions moyennes et difficiles.
+- **Deux indices expliquent l'essentiel** :
+  - la bonne réponse est souvent l'option la plus longue (5 sur 6 trouvées dans ce cas, contre 3 sur 8 sinon) ;
+  - les distracteurs des questions de raisonnement s'éliminent par la logique.
+- **C'est la mesure qui manquait au juge, dont les 70 % de distracteurs plausibles étaient peu fiables.**
+- **L'échantillon est petit** : 20 questions, soit 14 à réponse unique. L'écart avec le hasard est net, mais les taux par difficulté restent indicatifs.
+- **La mesure ne coûte presque rien** : moins de 0,03 $ par configuration pour 20 questions, sans juge. Elle peut servir à évaluer une correction des distracteurs (étape 4) à moindre coût.
