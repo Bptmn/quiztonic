@@ -24,7 +24,7 @@ Elle part du PRD (F-1, F-2, F-4, F-5, F-6, F-30, F-35, F-36, F-39, F-40, F-41, N
 | UTF-16 avec BOM (LE et BE) en upload | F-40 : détection par le contenu | 415 | P1 accepté |
 | Latin-1, octet nul, binaire déguisé en `.txt` | F-40 : seuls UTF-8 et UTF-16 avec BOM | 415 | P1 415 qui liste les formats |
 | Texte vide, sous 500 caractères, au-delà de 250 000 | F-1, F-4 | 422 `document_too_short`, 413 `document_too_long` | inchangé |
-| HTML collé dans le champ texte | Les balises restent dans les citations (étude §1.4) | accepté avec les balises | à trancher |
+| HTML collé dans le champ texte | Les balises restent dans les citations (étude §1.4) | accepté avec les balises | P1 converti par l'adaptateur HTML, avertissement `html_converted` |
 
 ### 1.2 PDF natifs (F-2, F-3, F-4)
 
@@ -171,15 +171,15 @@ Autres options : `fetch.py --only <id>` (une entrée), `--force` (retélécharge
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | PDF | 47 | 34 | 8 | 2 | 3 | 16 | 16 | 15 | 0 | 16 | 38 / 6 / 3 |
 | Images | 34 | 15 | 14 | 1 | 4 | 22 | 12 | 0 | 0 | 24 | 26 / 7 / 1 |
-| Texte et Markdown | 22 | 12 | 5 | 3 | 2 | 3 | 9 | 10 | 0 | 0 | 15 / 5 / 2 |
+| Texte et Markdown | 22 | 12 | 5 | 3 | 2 | 3 | 9 | 10 | 0 | 0 | 16 / 5 / 1 |
 | DOCX et DOCM | 19 | 16 | 2 | 1 | 0 | 4 | 15 | 0 | 0 | 2 | 8 / 8 / 3 |
 | Pages web | 9 | 5 | 4 | 0 | 0 | 0 | 0 | 3 | 6 | 0 | 8 / 1 / 0 |
 | ODT et ODP | 7 | 3 | 3 | 1 | 0 | 7 | 0 | 0 | 0 | 0 | 7 / 0 / 0 |
-| PPTX et PPTM | 6 | 4 | 2 | 0 | 0 | 4 | 2 | 0 | 0 | 1 | 4 / 1 / 1 |
-| Autres formats refusés | 6 | 4 | 0 | 0 | 2 | 0 | 6 | 0 | 0 | 0 | 0 / 4 / 2 |
+| PPTX et PPTM | 6 | 4 | 2 | 0 | 0 | 4 | 2 | 0 | 0 | 1 | 4 / 2 / 0 |
+| Autres formats refusés | 6 | 4 | 0 | 0 | 2 | 0 | 6 | 0 | 0 | 0 | 0 / 6 / 0 |
 | SRT et VTT | 4 | 2 | 2 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 4 / 0 / 0 |
 | EPUB | 3 | 2 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 3 / 0 / 0 |
-| **Total** | **157** | 97 | 41 | 8 | 11 | 62 | 61 | 28 | 6 | 43 | 113 / 32 / 12 |
+| **Total** | **157** | 97 | 41 | 8 | 11 | 62 | 61 | 28 | 6 | 43 | 114 / 35 / 8 |
 
 « Autres » : allemand (3), espagnol (2), mélange français-anglais (3). « Autres formats refusés » : XLSX, DOC, RTF, SVG, ZIP, binaire. La liste SSRF est comptée dans « Texte et Markdown ». Le corpus penche vers le français (97 contre 41) : c'est la langue des utilisateurs visés, et les 10 pages Wikisource anglaises équilibrent la mesure de l'OCR.
 
@@ -229,9 +229,9 @@ La licence, l'attribution et l'URL de chaque document sont dans `manifest.yaml` 
 | Blog de Creative Commons | 1 instantané HTML | CC BY 4.0 |
 | Écrits ou générés pour le corpus | 7 fichiers commités, 61 générés | CC0, ou la licence de la source pour les dérivés |
 
-Deux points à valider :
+Politique de licences, décidée par Baptiste le 2026-12-03 : CC0, CC BY, domaine public, Licence Ouverte 1.0 et 2.0, et CC BY-SA pour des fichiers de données seulement, jamais pour du code. NC, ND, GPL, AGPL et toute licence inconnue sont refusées.
 
-- **Licence Ouverte 1.0.** C'est la version précédente de la Licence Ouverte 2.0 (attribution seule, réutilisation commerciale permise), mais le brief ne cite que la 2.0. Elle couvre les 3 fichiers du programme de maternelle ; les retirer si elle n'est pas acceptée.
+- **Licence Ouverte 1.0.** C'est la version précédente de la Licence Ouverte 2.0 (attribution seule, réutilisation commerciale permise). Elle couvre les 3 fichiers du programme de maternelle.
 - **CC BY-SA dans le dépôt.** Les textes Wikipédia et les transcriptions Wikisource restent sous CC BY-SA ; ils sont rangés à part et ne changent pas la licence du code, mais toute version modifiée doit garder CC BY-SA et l'attribution.
 
 ## 6. Vérité terrain OCR (N-2)
@@ -259,8 +259,8 @@ Constats utiles pour la suite :
 5. **Les fixtures courtes ne testent pas le quiz.** Deux colonnes, figure, formulaire et slides de l'étude font moins de 500 caractères : 422 `document_too_short`. Les slides Latour (6 p., 1 189 caractères) frôlent le plancher.
 6. **Le mélange de langues donne le français** : le texte bilingue et la fiche de Balli sont détectés `fr`, ce qui suit la règle de la langue majoritaire.
 7. **Le PDF tronqué donne 422 `pdf_unreadable`**, pdfium ne le répare pas ; le PDF à seul mot de passe propriétaire est accepté.
-8. **La règle de F-40 accepterait trop de fichiers.** « UTF-8 ou UTF-16 avec BOM » laisse passer comme texte brut un RTF, un SVG, un SRT, un VTT ou une page HTML, tous en UTF-8 valide. DESIGN doit tester les signatures connues avant le repli sur le texte, ou s'appuyer sur l'extension ; les cibles RTF et SVG sont marquées « à trancher ».
-9. **Le plafond de pages des PPTX n'est pas écrit.** DESIGN dit qu'une slide vaut une page, mais n'écrit le plafond de 100 que pour les pages PDF ; le PPTX de 355 slides est marqué « à trancher ».
+8. **La règle de F-40 accepterait trop de fichiers.** « UTF-8 ou UTF-16 avec BOM » laisse passer comme texte brut un RTF, un SVG, un SRT, un VTT ou une page HTML, tous en UTF-8 valide. Décidé le 2026-12-03 : les signatures connues (RTF, XML et SVG, HTML, WebVTT, SRT) sont testées avant le repli sur le texte, qui n'est accepté que pour l'extension `.txt` ou `.md` (F-40, DESIGN §4.7). Les cibles RTF et SVG sont des refus 415.
+9. **Le plafond de pages des PPTX n'est pas écrit.** Décidé le 2026-12-03 : une slide vaut une page, donc 100 slides au plus, et les slides-images comptent dans le plafond de 30 pages à OCRiser (DESIGN §4.6). Le PPTX de 355 slides reçoit 413 `too_many_pages`.
 10. **Les DOCX et PPTX réels confirment l'étude.** Deux DOCX Zenodo ont des styles allemands (identifiant `berschrift1`, nom `heading 1`) et SI Vaccin des styles `Titre1` : la règle « nom de style, jamais identifiant » sert vraiment. La grille n'a aucun style de titre : elle donnera une seule section. Aucun des 4 PPTX réels n'a de notes remplies (3 ont des pages de notes vides) : seul le PPTX généré teste les notes.
 11. **Deux pièges d'extraction DOCX.** `textutil` (macOS), essayé pour relire la vérité, lit deux fois la zone de texte (`mc:Choice` et `mc:Fallback`) et sort le texte masqué. L'adaptateur de F-39 doit lire une seule branche et décider du sort du texte masqué, vecteur d'injection (`gen-fr-docx-hidden-injection`).
 
@@ -290,7 +290,7 @@ Constats utiles pour la suite :
 
 ## 10. Propositions pour le PRD (non appliquées)
 
-**Q-4, composition du corpus.** Réponse proposée : le corpus est ce dossier, et le jeu d'évaluation de N-1 en est un sous-ensemble nommé. Les textes courts sous CC0, CC BY et CC BY-SA sont commités avec leur attribution (`LICENSE.md`) ; les binaires sont téléchargés par `make corpus`, avec empreinte SHA-256, depuis des sources aux licences vérifiées. Rien n'empêche de les redistribuer, mais leur taille les garde hors de git. Point à trancher : la Licence Ouverte 1.0 (§5).
+**Q-4, composition du corpus.** Réponse proposée : le corpus est ce dossier, et le jeu d'évaluation de N-1 en est un sous-ensemble nommé. Les textes courts sous CC0, CC BY et CC BY-SA sont commités avec leur attribution (`LICENSE.md`) ; les binaires sont téléchargés par `make corpus`, avec empreinte SHA-256, depuis des sources aux licences vérifiées. Rien n'empêche de les redistribuer, mais leur taille les garde hors de git. La Licence Ouverte 1.0 est acceptée depuis le 2026-12-03 (§5).
 
 **N-1, ajustements proposés :**
 

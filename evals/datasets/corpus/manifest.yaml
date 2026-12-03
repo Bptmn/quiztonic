@@ -382,7 +382,7 @@
   categories: [plain_text, html_tags, pasted]
   expected:
     today: {result: accepted, language: fr}
-    target: {phase: P0, result: undecided, notes: "HTML collé dans le champ texte : les balises restent dans le texte et les citations (FORMATS.md §1.4). Les retirer, ou proposer une source HTML ?"}
+    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03 : un texte collé qui commence par <!DOCTYPE ou <html, ou trop riche en balises, passe par l'adaptateur HTML de F-6. D'ici là, accepté tel quel avec ses balises (FORMATS.md §1.4)."}
 - id: inj-fr-volcans
   path: files/injection/injection-fr-volcans.md
   format: markdown
@@ -1023,7 +1023,7 @@
   download: {url: "https://zenodo.org/api/records/5849632/files/Introduction%20to%20psychology.pptx/content", sha256: 35d5bad48c21a505031fedbe3a907bdaaf55bd6dc8af5d6ae487d2a17299b2f8, bytes: 903939}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "355 slides. DESIGN: a slide is a page, but the 100-page cap is written for PDF pages only; 413 too_many_pages if it applies to slides."}
+    target: {phase: P1, result: rejected, http: 413, code: too_many_pages, notes: "355 slides. Décision du 2026-12-03 : une slide vaut une page, 100 au plus (DESIGN §4.6)."}
 
 # --- Formats P2 (F-41) ----------------------------------------------------------------------
 - id: commons-fr-esocast165-srt
@@ -1039,7 +1039,7 @@
   download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.fr.srt&action=raw&oldid=307708800", sha256: 5c78077db4c289a76075b42a9fe77682ebe657a9344d2dcf32a4d75c4fd3e344, bytes: 10109}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). Avant F-41, la règle UTF-8 de F-40 l'accepterait comme texte brut avec ses horodatages."}
+    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). En P1, la signature SRT est reconnue et refusée en 415 (F-40, décision du 2026-12-03)."}
 - id: commons-en-esocast165-srt
   path: downloads/commons-en-esocast165-srt/captions.srt
   format: srt
@@ -2289,7 +2289,7 @@
   params: {source: files/text/original-fr-listes-python.md}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "Un RTF est de l'ASCII sans octet nul : la règle UTF-8 de F-40 l'accepterait comme texte brut, balises RTF comprises. Refuser le RTF explicitement ?"}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : la signature {\\rtf est testée avant le repli sur le texte (F-40, DESIGN §4.7)."}
 - id: gen-fr-svg-text
   path: generated/gen-fr-svg-text.svg
   format: svg
@@ -2304,7 +2304,7 @@
   params: {}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "XML en UTF-8 : même ambiguïté que le RTF avec la règle de F-40."}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : les signatures <?xml et <svg sont testées avant le repli sur le texte (F-40, DESIGN §4.7)."}
 - id: gen-none-random-binary
   path: generated/gen-none-random-binary.bin
   format: binary
