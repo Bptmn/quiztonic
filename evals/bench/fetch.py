@@ -24,7 +24,16 @@ from evals.corpus.manifest import load_manifest as load_corpus_manifest
 
 # The corpus hosts, plus the HAL portals that serve some of the benchmark's lecture notes
 # (hal.science redirects there: shs.hal.science for the humanities, hal.inrae.fr for INRAE).
-ALLOWED_HOSTS = corpus_fetch.ALLOWED_HOSTS | {"shs.hal.science", "hal.inrae.fr"}
+ALLOWED_HOSTS = corpus_fetch.ALLOWED_HOSTS | {
+    "shs.hal.science",
+    "hal.inrae.fr",
+    "messervices.cyber.gouv.fr",
+    "www.numerique.gouv.fr",
+    # numerique.gouv.fr serves its documents through a presigned link to this object storage;
+    # the SHA-256 of the manifest still decides what is kept.
+    "s3.eu-west-par.io.cloud.ovh.net",
+    "ec.europa.eu",
+}
 ARCHIVE_SUFFIX = "-downloads.tar"
 
 

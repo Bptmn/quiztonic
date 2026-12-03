@@ -5,16 +5,18 @@
 | **Date** | 2026-12-03 |
 | **Base** | PRD 0.14, DESIGN 0.15, [stratégie de benchmark](BENCHMARK_STRATEGY.md), [corpus](../../evals/datasets/corpus/README.md) |
 | **Périmètre** | Les 9 documents des suites `mini`, `fiction` et `long`, les 157 entrées du corpus, et les documents ajoutés pour le benchmark v1 |
-| **Résultat** | Le jeu figé [`evals/datasets/bench-v1/`](../../evals/datasets/bench-v1/README.md) : 29 documents, 14 en `dev` et 15 en `test` |
+| **Résultat** | Le jeu figé [`evals/datasets/bench-v1/`](../../evals/datasets/bench-v1/README.md) : 33 documents, 16 en `dev` et 17 en `test` |
 | **Coût** | Aucun appel payant : lecture des manifestes, ingestion locale, métadonnées de HAL |
 
 ## 1. En bref
 
-- **Les suites existantes sont saines, mais elles ne suffisaient pas comme référence.** Les 9 documents ont servi à régler les prompts : aucun ne peut mesurer une généralisation. Les textes longs sont des livres de Project Gutenberg du XIXe siècle, que tous les modèles ont lus. Aucun domaine juridique, médical, économique ou mathématique, aucun diaporama, aucun mémoire. Rien entre 21 et 86 pages.
-- **Rien n'a été supprimé.** Les 9 documents passent dans le jeu `dev`, à l'identique, pour garder le lien avec les mesures passées (`TUNING.md`, `BENCHMARK.md`).
-- **Ce qui manquait est ajouté.** Un jeu `test` de 15 documents jamais vus, 21 documents sur 29 en français, plus de 10 domaines et 8 genres nouveaux, des documents de 2 à 86 pages, 6 déposés après la date de fin d'entraînement du modèle de génération, et le même contenu en 5 formats pour 4 documents.
-- **Le corpus garde son rôle :** tester l'ingestion, la sécurité et les cas limites. 10 de ses documents entrent dans le benchmark, 7 autres y servent de variante de format, et 19 de ses pages scannées forment le composant OCR. Les autres en sont écartés pour une raison écrite (annexe).
-- **Trois problèmes trouvés en chemin**, sans bloquer : la page de garde de HAL en tête de 12 PDF (§5.1) ; des licences hors de la règle de `CLAUDE.md` dans le corpus (§5.2) ; des sources qui peuvent disparaître sans copie de secours (§5.3).
+**Ce qui change pour le produit.** Les mesures de qualité reposent maintenant sur 33 documents fixés une fois pour toutes, dont 17 que les prompts n'ont jamais vus. Avant, on ne mesurait que sur les 9 textes qui avaient servi à régler les prompts : un progrès pouvait n'être qu'un réglage sur mesure.
+
+- **Rien n'a été jeté.** Les 9 anciens textes restent, dans la moitié qui sert à régler (`dev`), pour comparer avec les mesures passées.
+- **Ce qui manquait est ajouté** : droit, médecine, économie, mathématiques, diaporamas, mémoires, documents de 20 à 86 pages, et surtout des textes récents que les modèles n'ont pas pu lire pendant leur entraînement. Trois documents sur quatre sont en français.
+- **Quatre documents viennent de la demande de Baptiste** de n'annoter que des textes lisibles dans ses domaines : un guide de cybersécurité pour start-up, un guide de l'IA pour les agents publics, le discours sur l'état de l'Union 2026 et une étude de l'Insee sur les micro-entrepreneurs.
+- **Le corpus garde son rôle** : tester la lecture des fichiers, la sécurité et les cas limites. Une dizaine de ses documents entrent dans le benchmark ; les autres en sont écartés pour une raison écrite (annexe).
+- **Trois problèmes trouvés en chemin**, sans bloquer : la page de garde de HAL en tête d'une douzaine de PDF (§5.1) ; des licences hors de l'ancienne règle, réglées par la décision de Baptiste du 2026-12-03 (§5.2) ; des sources qui peuvent disparaître, d'où une copie de secours sur GitHub (§5.3).
 
 ## 2. Méthode
 
@@ -66,11 +68,13 @@ Les documents ajoutés viennent d'une recherche dans l'API de HAL (cours, polyco
 La composition détaillée est dans la [fiche du jeu](../../evals/datasets/bench-v1/README.md), §2. Les choix :
 
 - **Répartition `dev` / `test`.** Tout ce qui a servi au réglage va en `dev`, sans exception. Le `test` reçoit les documents les plus représentatifs et les plus récents. Le `dev` garde assez de documents nouveaux (5) pour que l'itération ne se fasse pas que sur les suites de réglage.
-- **Questions par document.** De 6 (document de 3 pages) à 20 (plus de 80 pages), pour que chaque zone du plan couvre au moins un passage et que les longs documents pèsent plus sans écraser les autres. 322 questions au total, 71 % en français.
+- **Questions par document.** De 6 (document de 3 pages) à 20 (plus de 80 pages), pour que chaque zone du plan couvre au moins un passage et que les longs documents pèsent plus sans écraser les autres. 364 questions au total, 75 % en français.
 - **Le niveau `smoke`** prend 3 documents courts et variés (texte, PDF, fiction ; FR et EN) : 28 questions, environ 0,10 $.
 - **Écarté du `test` à dessein.** `wp-fr-cycle-de-l-eau` (Wikipédia, le texte le plus mémorisé qui soit) ; `dumas-fr-guyot-memoire-pdf` (sciences de l'éducation déjà représentées deux fois) ; les PDF scannés de Commons (couche OCR ancienne, ils relèvent du composant OCR).
 
-**Doublons.** Le recouvrement de 8-grammes entre les 29 textes extraits ne trouve qu'un seul motif commun : la page de garde de HAL (§5.1), environ 87 8-grammes partagés par les 12 PDF de HAL et DUMAS, soit 1 à 5 % de leur texte. Aucun autre recouvrement ne dépasse 13 8-grammes. Les variantes de format sont des doublons voulus, rangées sous leur document.
+**Documents ajoutés pour l'annotation humaine.** Baptiste a demandé à n'annoter que des documents lisibles, dans des domaines qu'il connaît. Quatre documents publiés en 2026, sous licence vérifiée à la source, comblent les domaines absents : cybersécurité (`anssi-fr-cybersecurite-startups`, licence écrite dans le PDF), IA pour le grand public (`dinum-fr-guide-ia-agents`), géopolitique (`ec-fr-etat-union-2026`, publié après la date de référence) et entrepreneuriat (`insee-fr-micro-entrepreneurs`, idem). Deux vont en `dev`, deux en `test`. Écartés après lecture des mentions légales : la CNIL (CC BY-ND), l'Assemblée nationale et le Sénat (droits réservés ou conditions maison), Bpifrance (pas de licence ouverte), les pages Android traduites par IA. Le PDF de l'Insee porte une mention « reproduction partielle autorisée » qui contredit la licence du site : la page HTML, couverte par la Licence Ouverte 2.0, a été convertie en Markdown.
+
+**Doublons.** Le recouvrement de 8-grammes entre les 29 textes extraits ne trouve qu'un seul motif commun : la page de garde de HAL (§5.1), environ 87 8-grammes partagés par les 12 PDF de HAL et DUMAS, soit 1 à 5 % de leur texte. Aucun autre recouvrement ne dépasse 13 8-grammes ; les 4 documents ajoutés pour l'annotation en partagent au plus 2 avec un autre. Les variantes de format sont des doublons voulus, rangées sous leur document.
 
 ## 5. Problèmes trouvés
 
@@ -84,7 +88,7 @@ HAL et DUMAS ajoutent une page de garde à chaque PDF téléchargé : identifian
 
 ### 5.2 Licences du corpus hors de la règle de `CLAUDE.md`
 
-`CLAUDE.md` n'autorise que CC0, CC BY et le domaine public. Le corpus contient 26 entrées sous CC BY-SA (Wikipédia, Wikisource, MDN, deux dépôts Zenodo) et 5 sous Licence Ouverte (data.gouv.fr). Le benchmark en reprend 4 : `mdn-fr-redirections` (BY-SA), `hal-fr-financement-organisations` et `datagouv-fr-si-vaccin` (LO 2.0), `datagouv-fr-programme-maternelle` (LO 1.0), plus les 19 transcriptions OCR (BY-SA). La recommandation (décision 1) est d'élargir la règle à la Licence Ouverte et au BY-SA pour les données seulement. Si la politique stricte est choisie, ces 4 documents et le composant OCR sortent, ce qui demande une version 2 du benchmark.
+`CLAUDE.md` n'autorise que CC0, CC BY et le domaine public. Le corpus contient 26 entrées sous CC BY-SA (Wikipédia, Wikisource, MDN, deux dépôts Zenodo) et 5 sous Licence Ouverte (data.gouv.fr). Le benchmark en reprend 4 : `mdn-fr-redirections` (BY-SA), `hal-fr-financement-organisations` et `datagouv-fr-si-vaccin` (LO 2.0), `datagouv-fr-programme-maternelle` (LO 1.0), plus les 19 transcriptions OCR (BY-SA). Baptiste a retenu la recommandation le 2026-12-03 (décision 1) : la règle s'élargit à la Licence Ouverte 1.0 et 2.0 et au BY-SA pour des fichiers de données seulement. Ces 4 documents et le composant OCR restent donc dans la version 1.
 
 ### 5.3 Sources qui peuvent disparaître
 
@@ -102,7 +106,7 @@ Le corpus télécharge 62 fichiers depuis 10 hébergeurs. Tous sont épinglés p
 | `aclanthology.org` | 1 | faible | Archive pérenne |
 | `nvlpubs.nist.gov` | 1 | moyen | URL non versionnée |
 
-**Réponse du benchmark** : les 26 fichiers téléchargés des documents et les 19 images OCR (35 Mo) vont dans une archive jointe à une release GitHub `bench-v1` (décision 3), que `make bench-fetch` utilise avant l'URL d'origine. Le corpus, qui n'est pas une référence figée, garde ses URL.
+**Réponse du benchmark** : les 29 fichiers téléchargés des documents et les 19 images OCR (41 Mo) vont dans une archive jointe à une release GitHub `bench-v1` (décision 3), que `make bench-fetch` utilise avant l'URL d'origine. Le corpus, qui n'est pas une référence figée, garde ses URL.
 
 ### 5.4 Constats mineurs
 
@@ -114,7 +118,7 @@ Le corpus télécharge 62 fichiers depuis 10 hébergeurs. Tous sont épinglés p
 
 ## 6. Ce qui reste ouvert
 
-- **Les étiquettes humaines du vérifieur** (version 1.1.0) attendent la décision 4 et le run de référence.
+- **Les étiquettes du vérifieur** (version 1.1.0) attendent le run de référence. Les documents de chaque lot (Baptiste et Claude, Claude seul) sont fixés dans `components/verifier/selection.yaml`.
 - **Les formats P1** : les variantes DOCX, PPTX, HTML et scan sont figées mais ne se lancent pas encore ; elles entreront dans les runs quand les adaptateurs existeront, sans nouvelle version (les fichiers sont déjà là).
 - **Deux documents PPTX du corpus** (`zenodo-fr-outil-decisionnel-pptx`, `zenodo-en-intro-psychology-pptx`) sont de bons candidats pour `bench-v2`, quand le PPTX sera lisible : ils n'ont pas de PDF aujourd'hui.
 

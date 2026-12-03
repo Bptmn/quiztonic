@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 import pytest
 import yaml
 
+from evals.bench.annotate import SELECTION_FILE, load_selection
 from evals.bench.fetch import ALLOWED_HOSTS, downloads
 from evals.bench.ingestion import current, recorded_path
 from evals.bench.integrity import committed_files, core_digest, parse_sums, sums_digest, verify
@@ -27,11 +28,11 @@ from quiztonic.config import Settings
 
 RELEASES: dict[str, dict[str, str]] = {
     "bench-v1": {
-        "1.0.0": "add02d5016ac86b934c57c841acbb3c5ef16917f01edd9b506144f865a30294a",
+        "1.0.0": "0e1463ad6ad27342576c63702267cbb2ded521f261d6aa504ee2ccb59267550a",
     },
 }
 CORES: dict[str, str] = {
-    "bench-v1": "88107dc22e508ebbdc418e884a63469dad8041eea399e2677b668dd7e56d2e11",
+    "bench-v1": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
 }
 ALLOWED_LICENSES = frozenset(
     {
@@ -144,6 +145,20 @@ def test_component_truths_are_committed(bench: Benchmark) -> None:
     sums = parse_sums((bench.folder / SUMS_NAME).read_text(encoding="utf-8"))
     for page in pages:
         assert f"{component.path}/{page['truth']}" in sums, page["id"]
+
+
+def test_annotation_selection_covers_every_document_once(bench: Benchmark) -> None:
+    """The human subset is fixed before any run; Claude labels every subset."""
+    component = bench.manifest.components.get("verifier")
+    if component is None or component.path is None:
+        pytest.skip("no verifier component")
+    ids = [d.id for d in bench.manifest.documents]
+    _, subsets = load_selection(bench.folder / component.path / SELECTION_FILE, ids)
+    assert sorted(d for s in subsets.values() for d in s.documents) == sorted(ids)
+    human = subsets["human"]
+    assert {"baptiste", "claude"} <= set(human.annotators)
+    assert all("claude" in s.annotators for s in subsets.values())
+    assert {bench.manifest.document(d).split for d in human.documents} == {"dev", "test"}
 
 
 def test_recorded_ingestion_matches_today_for_committed_files(bench: Benchmark) -> None:

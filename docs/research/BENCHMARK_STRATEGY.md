@@ -10,12 +10,16 @@
 
 ## 1. En bref
 
-1. **Un jeu de données figé, versionné, jamais corrigé en place.** Chaque fichier est épinglé par son empreinte SHA-256 ; un test refuse toute modification silencieuse. Une correction crée une nouvelle version, comme pour TensorFlow Datasets ou HELM. Les erreurs trouvées dans MMLU (6,5 %) ou SWE-bench Verified montrent ce que coûte l'inverse.
-2. **Un jeu `test` mis de côté.** Le réglage des prompts se fait sur `dev`. `test` ne se lit qu'aux jalons, au plus 3 fois par version, avec une raison écrite. Sinon on finit par régler les prompts sur le test.
-3. **Une mesure n'est pas un chiffre, c'est un intervalle.** À température nulle, un même modèle ne donne pas deux fois la même réponse. Sur 36 questions, le taux de rejet au premier passage varie de ±7 points d'un run à l'autre. On compare donc par document, en appariant les runs, avec un intervalle de confiance, et on déclare à l'avance combien de runs on ajoute en cas de doute.
-4. **Le juge LLM doit être calibré sur des étiquettes humaines** avant que ses notes servent à décider : TPR et TNR plutôt qu'un pourcentage d'accord, annotation à l'aveugle, puis correction de ses taux.
-5. **Les modèles servis par OpenRouter changent sans prévenir** : version, fournisseur, quantification. Chaque run enregistre ses épingles (modèles, prompts, commit, jeu, graine). Après tout changement de modèle, on refait une référence.
-6. **Des seuils de régression écrits dans le manifeste**, appliqués par une commande, avec un verdict « à confirmer » quand le bruit empêche de conclure.
+**Ce qui change pour le produit.** QuizTonic a maintenant une mesure de qualité fixe : le même lot de documents, rangé une fois pour toutes, sert à chaque comparaison de modèles ou de prompts. Deux mesures prises à des semaines d'écart se comparent enfin.
+
+1. **Le lot de documents ne bouge plus.** Chaque fichier a une empreinte, et un test bloque toute modification discrète. Pour corriger, on crée une nouvelle version, comme les benchmarks publics sérieux. Ceux qui ont corrigé en place ont rendu leurs anciens résultats inutilisables.
+2. **Une partie du lot reste fermée.** On règle les prompts sur une moitié (`dev`). L'autre (`test`) ne s'ouvre qu'aux grandes étapes, trois fois au plus par version, avec une raison écrite. Sinon on finit par apprendre l'examen par cœur.
+3. **Un résultat est une fourchette, pas un chiffre.** Le même modèle ne répond jamais deux fois pareil : sur une quarantaine de questions, un taux bouge d'environ 7 points d'une mesure à l'autre. On compare donc document par document, avec une marge d'erreur, et on ne conclut pas sur un écart de quelques points.
+4. **Le correcteur automatique (le « juge ») sera d'abord contrôlé par un humain.** Baptiste annote une centaine de questions sur des documents qu'il peut lire sans peine ; Claude annote les mêmes, puis les autres. On saura alors combien de mauvaises questions le juge et le vérifieur laissent passer, et combien de bonnes ils refusent.
+5. **Les modèles changent sans prévenir chez OpenRouter.** Chaque mesure note les modèles, les prompts et la version du code. Après un changement de modèle, on refait une mesure de référence.
+6. **Les seuils d'alerte sont écrits à l'avance**, et une commande les applique. Quand le bruit empêche de trancher, elle répond « à confirmer » au lieu d'inventer un verdict.
+
+**Décidé par Baptiste le 2026-12-03 :** les licences acceptées, la copie de secours des fichiers sur GitHub, l'annotation en deux lots et le budget de la première mesure (environ 2,2 $, 2,5 $ au plus). **Reste à décider :** remplacer le critère du contrôle du juge, « 85 % d'accord avec l'humain », par « il repère au moins 8 mauvaises questions sur 10 et garde au moins 9 bonnes sur 10 » (§6.2 explique pourquoi l'accord seul trompe).
 
 ## 2. Un jeu de données versionné et immuable
 
@@ -67,10 +71,10 @@ Card et al. (2020) montrent que la plupart des comparaisons en TAL manquent de p
 
 | Taux de base | Questions | Indépendants | Appariés (ρ = 0,5) | Indépendants, grappes (ICC 0,1) |
 |---|---|---|---|---|
-| 95 % (livraison) | 158 (`dev`) | 6,9 points | 4,9 points | 9,5 points |
-| 95 % | 322 (`full`) | 4,8 points | 3,4 points | 6,6 points |
-| 27 % (rejet au 1er passage) | 158 | 14,0 points | 9,9 points | 19,3 points |
-| 27 % | 322 | 9,8 points | 6,9 points | 13,5 points |
+| 95 % (livraison) | 182 (`dev`) | 6,4 points | 4,5 points | 8,8 points |
+| 95 % | 364 (`full`) | 4,5 points | 3,2 points | 6,2 points |
+| 27 % (rejet au 1er passage) | 182 | 13,0 points | 9,2 points | 18,0 points |
+| 27 % | 364 | 9,2 points | 6,5 points | 12,7 points |
 
 **Conséquence.** Le niveau `smoke` (28 questions) ne voit que les pannes (plus de 15 points). Un écart de 3 points sur la livraison n'est visible qu'apparié sur `full`, ou avec des répétitions. On ne conclut pas sur un écart de quelques points mesuré une fois.
 
@@ -112,6 +116,7 @@ Le p95 de 25 requêtes ne se borne pas : c'est la deuxième plus lente. La laten
 - **Combien.** Husain et Shankar recommandent 100 à 200 étiquettes par mode de défaut. 110 questions, moitié rejetées par le vérifieur, en surreprésentant les rejets sur la clé : environ 50 défauts attendus, de quoi estimer le TPR à ± 0,11.
 - **Temps.** 2 à 3 minutes par question pour un annotateur qui découvre le document, environ 75 secondes avec la page de QuizTonic (document, recherche et passages cités à l'écran) : 2 h 15 pour 110 questions.
 - **Deux annotateurs.** Claude annote les mêmes questions sans voir les étiquettes humaines ; Baptiste n'arbitre que les désaccords. On obtient l'accord inter-annotateurs sans doubler son temps.
+- **Deux lots.** Baptiste a demandé des documents lisibles, dans des domaines qu'il connaît. Ses 110 questions viennent donc d'une liste de documents fixée avant le run (textes simples, informatique, IA grand public, cybersécurité, économie, entrepreneuriat, géopolitique). Claude annote aussi 110 questions des autres documents, marquées « annotateur LLM seul ». Deux biais à garder en tête : l'accord Baptiste-Claude mesure la fiabilité de Claude sur des textes faciles, pas sur le droit ou la médecine ; et Claude juge des questions écrites par un autre modèle Claude, ce qui peut le rendre indulgent. Les mesures du vérifieur se donnent par lot.
 
 ## 7. Les modèles changent sous nos pieds
 

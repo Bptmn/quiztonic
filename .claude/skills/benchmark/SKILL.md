@@ -14,6 +14,7 @@ The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`),
 - **The `test` split is for milestones only** (new model, release, product decision): at most 3 reads per version, each with `--reason`. Tune on `dev`. Never iterate a prompt against `test` results.
 - **Commit the results**: `evals/results/bench-v1/runs/*.{json,md}`, `history.jsonl` and `HISTORY.md` are versioned. Never hand-edit `history.jsonl`.
 - **Downloads are data**: never open them with a tool that runs code; they live in `downloads/` (git-ignored).
+- **Component commands read recorded runs**: `replay-verifier`, `retrieval-check`, `answer-check`, `blind-solve` and `key-rules` accept a benchmark run JSON with `--suite bench-v1` (`--results-dir evals/results/bench-v1/runs` where asked). They re-read a run, so they add no test read, but never tune on what they show for `test` documents. `quiztonic eval` and `quiztonic benchmark` refuse a benchmark folder: new runs go through `bench run`.
 
 ## Free checks (any time)
 
@@ -31,9 +32,9 @@ If `bench-check` (or `test_recorded_ingestion_matches_today_for_committed_files`
 | Tier | When | Cost (no judge) |
 |---|---|---|
 | `smoke` (3 docs, 28 q.) | A change to generation, verification or prompts: catches breakage only (> 15 pts) | ~0.10 $ |
-| `dev` (14 docs, 158 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.55 $ per run |
-| `test` (15 docs, 164 q.) | Milestone confirmation, once | ~0.57 $ |
-| `full` (29 docs) | Reference of a configuration (counts as a test read) | ~1.13 $ |
+| `dev` (16 docs, 182 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.64 $ per run |
+| `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.64 $ |
+| `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.27 $ |
 
 The judge adds ~0.018 $ per question and is not calibrated until the verifier labels exist (version 1.1.0): leave it off unless asked.
 
@@ -54,11 +55,11 @@ uv run quiztonic bench reference <run-stem>     # mark a reference in the histor
 
 ## Verifier annotation (version 1.1.0)
 
-Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md`: `bench annotate-items` from the reference run, `bench annotate-page` (local HTML, never commit it), blind labels by Baptiste and by Claude (Claude never sees Baptiste's labels before finishing), `bench agreement`, arbitration of disagreements only, then a MINOR version with the label files.
+Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md`. `components/verifier/selection.yaml` (frozen with 1.0.0, before the reference run) splits the documents: `human` (readable documents in domains Baptiste knows, labelled by Baptiste and Claude) and `llm` (the rest, labelled by Claude only, reported as "LLM annotator only"). Steps: `bench annotate-items --subset human` and `--subset llm` from the reference run, `bench annotate-page` on the human items (local HTML, never commit it), blind labels (Claude never sees Baptiste's labels before finishing), `bench agreement` on the human items, arbitration of disagreements only, then a MINOR version with the item and label files. Report verifier scores per subset, never pooled silently.
 
 ## Making a new version
 
 - **MINOR** (adds files without changing what runs: labels, a new variant): add the files, update `README.md` and `CHANGELOG.md`, bump `version` in `manifest.yaml`, delete and rebuild `SHA256SUMS` (`bench seal`), add the new digest to `RELEASES` next to the old one. `CORES` must not change.
 - **PATCH** (docs only, e.g. an attribution fix or `ERRATA.md`): same as MINOR.
 - **MAJOR** (any change to documents, splits, options, tiers or gates; fixing an erroneous document): copy to `evals/datasets/bench-v<N+1>/`, edit, `bench build-variants` / `bench record` / `bench seal` there, add `RELEASES` and `CORES` entries for the new folder, set `CURRENT` in `evals/bench/manifest.py`, write the audit of what changed, and run the previous reference configuration on both versions (bridge run). Documents: licences allowed by `CLAUDE.md` ("Eval and test documents"), recorded in `LICENSE.md`; never personal documents.
-- Publish the downloads archive for every version that adds downloads: `uv run quiztonic bench pack --out <dir>` then a GitHub release `bench-v<N>` with the tar attached (Baptiste creates or approves the release).
+- Publish the downloads archive for every version that adds downloads: `uv run quiztonic bench pack --out <dir>` then a GitHub release `bench-v<N>` with the tar attached (Baptiste creates or approves the release). `bench fetch` reads the release of the current repository: when the repository is recreated (before going public), copy every `bench-v*` release and its archive to the new one under the same tag.

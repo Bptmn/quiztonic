@@ -1,0 +1,38 @@
+# Who labels which documents. Fixed with bench-v1 1.0.0, before the reference run, so the draw
+# cannot follow the questions. The human annotator asked for readable documents in domains he
+# knows (basic IT, web and mobile development, AI for the public, basic cybersecurity,
+# economics, entrepreneurship, major geopolitics) or simple texts. Claude labels both subsets,
+# blind to the human labels: the human subset measures Claude's reliability as an annotator,
+# and the llm subset keeps the label "LLM annotator only" (README, section 9; GUIDE.md).
+seed: 0
+subsets:
+  human:
+    prefix: v1-h
+    count: 110
+    annotators: [baptiste, claude]
+    documents:
+      # dev
+      - mini-fr-revolution-francaise
+      - mini-en-plate-tectonics
+      - mini-fr-photosynthese
+      - mini-en-vaccines
+      - fiction-fr-archipel-kerstal
+      - fiction-en-halvren-tide-clock
+      - hal-fr-pensee-economique
+      - mdn-fr-redirections
+      - anssi-fr-cybersecurite-startups
+      - dinum-fr-guide-ia-agents
+      # test
+      - fiction-fr-glaciers-valdessie
+      - hal-fr-financement-organisations
+      - hal-fr-graphes-connaissances
+      - datagouv-fr-programme-maternelle
+      - zenodo-en-model-cards
+      - nist-en-sp1270
+      - ec-fr-etat-union-2026
+      - insee-fr-micro-entrepreneurs
+  llm:
+    prefix: v1-l
+    count: 110
+    annotators: [claude]
+    documents: rest

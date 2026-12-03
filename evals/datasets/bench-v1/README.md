@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Version** | 1.0.0, figée le 2026-12-03 |
-| **Base** | PRD 0.14, DESIGN 0.15 (C-25), [stratégie de benchmark](../../../docs/research/BENCHMARK_STRATEGY.md), [audit des documents](../../../docs/research/AUDIT_BENCHMARK_V1.md) |
+| **Base** | PRD 0.15, DESIGN 0.16 (C-25), [stratégie de benchmark](../../../docs/research/BENCHMARK_STRATEGY.md), [audit des documents](../../../docs/research/AUDIT_BENCHMARK_V1.md) |
 | **Rôle** | Mesure de référence de la qualité des quiz (N-1), du choix de modèles (F-38) et, avec ses composants, du vérifieur (N-2) et de l'OCR (F-35) |
-| **Contenu** | 29 documents (21 en français, 8 en anglais), 322 questions demandées, de 2 à 86 pages |
+| **Contenu** | 33 documents (25 en français, 8 en anglais), 364 questions demandées, de 2 à 86 pages |
 | **Règle d'or** | Ce dossier ne se modifie jamais. Une correction devient une nouvelle version (§9). |
 
 Ce fichier est la fiche technique du jeu de données, sur le modèle des *Datasheets for Datasets* (Gebru et al., 2021). Les commandes sont décrites dans le skill `.claude/skills/benchmark/SKILL.md`.
@@ -20,7 +20,7 @@ Ce fichier est la fiche technique du jeu de données, sur le modèle des *Datash
 
 Pages : pages PDF lues ; « — » pour un texte ou un Markdown. Questions : nombre demandé par document. Contamination : voir §5.
 
-### Jeu `dev` (14 documents, 158 questions)
+### Jeu `dev` (16 documents, 182 questions)
 
 | Document | Langue | Domaine | Genre | Pages | Caractères | Questions | Contam. | Licence |
 |---|---|---|---|---|---|---|---|---|
@@ -38,8 +38,10 @@ Pages : pages PDF lues ; « — » pour un texte ou un Markdown. Questions : nom
 | `mdn-fr-redirections` | fr | informatique (web) | page web | — | 16 392 | 8 | C3 | CC BY-SA 2.5 |
 | `zenodo-en-metadata-guide` | en | documentation scientifique | guide | 12 | 23 392 | 8 | C2 | CC BY 4.0 |
 | `halshs-fr-sociologie-recherche` | fr | sociologie | diaporama (40 diapositives) | 40 | 20 793 | 8 | C1 | CC BY 4.0 |
+| `anssi-fr-cybersecurite-startups` | fr | cybersécurité | guide | 40 | 62 084 | 12 | C2 | Licence Ouverte 2.0 |
+| `dinum-fr-guide-ia-agents` | fr | IA grand public | guide | 44 | 78 427 | 12 | C2 | Licence Ouverte 2.0 |
 
-### Jeu `test` (15 documents, 164 questions)
+### Jeu `test` (17 documents, 182 questions)
 
 | Document | Langue | Domaine | Genre | Pages | Caractères | Questions | Contam. | Licence |
 |---|---|---|---|---|---|---|---|---|
@@ -58,15 +60,17 @@ Pages : pages PDF lues ; « — » pour un texte ou un Markdown. Questions : nom
 | `zenodo-en-model-cards` | en | informatique (IA) | diaporama (23 diapositives) | 23 | 9 488 | 6 | C2 | CC BY 4.0 |
 | `acl-en-bert` | en | informatique (TAL) | article | 16 | 63 625 | 10 | C3 | CC BY 4.0 |
 | `nist-en-sp1270` | en | éthique de l'IA | rapport | 86 | 224 996 | 20 | C3 | domaine public |
+| `ec-fr-etat-union-2026` | fr | géopolitique | discours officiel | 17 | 56 022 | 10 | C1 | CC BY 4.0 |
+| `insee-fr-micro-entrepreneurs` | fr | économie (entrepreneuriat) | étude statistique (page web) | — | 25 708 | 8 | C1 | Licence Ouverte 2.0 |
 
 ### Répartition
 
 | | `dev` | `test` | Total |
 |---|---|---|---|
-| Documents FR / EN | 9 / 5 | 12 / 3 | 21 / 8 |
-| Questions FR / EN | 102 / 56 | 128 / 36 | 230 / 92 (71 % FR) |
-| C0 / C1 / C2 / C3 | 6 / 1 / 3 / 4 | 1 / 5 / 6 / 3 | 7 / 6 / 9 / 7 |
-| Moins de 5 pages / 5 à 19 / 20 à 49 / 50 et plus | 6 / 4 / 4 / 0 | 2 / 2 / 8 / 3 | 8 / 6 / 12 / 3 |
+| Documents FR / EN | 11 / 5 | 14 / 3 | 25 / 8 |
+| Questions FR / EN | 126 / 56 | 146 / 36 | 272 / 92 (75 % FR) |
+| C0 / C1 / C2 / C3 | 6 / 1 / 5 / 4 | 1 / 7 / 6 / 3 | 7 / 8 / 11 / 7 |
+| Moins de 5 pages / 5 à 19 / 20 à 49 / 50 et plus | 6 / 4 / 6 / 0 | 2 / 4 / 8 / 3 | 8 / 8 / 14 / 3 |
 
 Les longueurs des textes sans pages sont comptées à 3 000 caractères par page.
 
@@ -81,9 +85,9 @@ Les longueurs des textes sans pages sont comptées à 3 000 caractères par page
 | Niveau | Documents | Questions | Coût estimé sans juge | Usage |
 |---|---|---|---|---|
 | `smoke` | 3 (`mini-fr-revolution-francaise`, `mini-en-vaccines`, `fiction-fr-archipel-kerstal`) | 28 | ≈ 0,10 $ | Vérifier qu'un changement ne casse rien ; ne détecte que les écarts de plus de 15 points |
-| `dev` | 14 | 158 | ≈ 0,55 $ | Itérer, comparer deux configurations |
-| `test` | 15 | 164 | ≈ 0,57 $ | Jalons seulement (§3) |
-| `full` | 29 | 322 | ≈ 1,13 $ | Référence d'une version ; `dev` puis `test` |
+| `dev` | 16 | 182 | ≈ 0,64 $ | Itérer, comparer deux configurations |
+| `test` | 17 | 182 | ≈ 0,64 $ | Jalons seulement (§3) |
+| `full` | 33 | 364 | ≈ 1,27 $ | Référence d'une version ; `dev` puis `test` |
 
 Les coûts sont ceux de `quiztonic bench estimate`, à 0,0035 $ par question tant qu'aucun run de la même configuration n'existe ; ensuite, le coût mesuré au dernier run. Le juge ajoute environ 0,018 $ par question jugée.
 
@@ -92,8 +96,8 @@ Les coûts sont ceux de `quiztonic bench estimate`, à 0,0035 $ par question tan
 | Questions | Runs indépendants | Runs appariés (même document, ρ = 0,5) |
 |---|---|---|
 | 28 (`smoke`) | 16 points | 12 points |
-| 158 (`dev`) | 7 points | 5 points |
-| 322 (`full`) | 5 points | 3,4 points |
+| 182 (`dev`) | 6 points | 4,5 points |
+| 364 (`full`) | 4,5 points | 3,2 points |
 
 Sur un taux de 27 % (rejet au premier passage), ces écarts doublent. Les seuils de régression du manifeste (3 points sur la livraison) ne sont donc fiables qu'en comparaison appariée sur `full`, ou en répétant les runs (`--repeat`).
 
@@ -104,8 +108,8 @@ Un modèle qui a lu un document pendant son entraînement peut répondre sans le
 | Niveau | Sens | Documents |
 |---|---|---|
 | C0 | Écrit pour QuizTonic, jamais publié ailleurs | 7 (dont 3 aux faits inventés : `fiction-*`) |
-| C1 | Premier dépôt public après juin 2026, date de fin d'entraînement du modèle de génération de référence | 6 |
-| C2 | Public, peu exposé (dépôt récent mais antérieur, thèse soutenue avant son dépôt) | 9 |
+| C1 | Premier dépôt public après juin 2026, date de fin d'entraînement du modèle de génération de référence | 8 |
+| C2 | Public, peu exposé (dépôt récent mais antérieur, thèse soutenue avant son dépôt) | 11 |
 | C3 | Très repris en ligne : Project Gutenberg, MDN, BERT, texte officiel | 7 |
 
 - La référence est notée dans le manifeste (`contamination_reference`). Un C1 ne le reste que pour les modèles plus anciens que juin 2026 : avec un modèle plus récent, le rapport doit lire C1 comme C2.
@@ -128,7 +132,7 @@ Les variantes générées sont commitées et figées : une nouvelle version d'un
 
 | Composant | État | Contenu |
 |---|---|---|
-| `components/verifier/` | en attente | Le [guide d'annotation](components/verifier/GUIDE.md) est figé en 1.0.0. Les questions candidates (tirées du run de référence) et les étiquettes humaines arrivent en 1.1.0, sans toucher aux documents. Elles deviennent la référence permanente du vérifieur (N-2) et la calibration du juge. |
+| `components/verifier/` | en attente | Le [guide d'annotation](components/verifier/GUIDE.md) et le partage des documents entre annotateurs ([`selection.yaml`](components/verifier/selection.yaml)) sont figés en 1.0.0, avant le run de référence. Les questions candidates (tirées de ce run) et les étiquettes arrivent en 1.1.0, sans toucher aux documents : environ 110 questions de documents lisibles, annotées par Baptiste et par Claude, et 110 des autres documents, annotées par Claude seul et marquées comme telles. Elles deviennent la référence permanente du vérifieur (N-2) et la calibration du juge. |
 | `components/ocr/` | phase P1 | 19 pages imprimées anciennes (9 FR, 10 EN ; scans du domaine public sur Wikimedia Commons) et leur transcription relue sur Wikisource, vérité terrain du taux d'erreur de caractères (CER, F-35). Les images sont téléchargées dans `downloads/ocr/`. |
 
 ## 8. Fichiers et intégrité
@@ -148,7 +152,8 @@ bench-v1/
 - **Deux empreintes protègent la version** (`tests/unit/test_bench_freeze.py`) :
   - l'empreinte de `SHA256SUMS`, par version : toucher un seul fichier commité, même ce README, fait échouer les tests ;
   - l'empreinte du **cœur** (documents, splits, options, empreinte des fichiers lus, niveaux, seuils), par version majeure : elle ne change jamais dans `bench-v1`. Deux runs ne se comparent que s'ils ont le même cœur.
-- **Les téléchargements** (35 Mo : 26 fichiers de documents et 19 images OCR) ne sont pas dans git. `make bench-fetch` les prend dans l'ordre : déjà présents, copie depuis le corpus, archive de la release GitHub `bench-v1` (copie immuable), puis URL d'origine (versionnée : HAL `v1`/`v2`, enregistrement Zenodo, commit MDN). Un fichier n'est gardé que si son SHA-256 correspond au manifeste.
+- **Les téléchargements** (41 Mo : 29 fichiers de documents et 19 images OCR) ne sont pas dans git. `make bench-fetch` les prend dans l'ordre : déjà présents, copie depuis le corpus, archive de la release GitHub `bench-v1` (copie immuable), puis URL d'origine (versionnée : HAL `v1`/`v2`, enregistrement Zenodo, commit MDN). Un fichier n'est gardé que si son SHA-256 correspond au manifeste.
+- **La release suit le dépôt.** `make bench-fetch` lit la release du dépôt courant (`gh release download`). Le dépôt doit être recréé avant de devenir public : il faut alors recopier la release `bench-v1` et son archive `bench-v1-downloads.tar` dans le nouveau dépôt, sous le même nom, avant de supprimer l'ancien. Sans elle, les fichiers ne reviennent que par les URL d'origine, qui peuvent disparaître.
 - **`make bench-verify`** compare le dossier à `SHA256SUMS` et au manifeste ; **`make bench-check`** compare ce qu'extrait l'ingestion actuelle à l'empreinte enregistrée dans `evals/results/bench-v1/ingestion.json`. Un écart signifie que le code d'ingestion a changé : deux runs de part et d'autre ne lisent plus le même texte.
 
 ## 9. Versions
@@ -170,10 +175,12 @@ Le numéro suit le versionnage sémantique, comme TensorFlow Datasets et Croissa
 - **Page de garde HAL.** Les 12 PDF de HAL et DUMAS commencent par la page de garde de l'archive (environ 95 mots identiques). C'est ce que télécharge un étudiant, donc c'est gardé. Mais une question sur cette page est inutile. Le plan découpe le document en zones égales, et la première zone peut tomber dessus. À surveiller dans les rapports.
 - **Données personnelles des auteurs.** Ces pages de garde et de titre contiennent parfois un courriel ou une date de naissance. Les auteurs les ont publiées sous licence libre, mais une question qui les cite serait un défaut.
 - **Formules.** `hal-fr-magnetostatique`, `hal-fr-optimisation` et `hal-fr-cinetique-chimique` perdent l'ordre de leurs formules à l'extraction : c'est un cas réel de cours scientifique.
-- **Diaporamas** : 3 sur 29. `zenodo-en-model-cards` a une diapositive image sans texte (page 17), `hal-fr-graphes-connaissances` deux pages sautées.
-- **L'anglais est minoritaire** (29 % des questions) : le public visé est francophone. Les résultats anglais ont de larges intervalles.
+- **Diaporamas** : 3 sur 33. `zenodo-en-model-cards` a une diapositive image sans texte (page 17), `hal-fr-graphes-connaissances` deux pages sautées.
+- **L'anglais est minoritaire** (25 % des questions) : le public visé est francophone. Les résultats anglais ont de larges intervalles.
 - **Pas de notes manuscrites, d'audio ni de vidéo** : hors périmètre v1.
-- **Le jeu de test n'a que 15 documents.** Les intervalles se calculent par document (§4 de la stratégie) : avec 15 unités, ils restent larges.
+- **Annotation du vérifieur en deux lots.** L'humain n'annote que des documents lisibles dans des domaines qu'il connaît ; Claude annote aussi les autres. La fiabilité de Claude est mesurée sur les premiers seulement, et Claude juge des questions écrites par un autre modèle Claude (biais de famille). Les mesures du vérifieur se donnent par lot ([guide](components/verifier/GUIDE.md), §8).
+- **Le jeu de test n'a que 17 documents.** Les intervalles se calculent par document (§4 de la stratégie) : avec 17 unités, ils restent larges.
+- **Contacts presse.** La dernière page de `ec-fr-etat-union-2026` donne les noms et numéros professionnels des porte-parole. Une question qui les cite est un défaut, comme une question sur une page de garde.
 
 ## 11. Quand retirer ou remplacer la version
 

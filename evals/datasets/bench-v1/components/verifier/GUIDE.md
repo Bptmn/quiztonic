@@ -4,7 +4,7 @@
 |---|---|
 | **Version** | Figé avec le benchmark 1.0.0 |
 | **But** | Une référence humaine permanente pour mesurer le vérifieur (N-2) et calibrer le juge (N-3) |
-| **Volume** | Environ 110 questions candidates, à peu près 75 secondes chacune : 2 h 15 en 4 ou 5 séances de 30 minutes |
+| **Volume** | Baptiste : environ 110 questions candidates tirées de documents lisibles, dans des domaines qu'il connaît, à peu près 75 secondes chacune : 2 h 15 en 4 ou 5 séances de 30 minutes. Claude : les mêmes 110, plus 110 tirées des autres documents |
 | **Outil** | Une page HTML locale, sans dépendance ni connexion |
 
 ## 1. Pourquoi annoter
@@ -22,6 +22,8 @@ Un simple « 85 % d'accord » ne suffit pas : quand les défauts sont rares, un 
 La page montre la question, ses options, les passages cités et le document entier, avec une recherche. Elle **ne montre pas** la clé du générateur, le verdict du vérifieur ni la note du juge. L'annotation est **à l'aveugle** : une suggestion visible tire l'annotateur vers elle (Schroeder et al., 2025 ; Choi et al., 2024).
 
 Les questions mélangent des questions livrées et des questions que le vérifieur a rejetées (environ moitié-moitié), en surreprésentant les rejets sur la clé. Une question sur deux environ a donc un défaut : c'est voulu.
+
+Les questions de Baptiste ne viennent que des documents listés dans [`selection.yaml`](selection.yaml) : textes simples, ou domaines qu'il connaît (informatique de base, développement web, IA grand public, cybersécurité, économie, entrepreneuriat, géopolitique). La liste est fixée avant le run de référence, pour que le tirage ne dépende pas des questions. Il ne passe pas l'examen : il juge chaque option d'après le document, avec la recherche et les passages cités sous les yeux.
 
 ## 3. Les étiquettes
 
@@ -74,23 +76,26 @@ Une ligne, facultative, quand la décision a demandé une réflexion : citez le 
 2. **Ne revenez pas** sur les séances précédentes, sauf erreur manifeste. Si votre règle change en cours de route (ça arrive, Shankar et al. 2024 l'appellent la dérive des critères), notez la nouvelle règle dans le commentaire de la question qui l'a fait naître : l'arbitrage l'appliquera partout.
 3. **Exportez** le JSON à la fin de chaque séance (bouton « Exporter le JSON ») : les étiquettes vivent dans le navigateur jusque-là.
 4. **Double annotation.** Claude annote les mêmes questions de son côté, avec ce guide, sans voir vos étiquettes. Vous ne revoyez ensuite que les désaccords, environ 15 minutes. Le fichier final est l'arbitrage.
+5. **Les autres documents** (droit, médecine, chimie, mathématiques, articles de recherche) ne sont annotés que par Claude. Leurs étiquettes portent la mention « annotateur LLM seul » : l'accord mesuré sur vos questions dit à quel point s'y fier.
 
 ## 6. Fichiers et commandes
 
 | Fichier | Contenu | Commité |
 |---|---|---|
-| `items.jsonl` | Les questions tirées, avec clé et verdict (pour le calcul, pas pour l'annotateur) | oui, en 1.1.0 |
+| `selection.yaml` | Les documents de chaque lot et qui les annote, fixés avant le run | oui, dès 1.0.0 |
+| `items-human.jsonl`, `items-llm.jsonl` | Les questions tirées pour chaque lot, avec clé et verdict (pour le calcul, pas pour l'annotateur) | oui, en 1.1.0 |
 | `labels-<annotateur>.json` | Étiquettes brutes de chaque annotateur | oui, en 1.1.0 |
-| `labels-final.json` | Étiquettes arbitrées : la référence | oui, en 1.1.0 |
+| `labels-final.json` | Étiquettes arbitrées du lot humain et étiquettes de Claude du lot LLM, marquées comme telles : la référence | oui, en 1.1.0 |
 | la page HTML | Contient le texte des documents | non, jamais |
 
 ```bash
-uv run quiztonic bench annotate-items --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items.jsonl
-uv run quiztonic bench annotate-page --items evals/datasets/bench-v1/components/verifier/items.jsonl --out /tmp/annotation.html
-uv run quiztonic bench agreement --items evals/datasets/bench-v1/components/verifier/items.jsonl --labels labels-baptiste.json --labels labels-claude.json
+uv run quiztonic bench annotate-items --subset human --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items-human.jsonl
+uv run quiztonic bench annotate-items --subset llm --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items-llm.jsonl
+uv run quiztonic bench annotate-page --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --out /tmp/annotation.html
+uv run quiztonic bench agreement --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --labels labels-baptiste.json --labels labels-claude.json
 ```
 
-Le tirage est reproductible (graine 0). Les trois fichiers entrent dans la version 1.1.0 du benchmark : nouveau `SHA256SUMS`, empreinte ajoutée au test de gel, entrée au CHANGELOG. Les documents ne changent pas.
+Le tirage est reproductible (graine de `selection.yaml`). Ces fichiers entrent dans la version 1.1.0 du benchmark : nouveau `SHA256SUMS`, empreinte ajoutée au test de gel, entrée au CHANGELOG. Les documents ne changent pas.
 
 ## 7. Ce qu'on en tire
 
@@ -98,3 +103,8 @@ Le tirage est reproductible (graine 0). Les trois fichiers entrent dans la versi
 - **Vérifieur** : TPR et TNR avec leur intervalle de Wilson, par split et par type de question.
 - **Accord entre annotateurs** : pourcentage, kappa de Cohen et AC1 de Gwet, sur les étiquettes d'options et sur le verdict de défaut. Le kappa s'effondre quand une classe est rare ; l'AC1 résiste mieux, d'où les deux.
 - **Juge** : mêmes mesures, puis correction de ses taux dans les rapports.
+
+## 8. Limites connues
+
+- **Biais d'échantillon.** Le lot humain vient de documents plus simples que la moyenne du benchmark. L'accord entre Baptiste et Claude mesure donc la fiabilité de Claude sur des textes lisibles ; sur le droit, la médecine ou les mathématiques, elle n'est pas mesurée et peut être plus basse. Les mesures du vérifieur se donnent par lot, jamais fusionnées sans le dire.
+- **Biais de famille.** Claude annote des questions écrites par un autre modèle Claude (le générateur). Il peut partager ses angles morts et se montrer indulgent. L'accord sur le lot humain le mesure en partie ; un désaccord qui penche toujours du même côté (Claude plus indulgent que Baptiste) se signale dans le rapport d'annotation.

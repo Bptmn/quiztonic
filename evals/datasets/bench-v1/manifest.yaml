@@ -260,7 +260,7 @@ documents:
     origin: "corpus (mdn-fr-redirections)"
     main: {path: downloads/mdn-fr-redirections/index.md, format: markdown, sha256: cac46d07740afd4c84d66cd01daeb0b638b04e1f73399f14fad084225b91bef1, bytes: 17764, url: "https://raw.githubusercontent.com/mdn/translated-content/5943c1e9259159edd8f787a918a46ce98246ff4e/files/fr/web/http/guides/redirections/index.md"}
     options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
-    notes: "Markdown réel : en-tête YAML et macros {{...}} de MDN. CC BY-SA : retiré si la politique stricte est choisie."
+    notes: "Markdown réel : en-tête YAML et macros {{...}} de MDN. CC BY-SA, accepté pour des fichiers de données (décision du 2026-12-03)."
   - id: zenodo-en-metadata-guide
     split: dev
     title: "Metadata Guide for agrosystem science"
@@ -297,6 +297,40 @@ documents:
     main: {path: downloads/halshs-fr-sociologie-recherche/slides.pdf, format: pdf, sha256: cced98b6ad8c4354a91e2d71371f57246ffc1e39e8c58203d92037adbe3e03b8, bytes: 364420, url: "https://shs.hal.science/halshs-05850716v1/document"}
     options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
     notes: "Diaporama exporté en PDF (40 diapositives). Produit en 2022, déposé en 2026-11."
+  - id: anssi-fr-cybersecurite-startups
+    split: dev
+    title: "Guide de cybersécurité à l'usage des start-up du numérique"
+    language: fr
+    domain: "cybersécurité (entrepreneuriat)"
+    genre: guide
+    level: "professionnel"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "ANSSI, avec la Mission French Tech, « Guide de cybersécurité à l'usage des start-up du numérique », version 1.0, février 2026"
+    source_url: "https://messervices.cyber.gouv.fr/documents-guides/guide_cybersecurite_start-up_numerique_FR_v1.pdf"
+    published: "2026-02"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: downloads/anssi-fr-cybersecurite-startups/guide.pdf, format: pdf, sha256: 8a439aff016fa5623dd654f1c333b6aa6d9a8ccad7b53f461d52d07f00337433, bytes: 3794743, url: "https://messervices.cyber.gouv.fr/documents-guides/guide_cybersecurite_start-up_numerique_FR_v1.pdf"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Licence écrite dans le PDF (p. 40). Ajouté pour l'annotation humaine : domaine connu de l'annotateur. Un peu de jargon de développement logiciel (CI/CD, SBOM)."
+  - id: dinum-fr-guide-ia-agents
+    split: dev
+    title: "Guide d'usage de l'IA pour les agents publics de l'État"
+    language: fr
+    domain: "intelligence artificielle (grand public)"
+    genre: guide
+    level: "grand public"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "Direction interministérielle du numérique (DINUM), avec la DITP et la DGAFP, « Guide d'usage de l'IA pour les agents publics de l'État », version accessible, 2026"
+    source_url: "https://www.numerique.gouv.fr/offre-accompagnement/guide-usage-intelligence-artificielle/"
+    published: "2026-06"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: downloads/dinum-fr-guide-ia-agents/guide.pdf, format: pdf, sha256: 477847f1da31b0584e7cbb1f5bbef756b9f8253411414e0c83b98489ed771783, bytes: 942807, url: "https://www.numerique.gouv.fr/documents/288/Guide_dusage_de_lIA_pour_les_agents_publics_de_l%C3%89tat_-_accessible.pdf"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Licence du site (etalab-2.0, mentions légales de numerique.gouv.fr), sans mention dans le PDF. Version accessible : texte propre, couverture sans texte (page 1 sautée). Publié en juin 2026, le mois de la date de référence : classé C2. Cite des outils commerciaux d'IA."
   - id: fiction-fr-glaciers-valdessie
     split: test
     title: "Droit des glaciers communaux en Haute-Valdessie"
@@ -564,3 +598,37 @@ documents:
     main: {path: downloads/nist-en-sp1270/NIST.SP.1270.pdf, format: pdf, sha256: 334042ba11ed24d7446cc31967e6e1eb4921f50a17eec4eb14ef1bff078f1e09, bytes: 1705944, url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf"}
     options: {count: 20, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
     notes: "86 pages, 225 000 caractères : près du plafond (N-8)."
+  - id: ec-fr-etat-union-2026
+    split: test
+    title: "Discours sur l'état de l'Union 2026"
+    language: fr
+    domain: "géopolitique (Union européenne)"
+    genre: official
+    level: "grand public"
+    license: "CC-BY-4.0"
+    attribution: "Commission européenne, « Discours sur l'état de l'Union 2026 de la présidente von der Leyen », Strasbourg, 16 septembre 2026, SPEECH/26/1868, version française"
+    source_url: "https://ec.europa.eu/commission/presscorner/detail/fr/speech_26_1868"
+    published: "2026-09-16"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: downloads/ec-fr-etat-union-2026/discours.pdf, format: pdf, sha256: 849ae2d2c0d71482c547499e2a8ac4cfffc5ead356a41217ca5be4ca2f05fc2f, bytes: 176593, url: "https://ec.europa.eu/commission/presscorner/api/files/document/print/fr/speech_26_1868/SPEECH_26_1868_FR.pdf"}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Licence : avis juridique de la Commission (contenu de l'UE sous CC BY 4.0, sauf mention contraire). Discours politique : les questions portent sur ce que dit le texte, pas sur les faits. Dernière page : contacts presse (noms et numéros professionnels), une question qui les cite est un défaut."
+  - id: insee-fr-micro-entrepreneurs
+    split: test
+    title: "Micro-entrepreneurs immatriculés en 2018 : profils et destins divers sous un régime peu rémunérateur et peu pérenne"
+    language: fr
+    domain: "économie (entrepreneuriat)"
+    genre: article
+    level: "grand public"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "Damien Richet (Insee), « Micro-entrepreneurs immatriculés en 2018 : profils et destins divers sous un régime peu rémunérateur et peu pérenne », Insee Première n° 2118, 15 juillet 2026"
+    source_url: "https://www.insee.fr/fr/statistiques/9022618"
+    published: "2026-07-15"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: documents/insee-fr-micro-entrepreneurs/micro_entrepreneurs.md, format: markdown, sha256: 9fadcee975dd83d8342902f27d55b0412688cb5701e99b76a2345ae46fa08daf, bytes: 26993}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Page HTML convertie en Markdown le 2026-12-03 (menus, sommaire et graphiques retirés, tableaux gardés). Le PDF porte une mention « reproduction partielle autorisée » : non retenu ; la page relève de la Licence Ouverte 2.0 du site, qui couvre les publications."

@@ -88,6 +88,17 @@
   "document": "fiction-fr-glaciers-valdessie",
   "error": "pdf_no_text_layer"
  },
+ "documents/insee-fr-micro-entrepreneurs/micro_entrepreneurs.md": {
+  "chars": 25708,
+  "damaged_pages": [],
+  "document": "insee-fr-micro-entrepreneurs",
+  "language": "fr",
+  "pages": 0,
+  "passages": 31,
+  "sections": 17,
+  "skipped_pages": [],
+  "text_sha256": "6f6cf6ec538b0dcfa604734fb3ae10c8b3b4bffe20095c8a2012b6bcbbd0ecb5"
+ },
  "documents/long-en-ball-great-astronomers/ball_great_astronomers.md": {
   "chars": 127675,
   "damaged_pages": [],
@@ -224,6 +235,17 @@
   "skipped_pages": [],
   "text_sha256": "e773d518f99301b21ba6511f9d9c46f965caf1bb8c17de58e5cc42a397ccb9ae"
  },
+ "downloads/anssi-fr-cybersecurite-startups/guide.pdf": {
+  "chars": 62084,
+  "damaged_pages": [],
+  "document": "anssi-fr-cybersecurite-startups",
+  "language": "fr",
+  "pages": 40,
+  "passages": 72,
+  "sections": 1,
+  "skipped_pages": [],
+  "text_sha256": "1b7a570a3d3346b2f7cfa3153af273a1c0bfc917d9dffb2d116c494048a7d53c"
+ },
  "downloads/datagouv-fr-programme-maternelle/programme.pdf": {
   "chars": 95855,
   "damaged_pages": [],
@@ -246,6 +268,19 @@
   "skipped_pages": [],
   "text_sha256": "4320e36a15c732f9515b81cc6158d5f6924aae03a3fdf9015e054179e3c921fb"
  },
+ "downloads/dinum-fr-guide-ia-agents/guide.pdf": {
+  "chars": 78427,
+  "damaged_pages": [],
+  "document": "dinum-fr-guide-ia-agents",
+  "language": "fr",
+  "pages": 44,
+  "passages": 91,
+  "sections": 1,
+  "skipped_pages": [
+   1
+  ],
+  "text_sha256": "b468b8c4491977f0d60a0efe65474cd8dee88f53a069e1ac2dd1beaeacee0fa1"
+ },
  "downloads/dumas-fr-grossesse-troubles/these.pdf": {
   "chars": 97213,
   "damaged_pages": [],
@@ -267,6 +302,17 @@
   "sections": 1,
   "skipped_pages": [],
   "text_sha256": "f74df40bca563e35bd08b2f4a9db1dba788d0672aba1626645a74cf5c7a9e214"
+ },
+ "downloads/ec-fr-etat-union-2026/discours.pdf": {
+  "chars": 56022,
+  "damaged_pages": [],
+  "document": "ec-fr-etat-union-2026",
+  "language": "fr",
+  "pages": 17,
+  "passages": 61,
+  "sections": 1,
+  "skipped_pages": [],
+  "text_sha256": "fd187b2c5035c3e08b41127620efb88a1c9bc8569750784aa69cbd5b4c579a27"
  },
  "downloads/hal-fr-cinetique-chimique/cours.pdf": {
   "chars": 94798,
