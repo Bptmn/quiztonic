@@ -11,8 +11,10 @@ targets are never contacted by this module, and the bombs stay bounded.
 
 import io
 import random
+import re
 import zipfile
 from dataclasses import dataclass
+from typing import Literal
 from xml.sax.saxutils import escape
 
 _DATE = (2026, 1, 1, 0, 0, 0)
@@ -555,6 +557,91 @@ def docx(variant: str) -> tuple[bytes, str | None]:
     return write_zip(parts), truth
 
 
+@dataclass(frozen=True)
+class Block:
+    """One block of a plain document: a heading, a paragraph, a list item or a table.
+
+    ``text`` may mark bold spans with ``**`` and italic spans with ``*`` (Markdown style).
+    """
+
+    kind: Literal["title", "h1", "h2", "p", "ul", "ol", "table"]
+    text: str = ""
+    rows: tuple[tuple[str, ...], ...] = ()
+
+
+_INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
+
+
+def _rich_runs(text: str) -> str:
+    runs = []
+    for piece in _INLINE.split(text):
+        if not piece:
+            continue
+        if piece.startswith("**") and piece.endswith("**"):
+            runs.append(_run(piece[2:-2], "<w:b/>"))
+        elif piece.startswith("*") and piece.endswith("*") and len(piece) > 2:
+            runs.append(_run(piece[1:-1], "<w:i/>"))
+        else:
+            runs.append(_run(piece))
+    return "".join(runs)
+
+
+def docx_document(blocks: list[Block], *, title: str, french: bool) -> bytes:
+    """A plain DOCX of ``blocks``: real heading, list and table styles, no header or notes."""
+    ids = (
+        {"title": "Titre", "h1": "Titre1", "h2": "Titre2", "list": "Paragraphedeliste",
+         "table": "Grilledutableau"}
+        if french
+        else {"title": "Title", "h1": "Heading1", "h2": "Heading2", "list": "ListParagraph",
+              "table": "TableGrid"}
+    )  # fmt: skip
+    body = []
+    for block in blocks:
+        if block.kind in ("title", "h1", "h2"):
+            body.append(_para(_rich_runs(block.text), ids[block.kind]))
+        elif block.kind in ("ul", "ol"):
+            num_id = 1 if block.kind == "ul" else 2
+            numbering = f'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{num_id}"/></w:numPr>'
+            body.append(_para(_rich_runs(block.text), ids["list"], numbering))
+        elif block.kind == "table":
+            body.append(_table([list(row) for row in block.rows], ids["table"]))
+        else:
+            body.append(_para(_rich_runs(block.text)))
+    sect = (
+        '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" '
+        'w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
+    )
+    document = _xml(f"<w:document {_DOC_NS}><w:body>{''.join(body)}{sect}</w:body></w:document>")
+    rels = [
+        ("rIdStyles", f"{_REL}/styles", "styles.xml", False),
+        ("rIdNumbering", f"{_REL}/numbering", "numbering.xml", False),
+        ("rIdSettings", f"{_REL}/settings", "settings.xml", False),
+    ]
+    overrides = {
+        "/word/document.xml": f"{_CT}.wordprocessingml.document.main+xml",
+        "/word/styles.xml": f"{_CT}.wordprocessingml.styles+xml",
+        "/word/numbering.xml": f"{_CT}.wordprocessingml.numbering+xml",
+        "/word/settings.xml": f"{_CT}.wordprocessingml.settings+xml",
+        "/docProps/core.xml": "application/vnd.openxmlformats-package.core-properties+xml",
+    }
+    parts: Parts = {
+        "[Content_Types].xml": _content_types({}, overrides),
+        "_rels/.rels": _relationships(
+            [
+                ("rId1", f"{_REL}/officeDocument", "word/document.xml", False),
+                ("rId2", f"{_PKG_REL}/metadata/core-properties", "docProps/core.xml", False),
+            ]
+        ),
+        "docProps/core.xml": _core(title, "fr-FR" if french else "en-GB"),
+        "word/document.xml": document,
+        "word/_rels/document.xml.rels": _relationships(rels),
+        "word/styles.xml": _styles(french),
+        "word/numbering.xml": _NUMBERING,
+        "word/settings.xml": _settings(False),
+    }
+    return write_zip(parts)
+
+
 # --- PPTX ----------------------------------------------------------------------------------
 
 _P_NS = f'xmlns:a="{_A}" xmlns:r="{_R}" xmlns:p="{_P}"'
@@ -595,13 +682,20 @@ def _theme() -> bytes:
     )
 
 
-def _a_paragraphs(lines: list[str]) -> str:
+def _a_paragraphs(lines: list[str], lang: str = "fr-FR") -> str:
     return "".join(
-        f'<a:p><a:r><a:rPr lang="fr-FR"/><a:t>{escape(line)}</a:t></a:r></a:p>' for line in lines
+        f'<a:p><a:r><a:rPr lang="{lang}"/><a:t>{escape(line)}</a:t></a:r></a:p>' for line in lines
     )
 
 
-def _shape(shape_id: int, name: str, placeholder: str, lines: list[str], box: bool = False) -> str:
+def _shape(
+    shape_id: int,
+    name: str,
+    placeholder: str,
+    lines: list[str],
+    box: bool = False,
+    lang: str = "fr-FR",
+) -> str:
     locks = '<p:cNvSpPr txBox="1"/>' if box else '<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr>'
     xfrm = (
         '<a:xfrm><a:off x="8300000" y="5600000"/><a:ext cx="3500000" cy="500000"/></a:xfrm>'
@@ -612,16 +706,17 @@ def _shape(shape_id: int, name: str, placeholder: str, lines: list[str], box: bo
         f'<p:sp><p:nvSpPr><p:cNvPr id="{shape_id}" name="{escape(name)}"/>{locks}'
         f"<p:nvPr>{placeholder}"
         f"</p:nvPr></p:nvSpPr><p:spPr>{xfrm}</p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>"
-        f"{_a_paragraphs(lines)}</p:txBody></p:sp>"
+        f"{_a_paragraphs(lines, lang)}</p:txBody></p:sp>"
     )
 
 
-def _a_table(rows: list[list[str]]) -> str:
+def _a_table(rows: list[list[str]], lang: str = "fr-FR") -> str:
     grid = "".join('<a:gridCol w="3505200"/>' for _ in rows[0])
     body = "".join(
         '<a:tr h="370840">'
         + "".join(
-            f"<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>{_a_paragraphs([c])}</a:txBody><a:tcPr/></a:tc>"
+            f"<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>{_a_paragraphs([c], lang)}</a:txBody>"
+            "<a:tcPr/></a:tc>"
             for c in row
         )
         + "</a:tr>"
@@ -666,18 +761,20 @@ _SLIDES = (
 )  # fmt: skip
 
 
-def _slide_xml(slide: Slide) -> tuple[bytes, str]:
-    shapes = [_shape(2, "Titre 1", '<p:ph type="title"/>', [slide.title])]
+def _slide_xml(slide: Slide, lang: str = "fr-FR") -> tuple[bytes, str]:
+    shapes = [_shape(2, "Titre 1", '<p:ph type="title"/>', [slide.title], lang=lang)]
     truth = [slide.title]
     if slide.body:
-        shapes.append(_shape(3, "Espace réservé du contenu 2", '<p:ph idx="1"/>', list(slide.body)))
+        shapes.append(
+            _shape(3, "Espace réservé du contenu 2", '<p:ph idx="1"/>', list(slide.body), lang=lang)
+        )
         truth += slide.body
     if slide.table:
         rows = [list(row) for row in slide.table]
-        shapes.append(_a_table(rows))
+        shapes.append(_a_table(rows, lang))
         truth += _markdown_table(rows)
     if slide.box:
-        shapes.append(_shape(5, "ZoneTexte 4", "", list(slide.box), box=True))
+        shapes.append(_shape(5, "ZoneTexte 4", "", list(slide.box), box=True, lang=lang))
         truth += slide.box
     if slide.notes:
         truth += ["", f"Notes : {slide.notes}"]
@@ -691,14 +788,14 @@ def _slide_xml(slide: Slide) -> tuple[bytes, str]:
 _NOTES_PLACEHOLDER = '<p:ph type="body" idx="1"/>'
 
 
-def _notes_xml(text: str) -> bytes:
+def _notes_xml(text: str, lang: str = "fr-FR") -> bytes:
     return _xml(
         f"<p:notes {_P_NS}><p:cSld><p:spTree>{_GROUP}"
         '<p:sp><p:nvSpPr><p:cNvPr id="2" name="Image de la diapositive 1"/><p:cNvSpPr>'
         '<a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr>'
         '<p:ph type="sldImg"/>'
         "</p:nvPr></p:nvSpPr><p:spPr/></p:sp>"
-        f"{_shape(3, 'Notes 2', _NOTES_PLACEHOLDER, [text])}"
+        f"{_shape(3, 'Notes 2', _NOTES_PLACEHOLDER, [text], lang=lang)}"
         "</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>"
     )
 
@@ -707,6 +804,16 @@ def pptx(variant: str) -> tuple[bytes, dict[str, str] | None]:
     """Four French slides (title, bullets, table and text box, bullets) with speaker notes."""
     if variant not in ("notes_tables", "macro"):
         raise ValueError(f"unknown PPTX variant {variant}")
+    data, truth = pptx_package(
+        _SLIDES, title="Le Système solaire", lang="fr-FR", macro=variant == "macro"
+    )
+    return data, (truth if variant == "notes_tables" else None)
+
+
+def pptx_package(
+    slides: tuple[Slide, ...], *, title: str, lang: str, macro: bool = False
+) -> tuple[bytes, dict[str, str]]:
+    """A PPTX of ``slides`` and the expected text of each slide, keyed by slide number."""
     overrides = {
         "/ppt/presentation.xml": f"{_CT}.presentationml.presentation.main+xml",
         "/ppt/slideMasters/slideMaster1.xml": f"{_CT}.presentationml.slideMaster+xml",
@@ -725,14 +832,14 @@ def pptx(variant: str) -> tuple[bytes, dict[str, str] | None]:
     parts: Parts = {}
     truth: dict[str, str] = {}
     slide_ids = []
-    for number, slide in enumerate(_SLIDES, start=1):
-        xml, text = _slide_xml(slide)
+    for number, slide in enumerate(slides, start=1):
+        xml, text = _slide_xml(slide, lang)
         truth[str(number)] = text
         parts[f"ppt/slides/slide{number}.xml"] = xml
         overrides[f"/ppt/slides/slide{number}.xml"] = f"{_CT}.presentationml.slide+xml"
         slide_rels = [("rId1", f"{_REL}/slideLayout", "../slideLayouts/slideLayout1.xml", False)]
         if slide.notes:
-            parts[f"ppt/notesSlides/notesSlide{number}.xml"] = _notes_xml(slide.notes)
+            parts[f"ppt/notesSlides/notesSlide{number}.xml"] = _notes_xml(slide.notes, lang)
             parts[f"ppt/notesSlides/_rels/notesSlide{number}.xml.rels"] = _relationships(
                 [
                     ("rId1", f"{_REL}/notesMaster", "../notesMasters/notesMaster1.xml", False),
@@ -750,7 +857,7 @@ def pptx(variant: str) -> tuple[bytes, dict[str, str] | None]:
             (f"rId{9 + number}", f"{_REL}/slide", f"slides/slide{number}.xml", False)
         )
         slide_ids.append(f'<p:sldId id="{255 + number}" r:id="rId{9 + number}"/>')
-    if variant == "macro":
+    if macro:
         overrides["/ppt/presentation.xml"] = (
             "application/vnd.ms-powerpoint.presentation.macroEnabled.main+xml"
         )
@@ -772,7 +879,7 @@ def pptx(variant: str) -> tuple[bytes, dict[str, str] | None]:
                 ("rId2", f"{_PKG_REL}/metadata/core-properties", "docProps/core.xml", False),
             ]
         ),
-        "docProps/core.xml": _core("Le Système solaire", "fr-FR"),
+        "docProps/core.xml": _core(title, lang),
         "ppt/presentation.xml": _xml(
             f'<p:presentation {_P_NS} saveSubsetFonts="1"><p:sldMasterIdLst><p:sldMasterId '
             'id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:notesMasterIdLst><p:notesMasterId '
@@ -809,7 +916,7 @@ def pptx(variant: str) -> tuple[bytes, dict[str, str] | None]:
         "ppt/theme/theme1.xml": _theme(),
         "ppt/theme/theme2.xml": _theme(),
     }
-    return write_zip(package | parts), (truth if variant == "notes_tables" else None)
+    return write_zip(package | parts), truth
 
 
 # --- XLSX and archive caps -----------------------------------------------------------------
