@@ -57,7 +57,16 @@ uv run quiztonic bench reference <run-stem>     # mark a reference in the histor
 
 ## Verifier annotation (version 1.1.0)
 
-Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md`. `components/verifier/selection.yaml` (frozen with 1.0.0, before the reference run) splits the documents: `human` (readable documents in domains Baptiste knows, labelled by Baptiste and Claude) and `llm` (the rest, labelled by Claude only, reported as "LLM annotator only"). Steps: `bench annotate-items --subset human` and `--subset llm` from the reference run, `bench annotate-page` on the human items (local HTML, never commit it), blind labels (Claude never sees Baptiste's labels before finishing), `bench agreement` on the human items, arbitration of disagreements only, then a MINOR version with the item and label files. Report verifier scores per subset, never pooled silently.
+Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md` (§9 for the plan since 1.1.0). `components/verifier/selection.yaml` (frozen with 1.0.0, before the reference run) splits the documents: `human` (readable documents in domains Baptiste knows) and `llm` (the rest). The 220 items (`items-human.jsonl`, `items-llm.jsonl`) were drawn from the reference run in 1.1.0.
+
+- **Baptiste labels 40 human items** (`focus` in `selection.yaml`: rule-(b) rejections first, then other rejections, then 10 delivered): `bench annotate-page --annotator baptiste` writes the page (local HTML, never commit it).
+- **Models label all 220, blind**: Claude (`labels-claude.json`, one subagent per batch of documents, fed only `Item.blind()` and the document text, never the key, the verdict or Baptiste's labels) and a model of another family than generator and verifier (`bench annotate-llm --items ... --model ... --budget-usd ... --out labels-<model>.json`, one call per whole document; paid, estimate first).
+- `bench agreement --items ... --labels a.json --labels b.json` gives the verifier's TPR/TNR against the first file and the agreement between two files. Baptiste's labels are the reference for the models' reliability; arbitrate disagreements only. Report per subset and per annotator, never pooled silently, and state the biases of GUIDE §8-9 (targeted sample, Anthropic family).
+- New label files go into a MINOR version.
+
+## Belebele (verifier on public questions, version 1.1.0)
+
+`components/belebele/items.jsonl`: 100 Belebele questions in French and English (CC BY-SA 4.0, pinned revision). `uv run quiztonic bench belebele --budget-usd 0.2` verifies each one as is and with a planted wrong key (~400 calls, ~0.0005 $ each; `--pairs N` for a smoke, `--model` for another verifier) and writes to `evals/results/bench-v1/components/`. Read the key verdicts, not acceptance: Belebele fails QuizTonic's style criteria by design. Inverted stems ("which is NOT...") are reported apart: the verifier has no rule for them. `bench belebele-sample` rebuilds the sample from the pinned source files (only for a new version).
 
 ## Making a new version
 

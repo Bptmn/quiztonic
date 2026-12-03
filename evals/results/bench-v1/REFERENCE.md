@@ -17,8 +17,10 @@ Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 ques
   
   Un écart plus petit que ça, sur un seul run, ne prouve rien.
 - **Composants** : le vérifieur attrape toutes les erreurs de clé plantées (38 sur 38) et tous les distracteurs vrais (76 sur 76), mais presque aucun passage cité remplacé par son voisin (9 sur 38). Sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5 (38 % sur les cours aux faits inventés) : les questions testent souvent le bon sens plus que la lecture.
-- **Dépense** : 2,27 $, dans l'option A approuvée (environ 2,2 $, plafond 2,5 $).
-- **Ce qui reste à décider** : le critère du vérifieur et du juge (stratégie, §6) ; le calibrage du juge sur les étiquettes humaines, environ 2 $, après l'annotation.
+- **Le vérifieur sur des questions corrigées par des humains** (Belebele, 200 questions publiques) : avec la règle actuelle, il rejette plus d'une bonne question sur trois, surtout parce qu'une mauvaise réponse reste « indéterminable » ; avec la règle (b), 13 % seulement. Les mauvaises clés glissées exprès restent presque toutes attrapées (99 % puis 98 %).
+- **Premières étiquettes, par Claude à l'aveugle** sur les 220 questions à annoter : les questions livrées sont presque toutes saines (2 %). La règle (b) livrerait une soixantaine de questions de plus, dont environ 7 % défectueuses selon Claude. À confirmer par les 40 étiquettes de Baptiste.
+- **Dépense** : 2,44 $ en tout, sous le plafond de 2,5 $ (option A, puis mesure Belebele).
+- **Ce qui reste à décider** : le critère du vérifieur et du juge (stratégie, §6) ; la règle des questions inversées (« Laquelle n'est pas… », §3.5) ; le calibrage du juge sur les étiquettes humaines, environ 2 $, après l'annotation.
 
 ## 1. Les runs
 
@@ -135,6 +137,37 @@ Lecture :
 - **Les erreurs de clé et les distracteurs vrais sont tous attrapés**, sur des documents de droit, de médecine ou de mathématiques comme sur `mini`.
 - **Un passage cité remplacé par son voisin passe presque toujours**, comme le 2026-12-02 (`evals/results/BENCHMARK.md`). C'est une borne basse : le voisin chevauche le passage d'origine et dit souvent la même chose. En production, un extrait absent de son passage est rejeté avant le vérifieur (`citation_not_found`, 24 cas dans le run de référence). Le cas restant, un extrait présent mais insuffisant, n'est mesuré par rien ; l'annotation humaine le couvrira (« les passages cités justifient-ils la clé ? »).
 
+### 3.5 Le vérifieur sur des questions corrigées par des humains (Belebele)
+
+200 questions de lecture publiques (100 en français, les mêmes en anglais), dont la bonne réponse a été vérifiée par des humains. Chacune est vérifiée telle quelle, puis avec une mauvaise clé glissée exprès (`quiztonic bench belebele`, 400 vérifications, 0,16 $ ; rapport `components/2026-12-03_belebele_bench-v1_openai-gpt-oss-120b_c85f3220.md`). Le vérifieur reçoit le passage entier : la mesure porte sur sa lecture, pas sur la recherche des preuves.
+
+| Sur les questions affirmatives | Règle actuelle | Règle (b) |
+|---|---|---|
+| Bonne clé confirmée (139 questions) | 64 % [56 ; 72] | 87 % [80 ; 92] |
+| Mauvaise clé détectée (141 questions) | 99 % [96 ; 100] | 98 % [94 ; 99] |
+
+- **La règle actuelle rejette plus d'une bonne question sur trois.** La cause principale : une mauvaise réponse reste « indéterminable » (29 % des questions), parce qu'un passage court ne dit pas toujours en toutes lettres qu'elle est fausse. La règle (b) récupère 23 points de bonnes clés et ne laisse passer que 2 mauvaises clés de plus sur 192. C'est la confirmation, sur des questions écrites par des humains, de la mesure faite sur les suites (§3.3).
+- **Restent 13 % de bonnes clés rejetées avec la règle (b)** : la clé jugée fausse (5 %) ou indéterminable (3 %), ou une autre option jugée vraie (9 %).
+- **Le français fait un peu moins bien que l'anglais** sur les mêmes questions (78 % contre 86 % avec la règle b ; clé jugée fausse 12 % contre 4 %). Les intervalles se recouvrent, et les traductions de Belebele reformulent parfois : à confirmer.
+- **Les questions inversées n'ont pas de règle.** Pour « Laquelle n'est pas… » ou « le moins probable » (26 questions sur 100), la bonne réponse est une affirmation fausse. Le vérifieur, qui juge si chaque option est vraie, n'en confirme que 48 % (68 % avec la règle b), et donne parfois des verdicts opposés en français et en anglais sur la même question. Le guide d'annotation, lui, en ferait des défauts (§4 et §7 du guide). Le générateur en écrit rarement (2 des 359 questions livrées du run de référence), mais rien ne l'interdit. **À décider** : interdire ces questions à la génération, ou définir « correcte » comme « bonne réponse à la question » dans le vérifieur et le guide.
+- 19 vérifications sur 400 (5 %) ont dépassé le délai d'un appel et sont exclues des taux.
+
+### 3.6 Premières étiquettes : Claude à l'aveugle sur les 220 questions
+
+Claude a étiqueté les 220 questions du composant vérifieur avec le guide, à l'aveugle : 7 instances, chacune ne voyant que ses documents, sans la clé ni le verdict (`components/verifier/labels-claude.json`, figé en 1.1.0, avant toute étiquette de Baptiste). Ce sont les étiquettes d'un modèle de la même famille que le générateur : elles orientent, elles ne tranchent pas. Les 40 étiquettes de Baptiste diront à quel point s'y fier. Commande : `quiztonic bench agreement --items … --labels labels-claude.json`.
+
+| Verdict du vérifieur | Questions | Défauts selon Claude |
+|---|---|---|
+| Livrées | 115 | 2 (2 %) |
+| Rejetées seulement pour une option indéterminable (cas de la règle b) | 65 | 8 (12 %) |
+| Rejetées sur la clé, option contestée | 39 | 5 (13 %) |
+| Rejetées sur un autre critère | 1 | 0 |
+
+- **Les questions livrées sont presque toutes saines.** Le vérifieur rejette 13 des 15 défauts trouvés par Claude.
+- **Le coût de la règle (b).** Sur les 65 cas, le solveur à l'aveugle en laisserait passer 60, dont 4 défectueuses selon Claude (7 %). La règle (b) livrerait donc une soixantaine de questions de plus, un peu moins sûres que celles livrées aujourd'hui (2 % de défauts). Le solveur arrête 3 des 8 défauts.
+- **34 des 39 questions rejetées pour une clé contestée paraissent saines à Claude.** Soit le vérifieur est trop sévère sur ces cas, soit Claude est trop indulgent avec des questions écrites par un modèle Claude. Les 40 questions de Baptiste n'en contiennent que 2 : ce point restera peu mesuré.
+- **Le tirage sur-représente les rejets** (la moitié des questions) : ces taux ne sont pas ceux du produit.
+
 ## 4. Autres constats
 
 - **Page de garde de HAL** : aucune des 126 questions livrées sur les 12 PDF de HAL et DUMAS ne cite la première page. Aucune question sur `ec-fr-etat-union-2026` ne cite les contacts presse. Détail : `docs/research/AUDIT_BENCHMARK_V1.md`, §5.1.
@@ -152,6 +185,8 @@ Lecture :
 | Solveur à l'aveugle | `blind-solve` | 0,035 $ |
 | Rappel des preuves | `retrieval-check` | 0,013 $ |
 | Règles de clé | `key-rules` | 0 $ |
-| **Total** | | **2,27 $** |
+| Belebele (essai de 20 vérifications, puis 400) | `bench belebele` | 0,168 $ |
+| Étiquettes de Claude | sous-agents Claude Code, hors OpenRouter | 0 $ |
+| **Total** | | **2,44 $** |
 
-Budget approuvé : option A, environ 2,2 $, nouvel accord au-delà de 2,5 $. Le calibrage du juge (environ 2 $) attend l'annotation et un nouvel accord.
+Budget approuvé : option A, environ 2,2 $, nouvel accord au-delà de 2,5 $. L'annotation par un modèle d'une autre famille (environ 0,4 $) et le calibrage du juge (environ 2 $) attendent un nouvel accord.
