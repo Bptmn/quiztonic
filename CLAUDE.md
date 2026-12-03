@@ -4,6 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 QuizTonic is a FastAPI + LangGraph API that turns text, Markdown or PDF into verified multiple-choice quizzes. Each question cites the passage that justifies it, and a second model, from another family, re-checks the answers before delivery. `PRD.md` covers what and why, and `DESIGN.md` covers how. They are in French, like `README.md` and the reports in `evals/results/` and `docs/research/`. Code, comments, tests and commit messages are in English.
 
+## Writing for people and for other sessions
+
+- **For Baptiste** (chat replies, final reports, PR descriptions, artifacts, and the summary at the top of reports in `evals/results/` and `docs/research/`), write in plain, popularized French:
+  - start with what changed and what it means for the product, then what he must decide;
+  - explain or drop the jargon;
+  - use round numbers and few identifiers;
+  - leave the full detail to the body of the report or a linked file.
+- **For another Claude session** (briefs, cross-session messages, handoff notes), be as dense and precise as is useful.
+
 ## Commands
 
 Python 3.14 with uv.
