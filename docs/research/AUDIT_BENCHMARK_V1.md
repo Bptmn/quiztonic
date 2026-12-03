@@ -16,7 +16,7 @@
 - **Ce qui manquait est ajouté** : droit, médecine, économie, mathématiques, diaporamas, mémoires, documents de 20 à 86 pages, et surtout des textes récents que les modèles n'ont pas pu lire pendant leur entraînement. Trois documents sur quatre sont en français.
 - **Quatre documents viennent de la demande de Baptiste** de n'annoter que des textes lisibles dans ses domaines : un guide de cybersécurité pour start-up, un guide de l'IA pour les agents publics, le discours sur l'état de l'Union 2026 et une étude de l'Insee sur les micro-entrepreneurs.
 - **Le corpus garde son rôle** : tester la lecture des fichiers, la sécurité et les cas limites. Une dizaine de ses documents entrent dans le benchmark ; les autres en sont écartés pour une raison écrite (annexe).
-- **Trois problèmes trouvés en chemin**, sans bloquer : la page de garde de HAL en tête d'une douzaine de PDF (§5.1) ; des licences hors de l'ancienne règle, réglées par la décision de Baptiste du 2026-12-03 (§5.2) ; des sources qui peuvent disparaître, d'où une copie de secours sur GitHub (§5.3).
+- **Trois problèmes trouvés en chemin**, sans bloquer : la page de garde de HAL en tête d'une douzaine de PDF, qu'aucune question du premier run ne cite (§5.1) ; des licences hors de l'ancienne règle, réglées par la décision de Baptiste du 2026-12-03 (§5.2) ; des sources qui peuvent disparaître, d'où une copie de secours sur GitHub (§5.3).
 
 ## 2. Méthode
 
@@ -84,7 +84,8 @@ HAL et DUMAS ajoutent une page de garde à chaque PDF téléchargé : identifian
 
 - **Gardée** : c'est le fichier qu'un étudiant télécharge, et QuizTonic doit s'en accommoder.
 - **Risque** : le plan découpe le document en zones égales. La première zone peut produire une question sur l'archive HAL ou sur l'auteur, fidèle au texte mais inutile pour réviser.
-- **Suite proposée** : mesurer dans le run de référence combien de questions citent la première page ; si c'est fréquent, une détection des pages de garde d'archive (HAL, DUMAS, arXiv) dans l'ingestion. Hors de cette PR.
+- **Mesure du run de référence (2026-12-03)** : aucune des 126 questions livrées sur les 12 PDF de HAL et DUMAS ne cite la première page, et aucune candidate rejetée ne cite le texte de la page de garde. La première page citée est la page 2, dans 3 documents. De même, aucune des 9 questions sur `ec-fr-etat-union-2026` ne cite les contacts presse de la dernière page.
+- **Suite** : pas de détection des pages de garde pour l'instant. À remesurer si le plan ou le prompt de génération change.
 
 ### 5.2 Licences du corpus hors de la règle de `CLAUDE.md`
 
