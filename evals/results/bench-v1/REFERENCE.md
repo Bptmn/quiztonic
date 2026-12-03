@@ -18,9 +18,10 @@ Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 ques
   Un écart plus petit que ça, sur un seul run, ne prouve rien.
 - **Composants** : le vérifieur attrape toutes les erreurs de clé plantées (38 sur 38) et tous les distracteurs vrais (76 sur 76), mais presque aucun passage cité remplacé par son voisin (9 sur 38). Sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5 (38 % sur les cours aux faits inventés) : les questions testent souvent le bon sens plus que la lecture.
 - **Le vérifieur sur des questions corrigées par des humains** (Belebele, 200 questions publiques) : avec la règle actuelle, il rejette plus d'une bonne question sur trois, surtout parce qu'une mauvaise réponse reste « indéterminable » ; avec la règle (b), 13 % seulement. Les mauvaises clés glissées exprès restent presque toutes attrapées (99 % puis 98 %).
-- **Premières étiquettes, par Claude à l'aveugle** sur les 220 questions à annoter : les questions livrées sont presque toutes saines (2 %). La règle (b) livrerait une soixantaine de questions de plus, dont environ 7 % défectueuses selon Claude. À confirmer par les 40 étiquettes de Baptiste.
-- **Dépense** : 2,44 $ en tout, sous le plafond de 2,5 $ (option A, puis mesure Belebele).
-- **Ce qui reste à décider** : le critère du vérifieur et du juge (stratégie, §6) ; la règle des questions inversées (« Laquelle n'est pas… », §3.5) ; le calibrage du juge sur les étiquettes humaines, environ 2 $, après l'annotation.
+- **La référence d'annotation, faite par des modèles, sans contrôle humain** : Claude au raisonnement poussé et Mistral Large étiquettent les 220 questions à annoter ; un arbitrage tranche les 14 désaccords, marqués « confiance basse ». Selon cette référence, les questions livrées sont presque toutes saines (2 % de défauts). La règle (b) livrerait une soixantaine de questions de plus avec le même taux (1 sur 60), si le contrôle « deviner sans lire » reste en garde-fou.
+- **À quel point s'y fier** : sur 200 questions Belebele corrigées par des personnes, Claude trouve la bonne réponse 97,5 % du temps. Mais il est sévère : il verrait un défaut dans près d'une bonne question sur cinq (une sur quinze avec la règle b). L'arbitrage a donné raison à Claude 14 fois sur 14, et c'est lui-même un Claude.
+- **Dépense** : 2,74 $ en tout : 2,44 $ pour les runs et les composants, 0,30 $ pour Mistral Large. Les étiquettes de Claude passent par Claude Code, hors OpenRouter.
+- **Ce qui reste à décider** : la règle (b), qui a maintenant des chiffres pour elle (§3.6) ; les questions inversées (« Laquelle n'est pas… », §3.5) ; le critère du vérifieur et du juge (stratégie, §6), puis le calibrage du juge sur la référence, environ 2 $ ; facultatif, une dizaine de questions vérifiées par une personne.
 
 ## 1. Les runs
 
@@ -152,21 +153,44 @@ Lecture :
 - **Les questions inversées n'ont pas de règle.** Pour « Laquelle n'est pas… » ou « le moins probable » (26 questions sur 100), la bonne réponse est une affirmation fausse. Le vérifieur, qui juge si chaque option est vraie, n'en confirme que 48 % (68 % avec la règle b), et donne parfois des verdicts opposés en français et en anglais sur la même question. Le guide d'annotation, lui, en ferait des défauts (§4 et §7 du guide). Le générateur en écrit rarement (2 des 359 questions livrées du run de référence), mais rien ne l'interdit. **À décider** : interdire ces questions à la génération, ou définir « correcte » comme « bonne réponse à la question » dans le vérifieur et le guide.
 - 19 vérifications sur 400 (5 %) ont dépassé le délai d'un appel et sont exclues des taux.
 
-### 3.6 Premières étiquettes : Claude à l'aveugle sur les 220 questions
+### 3.6 La référence d'annotation : Claude, Mistral et un arbitrage
 
-Claude a étiqueté les 220 questions du composant vérifieur avec le guide, à l'aveugle : 7 instances, chacune ne voyant que ses documents, sans la clé ni le verdict (`components/verifier/labels-claude.json`, figé en 1.1.0, avant toute étiquette de Baptiste). Ce sont les étiquettes d'un modèle de la même famille que le générateur : elles orientent, elles ne tranchent pas. Les 40 étiquettes de Baptiste diront à quel point s'y fier. Commande : `quiztonic bench agreement --items … --labels labels-claude.json`.
+Depuis la version 1.2.0, la référence du vérifieur est faite par des modèles, sans contrôle humain (décision du 2026-12-03 ; guide d'annotation, §10). Sur les 220 questions du composant vérifieur :
 
-| Verdict du vérifieur | Questions | Défauts selon Claude |
+1. **Claude** (Opus 5.5, raisonnement poussé) étiquette chaque option à l'aveugle, sans la clé ni le verdict, une instance par lot de documents, avec une justification qui cite les lignes du document (`components/verifier/labels-claude-high.json`). Il confirme sa première passe de 1.1.0 (`labels-claude.json`) sur 99 % des options ; sur le verdict de défaut, kappa 0,80.
+2. **Mistral Large** (`mistralai/mistral-large-2512`, autre famille) fait de même, un appel par document (`labels-mistral-large.json`, `quiztonic bench annotate-llm`, 0,30 $).
+3. **Les 14 questions où leurs verdicts divergent** sont arbitrées par Claude au raisonnement maximal, qui relit le document et les deux justifications sous les noms A et B, dans un ordre tiré au hasard (`labels-arbitration.json`).
+4. **`labels-final.json`** applique la règle fixée d'avance (`evals.bench.annotate.reference_labels`) : 204 questions en confiance haute, 2 en confiance moyenne, 14 en confiance basse.
+
+| Claude et Mistral, sur 220 questions | Valeur |
+|---|---|
+| Étiquettes d'options identiques | 98 % (kappa 0,96) |
+| Même verdict de défaut | 94 %, mais kappa 0,19 |
+| Défauts vus | Claude 12, Mistral 6, dont 2 en commun |
+| Arbitrage | du côté de Claude 14 fois sur 14 |
+
+- **Les deux modèles lisent presque pareil, mais ne signalent pas les mêmes défauts.** Les défauts sont rares (5 %) : une option lue différemment suffit à faire diverger le verdict, d'où un kappa faible malgré 94 % d'accord. Claude est le plus sévère.
+- **L'arbitrage a toujours donné raison à Claude.** Il ne savait pas quelle justification venait de qui, mais c'est un Claude : il a pu reconnaître sa façon de raisonner. Là où l'arbitre l'a noté, la justification retenue était celle qui citait les lignes exactes du document ; Mistral a au moins une fois cité un passage qui n'existe pas (`v1-h-0094`). Conséquence : le second avis n'a changé aucun verdict final ; il désigne les 14 cas discutables, à vérifier en premier si une personne relit un jour.
+
+| Verdict du vérifieur | Questions | Défauts selon la référence |
 |---|---|---|
 | Livrées | 115 | 2 (2 %) |
-| Rejetées seulement pour une option indéterminable (cas de la règle b) | 65 | 8 (12 %) |
-| Rejetées sur la clé, option contestée | 39 | 5 (13 %) |
+| Rejetées seulement pour une option indéterminable (cas de la règle b) | 65 | 6 (9 %) |
+| Rejetées sur la clé, option contestée | 39 | 4 (10 %) |
 | Rejetées sur un autre critère | 1 | 0 |
 
-- **Les questions livrées sont presque toutes saines.** Le vérifieur rejette 13 des 15 défauts trouvés par Claude.
-- **Le coût de la règle (b).** Sur les 65 cas, le solveur à l'aveugle en laisserait passer 60, dont 4 défectueuses selon Claude (7 %). La règle (b) livrerait donc une soixantaine de questions de plus, un peu moins sûres que celles livrées aujourd'hui (2 % de défauts). Le solveur arrête 3 des 8 défauts.
-- **34 des 39 questions rejetées pour une clé contestée paraissent saines à Claude.** Soit le vérifieur est trop sévère sur ces cas, soit Claude est trop indulgent avec des questions écrites par un modèle Claude. Les 40 questions de Baptiste n'en contiennent que 2 : ce point restera peu mesuré.
-- **Le tirage sur-représente les rejets** (la moitié des questions) : ces taux ne sont pas ceux du produit.
+- **Le vérifieur arrête 10 des 12 défauts** (83 % [55 ; 95]), **mais ne garde que 54 % des questions saines** [48 ; 61] de l'échantillon. Le tirage sur-représente les rejets (la moitié des questions) : ces taux ne sont pas ceux du produit. Par lot : lot « humain » 7 défauts sur 110, 6 arrêtés, 57 % des saines gardées ; lot LLM 5 défauts, 4 arrêtés, 51 %.
+- **Le coût de la règle (b) est faible.** Sur les 65 cas, le solveur à l'aveugle en laisse passer 60, dont 1 défectueuse (2 %) : le même taux que les questions livrées aujourd'hui. Il arrête 4 des 6 défauts, en laisse passer 1, et le dernier n'a pas pu être évalué. La première passe de Claude en comptait 4 sur 60 (7 %).
+- **35 des 39 questions rejetées pour une clé contestée paraissent saines à la référence.** Le vérifieur est sans doute trop sévère sur ces cas ; le biais de famille (Claude juge des questions écrites par un Claude) peut aussi jouer.
+
+### 3.7 À quel point se fier à Claude : Belebele
+
+Claude a étiqueté à l'aveugle, avec le même guide, les 200 questions Belebele dont la réponse a été vérifiée par des personnes (`quiztonic bench belebele-labels` ; rapport `components/2026-12-03_belebele-labels_bench-v1_claude-opus-5.5@high_c85f3220.md`).
+
+- **Il trouve la bonne réponse 195 fois sur 200** (97,5 % [94 ; 99]) : 98 % sur les questions affirmatives, 96 % sur les inversées.
+- **Il est sévère.** Sur les 148 questions affirmatives, il ne voit aucun défaut dans 82 % [75 ; 87] des cas : le reste, il le signalerait à tort, surtout pour une mauvaise réponse qu'il juge indéterminable. Avec la règle (b) : 93 % [88 ; 96]. Il juge fausse la clé humaine 7 fois (5 %).
+- **Ce que ça dit de la référence** : Claude se trompe rarement sur la bonne réponse, et ses erreurs vont surtout dans le sens de la sévérité. La référence compte donc plus probablement quelques faux défauts qu'elle n'en oublie. Belebele a des passages courts, publics depuis 2023 : c'est une indication, pas une garantie sur un document de 80 pages.
+- Mistral n'a pas été mesuré sur Belebele (environ 0,3 $ de plus, hors budget).
 
 ## 4. Autres constats
 
@@ -186,7 +210,8 @@ Claude a étiqueté les 220 questions du composant vérifieur avec le guide, à 
 | Rappel des preuves | `retrieval-check` | 0,013 $ |
 | Règles de clé | `key-rules` | 0 $ |
 | Belebele (essai de 20 vérifications, puis 400) | `bench belebele` | 0,168 $ |
-| Étiquettes de Claude | sous-agents Claude Code, hors OpenRouter | 0 $ |
-| **Total** | | **2,44 $** |
+| Étiquettes de Claude (deux passes, arbitrage, Belebele) | sous-agents Claude Code, hors OpenRouter | 0 $ |
+| Second avis Mistral Large | `bench annotate-llm` | 0,298 $ |
+| **Total** | | **2,74 $** |
 
-Budget approuvé : option A, environ 2,2 $, nouvel accord au-delà de 2,5 $. L'annotation par un modèle d'une autre famille (environ 0,4 $) et le calibrage du juge (environ 2 $) attendent un nouvel accord.
+Budget approuvé : option A, environ 2,2 $ (2,5 $ au plus), puis environ 2,85 $ avec la référence d'annotation (nouvel accord au-delà de 3 $). Le calibrage du juge (environ 2 $) attend un nouvel accord. Les sous-agents Claude ont consommé environ 2,4 millions de jetons du forfait Claude Code de Baptiste (11 pour l'étiquetage, 3 pour l'arbitrage).

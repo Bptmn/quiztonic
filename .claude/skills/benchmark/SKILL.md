@@ -5,7 +5,7 @@ description: Run, compare and maintain QuizTonic's frozen quality benchmark (eva
 
 # QuizTonic benchmark
 
-The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`), governed by DESIGN C-25. Read its `README.md` (datasheet, in French) before changing anything; `docs/research/BENCHMARK_STRATEGY.md` gives the reasons. The suites `mini`, `fiction`, `long` and `quiztonic eval` remain for quick checks, but decisions rest on the benchmark.
+The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`), governed by DESIGN C-25. Read its `README.md` (datasheet, in French) before changing anything; `docs/BENCHMARK.md` explains the approach in plain French (keep it in step), and `docs/research/BENCHMARK_STRATEGY.md` gives the reasons. The suites `mini`, `fiction`, `long` and `quiztonic eval` remain for quick checks, but decisions rest on the benchmark.
 
 ## Ground rules
 
@@ -55,18 +55,20 @@ uv run quiztonic bench reference <run-stem>     # mark a reference in the histor
 - Component commands on the reference run write to `evals/results/bench-v1/components/` (`--out`).
 - Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
 
-## Verifier annotation (version 1.1.0)
+## Verifier reference (version 1.2.0)
 
-Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md` (§9 for the plan since 1.1.0). `components/verifier/selection.yaml` (frozen with 1.0.0, before the reference run) splits the documents: `human` (readable documents in domains Baptiste knows) and `llm` (the rest). The 220 items (`items-human.jsonl`, `items-llm.jsonl`) were drawn from the reference run in 1.1.0.
+Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md` (§10 for the plan since 1.2.0). The 220 items (`items-human.jsonl`, `items-llm.jsonl`, drawn from the reference run in 1.1.0 by `selection.yaml`) carry a **model reference**, no human check (Baptiste's decision, 2026-12-03):
 
-- **Baptiste labels 40 human items** (`focus` in `selection.yaml`: rule-(b) rejections first, then other rejections, then 10 delivered): `bench annotate-page --annotator baptiste` writes the page (local HTML, never commit it).
-- **Models label all 220, blind**: Claude (`labels-claude.json`, one subagent per batch of documents, fed only `Item.blind()` and the document text, never the key, the verdict or Baptiste's labels) and a model of another family than generator and verifier (`bench annotate-llm --items ... --model ... --budget-usd ... --out labels-<model>.json`, one call per whole document; paid, estimate first).
-- `bench agreement --items ... --labels a.json --labels b.json` gives the verifier's TPR/TNR against the first file and the agreement between two files. Baptiste's labels are the reference for the models' reliability; arbitrate disagreements only. Report per subset and per annotator, never pooled silently, and state the biases of GUIDE §8-9 (targeted sample, Anthropic family).
-- New label files go into a MINOR version.
+- **Primary annotator**: Claude, the most capable model available, high reasoning effort, blind (subagents fed only `Item.blind()` and the document text, never the key, the verdict or other labels; audit their tool calls for forbidden paths). Each label has a `rationale`. File `labels-claude-high.json`. The first, default-effort pass (`labels-claude.json`, 1.1.0) stays for intra-family stability only.
+- **Second opinion**: a model of another family than generator and verifier, `bench annotate-llm --items ... --model mistralai/mistral-large-2512 --budget-usd ... --out ...` (one call per whole document, with rationale; paid, estimate first; a busy shared pool answers 429, retried by `--retries`). File `labels-mistral-large.json`.
+- **Arbitration**: items whose defect verdicts differ (`disputed_items`) go to a Claude pass at maximum effort that sees the blind item, the document and both rationales as anonymous A/B in a random order. `reference_labels` builds `labels-final.json` with the rule fixed beforehand: same options → `high`; same verdict, other options differ → `medium` (primary labels); verdicts differ → arbitration, `low`; no second label → `medium`.
+- **Reliability**: the primary annotator labels the Belebele sample blind (same guide, plus the answer index); `bench belebele-labels --labels ...` scores it against the human key (free) into `evals/results/bench-v1/components/`.
+- `bench agreement --items ... --labels a.json --labels b.json` gives the verifier's TPR/TNR against the first file and the agreement between the two. Report per subset, say "LLM reference (Claude, arbitrated)", never "human truth", and state the biases (Anthropic family with the Haiku generator, offset by Mistral; no human check; Belebele measures short passages only).
+- Optional later: about 10 items checked by a person (`bench annotate-page --annotator baptiste` shows the 40 `focus` items; local HTML, never commit it). New label files go into a MINOR version.
 
-## Belebele (verifier on public questions, version 1.1.0)
+## Belebele (verifier on public questions, since 1.1.0)
 
-`components/belebele/items.jsonl`: 100 Belebele questions in French and English (CC BY-SA 4.0, pinned revision). `uv run quiztonic bench belebele --budget-usd 0.2` verifies each one as is and with a planted wrong key (~400 calls, ~0.0005 $ each; `--pairs N` for a smoke, `--model` for another verifier) and writes to `evals/results/bench-v1/components/`. Read the key verdicts, not acceptance: Belebele fails QuizTonic's style criteria by design. Inverted stems ("which is NOT...") are reported apart: the verifier has no rule for them. `bench belebele-sample` rebuilds the sample from the pinned source files (only for a new version).
+`components/belebele/items.jsonl`: 100 Belebele questions in French and English (CC BY-SA 4.0, pinned revision). `uv run quiztonic bench belebele --budget-usd 0.2` verifies each one as is and with a planted wrong key (~400 calls, ~0.0005 $ each; `--pairs N` for a smoke, `--model` for another verifier) and writes to `evals/results/bench-v1/components/`. Read the key verdicts, not acceptance: Belebele fails QuizTonic's style criteria by design. Inverted stems ("which is NOT...") are reported apart: the verifier has no rule for them. `bench belebele-labels` scores an annotator's labels on the same items. `bench belebele-sample` rebuilds the sample from the pinned source files (only for a new version).
 
 ## Making a new version
 
