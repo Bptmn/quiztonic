@@ -149,15 +149,22 @@ def fetch(bench: Benchmark, *, release: str | None = None) -> list[Outcome]:
 
 
 def pack(bench: Benchmark, out_dir: Path) -> Path:
-    """Write ``<name>-downloads.tar`` with every downloaded file, for the release asset."""
+    """Write ``<name>-downloads.tar`` with every downloaded file, for the release asset.
+
+    ``LICENSE.md`` goes first: the archive redistributes the files on its own, so it carries
+    their licences and attributions.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     archive_path = out_dir / f"{bench.name}{ARCHIVE_SUFFIX}"
     with tarfile.open(archive_path, "w") as archive:
+        members = [(bench.folder / "LICENSE.md", "LICENSE.md")]
         for file in downloads(bench):
             path = bench.folder / file.path
             if sha256_file(path) != file.sha256:
                 raise RuntimeError(f"{file.path}: SHA-256 differs from the manifest")
-            info = archive.gettarinfo(str(path), arcname=file.path)
+            members.append((path, file.path))
+        for path, name in members:
+            info = archive.gettarinfo(str(path), arcname=name)
             info.mtime, info.uid, info.gid, info.uname, info.gname = 0, 0, 0, "", ""
             with path.open("rb") as handle:
                 archive.addfile(info, handle)

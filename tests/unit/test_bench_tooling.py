@@ -222,6 +222,21 @@ def test_verify_catches_a_silent_edit_and_a_new_file(bench: Benchmark) -> None:
     assert ("documents/b/text.txt", "b: SHA-256 differs from manifest") in messages
 
 
+def test_release_archive_carries_the_licences_and_is_reproducible(
+    bench: Benchmark, tmp_path: Path
+) -> None:
+    import tarfile
+
+    from evals.bench.fetch import pack
+
+    (bench.folder / "LICENSE.md").write_text("# Licences\n", encoding="utf-8")
+    first = pack(bench, tmp_path / "one").read_bytes()
+    second = pack(bench, tmp_path / "two")
+    assert second.read_bytes() == first
+    with tarfile.open(second) as archive:
+        assert archive.getnames()[0] == "LICENSE.md"
+
+
 def test_missing_download_blocks_only_on_request(bench: Benchmark) -> None:
     variant = (
         "    variants:\n"
