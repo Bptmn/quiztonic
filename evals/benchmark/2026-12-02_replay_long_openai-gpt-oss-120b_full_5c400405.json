@@ -1,0 +1,7494 @@
+{
+  "budget_usd": 0.55,
+  "cost_per_verification_usd": 0.0025113405443786983,
+  "date": "2026-12-02",
+  "defect_detection": {},
+  "evidence": "full",
+  "input_tokens_per_call": 27137.57396449704,
+  "latency_p50_s": 5.3244777080835775,
+  "latency_p95_s": 11.099714587558992,
+  "metrics": {
+    "agreement": 0.7928994082840237,
+    "caught_by_code": {
+      "difficulty_matches": {
+        "rejected": 16,
+        "total": 21
+      },
+      "distractors_plausible": {
+        "rejected": 6,
+        "total": 15
+      },
+      "key_exact": {
+        "rejected": 24,
+        "total": 46
+      }
+    },
+    "errors": 6,
+    "extra_by_code": {
+      "difficulty_matches": 2,
+      "distractors_plausible": 2,
+      "key_exact": 4
+    },
+    "extra_rejections": 8,
+    "invalid_outputs": 0,
+    "items": 175,
+    "missed_critical": 22,
+    "reference_rejected": 61
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 0,
+      "latency_s": 6.544347082963213,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel ouvrage historique de Maspero, conçu pour les élèves des lycées, a connu un grand succès et de nombreuses rééditions ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 1,
+      "latency_s": 6.324231083039194,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel haut fonctionnaire a décidé, le 13 novembre 1880, d'envoyer Maspero établir une mission permanente au Caire, après que le projet d'une école de ce type, proposé en 1873, avait été rejeté ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 2,
+      "latency_s": 5.250923832994886,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pour quelle réalisation menée en Égypte la génération d'égyptologues française de la fin du XIXe siècle obtient-elle une reconnaissance des autres nations européennes, y compris l'Allemagne ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 3,
+      "latency_s": 5.266249250038527,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur des égyptologues français du XIXe siècle, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 4,
+      "latency_s": 5.540459209005348,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi Lefébure, malgré sa connaissance approfondie des textes religieux égyptiens, a-t-il eu presque aucune influence sur le développement de l'Égyptologie ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 5,
+      "latency_s": 5.142038209014572,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "En quelle année Maspero est-il devenu professeur titulaire de la chaire de Champollion, après avoir été chargé de cours ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 6,
+      "latency_s": 5.4980013750027865,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel élève de Maspero, auteur d'une thèse sur un hymne égyptien aux papyrus du Musée de Boulaq, a assuré le cours de Maspero au Collège de France lorsque celui-ci est parti fonder la mission du Caire ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 7,
+      "latency_s": 5.6755494580138475,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel périodique d'égyptologie M. Revillout a-t-il édité depuis 1880 jusqu'à sa mort en 1912 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 8,
+      "latency_s": 4.95875862496905,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "En 1873, M. Maspero proposa au gouvernement français de créer au Caire une institution. Sur quel modèle étranger voulait-il la fonder ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 9,
+      "latency_s": 4.930469540995546,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi Maspero a-t-il fondé à Boulaq une petite école d'Égyptologie entre 1882 et 1886 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 10,
+      "latency_s": 4.8537842080695555,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles tâches étaient confiées aux arabisants de l'école de Maspero au sein de la Mission archéologique du Caire ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 11,
+      "latency_s": 4.54919945797883,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Qui a succédé à Gaston Maspero à la direction du Service des Antiquités en Égypte lorsqu'il a quitté l'Égypte en 1886 pour raisons de santé ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 12,
+      "latency_s": 4.4916974999941885,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0029"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0029"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi ces ouvrages de l'égyptologie française de la fin du XIXe siècle, lesquels relevaient de la vulgarisation destinée au grand public plutôt que de la recherche savante présentée comme thèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 13,
+      "latency_s": 4.501724750036374,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0033",
+            "p-0034"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020",
+            "p-0033"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle affirmation sur la succession des directeurs du Service des antiquités égyptiennes à la fin du XIXe siècle est exacte ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 14,
+      "latency_s": 3.5738311249297112,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0035",
+            "p-0036"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035",
+            "p-0036"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle conclusion M. de Morgan tire-t-il des vestiges grossiers de civilisation trouvés près de Haggadah et dans d'autres localités du Saïd, lorsqu'il reprend et étend les fouilles de Petrie ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 15,
+      "latency_s": 3.6581404170719907,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans quelle localité Victor Loret a-t-il découvert, entre 1898 et 1899, les hypogées de Thoutmôsis Ier et de Thoutmôsis III ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 16,
+      "latency_s": 28.930751041974872,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quels ouvrages de M. Maspero regroupent des articles de vulgarisation qu'il avait d'abord écrits pour des journaux et des revues ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 17,
+      "latency_s": 5.419754417031072,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0047"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi Chassinat a-t-il remplacé Bouriant à la direction de la Mission du Caire en 1898 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 18,
+      "latency_s": 3.797859334037639,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0050"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0050"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0050"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0050"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "En quelle année le Musée du Caire a-t-il été transféré de Gizéh au Kasr-en-Nil sous la direction de M. Maspero ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 19,
+      "latency_s": 6.21573079098016,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0051"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0051"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0051",
+            "p-0052"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur la publication des ouvrages du Musée du Caire au début du XXe siècle, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 20,
+      "latency_s": 5.150021750014275,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0056"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0056"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0056"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel égyptologue, qui codirigeait la revue Sphinx depuis la mort de Karl Piehl et avait enseigné l'histoire des religions à la Faculté d'Aix-Marseille, a pris en janvier 1915 la direction de l'Institut archéologique du Caire ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 21,
+      "latency_s": 4.293456790968776,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi l'article que Weill a publié en 1898 sur la fortification dans la haute antiquité égyptienne était-il particulièrement intéressant ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 22,
+      "latency_s": 5.887389583978802,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi la noblesse et le clergé refusaient-ils la vérification des pouvoirs en commun lors de l'ouverture des états-généraux ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 23,
+      "latency_s": 5.962360417004675,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0030",
+            "p-0031",
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les députés, après la fermeture de la salle des états, ont-ils décidé de se réunir dans la salle du jeu de paume ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 24,
+      "latency_s": 180.03046408400405,
+      "option_verdicts": [],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi l'assemblée, empêchée de siéger, a-t-elle choisi de prêter serment de ne pas se séparer plutôt que de se rendre à Paris en corps ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 25,
+      "latency_s": 180.0204060000833,
+      "option_verdicts": [],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel était le motif réel de la suspension des séances ordonnée par le roi jusqu'au 22 juin, au moment où le clergé était sur le point de rejoindre le tiers état ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 26,
+      "latency_s": 4.512743208091706,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0040",
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lors de la séance où les troupes armées entourent la salle de l'assemblée, quel orateur propose de décréter l'inviolabilité de chaque député ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "self_contained"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 27,
+      "latency_s": 7.285628541954793,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0045",
+            "p-0043"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lors de la réunion des ordres à l'assemblée en juin 1789, quelles affirmations sur l'ordre dans lequel le clergé et la noblesse rejoignirent l'assemblée générale sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 28,
+      "latency_s": 4.702204250032082,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0052",
+            "p-0051"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052",
+            "p-0051"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Parmi les points suivants, lesquels les cahiers de doléances de 1789 ont-ils unanimement prescrits pour la future constitution de la France ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 29,
+      "latency_s": 5.899044499965385,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lorsque la question des mandats impératifs fut tranchée à l'assemblée de 1789, quelles mesures furent retenues à l'égard des députés qui se croyaient liés par leurs cahiers, et pourquoi ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 30,
+      "latency_s": 6.28724462504033,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles affirmations rendent compte de la position finalement retenue à l'assemblée de 1789 sur les députés qui se disaient liés par leurs cahiers ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 31,
+      "latency_s": 5.055143250036053,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0058",
+            "p-0059"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les soldats et sous-officiers des gardes-françaises étaient-ils mécontents de leur situation à Paris et à Versailles ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 32,
+      "latency_s": 6.7157230420270935,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel militaire avait reçu le commandement général des troupes qui approchaient de Paris à la veille de l'insurrection ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 33,
+      "latency_s": 180.02130341692828,
+      "option_verdicts": [],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi la foule accusa-t-elle le prévôt des marchands Flesselles de trahison au moment de la prise de la Bastille ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 34,
+      "latency_s": 8.210165209020488,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lorsque le roi Louis XVI se rend devant l'Assemblée nationale au moment de la crise de Paris, de quelle manière sa démarche est-elle accomplie ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 35,
+      "latency_s": 6.949375417083502,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le tiers-état refusait-il de se soumettre à l'étiquette imposée par la cour avant l'ouverture des états-généraux ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 36,
+      "latency_s": 4.450087541947141,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle était la tenue des députés du tiers-état lors de la procession du 4 mai 1789 à Notre-Dame, par rapport aux deux premiers ordres ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 37,
+      "latency_s": 4.1261317080352455,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles affirmations sur les journées d'ouverture des états-généraux de 1789 sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 38,
+      "latency_s": 5.930822625057772,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Afin de ne pas être perçu comme un ordre constitué à part lors de la querelle sur la vérification des pouvoirs, quelle conduite le tiers-état a-t-il adoptée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 39,
+      "latency_s": 32.95597945805639,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lors du conflit initial sur la vérification des pouvoirs aux états-généraux, quelles affirmations décrivent correctement les positions du tiers-état et du clergé ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 40,
+      "latency_s": 4.6950535409851,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0012",
+            "p-0013"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012",
+            "p-0013"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle décision la noblesse a-t-elle prise le 27 mai 1789 concernant la façon de vérifier les pouvoirs des députés pour cette session ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 41,
+      "latency_s": 6.558417166001163,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pour la vérification des pouvoirs, quelle est la différence essentielle entre le projet de conciliation présenté au nom du roi par Necker et la version amendée adoptée par la noblesse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 42,
+      "latency_s": 3.6842354169348255,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Le 17 juin, les communes se sont constituées en assemblée nationale. Quel a été le résultat du vote à la majorité ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 43,
+      "latency_s": 5.3244777080835775,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0025"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi l'assemblée a-t-elle décidé de légaliser la perception des impôts déjà établis sans le consentement national, tout en affirmant sa puissance ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 44,
+      "latency_s": 5.926020291051827,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles décisions le roi a-t-il prises ou annoncées lors de la séance royale du 23 juin ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 45,
+      "latency_s": 5.366734832990915,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel prélat, archevêque de Paris, fut poursuivi puis contraint de promettre sa réunion à l'assemblée nationale ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 46,
+      "latency_s": 7.182961542042904,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046",
+            "p-0047"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0047"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Après le ralliement de la majorité de la noblesse à l'assemblée générale le 27 juin 1789, quelles conclusions peut-on raisonnablement tirer de la manière dont ce ralliement fut obtenu et de la situation qui en résulta ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 47,
+      "latency_s": 7.707110374933109,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les électeurs parisiens, répartis en soixante districts, sont-ils restés réunis après les élections de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 48,
+      "latency_s": 5.0225863750092685,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle autorité accorda la grâce qui fit sortir de prison les gardes-françaises enfermés à l'Abbaye après leur indiscipline ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 49,
+      "latency_s": 8.649134916020557,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0066"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0066"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0066"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0068"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pendant la journée de juillet 1789 à Paris et à Versailles, quelles actions ou propositions sont attribuées respectivement à Camille Desmoulins ou au roi ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 50,
+      "latency_s": 6.487577541964129,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0073"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0073"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0073"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0073"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Que découvre-t-on dans les coffres d'artillerie attendus de la part du prévôt Flesselles, lorsqu'on les ouvre à l'Hôtel-de-Ville le soir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 51,
+      "latency_s": 4.144845667062327,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0074"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0074"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0074"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0074"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pendant la nuit, quel électeur, chargé de veiller à l'Hôtel-de-Ville, fit apporter des barils de poudre et menaça de les faire sauter pour faire fuir les brigands ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 52,
+      "latency_s": 4.977625250001438,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0082"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0082"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles actions la foule parisienne a-t-elle accomplies le 14 juillet, lors de sa marche sur les lieux de stockage d'armes et lors de l'attaque de la Bastille ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 53,
+      "latency_s": 5.944985374924727,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0084",
+            "p-0085"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0085"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0085"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le gouverneur Delaunay dut-il finalement se rendre à la foule, alors que Besenval l'avait encouragé à résister ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 54,
+      "latency_s": 5.603984124958515,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lorsque Louis XVI s'adresse à l'Assemblée après la crise parisienne et qu'il répond à la méfiance qu'on lui a témoignée, que signifie sa réponse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 55,
+      "latency_s": 5.826426208019257,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0094"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0093",
+            "p-0094"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0094"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0094"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Comment le marquis de Lafayette fut-il désigné pour commander la milice parisienne lors de la séance à l'Hôtel-de-Ville ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 56,
+      "latency_s": 4.673806249978952,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013",
+            "p-0014"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why did Ptolemy's astronomical theory, built on combinations of circular movements, seem so convincing to people for many centuries?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 57,
+      "latency_s": 7.606641791993752,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015",
+            "p-0017"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017",
+            "p-0018"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Without clocks that could be carried between places, how did Ptolemy compare the times of sunset at two distant locations?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 58,
+      "latency_s": 7.541343417018652,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0029"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "According to Ptolemy's reasoning, why did he conclude that the earth does not rotate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 59,
+      "latency_s": 8.370045499992557,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0073",
+            "p-0074"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0075"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0080"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0077"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which of the following statements about the early life and first scientific steps of the Danish astronomer Tycho Brahe are supported by the historical account?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 60,
+      "latency_s": 5.4506984170293435,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0080"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0082"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0080",
+            "p-0082"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which of the following correctly describe how Tycho Brahe measured the angular distance between two stars with his early instruments, before any optical aids such as telescopes were available?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 61,
+      "latency_s": 6.093277583015151,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0087",
+            "p-0089"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0086"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0086"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In 1572, which occurrence led the Danish astronomer Tycho Brahe to commit himself to astronomy as his life's work?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 62,
+      "latency_s": 5.891337875043973,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In 1576, which Danish king offered the astronomer Tycho Brahe the Island of Hven so he could pursue his studies unmolested?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 63,
+      "latency_s": 5.0563948339549825,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0108"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0108"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What did Galileo notice about a swinging lamp in a cathedral that led him to think a pendulum could control a timekeeping device?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 64,
+      "latency_s": 9.439968999940902,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0144"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0144",
+            "p-0132"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0149"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0132"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Galileo wrote the Dialogue of the two Systems after the Pope had set conditions for its publication, such as a title presenting Copernicus's doctrine as a hypothesis. Why was the book nevertheless treated as an offence when he was tried in 1633?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 65,
+      "latency_s": 6.974584792042151,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0147",
+            "p-0146"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which penalty was imposed on Galileo by the Inquisition's 1633 sentence, apart from the requirement to make a formal abjuration of his views?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 66,
+      "latency_s": 7.9589652500581,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which two achievements are credited to the astronomer Hipparchus in the early history of astronomy?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 67,
+      "latency_s": 5.616115125012584,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What did the astronomer Hipparchus conclude about the two equinox points when he compared their positions against nearby stars at different periods?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 68,
+      "latency_s": 7.295053082983941,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "When travellers journeyed far to the south, what change in the night sky did they report that pointed to the earth being curved rather than flat?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 69,
+      "latency_s": 6.6945868749171495,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0033",
+            "p-0027"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028",
+            "p-0032"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028",
+            "p-0032"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Ptolemy saw two ways to explain the daily turning of the sky: the whole heavens spinning around a still earth, or the earth spinning under still heavens. Given what the observed star movements could settle and the objections each way faced, which reasoning best explains why he chose a stationary earth?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 70,
+      "latency_s": 4.460718875052407,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0032",
+            "p-0024"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0032",
+            "p-0024"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0032",
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0032",
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In Ptolemy's system, how long does the celestial sphere take to make one complete turn around the stationary earth?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 71,
+      "latency_s": 6.032721334020607,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In Ptolemy's model, how was the motion of Venus arranged so that the planet always stayed close to the sun in the sky?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 72,
+      "latency_s": 4.9024411250138655,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In Ptolemy's model of Mars, what produces the apparent backward (east-to-west) motion of the planet?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 73,
+      "latency_s": 6.616130125010386,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057",
+            "p-0059"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0059"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Copernicus concluded that the daily motion of the heavens is caused by the earth turning rather than by the whole celestial sphere turning. Which reasons did he give for this view?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 74,
+      "latency_s": 6.028484500013292,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0063",
+            "p-0062"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063",
+            "p-0062"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "According to the passage, what did Copernicus conclude about the stars and celestial bodies, based on their required size and the earth's diameter?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 75,
+      "latency_s": 4.8048562499461696,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0080",
+            "p-0082"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0083"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0083"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0083"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements correctly describe how Tycho Brahe handled measurement and his early observing work as a young man?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 76,
+      "latency_s": 5.019964791019447,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In 1566 at Rostock, Tycho Brahe publicly claimed that a lunar eclipse foretold the death of a powerful Turkish ruler. Why did this prediction later embarrass him?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 77,
+      "latency_s": 180.0269662499195,
+      "option_verdicts": [],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions about Tycho Brahe's early path into astronomy follow from the accounts of his youthful eclipse interest, his Rostock prognostication and his first measurements?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 78,
+      "latency_s": 5.698509208043106,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What did Tycho Brahe conclude about the 1572 new star's distance from its unchanged apparent position against nearby stars, observed below and above the celestial pole twelve hours apart?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 79,
+      "latency_s": 5.90834950003773,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which of the following facts about Galileo's early life and education are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 80,
+      "latency_s": 6.045730874990113,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0110"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0110"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0110"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0110"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What did Galileo's experiment of dropping a large weight and a small weight together from the top of the Leaning Tower of Pisa show about how falling bodies behave?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 81,
+      "latency_s": 4.275050541968085,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "How many moons did Galileo's telescope reveal orbiting the planet Jupiter?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 82,
+      "latency_s": 3.9625106250168756,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0125"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0125"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0126"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0124"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which statements about the letters exchanged between Galileo and his daughter Sister Maria Celeste are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 83,
+      "latency_s": 5.388833959004842,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0132",
+            "p-0144",
+            "p-0137"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0149"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0132",
+            "p-0149"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0132"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Galileo's 1633 defence relied on his earlier acquittal, and the Dialogue had been prepared under conditions the Pope set. What made that earlier acquittal and the papal approval insufficient to protect him?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 84,
+      "latency_s": 4.8618194999871776,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why did Galileo's enemies believe that giving the Pope's argument to the character Simplicio in the Dialogue was a deliberate insult?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 85,
+      "latency_s": 5.358273291029036,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0150",
+            "p-0151"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "After the 1633 sentence, where was Galileo first allowed to live under the imprisonment ordered by the court, once the Pope began interpreting that sentence leniently?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 86,
+      "latency_s": 5.017062374972738,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel apport majeur Maspero a-t-il eu pour les travaux des égyptologues de son époque ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 87,
+      "latency_s": 6.224404208944179,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi Guieysse, qui avait commencé sa carrière comme collaborateur de Lefébure, a-t-il rapidement cessé de se consacrer à l'égyptologie ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 88,
+      "latency_s": 6.136529957992025,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013",
+            "p-0014"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "En 1870, un premier numéro de revue destiné aux travaux de l'École française est paru, puis a été remplacé chez le même éditeur à cause de la guerre. Quel périodique a finalement été retenu pour accueillir les productions de cette École, en opposition à la revue allemande ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 89,
+      "latency_s": 4.743945499998517,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelle séquence décrit le mieux la création de la Mission permanente du Caire en 1880 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 90,
+      "latency_s": 4.482302249991335,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles affirmations sur le Guide du visiteur au Musée de Boulaq (1883) et sur le Catalogue du Musée égyptien de Marseille (1889) sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 91,
+      "latency_s": 5.733238167013042,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0034"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles affirmations sur la succession des responsables du Service des antiquités égyptiennes à la fin du XIXe siècle sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 92,
+      "latency_s": 6.285617250017822,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0020"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0034",
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles affirmations sur les responsables de l'administration des antiquités égyptiennes entre 1881 et 1899 sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 93,
+      "latency_s": 5.289123584050685,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel poste occupe, à partir de janvier 1915, l'égyptologue qui a publié en 1912-1913 un livre discuté sur l'histoire des religions et la méthode comparative, et qui est l'un des directeurs de la revue Sphinx ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches",
+        "self_contained"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 94,
+      "latency_s": 5.143909125006758,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel poste occupe, depuis janvier 1915, l'auteur de l'ouvrage Histoire des religions et méthode comparative (deux éditions en 1912 et 1913), qui est aussi un des directeurs de la revue Sphinx depuis la mort de Karl Piehl ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 95,
+      "latency_s": 5.454928582999855,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0059"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lors de leurs fouilles au bord du Nil, quelle découverte A.J. Reinach et Weill ont-ils faite ensemble à Coptos ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 96,
+      "latency_s": 4.73855166696012,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la génération d'égyptologues française de la fin du XIXe siècle a-t-elle obtenu une reconnaissance de préséance de la part des autres nations européennes en Égypte ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 97,
+      "latency_s": 3.667078875005245,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles réalisations peut-on attribuer à Champollion ou à Mariette ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 98,
+      "latency_s": 4.34031091700308,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0055"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0055"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Malgré sa solide connaissance des textes religieux, pourquoi Lefébure a-t-il exercé presque aucune influence sur le développement de l'égyptologie ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 99,
+      "latency_s": 4.164544500061311,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "En quelle année Gaston Maspero est-il devenu professeur titulaire de la chaire de Champollion, après avoir d'abord enseigné comme chargé de cours ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 100,
+      "latency_s": 4.340277583920397,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les premiers auditeurs de Maspero au cours d'archéologie égyptienne de l'École pratique des hautes études, lequel Maspero orienta-t-il ensuite vers l'étude de la langue copte ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 101,
+      "latency_s": 5.068674249923788,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "En quelle année Revillout est-il entré au Musée égyptien du Louvre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 102,
+      "latency_s": 3.772686667041853,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Qui prit, le 13 novembre 1880, la décision d'envoyer M. Maspero établir une mission permanente au Caire ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 103,
+      "latency_s": 3.6083899999503046,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020",
+            "p-0021"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Afin d'organiser plus méthodiquement la surveillance et l'exploration des sites antiques de l'Égypte, quelle réforme Gaston Maspero mit-il en place peu après sa nomination ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 104,
+      "latency_s": 5.022535459022038,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Dans l'organisation des travaux de la Mission archéologique du Caire placée sous la direction de Maspero, quelles affectations correspondent correctement aux spécialistes et à leur domaine ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 105,
+      "latency_s": 4.252654833020642,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Qui succéda à M. Maspero à la direction du Service des Antiquités en Égypte en 1886 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 106,
+      "latency_s": 6.269927875022404,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0030"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0029",
+            "p-0031"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031",
+            "p-0039"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi ces couples d'ouvrages égyptologiques de la fin du XIXe siècle, lesquels ont été rédigés par Maspero ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 107,
+      "latency_s": 6.6759582499507815,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0035",
+            "p-0036"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelle conclusion M. de Morgan a-t-il tirée des vestiges d'une civilisation grossière trouvés à Haggadah et dans les localités du Saïd, entre Assiout et Thèbes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 108,
+      "latency_s": 6.142256667022593,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "En quelle année M. Victor Loret a-t-il découvert, à Thèbes, les hypogées de Thoutmôsis Ier, de Thoutmôsis III, de Maharpiriou et d'Aménôthès II ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 109,
+      "latency_s": 3.4686451249290258,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0044"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les ouvrages de vulgarisation de M. Maspero, lesquels ont été publiés avec l'année indiquée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 110,
+      "latency_s": 5.996660124976188,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Après que Bouriant, frappé d'hémiplégie en septembre 1897, eut été mis à la retraite, quel membre de l'École prit la direction de la Mission du Caire en 1898 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 111,
+      "latency_s": 3.8819002920063213,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel archéologue a succédé à M. Chassinat à la tête de l'Institut en juillet 1912, après la démission de ce dernier ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 112,
+      "latency_s": 4.378076458931901,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0051",
+            "p-0052"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0053"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles affirmations sur les débuts de la publication du Catalogue général des Antiquités égyptiennes du Musée du Caire sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 113,
+      "latency_s": 4.698251666035503,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel auteur a résumé en 1909, dans un ouvrage, la matière de leçons données à l'Université catholique de Paris sur la religion égyptienne ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 114,
+      "latency_s": 5.010374915902503,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la noblesse a-t-elle rendu inutile la mission de ses commissaires conciliateurs pendant les conférences de mai 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 115,
+      "latency_s": 7.140110458014533,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0006",
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Comment le tiers-état se définissait-il lui-même pendant la session des états généraux de 1789, avant la vérification commune des pouvoirs ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 116,
+      "latency_s": 4.7275522500276566,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Necker proposa au nom du roi un plan de conciliation sur la vérification des pouvoirs : chaque ordre examine séparément les pouvoirs et le roi tranche en dernier ressort en cas de désaccord. Quelle modification la noblesse apporta-t-elle à ce plan lorsqu'elle l'adopta ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 117,
+      "latency_s": 4.497833500034176,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019",
+            "p-0018"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Necker proposa au nom du roi que, en cas de désaccord entre les ordres sur la vérification des pouvoirs, le roi tranche en dernier ressort. Lorsque la noblesse adopta ce plan en le modifiant, quelle conséquence eut la modification sur le rôle d'arbitrage du roi ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 118,
+      "latency_s": 3.713159666978754,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel vote décida la réunion du clergé aux communes du tiers-état lors des délibérations rapportées ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 119,
+      "latency_s": 5.019669666071422,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi l'assemblée a-t-elle décidé de maintenir la perception des impôts, pourtant établis sans le consentement national ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 120,
+      "latency_s": 7.598430916899815,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0029",
+            "p-0030"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la cour et les premiers ordres se sont-ils rapprochés et ont-ils cherché ensemble à réprimer le tiers-état après la décision des communes de se passer des ordres privilégiés ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 121,
+      "latency_s": 5.272633415996097,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0032"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi Bailly s'oppose-t-il à la proposition de se rendre à Paris en corps pour poursuivre la séance de l'assemblée ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 122,
+      "latency_s": 3.7473542920779437,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lesquels des points suivants les cahiers de doléances de 1789 ont-ils unanimement réclamés pour la future constitution de la France ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 123,
+      "latency_s": 5.800337000051513,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0047"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0053"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles affirmations découlent de la manière dont l'assemblée de 1789 a traité la question des mandats impératifs, c'est-à-dire des cahiers de doléances qui liaient les députés à leurs électeurs ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 124,
+      "latency_s": 6.091858500032686,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi les électeurs parisiens, répartis en soixante districts, ont-ils refusé de se séparer après les élections de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 125,
+      "latency_s": 4.42767379200086,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lorsque Louis XVI se présente devant l'assemblée venue à sa rencontre, comment répond-il aux méfiances que les députés ont eues à son égard ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 126,
+      "latency_s": 5.752900417079218,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0090"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Au moment où la députation de l'assemblée allait rejoindre le roi, on annonce que le souverain arrive de lui-même, sans escorte. Pourquoi Mirabeau arrête-t-il alors les députés ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 127,
+      "latency_s": 4.0932542498921975,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les débuts des états-généraux de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 128,
+      "latency_s": 6.890930374967866,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers-état restaient-ils immobiles dans leur salle commune, sans prendre de mesure, lors des premiers jours de la vérification des pouvoirs ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 129,
+      "latency_s": 4.904598916997202,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Face à l'inaction des communes en mai 1789, quelle proposition Mirabeau fait-il pour sortir de l'impasse avec les deux autres ordres ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 130,
+      "latency_s": 4.900323958019726,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019",
+            "p-0012"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lorsque la noblesse accepta le plan de conciliation du roi tout en maintenant la vérification séparée des pouvoirs, quelle conséquence les communes en tirèrent-elles pour leur propre démarche ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 131,
+      "latency_s": 4.915123084094375,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0047"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0022"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0022"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les débuts de l'assemblée en juin 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 132,
+      "latency_s": 3.2024174170801416,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lors du vote du 17 juin par lequel les communes se sont constituées en assemblée nationale, quel a été le décompte des voix ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 133,
+      "latency_s": 7.950572624919005,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0032"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0032"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0032"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel député proposa aux membres de l'assemblée de s'engager par serment à ne pas se séparer avant l'établissement d'une constitution ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 134,
+      "latency_s": 5.610634499927983,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0038"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lors de la séance royale du 23 juin 1789, quelles positions le roi exprime-t-il à propos des droits féodaux et de son rôle face aux députés ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 135,
+      "latency_s": 5.24910604103934,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0040"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lorsque l'assemblée doit décider de la suite à donner à la situation, quelle formule Sieyès prononce-t-il pour lancer la délibération ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 136,
+      "latency_s": 7.339990957989357,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048",
+            "p-0049"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles conséquences l'assemblée de 1789 a-t-elle tirées de sa décision sur les mandats impératifs, c'est-à-dire sur les cahiers qui liaient les députés à leurs électeurs ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 137,
+      "latency_s": 4.5951952079776675,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0058",
+            "p-0059"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Outre la discipline jugée barbare et la conduite de leur nouveau colonel, qu'est-ce qui blessait les soldats et sous-officiers des gardes-françaises à Paris en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 138,
+      "latency_s": 14.972454292001203,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Combien de membres de la noblesse siégeaient encore dans l'assemblée le 11 juillet ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 139,
+      "latency_s": 4.009767959010787,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0066"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0067"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0066"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0068"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet à Versailles et à Paris, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 140,
+      "latency_s": 6.066133624990471,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel signe distinctif la milice bourgeoise parisienne devait-elle porter selon le plan d'armement établi le lundi matin ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 141,
+      "latency_s": 5.73020691704005,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0077"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0077"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0077"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0077"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel député l'assemblée nomma-t-elle vice-président pour soulager l'archevêque de Vienne, dont l'âge ne lui permettait pas de siéger jour et nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 142,
+      "latency_s": 4.897401374997571,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0078"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0082"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes, lesquelles décrivent correctement ce qui précède l'attaque de la Bastille le 14 juillet ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 143,
+      "latency_s": 4.568263583001681,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0095"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0095"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0095"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0095"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lors de l'arrivée de Louis XVI à Paris, Bailly lui remet les clés de la ville en évoquant Henri IV. Quel sens donne-t-il à cette comparaison ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 144,
+      "latency_s": 6.125401208992116,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following are true of the ancient astronomer Hipparchus, based on his documented work and life?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 145,
+      "latency_s": 5.124046082957648,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following accomplishments are credited to the ancient astronomer Hipparchus, who worked at Rhodes around 160 BC?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 146,
+      "latency_s": 5.518225666019134,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Why did early philosophers, lacking accurate knowledge of mechanics, conclude that the heavenly bodies must move in circles?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 147,
+      "latency_s": 4.836890041013248,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Hipparchus concluded that the equinoxes shift slowly against the background stars. By his reckoning, how long would the equinoxes need to complete one full circuit of the heavens?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 148,
+      "latency_s": 5.142627874971367,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0027"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Ptolemy saw that a stationary earth and a spinning earth would both explain the daily risings and settings of the stars. Why did he nonetheless adopt a stationary earth at the centre of the heavens?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 149,
+      "latency_s": 6.582126124994829,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Ptolemy concluded that the stars were all fixed on one spherical surface at a common distance from the earth. Which combination of reasons best explains how he reached this conclusion?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 150,
+      "latency_s": 5.176802332978696,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "What would a material celestial sphere, as Ptolemy imagined it, require of all the stars?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 151,
+      "latency_s": 7.930625625071116,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0080",
+            "p-0084"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0077"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0080"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which statements about the early development of Tycho Brahe's interest in astronomy are supported by the passages?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 152,
+      "latency_s": 180.0365720000118,
+      "option_verdicts": [],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "On the night of 11 November 1572, what did Tycho do to check that the bright object he saw in the sky was real and not an illusion of his own mind?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 153,
+      "latency_s": 4.550562874996103,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following facts about Galileo's birth and early university study are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 154,
+      "latency_s": 7.113116041989997,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0132",
+            "p-0144"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0137"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0144"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0137"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Galileo was privately admonished in 1616 about the Copernican doctrine, yet he was later condemned for publishing his Dialogue. What was the main reason the Church treated the Dialogue as a breach of that earlier order?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 155,
+      "latency_s": 3.756181375007145,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147",
+            "p-0148"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Under the sentence of 1633, what was the condition under which the harsher penalties imposed on Galileo for suspected heresy would be lifted?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 156,
+      "latency_s": 4.37083549995441,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Besides imprisonment in the Holy Office, what religious penance was imposed on Galileo in his 1633 sentence, and how often and for how long was it to be carried out?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 157,
+      "latency_s": 3.9931057499488816,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0147",
+            "p-0148"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147",
+            "p-0148"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147",
+            "p-0148"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0147",
+            "p-0148"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Galileo's 1633 sentence imposed imprisonment on him, but the Church's aim in marking the offence in an emphatic way was twofold. Which pair of purposes best describes why the sentence was made public and severe?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 158,
+      "latency_s": 6.768988542025909,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following were achievements of Hipparchus, the astronomer who lived and worked around 160 BC?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 159,
+      "latency_s": 4.5843341670697555,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013",
+            "p-0014"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Early astronomers lacked accurate mechanics, so what idea led them to conclude that the heavenly bodies must move in circles even though their actual paths were not straight lines?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 160,
+      "latency_s": 4.580142041086219,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0018"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Ptolemy gathered reports of the local time at which a lunar eclipse began in many different towns. What pattern did these reports show as an observer's position moved east or west of Alexandria?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 161,
+      "latency_s": 6.2183885829290375,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0030"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0030"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0030",
+            "p-0031"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0030"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "According to the ancient astronomer Ptolemy's reasoning about whether the earth rotates, what did he conclude about the motion of the earth and the air surrounding it?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 162,
+      "latency_s": 4.300311999977566,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041",
+            "p-0042"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "In Ptolemy's model, which combination of motions explains why Venus appears alternately on one side of the sun and then on the other?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 163,
+      "latency_s": 4.917534125037491,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0046"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "In Ptolemy's model of Mars, what produces the apparent backward (east-to-west) movement of the planet at certain points in its cycle?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 164,
+      "latency_s": 6.140521083027124,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057",
+            "p-0058"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057",
+            "p-0058"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0059"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which statements describe how Copernicus argued that the daily apparent motion of the heavens might come from the earth's own rotation rather than from the heavens turning?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 165,
+      "latency_s": 5.984774583950639,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0062",
+            "p-0061"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063",
+            "p-0062"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "According to the passage, what did Copernicus conclude about the stars and other celestial bodies, based on the question of how large the celestial sphere must be?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 166,
+      "latency_s": 7.036776249995455,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0072",
+            "p-0077"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072",
+            "p-0084"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072",
+            "p-0077"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072",
+            "p-0084"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Tycho Brahe was born in 1546. Which statements about his age during key events of his youth are correct?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 167,
+      "latency_s": 5.635688832961023,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0081",
+            "p-0080"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0083"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0080"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "During his student years, how did Tycho Brahe's observing practice reflect his view of how astronomy should be studied, and how did he carry it out?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 168,
+      "latency_s": 6.0092946669319645,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0084"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "In 1566 Tycho claimed that a lunar eclipse foretold the death of a powerful Turkish ruler. Why did his claim later become a source of mockery?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 169,
+      "latency_s": 4.046045333030634,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096",
+            "p-0097"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "In which year did the King of Denmark offer the astronomer Tycho Brahe the Island of Hven for his work?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 170,
+      "latency_s": 4.019966082996689,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following facts about Galileo's birth and university enrolment are correct?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": "TimeoutError",
+      "evidence_ids": null,
+      "item_index": 171,
+      "latency_s": 180.01490812504198,
+      "option_verdicts": [],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "What was the first practical use Galileo had in mind for the pendulum-controlled timekeeper he built?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 172,
+      "latency_s": 3.8159879579907283,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0121"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "How many satellites did Galileo's telescope reveal revolving around the planet Jupiter?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 173,
+      "latency_s": 4.539208250003867,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0132"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0132"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0132",
+            "p-0144"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0132",
+            "p-0148"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "How did the Church's response to Galileo's defence of Copernicus in 1633 differ from its response in 1616?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "evidence_ids": null,
+      "item_index": 174,
+      "latency_s": 5.239337290986441,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0142"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0142",
+            "p-0141"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0142"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0144"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Why was Galileo allowed to remain at the Tuscan ambassador's house instead of being placed in the dungeons of the Inquisition?"
+    }
+  ],
+  "output_tokens_per_call": 1153.621301775148,
+  "per_kind": null,
+  "reasoning": null,
+  "seed": null,
+  "sources": [
+    "2026-12-02_4627ea8a_nojudge_r1",
+    "2026-12-02_4627ea8a_nojudge_r2"
+  ],
+  "spent_usd": 0.425981872,
+  "stopped_by_budget": false,
+  "suite": "long",
+  "timeout_s": 180.0,
+  "wrong_passage_mean_distance": null
+}
