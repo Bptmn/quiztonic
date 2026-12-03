@@ -53,7 +53,12 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 - **Pushing:** never push to `main` or `master`, and never force-push. `main` changes only through a pull request.
 - **Dependencies:** ask before adding one. Permissive licenses only, no GPL or AGPL.
   - LangGraph 1.x and langchain-openrouter change quickly: check their current docs before using an API.
-- **Eval and test documents:** CC0, CC-BY or public domain only, with the license recorded in the suite manifest. Never the user's personal documents.
+- **Eval and test documents:**
+  - Allowed licences: CC0, CC BY, public domain, and Licence Ouverte (Etalab) 1.0 or 2.0.
+  - CC BY-SA is allowed for data files only (documents, transcriptions), never for code. Files derived from a CC BY-SA text stay CC BY-SA.
+  - Refused: NC, ND, GPL, AGPL, and any unknown or custom licence (such as a HAL "author's permission").
+  - Record the licence and the attribution in the suite manifest and in its `LICENSE.md`.
+  - Never the user's personal documents.
 
 ## Architecture
 
