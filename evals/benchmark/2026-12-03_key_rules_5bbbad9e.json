@@ -1,0 +1,581 @@
+{
+  "blind_cost_per_call_usd": 0.0004446433182795699,
+  "blind_model": "deepseek/deepseek-v4-flash-0731",
+  "date": "2026-12-03",
+  "replays": [
+    {
+      "blind_calls": 33,
+      "evidence": "top3",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 101,
+            "lenient": 102,
+            "lenient_blind": 102,
+            "strict": 94
+          },
+          "judged": 110
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 39,
+            "lenient": 40,
+            "lenient_blind": 40,
+            "strict": 15
+          },
+          "judged": 65
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_long_openai-gpt-oss-120b_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 28,
+      "evidence": "top8",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 100,
+            "lenient": 102,
+            "lenient_blind": 102,
+            "strict": 95
+          },
+          "judged": 109
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 40,
+            "lenient": 41,
+            "lenient_blind": 41,
+            "strict": 20
+          },
+          "judged": 65
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_long_openai-gpt-oss-120b_top8_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 15,
+      "evidence": "full",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 101,
+            "lenient": 104,
+            "lenient_blind": 104,
+            "strict": 100
+          },
+          "judged": 108
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 37,
+            "lenient": 38,
+            "lenient_blind": 38,
+            "strict": 27
+          },
+          "judged": 61
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_long_openai-gpt-oss-120b_full_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 2,
+      "evidence": "top3",
+      "groups": {
+        "true_distractor": {
+          "accepted": {
+            "by_type": 1,
+            "lenient": 1,
+            "lenient_blind": 1,
+            "strict": 1
+          },
+          "judged": 30
+        },
+        "wrong_key": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 30
+        },
+        "wrong_passage": {
+          "accepted": {
+            "by_type": 25,
+            "lenient": 25,
+            "lenient_blind": 25,
+            "strict": 23
+          },
+          "judged": 30
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_long_openai-gpt-oss-120b_plant-true_distractor+wrong_key+wrong_passage_s0_n30_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 0,
+      "evidence": "full",
+      "groups": {
+        "true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 30
+        },
+        "wrong_key": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 30
+        },
+        "wrong_passage": {
+          "accepted": {
+            "by_type": 29,
+            "lenient": 29,
+            "lenient_blind": 29,
+            "strict": 29
+          },
+          "judged": 29
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_long_openai-gpt-oss-120b_full_plant-true_distractor+wrong_key+wrong_passage_s0_n30_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 5,
+      "evidence": "top3",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 35,
+            "lenient": 35,
+            "lenient_blind": 35,
+            "strict": 32
+          },
+          "judged": 35
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 7,
+            "lenient": 7,
+            "lenient_blind": 7,
+            "strict": 5
+          },
+          "judged": 13
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_openai-gpt-oss-120b_6e81b206",
+      "suite": "mini"
+    },
+    {
+      "blind_calls": 1,
+      "evidence": "full",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 35,
+            "lenient": 35,
+            "lenient_blind": 35,
+            "strict": 35
+          },
+          "judged": 36
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 6,
+            "lenient": 6,
+            "lenient_blind": 6,
+            "strict": 5
+          },
+          "judged": 12
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_openai-gpt-oss-120b_full_6e81b206",
+      "suite": "mini"
+    },
+    {
+      "blind_calls": 4,
+      "evidence": "top3",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 17,
+            "lenient": 17,
+            "lenient_blind": 17,
+            "strict": 16
+          },
+          "judged": 19
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 8,
+            "lenient": 8,
+            "lenient_blind": 8,
+            "strict": 5
+          },
+          "judged": 14
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_fiction_openai-gpt-oss-120b_6e81b206",
+      "suite": "fiction"
+    },
+    {
+      "blind_calls": 5,
+      "evidence": "full",
+      "groups": {
+        "reference_accepted": {
+          "accepted": {
+            "by_type": 18,
+            "lenient": 18,
+            "lenient_blind": 18,
+            "strict": 17
+          },
+          "judged": 19
+        },
+        "reference_rejected": {
+          "accepted": {
+            "by_type": 6,
+            "lenient": 6,
+            "lenient_blind": 6,
+            "strict": 2
+          },
+          "judged": 14
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-02_replay_fiction_openai-gpt-oss-120b_full_6e81b206",
+      "suite": "fiction"
+    },
+    {
+      "blind_calls": 0,
+      "evidence": "full",
+      "groups": {
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 12
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_fiction_openai-gpt-oss-120b_full_plant-uncited_true_distractor_ada56fef",
+      "suite": "fiction"
+    },
+    {
+      "blind_calls": 0,
+      "evidence": "top3",
+      "groups": {
+        "true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 18
+        },
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 12
+        },
+        "wrong_key": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 50
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_fiction_openai-gpt-oss-120b_plant-true_distractor+uncited_true_distractor+wrong_key_ada56fef",
+      "suite": "fiction"
+    },
+    {
+      "blind_calls": 0,
+      "evidence": "full",
+      "groups": {
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 26
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_long_openai-gpt-oss-120b_full_plant-uncited_true_distractor_s0_n30_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 1,
+      "evidence": "top3",
+      "groups": {
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 1,
+            "lenient": 1,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 26
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_long_openai-gpt-oss-120b_plant-uncited_true_distractor_s0_n30_5c400405",
+      "suite": "long"
+    },
+    {
+      "blind_calls": 3,
+      "evidence": "full",
+      "groups": {
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 3,
+            "lenient": 3,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 51
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_openai-gpt-oss-120b_full_plant-uncited_true_distractor_s0_n60_b8d83eea",
+      "suite": "mini"
+    },
+    {
+      "blind_calls": 1,
+      "evidence": "top3",
+      "groups": {
+        "true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 21
+        },
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 1,
+            "lenient": 1,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 6
+        },
+        "wrong_key": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 50
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_openai-gpt-oss-120b_plant-true_distractor+uncited_true_distractor+wrong_key_ada56fef",
+      "suite": "mini"
+    },
+    {
+      "blind_calls": 0,
+      "evidence": "top3",
+      "groups": {
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 1,
+            "lenient": 1,
+            "lenient_blind": 1,
+            "strict": 1
+          },
+          "judged": 45
+        }
+      },
+      "missing_blind": 0,
+      "name": "2026-12-03_replay_openai-gpt-oss-120b_plant-uncited_true_distractor_ae17f0ae",
+      "suite": "mini"
+    }
+  ],
+  "suites": [
+    {
+      "cost_per_attempt_usd": 0.000543922156462585,
+      "fixed_cost_usd": 0.0013115000000000002,
+      "recorded_attempts": 147,
+      "recorded_delivered": 108,
+      "rules": {
+        "by_type": {
+          "attempts": 133,
+          "blind_calls": 0,
+          "delivered": 108,
+          "first_pass_rejections": 17,
+          "initial_slots": 108,
+          "missing_blind": 0,
+          "relaxed_deliveries": 12
+        },
+        "lenient": {
+          "attempts": 133,
+          "blind_calls": 0,
+          "delivered": 108,
+          "first_pass_rejections": 17,
+          "initial_slots": 108,
+          "missing_blind": 0,
+          "relaxed_deliveries": 12
+        },
+        "lenient_blind": {
+          "attempts": 133,
+          "blind_calls": 12,
+          "delivered": 108,
+          "first_pass_rejections": 17,
+          "initial_slots": 108,
+          "missing_blind": 0,
+          "relaxed_deliveries": 12
+        },
+        "strict": {
+          "attempts": 147,
+          "blind_calls": 0,
+          "delivered": 108,
+          "first_pass_rejections": 27,
+          "initial_slots": 108,
+          "missing_blind": 0,
+          "relaxed_deliveries": 0
+        }
+      },
+      "sources": [
+        "2026-12-02_4627ea8a_nojudge_r1",
+        "2026-12-02_4627ea8a_nojudge_r2",
+        "2026-12-02_4627ea8a_nojudge_r3"
+      ],
+      "suite": "mini"
+    },
+    {
+      "cost_per_attempt_usd": 0.0004918411847826087,
+      "fixed_cost_usd": 0.0005815799999999999,
+      "recorded_attempts": 92,
+      "recorded_delivered": 59,
+      "rules": {
+        "by_type": {
+          "attempts": 79,
+          "blind_calls": 0,
+          "delivered": 60,
+          "first_pass_rejections": 13,
+          "initial_slots": 60,
+          "missing_blind": 0,
+          "relaxed_deliveries": 10
+        },
+        "lenient": {
+          "attempts": 79,
+          "blind_calls": 0,
+          "delivered": 60,
+          "first_pass_rejections": 13,
+          "initial_slots": 60,
+          "missing_blind": 0,
+          "relaxed_deliveries": 10
+        },
+        "lenient_blind": {
+          "attempts": 80,
+          "blind_calls": 10,
+          "delivered": 60,
+          "first_pass_rejections": 14,
+          "initial_slots": 60,
+          "missing_blind": 1,
+          "relaxed_deliveries": 9
+        },
+        "strict": {
+          "attempts": 92,
+          "blind_calls": 0,
+          "delivered": 59,
+          "first_pass_rejections": 20,
+          "initial_slots": 60,
+          "missing_blind": 0,
+          "relaxed_deliveries": 0
+        }
+      },
+      "sources": [
+        "2026-12-02_4627ea8a_nojudge_r1",
+        "2026-12-02_4627ea8a_nojudge_r2",
+        "2026-12-02_4627ea8a_nojudge_r3"
+      ],
+      "suite": "fiction"
+    },
+    {
+      "cost_per_attempt_usd": 0.0019747195863874345,
+      "fixed_cost_usd": 0.0040782200000000005,
+      "recorded_attempts": 191,
+      "recorded_delivered": 110,
+      "rules": {
+        "by_type": {
+          "attempts": 166,
+          "blind_calls": 0,
+          "delivered": 116,
+          "first_pass_rejections": 34,
+          "initial_slots": 120,
+          "missing_blind": 0,
+          "relaxed_deliveries": 23
+        },
+        "lenient": {
+          "attempts": 162,
+          "blind_calls": 0,
+          "delivered": 116,
+          "first_pass_rejections": 33,
+          "initial_slots": 120,
+          "missing_blind": 0,
+          "relaxed_deliveries": 26
+        },
+        "lenient_blind": {
+          "attempts": 162,
+          "blind_calls": 26,
+          "delivered": 116,
+          "first_pass_rejections": 33,
+          "initial_slots": 120,
+          "missing_blind": 0,
+          "relaxed_deliveries": 26
+        },
+        "strict": {
+          "attempts": 191,
+          "blind_calls": 0,
+          "delivered": 110,
+          "first_pass_rejections": 52,
+          "initial_slots": 120,
+          "missing_blind": 0,
+          "relaxed_deliveries": 0
+        }
+      },
+      "sources": [
+        "2026-12-02_4627ea8a_nojudge_r1",
+        "2026-12-02_4627ea8a_nojudge_r2"
+      ],
+      "suite": "long"
+    }
+  ]
+}
