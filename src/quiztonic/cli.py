@@ -646,3 +646,12 @@ def blind_solve_command(
         f"{sum(bool(o.accepted) for o in judged)}, spent {solved.spent_usd:.4f} USD, "
         f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )
+
+
+def _register_bench() -> None:
+    from quiztonic.cli_bench import bench_app
+
+    app.add_typer(bench_app, name="bench")
+
+
+_register_bench()
