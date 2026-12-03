@@ -195,7 +195,7 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
 async def replay_item(
     model: StructuredModel,
     document: Document,
-    index: PassageIndex,
+    index: PassageIndex | None,
     item: ReplayItem,
     *,
     timeout_s: float,
@@ -204,9 +204,10 @@ async def replay_item(
 ) -> ReplayOutcome:
     """Verify one recorded candidate with ``model``.
 
-    ``evidence_k`` passages are retrieved per option, as in the product (§5.3); ``None`` gives
-    the verifier every passage of the document instead, with the same prompt. Model failures
-    and an invalid verifier output are non-verdicts (``accepted=None``).
+    ``evidence_k`` passages are retrieved per option from ``index``, as in the product (§5.3);
+    ``None`` gives the verifier every passage of the document instead, with the same prompt, and
+    needs no index. Model failures and an invalid verifier output are non-verdicts
+    (``accepted=None``).
     """
     candidate = item.candidate
     identity: dict[str, Any] = {
@@ -222,6 +223,8 @@ async def replay_item(
         if evidence_k is None:
             evidence = full_evidence(document)
         else:
+            if index is None:
+                raise ValueError("retrieved evidence needs a passage index")
             evidence = await gather_evidence(
                 index, document, candidate.stem, candidate.options, k=evidence_k
             )

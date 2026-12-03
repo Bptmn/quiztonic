@@ -15,9 +15,12 @@ from pydantic import ValidationError
 
 from evals.bench import stats
 from evals.bench.annotate import (
+    Focus,
     Item,
     agreement,
     build_page,
+    defects_by_outcome,
+    focus_items,
     human_defect,
     items_from_jsonl,
     items_to_jsonl,
@@ -521,6 +524,65 @@ def test_selection_gives_the_rest_to_one_subset(tmp_path: Path) -> None:
         load_selection(path, DOCS)
 
 
+def test_items_carry_the_verifier_detail_of_a_key_rejection() -> None:
+    run = _annotation_run()
+    run.report.documents[0].slots[0].history[0].failures = [
+        {"code": "key_exact", "detail": "not determinable: options [0]"}
+    ]
+    run.report.documents[1].slots[0].history[0].failures = [
+        {"code": "key_exact", "detail": "verifier disagrees on options [0, 1]"}
+    ]
+    items = select_items({"r1": run}, {d: "dev" for d in DOCS}, count=20, seed=0)
+    by_doc = {i.document: i for i in items if not i.accepted and "key_exact" in i.codes}
+    assert by_doc["a"].undetermined == [0] and by_doc["a"].disputed == []
+    assert by_doc["a"].rule_b_case()
+    assert by_doc["b"].disputed == [0, 1] and not by_doc["b"].rule_b_case()
+    assert "undetermined" not in by_doc["a"].blind()
+
+
+def test_focus_keeps_the_ids_and_puts_undetermined_rejections_first() -> None:
+    def rejected(n: int, **changes: Any) -> Item:
+        return _item(
+            **{"item": f"v1-h-{n:04d}", "accepted": False, "codes": ["key_exact"], **changes}
+        )
+
+    items = [
+        rejected(1, undetermined=[2]),
+        rejected(2, undetermined=[1]),
+        rejected(3, disputed=[0, 1]),
+        rejected(4, undetermined=[1], codes=["distractors_plausible", "key_exact"]),
+        *[_item(item=f"v1-h-{n:04d}", document=d) for n, d in ((5, "a"), (6, "a"), (7, "b"))],
+    ]
+    chosen = focus_items(items, Focus(annotator="baptiste", count=5, delivered=2), seed=0)
+    ids = [i.item for i in chosen]
+    assert ids == sorted(ids)
+    assert {"v1-h-0001", "v1-h-0002", "v1-h-0003"} <= set(ids)
+    assert "v1-h-0004" not in ids  # undetermined plus another failure comes last
+    assert {i.document for i in chosen if i.accepted} == {"a", "b"}  # one document after another
+    assert focus_items(items, Focus("baptiste", 5, 2), seed=0) == chosen
+
+
+def test_selection_focus_is_checked(tmp_path: Path) -> None:
+    path = tmp_path / "selection.yaml"
+    focus = "focus: {annotator: baptiste, count: 2, delivered: 1}"
+    path.write_text(
+        "seed: 0\n"
+        "subsets:\n"
+        "  human: {prefix: v1-h, count: 4, annotators: [baptiste, claude], documents: [a],\n"
+        f"    {focus}}}\n"
+        "  llm: {prefix: v1-l, count: 4, annotators: [claude], documents: rest}\n",
+        encoding="utf-8",
+    )
+    _, subsets = load_selection(path, DOCS)
+    assert subsets["human"].focus == Focus("baptiste", 2, 1)
+    assert subsets["llm"].focus is None
+    path.write_text(
+        path.read_text().replace("annotator: baptiste", "annotator: x"), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="not an annotator"):
+        load_selection(path, DOCS)
+
+
 def test_annotation_page_is_blind_and_safe() -> None:
     item = _item(stem="</script><b>Quand ?")
     page = build_page("bench-v1", [item], {"a": "Texte </script> du document"})
@@ -654,3 +716,29 @@ async def test_run_tier_records_a_run_with_its_pins(
         await run_tier(fresh, "dev", settings, budget_usd=0.0001, **common)
     with pytest.raises(SplitReadRefused):
         await run_tier(fresh, "test", settings, budget_usd=1.0, **common)
+
+
+def test_defects_are_counted_per_verifier_outcome() -> None:
+    items = [
+        _item(item="v1-0001"),  # delivered, labelled sound
+        _item(item="v1-0002", accepted=False, codes=["key_exact"], undetermined=[2]),  # rule b
+        _item(item="v1-0003", accepted=False, codes=["key_exact"], disputed=[1]),
+        _item(item="v1-0004", accepted=False, codes=["self_contained"]),
+        _item(item="v1-0005"),  # not labelled
+    ]
+    sound = {"options": ["true", "false", "false"], "support": "yes", "comment": ""}
+    undetermined = {"options": ["true", "false", "undetermined"], "support": "yes", "comment": ""}
+    labels = {
+        "labels": {
+            "v1-0001": sound,
+            "v1-0002": undetermined,
+            "v1-0003": sound,
+            "v1-0004": sound,
+        }
+    }
+    assert defects_by_outcome(items, labels) == {
+        "delivered": (1, 0),
+        "rule_b": (1, 1),
+        "key_disputed": (1, 0),
+        "other_criteria": (1, 0),
+    }

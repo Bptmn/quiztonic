@@ -9,7 +9,9 @@ N-3). Steps:
    present, with the rejections on the key (where the undetermined-option rule lives) favoured.
    ``components/verifier/selection.yaml`` fixes, before the reference run, which documents
    each subset draws from: the human annotator labels readable documents in domains he knows,
-   Claude labels every subset (``load_selection``).
+   Claude labels every subset (``load_selection``). A subset may give one annotator a
+   ``focus``: a smaller set of its items, mostly the candidates the verifier rejected only
+   because an option stayed undetermined (``focus_items``), with the same item ids.
 2. ``build_page`` writes one local HTML page: the question, its options to label true, false
    or undetermined from the document, then whether the cited passages support the options
    marked true. The page never shows the verifier verdict, the generator's key or the judge
@@ -22,15 +24,16 @@ N-3). Steps:
 import json
 import random
 from collections.abc import Collection, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, get_args
 
 import yaml
 
 from evals.bench import stats
 from evals.bench.run import BenchRun
+from evals.key_rules import verdict_from_detail
 
 OptionLabel = Literal["true", "false", "undetermined"]
 # Rejections by the LLM verifier; deterministic prechecks (citations, duplicates) are left out.
@@ -52,6 +55,20 @@ class Item:
     citations: list[dict[str, Any]]
     accepted: bool
     codes: list[str]
+    # Options the verifier left undetermined, and options where its "correct" verdicts differ
+    # from the key (an undetermined key option counts there too), from the ``key_exact`` failure
+    # detail; both empty for a delivered question.
+    undetermined: list[int] = field(default_factory=list)
+    disputed: list[int] = field(default_factory=list)
+
+    def rule_b_case(self) -> bool:
+        """Rejected only because an option stayed undetermined: the key itself was confirmed."""
+        return (
+            not self.accepted
+            and self.codes == ["key_exact"]
+            and bool(self.undetermined)
+            and not self.disputed
+        )
 
     def blind(self) -> dict[str, Any]:
         """What the annotator sees: no key, no verdict, no rejection code."""
@@ -80,15 +97,32 @@ def _candidates(run: BenchRun, run_name: str, splits: dict[str, str]) -> Iterabl
                 if row.candidate is None or not VERIFIER_CODES & set(codes):
                     continue
                 c = row.candidate
+                undetermined: set[int] = set()
+                disputed: set[int] = set()
+                for failure in row.failures:
+                    if failure["code"] == "key_exact":
+                        verdict = verdict_from_detail(c["correct_indices"], failure.get("detail"))
+                        undetermined |= verdict.undetermined
+                        disputed |= verdict.judged_correct ^ verdict.expected
                 yield Item(
                     item="", document=doc.id, split=splits.get(doc.id, "?"), language=doc.language,
                     run=run_name, slot=f"{slot.id}#{row.attempt}", type=slot.type, stem=c["stem"],
                     options=c["options"], key=c["correct_indices"],
                     citations=c.get("citations", []), accepted=False, codes=codes,
+                    undetermined=sorted(undetermined), disputed=sorted(disputed),
                 )  # fmt: skip
 
 
 SELECTION_FILE = "selection.yaml"
+
+
+@dataclass(frozen=True)
+class Focus:
+    """The share of a subset's items one annotator labels (``focus_items``)."""
+
+    annotator: str
+    count: int
+    delivered: int  # delivered questions kept for the base rates
 
 
 @dataclass(frozen=True)
@@ -100,6 +134,7 @@ class Subset:
     count: int
     annotators: list[str]
     documents: list[str]
+    focus: Focus | None = None
 
 
 def load_selection(path: Path, document_ids: Collection[str]) -> tuple[int, dict[str, Subset]]:
@@ -130,6 +165,7 @@ def load_selection(path: Path, document_ids: Collection[str]) -> tuple[int, dict
             count=int(spec["count"]),
             annotators=list(spec["annotators"]),
             documents=listed[name],
+            focus=_focus(name, spec),
         )
         for name, spec in raw["subsets"].items()
     }
@@ -137,6 +173,49 @@ def load_selection(path: Path, document_ids: Collection[str]) -> tuple[int, dict
     if len(prefixes) != len(set(prefixes)):
         raise ValueError("two subsets share an item prefix")
     return int(raw["seed"]), subsets
+
+
+def _focus(name: str, spec: dict[str, Any]) -> Focus | None:
+    raw = spec.get("focus")
+    if raw is None:
+        return None
+    focus = Focus(
+        annotator=str(raw["annotator"]), count=int(raw["count"]), delivered=int(raw["delivered"])
+    )
+    if focus.annotator not in spec["annotators"]:
+        raise ValueError(f"{name}: the focus annotator {focus.annotator!r} is not an annotator")
+    if not 0 <= focus.delivered <= focus.count <= int(spec["count"]):
+        raise ValueError(f"{name}: the focus needs 0 <= delivered <= count <= the subset count")
+    return focus
+
+
+def focus_items(items: list[Item], focus: Focus, *, seed: int = 0) -> list[Item]:
+    """The items of ``focus.annotator``, a subset of ``items`` with the same ids.
+
+    Rejected candidates first, up to ``count - delivered``: those rejected only because an option
+    stayed undetermined (the cases the undetermined-option rule decides), then the other
+    rejections without an undetermined option, then those with one and another failure. Then
+    delivered questions, one document after another, up to ``count``. Each group is shuffled with
+    ``random.Random(f"{seed}:focus")`` first; the result keeps the order of the item ids.
+    """
+    rng = random.Random(f"{seed}:focus")  # noqa: S311 - reproducible draw, not security
+    pool = sorted(items, key=lambda i: i.item)
+    rng.shuffle(pool)
+    rejected = (
+        [i for i in pool if i.rule_b_case()]
+        + [i for i in pool if not i.accepted and not i.undetermined]
+        + [i for i in pool if not i.accepted and i.undetermined and not i.rule_b_case()]
+    )
+    chosen = rejected[: focus.count - focus.delivered]
+    by_doc: dict[str, list[Item]] = {}
+    for item in pool:
+        if item.accepted:
+            by_doc.setdefault(item.document, []).append(item)
+    while len(chosen) < focus.count and any(by_doc.values()):
+        for queue in by_doc.values():
+            if queue and len(chosen) < focus.count:
+                chosen.append(queue.pop(0))
+    return sorted(chosen, key=lambda i: i.item)
 
 
 def select_items(
@@ -259,6 +338,33 @@ def agreement(items: list[Item], first: dict[str, Any], second: dict[str, Any]) 
         defect_percent=stats.percent_agreement(a_def, b_def),
         defect_kappa=stats.cohen_kappa(a_def, b_def),
     )
+
+
+VerifierOutcome = Literal["delivered", "rule_b", "key_disputed", "other_criteria"]
+VERIFIER_OUTCOMES: tuple[VerifierOutcome, ...] = get_args(VerifierOutcome)
+
+
+def verifier_outcome(item: Item) -> VerifierOutcome:
+    """Delivered; rejected only for an undetermined option (rule b); rejected on the key with a
+    disputed option; or rejected on other criteria only."""
+    if item.accepted:
+        return "delivered"
+    if item.rule_b_case():
+        return "rule_b"
+    return "key_disputed" if "key_exact" in item.codes else "other_criteria"
+
+
+def defects_by_outcome(items: list[Item], labels: dict[str, Any]) -> dict[str, tuple[int, int]]:
+    """Per verifier outcome: (labelled items, defects by the labels)."""
+    counts = {outcome: [0, 0] for outcome in VERIFIER_OUTCOMES}
+    for item in items:
+        label = labels["labels"].get(item.item)
+        defect = human_defect(item, label) if label else None
+        if defect is None:
+            continue
+        counts[verifier_outcome(item)][0] += 1
+        counts[verifier_outcome(item)][1] += defect
+    return {outcome: (n, d) for outcome, (n, d) in counts.items()}
 
 
 @dataclass(frozen=True)

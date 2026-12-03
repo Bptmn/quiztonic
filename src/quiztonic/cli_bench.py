@@ -1,9 +1,9 @@
 """``quiztonic bench``: the frozen benchmark (evals/bench, DESIGN C-25).
 
 Free commands: verify, fetch, check, estimate, compare, reference, annotate-items,
-annotate-page, agreement. Paid: run. Building a new version only: build-variants, record,
-seal, pack. The ``evals`` package lives at the repository root, outside the installed package,
-so every command imports it from the current directory.
+annotate-page, agreement, belebele-sample. Paid: run, belebele. Building a new version only:
+build-variants, record, seal, pack. The ``evals`` package lives at the repository root, outside
+the installed package, so every command imports it from the current directory.
 """
 
 import asyncio
@@ -13,6 +13,8 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+
+from quiztonic.config import ReasoningEffort
 
 bench_app = typer.Typer(
     help="Frozen benchmark: verify, run, compare, annotate.", no_args_is_help=True
@@ -261,15 +263,35 @@ def annotate_page_command(
     items: Annotated[Path, typer.Option(help="JSONL items from annotate-items.")],
     out: Annotated[Path, typer.Option(help="HTML page to open locally (never commit it).")],
     dataset: DatasetOption = "bench-v1",
+    annotator: Annotated[
+        str | None,
+        typer.Option(help="Keep only this annotator's focus items (selection.yaml)."),
+    ] = None,
 ) -> None:
     """Write the blind annotation page with the documents' text (free, local)."""
     bench = _bench(dataset)
-    from evals.bench.annotate import build_page, items_from_jsonl
+    from evals.bench.annotate import (
+        SELECTION_FILE,
+        build_page,
+        focus_items,
+        items_from_jsonl,
+        load_selection,
+    )
     from evals.bench.ingestion import source_of
     from quiztonic.cli import _offline_settings
     from quiztonic.ingestion.sources import ingest
 
     drawn = items_from_jsonl(items.read_text(encoding="utf-8"))
+    if annotator is not None:
+        component = bench.manifest.components["verifier"]
+        selection = bench.folder / str(component.path) / SELECTION_FILE
+        seed, subsets = load_selection(selection, [d.id for d in bench.manifest.documents])
+        prefixes = {i.item.rsplit("-", 1)[0] for i in drawn}
+        matching = [s for s in subsets.values() if s.prefix in prefixes]
+        focus = matching[0].focus if len(matching) == 1 else None
+        if focus is None or focus.annotator != annotator:
+            raise typer.BadParameter(f"no focus for {annotator!r} on these items")
+        drawn = focus_items(drawn, focus, seed=seed)
     settings = _offline_settings()
     texts = {}
     for doc_id in sorted({i.document for i in drawn}):
@@ -288,7 +310,12 @@ def agreement_command(
 ) -> None:
     """Verifier scores against the labels; agreement when two label files are given (free)."""
     _evals()
-    from evals.bench.annotate import agreement, items_from_jsonl, verifier_scores
+    from evals.bench.annotate import (
+        agreement,
+        defects_by_outcome,
+        items_from_jsonl,
+        verifier_scores,
+    )
 
     drawn = items_from_jsonl(items.read_text(encoding="utf-8"))
     files = [json.loads(p.read_text(encoding="utf-8")) for p in labels]
@@ -298,6 +325,11 @@ def agreement_command(
         f"{scores.tpr:.0%} (IC {scores.tpr_interval[0]:.0%}-{scores.tpr_interval[1]:.0%}), TNR "
         f"{scores.tnr:.0%} (IC {scores.tnr_interval[0]:.0%}-{scores.tnr_interval[1]:.0%})"
     )
+    breakdown = defects_by_outcome(drawn, files[0])
+    typer.echo(
+        "Defects by verifier outcome: "
+        + ", ".join(f"{outcome} {d}/{n}" for outcome, (n, d) in breakdown.items())
+    )
     if len(files) == 2:
         a = agreement(drawn, files[0], files[1])
         typer.echo(
@@ -305,6 +337,210 @@ def agreement_command(
             f"AC1 {a.ac1:.2f}; on {a.items} defect verdicts: {a.defect_percent:.0%}, "
             f"kappa {a.defect_kappa:.2f}"
         )
+
+
+@bench_app.command("annotate-llm")
+def annotate_llm_command(
+    items: Annotated[Path, typer.Option(help="JSONL items from annotate-items.")],
+    model: Annotated[str, typer.Option(help="Annotator model (another family than the others).")],
+    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap for the whole command.")],
+    out: Annotated[Path, typer.Option(help="Label file, in the format the page exports.")],
+    dataset: DatasetOption = "bench-v1",
+    reasoning: Annotated[
+        ReasoningEffort | None, typer.Option(help="Reasoning effort of the annotator.")
+    ] = None,
+    concurrency: Annotated[int, typer.Option(min=1, help="Documents in parallel.")] = 4,
+) -> None:
+    """Label the items with a model, one call per whole document (paid: estimate first)."""
+    if budget_usd <= 0:
+        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    bench = _bench(dataset)
+    from evals.bench.annotate import items_from_jsonl
+    from evals.bench.annotate_llm import AnnotationRun, run_annotation
+    from evals.bench.ingestion import source_of
+    from evals.benchmark import Candidate, apply_candidate
+    from quiztonic.cli import _eval_settings
+    from quiztonic.config import model_family
+    from quiztonic.ingestion.sources import ingest
+    from quiztonic.observability.logging import configure_logging
+
+    base = _eval_settings()
+    family = model_family(model)
+    if family in {model_family(base.models.generation), model_family(base.models.verification)}:
+        raise typer.BadParameter(
+            f"the annotator must not share a family with the generator or the verifier ({family})",
+            param_hint="--model",
+        )
+    drawn = items_from_jsonl(items.read_text(encoding="utf-8"))
+    texts = {}
+    for doc_id in sorted({i.document for i in drawn}):
+        document = bench.manifest.document(doc_id)
+        texts[doc_id] = ingest(source_of(bench, document.main), base.limits).text
+    # The annotator takes the verification slot of the wiring: same client, cost tracking.
+    settings = apply_candidate(base, "verification", Candidate(model=model, reasoning=reasoning))
+    configure_logging()
+
+    async def _run() -> AnnotationRun:
+        from quiztonic.wiring import open_wiring
+
+        async with open_wiring(settings) as wiring:
+            check = await wiring.catalog.current()
+            if not check.ok:
+                typer.echo("Catalog check failed, annotation aborted:", err=True)
+                for error in check.errors:
+                    typer.echo(f"  - {error}", err=True)
+                raise typer.Exit(code=1)
+            return await run_annotation(
+                benchmark=bench.name,
+                items=drawn,
+                texts=texts,
+                model=wiring.models.verification,
+                reasoning=reasoning,
+                budget_usd=budget_usd,
+                concurrency=concurrency,
+                timeout_s=max(settings.generation.llm_timeout_s, 300.0),
+            )
+
+    run = asyncio.run(_run())
+    out.write_text(run.to_json(), encoding="utf-8")
+    typer.echo(
+        f"Labels written: {out} ({len(run.labels)}/{len(drawn)} items, "
+        f"{len(run.failed)} documents failed, spent {run.spent_usd:.4f} USD)"
+    )
+
+
+@bench_app.command("belebele-sample")
+def belebele_sample_command(
+    source_dir: Annotated[
+        Path, typer.Option(help="Folder with the downloaded fra_Latn.jsonl and eng_Latn.jsonl.")
+    ],
+    out: Annotated[Path, typer.Option(help="JSONL file of the sampled items.")],
+    pairs: Annotated[int, typer.Option(min=1, help="Questions per language.")] = 100,
+    seed: Annotated[int, typer.Option(help="Seed of the draw.")] = 0,
+) -> None:
+    """Draw the Belebele sample from the pinned source files (free; checks their SHA-256)."""
+    _evals()
+    from evals.bench.belebele import (
+        LANGUAGES,
+        SOURCE_FILES,
+        BelebeleItem,
+        Language,
+        items_to_jsonl,
+        parse_source,
+        sample_pairs,
+        source_url,
+    )
+    from evals.bench.manifest import sha256_file
+
+    sources: dict[Language, list[BelebeleItem]] = {}
+    for language in LANGUAGES:
+        name, digest = SOURCE_FILES[language]
+        local = source_dir / Path(name).name
+        if not local.is_file():
+            raise typer.BadParameter(
+                f"missing {local.name}: download {source_url(language)}", param_hint="--source-dir"
+            )
+        if sha256_file(local) != digest:
+            raise typer.BadParameter(
+                f"{local.name} is not the pinned revision (SHA-256 differs)",
+                param_hint="--source-dir",
+            )
+        sources[language] = parse_source(local.read_text(encoding="utf-8"), language)
+    try:
+        items = sample_pairs(sources, pairs=pairs, seed=seed)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--pairs") from None
+    out.write_text(items_to_jsonl(items), encoding="utf-8")
+    typer.echo(f"{len(items)} items ({pairs} per language) written: {out}")
+
+
+@bench_app.command("belebele")
+def belebele_command(
+    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap for the whole command.")],
+    dataset: DatasetOption = "bench-v1",
+    model: Annotated[
+        str | None, typer.Option(help="Verifier model (default: the configured one).")
+    ] = None,
+    reasoning: Annotated[
+        ReasoningEffort | None,
+        typer.Option(help="Reasoning effort of the verifier (with --model)."),
+    ] = None,
+    pairs: Annotated[
+        int | None, typer.Option(min=1, help="Only the first N questions per language.")
+    ] = None,
+    out: Annotated[
+        Path | None,
+        typer.Option(help="Report folder (default: evals/results/<dataset>/components)."),
+    ] = None,
+    concurrency: Annotated[int, typer.Option(min=1, help="Parallel verifications.")] = 10,
+) -> None:
+    """Verify the Belebele sample, clean and with a wrong key (paid: ~0.0004 $ a verification)."""
+    if budget_usd <= 0:
+        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
+    bench = _bench(dataset)
+    from evals.bench.belebele import (
+        COMPONENT,
+        ITEMS_FILE,
+        BelebeleReport,
+        items_from_jsonl,
+        report_stem,
+        run_belebele,
+    )
+    from evals.bench.manifest import sha256_file
+    from evals.benchmark import Candidate, apply_candidate
+    from quiztonic.cli import _eval_settings
+    from quiztonic.observability.logging import configure_logging
+
+    component = bench.manifest.components.get(COMPONENT)
+    if component is None or component.path is None:
+        raise typer.BadParameter(f"{dataset} has no {COMPONENT} component", param_hint="--dataset")
+    path = bench.folder / component.path / ITEMS_FILE
+    items = items_from_jsonl(path.read_text(encoding="utf-8"))
+    if pairs is not None:
+        kept = set(sorted({item.pair for item in items})[:pairs])
+        items = [item for item in items if item.pair in kept]
+    settings = _eval_settings()
+    if model is not None:
+        settings = apply_candidate(
+            settings, "verification", Candidate(model=model, reasoning=reasoning)
+        )
+    elif reasoning is not None:
+        raise typer.BadParameter("needs --model", param_hint="--reasoning")
+    folder = out or Path("evals/results") / dataset / "components"
+    configure_logging()
+
+    async def _run() -> BelebeleReport:
+        from quiztonic.wiring import open_wiring
+
+        async with open_wiring(settings) as wiring:
+            check = await wiring.catalog.current()
+            if not check.ok:
+                typer.echo("Catalog check failed, run aborted:", err=True)
+                for error in check.errors:
+                    typer.echo(f"  - {error}", err=True)
+                raise typer.Exit(code=1)
+            return await run_belebele(
+                items=items,
+                items_sha256=sha256_file(path),
+                dataset=bench.name,
+                dataset_version=bench.manifest.version,
+                settings=settings,
+                model=wiring.models.verification,
+                budget_usd=budget_usd,
+                concurrency=concurrency,
+                timeout_s=settings.generation.llm_timeout_s,
+                out_dir=folder,
+            )
+
+    report = asyncio.run(_run())
+    clean, planted = report.counts["clean"]["all"], report.counts["wrong_key"]["all"]
+    typer.echo(f"Report written: {folder / report_stem(report)}.md (and the .json next to it)")
+    typer.echo(
+        f"Clean: key confirmed {clean.key_strict}/{clean.judged} (rule b: "
+        f"{clean.key_lenient}); wrong key detected {planted.judged - planted.key_strict}/"
+        f"{planted.judged} (rule b: {planted.judged - planted.key_lenient}); "
+        f"spent {report.spent_usd:.4f} USD"
+    )
 
 
 @bench_app.command("build-variants")
