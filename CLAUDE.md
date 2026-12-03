@@ -122,7 +122,7 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the f
 - **The `test` split is for milestones:** at most 3 reads per version, each with `--reason`. Tune on `dev`.
 - **Compare with `quiztonic bench compare`:** only runs with the same core and tier. Report the interval and the number of runs. Never conclude on a gap of a few points from a single run.
 - **When the ingestion changes,** `make bench-check` shows what moved. Record it with `uv run quiztonic bench check --update` and mention it in the PR.
-- **New benchmark documents:** licences as in "Eval and test documents" above, recorded in the version's `LICENSE.md`. bench-v1 also holds CC BY-SA and Licence Ouverte files inherited from the corpus, pending Baptiste's licence decision.
+- **New benchmark documents:** licences as in "Eval and test documents" above, recorded in the version's `LICENSE.md`. The CC BY-SA (data files only) and Licence Ouverte files that bench-v1 inherits from the corpus fit that policy.
 
 ## Docs and decisions
 
