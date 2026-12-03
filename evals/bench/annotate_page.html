@@ -8,7 +8,7 @@ body{font-family:system-ui,sans-serif;margin:0;display:grid;grid-template-column
 .opt{margin:.4rem 0;padding:.4rem;border:1px solid #ddd;border-radius:6px}.opt.sel{outline:2px solid #36c}
 .opt button{margin-right:.25rem}.on{background:#36c;color:#fff}mark{background:#ffe066}mark.cur{background:#ff922b}
 .help{color:#555;font-size:.85rem}.cite{background:#f4f4f4;padding:.3rem;margin:.3rem 0;cursor:pointer}
-textarea{width:100%;height:3.5rem}
+textarea{width:100%;height:3.5rem}.warn{background:#fff3bf;padding:.4rem;border-radius:6px}
 </style></head><body>
 <div id="q"></div>
 <div id="doc"><div id="bar"><input id="find" placeholder="Rechercher dans le document (Entrée : suivant)" style="flex:1">
@@ -16,13 +16,15 @@ textarea{width:100%;height:3.5rem}
 <script type="application/json" id="data">__DATA__</script>
 <script>
 const D=JSON.parse(document.getElementById('data').textContent), KEY='quiztonic-annot-'+D.name;
-let S=JSON.parse(localStorage.getItem(KEY)||'{"annotator":"","labels":{}}'), i=0, sel=0, hits=[], hit=-1;
+// Storage can be refused (private window, data: URL): the page then works without it and says so.
+const store=(()=>{try{localStorage.setItem(KEY+'-probe','1');localStorage.removeItem(KEY+'-probe');return localStorage;}catch(e){return null;}})();
+let S=JSON.parse((store&&store.getItem(KEY))||'{"annotator":"","labels":{}}'), i=0, sel=0, hits=[], hit=-1;
 const L={true:'Vraie',false:'Fausse',undetermined:'Indéterminable'};
-function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function save(){if(store)store.setItem(KEY,JSON.stringify(S));}
 function lab(){const it=D.items[i];return S.labels[it.item]||(S.labels[it.item]={options:it.options.map(()=>null),support:null,comment:''});}
 function done(){return D.items.filter(it=>{const l=S.labels[it.item];return l&&l.options.every(x=>x)&&l.support;}).length;}
 function render(){const it=D.items[i], l=lab(), q=document.getElementById('q');
-q.innerHTML=`<p class="help">Question ${i+1}/${D.items.length} · ${done()} complètes · annotateur
+q.innerHTML=(store?'':`<p class="warn">Ce navigateur refuse la sauvegarde automatique : exportez le JSON avant de fermer la page.</p>`)+`<p class="help">Question ${i+1}/${D.items.length} · ${done()} complètes · annotateur
 <input id="who" value="${S.annotator}" size="10"> · <button id="exp">Exporter le JSON</button></p>
 <p class="help">Raccourcis : ↑↓ option · v vraie · f fausse · i indéterminable · o/n/p citations (oui/non/partiel) · → ← question.
 D'après le document seul (pas vos connaissances) : « vraie » si le document l'établit, « fausse » s'il la contredit

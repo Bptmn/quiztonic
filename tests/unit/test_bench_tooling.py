@@ -528,6 +528,9 @@ def test_annotation_page_is_blind_and_safe() -> None:
     assert "correct_indices" not in page
     assert '"accepted"' not in page
     assert '"key"' not in page
+    # The page still works where the browser refuses storage, and says so.
+    assert "localStorage.getItem" not in page
+    assert "refuse la sauvegarde automatique" in page
 
 
 # --- component commands on recorded runs ------------------------------------------------------
