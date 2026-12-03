@@ -1,0 +1,44 @@
+22
+
+CHAPITRE 1.
+
+Cas particulier du Problème des trois Corps.
+
+9.Revenons au cas particulier du Problème des trois Corps dont
+il a été question plus haut.
+
+Deux masses égales, la première à 1−μ, la seconde à μ, décrivent
+deux circonférences concentriques autour de leur centre de
+gravité commun supposé fixe. La distance constante de ces deux
+masses est prise pour unité de longueur, de telle façon que les
+rayons des deux circonférences soient respectivement μ et 1−μ,
+que le moyen mouvement soit égal à l’unité.
+
+Supposons maintenant que dans le plan de ces deux circonférences
+se meuve une troisième masse, infiniment petite et attirée
+par les deux premières.
+
+Nous prendrons pour origine O le centre commun des deux
+circonférences, et nous pourrons rapporter la position de la troisième
+masse, soit à deux axes rectangulaires fixes Ox1 et Ox2,
+soit à deux axes mobiles Oξ et Oη définis comme au no 2. Le
+moyen mouvement des deux premières masses étant égal à 1, nous
+pouvons supposer que l’angle de Oξ et de Ox1 (c’est-à-dire la longitude
+de la masse μ) est égal à t.
+
+Comme la constante de Gauss est supposée égale à 1, la fonction
+des forces se réduit à
+
+V=m1μr1+m1(1−μ)r2,
+
+en appelant m1 la masse infiniment petite du troisième corps, r1 la
+distance des deux corps m1,μ, et r2 la distance du corps m1 au corps
+de masse 1−μ, de telle façon que
+
+r12=η2+(ξ+μ−1)2=[x2−(1−μ)sin⁡t]2+[x1−(1−μ)cos⁡t]2,r22=η2+(ξ+μ)2=[x2+μsin⁡t]2+[x1+μcos⁡t]2.
+
+L’équation des forces vives s’écrit alors
+
+y122m1+y222m1−V=const.
+
+Convenons d’appeler −m1R le premier membre de cette équa-

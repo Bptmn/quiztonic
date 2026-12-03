@@ -1,0 +1,138 @@
+# OCR component of bench-v1 (phase P1): printed pages scanned from public-domain books, with
+# their proofread Wikisource transcription as the truth for the character error rate (CER).
+# Images are downloaded (corpus fetcher, same hosts and checks); truths are committed copies.
+# Licence: scans public domain; transcriptions CC BY-SA 4.0 (Wikisource contributors).
+pages:
+  - id: ws-fr-encyclopedie-t1-p097
+    language: fr
+    attribution: "Diderot et d'Alembert (dir.), Encyclopédie, tome 1, Briasson, 1751; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/97"
+    revid: 15993727
+    image: {format: jpeg, sha256: 51fcec989b2b9be1f82953a0ac4552792b66821b4db91c562ae0d7de8a3efb64, bytes: 813434, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/page97-1280px-Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu.jpg"}
+    truth: truth/ws-fr-encyclopedie-t1-p097.txt
+  - id: ws-fr-encyclopedie-t1-p007
+    language: fr
+    attribution: "Diderot et d'Alembert (dir.), Encyclopédie, tome 1 (Discours préliminaire), Briasson, 1751; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/7"
+    revid: 11680820
+    image: {format: jpeg, sha256: 5f273cfda7a32c72e16e265780901a02de0691ca4be1cad661d2e05c28df6204, bytes: 890243, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu/page7-1280px-Diderot_-_Encyclopedie_1ere_edition_tome_1.djvu.jpg"}
+    truth: truth/ws-fr-encyclopedie-t1-p007.txt
+  - id: ws-fr-verne-tdm-p014
+    language: fr
+    attribution: "Jules Verne, Le Tour du monde en quatre-vingts jours, Hetzel, 1873; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Verne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu/14"
+    revid: 8064083
+    image: {format: jpeg, sha256: 4a26550ba938ad3082aca91ba19fdfb80bdbc6c1812f0275e6892a542b03424a, bytes: 468483, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Verne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu/page14-1280px-Verne_-_Le_Tour_du_monde_en_quatre-vingts_jours.djvu.jpg"}
+    truth: truth/ws-fr-verne-tdm-p014.txt
+  - id: ws-fr-lavoisier-p077
+    language: fr
+    attribution: "Antoine Lavoisier, Traité élémentaire de chimie, Cuchet, 1789; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Lavoisier_-_Traité_élémentaire_de_chimie.djvu/77"
+    revid: 7816970
+    image: {format: jpeg, sha256: 5593b83f1a80417780a885aaf82cbc7ba22d7dd7d6eabd58ab0600bb835039ec, bytes: 377464, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lavoisier_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie.djvu/page77-1280px-Lavoisier_-_Trait%C3%A9_%C3%A9l%C3%A9mentaire_de_chimie.djvu.jpg"}
+    truth: truth/ws-fr-lavoisier-p077.txt
+  - id: ws-fr-rdm-1870-t90-p722
+    language: fr
+    attribution: "Revue des Deux Mondes, 1870, tome 90; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Revue_des_Deux_Mondes_-_1870_-_tome_90.djvu/722"
+    revid: 12732371
+    image: {format: jpeg, sha256: e217b2adb266c47a2e215f89a44415591a2fdb07d7c10e9ada50aa3ef960f010, bytes: 413237, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Revue_des_Deux_Mondes_-_1870_-_tome_90.djvu/page722-1280px-Revue_des_Deux_Mondes_-_1870_-_tome_90.djvu.jpg"}
+    truth: truth/ws-fr-rdm-1870-t90-p722.txt
+  - id: ws-fr-baudelaire-1861-p324
+    language: fr
+    attribution: "Charles Baudelaire, Les Fleurs du mal, Poulet-Malassis et de Broise, 1861; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Baudelaire_-_Les_Fleurs_du_mal_1861.djvu/324"
+    revid: 12972680
+    image: {format: jpeg, sha256: 77032032c5734c07aa89aa3022b2977354fa652b6898b16f1e5a63e370233ea8, bytes: 94153, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Baudelaire_-_Les_Fleurs_du_mal_1861.djvu/page324-1280px-Baudelaire_-_Les_Fleurs_du_mal_1861.djvu.jpg"}
+    truth: truth/ws-fr-baudelaire-1861-p324.txt
+  - id: ws-fr-poincare-meca-celeste-p034
+    language: fr
+    attribution: "Henri Poincaré, Les Méthodes nouvelles de la mécanique céleste, tome 1, Gauthier-Villars, 1892; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Henri_Poincaré_-_Les_méthodes_nouvelles_de_la_mécanique_céleste,_Tome_1,_1892.djvu/34"
+    revid: 13162901
+    image: {format: jpeg, sha256: 0266743cd0e3ce078be9e4dd8cd904cee576b7ffe1fbd60b765d28cfb84dabfc, bytes: 250217, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Henri_Poincar%C3%A9_-_Les_m%C3%A9thodes_nouvelles_de_la_m%C3%A9canique_c%C3%A9leste%2C_Tome_1%2C_1892.djvu/page34-1280px-Henri_Poincar%C3%A9_-_Les_m%C3%A9thodes_nouvelles_de_la_m%C3%A9canique_c%C3%A9leste%2C_Tome_1%2C_1892.djvu.jpg"}
+    truth: truth/ws-fr-poincare-meca-celeste-p034.txt
+  - id: ws-fr-hoff-chimie-physique-p008
+    language: fr
+    attribution: "Jacobus Henricus van 't Hoff, La Chimie physique et ses applications, Hermann, 1903; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Hoff_-_La_Chimie_physique_et_ses_applications.djvu/8"
+    revid: 11829307
+    image: {format: jpeg, sha256: 507ffd01e53919541800a4942fa60c66a49a50ad2546544358760c31b6d8ef61, bytes: 335050, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Hoff_-_La_Chimie_physique_et_ses_applications.djvu/page8-1280px-Hoff_-_La_Chimie_physique_et_ses_applications.djvu.jpg"}
+    truth: truth/ws-fr-hoff-chimie-physique-p008.txt
+  - id: ws-fr-sarthe-t1-p460
+    language: fr
+    attribution: "Julien Rémy Pesche, Dictionnaire topographique, historique et statistique de la Sarthe, tome 1, 1829; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://fr.wikisource.org/wiki/Page:Dictionnaire_topographique,_historique_et_statistique_de_la_Sarthe,_Tome_I_-_Julien_Remy_Pesche.djvu/460"
+    revid: 7368421
+    image: {format: jpeg, sha256: e517bd5764dcf7479f014f646a77bc89cd6510a067ffa0c8c75569b4b9141785, bytes: 445501, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Dictionnaire_topographique%2C_historique_et_statistique_de_la_Sarthe%2C_Tome_I_-_Julien_Remy_Pesche.djvu/page460-1280px-Dictionnaire_topographique%2C_historique_et_statistique_de_la_Sarthe%2C_Tome_I_-_Julien_Remy_Pesche.djvu.jpg"}
+    truth: truth/ws-fr-sarthe-t1-p460.txt
+  - id: ws-en-eb1911-v01-p100
+    language: en
+    attribution: "Encyclopædia Britannica, 11th edition, volume 1, 1911; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:EB1911_-_Volume_01.djvu/100"
+    revid: 16087023
+    image: {format: jpeg, sha256: 868814a21c33910e6c45e778d2e474f72ac707b36045a659c65985bdf0f9c337, bytes: 960850, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/EB1911_-_Volume_01.djvu/page100-1280px-EB1911_-_Volume_01.djvu.jpg"}
+    truth: truth/ws-en-eb1911-v01-p100.txt
+  - id: ws-en-eb1911-v01-p945
+    language: en
+    attribution: "Encyclopædia Britannica, 11th edition, volume 1, 1911; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:EB1911_-_Volume_01.djvu/945"
+    revid: 14207477
+    image: {format: jpeg, sha256: 577e378ef9a00a6d523f658de98fc0a2415900516d1ba9ad8ec41690b07880e2, bytes: 625048, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/EB1911_-_Volume_01.djvu/page945-1280px-EB1911_-_Volume_01.djvu.jpg"}
+    truth: truth/ws-en-eb1911-v01-p945.txt
+  - id: ws-en-origin-1859-p144
+    language: en
+    attribution: "Charles Darwin, On the Origin of Species, John Murray, 1859; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:Origin_of_Species_1859_facsimile.djvu/144"
+    revid: 7963463
+    image: {format: jpeg, sha256: 04981d00deb9e33fd11b2e8751fa2724542aaa4a9c631ffffaccd72239782e4c, bytes: 430121, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Origin_of_Species_1859_facsimile.djvu/page144-1280px-Origin_of_Species_1859_facsimile.djvu.jpg"}
+    truth: truth/ws-en-origin-1859-p144.txt
+  - id: ws-en-psm-v01-p071
+    language: en
+    attribution: "Popular Science Monthly, volume 1, 1872; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:Popular_Science_Monthly_Volume_1.djvu/71"
+    revid: 8028684
+    image: {format: jpeg, sha256: c57cba1b599aafef71a5c15edaa94d54147c7f357481b9c0ccf2bff579523b56, bytes: 511330, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Popular_Science_Monthly_Volume_1.djvu/page71-1280px-Popular_Science_Monthly_Volume_1.djvu.jpg"}
+    truth: truth/ws-en-psm-v01-p071.txt
+  - id: ws-en-leaves-of-grass-1855-p019
+    language: en
+    attribution: "Walt Whitman, Leaves of Grass, 1855; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:Leaves_of_Grass_(1855).djvu/19"
+    revid: 15815996
+    image: {format: jpeg, sha256: 92ad6405b56e3025f9aa951220581534a2d44f55b65c42310f70d51139766759, bytes: 359187, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Leaves_of_Grass_%281855%29.djvu/page19-1280px-Leaves_of_Grass_%281855%29.djvu.jpg"}
+    truth: truth/ws-en-leaves-of-grass-1855-p019.txt
+  - id: ws-en-calculus-made-easy-p029
+    language: en
+    attribution: "Silvanus P. Thompson, Calculus Made Easy, Macmillan, 1914; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:Calculus_Made_Easy.pdf/29"
+    revid: 13070598
+    image: {format: jpeg, sha256: 3bb2561253b0849d425b20b52e21946657e2026fc4d750a60370beaa7f3d1807, bytes: 328323, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Calculus_Made_Easy.pdf/page29-1280px-Calculus_Made_Easy.pdf.jpg"}
+    truth: truth/ws-en-calculus-made-easy-p029.txt
+  - id: ws-en-granville-calculus-p053
+    language: en
+    attribution: "William Anthony Granville, Elements of the Differential and Integral Calculus (revised), Ginn, 1911; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:Elements_of_the_Differential_and_Integral_Calculus_-_Granville_-_Revised.djvu/53"
+    revid: 14244721
+    image: {format: jpeg, sha256: 0b2abbc83bc4f3c1cdfe10cef544b65f5cd070497cdd8a4335a56f2deb2d1a3d, bytes: 491642, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Elements_of_the_Differential_and_Integral_Calculus_-_Granville_-_Revised.djvu/page53-1280px-Elements_of_the_Differential_and_Integral_Calculus_-_Granville_-_Revised.djvu.jpg"}
+    truth: truth/ws-en-granville-calculus-p053.txt
+  - id: ws-en-federalist-dawson-p197
+    language: en
+    attribution: "The Federalist, ed. Henry B. Dawson, Scribner, 1863; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:Federalist,_Dawson_edition,_1863.djvu/197"
+    revid: 7760069
+    image: {format: jpeg, sha256: 133170697769634115207f09d01a8fa7666c544f4e78ededf84f8e9fd6c4f039, bytes: 486856, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Federalist%2C_Dawson_edition%2C_1863.djvu/page197-1280px-Federalist%2C_Dawson_edition%2C_1863.djvu.jpg"}
+    truth: truth/ws-en-federalist-dawson-p197.txt
+  - id: ws-en-wealth-of-nations-v1-p015
+    language: en
+    attribution: "Adam Smith, The Wealth of Nations, volume 1; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:The_wealth_of_nations,_volume_1.djvu/15"
+    revid: 14650943
+    image: {format: jpeg, sha256: 216578fe202835b7c30eab88cffa646b45f9b1946a35bdef614980c874cfbd95, bytes: 315643, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/The_wealth_of_nations%2C_volume_1.djvu/page15-1280px-The_wealth_of_nations%2C_volume_1.djvu.jpg"}
+    truth: truth/ws-en-wealth-of-nations-v1-p015.txt
+  - id: ws-en-hr-rep-94-1476-errata-p001
+    language: en
+    attribution: "U.S. House of Representatives, H.R. Rep. No. 94-1476 (1976), errata, page 1; scan on Wikimedia Commons, proofread transcription by Wikisource contributors"
+    source_url: "https://en.wikisource.org/wiki/Page:H.R._Rep._No._94-1476_(1976)_Errata_Page_001.djvu"
+    revid: 12926692
+    image: {format: jpeg, sha256: d5480c01997f89c85791f117bd177af9f9bb61d92a89fd4aa77bfb42eac93156, bytes: 671901, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/H.R._Rep._No._94-1476_%281976%29_Errata_Page_001.djvu/page1-1280px-H.R._Rep._No._94-1476_%281976%29_Errata_Page_001.djvu.jpg"}
+    truth: truth/ws-en-hr-rep-94-1476-errata-p001.txt
