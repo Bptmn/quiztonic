@@ -306,7 +306,7 @@ class BelebeleReport(BaseModel):
     outcomes: list[ReplayOutcome]
 
 
-def _in_group(item_id: str, group: Group, inverted: frozenset[str]) -> bool:
+def in_group(item_id: str, group: Group, inverted: frozenset[str]) -> bool:
     pair, language = item_id.rsplit("-", 1)
     if group == "all":
         return True
@@ -325,7 +325,7 @@ def group_counts(
         rows = [(i, o) for i, o in zip(items, outcomes, strict=True) if i.source == condition]
         groups: dict[str, KeyCounts] = {}
         for group in GROUPS:
-            chosen = [(i, o) for i, o in rows if _in_group(i.document_id, group, inverted)]
+            chosen = [(i, o) for i, o in rows if in_group(i.document_id, group, inverted)]
             groups[group] = key_counts([i for i, _ in chosen], [o for _, o in chosen])
         result[condition] = groups
     return result
@@ -421,18 +421,18 @@ def write_reports(report: BelebeleReport, out_dir: Path, *, total: int) -> Path:
     return markdown
 
 
-def _rate(part: int, whole: int) -> str:
+def rate(part: int, whole: int) -> str:
     if not whole:
         return "n/d"
     low, high = wilson(part, whole)
     return f"{part / whole * 100:.1f} % [{low * 100:.0f} ; {high * 100:.0f}]"
 
 
-def _share(part: int, whole: int) -> str:
+def share(part: int, whole: int) -> str:
     return "n/d" if not whole else f"{part} ({part / whole * 100:.0f} %)"
 
 
-_GROUP_LABELS: dict[str, str] = {
+GROUP_LABELS: dict[str, str] = {
     "fr": "français",
     "en": "anglais",
     "affirmative": "affirmatives",
@@ -451,14 +451,14 @@ _CODE_LABELS = {
 def _clean_rows(counts: Mapping[str, KeyCounts]) -> list[list[str]]:
     return [
         [
-            _GROUP_LABELS[group],
+            GROUP_LABELS[group],
             str(c.judged),
-            _rate(c.key_strict, c.judged),
-            _rate(c.key_lenient, c.judged),
-            _share(c.key_refuted, c.judged),
-            _share(c.key_undetermined, c.judged),
-            _share(c.distractor_correct, c.judged),
-            _share(c.distractor_undetermined, c.judged),
+            rate(c.key_strict, c.judged),
+            rate(c.key_lenient, c.judged),
+            share(c.key_refuted, c.judged),
+            share(c.key_undetermined, c.judged),
+            share(c.distractor_correct, c.judged),
+            share(c.distractor_undetermined, c.judged),
         ]
         for group, c in counts.items()
     ]
@@ -467,13 +467,13 @@ def _clean_rows(counts: Mapping[str, KeyCounts]) -> list[list[str]]:
 def _planted_rows(counts: Mapping[str, KeyCounts]) -> list[list[str]]:
     return [
         [
-            _GROUP_LABELS[group],
+            GROUP_LABELS[group],
             str(c.judged),
-            _rate(c.judged - c.key_strict, c.judged),
-            _rate(c.judged - c.key_lenient, c.judged),
-            _share(c.key_refuted, c.judged),
-            _share(c.key_undetermined, c.judged),
-            _share(c.distractor_correct, c.judged),
+            rate(c.judged - c.key_strict, c.judged),
+            rate(c.judged - c.key_lenient, c.judged),
+            share(c.key_refuted, c.judged),
+            share(c.key_undetermined, c.judged),
+            share(c.distractor_correct, c.judged),
         ]
         for group, c in counts.items()
     ]
@@ -519,17 +519,17 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
         "## En bref",
         "",
         f"- **Bonne clé confirmée, questions affirmatives** :"
-        f" {_rate(plain.key_strict, plain.judged)} avec la règle du produit ;"
-        f" {_rate(plain.key_lenient, plain.judged)} si une option fausse indéterminable ne rejette"
+        f" {rate(plain.key_strict, plain.judged)} avec la règle du produit ;"
+        f" {rate(plain.key_lenient, plain.judged)} si une option fausse indéterminable ne rejette"
         " plus (règle b).",
         "- **Questions inversées** : bonne clé confirmée"
-        f" {_rate(inverted.key_strict, inverted.judged)}"
-        f" (règle b : {_rate(inverted.key_lenient, inverted.judged)}) ; clé jugée fausse"
-        f" {_share(inverted.key_refuted, inverted.judged)}.",
-        f"- **Mauvaise clé détectée** : {_rate(wrong.judged - wrong.key_strict, wrong.judged)}"
-        f" avec la règle du produit, {_rate(wrong.judged - wrong.key_lenient, wrong.judged)} avec"
+        f" {rate(inverted.key_strict, inverted.judged)}"
+        f" (règle b : {rate(inverted.key_lenient, inverted.judged)}) ; clé jugée fausse"
+        f" {share(inverted.key_refuted, inverted.judged)}.",
+        f"- **Mauvaise clé détectée** : {rate(wrong.judged - wrong.key_strict, wrong.judged)}"
+        f" avec la règle du produit, {rate(wrong.judged - wrong.key_lenient, wrong.judged)} avec"
         f" la règle b ; sur les affirmatives,"
-        f" {_rate(wrong_plain.judged - wrong_plain.key_lenient, wrong_plain.judged)} (règle b).",
+        f" {rate(wrong_plain.judged - wrong_plain.key_lenient, wrong_plain.judged)} (règle b).",
         "",
         "## Questions saines : la bonne clé est-elle confirmée ?",
         "",
@@ -564,8 +564,8 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
     lines += [
         "## Les autres critères, sur les questions saines",
         "",
-        f"Le produit accepterait {_share(both.accepted, both.judged)} des questions saines ;"
-        f" {_share(both.critical_passed, both.judged)} passent les deux critères graves"
+        f"Le produit accepterait {share(both.accepted, both.judged)} des questions saines ;"
+        f" {share(both.critical_passed, both.judged)} passent les deux critères graves"
         " (fidélité et clé). Les échecs des critères de style mesurent l'écart entre Belebele et"
         " les consignes de QuizTonic, pas une erreur du vérifieur.",
         "",
@@ -573,7 +573,7 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
     lines += _table(
         ["Critère", "Échecs"],
         [
-            [_CODE_LABELS[code], _share(both.codes.get(code, 0), both.judged)]
+            [_CODE_LABELS[code], share(both.codes.get(code, 0), both.judged)]
             for code in _CODE_LABELS
         ],
     )

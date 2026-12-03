@@ -340,6 +340,69 @@ def agreement(items: list[Item], first: dict[str, Any], second: dict[str, Any]) 
     )
 
 
+Confidence = Literal["high", "medium", "low"]
+
+
+def _usable(item: Item, label: dict[str, Any] | None) -> bool:
+    return label is not None and human_defect(item, label) is not None
+
+
+def disputed_items(items: list[Item], primary: dict[str, Any], second: dict[str, Any]) -> list[str]:
+    """Items both annotators labelled whose defect verdicts differ: they go to arbitration."""
+    disputed = []
+    for item in items:
+        a, b = primary["labels"].get(item.item), second["labels"].get(item.item)
+        if _usable(item, a) and _usable(item, b) and human_defect(item, a) != human_defect(item, b):
+            disputed.append(item.item)
+    return disputed
+
+
+def reference_labels(
+    items: list[Item],
+    primary: dict[str, Any],
+    second: dict[str, Any],
+    arbitrated: dict[str, Any],
+) -> dict[str, Any]:
+    """The verifier reference from two model annotators and an arbitration, per item.
+
+    The rule is fixed before any label is read:
+
+    * same label on every option: the primary labels, confidence ``high``;
+    * same defect verdict, some option label differs: the primary labels, ``medium``;
+    * defect verdicts differ: the arbitration's labels, ``low`` (left out until arbitrated);
+    * no usable second label: the primary labels, ``medium``.
+
+    Each label keeps ``options``, ``support``, ``comment`` and ``rationale``, plus ``confidence``
+    and ``source`` (``agreement``, ``primary``, ``arbitration`` or ``primary_only``).
+    """
+    result: dict[str, Any] = {}
+    for item in items:
+        a, b = primary["labels"].get(item.item), second["labels"].get(item.item)
+        if a is None or not _usable(item, a):
+            continue
+        confidence: Confidence
+        if not _usable(item, b):
+            chosen, confidence, source = a, "medium", "primary_only"
+        elif list(a["options"]) == list(b["options"]):
+            chosen, confidence, source = a, "high", "agreement"
+        elif human_defect(item, a) == human_defect(item, b):
+            chosen, confidence, source = a, "medium", "primary"
+        else:
+            arbitration = arbitrated["labels"].get(item.item)
+            if not _usable(item, arbitration):
+                continue
+            chosen, confidence, source = arbitration, "low", "arbitration"
+        result[item.item] = {
+            "options": list(chosen["options"]),
+            "support": chosen.get("support", ""),
+            "comment": chosen.get("comment", ""),
+            "rationale": chosen.get("rationale", ""),
+            "confidence": confidence,
+            "source": source,
+        }
+    return result
+
+
 VerifierOutcome = Literal["delivered", "rule_b", "key_disputed", "other_criteria"]
 VERIFIER_OUTCOMES: tuple[VerifierOutcome, ...] = get_args(VerifierOutcome)
 

@@ -350,6 +350,12 @@ def annotate_llm_command(
         ReasoningEffort | None, typer.Option(help="Reasoning effort of the annotator.")
     ] = None,
     concurrency: Annotated[int, typer.Option(min=1, help="Documents in parallel.")] = 4,
+    retries: Annotated[
+        int, typer.Option(min=0, help="Retries of a document when the provider is busy.")
+    ] = 5,
+    retry_wait_s: Annotated[
+        float, typer.Option(min=0.0, help="Wait before a retry, times the attempt number.")
+    ] = 30.0,
 ) -> None:
     """Label the items with a model, one call per whole document (paid: estimate first)."""
     if budget_usd <= 0:
@@ -399,6 +405,8 @@ def annotate_llm_command(
                 budget_usd=budget_usd,
                 concurrency=concurrency,
                 timeout_s=max(settings.generation.llm_timeout_s, 300.0),
+                retries=retries,
+                retry_wait_s=retry_wait_s,
             )
 
     run = asyncio.run(_run())
@@ -540,6 +548,46 @@ def belebele_command(
         f"{clean.key_lenient}); wrong key detected {planted.judged - planted.key_strict}/"
         f"{planted.judged} (rule b: {planted.judged - planted.key_lenient}); "
         f"spent {report.spent_usd:.4f} USD"
+    )
+
+
+@bench_app.command("belebele-labels")
+def belebele_labels_command(
+    labels: Annotated[Path, typer.Option(help="Label file (page format) on the Belebele items.")],
+    dataset: DatasetOption = "bench-v1",
+    out: Annotated[
+        Path | None,
+        typer.Option(help="Report folder (default: evals/results/<dataset>/components)."),
+    ] = None,
+) -> None:
+    """Score an annotator's labels against the human key of Belebele (free)."""
+    bench = _bench(dataset)
+    from evals.bench.belebele import COMPONENT, ITEMS_FILE, inverted_pairs, items_from_jsonl
+    from evals.bench.belebele_labels import build_label_report, write_label_reports
+    from evals.bench.manifest import sha256_file
+
+    component = bench.manifest.components.get(COMPONENT)
+    if component is None or component.path is None:
+        raise typer.BadParameter(f"{dataset} has no {COMPONENT} component", param_hint="--dataset")
+    path = bench.folder / component.path / ITEMS_FILE
+    items = items_from_jsonl(path.read_text(encoding="utf-8"))
+    try:
+        report = build_label_report(
+            dataset=bench.name,
+            dataset_version=bench.manifest.version,
+            items=items,
+            items_sha256=sha256_file(path),
+            inverted=inverted_pairs(items),
+            label_file=json.loads(labels.read_text(encoding="utf-8")),
+        )
+    except (ValueError, KeyError) as exc:
+        raise typer.BadParameter(str(exc), param_hint="--labels") from exc
+    markdown = write_label_reports(report, out or Path("evals/results") / dataset / "components")
+    both = report.counts["all"]
+    typer.echo(f"Report written: {markdown} (and the .json next to it)")
+    typer.echo(
+        f"Right answer {both.answer_correct}/{both.answered}; affirmative items seen sound "
+        f"{report.counts['affirmative'].sound}/{report.counts['affirmative'].labelled}"
     )
 
 

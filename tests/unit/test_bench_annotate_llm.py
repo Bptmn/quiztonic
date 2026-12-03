@@ -18,6 +18,7 @@ from evals.bench.annotate_llm import (
     run_annotation,
 )
 from quiztonic.config import Settings
+from quiztonic.domain.errors import UpstreamUnavailable
 from quiztonic.llm.port import ModelOutputError
 from tests.support.service import CostedModel
 
@@ -48,7 +49,13 @@ ITEMS = [_item("v1-h-0001", "doc-a"), _item("v1-h-0002", "doc-a"), _item("v1-h-0
 def _answer(items: Sequence[Item], labels: Sequence[str] = ("false", "false", "true", "false")):
     return DocumentAnnotation(
         items=[
-            ItemAnnotation(item=i.item, options=list(labels), support="yes", comment="")  # type: ignore[arg-type]
+            ItemAnnotation(
+                item=i.item,
+                rationale="L1",
+                options=list(labels),  # type: ignore[arg-type]
+                support="yes",
+                comment="",
+            )
             for i in items
         ]
     )
@@ -65,7 +72,12 @@ def test_the_annotator_sees_the_blind_item_only() -> None:
 def test_check_annotation_refuses_a_missing_item_or_a_wrong_option_count() -> None:
     labels = check_annotation(ITEMS[:2], _answer(ITEMS[:2]))
     assert labels == {
-        i.item: {"options": ["false", "false", "true", "false"], "support": "yes", "comment": ""}
+        i.item: {
+            "options": ["false", "false", "true", "false"],
+            "support": "yes",
+            "comment": "",
+            "rationale": "L1",
+        }
         for i in ITEMS[:2]
     }
     assert check_annotation(ITEMS[:2], _answer(ITEMS[:1])) is None
@@ -103,6 +115,38 @@ async def test_run_annotation_labels_each_document_once_and_lists_failures() -> 
     assert run.spent_usd == pytest.approx(0.001) and run.annotator == "mistralai/annotator"
     other = {"labels": {k: dict(v) for k, v in run.labels.items()}}
     assert agreement(ITEMS, run.model_dump(), other).percent == 1.0
+
+
+async def test_run_annotation_retries_a_busy_provider_only() -> None:
+    attempts: dict[str, int] = {}
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel | Exception:
+        text = str(messages[1].content)
+        doc = "doc-a" if "Texte A" in text else "doc-b"
+        attempts[doc] = attempts.get(doc, 0) + 1
+        if doc == "doc-a" and attempts[doc] < 3:
+            return UpstreamUnavailable("429 from a shared pool")
+        if doc == "doc-b":
+            return UpstreamUnavailable("still busy")
+        return _answer([i for i in ITEMS if f"Item: {i.item}" in text])
+
+    run = await run_annotation(
+        benchmark="bench-v1",
+        items=ITEMS,
+        texts={"doc-a": "Texte A", "doc-b": "Texte B"},
+        model=CostedModel("mistralai/annotator", script, "annotation"),  # type: ignore[arg-type]
+        reasoning=None,
+        budget_usd=1.0,
+        concurrency=2,
+        timeout_s=5.0,
+        retries=2,
+        retry_wait_s=0.0,
+    )
+    assert attempts == {"doc-a": 3, "doc-b": 3}
+    assert sorted(run.labels) == ["v1-h-0001", "v1-h-0002"]
+    assert run.failed == {"doc-b": "UpstreamUnavailable"}
 
 
 def test_annotate_llm_refuses_the_family_of_the_generator_or_verifier(

@@ -742,3 +742,49 @@ def test_defects_are_counted_per_verifier_outcome() -> None:
         "key_disputed": (1, 0),
         "other_criteria": (1, 0),
     }
+
+
+def test_reference_labels_follow_the_fixed_confidence_rule() -> None:
+    from evals.bench.annotate import disputed_items, reference_labels
+
+    items = [
+        _ref_item("v1-h-0001"),
+        _ref_item("v1-h-0002"),
+        _ref_item("v1-h-0003"),
+        _ref_item("v1-h-0004"),
+        _ref_item("v1-h-0005"),
+    ]
+    sound = ["false", "true", "false", "false"]
+    loose = ["undetermined", "true", "false", "false"]
+    primary = {
+        "labels": {
+            "v1-h-0001": {"options": sound, "support": "yes", "rationale": "a"},
+            "v1-h-0002": {"options": loose, "support": "yes"},
+            "v1-h-0003": {"options": sound, "support": "yes"},
+            "v1-h-0004": {"options": sound, "support": "yes"},
+            "v1-h-0005": {"options": sound, "support": "yes"},
+        }
+    }
+    second = {
+        "labels": {
+            "v1-h-0001": {"options": sound, "support": "partial"},
+            "v1-h-0002": {"options": ["false", "true", "undetermined", "false"]},
+            "v1-h-0003": {"options": loose},
+            "v1-h-0005": {"options": loose},
+        }
+    }
+    assert disputed_items(items, primary, second) == ["v1-h-0003", "v1-h-0005"]
+    arbitrated = {"labels": {"v1-h-0003": {"options": loose, "support": "no", "comment": "c"}}}
+    found = reference_labels(items, primary, second, arbitrated)
+    assert {k: (v["confidence"], v["source"]) for k, v in found.items()} == {
+        "v1-h-0001": ("high", "agreement"),
+        "v1-h-0002": ("medium", "primary"),
+        "v1-h-0003": ("low", "arbitration"),
+        "v1-h-0004": ("medium", "primary_only"),
+    }
+    assert found["v1-h-0001"]["support"] == "yes" and found["v1-h-0001"]["rationale"] == "a"
+    assert found["v1-h-0003"]["options"] == loose and found["v1-h-0003"]["comment"] == "c"
+
+
+def _ref_item(item: str) -> Item:
+    return _item(item=item, options=["A", "B", "C", "D"], key=[1])

@@ -22,9 +22,11 @@ Hard cases:
 
 Then, for each question, `support`: do the cited quotes, read with the passage around them in the document (about 1,200 characters), establish every option you labelled `true`? `yes` (they suffice), `partial` (they establish only some, or another place of the document is needed), `no` (they do not deal with what makes the option true). When no option is `true`, answer `no`.
 
+`rationale`, written first, before the labels: two to four short sentences in French. For each option, the few words of the document that make it true or false, or why the document does not settle it. Another annotator will read it to settle a disagreement.
+
 `comment`: one line in French, possibly empty: the passage that decided when the decision needed thought, or anything outside the grid (question about a HAL cover page or an author's personal data, malformed question, duplicate options, "all of the above").
 
-Return only the structured object requested: one entry per question, in the order given, with its `item` id, exactly one label per option in option order, `support` and `comment`.
+Return only the structured object requested: one entry per question, in the order given, with its `item` id, its `rationale`, exactly one label per option in option order, `support` and `comment`.
 
 ---USER---
 Questions about the document (item id, type, stem, options with 0-based indices, cited quotes). "single" means the author intended one correct option, "multiple" several:
