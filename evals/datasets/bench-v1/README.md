@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.0.0, figée le 2026-12-03 |
+| **Version** | 1.1.0 (2026-12-03) : questions du vérifieur et composant Belebele ajoutés à la 1.0.0, figée le même jour ([CHANGELOG](CHANGELOG.md)) |
 | **Base** | PRD 0.15, DESIGN 0.16 (C-25), [stratégie de benchmark](../../../docs/research/BENCHMARK_STRATEGY.md), [audit des documents](../../../docs/research/AUDIT_BENCHMARK_V1.md) |
 | **Rôle** | Mesure de référence de la qualité des quiz (N-1), du choix de modèles (F-38) et, avec ses composants, du vérifieur (N-2) et de l'OCR (F-35) |
 | **Contenu** | 33 documents (25 en français, 8 en anglais), 364 questions demandées, de 2 à 86 pages |
@@ -132,7 +132,8 @@ Les variantes générées sont commitées et figées : une nouvelle version d'un
 
 | Composant | État | Contenu |
 |---|---|---|
-| `components/verifier/` | en attente | Le [guide d'annotation](components/verifier/GUIDE.md) et le partage des documents entre annotateurs ([`selection.yaml`](components/verifier/selection.yaml)) sont figés en 1.0.0, avant le run de référence. Les questions candidates (tirées de ce run) et les étiquettes arrivent en 1.1.0, sans toucher aux documents : environ 110 questions de documents lisibles, annotées par Baptiste et par Claude, et 110 des autres documents, annotées par Claude seul et marquées comme telles. Elles deviennent la référence permanente du vérifieur (N-2) et la calibration du juge. |
+| `components/verifier/` | questions en 1.1.0, étiquettes humaines à venir | Le [guide d'annotation](components/verifier/GUIDE.md) et le partage des documents entre annotateurs ([`selection.yaml`](components/verifier/selection.yaml)) sont figés en 1.0.0, avant le run de référence. En 1.1.0 : les 220 questions candidates tirées de ce run (`items-human.jsonl`, `items-llm.jsonl`, 110 chacun) et les étiquettes de Claude, posées à l'aveugle (`labels-claude.json`). Baptiste annote 40 questions du lot humain, choisies d'abord parmi les rejets dus à une option indéterminable ; un modèle d'une autre famille annote les 220. Les étiquettes de Baptiste mesurent la fiabilité des annotateurs modèles ([guide](components/verifier/GUIDE.md), §9). L'ensemble devient la référence du vérifieur (N-2) et la calibration du juge. |
+| `components/belebele/` | prêt (1.1.0) | 100 questions de lecture publiques corrigées par des humains (Belebele, CC BY-SA 4.0), chacune en français et en anglais, une par passage. `quiztonic bench belebele` les fait vérifier telles quelles puis avec une clé fausse glissée exprès : faux rejets du vérifieur sur des clés justes, et détection des clés fausses, sans temps humain. Les questions inversées (« Laquelle n'est pas… ») sont comptées à part. |
 | `components/ocr/` | phase P1 | 19 pages imprimées anciennes (9 FR, 10 EN ; scans du domaine public sur Wikimedia Commons) et leur transcription relue sur Wikisource, vérité terrain du taux d'erreur de caractères (CER, F-35). Les images sont téléchargées dans `downloads/ocr/`. |
 
 ## 8. Fichiers et intégrité
@@ -145,7 +146,7 @@ bench-v1/
 ├── CHANGELOG.md         une entrée par version
 ├── LICENSE.md           licence et attribution de chaque document
 ├── documents/<id>/      fichiers commités : textes, PDF générés, variantes
-├── components/          verifier/ et ocr/
+├── components/          verifier/, belebele/ et ocr/
 └── downloads/           fichiers téléchargés (ignoré par git), vérifiés par SHA-256
 ```
 
@@ -178,7 +179,7 @@ Le numéro suit le versionnage sémantique, comme TensorFlow Datasets et Croissa
 - **Diaporamas** : 3 sur 33. `zenodo-en-model-cards` a une diapositive image sans texte (page 17), `hal-fr-graphes-connaissances` deux pages sautées.
 - **L'anglais est minoritaire** (25 % des questions) : le public visé est francophone. Les résultats anglais ont de larges intervalles.
 - **Pas de notes manuscrites, d'audio ni de vidéo** : hors périmètre v1.
-- **Annotation du vérifieur en deux lots.** L'humain n'annote que des documents lisibles dans des domaines qu'il connaît ; Claude annote aussi les autres. La fiabilité de Claude est mesurée sur les premiers seulement, et Claude juge des questions écrites par un autre modèle Claude (biais de famille). Les mesures du vérifieur se donnent par lot ([guide](components/verifier/GUIDE.md), §8).
+- **Annotation du vérifieur en deux lots.** L'humain n'annote que des documents lisibles dans des domaines qu'il connaît, et depuis 1.1.0 seulement 40 questions, choisies surtout parmi les cas difficiles : ses étiquettes ne donnent pas un taux de défauts représentatif, elles servent d'étalon. Les modèles annotent tout. La fiabilité des annotateurs modèles est mesurée sur ces 40 questions seulement, et Claude juge des questions écrites par un autre modèle Claude (biais de famille). Les mesures du vérifieur se donnent par lot et par annotateur ([guide](components/verifier/GUIDE.md), §8 et §9).
 - **Le jeu de test n'a que 17 documents.** Les intervalles se calculent par document (§4 de la stratégie) : avec 17 unités, ils restent larges.
 - **Contacts presse.** La dernière page de `ec-fr-etat-union-2026` donne les noms et numéros professionnels des porte-parole. Une question qui les cite est un défaut, comme une question sur une page de garde.
 

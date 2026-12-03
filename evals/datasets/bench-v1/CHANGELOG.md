@@ -2,6 +2,17 @@
 
 Chaque version a une entrée ici, et l'empreinte de son `SHA256SUMS` dans `tests/unit/test_bench_freeze.py`. Règles de version : `README.md`, §9.
 
+## 1.1.0 (2026-12-03)
+
+Ajouts, sans toucher aux documents, aux niveaux ni aux seuils : le cœur ne change pas, les runs de 1.0.0 restent comparables.
+
+- **Questions candidates du vérifieur** : `components/verifier/items-human.jsonl` et `items-llm.jsonl`, 110 questions chacun, tirées du run de référence `2026-12-03_full_4627ea8a_nojudge` selon `selection.yaml`. Chaque question garde sa clé, le verdict du vérifieur et, pour un rejet sur la clé, les options qu'il a laissées indéterminables ou contestées (pour le calcul, jamais montrées aux annotateurs).
+- **Plan d'annotation revu** (décision du 2026-12-03) :
+  - Baptiste annote 40 des 110 questions du lot humain, environ 45 minutes (`focus` dans `selection.yaml`) : 28 rejets où seule une option indéterminable a fait rejeter, 2 autres rejets, 10 questions livrées pour les taux de base ; 15 documents, 25 en français.
+  - Les modèles annotent les 220 questions : Claude à l'aveugle (`labels-claude.json`) et un modèle d'une autre famille. Les étiquettes de Baptiste diront à quel point se fier à eux.
+  - Guide mis à jour (§9).
+- **Composant `belebele`** : `components/belebele/items.jsonl`, 100 questions de lecture publiques corrigées par des humains, chacune en français et en anglais (200 lignes), une par passage, tirées avec la graine 0 de `facebook/belebele` (révision `c8e56b6f`, CC BY-SA 4.0). Il mesure les faux rejets du vérifieur sur des clés justes, et sa détection d'une clé fausse glissée exprès (`quiztonic bench belebele`).
+
 ## 1.0.0 (2026-12-03)
 
 Première version figée.

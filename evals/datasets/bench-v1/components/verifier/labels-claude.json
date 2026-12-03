@@ -1,0 +1,2206 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude",
+ "labels": {
+  "v1-h-0001": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00092-L00094 : SCA/SBOM dès le démarrage ; le DAST vient après les autres outils ; question qui reprend les mots de la réponse"
+  },
+  "v1-h-0002": {
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00012 maintenance = temporaire ; option 2 : L00013 range les pages de progression de téléchargement sous les redirections permanentes, mais L00044 dit que les temporaires servent aux pages de progression"
+  },
+  "v1-h-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00055 : chaîne d'îles plus vieilles avec la distance au point chaud"
+  },
+  "v1-h-0004": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00013-L00014"
+  },
+  "v1-h-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00022-L00023"
+  },
+  "v1-h-0006": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00014 et L00031 : le flotteur suit le niveau, Callan Ferry dépend de la pluie ; le crochet rouge est remis à six heures (L00018)"
+  },
+  "v1-h-0007": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00125 : tâches, données, outils"
+  },
+  "v1-h-0008": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L105 ; option 1 = formule du BFRT (L120)"
+  },
+  "v1-h-0009": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L14-15 « Et pourtant, nous continuons à fragmenter » ; défense +80 %, chômage proche du plus bas, logique Draghi-Letta"
+  },
+  "v1-h-0010": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Opt2 : déduit de « L'opposition à la colonisation (à l'exception de Paul Leroy Beaulieu) » (L00036). Opt3 : la tarification des chemins de fer est rangée chez les ingénieurs (Minart, Dupuit, Cournot, L00037), pas chez Say."
+  },
+  "v1-h-0011": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00027"
+  },
+  "v1-h-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00012 : « Socrate et Platon la dialectique, Aristote la logique »."
+  },
+  "v1-h-0013": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00402-L00405"
+  },
+  "v1-h-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L70"
+  },
+  "v1-h-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L197 récitation ne traduit pas la compréhension ; L202-203 quantité = collection"
+  },
+  "v1-h-0016": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00128"
+  },
+  "v1-h-0017": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L148-149 ; voiles/plumes « notamment pour les plus jeunes » (L151), sacs/anneaux et supports sonores non liés aux quatre ans"
+  },
+  "v1-h-0018": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00084 (37 %) et L00125 (27 600 €)"
+  },
+  "v1-h-0019": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00029 : billets garantis par l'or, dépôts hors du rapport à l'encaisse. « Le crédit s'étend sans couverture » est une reformulation légèrement interprétative mais directe."
+  },
+  "v1-h-0020": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L111-113 ; Patriot = missiles américains, SAFE = fonds"
+  },
+  "v1-h-0021": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Opt0 : 40 000/20 = 2 000 (L00021) et fonte ≥ 1 000 (L00079), en supposant un glacier stable (loi de 1987, L00072, non évoquée). Opt2 : L00082, formulation un peu confuse mais sens conservé. Opt3 : simple proposition de loi, sans droit de vote (L00084)."
+  },
+  "v1-h-0022": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00075 : « sans attendre la décision du conseil »."
+  },
+  "v1-h-0023": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L278-280 : environnement familier proche, pas milieux éloignés"
+  },
+  "v1-h-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00033"
+  },
+  "v1-h-0025": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L16-17 et L153"
+  },
+  "v1-h-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L74-75 et L91-92"
+  },
+  "v1-h-0027": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L145"
+  },
+  "v1-h-0028": {
+   "options": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 0 : le déficit « s'élève à » 1 Md€/jour (L27), « dépasse » ajoute une nuance non portée ; 90 % terres rares exact (L29)"
+  },
+  "v1-h-0029": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00048 ; Vibe est un outil commercial gratuit (L00054)"
+  },
+  "v1-h-0030": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00011 bandes symétriques, L00010 croûte formée à la dorsale, L00060 âge croissant avec la distance"
+  },
+  "v1-h-0031": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00174 donne les deux exemples : historique de navigation pour le genre, code postal pour la race. Le genre est aussi un attribut protégé, donc l'option 0 est aussi un exemple donné (« such as race » n'exclut pas le genre)."
+  },
+  "v1-h-0032": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00496"
+  },
+  "v1-h-0033": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00021 ; options jugées comme réponses à la question"
+  },
+  "v1-h-0034": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L80 : évocation constituée vers huit ans seulement"
+  },
+  "v1-h-0035": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00017 : cinq sections listées ; les poids et les logs n'en font pas partie"
+  },
+  "v1-h-0036": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L21-22 ; option 2 contredite par le principe du coût historique (L24)"
+  },
+  "v1-h-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L127-128"
+  },
+  "v1-h-0038": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00002 ; option 3 non mentionnée (aucune décision du Premier ministre, actualisation régulière L00003), écartée"
+  },
+  "v1-h-0039": {
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00072. Opt2 : « décalage fixe qui ne change jamais » ajoute une nuance absente du document (qui dit seulement « distorsion systématique ») ; ni établi ni contredit."
+  },
+  "v1-h-0040": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L110-111 : financement CT des emplois LT = risque important"
+  },
+  "v1-h-0041": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00182 et L00186"
+  },
+  "v1-h-0042": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00043"
+  },
+  "v1-h-0043": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00019 (79 % contre 35 %) ; 95 % salariés, 1,8 % construction, 76 % en complément"
+  },
+  "v1-h-0044": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L62-63 ; 10 % = plafond par rapport au capital"
+  },
+  "v1-h-0045": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00181-L00183"
+  },
+  "v1-h-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00060 : réseaux GPS ; les magnétomètres (L00010) servent à cartographier, pas à mesurer le mouvement directement"
+  },
+  "v1-h-0047": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L20 : progrès par rapport à lui-même ; pas un instrument de prédiction"
+  },
+  "v1-h-0048": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00134"
+  },
+  "v1-h-0049": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00031 ; la roue mémoire est entraînée par la roue lente (L00018), les horloges commandées après le passage au pewterine (option 2 hors sujet)"
+  },
+  "v1-h-0050": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00003"
+  },
+  "v1-h-0051": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00036. Le cycle est associé à Juglar, Coquelin, etc. (L00034) et le libre-échange sous le Second Empire à Michel Chevalier (L00035)."
+  },
+  "v1-h-0052": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00017"
+  },
+  "v1-h-0053": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00025"
+  },
+  "v1-h-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00008-L00009 : thylakoïdes, photolyse de l'eau, pas du CO2"
+  },
+  "v1-h-0055": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00018 : 1 - 1/5 = 80 %"
+  },
+  "v1-h-0056": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00019 ; option 1 contredite par L00008"
+  },
+  "v1-h-0057": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L140"
+  },
+  "v1-h-0058": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00021"
+  },
+  "v1-h-0059": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00019-L00022 (algorithme et licence sous Model Details), L00036 (start early, final model package)"
+  },
+  "v1-h-0060": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00059 : trois fois la redevance."
+  },
+  "v1-h-0061": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00012 cycle de Calvin arrêté la nuit ; L00022 seule la respiration continue"
+  },
+  "v1-h-0062": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00013 (Du contrat social, 1762) et L00032 (souveraineté de la nation) ; De l'esprit des lois date de 1748"
+  },
+  "v1-h-0063": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L261-264 ; gravité et aimants étudiés beaucoup plus tard (L273)"
+  },
+  "v1-h-0064": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L16 ; option 2 = approche fonctionnelle (L17-18)"
+  },
+  "v1-h-0065": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00010-L00011"
+  },
+  "v1-h-0066": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00022"
+  },
+  "v1-h-0067": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "no",
+   "comment": "Option 2 : L00019 dit « autant de députés que les deux autres ordres réunis », donc la moitié, et un vote « favorable » ; « lui assurait la majorité » ajoute une nuance que le texte ne porte pas (égalité, pas majorité)"
+  },
+  "v1-h-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00070"
+  },
+  "v1-h-0069": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Réf. [99] et [101] (L00565-L00567) ; [93] et [98] ne portent pas sur le recrutement."
+  },
+  "v1-h-0070": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00154 ; L00160 contredit l'option 2"
+  },
+  "v1-h-0071": {
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00174. Opt1 : l'historique de navigation révèle le genre, pas la race ; vrai si « that attribute » désigne un attribut protégé quelconque, non établi si c'est la race. Lecture ambiguë."
+  },
+  "v1-h-0072": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00062 (L00056 dit pourtant « qui était obsolète », contradiction interne du document)"
+  },
+  "v1-h-0073": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Glossaire L00466-L00467"
+  },
+  "v1-h-0074": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Réf. [135] (L00594) et [142] (L00599)."
+  },
+  "v1-h-0075": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00016 : seuil de 38 g/L, en dessous la plante meurt"
+  },
+  "v1-h-0076": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Réf. [135] et [136] (L00594-L00595)."
+  },
+  "v1-h-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L176-178 : c'est la liquidité relative qui ignore les stocks"
+  },
+  "v1-h-0078": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00104"
+  },
+  "v1-h-0079": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00044"
+  },
+  "v1-h-0080": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00055 : panache stationnaire, la plaque emporte les anciens volcans"
+  },
+  "v1-h-0081": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L11-14 : information = donnée + sens, connaissance = information formalisée"
+  },
+  "v1-h-0082": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "L109 ; option 3 non énoncée, mais déductible par identité du bilan (FR=0 donc AC=PC) : à arbitrer"
+  },
+  "v1-h-0083": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "16 400 × 66 % ≈ 10 800 (L00136, L00248) ; coïncide avec la médiane d'un autre profil, mais le calcul tombe juste"
+  },
+  "v1-h-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00002 animaux hétérotrophes ; cyanobactéries libèrent du dioxygène (L00003)"
+  },
+  "v1-h-0085": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Glossaire L00456-L00457, L00462, L00487 (popularité inversée)."
+  },
+  "v1-h-0086": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L22-24 et L29-32 ; options 1 et 3 croisent à tort électrification et Chine"
+  },
+  "v1-h-0087": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00165"
+  },
+  "v1-h-0088": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00027 : épaisseur due à la mollesse du pewterine ; la fissure de 1775 (L00025) est réelle mais n'explique pas l'épaisseur"
+  },
+  "v1-h-0089": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "15 000/20 = 750 (L00021) ; 15 000 ≥ 1 000 donc régime de 1874 (L00079). Suppose un glacier stable (loi de 1987 non évoquée)."
+  },
+  "v1-h-0090": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00003 : question sur la mention de licence/avertissement, pas sur le contenu"
+  },
+  "v1-h-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00150, L00169-174"
+  },
+  "v1-h-0092": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00150"
+  },
+  "v1-h-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Réf. [63] (L00540)"
+  },
+  "v1-h-0094": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "EENE réintégrés (L80-81) ; tantième max 1/9 du super dividende (L67)"
+  },
+  "v1-h-0095": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Réf. [216] (L00651-L00653) ; l'opt0 est [217], Management Science 2018. Titre coupé par un saut de page, lisible."
+  },
+  "v1-h-0096": {
+   "options": [
+    "false",
+    "undetermined",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 1 : les deux faits sont dans le texte (L00020, L00031) mais le lien causal tuyau étroit -> échec de Callan Ferry n'est pas établi ; option 0 contredite (quart de tour, L00016)"
+  },
+  "v1-h-0097": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00049 ; Transcripts = réunions en présentiel"
+  },
+  "v1-h-0098": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00176-L00177 : sous-estimation des besoins, pas des coûts."
+  },
+  "v1-h-0099": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00143"
+  },
+  "v1-h-0100": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00179-L00180"
+  },
+  "v1-h-0101": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00033"
+  },
+  "v1-h-0102": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00093-L00094 trace ; L00097 mention obligatoire si l'IA a contribué à la décision"
+  },
+  "v1-h-0103": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Réf. [80] (L00551)"
+  },
+  "v1-h-0104": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00047"
+  },
+  "v1-h-0105": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L80-83 : PySHACL valide, la DipSO stocke sur Virtuoso ; rdflib/ts.opendata = manipulation/consultation"
+  },
+  "v1-h-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L53-54 : instances typées par des classes, ex:Jean sujet, ex:Personne objet"
+  },
+  "v1-h-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L178"
+  },
+  "v1-h-0108": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L150 : une heure par jour, pas de compte personnel avant 15 ans"
+  },
+  "v1-h-0109": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00016 plantes CAM ; la voie C4 concerne maïs et canne à sucre"
+  },
+  "v1-h-0110": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00006 ; Koch et Lister absents du document, écartés car l'acte est attribué à Jenner"
+  },
+  "v1-l-0001": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L8-9 lat/long ; L14 téléphone et courriel « Non public » ; date_fermeture de type Date (L15)"
+  },
+  "v1-l-0002": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "L00082 jeu de paume ; mais L00094 : le 22, salle toujours fermée et jeu de paume retenu, l'assemblée se rend à l'église Saint-Louis (emplacement non précisé) : l'option 3 dépend du moment visé"
+  },
+  "v1-l-0003": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00155-L00157 et fiche L00304 ; ne pas s'allonger après les repas est un conseil du RGO"
+  },
+  "v1-l-0004": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00044-L00045 ; option 1 contredite (« only predict the masked words rather than reconstructing the entire input »)"
+  },
+  "v1-l-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00051 et L00053 : résultats établis, débats, dimensions peu étudiées ; pas une simple accumulation"
+  },
+  "v1-l-0006": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00241"
+  },
+  "v1-l-0007": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00072-L00080 ; option 2 contredite : projection expérimentale en mars 1895, première séance publique au Grand Café le 28 décembre 1895"
+  },
+  "v1-l-0008": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00051-L00065 ; Hipparque travaille à Rhodes (L00042), Babylone renvoie à des observations très antérieures (L00034)"
+  },
+  "v1-l-0009": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00070-L00076 ; un README par dossier implique autant de fichiers à modifier"
+  },
+  "v1-l-0010": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00060 et L00349 ; le serment de Galien est le serment final (L00343), pas une approche thérapeutique"
+  },
+  "v1-l-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00055-L00056 : modifications hormonales ; les modifications circulatoires expliquent les troubles veineux"
+  },
+  "v1-l-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00106-L00109 : vingt-cinq mille ans"
+  },
+  "v1-l-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00024"
+  },
+  "v1-l-0014": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00221 : contrôle cinétique ; L00218 décrit le contrôle thermodynamique"
+  },
+  "v1-l-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00019 ; les autres titres sont de Guieysse et de Lefébure"
+  },
+  "v1-l-0016": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00007-L00008"
+  },
+  "v1-l-0017": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00070-L00076 ; l'option 0 répète la référence ligne par ligne, contraire au record collection unique"
+  },
+  "v1-l-0018": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00168-169"
+  },
+  "v1-l-0019": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L10"
+  },
+  "v1-l-0020": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00032 (définition 1, lemme 1) et L00035 (coefficients α ≥ 0, donc option 0 contredite)"
+  },
+  "v1-l-0021": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00685-L00691 (8.24)-(8.27) ; p(0) est libre, pas de condition initiale sur p"
+  },
+  "v1-l-0022": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00062-L00063"
+  },
+  "v1-l-0023": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L10-11"
+  },
+  "v1-l-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00130"
+  },
+  "v1-l-0025": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00258, L00260 (isotherme), L00268-271 (liquides : Qe = Qs, τ = Vr/Q)"
+  },
+  "v1-l-0026": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00056-L00057 ; l'Action française et le retournement de 1896 y sont présentés comme des ruptures distinctes de l'Affaire, pas comme ses conséquences"
+  },
+  "v1-l-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00046-L00047"
+  },
+  "v1-l-0028": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00055 ; l'Exposition de 1867 marque au contraire l'apogée de son crédit (L00052)"
+  },
+  "v1-l-0029": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00049-050 rafraîchissement interrompu ; L00046 la charge extrinsèque augmente avec le rythme"
+  },
+  "v1-l-0030": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L01611-L01613 ; deux milles = rapport sur la lunette flamande (L01599)"
+  },
+  "v1-l-0031": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00041-L00042 : 15 éléments à l'origine, étendus à 55 (option 0 inversée)"
+  },
+  "v1-l-0032": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00292-294 ; L00286 : le parallèle ne modifie pas le taux de conversion"
+  },
+  "v1-l-0033": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00125-L00126 (le nom de d'Indy et « disciples » de Franck sont juste avant la citation, dans le même passage)"
+  },
+  "v1-l-0034": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Table des matières L00026-L00028 et Partie 2 L00224"
+  },
+  "v1-l-0035": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00041"
+  },
+  "v1-l-0036": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00019-L00020 ; la licence relève de l'usage autorisé (L00019), pas de l'interprétation ; le rendement n'est pas une métadonnée de l'échantillon"
+  },
+  "v1-l-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00172 (65) : B_int = μ0Ir/(2πR²), proportionnel à r ; 1/r est le champ extérieur (67)"
+  },
+  "v1-l-0038": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00014-L00016 ; la politique concerne Guieysse, ses copies sont jugées exactes"
+  },
+  "v1-l-0039": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00247 (mandat), L00251 (faute = obligation inhérente au statut) ; L00248 : distinction de peu d'intérêt quant aux effets sauf prescription ; L00240 : le libre choix plaide pour la nature contractuelle"
+  },
+  "v1-l-0040": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00687-L00689 ; le déférent est le schéma de Ptolémée pour Mars (L00650)"
+  },
+  "v1-l-0041": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00034 et L00149/L00160 ; ELMo concatène un modèle gauche-droite et un droite-gauche (L00020)"
+  },
+  "v1-l-0042": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00096-97 titres Regan et Vijay ; Liu et Xue ne parlent pas d'AMR (L00093, L00100)"
+  },
+  "v1-l-0043": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L01231-L01237"
+  },
+  "v1-l-0044": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L01111-L01117, L01161-L01163 ; option 1 contredite (position non modifiée, L01259-L01262) ; pas de lentilles à l'époque (L01122)"
+  },
+  "v1-l-0045": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00228 armes promises ; la lettre (L00230) est rapportée au conditionnel « on prétend », après le récit de la mort : accepté comme grief"
+  },
+  "v1-l-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00268-L00270"
+  },
+  "v1-l-0047": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00080"
+  },
+  "v1-l-0048": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00028 (35,8 puis 39,6 millions) et L00021-L00022 (nation massivement rurale)"
+  },
+  "v1-l-0049": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00012 ; la « restitution » n'est pas une des trois phases du document"
+  },
+  "v1-l-0050": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00069-L00070 ; le Journal des Débats sert à la souscription du Sphinx et aux articles de vulgarisation"
+  },
+  "v1-l-0051": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00165 : Broglie commandement général, Besenval commandement particulier"
+  },
+  "v1-l-0052": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00154-156"
+  },
+  "v1-l-0053": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00478-L00482 : le document parle d'une coïncidence improbable ; l'option 0 ajoute une nécessité (« would each need a different time ») qu'il ne porte pas, formulation confuse"
+  },
+  "v1-l-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00077 : approche quantitative ; les options qualitatives décrivent bien cette approche mais ne répondent pas à l'objectif"
+  },
+  "v1-l-0055": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "Passages cités = liste des abréviations et table des figures ; le lien RGO-SIO est établi en L00124-L00125"
+  },
+  "v1-l-0056": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00144-L00145 ; option 0 contredite (l'encodeur ne sait pas quels mots il devra prédire)"
+  },
+  "v1-l-0057": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00172 ; 1948 est la fondation de l'UINL (L00180)"
+  },
+  "v1-l-0058": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00071 : le document dit « Tombeaux de l'Amxent Amenhotep », l'option dit « Ancien » ; extraction ou mauvaise lecture du titre"
+  },
+  "v1-l-0059": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00021-24 : LDC anglais puis corpus français, sans traduire LDC"
+  },
+  "v1-l-0060": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00128 et fiche L00300 ; les fibres relèvent de la constipation, absentes des conseils RGO et brûlures d'estomac"
+  },
+  "v1-l-0061": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00662-L00663 (8.11)-(8.13) ; p est l'état adjoint et p(0) est libre (L00685)"
+  },
+  "v1-l-0062": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00069-L00070 ; « médiéval » n'est pas dans le document mais ne change pas la répartition des tâches"
+  },
+  "v1-l-0063": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00011-012 prévention des conflits de droit ; L00125 rôle préventif"
+  },
+  "v1-l-0064": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00193-L00194"
+  },
+  "v1-l-0065": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00025 (dF perpendiculaire à dl et B) ; L00112-113 (dB sans signification physique, B = ∫dB mesurable)"
+  },
+  "v1-l-0066": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00890-L00893 ; sphère des milliers de fois le diamètre terrestre (L00872), étoiles vastes (L00874)"
+  },
+  "v1-l-0067": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Résumé L00348-L00350 ; la thèse ne traite pas du nouveau-né"
+  },
+  "v1-l-0068": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00065 et L00068-69"
+  },
+  "v1-l-0069": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00085-086 ; le calepin visuo-spatial gère les informations visuelles et spatiales"
+  },
+  "v1-l-0070": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00125 (bibliographie) ; question sur une référence bibliographique, pas sur le contenu de l'article"
+  },
+  "v1-l-0071": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00216-219 ; Sombreuil fait défendre l'entrée et veut demander des ordres"
+  },
+  "v1-l-0072": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00120 ; les vidéos proposent bien un bouton de contrôle"
+  },
+  "v1-l-0073": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00032 (définition 1 : l'ensemble {λx1 + (1 − λ)x2} est le segment)"
+  },
+  "v1-l-0074": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00136 (43)"
+  },
+  "v1-l-0075": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00007 : déchiffrement des textes"
+  },
+  "v1-l-0076": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00235 (se questionner sur leurs connaissances), L00237 (rester actif)"
+  },
+  "v1-l-0077": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00179-L00181 (proposition 3) ; option 1 contredite, f(x) ≥ f(x̄) au voisinage"
+  },
+  "v1-l-0078": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L16"
+  },
+  "v1-l-0079": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00150"
+  },
+  "v1-l-0080": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00121 ; les options 1 à 3 sont des pouvoirs du Ministre de la justice (L00134-137)"
+  },
+  "v1-l-0081": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00136"
+  },
+  "v1-l-0082": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "no",
+   "comment": "Question mal formée : Bailly est nommé maire, successeur du prévôt (L00246), mais c'est Lafayette qui est proclamé commandant de la milice (L00248-250)"
+  },
+  "v1-l-0083": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00074-075 ; le parlement offre au contraire de consentir les impôts, le clergé vote la réunion"
+  },
+  "v1-l-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00204"
+  },
+  "v1-l-0085": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00071 ; vingt ans est l'âge exigé pour être clerc (L00044)"
+  },
+  "v1-l-0086": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00055-L00056 ; « consacrée aux monuments grecs » se rattache à l'école d'Athènes, comme dans le document"
+  },
+  "v1-l-0087": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "L02015-L02018 (injonction de 1616) ; option 3 : on reproche une insertion incorrecte des arguments du pape, mais l'un d'eux figure bien, dans la bouche de Simplicio (L01950-L01956) : vraie ou fausse selon la lecture ; rien sur un titre non conforme"
+  },
+  "v1-l-0088": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00243"
+  },
+  "v1-l-0089": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00019-L00020 : répétiteur"
+  },
+  "v1-l-0090": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00051-L00065 ; Rhodes (L00042) ; Mercure reconnu par les premiers astronomes (L00032)"
+  },
+  "v1-l-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00064 table 1 et L00067 : 73,6 ; 54,5 et 68,1 sont mBART, 77,8 est ding-01 seul"
+  },
+  "v1-l-0092": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "L02015-L02018 ; Paul V n'a pas retiré sa garantie, il est mort (L01860-L01863) ; option 3 : même ambiguïté que v1-l-0087 (un argument du pape a été inséré, L01953)"
+  },
+  "v1-l-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "déduction directe de L00146 (56) avec z >> R ; l'approximation n'est pas écrite dans le document"
+  },
+  "v1-l-0094": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00231-L00232 : éviter de croiser les jambes et les bains chauds"
+  },
+  "v1-l-0095": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L02051-L02055"
+  },
+  "v1-l-0096": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00549"
+  },
+  "v1-l-0097": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00117-L00123 : Assiout 1911-1914, Causeries 1906"
+  },
+  "v1-l-0098": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L01507-L01509 ; l'aide aux médecins est le but de l'horloge construite ensuite, pas l'observation (L01513)"
+  },
+  "v1-l-0099": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00094-95 et L00100-101 ; Qiu = NAACL 2024, Liu = TACL"
+  },
+  "v1-l-0100": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00086-087 : formule du serment juste avant la citation"
+  },
+  "v1-l-0101": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00183"
+  },
+  "v1-l-0102": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00040, L00044-L00047 ; la retraite de 1910 commence à 65 ans"
+  },
+  "v1-l-0103": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00126"
+  },
+  "v1-l-0104": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00103 et L00110"
+  },
+  "v1-l-0105": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00159"
+  },
+  "v1-l-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00006-007"
+  },
+  "v1-l-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00057, L00066 ; gradient perpendiculaire aux surfaces iso-f L00058-059"
+  },
+  "v1-l-0108": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00130-L00136 ; option 2 décrit bien les IPP (dernière intention) mais ne répond pas à la question de la première intention"
+  },
+  "v1-l-0109": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L00042"
+  },
+  "v1-l-0110": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "L00180 ; le Q-Q plot indique au contraire une tendance linéaire"
+  }
+ }
+}

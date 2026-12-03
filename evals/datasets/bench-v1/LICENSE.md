@@ -8,7 +8,7 @@ Politique de `CLAUDE.md` (« Eval and test documents »), décidée par Baptiste
 
 - **Acceptées :** CC0, domaine public, CC BY, Licence Ouverte 1.0 et 2.0 d'Etalab (attribution seule, réutilisation commerciale permise, la 2.0 se déclare compatible CC BY 4.0), et CC BY-SA pour des fichiers de données seulement.
 - **Refusées :** clauses NC (pas d'usage commercial) et ND (pas de modification), GPL, AGPL, licence inconnue ou simple « autorisation de diffusion » sans licence.
-- **CC BY-SA.** Le partage à l'identique porte sur les adaptations de l'œuvre : un fichier tiré d'un texte BY-SA reste BY-SA. Il ne s'étend pas au code qui le lit, ni au recueil qui le range à côté d'autres œuvres. Dans ce benchmark, il ne concerne que `mdn-fr-redirections` et les transcriptions de l'OCR.
+- **CC BY-SA.** Le partage à l'identique porte sur les adaptations de l'œuvre : un fichier tiré d'un texte BY-SA reste BY-SA. Il ne s'étend pas au code qui le lit, ni au recueil qui le range à côté d'autres œuvres. Dans ce benchmark, il ne concerne que `mdn-fr-redirections`, les transcriptions de l'OCR et, depuis 1.1.0, l'échantillon Belebele.
 - **Attribution.** Chaque ligne ci-dessous donne l'auteur, le titre, la source et les modifications, sur le modèle TASL (*Title, Author, Source, License*) recommandé par Creative Commons. Le manifeste répète la licence et l'attribution de chaque document.
 
 ## Textes originaux (CC0 1.0)
@@ -59,6 +59,18 @@ Politique de `CLAUDE.md` (« Eval and test documents »), décidée par Baptiste
 Les textes de Project Gutenberg sont des œuvres du domaine public. Les en-têtes et la licence de Project Gutenberg ont été retirés, comme le permet sa licence (§1.C) pour une copie qui ne porte pas sa marque. Le rapport du NIST est une œuvre du gouvernement des États-Unis, hors droit d'auteur aux États-Unis.
 
 Les PDF de HAL et DUMAS portent la page de garde de l'archive, gardée telle quelle. Leur licence est celle que l'auteur a choisie au dépôt, lue sur la notice de la version citée.
+
+## Composant Belebele (CC BY-SA 4.0, depuis 1.1.0)
+
+`components/belebele/items.jsonl` est un échantillon de 200 lignes (100 questions, en français et en anglais) du jeu d'évaluation Belebele : Lucas Bandarkar, Davis Liang, Benjamin Muller, Mikel Artetxe, Satya Narayan Shukla, Donald Husa, Naman Goyal, Abhinandan Krishnan, Luke Zettlemoyer et Madian Khabsa, « The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants », *Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics* (ACL 2024). Les passages viennent de FLORES-200 (Meta), sous la même licence.
+
+| | |
+|---|---|
+| Licence | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (jeu d'évaluation ; le jeu d'entraînement de Belebele, sous d'autres licences dont CC BY-NC, n'est pas utilisé) |
+| Source | `facebook/belebele` sur Hugging Face, révision `c8e56b6fb6e58e7000e648ffb8828375ac7c059b`, fichiers `data/fra_Latn.jsonl` (SHA-256 `11c3cd50…2060`) et `data/eng_Latn.jsonl` (SHA-256 `15af884c…4a31`), empreintes complètes dans `evals/bench/belebele.py` |
+| Modifications | tirage de 100 questions présentes dans les deux langues, une par passage (graine 0, `quiztonic bench belebele-sample`) ; champs renommés ; clé passée de 1-4 à 0-3 ; textes inchangés |
+
+Ce fichier dérivé reste sous CC BY-SA 4.0, avec l'attribution ci-dessus. Le code qui le lit n'est pas concerné.
 
 ## Composant OCR (CC BY-SA 4.0 et domaine public)
 

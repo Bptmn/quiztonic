@@ -29,6 +29,7 @@ from quiztonic.config import Settings
 RELEASES: dict[str, dict[str, str]] = {
     "bench-v1": {
         "1.0.0": "0e1463ad6ad27342576c63702267cbb2ded521f261d6aa504ee2ccb59267550a",
+        "1.1.0": "a690ab50714696c4b38ed8d228f5d820551c117050882fe7df3150af613291ef",
     },
 }
 CORES: dict[str, str] = {

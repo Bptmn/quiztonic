@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | Figé avec le benchmark 1.0.0 |
+| **Version** | Figé avec le benchmark 1.0.0 ; plan d'annotation revu en 1.1.0 (§9) |
 | **But** | Une référence humaine permanente pour mesurer le vérifieur (N-2) et calibrer le juge (N-3) |
-| **Volume** | Baptiste : environ 110 questions candidates tirées de documents lisibles, dans des domaines qu'il connaît, à peu près 75 secondes chacune : 2 h 15 en 4 ou 5 séances de 30 minutes. Claude : les mêmes 110, plus 110 tirées des autres documents |
+| **Volume** | Depuis 1.1.0 (§9) : Baptiste, 40 questions de documents lisibles dans des domaines qu'il connaît, environ 45 minutes ; Claude et un modèle d'une autre famille, les 220 questions. Plan de 1.0.0 : Baptiste 110 questions (2 h 15), Claude les mêmes plus 110 |
 | **Outil** | Une page HTML locale, sans dépendance ni connexion |
 
 ## 1. Pourquoi annoter
@@ -84,8 +84,8 @@ Une ligne, facultative, quand la décision a demandé une réflexion : citez le 
 |---|---|---|
 | `selection.yaml` | Les documents de chaque lot et qui les annote, fixés avant le run | oui, dès 1.0.0 |
 | `items-human.jsonl`, `items-llm.jsonl` | Les questions tirées pour chaque lot, avec clé et verdict (pour le calcul, pas pour l'annotateur) | oui, en 1.1.0 |
-| `labels-<annotateur>.json` | Étiquettes brutes de chaque annotateur | oui, en 1.1.0 |
-| `labels-final.json` | Étiquettes arbitrées du lot humain et étiquettes de Claude du lot LLM, marquées comme telles : la référence | oui, en 1.1.0 |
+| `labels-<annotateur>.json` | Étiquettes brutes de chaque annotateur | `labels-claude.json` en 1.1.0, les autres dans une version suivante |
+| `labels-final.json` | Étiquettes arbitrées, chaque source marquée comme telle : la référence | dans une version suivante, après l'annotation de Baptiste |
 | la page HTML | Contient le texte des documents | non, jamais |
 
 ```bash
@@ -95,7 +95,7 @@ uv run quiztonic bench annotate-page --items evals/datasets/bench-v1/components/
 uv run quiztonic bench agreement --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --labels labels-baptiste.json --labels labels-claude.json
 ```
 
-Le tirage est reproductible (graine de `selection.yaml`). Ces fichiers entrent dans la version 1.1.0 du benchmark : nouveau `SHA256SUMS`, empreinte ajoutée au test de gel, entrée au CHANGELOG. Les documents ne changent pas.
+Le tirage est reproductible (graine de `selection.yaml`). Chaque ajout d'étiquettes est une version mineure du benchmark : nouveau `SHA256SUMS`, empreinte ajoutée au test de gel, entrée au CHANGELOG. Les documents ne changent pas.
 
 ## 7. Ce qu'on en tire
 
@@ -108,3 +108,20 @@ Le tirage est reproductible (graine de `selection.yaml`). Ces fichiers entrent d
 
 - **Biais d'échantillon.** Le lot humain vient de documents plus simples que la moyenne du benchmark. L'accord entre Baptiste et Claude mesure donc la fiabilité de Claude sur des textes lisibles ; sur le droit, la médecine ou les mathématiques, elle n'est pas mesurée et peut être plus basse. Les mesures du vérifieur se donnent par lot, jamais fusionnées sans le dire.
 - **Biais de famille.** Claude annote des questions écrites par un autre modèle Claude (le générateur). Il peut partager ses angles morts et se montrer indulgent. L'accord sur le lot humain le mesure en partie ; un désaccord qui penche toujours du même côté (Claude plus indulgent que Baptiste) se signale dans le rapport d'annotation.
+
+## 9. Depuis la version 1.1.0 : 40 questions pour Baptiste, les modèles pour le reste
+
+Décision du 2026-12-03 : 2 h 15 d'annotation demandaient trop de temps humain. Le plan devient :
+
+- **Baptiste annote 40 questions** du lot humain, environ 45 minutes. La page ne montre que celles-là (`quiztonic bench annotate-page --annotator baptiste`). Le choix (`focus` dans `selection.yaml`, fonction `focus_items`) prend d'abord les questions que le vérifieur a rejetées seulement parce qu'une option restait indéterminable (28), puis les autres rejets (2), puis 10 questions livrées pour les taux de base, un document après l'autre. Les identifiants restent ceux de `items-human.jsonl`.
+- **Les modèles annotent les 220 questions**, avec ce guide et la même vue que la page : question, options, citations et document entier, jamais la clé ni le verdict.
+  - Claude, à l'aveugle, une instance par lot de documents : `labels-claude.json`, figé en 1.1.0, avant toute étiquette de Baptiste.
+  - Un modèle d'une autre famille que le générateur (Anthropic) et le vérifieur (OpenAI), en un appel par document : `quiztonic bench annotate-llm`, fichier `labels-<modèle>.json`.
+- **Les étiquettes de Baptiste servent d'étalon.** L'accord de chaque modèle avec elles, sur les 40 questions, dit à quel point se fier à ses étiquettes sur le reste. L'arbitrage ne porte que sur les désaccords.
+
+Biais à rappeler dans tout rapport tiré de ces étiquettes :
+
+- **Échantillon ciblé.** Les 40 questions sur-représentent les cas difficiles. L'accord mesuré là est sans doute plus bas que sur des questions tirées au hasard, et leur taux de défauts n'est pas celui du benchmark.
+- **Famille Anthropic.** Claude annote des questions écrites par un modèle Claude (§8). Le modèle d'une autre famille sert de contrepoint ; un désaccord qui penche toujours du même côté se signale.
+- **Annotation par document.** Le modèle d'une autre famille voit toutes les questions d'un document à la fois : une question peut orienter la lecture d'une autre.
+- **Questions inversées** (« Laquelle n'est pas… »). Le §4 fait étiqueter la vérité de l'option elle-même : la bonne réponse d'une telle question est alors « fausse », et la règle du §7 la compte comme un défaut. Le vérifieur n'a pas non plus de règle pour elles (mesure Belebele, `evals/results/bench-v1/components/`). Le cas est à trancher avant de compter ces questions.

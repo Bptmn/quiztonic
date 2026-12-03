@@ -4,12 +4,23 @@
 # economics, entrepreneurship, major geopolitics) or simple texts. Claude labels both subsets,
 # blind to the human labels: the human subset measures Claude's reliability as an annotator,
 # and the llm subset keeps the label "LLM annotator only" (README, section 9; GUIDE.md).
+#
+# Since 1.1.0 (decision of 2026-12-03): the human annotator labels 40 of the 110 human items
+# (about 45 minutes), not all of them. The focus takes first every candidate the verifier
+# rejected only because an option stayed undetermined (the cases the undetermined-option rule
+# decides), then the other rejections, then 10 delivered questions for the base rates, one
+# document after another (evals.bench.annotate.focus_items). Models label all 220 items; the
+# human labels measure how far to trust them.
 seed: 0
 subsets:
   human:
     prefix: v1-h
     count: 110
     annotators: [baptiste, claude]
+    focus:
+      annotator: baptiste
+      count: 40
+      delivered: 10
     documents:
       # dev
       - mini-fr-revolution-francaise
