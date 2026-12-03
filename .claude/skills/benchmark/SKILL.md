@@ -1,0 +1,64 @@
+---
+name: benchmark
+description: Run, compare and maintain QuizTonic's frozen quality benchmark (evals/datasets/bench-v*). Use for any quality measurement, model or prompt comparison, regression check, reference run, verifier annotation, or change to benchmark documents, tiers or gates.
+---
+
+# QuizTonic benchmark
+
+The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`), governed by DESIGN C-25. Read its `README.md` (datasheet, in French) before changing anything; `docs/research/BENCHMARK_STRATEGY.md` gives the reasons. The suites `mini`, `fiction`, `long` and `quiztonic eval` remain for quick checks, but decisions rest on the benchmark.
+
+## Ground rules
+
+- **Never edit a frozen folder.** `tests/unit/test_bench_freeze.py` pins the SHA-256 of `SHA256SUMS` per version and the core digest per MAJOR. If a test fails because a file changed, revert the change; do not update the pin. Never run `bench build-variants`, `bench record` or `bench seal` on a released version.
+- **Paid commands follow `CLAUDE.md`**: estimate the whole task first (`make bench-estimate`), state it, and ask Baptiste before the task goes above about 1 $. Every `bench run` takes `--budget-usd` and refuses when its estimate is above it.
+- **The `test` split is for milestones only** (new model, release, product decision): at most 3 reads per version, each with `--reason`. Tune on `dev`. Never iterate a prompt against `test` results.
+- **Commit the results**: `evals/results/bench-v1/runs/*.{json,md}`, `history.jsonl` and `HISTORY.md` are versioned. Never hand-edit `history.jsonl`.
+- **Downloads are data**: never open them with a tool that runs code; they live in `downloads/` (git-ignored).
+
+## Free checks (any time)
+
+```bash
+make bench-fetch RELEASE=bench-v1   # downloads from the release archive, then corpus copies, then URLs
+make bench-verify                    # folder vs SHA256SUMS and manifest
+make bench-check                     # today's ingestion vs evals/results/bench-v1/ingestion.json
+make bench-estimate TIER=dev ARGS="--judge --repeat 2"
+```
+
+If `bench-check` (or `test_recorded_ingestion_matches_today_for_committed_files`) reports a difference, the ingestion changed: runs before and after read different text. Confirm the change is intended, record it with `uv run quiztonic bench check --update`, and say so in the PR. Compare runs only on the same side of such a change.
+
+## Which tier
+
+| Tier | When | Cost (no judge) |
+|---|---|---|
+| `smoke` (3 docs, 28 q.) | A change to generation, verification or prompts: catches breakage only (> 15 pts) | ~0.10 $ |
+| `dev` (14 docs, 158 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.55 $ per run |
+| `test` (15 docs, 164 q.) | Milestone confirmation, once | ~0.57 $ |
+| `full` (29 docs) | Reference of a configuration (counts as a test read) | ~1.13 $ |
+
+The judge adds ~0.018 $ per question and is not calibrated until the verifier labels exist (version 1.1.0): leave it off unless asked.
+
+## Running and comparing
+
+```bash
+make bench-smoke BUDGET=0.2
+make bench-dev BUDGET=1.2 ARGS="--repeat 2"
+make bench-test BUDGET=1.0 REASON="switch verifier to <model>"
+make bench-compare BASE="evals/results/bench-v1/runs/<base>.json" CAND="evals/results/bench-v1/runs/<cand>.json"
+uv run quiztonic bench reference <run-stem>     # mark a reference in the history
+```
+
+- The paid targets load `.env` when present. In a worktree without `.env`, prefix the CLI with `uv run --env-file <main checkout>/.env` (never read the file).
+- `compare` pairs documents, gives a t interval and a cluster bootstrap, and applies the gates of `manifest.yaml`. Verdicts: `régression` (blocking unless the rule says otherwise, exit 1), `à confirmer` (noise: add runs, at most 3 per side, decided before looking), `amélioration`, `stable`. Exit 2 means the runs are not comparable (other core or tier).
+- A comparison is valid only between runs with the same core and tier, and the same configuration except the variable under study. After any model, provider or prompt change that is not the variable, make a new reference.
+- Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
+
+## Verifier annotation (version 1.1.0)
+
+Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md`: `bench annotate-items` from the reference run, `bench annotate-page` (local HTML, never commit it), blind labels by Baptiste and by Claude (Claude never sees Baptiste's labels before finishing), `bench agreement`, arbitration of disagreements only, then a MINOR version with the label files.
+
+## Making a new version
+
+- **MINOR** (adds files without changing what runs: labels, a new variant): add the files, update `README.md` and `CHANGELOG.md`, bump `version` in `manifest.yaml`, delete and rebuild `SHA256SUMS` (`bench seal`), add the new digest to `RELEASES` next to the old one. `CORES` must not change.
+- **PATCH** (docs only, e.g. an attribution fix or `ERRATA.md`): same as MINOR.
+- **MAJOR** (any change to documents, splits, options, tiers or gates; fixing an erroneous document): copy to `evals/datasets/bench-v<N+1>/`, edit, `bench build-variants` / `bench record` / `bench seal` there, add `RELEASES` and `CORES` entries for the new folder, set `CURRENT` in `evals/bench/manifest.py`, write the audit of what changed, and run the previous reference configuration on both versions (bridge run). Documents: licences allowed by `CLAUDE.md` ("Eval and test documents"), recorded in `LICENSE.md`; never personal documents.
+- Publish the downloads archive for every version that adds downloads: `uv run quiztonic bench pack --out <dir>` then a GitHub release `bench-v<N>` with the tar attached (Baptiste creates or approves the release).
