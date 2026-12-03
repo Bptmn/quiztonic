@@ -8,7 +8,7 @@ Politique de `CLAUDE.md` (« Eval and test documents »), décidée par Baptiste
 
 - **Acceptées :** CC0, domaine public, CC BY, Licence Ouverte 1.0 et 2.0 d'Etalab (attribution seule, réutilisation commerciale permise, la 2.0 se déclare compatible CC BY 4.0), et CC BY-SA pour des fichiers de données seulement.
 - **Refusées :** clauses NC (pas d'usage commercial) et ND (pas de modification), GPL, AGPL, licence inconnue ou simple « autorisation de diffusion » sans licence.
-- **CC BY-SA.** Le partage à l'identique porte sur les adaptations de l'œuvre : un fichier tiré d'un texte BY-SA reste BY-SA. Il ne s'étend pas au code qui le lit, ni au recueil qui le range à côté d'autres œuvres. Dans ce benchmark, il ne concerne que `mdn-fr-redirections`, les transcriptions de l'OCR et, depuis 1.1.0, l'échantillon Belebele.
+- **CC BY-SA.** Le partage à l'identique porte sur les adaptations de l'œuvre : un fichier tiré d'un texte BY-SA reste BY-SA. Il ne s'étend pas au code qui le lit, ni au recueil qui le range à côté d'autres œuvres. Dans ce benchmark, il ne concerne que `mdn-fr-redirections` et les questions et étiquettes du vérifieur qui en sont tirées, les transcriptions de l'OCR et, depuis 1.1.0, l'échantillon Belebele.
 - **Attribution.** Chaque ligne ci-dessous donne l'auteur, le titre, la source et les modifications, sur le modèle TASL (*Title, Author, Source, License*) recommandé par Creative Commons. Le manifeste répète la licence et l'attribution de chaque document.
 
 ## Textes originaux (CC0 1.0)
@@ -59,6 +59,10 @@ Politique de `CLAUDE.md` (« Eval and test documents »), décidée par Baptiste
 Les textes de Project Gutenberg sont des œuvres du domaine public. Les en-têtes et la licence de Project Gutenberg ont été retirés, comme le permet sa licence (§1.C) pour une copie qui ne porte pas sa marque. Le rapport du NIST est une œuvre du gouvernement des États-Unis, hors droit d'auteur aux États-Unis.
 
 Les PDF de HAL et DUMAS portent la page de garde de l'archive, gardée telle quelle. Leur licence est celle que l'auteur a choisie au dépôt, lue sur la notice de la version citée.
+
+## Composant vérifieur (depuis 1.1.0)
+
+`components/verifier/items-*.jsonl` contient des questions écrites par QuizTonic, et `components/verifier/labels-*.json` les étiquettes que des modèles leur ont données, avec leurs justifications. Les unes et les autres citent de courts passages des documents du benchmark. Chaque question porte l'identifiant de son document (`document`), dont la licence et l'attribution sont données plus haut : ces passages gardent la licence et l'attribution de leur source. Une question ou une étiquette tirée de `mdn-fr-redirections` reste sous CC BY-SA 2.5.
 
 ## Composant Belebele (CC BY-SA 4.0, depuis 1.1.0)
 

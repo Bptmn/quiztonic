@@ -30,6 +30,7 @@ RELEASES: dict[str, dict[str, str]] = {
     "bench-v1": {
         "1.0.0": "0e1463ad6ad27342576c63702267cbb2ded521f261d6aa504ee2ccb59267550a",
         "1.1.0": "a690ab50714696c4b38ed8d228f5d820551c117050882fe7df3150af613291ef",
+        "1.2.0": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
     },
 }
 CORES: dict[str, str] = {

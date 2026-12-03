@@ -2,6 +2,20 @@
 
 Chaque version a une entrée ici, et l'empreinte de son `SHA256SUMS` dans `tests/unit/test_bench_freeze.py`. Règles de version : `README.md`, §9.
 
+## 1.2.0 (2026-12-03)
+
+Ajouts, sans toucher aux documents, aux niveaux ni aux seuils : le cœur ne change pas, les runs de 1.0.0 et 1.1.0 restent comparables.
+
+- **Référence d'annotation du vérifieur, faite par des modèles, sans contrôle humain** (décision du 2026-12-03 : pas d'annotation à la main, même 40 questions). Guide, §10.
+  - `components/verifier/labels-claude-high.json` : Claude (Opus 5.5, raisonnement poussé), à l'aveugle, les 220 questions, une justification par question.
+  - `components/verifier/labels-mistral-large.json` : `mistralai/mistral-large-2512`, second avis d'une autre famille, un appel par document (0,30 $).
+  - `components/verifier/labels-arbitration.json` : les 14 questions où les verdicts de défaut divergent, tranchées par Claude au raisonnement maximal, avec les deux justifications présentées comme A et B dans un ordre tiré au hasard. Chaque étiquette dit de quel côté elle penche (`sided_with`) : Claude 14 fois sur 14.
+  - `components/verifier/labels-final.json` : la référence, selon la règle fixée avant de lire les étiquettes (`evals.bench.annotate.reference_labels`) ; chaque étiquette garde sa source et sa confiance. 204 questions en confiance haute, 2 moyenne, 14 basse ; 12 défauts.
+- **Guide d'annotation** : §10 (plan, règle de la référence, biais à rappeler) ; le prompt d'annotation demande une justification avant les étiquettes.
+- **Fiabilité de l'annotateur principal** : `quiztonic bench belebele-labels` compare ses étiquettes des 200 questions Belebele à la réponse vérifiée par des personnes. Claude : bonne réponse 97,5 % (rapport dans `evals/results/bench-v1/components/`).
+- `labels-claude.json` (1.1.0) reste, pour mesurer la stabilité de Claude d'une passe à l'autre.
+- **`LICENSE.md`** : licence des questions et étiquettes du composant vérifieur, qui citent les documents (oubli de 1.1.0).
+
 ## 1.1.0 (2026-12-03)
 
 Ajouts, sans toucher aux documents, aux niveaux ni aux seuils : le cœur ne change pas, les runs de 1.0.0 restent comparables.

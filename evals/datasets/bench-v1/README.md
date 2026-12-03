@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Version** | 1.1.0 (2026-12-03) : questions du vérifieur et composant Belebele ajoutés à la 1.0.0, figée le même jour ([CHANGELOG](CHANGELOG.md)) |
-| **Base** | PRD 0.15, DESIGN 0.16 (C-25), [stratégie de benchmark](../../../docs/research/BENCHMARK_STRATEGY.md), [audit des documents](../../../docs/research/AUDIT_BENCHMARK_V1.md) |
+| **Version** | 1.2.0 (2026-12-03) : référence d'annotation du vérifieur, faite par des modèles ; 1.1.0 : questions du vérifieur et composant Belebele ; 1.0.0 figée le même jour ([CHANGELOG](CHANGELOG.md)) |
+| **Base** | PRD 0.16, DESIGN 0.17 (C-25), [stratégie de benchmark](../../../docs/research/BENCHMARK_STRATEGY.md), [audit des documents](../../../docs/research/AUDIT_BENCHMARK_V1.md) |
 | **Rôle** | Mesure de référence de la qualité des quiz (N-1), du choix de modèles (F-38) et, avec ses composants, du vérifieur (N-2) et de l'OCR (F-35) |
 | **Contenu** | 33 documents (25 en français, 8 en anglais), 364 questions demandées, de 2 à 86 pages |
 | **Règle d'or** | Ce dossier ne se modifie jamais. Une correction devient une nouvelle version (§9). |
 
-Ce fichier est la fiche technique du jeu de données, sur le modèle des *Datasheets for Datasets* (Gebru et al., 2021). Les commandes sont décrites dans le skill `.claude/skills/benchmark/SKILL.md`.
+Ce fichier est la fiche technique du jeu de données, sur le modèle des *Datasheets for Datasets* (Gebru et al., 2021). L'approche est expliquée simplement dans [`docs/BENCHMARK.md`](../../../docs/BENCHMARK.md) ; les commandes sont décrites dans le skill `.claude/skills/benchmark/SKILL.md`.
 
 ## 1. À quoi il sert, et à quoi il ne sert pas
 
@@ -132,8 +132,8 @@ Les variantes générées sont commitées et figées : une nouvelle version d'un
 
 | Composant | État | Contenu |
 |---|---|---|
-| `components/verifier/` | questions en 1.1.0, étiquettes humaines à venir | Le [guide d'annotation](components/verifier/GUIDE.md) et le partage des documents entre annotateurs ([`selection.yaml`](components/verifier/selection.yaml)) sont figés en 1.0.0, avant le run de référence. En 1.1.0 : les 220 questions candidates tirées de ce run (`items-human.jsonl`, `items-llm.jsonl`, 110 chacun) et les étiquettes de Claude, posées à l'aveugle (`labels-claude.json`). Baptiste annote 40 questions du lot humain, choisies d'abord parmi les rejets dus à une option indéterminable ; un modèle d'une autre famille annote les 220. Les étiquettes de Baptiste mesurent la fiabilité des annotateurs modèles ([guide](components/verifier/GUIDE.md), §9). L'ensemble devient la référence du vérifieur (N-2) et la calibration du juge. |
-| `components/belebele/` | prêt (1.1.0) | 100 questions de lecture publiques corrigées par des humains (Belebele, CC BY-SA 4.0), chacune en français et en anglais, une par passage. `quiztonic bench belebele` les fait vérifier telles quelles puis avec une clé fausse glissée exprès : faux rejets du vérifieur sur des clés justes, et détection des clés fausses, sans temps humain. Les questions inversées (« Laquelle n'est pas… ») sont comptées à part. |
+| `components/verifier/` | référence en 1.2.0 | Le [guide d'annotation](components/verifier/GUIDE.md) et le partage des documents ([`selection.yaml`](components/verifier/selection.yaml)) sont figés en 1.0.0, avant le run de référence. En 1.1.0 : les 220 questions candidates tirées de ce run (`items-human.jsonl`, `items-llm.jsonl`, 110 chacun) et une première passe de Claude à l'aveugle (`labels-claude.json`). En 1.2.0 : la **référence d'annotation, faite par des modèles, sans contrôle humain** ([guide](components/verifier/GUIDE.md), §10). Claude avec un raisonnement poussé (`labels-claude-high.json`) et Mistral Large (`labels-mistral-large.json`) étiquettent chaque option avec une justification ; un arbitrage (`labels-arbitration.json`) tranche les questions où leurs verdicts divergent ; `labels-final.json` donne pour chaque question les étiquettes retenues, leur source et leur confiance. Le score de Claude sur Belebele mesure sa fiabilité. C'est la référence du vérifieur (N-2) et la calibration du juge. |
+| `components/belebele/` | prêt (1.1.0) | 100 questions de lecture publiques corrigées par des humains (Belebele, CC BY-SA 4.0), chacune en français et en anglais, une par passage. `quiztonic bench belebele` les fait vérifier telles quelles puis avec une clé fausse glissée exprès : faux rejets du vérifieur sur des clés justes, et détection des clés fausses, sans temps humain. `quiztonic bench belebele-labels` y mesure la fiabilité d'un annotateur. Les questions inversées (« Laquelle n'est pas… ») sont comptées à part. |
 | `components/ocr/` | phase P1 | 19 pages imprimées anciennes (9 FR, 10 EN ; scans du domaine public sur Wikimedia Commons) et leur transcription relue sur Wikisource, vérité terrain du taux d'erreur de caractères (CER, F-35). Les images sont téléchargées dans `downloads/ocr/`. |
 
 ## 8. Fichiers et intégrité
@@ -164,7 +164,7 @@ Le numéro suit le versionnage sémantique, comme TensorFlow Datasets et Croissa
 | Changement | Version | Exemple |
 |---|---|---|
 | Ce que mesure un run change : document ajouté, retiré ou corrigé, options, niveaux, seuils | **majeure**, nouveau dossier `bench-v2/` | Remplacer un PDF défectueux |
-| Ajout qui ne change pas les runs existants | **mineure** (1.1.0) | Étiquettes du vérifieur, nouvelle variante de format |
+| Ajout qui ne change pas les runs existants | **mineure** (1.1.0, 1.2.0) | Étiquettes du vérifieur, nouvelle variante de format |
 | Documentation seule | **corrective** (1.0.1) | Corriger une attribution dans `LICENSE.md` |
 
 - **On ne corrige jamais en place.** Une erreur trouvée dans un document se note dans `ERRATA.md` (version corrective) et se corrige dans la version majeure suivante. MMLU contient 6,5 % d'erreurs et SWE-bench Verified a dû être abandonné : corriger en silence aurait rendu tous les anciens résultats incomparables.
@@ -179,7 +179,7 @@ Le numéro suit le versionnage sémantique, comme TensorFlow Datasets et Croissa
 - **Diaporamas** : 3 sur 33. `zenodo-en-model-cards` a une diapositive image sans texte (page 17), `hal-fr-graphes-connaissances` deux pages sautées.
 - **L'anglais est minoritaire** (25 % des questions) : le public visé est francophone. Les résultats anglais ont de larges intervalles.
 - **Pas de notes manuscrites, d'audio ni de vidéo** : hors périmètre v1.
-- **Annotation du vérifieur en deux lots.** L'humain n'annote que des documents lisibles dans des domaines qu'il connaît, et depuis 1.1.0 seulement 40 questions, choisies surtout parmi les cas difficiles : ses étiquettes ne donnent pas un taux de défauts représentatif, elles servent d'étalon. Les modèles annotent tout. La fiabilité des annotateurs modèles est mesurée sur ces 40 questions seulement, et Claude juge des questions écrites par un autre modèle Claude (biais de famille). Les mesures du vérifieur se donnent par lot et par annotateur ([guide](components/verifier/GUIDE.md), §8 et §9).
+- **Référence du vérifieur faite par des modèles.** Depuis 1.2.0, aucune étiquette n'est vérifiée par une personne. Claude, l'annotateur principal, juge des questions écrites par un autre modèle Claude (biais de famille) ; Mistral Large sert de second avis, mais une erreur partagée par les deux passerait. Son score sur Belebele porte sur des passages courts. Les mesures du vérifieur se donnent par lot et avec la confiance des étiquettes ([guide](components/verifier/GUIDE.md), §10). Une dizaine de questions vérifiées par une personne consolideraient la référence (facultatif).
 - **Le jeu de test n'a que 17 documents.** Les intervalles se calculent par document (§4 de la stratégie) : avec 17 unités, ils restent larges.
 - **Contacts presse.** La dernière page de `ec-fr-etat-union-2026` donne les noms et numéros professionnels des porte-parole. Une question qui les cite est un défaut, comme une question sur une page de garde.
 

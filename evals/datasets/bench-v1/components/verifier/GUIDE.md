@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | Figé avec le benchmark 1.0.0 ; plan d'annotation revu en 1.1.0 (§9) |
+| **Version** | Figé avec le benchmark 1.0.0 ; plan revu en 1.1.0 (§9), puis en 1.2.0 (§10) : la référence est faite par des modèles |
 | **But** | Une référence humaine permanente pour mesurer le vérifieur (N-2) et calibrer le juge (N-3) |
-| **Volume** | Depuis 1.1.0 (§9) : Baptiste, 40 questions de documents lisibles dans des domaines qu'il connaît, environ 45 minutes ; Claude et un modèle d'une autre famille, les 220 questions. Plan de 1.0.0 : Baptiste 110 questions (2 h 15), Claude les mêmes plus 110 |
+| **Volume** | Depuis 1.2.0 (§10) : Claude avec un raisonnement poussé et Mistral Large, les 220 questions, puis un arbitrage des désaccords ; pas d'annotation humaine requise. Plans précédents : §9 (1.1.0) et §5 (1.0.0) |
 | **Outil** | Une page HTML locale, sans dépendance ni connexion |
 
 ## 1. Pourquoi annoter
@@ -125,3 +125,28 @@ Biais à rappeler dans tout rapport tiré de ces étiquettes :
 - **Famille Anthropic.** Claude annote des questions écrites par un modèle Claude (§8). Le modèle d'une autre famille sert de contrepoint ; un désaccord qui penche toujours du même côté se signale.
 - **Annotation par document.** Le modèle d'une autre famille voit toutes les questions d'un document à la fois : une question peut orienter la lecture d'une autre.
 - **Questions inversées** (« Laquelle n'est pas… »). Le §4 fait étiqueter la vérité de l'option elle-même : la bonne réponse d'une telle question est alors « fausse », et la règle du §7 la compte comme un défaut. Le vérifieur n'a pas non plus de règle pour elles (mesure Belebele, `evals/results/bench-v1/components/`). Le cas est à trancher avant de compter ces questions.
+
+## 10. Depuis la version 1.2.0 : une référence faite par des modèles
+
+Décision du 2026-12-03 : Baptiste ne fera pas d'annotation à la main, même 40 questions. Un modèle de raisonnement poussé sert de référence, pour voir ce que ratent les petits modèles du produit. Le plan du §9 est remplacé :
+
+1. **Claude, le modèle le plus capable disponible, avec un raisonnement poussé**, annote les 220 questions à l'aveugle, avec ce guide : une justification par question (les lignes du document qui tranchent), puis une étiquette par option et le soutien des citations. Une instance par lot de documents, qui ne voit que la question, les options, les citations et le document. Fichier `labels-claude-high.json`.
+2. **Mistral Large** (autre famille que le générateur, Anthropic, et le vérifieur, OpenAI) fait de même, un appel par document (`quiztonic bench annotate-llm`). Fichier `labels-mistral-large.json`.
+3. **Arbitrage.** Quand les deux annotateurs ne donnent pas le même verdict de défaut (§7), une passe de Claude au raisonnement maximal relit le document et les deux justifications, présentées comme A et B dans un ordre tiré au hasard, et tranche.
+4. **La référence** (`labels-final.json`) suit une règle fixée avant de lire les étiquettes (`evals.bench.annotate.reference_labels`) :
+   - mêmes étiquettes sur toutes les options : celles de Claude, **confiance haute** ;
+   - même verdict, une option diffère : celles de Claude, **confiance moyenne** ;
+   - verdicts différents : celles de l'arbitrage, **confiance basse** ;
+   - pas d'étiquette de Mistral : celles de Claude, confiance moyenne.
+   Chaque étiquette garde sa source, sa confiance et sa justification.
+5. **Fiabilité.** Claude annote à l'aveugle, avec ce guide, les 200 questions Belebele dont la réponse a été vérifiée par des personnes (`quiztonic bench belebele-labels`). Son score est publié avec chaque rapport tiré de la référence.
+
+**Résultat en 1.2.0** : 204 questions en confiance haute, 2 moyenne, 14 basse ; 12 défauts sur 220. L'arbitrage a penché du côté de Claude 14 fois sur 14 : c'est lui-même un Claude, à garder en tête (détail dans `evals/results/bench-v1/REFERENCE.md`, §3.6 et §3.7).
+
+À rappeler dans tout rapport tiré de cette référence :
+
+- **C'est une référence de modèles (Claude, arbitrée), pas une vérité humaine.** Aucune étiquette n'a été vérifiée par une personne en 1.2.0.
+- **Biais de famille.** Claude annote des questions écrites par un modèle Claude (Haiku). Mistral sert de contrepoids ; une erreur partagée par les deux passerait.
+- **Belebele mesure des passages courts**, écrits par des personnes : le score de Claude y est un plafond, pas une garantie sur un document de 80 pages.
+- **Questions inversées** : même problème qu'au §9.
+- **Pour consolider plus tard (facultatif)** : une dizaine de questions vérifiées par une personne, prises parmi celles de confiance basse. La page d'annotation reste disponible (`--annotator baptiste`), sans être requise.

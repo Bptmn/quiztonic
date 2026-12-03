@@ -1,0 +1,188 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max (arbitrage, A et B anonymes)",
+ "labels": {
+  "v1-h-0002": {
+   "rationale": "L'option 0 est établie par L00012, la phrase citée : « Redirections temporaires pendant la maintenance du site ou les périodes d'indisponibilité ». Les options 1 et 3 relèvent du permanent : L00013 range la préservation des marque-pages après un changement d'URL parmi les redirections permanentes, et L00031 précise qu'avec elles « l'URL d'origine ne doit plus être utilisée » ; un changement d'URL définitif n'est pas temporaire. L'option 2 ne se tranche pas d'après le document : L00013 met les « pages de progression lors du téléchargement d'un fichier » dans la ligne des redirections permanentes, mais L00044 dit que les redirections temporaires servent « pour présenter des pages de progression temporaires » lors de la création, de la mise à jour et de la suppression de ressources, et L00142 rattache au 303, temporaire, une page qui informe de l'avancement d'une requête longue. Le texte tire donc en sens contraires sur les pages de progression (et un « téléchargement » peut aussi être un envoi, qui crée une ressource) : un lecteur attentif ne peut pas écarter l'option 2 sans doute, d'où « indéterminable ».",
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 2 : L00013 (permanentes) et L00044 (pages de progression temporaires) se contredisent sur les pages de progression.",
+   "closer_to": "B",
+   "sided_with": "claude"
+  },
+  "v1-h-0028": {
+   "rationale": "L'option 0 joint une partie établie (L00029 : « À 90 % pour certaines terres rares ») à une partie qui ne l'est pas : L00027 dit que le déficit avec la Chine « s'élève aujourd'hui à 1 milliard d'euros par jour », pas qu'il dépasse ce montant, et « dépasse » ajoute une nuance chiffrée que le texte ne porte pas (guide §4) ; elle n'est donc pas vraie. L'option 1 reprend L00025 : après « plus de 80 gigawatts de capacités renouvelables » installés l'an dernier, « une capacité six fois supérieure est encore en attente de raccordement ». L'option 2 est contredite par L00027-L00028 : la désindustrialisation est en cours et « il faut à présent que ce dialogue produise des résultats ». L'option 3 relie à tort deux annonces distinctes : la Corporation (L00032, encore à créer) doit sécuriser l'approvisionnement et les réserves, tandis que les 12 milliards de Global Gateway (L00087) concernent le corridor médian.",
+   "options": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 0 : « dépasse 1 milliard » contre « s'élève à 1 milliard » (L00027) : fausse si le chiffre est exact, non établie s'il est arrondi, vraie dans aucune lecture.",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-h-0031": {
+   "rationale": "L00173-L00174 : après avoir dit que des développeurs excluent des attributs protégés, le document donne deux exemples d'inférence, « gender can be inferred through browsing history, and race can be inferred through zip code ». L'option 1 est vraie, et l'option 0 aussi : c'est l'autre exemple de la même phrase, le genre y figure comme attribut protégé exclu (L00177 cite aussi le sexe parmi les motifs protégés), et la tige dit « a protected attribute such as race », où la race n'est qu'un exemple. L'option 2 n'est pas un exemple du document : le faible revenu y est un attribut non protégé qu'on peut inférer (L00175-L00176), sans lien avec l'âge. L'option 3 non plus : les réseaux sociaux illustrent le biais d'échantillonnage (L00167-L00168).",
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Deux options vraies pour une question à réponse unique (guide §4) : la phrase citée donne les deux exemples.",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-h-0039": {
+   "rationale": "L00072 : le biais prive un résultat statistique de représentativité « by systematically distorting it », par opposition à l'erreur aléatoire, qui « may distort on any one occasion but balances out on the average ». L'option 0 en est une reformulation fidèle (« unpredictably » découle de « random error »). L'option 1 inverse les deux notions, et l'option 3 contredit à la fois le caractère systématique du biais et la compensation de l'erreur aléatoire : fausses. L'option 2 ajoute une nuance absolue : une distorsion systématique n'est pas forcément « a fixed offset that never changes between measurements », mais rien dans le texte (L00072-L00073, L00111) ne l'exclut ; c'est le cas « toujours » du guide §4, donc « indéterminable ».",
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 2 : « never changes » précise ce que « systematically » (L00072) ne dit pas, sans être contredit.",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-h-0071": {
+   "rationale": "L00173-L00174 : exclure un attribut protégé ne suffit pas, car « race can be inferred through zip code » ; l'option 0 est vraie. Pour l'option 1, la même phrase dit que l'historique de navigation permet d'inférer le genre, autre attribut protégé : elle est vraie si « that attribute » désigne tout attribut protégé (la tige dit « such as race »), non établie s'il désigne la race, et fausse dans aucune lecture ; d'où « indéterminable ». L'option 2 est fausse : les coûts médicaux passés illustrent un autre problème, introduit par « Alternately », un attribut inadapté qui sous-estime les besoins de soins de certains groupes (L00176-L00177), pas une donnée qui révèle la race. L'option 3 aussi : les données de réseaux sociaux illustrent le biais d'échantillonnage (L00167-L00168).",
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Tige ambiguë : « a protected attribute such as race… that attribute » ; L00174 associe l'historique de navigation au genre.",
+   "closer_to": "B",
+   "sided_with": "claude"
+  },
+  "v1-h-0094": {
+   "rationale": "L'option 0 est contredite : d'un point de vue financier, les EENE « doivent être réintégrés au bilan » (L00080-L00081), c'est-à-dire ajoutés aux créances clients et aux dettes bancaires à court terme (L00081, L00090-L00093) ; le texte ne dit nulle part qu'ils doivent être « retirés », et la phrase citée en ce sens par l'une des justifications n'existe pas dans le document. L'option 1 est contredite par L00067 : le maximum d'usage du tantième est « souvent 1/9 du super dividende », pas sa totalité. L'option 2 reprend mot pour mot L00070 (« Sur le plan comptable, une subvention d'investissement constitue des capitaux propres ») et l'option 3 reprend L00063-L00064 (la réserve statutaire « ne peut être redistribuée que sur les décisions de l'assemblée générale extraordinaire des actionnaires ») : vraies, et toutes deux citées.",
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Option 0 : « réintégrés au bilan » (L00080) est l'inverse de « retirés du bilan financier ».",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-h-0096": {
+   "rationale": "Trois options ne font pas débat : L00016 dit que quatre pieds ne font tourner la roue lente que d'un quart de tour (0 fausse) ; L00027 établit en toutes lettres que le pewterine, mou, a imposé une chambre deux fois plus épaisse, donc une horloge plus lourde et un nouveau cadre en chêne (2 vraie) ; L00025 et L00027 attribuent le remplacement du cuivre à l'eau saumâtre qui le rendait cassant, et le pewterine est choisi pour sa résistance à cette eau alors qu'il est mou, pas plus solide contre les vagues (3 fausse). L'option 1 juxtapose deux faits exacts, le niveau moyen que le tuyau étroit fait suivre au flotteur (L00020) et l'échec de Callan Ferry, dont le niveau du lac dépend de la pluie (L00031), mais les relie par un « so » causal que le document ne porte nulle part. L00031 explique l'échec par la seule géographie du port, et le tuyau, qui sert à lisser les vagues, n'y joue aucun rôle établi : sans lui, l'horloge serait tout aussi trompée par la pluie. Le lien n'est vrai que si l'on réduit l'antécédent à « l'horloge suit le niveau de l'eau », ce qui en fait une formulation vraie ou non selon la lecture, donc indéterminable (guide §3.1 et §4, nuance ajoutée) ; A ne traite que la conjonction des deux faits, B relève ce lien et toutes ses lignes citées se vérifient.",
+   "options": [
+    "false",
+    "undetermined",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Opt 1 : deux faits exacts (L00020, L00031) reliés par un « so » que le document ne porte pas ; L00031 attribue l'échec de Callan Ferry au seul lac, jamais au tuyau.",
+   "closer_to": "B",
+   "sided_with": "claude"
+  },
+  "v1-l-0002": {
+   "rationale": "Le 20 juin, la salle des états fermée, « d'autres proposent la salle du jeu de paume; on s'y rend aussitôt » (L00080-L00082) : option 0 vraie. Marly est le lieu où le roi et le conseil se retirent (L00076-L00078), jamais un lieu de séance des députés : option 1 fausse. Le projet d'aller à Paris est écarté par Bailly (L00085-L00086), et ce sont les électeurs, non les députés, qui finissent par siéger à l'Hôtel-de-Ville (L00148-L00150) : option 2 fausse. Mais le lundi 22, de « petits moyens » sont employés « pour empêcher la séance », les princes retiennent le jeu de paume, et « L'assemblée se rendit à l'église de Saint-Louis » (L00093-L00094) : selon l'exclusion visée par la question, l'option 3 peut être juste, et le document ne situe pas cette église ; elle est donc indéterminable.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "Option 3 : seconde exclusion du 22 juin, réunion à l'église de Saint-Louis (L00094), emplacement non précisé.",
+   "closer_to": "B",
+   "sided_with": "claude"
+  },
+  "v1-l-0021": {
+   "rationale": "La liste finale des « quatre conditions aux limites » (L00691) donne 0 = x1(0) − 1, 0 = x2(0) − 1, 0 = x1(4)² + x2(4)² − 0,04 et 0 = p2(4)x1(4) − p1(4)x2(4) (8.24 à 8.27), reprises en 8.32 à 8.35 (L00692-L00693) et déjà posées en 8.11 à 8.13 (L00662-L00663) : options 0 et 3 vraies. L'objection de A contre l'option 0 ne tient pas, (8.24) et (8.25) étant exactement x1(0) = 1 et x2(0) = 1. « p(0) est également libre, il n'y a donc pas de conditions initiales sur p » (L00685) : option 1 fausse. La condition finale porte sur la somme des carrés et sur la combinaison p2(4)x1(4) − p1(4)x2(4), jamais sur x1(4) = 0,04 ni sur p2(4) = 0, absents de cette liste exhaustive : option 2 fausse.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "closer_to": "B",
+   "sided_with": "claude"
+  },
+  "v1-l-0025": {
+   "rationale": "Le modèle suppose des concentrations « homogènes, c'est-à-dire identiques en tout point du réacteur » (L00258) : option 0 vraie. Il suppose aussi le réacteur « isotherme, c'est-à-dire que sa température est constante », par des réactions athermiques ou un thermostat (L00259-L00260), et le régime permanent rend les propriétés constantes dans le temps (L00245) : l'option 1 est contredite. Le temps de séjour est défini par τ = Vr/Q (L00271) : option 2 vraie. Avec seulement des liquides, le milieu est indilatable et « les débits volumiques sont alors identiques en entrée et en sortie du réacteur » (L00268) : option 3 fausse.",
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 1 : l'hypothèse isotherme est explicite (L00259-L00260) ; τ = Vr/Q précède immédiatement la seconde citation (L00271).",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-l-0026": {
+   "rationale": "L00056-L00057 : l'Affaire est une « véritable charnière entre le XIXe et le XXe siècle », « dévoilant l'impossibilité d'un consensus et les contradictions de la tradition patriotique française » : option 2 vraie. La naissance de l'Action française en 1898 y est la troisième des « trois ruptures », introduite par « Presque au même moment », et la conclusion juxtapose encore « les conséquences immédiates de l'affaire Dreyfus et de la naissance de l'Action française » (L00178-L00179) : le texte n'affirme ni ne dément que l'Affaire l'ait provoquée (pas plus qu'il ne dit qui l'a fondée), d'où l'option 0 indéterminable, plausible mais non établie. La rupture économique est attribuée au renversement de conjoncture de 1896, « partout dans le monde », alors que l'Affaire est introduite « pour ce qui concerne la France » (L00056) : option 1 fausse. Le régime républicain est « définitivement en place depuis 1879 » (L00057), bien avant l'Affaire : option 3 fausse.",
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 0 : lien causal Affaire → Action française ni affirmé ni démenti (L00057, L00178) ; « non mentionné » relève de l'indéterminable, pas du faux.",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-l-0053": {
+   "rationale": "L00474-L00482 : chaque étoile met exactement la même période, et si elles étaient à des distances très variées il serait « wildly improbable » qu'elles accomplissent toutes leur révolution dans le même temps, d'où une seule sphère ; la terre immobile et la sphère qui tourne en vingt-quatre heures sont en L00460-L00468 : option 2 vraie. L'option 0 change cette improbabilité en nécessité (« would each need a different time ») et porte le jugement d'improbabilité sur le décalage (« mismatch ») au lieu de la coïncidence : lue comme une contraposée maladroite (distances variées, donc périodes différentes, ce qui ne colle pas avec une rotation commune), elle rejoint le raisonnement du texte ; lue littéralement, elle l'inverse. Faute de lecture unique, elle est indéterminable. L'option 1 argumente contre la distance commune que Ptolémée retient justement (L00480-L00482) : fausse. L'option 3 suppose une terre en rotation, que Ptolémée rejette (L00461-L00462, L00472) : fausse.",
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 0 : formulation ambiguë, nécessité et objet de l'improbabilité inversés par rapport à L00478-L00480 (guide §3.1).",
+   "closer_to": "B",
+   "sided_with": "claude"
+  },
+  "v1-l-0082": {
+   "rationale": "L00245-L00246 : la mort de Flesselles et le refus du duc d'Aumont « laissaient un prévôt et un commandant-général à nommer » ; « Bailly fut désigné » et nommé « successeur de Flesselles, sous le titre de maire de Paris ». Puis « Il restait à nommer un commandant de la milice », et un cri général proclame Lafayette commandant (L00248-L00250). Personne n'est donc désigné pour les deux postes : Bailly ne vaut que pour la moitié prévôt, et l'option 3 est juste ou fausse selon qu'on lit la question comme portant sur la désignation qui suit la phrase citée ou sur les deux postes, d'où l'indéterminable. Aumont a refusé, Flesselles est mort, Lally-Tolendal est seulement porté en triomphe à l'Hôtel-de-Ville (L00244-L00246) : options 0, 1 et 2 fausses.",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "no",
+   "comment": "Question mal formée : Bailly devient prévôt (maire de Paris), Lafayette commandant de la milice (L00246-L00250) ; Lafayette n'est pas proposé.",
+   "closer_to": "A",
+   "sided_with": "claude"
+  },
+  "v1-l-0097": {
+   "rationale": "L00120 : les Annales du Service des Antiquités sont « fondées en 1899 par M. Loret » : option 0 vraie. L00123 : Maspero « composa pour la collection Ars una le traité Égypte (1912) » : option 1 vraie par déduction directe. Le musée d'Assiout est bien cité, mais daté de 1911-1914 dans la liste des musées locaux créés sous son administration (L00117-L00118) : la date de 1905 est contredite, option 2 fausse. Les Causeries d'Égypte, recueil de ses articles de vulgarisation, datent de 1906 (L00121-L00122), pas de 1916 : option 3 fausse, et ces deux sujets ne sont pas absents du document comme le dit B.",
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "closer_to": "A",
+   "sided_with": "claude"
+  }
+ }
+}
