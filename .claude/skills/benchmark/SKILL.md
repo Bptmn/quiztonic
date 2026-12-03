@@ -32,9 +32,9 @@ If `bench-check` (or `test_recorded_ingestion_matches_today_for_committed_files`
 | Tier | When | Cost (no judge) |
 |---|---|---|
 | `smoke` (3 docs, 28 q.) | A change to generation, verification or prompts: catches breakage only (> 15 pts) | ~0.10 $ |
-| `dev` (16 docs, 182 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.64 $ per run |
-| `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.64 $ |
-| `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.27 $ |
+| `dev` (16 docs, 182 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.51 $ per run (measured 2026-12-03) |
+| `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.53 $ |
+| `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.04 $ (measured) |
 
 The judge adds ~0.018 $ per question and is not calibrated until the verifier labels exist (version 1.1.0): leave it off unless asked.
 
@@ -51,6 +51,8 @@ uv run quiztonic bench reference <run-stem>     # mark a reference in the histor
 - The paid targets load `.env` when present. In a worktree without `.env`, prefix the CLI with `uv run --env-file <main checkout>/.env` (never read the file).
 - `compare` pairs documents, gives a t interval and a cluster bootstrap, and applies the gates of `manifest.yaml`. Verdicts: `régression` (blocking unless the rule says otherwise, exit 1), `à confirmer` (noise: add runs, at most 3 per side, decided before looking), `amélioration`, `stable`. Exit 2 means the runs are not comparable (other core or tier).
 - A comparison is valid only between runs with the same core and tier, and the same configuration except the variable under study. After any model, provider or prompt change that is not the variable, make a new reference.
+- Current reference and measured noise: `evals/results/bench-v1/REFERENCE.md` (config `4627ea8a`, 2026-12-03). Between two identical `dev` runs the paired 95 % interval is about ±4 pts on delivery, ±6 pts on coverage and ±10 pts on first-pass rejection; latency drifts by ~20 s with provider load. Missing questions come from the 120 s document deadline, on different documents each run. Option positions are not a product metric in the benchmark: the fixed plan seed gives every document the same per-slot shuffle.
+- Component commands on the reference run write to `evals/results/bench-v1/components/` (`--out`).
 - Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
 
 ## Verifier annotation (version 1.1.0)

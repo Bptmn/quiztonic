@@ -1,0 +1,157 @@
+# Référence du benchmark v1 (2026-12-03)
+
+Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 questions demandées), avec la configuration par défaut `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. Le juge n'a pas tourné : il n'est pas encore calibré.
+
+## En bref
+
+- **Ce que ça change pour le produit** : QuizTonic a désormais une base fixe. Un changement de prompt, de modèle ou de réglage se mesure contre ces chiffres, sur les mêmes documents. Et on sait quelle taille d'écart n'est que du hasard.
+- **Le résultat** :
+  - 359 questions livrées sur 364 demandées (99 %), chacune avec une citation retrouvée dans le document ;
+  - une question sur trois est refaite après un premier refus du vérifieur ;
+  - environ 0,003 $ par question, soit 1 $ pour tout le benchmark.
+- **Aucune différence visible** entre les documents qui ont servi au réglage et ceux jamais vus (99 % et 98 % livrés), ni entre le français et l'anglais.
+- **Les questions manquantes viennent toutes du délai de 2 minutes par document.** Il est atteint au hasard sur 2 à 4 documents par run, d'un run à l'autre pas les mêmes. Le pire temps courant (p95) est d'environ 115 s par document, au-dessus de la cible de 90 s du PRD. Mais les documents du benchmark demandent jusqu'à 20 questions, contre 10 pour le quiz de référence de la cible.
+- **Le bruit d'un run à l'autre**, mesuré sur trois runs identiques du jeu `dev` :
+  - la livraison varie de 96 à 99 % ;
+  - le rejet au premier essai de 31 à 37 %.
+  
+  Un écart plus petit que ça, sur un seul run, ne prouve rien.
+- **Composants** : le vérifieur attrape toutes les erreurs de clé plantées (38 sur 38) et tous les distracteurs vrais (76 sur 76), mais presque aucun passage cité remplacé par son voisin (9 sur 38). Sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5 (38 % sur les cours aux faits inventés) : les questions testent souvent le bon sens plus que la lecture.
+- **Dépense** : 2,27 $, dans l'option A approuvée (environ 2,2 $, plafond 2,5 $).
+- **Ce qui reste à décider** : le critère du vérifieur et du juge (stratégie, §6) ; le calibrage du juge sur les étiquettes humaines, environ 2 $, après l'annotation.
+
+## 1. Les runs
+
+| Run | Niveau | Livrées | Rejet au 1er essai | Couverture | $/question | p95 | Dépense |
+|---|---|---|---|---|---|---|---|
+| `2026-12-03_full_4627ea8a_nojudge` (référence) | `full` (33 documents) | 359/364 (98,6 %) | 30,2 % | 91,7 % | 0,0029 | 114 s | 1,043 $ |
+| `2026-12-03_dev_4627ea8a_nojudge_r1` | `dev` (16 documents) | 180/182 (98,9 %) | 33,8 % | 88,6 % | 0,0028 | 111 s | 0,512 $ |
+| `2026-12-03_dev_4627ea8a_nojudge_r2` | `dev` | 174/182 (95,6 %) | 34,7 % | 88,5 % | 0,0029 | 115 s | 0,505 $ |
+
+Le rejet au premier essai de ce tableau est la moyenne par document ; compté sur l'ensemble des questions, il vaut 32,7 %, 34,6 % et 36,8 % (c'est ce compte qu'utilisent les sections 2 et 3.3).
+
+Le run de référence lit le jeu `test` une fois (raison : « Référence v1 : configuration par défaut (4627ea8a), avant annotation ») : il en reste 2 pour la version 1.0.0. Détail par document et par motif de rejet : les rapports dans `runs/`.
+
+Taux par strate du run de référence (intervalles de Wilson, optimistes car ils ignorent la corrélation entre questions d'un même document) :
+
+| Strate | Documents | Livrées | Rejet au 1er essai | Couverture |
+|---|---|---|---|---|
+| `dev` | 16 | 180/182 (99 %, 96-100 %) | 31 % | 93 % |
+| `test` | 17 | 179/182 (98 %, 95-99 %) | 34 % | 91 % |
+| français | 25 | 270/272 (99 %, 97-100 %) | 33 % | 93 % |
+| anglais | 8 | 89/92 (97 %, 91-99 %) | 33 % | 88 % |
+| C0 (connu des modèles) à C3 (postérieur) | 7 / 8 / 11 / 7 | 98 / 99 / 100 / 97 % | 20 / 35 / 31 / 41 % | 87 / 91 / 95 / 93 % |
+
+Le rejet au premier essai monte avec la difficulté : 24 % en facile, 32 % en moyen, 48 % en difficile. En difficile, plus de la moitié des refus (50 sur 85) portent sur la difficulté elle-même (`difficulty_matches`).
+
+## 2. Le bruit d'un run à l'autre
+
+Le jeu `dev` a tourné trois fois avec la même configuration et les mêmes plans (graine 12) : dans le run de référence, puis seul deux fois.
+
+| Observation du jeu `dev` | Livrées | Rejet au 1er essai (toutes questions) | Couverture moyenne | Documents incomplets (délai) |
+|---|---|---|---|---|
+| run de référence | 180/182 | 31,3 % | 92,8 % | 2 |
+| `dev_r1` | 180/182 | 34,6 % | 88,6 % | 2 |
+| `dev_r2` | 174/182 | 36,8 % | 88,5 % | 4 |
+
+Comparaison appariée par document de `dev_r1` et `dev_r2` (`quiztonic bench compare`, 16 documents) :
+
+| Métrique | Écart | IC 95 % (t) | Seuil du manifeste | Verdict |
+|---|---|---|---|---|
+| Livraison | -2,0 pt | -6,1 à +2,1 pt | 3 pt | stable |
+| Couverture | -0,1 pt | -6,1 à +5,9 pt | 5 pt | stable |
+| Rejet au 1er essai | +1,0 pt | -9,1 à +11,1 pt | 5 pt | stable |
+| Coût par question | 0,0000 $ | ±0,0004 $ | 0,0003 $ | stable |
+| Latence | +17,9 s | -3,5 à +39,4 s | 13,6 s | à confirmer |
+
+Lecture :
+- **Deux runs identiques ne passent pas toujours les mêmes seuils.** `dev_r2` livre 95,6 %, juste au-dessus du seuil dur de 95 %. Il compte 17 appels refusés pour délai dépassé, contre 2 dans `dev_r1` : c'est la lenteur du fournisseur, pas le contenu.
+- **Le rejet au premier essai est la métrique la plus bruitée** : un intervalle de ±10 points sur 16 documents. Pour conclure sur un écart de 5 points, il faut trois runs par côté (stratégie, §4).
+- **La latence varie d'un run à l'autre** : le seuil de 13,6 s est franchi entre deux runs identiques.
+
+## 3. Composants
+
+Rejeux sur les questions du run de référence, sans nouvelle génération. Rapports : `components/`.
+
+### 3.1 Les questions se devinent-elles sans le document ?
+
+`openai/gpt-oss-120b` répond à chacune des 359 questions livrées sans le document, avec seulement l'énoncé et les options mélangées (`quiztonic answer-check`, 0,065 $).
+
+| Documents | Questions | Bonnes réponses sans le document |
+|---|---|---|
+| Réels (30 documents) | 330 | 80 % |
+| Aux faits inventés (3 cours `fiction`) | 29 | 38 % |
+| Jeu `dev` / jeu `test` | 180 / 179 | 77 % / 77 % |
+| C0 (connus des modèles) / C1 / C2 / C3 (postérieurs) | 65 / 79 / 108 / 107 | 66 % / 75 % / 85 % / 77 % |
+| Réponse unique / réponses multiples | 253 / 106 | 83 % / 61 % |
+
+Le hasard donne 25 % pour une réponse unique à 4 options, et moins pour les réponses multiples.
+
+Lecture :
+- **Quatre questions sur cinq se résolvent sans lire le document.** Ce n'est pas que de la mémoire : les documents postérieurs aux modèles (C3) se devinent presque autant (77 %) que les autres. Le bon sens et la vraisemblance des options suffisent souvent.
+- **Les faits inventés donnent le plancher** : 38 %, au-dessus du hasard. Même là, une partie des questions se devine aux indices de formulation.
+- **Une piste, pas une conclusion** : le vérifieur exige que le document prouve chaque distracteur faux. Il pousse donc vers des distracteurs faciles à écarter. Le juge, une fois calibré, et l'annotation diront si c'est un défaut de qualité ou le prix de la fiabilité.
+- **La bonne réponse la plus longue n'aide pas** : 78 % de réussite quand elle l'est, 88 % quand elle ne l'est pas.
+- **Les questions difficiles à plusieurs passages** se résolvent avec un seul passage dans 60 cas sur 69, comme sur `mini`.
+
+### 3.2 Les preuves que reçoit le vérifieur
+
+Pour chaque option, le vérifieur reçoit les 3 passages les plus proches de « énoncé + option », en plus des passages cités (`quiztonic retrieval-check`, 0,013 $).
+
+| Méthode | k | Passages cités retrouvés | Questions dont toutes les citations sont retrouvées |
+|---|---|---|---|
+| dense (production) | 3 | 87 % | 83 % |
+| dense | 8 | 97 % | 94 % |
+| hybride | 3 | 93 % | 89 % |
+
+Même constat que sur les suites longues le 2026-12-02 (`evals/results/RETRIEVAL.md`) : la recherche seule rate une citation sur huit, mais le vérifieur reçoit toujours les passages cités à part. Les citations des candidates rejetées sur la clé sont à peine moins bien retrouvées que celles des questions livrées (85 % contre 87 %) : les preuves manquées n'expliquent pas l'essentiel des rejets.
+
+### 3.3 La règle des options indéterminables
+
+65 candidates ont été rejetées uniquement parce qu'une option était indéterminable d'après les preuves. Un solveur à l'aveugle d'une autre famille (`deepseek/deepseek-v4-flash-0731`, `quiztonic blind-solve`, 0,035 $) les relit sans le verdict du vérifieur : pour 60 sur 64 jugées (94 %), il ne trouve aucune option défendable hors de la clé. Avec la règle (b) de `evals/results/UNDETERMINED.md`, ces 60 questions seraient livrées. C'est cohérent avec la mesure faite sur les suites `mini` et `long` (même rapport).
+
+Sur les mêmes verdicts, recalcul hors ligne des règles (`quiztonic key-rules`, gratuit) :
+
+| Règle | Rejet au 1er essai | Livrées | Coût par question livrée |
+|---|---|---|---|
+| actuelle (stricte) | 32,7 % | 359 | 0,00291 $ |
+| (a) indéterminable accepté | 20,9 % | 363 | 0,00248 $ |
+| (b) (a) + solveur à l'aveugle | 21,7 % | 363 | 0,00256 $ |
+
+Sur le benchmark, la règle (b) ferait donc baisser le rejet au premier essai de 11 points et le coût par question de 12 %, comme sur les suites `mini`, `fiction` et `long`. La décision appartient au rapport `UNDETERMINED.md` ; le benchmark la confirme sur des documents plus variés.
+
+### 3.4 Le vérifieur attrape-t-il les défauts graves ?
+
+On plante des défauts connus dans 160 questions livrées, puis on les fait revérifier par le vérifieur de production (`quiztonic replay-verifier --plant`, 0,096 $, 8 appels en erreur de délai).
+
+| Défaut planté | Questions jugées | Rejetées |
+|---|---|---|
+| La clé désigne un distracteur | 38 | 38 (100 %) |
+| Une seconde option vraie, citée | 39 | 39 (100 %) |
+| Une seconde option vraie, non citée | 37 | 37 (100 %) |
+| Le passage cité remplacé par son voisin | 38 | 9 (24 %) |
+
+Lecture :
+- **Les erreurs de clé et les distracteurs vrais sont tous attrapés**, sur des documents de droit, de médecine ou de mathématiques comme sur `mini`.
+- **Un passage cité remplacé par son voisin passe presque toujours**, comme le 2026-12-02 (`evals/results/BENCHMARK.md`). C'est une borne basse : le voisin chevauche le passage d'origine et dit souvent la même chose. En production, un extrait absent de son passage est rejeté avant le vérifieur (`citation_not_found`, 24 cas dans le run de référence). Le cas restant, un extrait présent mais insuffisant, n'est mesuré par rien ; l'annotation humaine le couvrira (« les passages cités justifient-ils la clé ? »).
+
+## 4. Autres constats
+
+- **Page de garde de HAL** : aucune des 126 questions livrées sur les 12 PDF de HAL et DUMAS ne cite la première page. Aucune question sur `ec-fr-etat-union-2026` ne cite les contacts presse. Détail : `docs/research/AUDIT_BENCHMARK_V1.md`, §5.1.
+- **Position de la bonne réponse** : dans le benchmark, la bonne réponse unique est en B dans 35 % des cas, au lieu de 25 %. C'est un effet de la graine fixe : l'assemblage mélange les options avec `seed:options:<créneau>`, et tous les documents partagent la graine 12, donc les mêmes créneaux. En production, la graine est tirée au hasard à chaque requête. La métrique « position » du benchmark ne mesure donc pas le produit ; la métrique « bonne réponse la plus longue » (43 %), si.
+- **LangSmith** : la limite mensuelle de traces du compte (5 371) est dépassée pendant les runs `dev`. Les rapports versionnés sont complets ; les expériences LangSmith de ces deux runs ne le sont pas.
+
+## 5. Dépense
+
+| Mesure | Commande | Dépense |
+|---|---|---|
+| Run de référence `full` | `bench run --tier full` | 1,043 $ |
+| Deux runs `dev` | `bench run --tier dev --repeat 2` | 1,017 $ |
+| Défauts plantés | `replay-verifier --plant …` | 0,096 $ |
+| Test de réponse | `answer-check` | 0,065 $ |
+| Solveur à l'aveugle | `blind-solve` | 0,035 $ |
+| Rappel des preuves | `retrieval-check` | 0,013 $ |
+| Règles de clé | `key-rules` | 0 $ |
+| **Total** | | **2,27 $** |
+
+Budget approuvé : option A, environ 2,2 $, nouvel accord au-delà de 2,5 $. Le calibrage du juge (environ 2 $) attend l'annotation et un nouvel accord.
