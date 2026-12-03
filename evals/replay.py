@@ -18,7 +18,7 @@ from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
 
 from evals.report import SuiteReport, _pct, _table
-from evals.runner import DATASETS_DIR, load_manifest, source_for, tracked
+from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
@@ -597,12 +597,17 @@ async def run_budgeted(
     return stopped
 
 
+def read_report(path: Path) -> SuiteReport:
+    """A suite report, or the report inside a recorded benchmark run (pins and report)."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and {"pins", "report"} <= raw.keys():
+        raw = raw["report"]
+    return SuiteReport.model_validate(raw)
+
+
 def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, SuiteReport]]]:
     stems = [path.stem for path in sources]
-    reports = [
-        (stem, SuiteReport.model_validate_json(path.read_text(encoding="utf-8")))
-        for stem, path in zip(stems, sources, strict=True)
-    ]
+    reports = [(stem, read_report(path)) for stem, path in zip(stems, sources, strict=True)]
     return stems, reports
 
 
@@ -616,7 +621,9 @@ def ingest_documents(
     if unknown:
         raise ValueError(f"documents absent from the {suite!r} manifest: {', '.join(unknown)}")
     return {
-        document_id: ingest(source_for(entries[document_id], datasets_dir / suite), settings.limits)
+        document_id: ingest(
+            source_for(entries[document_id], datasets_dir / suite_folder(suite)), settings.limits
+        )
         for document_id in unique
     }
 

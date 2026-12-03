@@ -221,19 +221,39 @@ def annotate_items_command(
     runs: Annotated[list[Path], typer.Option("--run", help="Run JSON to draw from (repeatable).")],
     out: Annotated[Path, typer.Option(help="JSONL file of the drawn items.")],
     dataset: DatasetOption = "bench-v1",
-    count: Annotated[int, typer.Option(min=2)] = 110,
-    seed: Annotated[int, typer.Option()] = 0,
+    subset: Annotated[
+        str, typer.Option(help="Subset of components/verifier/selection.yaml (human, llm).")
+    ] = "human",
+    count: Annotated[
+        int | None, typer.Option(min=2, help="Override the subset's count (tests only).")
+    ] = None,
 ) -> None:
-    """Draw candidate questions for human annotation (free)."""
+    """Draw candidate questions for annotation from the documents of one subset (free)."""
     bench = _bench(dataset)
-    from evals.bench.annotate import items_to_jsonl, select_items
+    from evals.bench.annotate import SELECTION_FILE, items_to_jsonl, load_selection, select_items
     from evals.bench.run import load_run
 
+    component = bench.manifest.components["verifier"]
+    selection = bench.folder / str(component.path) / SELECTION_FILE
     splits = {d.id: d.split for d in bench.manifest.documents}
-    items = select_items({p.stem: load_run(p) for p in runs}, splits, count=count, seed=seed)
+    seed, subsets = load_selection(selection, splits)
+    if subset not in subsets:
+        raise typer.BadParameter(f"unknown subset {subset!r}: {', '.join(subsets)}")
+    chosen = subsets[subset]
+    items = select_items(
+        {p.stem: load_run(p) for p in runs},
+        splits,
+        count=count or chosen.count,
+        seed=seed,
+        documents=chosen.documents,
+        prefix=chosen.prefix,
+    )
     out.write_text(items_to_jsonl(items), encoding="utf-8")
     rejected = sum(not i.accepted for i in items)
-    typer.echo(f"{len(items)} items ({rejected} rejected by the verifier) written: {out}")
+    typer.echo(
+        f"{len(items)} items for {', '.join(chosen.annotators)} "
+        f"({rejected} rejected by the verifier) written: {out}"
+    )
 
 
 @bench_app.command("annotate-page")

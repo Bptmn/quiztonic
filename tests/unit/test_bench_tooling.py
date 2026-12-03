@@ -21,6 +21,7 @@ from evals.bench.annotate import (
     human_defect,
     items_from_jsonl,
     items_to_jsonl,
+    load_selection,
     select_items,
     verifier_scores,
 )
@@ -473,6 +474,38 @@ def test_select_items_balances_verdicts_and_hides_the_key() -> None:
     assert "codes" not in blind
 
 
+def test_select_items_draws_a_subset_with_its_own_ids() -> None:
+    items = select_items(
+        {"r1": _annotation_run()},
+        {d: "dev" for d in DOCS},
+        count=6,
+        seed=0,
+        documents={"a", "b"},
+        prefix="v1-h",
+    )
+    assert {i.document for i in items} == {"a", "b"}
+    assert sorted(i.item for i in items)[0] == "v1-h-0001"
+
+
+def test_selection_gives_the_rest_to_one_subset(tmp_path: Path) -> None:
+    path = tmp_path / "selection.yaml"
+    path.write_text(
+        "seed: 3\n"
+        "subsets:\n"
+        "  human: {prefix: v1-h, count: 4, annotators: [baptiste, claude], documents: [a, c]}\n"
+        "  llm: {prefix: v1-l, count: 4, annotators: [claude], documents: rest}\n",
+        encoding="utf-8",
+    )
+    seed, subsets = load_selection(path, DOCS)
+    assert seed == 3
+    assert subsets["human"].documents == ["a", "c"]
+    assert subsets["llm"].documents == ["b", "d", "e"]
+    assert subsets["llm"].annotators == ["claude"]
+    path.write_text(path.read_text().replace("[a, c]", "[a, z]"), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown documents"):
+        load_selection(path, DOCS)
+
+
 def test_annotation_page_is_blind_and_safe() -> None:
     item = _item(stem="</script><b>Quand ?")
     page = build_page("bench-v1", [item], {"a": "Texte </script> du document"})
@@ -480,6 +513,24 @@ def test_annotation_page_is_blind_and_safe() -> None:
     assert "correct_indices" not in page
     assert '"accepted"' not in page
     assert '"key"' not in page
+
+
+# --- component commands on recorded runs ------------------------------------------------------
+
+
+def test_component_commands_read_benchmark_runs(bench: Benchmark, tmp_path: Path) -> None:
+    from evals.replay import read_report
+    from evals.runner import is_benchmark, load_manifest
+
+    datasets = bench.folder.parent
+    assert is_benchmark("bench-v1:dev", datasets)
+    entries = load_manifest("bench-v1:dev", datasets)
+    assert [e.id for e in entries] == ["a", "b", "c"]
+    assert entries[0].path == "documents/a/text.txt"
+    run = _run([_doc(d, delivery=1.0) for d in DOCS])
+    path = tmp_path / "run.json"
+    path.write_text(run.model_dump_json(), encoding="utf-8")
+    assert read_report(path) == run.report
 
 
 # --- variants -------------------------------------------------------------------------------

@@ -7,6 +7,9 @@ N-3). Steps:
 1. ``select_items`` draws candidates from recorded runs: delivered questions and candidates the
    LLM verifier rejected, stratified so both verdicts, both question types and both splits are
    present, with the rejections on the key (where the undetermined-option rule lives) favoured.
+   ``components/verifier/selection.yaml`` fixes, before the reference run, which documents
+   each subset draws from: the human annotator labels readable documents in domains he knows,
+   Claude labels every subset (``load_selection``).
 2. ``build_page`` writes one local HTML page: the question, its options to label true, false
    or undetermined from the document, then whether the cited passages support the options
    marked true. The page never shows the verifier verdict, the generator's key or the judge
@@ -18,11 +21,13 @@ N-3). Steps:
 
 import json
 import random
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
 from typing import Any, Literal
+
+import yaml
 
 from evals.bench import stats
 from evals.bench.run import BenchRun
@@ -83,12 +88,77 @@ def _candidates(run: BenchRun, run_name: str, splits: dict[str, str]) -> Iterabl
                 )  # fmt: skip
 
 
+SELECTION_FILE = "selection.yaml"
+
+
+@dataclass(frozen=True)
+class Subset:
+    """Items one group of annotators labels: drawn from ``documents`` only."""
+
+    name: str
+    prefix: str
+    count: int
+    annotators: list[str]
+    documents: list[str]
+
+
+def load_selection(path: Path, document_ids: Collection[str]) -> tuple[int, dict[str, Subset]]:
+    """The seed and the subsets of ``selection.yaml``; ``documents: rest`` takes the others."""
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    known = set(document_ids)
+    listed: dict[str, list[str]] = {}
+    rest: str | None = None
+    for name, spec in raw["subsets"].items():
+        if spec["documents"] == "rest":
+            if rest is not None:
+                raise ValueError("only one subset can take the remaining documents")
+            rest = name
+            continue
+        unknown = set(spec["documents"]) - known
+        if unknown:
+            raise ValueError(f"{name}: unknown documents {sorted(unknown)}")
+        listed[name] = list(spec["documents"])
+    taken = [d for docs in listed.values() for d in docs]
+    if len(taken) != len(set(taken)):
+        raise ValueError("a document belongs to two subsets")
+    if rest is not None:
+        listed[rest] = sorted(known - set(taken))
+    subsets = {
+        name: Subset(
+            name=name,
+            prefix=spec["prefix"],
+            count=int(spec["count"]),
+            annotators=list(spec["annotators"]),
+            documents=listed[name],
+        )
+        for name, spec in raw["subsets"].items()
+    }
+    prefixes = [s.prefix for s in subsets.values()]
+    if len(prefixes) != len(set(prefixes)):
+        raise ValueError("two subsets share an item prefix")
+    return int(raw["seed"]), subsets
+
+
 def select_items(
-    runs: dict[str, BenchRun], splits: dict[str, str], *, count: int, seed: int = 0
+    runs: dict[str, BenchRun],
+    splits: dict[str, str],
+    *,
+    count: int,
+    seed: int = 0,
+    documents: Collection[str] | None = None,
+    prefix: str = "v1",
 ) -> list[Item]:
-    """About half delivered, half rejected (key rejections first), spread over documents."""
+    """About half delivered, half rejected (key rejections first), spread over documents.
+
+    ``documents`` restricts the draw to a subset; item ids are ``<prefix>-0001`` onwards.
+    """
     rng = random.Random(seed)  # noqa: S311 - reproducible draw, not security
-    pool = [item for name, run in runs.items() for item in _candidates(run, name, splits)]
+    pool = [
+        item
+        for name, run in runs.items()
+        for item in _candidates(run, name, splits)
+        if documents is None or item.document in documents
+    ]
     rng.shuffle(pool)
     accepted = [i for i in pool if i.accepted]
     rejected = sorted((i for i in pool if not i.accepted), key=lambda i: "key_exact" not in i.codes)
@@ -109,7 +179,8 @@ def select_items(
     picked += spread(accepted, count - len(picked))
     rng.shuffle(picked)
     return [
-        Item(**{**item.__dict__, "item": f"v1-{n:04d}"}) for n, item in enumerate(picked, start=1)
+        Item(**{**item.__dict__, "item": f"{prefix}-{n:04d}"})
+        for n, item in enumerate(picked, start=1)
     ]
 
 
