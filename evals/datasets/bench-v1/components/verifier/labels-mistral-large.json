@@ -1,0 +1,2430 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "mistralai/mistral-large-2512",
+ "model": "mistralai/mistral-large-2512",
+ "prompt_version": "e5f45a30ce1b",
+ "spent_usd": 0.2979,
+ "failed_documents": [],
+ "labels": {
+  "v1-h-0001": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande dès le démarrage des développements l'implémentation d'un outil de gestion des composants logiciels tiers (SCA/SBOM). L'option 0 est donc directement confirmée. L'outil DAST est recommandé seulement après que les autres outils, notamment SAST, sont éprouvés, ce qui rend l'option 1 fausse dans ce contexte. Les options 2 et 3 ne sont pas mentionnées comme pertinentes pour la gestion sécurisée des composants tiers."
+  },
+  "v1-h-0002": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Cité directement dans la section 'Principe' et 'Cas d'utilisation'.",
+   "rationale": "La redirection temporaire est explicitement mentionnée pour la maintenance du site. La redirection permanente concerne les changements d'adresse définitifs. Le téléchargement de fichier et la modification définitive d'URL ne correspondent pas à une redirection temporaire."
+  },
+  "v1-h-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que la plaque Pacifique dérive sur un point chaud fixe, emportant les anciens volcans et formant de nouveaux. La chaîne d'îles devient plus ancienne avec la distance du point chaud actif. L'option 0 est absente du document. L'option 1 contredit le vieillissement avec la distance. L'option 2 est fausse car la plaque ne s'arrête pas. L'option 3 correspond exactement au texte."
+  },
+  "v1-h-0004": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les vaccins à ARN messager sont enveloppés dans des particules lipidiques pour entrer dans les cellules (option 2). Les cellules utilisent ces instructions pour produire une protéine virale unique (option 1). L'ARN messager est rapidement dégradé par le corps (option 0) et ne pénètre pas dans le noyau cellulaire ni ne modifie l'ADN (option 3 fausse)."
+  },
+  "v1-h-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les réactions allergiques graves sont très rares, environ un cas par million de doses, et qu'elles surviennent en quelques minutes. Les autres options sont contredites par ces précisions."
+  },
+  "v1-h-0006": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "La citation donnée ne mentionne pas directement l'effet de la pluie sur le flotteur, mais le document le fait.",
+   "rationale": "Le document explique que le flotteur suit le niveau moyen de l'eau via un tuyau étroit. À Callan Ferry, le niveau change avec la pluie, pas avec la marée. L'option 0 décrit correctement l'effet du flotteur qui monte avec l'eau gonflée par la pluie. Les autres options ne sont pas soutenues par le texte : le cliquet bloque la roue mémoire, pas l'aiguille principale (1), le tuyau ne se bouche pas spécifiquement avec de l'eau saumâtre (2), et l'aiguille rouge ne se réinitialise pas chaque heure (3)."
+  },
+  "v1-h-0007": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation mentionne explicitement les trois éléments à partager lors des échanges entre collègues : les tâches, les données et les outils. Les autres options ne sont pas mentionnées ou sont hors sujet (budgets, salaires, sanctions)."
+  },
+  "v1-h-0008": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La formule du fonds de roulement net (FR) est explicitement donnée dans le document comme 'Capitaux permanents - Actifs immobilisés'. La formule du BFRT est donnée comme '(Valeurs d'exploitation + Valeurs Réalisables) - Passifs courants autres que bancaires', ce qui ne correspond pas à la définition du FR."
+  },
+  "v1-h-0009": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que l'Europe fragmente son capital, ses réseaux et son pouvoir d'achat, ce qui affaiblit ses atouts face à la hausse des prix de l'énergie et du crédit. Les dépenses de défense ont augmenté de 80 %, donc l'option 0 est fausse. Le chômage est proche de son plus bas niveau historique, donc l'option 2 est fausse. Les rapports Draghi et Letta sont cités comme une logique à suivre, donc l'option 3 est fausse."
+  },
+  "v1-h-0010": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "La citation sur Passy est trompeuse : le document lie Bastiat à la liberté d'enseignement, pas Passy.",
+   "rationale": "Le document attribue explicitement la modélisation du duopole à Cournot. Frédéric Passy est associé à la liberté d'enseignement, mais le document mentionne Bastiat dans ce contexte, pas Passy. Paul Leroy Beaulieu est une exception parmi les économistes français pour sa défense de la colonisation, ce qui rend l'option vraie. Jean-Baptiste Say n'est pas cité pour la tarification optimale des chemins de fer, mais plutôt Dupuit et Minart."
+  },
+  "v1-h-0011": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Telloway a remplacé les parties en cuivre par un alliage d'étain et de plomb appelé pewterine en 1776. Les autres options ne correspondent pas à ce qui est décrit : aucune mention d'un tuyau deux fois plus étroit (0), de cuivre deux fois plus épais (2), ou d'un cadre en chêne avec un tuyau en cuivre (3)."
+  },
+  "v1-h-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document associe explicitement Socrate et Platon à la dialectique. Thalès de Milet n'est pas mentionné en lien avec la dialectique, et Aristote est associé à la logique, pas à la dialectique."
+  },
+  "v1-h-0013": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les systèmes d'IA peuvent dériver par rapport aux résultats des tests en laboratoire une fois déployés, en raison de différences entre les environnements contrôlés et réels. Il souligne l'importance de déployer des systèmes de surveillance pour détecter les biais potentiels et alerter le personnel compétent. Cela correspond directement à l'option 0. Les autres options sont contredites par le texte : l'option 1 est fausse car le document indique que les utilisateurs réels diffèrent souvent des sujets de test en laboratoire. L'option 2 est fausse car le document ne suggère pas que les systèmes déployés sont toujours plus précis. L'option 3 est fausse car le document mentionne que les biais peuvent apparaître même sans modification du code source."
+  },
+  "v1-h-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que le dépistage par mammographie réduit la mortalité d'environ 30 à 40 % chez les femmes qui le réalisent. Les autres options ne correspondent pas à cette affirmation."
+  },
+  "v1-h-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est contredite par le document qui précise que réciter la suite numérique ne prouve pas la compréhension des quantités. L'option 1 est confirmée par la citation explicite des usages cardinal et ordinal des nombres. L'option 2 est fausse car le document indique que la quantité est une propriété d'une collection, non d'un objet isolé. L'option 3 est vraie, le document affirme qu'un même nombre désigne indifféremment des collections différentes."
+  },
+  "v1-h-0016": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que le maintien en condition de sécurité du produit (MCS) couvre la détection et le traitement des incidents de sécurité, confirmant l'option 3. Les autres options ne sont pas liées à cet aspect selon le document."
+  },
+  "v1-h-0017": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation mentionne explicitement que l'enseignant enrichit les expérimentations avec des matériels sollicitant l'équilibre comme les patins et les échasses pour les enfants d'environ quatre ans. Les autres options ne sont pas mentionnées dans le document."
+  },
+  "v1-h-0018": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que les « créateurs de la construction » ont le taux de pérennité à 5 ans le plus élevé (37 %) et le chiffre d'affaires annuel moyen le plus élevé en 2023 (27 600 euros) parmi les micro-entrepreneurs encore actifs. Les autres profils ont des taux de pérennité et des chiffres d'affaires inférieurs."
+  },
+  "v1-h-0019": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la réforme de Peel de 1844 séparait la Banque d'Angleterre en deux départements, avec les dépôts non pris en compte dans le rapport à l'encaisse métallique, ce qui limita les effets de la réforme. L'option 0 est fausse car la réforme n'étendait pas le monopole aux banques écossaises. L'option 1 est fausse car la réforme ne retirait pas le monopole. L'option 2 est fausse car le monopole existait déjà depuis 1694. L'option 3 est vraie car elle reflète le contenu du document."
+  },
+  "v1-h-0020": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement le projet Freyja comme étant au cœur de la collaboration avec l'Ukraine pour développer un système de défense antimissile modulaire et abordable. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "v1-h-0021": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "Les citations établissent les options 1 et 2, mais l'option 0 nécessite le calcul du plafond et la référence au seuil de 1 000 m³, et l'option 3 nécessite le texte sur la proposition de loi de 2021.",
+   "rationale": "Pour l'option 0, le plafond de Sélmont est égal au vingtième du volume de fonte, soit 40 000 / 20 = 2 000 m³, et le régime de 1874 s'applique tant que la fonte est d'au moins 1 000 m³. L'option 1 contredit l'arrêt de la Cour des eaux qui fixe le seuil à 1 000 m³, pas 800 m³. L'option 2 est confirmée par la Cour suprême qui refuse de voir les locations comme de simples autorisations d'accès. L'option 3 est fausse car la proposition de loi de 2021 accorde un siège consultatif sans droit de vote, pas un siège avec voix."
+  },
+  "v1-h-0022": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La loi de 1987 a donné au garde-glacier le pouvoir de suspendre lui-même la taille pendant dix jours au plus en cas d'urgence, sans attendre la décision du conseil. Les autres options contredisent ce pouvoir ou ajoutent des conditions non prévues par le document."
+  },
+  "v1-h-0023": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est confirmée par la citation indiquant que les enfants doivent situer et nommer les parties du corps humain. L'option 1 est fausse car le document précise de prendre en compte les risques des produits toxiques, non de les manipuler pour en découvrir les effets. L'option 2 est vraie, le document mentionne la mise en œuvre de règles d'hygiène corporelle. L'option 3 est fausse car le document parle des risques de l'environnement familier proche, non des milieux éloignés et inconnus."
+  },
+  "v1-h-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que le gouvernement de l'archipel quitte Port-Hélice pour Mirande en 1752. Les autres années mentionnées (1750, 1743, 1744) correspondent à des événements différents, comme la crise du sel ou le début du déplacement des verriers, mais pas au transfert de la capitale."
+  },
+  "v1-h-0025": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'accord politique sur la feuille de route « Une Europe, un marché » est acquis mais que sa mise en œuvre complète reste à faire. Le règlement sur l'équité numérique est prévu pour l'automne suivant le discours. Le chômage est proche de son plus bas niveau historique, donc l'option 3 est fausse. L'option 2 est fausse car la feuille de route n'est pas encore entièrement appliquée."
+  },
+  "v1-h-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est vraie car le document précise que l'enseignant accueille les erreurs positives en les valorisant et en proposant une reformulation. L'option 1 est fausse car le document ne mentionne pas de correction immédiate de chaque erreur. L'option 2 est fausse car les jeux phoniques ne sont pas réservés aux élèves qui écrivent déjà bien. L'option 3 est vraie, le document indique que l'enseignant propose régulièrement de courtes séances de jeux phoniques, surtout aux élèves dont les essais d'écriture n'évoluent pas."
+  },
+  "v1-h-0027": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit les conséquences observées par les parents lorsque les enfants possèdent un smartphone : insomnies, anxiété et automutilations. Les autres options ne sont pas mentionnées ou sont contradictoires avec le texte."
+  },
+  "v1-h-0028": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la dépendance de l'UE envers la Chine atteint 90 % pour certaines terres rares et que le déficit commercial avec la Chine est de 1 milliard d'euros par jour. Une capacité renouvelable six fois supérieure à celle installée l'an dernier est en attente de raccordement. La Corporation européenne sur les matières premières critiques n'est pas liée à la stratégie Global Gateway de 12 milliards d'euros, donc l'option 3 est fausse. Le dialogue avec la Chine n'a pas rééquilibré les échanges commerciaux, donc l'option 2 est fausse."
+  },
+  "v1-h-0029": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique clairement que l'Assistant IA interministériel est un assistant conversationnel sécurisé pour la rédaction, le résumé et la reformulation. Les autres outils cités n'ont pas cette fonction ou ne sont pas décrits comme tels."
+  },
+  "v1-h-0030": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les bandes magnétiques sont symétriques de part et d'autre des dorsales (option 0 fausse car non liée à la convection). L'âge de la croûte augmente avec la distance à la dorsale (option 0 et 3 fausses car la croûte la plus proche est la plus jeune). Les options 1 et 2 sont vraies : symétrie des bandes et formation de nouvelle croûte à la dorsale."
+  },
+  "v1-h-0031": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement que les variables latentes comme le genre peuvent être inférées par l'historique de navigation et que la race peut être inférée par le code postal. Cela correspond directement à l'option 1. Les autres options ne sont pas mentionnées ou soutenues par le texte."
+  },
+  "v1-h-0032": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit clairement le biais des coûts irrécupérables (sunk cost fallacy) comme la tendance des individus à continuer un projet en raison des ressources déjà investies, même si les coûts dépassent les bénéfices. Cela correspond exactement à l'option 3. Les autres options ne correspondent pas à cette définition."
+  },
+  "v1-h-0033": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les essais de phase 3 impliquent des milliers ou dizaines de milliers de participants et mesurent l'efficacité du vaccin à prévenir la maladie. Les autres phases sont décrites différemment."
+  },
+  "v1-h-0034": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est vraie car le document indique qu'autour de quatre ans, les enfants découvrent que les personnes pensent et ressentent différemment. L'option 1 est fausse car le document ne mentionne pas que les enfants de deux ans savent cela. L'option 2 est vraie, le document précise que les sons-voyelles sont plus aisés à percevoir que les sons-consonnes. L'option 3 est fausse car le document indique que cette habileté n'est pleinement acquise que vers huit ans."
+  },
+  "v1-h-0035": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document liste explicitement les sections d'une fiche modèle ML : « Model details », « Intended use », « Training data », « Performance metrics » et « Ethical considerations ». L'option 0 « Deployment logs » n'est pas mentionnée. L'option 2 « Trained model weights » n'apparaît pas non plus dans la liste des sections."
+  },
+  "v1-h-0036": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les documents comptables privilégient la fiabilité juridique au détriment du réalisme économique. Les autres options ne sont pas mentionnées ou contredites par le texte."
+  },
+  "v1-h-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme que la seule solution face aux arrivées irrégulières de migrants est une solution européenne, à savoir le pacte sur la migration et l'asile. Les autres options sont soit contraires à cette affirmation, soit non mentionnées."
+  },
+  "v1-h-0038": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que le guide n'a pas, en tant que tel, de portée réglementaire. Les autres options contredisent cette affirmation ou ne sont pas mentionnées dans le document."
+  },
+  "v1-h-0039": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que le biais, en termes statistiques, déforme systématiquement un résultat, le privant de représentativité, tandis que l'erreur aléatoire peut déformer occasionnellement mais se compense en moyenne. Cela correspond directement à l'option 0. Les autres options ne décrivent pas correctement cette distinction."
+  },
+  "v1-h-0040": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique qu'un FR négatif signifie que 'les ressources stables de l'entreprise sont insuffisantes pour financer la totalité des ANC'. Les autres options sont soit contradictoires, soit non mentionnées."
+  },
+  "v1-h-0041": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les citations mentionnent explicitement la nécessité de vérifier les échanges exploratoires, de contrôler l'attribution des prises de parole et d'indiquer en pied de page que le compte rendu a été produit à partir d'une transcription automatique et vérifié. La diffusion sans relecture est clairement déconseillée."
+  },
+  "v1-h-0042": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Louis XVI a été reconnu et arrêté à Varennes lors de sa tentative de fuite. Les autres lieux mentionnés (Champ-de-Mars, Valmy, Tuileries) ne correspondent pas à cet événement."
+  },
+  "v1-h-0043": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que 79 % des « salariés en activité de complément » conservent leur ancien emploi au démarrage de leur activité, contre 35 % pour l'ensemble des micro-entrepreneurs. Les autres options ne correspondent pas aux données du document."
+  },
+  "v1-h-0044": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que 'la loi impose un prélèvement annuel obligatoire de 5% du bénéfice net de l'exercice'. Les autres pourcentages ne sont pas mentionnés."
+  },
+  "v1-h-0045": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande de s'assurer que la data room est hébergée par un fournisseur de confiance offrant chiffrement et contrôle d'accès (option 0). Il souligne aussi l'importance de révoquer les accès des participants qui quittent le projet à chaque étape (option 2). La localisation des datacenters est un critère à prendre en compte, donc ignorer cette localisation est faux (option 1). Conserver les accès jusqu'à la fin complète du projet est contraire aux recommandations (option 3)."
+  },
+  "v1-h-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les réseaux GPS mesurent directement le mouvement des plaques avec une précision millimétrique. Les autres options ne mesurent pas directement le mouvement : la tomographie sismique cartographie la densité du manteau, la datation au carbone ne s'applique pas aux plaques, et les magnétomètres enregistrent les inversions magnétiques du plancher océanique."
+  },
+  "v1-h-0047": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'enseignant met en valeur le cheminement de l'enfant et les progrès qu'il fait par rapport à lui-même, ce qui correspond à l'option 1. Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-h-0048": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la start-up doit prévenir l'ANSSI via le CERT-FR en cas de découverte d'une vulnérabilité, confirmant l'option 0. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "v1-h-0049": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le niveau d'eau à Callan Ferry change avec la pluie plus qu'avec la marée, ce qui rend les lectures du flotteur trompeuses pour les pilotes. L'option 0 décrit exactement cette situation. Les autres options sont fausses : la roue mémoire n'est pas actionnée deux fois (1), le tuyau en cuivre ne corrode pas spécifiquement dans l'eau du lac (2), et le rapport des roues dentées n'est pas en cause (3)."
+  },
+  "v1-h-0050": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que les lymphocytes T cytotoxiques trouvent et détruisent les cellules du corps infectées. Les autres types de cellules ne sont pas décrits comme ayant cette fonction."
+  },
+  "v1-h-0051": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document attribue la privatisation de la production de sécurité à Molinari et l'abolition de l'esclavage à Schoelcher (et Molinari). La théorie du cycle économique n'est pas attribuée à Bastiat, et le libre-échange sous le Second Empire n'est pas attribué à Dupuit, mais plutôt à Michel Chevalier."
+  },
+  "v1-h-0052": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Cité textuellement dans la section 'Principe'.",
+   "rationale": "Les réponses de redirection utilisent des codes d'état commençant par 3, pas par 2, 4 ou 5. L'en-tête Location est bien l'élément qui indique l'adresse de redirection."
+  },
+  "v1-h-0053": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La règle de 1902 a été introduite pour garantir l'indépendance du garde-glacier vis-à-vis du conseil qui l'a nommé, comme le montre l'exemple du garde de Varnes. Les autres options ne sont pas mentionnées ou contredites par le document."
+  },
+  "v1-h-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La phase claire de la photosynthèse se déroule dans les membranes des thylakoïdes, comme indiqué dans la première citation. Le dioxygène provient de la photolyse de l'eau, mentionnée dans la deuxième citation. La membrane externe du chloroplaste et la respiration cellulaire ne sont pas liées à cette phase. Les grana et les caroténoïdes ne sont pas la source du dioxygène. Le stroma est associé à la phase sombre, pas à la libération d'oxygène."
+  },
+  "v1-h-0055": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document donne la règle pour calculer le seuil d'immunité collective : 1 - (1/R0). Pour R0 = 5, cela donne 0,8 soit 80 %. Les autres options ne correspondent pas à ce calcul."
+  },
+  "v1-h-0056": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le tiers état réclamait le vote par tête car il comptait autant de députés que les deux autres ordres réunis. Il supportait l'essentiel des impôts comme la taille et la gabelle, mais n'était pas exempté. Les autres options sont soit fausses, soit non mentionnées."
+  },
+  "v1-h-0057": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement qu'il est impératif d'organiser une séance quotidienne d'activité physique d'environ trente à quarante-cinq minutes, ce qui correspond à l'option 0."
+  },
+  "v1-h-0058": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les députés du tiers état se sont retrouvés dans la salle du Jeu de paume car leur salle habituelle était fermée. Aucune mention d'un ordre du roi ou d'une exigence des privilégiés. La dissolution des états généraux n'est pas évoquée comme motif."
+  },
+  "v1-h-0059": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les cas d'usage hors périmètre (« out-of-scope use cases ») sont listés sous « Intended use » et que la fiche complétée doit être jointe au paquet final du modèle (« part of the final model package »). Il précise aussi que le développeur et la version du modèle sont enregistrés sous « Model Details » et que la fiche doit être commencée tôt (« Start early »). En revanche, l'algorithme d'entraînement est enregistré sous « Model Details », pas sous « Intended use », et la licence est aussi sous « Model Details »."
+  },
+  "v1-h-0060": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que l'amende pour une taille illégale est égale à trois fois la redevance que le contrevenant aurait dû payer pour le volume taillé. Les autres options sont donc fausses."
+  },
+  "v1-h-0061": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La nuit, seule la respiration cellulaire continue chez les plantes, comme le précise la première citation. Cela implique une absorption d'oxygène et un rejet de dioxyde de carbone. Le cycle de Calvin s'arrête la nuit (deuxième citation), donc la fixation de CO₂ est impossible. Les échanges gazeux ne s'arrêtent pas complètement, et la photosynthèse ne se produit pas la nuit."
+  },
+  "v1-h-0062": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite Rousseau et son ouvrage *Du contrat social* (1762) comme développant l'idée de souveraineté du peuple, reprise dans la Déclaration des droits de l'homme et du citoyen. Les autres options ne correspondent pas à cette idée ou à cet ouvrage."
+  },
+  "v1-h-0063": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est vraie car le document mentionne la découverte du cycle de la naissance et de la croissance d'un animal ou d'une plante. L'option 1 est vraie, le document précise qu'ils assurent les soins nécessaires aux élevages et aux plantations. L'option 2 est vraie, le document indique qu'ils regroupent les animaux selon leurs caractéristiques comme les poils, plumes ou écailles. L'option 3 est fausse car le document ne mentionne pas l'étude de la gravité et de l'attraction des pôles aimantés dans ce contexte."
+  },
+  "v1-h-0064": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le bilan financier patrimonial classe les actifs selon leur degré de liquidité. Les autres critères ne sont pas mentionnés ou sont contredits."
+  },
+  "v1-h-0065": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document attribue la hausse du prix du pain à une série de mauvaises récoltes, notamment celle de 1788. Les autres causes (guerre d'indépendance américaine, *Du contrat social*, taxes) ne sont pas mentionnées comme facteurs directs de cette hausse."
+  },
+  "v1-h-0066": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit la section « Intended use » comme contenant les cas d'usage envisagés, les utilisateurs principaux et les cas hors périmètre. Les autres sections (« Performance metrics », « Model Details », « Training data ») ne listent pas ces éléments."
+  },
+  "v1-h-0067": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le tiers état réclamait le vote par tête car il comptait autant de députés que les deux autres ordres réunis, ce qui lui assurait la majorité. Les autres options sont soit fausses, soit non étayées par le texte."
+  },
+  "v1-h-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document retrace le parcours de l'abolition de l'esclavage : décrétée par la Convention en 1794, rétablie par Bonaparte en 1802, puis abolie définitivement en 1848. Les options 0 et 1 sont fausses car l'abolition n'a pas été immédiate ou définitive dès 1789 ou 1795."
+  },
+  "v1-h-0069": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement les travaux de A. I. Al-Alawi et collègues (2021) sur l'intelligence artificielle dans la prise de décision en recrutement, ainsi que ceux de L. X. Z. Brown et M. Richardson (2020) sur les outils de recrutement algorithmiques et la discrimination envers les personnes handicapées. Les autres publications ne traitent pas de recrutement ou d'embauche automatisée."
+  },
+  "v1-h-0070": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que l'utilisateur du service cloud doit correctement configurer le service et compléter la sécurité par ses propres mesures de protection, confirmant les options 0 et 1. Privilégier les fonctionnalités propres à un seul fournisseur n'est pas recommandé (option 2), et confier entièrement la sécurité au fournisseur est faux (option 3)."
+  },
+  "v1-h-0071": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les variables latentes comme la race peuvent être inférées par le code postal, ce qui correspond à l'option 0. Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-h-0072": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Cité dans les deux extraits fournis, section 'Redirections spéciales'.",
+   "rationale": "Le code 304 (Not Modified) est décrit comme indiquant que la copie en cache est encore correcte. Les autres codes ne correspondent pas à cette fonction."
+  },
+  "v1-h-0073": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit l'effet Dunning-Kruger comme la tendance des personnes peu compétentes à surestimer leurs capacités, ce qui correspond à l'option 0. Il définit également l'erreur écologique (ecological fallacy) comme une inférence sur un individu basée sur son appartenance à un groupe, ce qui correspond à l'option 3. Les autres options ne correspondent pas aux définitions fournies."
+  },
+  "v1-h-0074": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement l'article de Calmon et al. (2017) sur le pré-traitement optimisé des données pour prévenir la discrimination, ainsi que celui de Parasurama et Sedoc (2021) sur le langage genré dans les CV et ses implications pour les biais algorithmiques. Cela correspond à l'option 1. Les autres paires de publications ne couvrent pas ces deux aspects."
+  },
+  "v1-h-0075": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la verrine ne survit que dans une eau dont la salinité dépasse 38 g de sel par litre. L'option 1 est donc vraie. Les autres options sont fausses car elles décrivent des conditions de salinité incompatibles avec la survie de la plante (eau douce, en deçà de 38 g/l)."
+  },
+  "v1-h-0076": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement les travaux de Calmon et al. (2017) et de Kamiran et Calders (2012) qui traitent de la modification des données d'entraînement pour éviter la discrimination. Cela correspond à l'option 2. Les autres options ne couvrent pas ces deux publications ensemble."
+  },
+  "v1-h-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le ratio de liquidité générale écarte les stocks (faux pour l'option 0). Le ratio de liquidité immédiate ne retient que les valeurs disponibles (vrai pour l'option 1). Le ratio de liquidité immédiate n'inclut pas les créances clients et les stocks (faux pour l'option 2). Le ratio de liquidité relative écarte les stocks (vrai pour l'option 3)."
+  },
+  "v1-h-0078": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation recommande explicitement de ne pas utiliser l'IA pour traduire un courriel court et suggère d'utiliser un traducteur en ligne classique ou de traduire soi-même. Les autres options contredisent cette recommandation."
+  },
+  "v1-h-0079": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme explicitement que la plaque Pacifique est la plus grande de toutes. Les autres plaques citées (Eurasienne, Africaine, Nord-Américaine) sont mentionnées comme grandes mais pas comme les plus grandes."
+  },
+  "v1-h-0080": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que la plaque Pacifique emporte les anciens volcans en s'éloignant du point chaud, tandis que de nouveaux se forment au-dessus. L'option 1 est fausse car le panache est stationnaire. Les options 2 et 3 sont absentes du document (pas d'enfoncement des îles ni de subduction détruisant les volcans)."
+  },
+  "v1-h-0081": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document présente explicitement le continuum comme une progression allant de la donnée à l'information, puis à la connaissance. L'option 0 inverse l'ordre, l'option 2 place l'information avant la donnée, et l'option 3 omet l'information."
+  },
+  "v1-h-0082": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'un FR égal à zéro signifie que 'les ressources stables de l'entreprise sont juste égales à l'actif immobilisé constitué' et qu'il n'y a 'aucune marge de sécurité'. Les autres options sont soit contradictoires, soit non mentionnées."
+  },
+  "v1-h-0083": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "La médiane du chiffre d'affaires pour les étudiants est de 16 400 euros, mais le calcul du revenu d'activité utilise le ratio de 66 % pour les bénéfices non commerciaux.",
+   "rationale": "Le document indique que la médiane du chiffre d'affaires pour les « étudiants » dont la micro-entreprise est l'activité principale est de 16 400 euros. Le ratio entre revenu d'activité et chiffre d'affaires pour les bénéfices non commerciaux est de 66 %. En appliquant ce ratio, le revenu d'activité annuel estimé est d'environ 10 800 euros (16 400 * 0,66)."
+  },
+  "v1-h-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les animaux sont hétérotrophes et dépendent de la matière organique produite par d'autres êtres vivants (première citation). Les algues, les plantes vertes et les cyanobactéries réalisent la photosynthèse (deuxième citation)."
+  },
+  "v1-h-0085": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit le biais de confirmation comme la tendance à favoriser les informations qui confirment les croyances existantes, ce qui correspond à l'option 0. Il définit également le biais d'ancrage comme l'influence d'une valeur de référence initiale sur les décisions ultérieures, ce qui correspond à l'option 2. Les autres options ne correspondent pas aux définitions fournies."
+  },
+  "v1-h-0086": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la facture des importations fossiles a augmenté de 90 milliards d'euros, illustrant la dépendance énergétique. La dépendance aux terres rares (90 %) justifie la création d'une corporation européenne pour les matières premières critiques. Le doublement de la part de l'électricité réduirait la facture des importations, mais ne traite pas directement la dépendance aux terres rares. Le déficit commercial avec la Chine n'est pas compensé par cette hausse."
+  },
+  "v1-h-0087": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts en cas d'incident de sécurité, confirmant l'option 0. Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-h-0088": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que l'alliage pewterine est plus mou que le cuivre, ce qui a nécessité des parois deux fois plus épaisses pour la solidité. Les autres options sont fausses : aucune mention de fissure due à une tempête (0), de rétrécissement du tuyau (2), ou de verdissement et fragilisation plus rapide que le cuivre (3)."
+  },
+  "v1-h-0089": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le plafond de Sélmont est égal au vingtième du volume de fonte, soit 15 000 / 20 = 750 m³. Le régime de 1874 reste applicable car la fonte est supérieure à 1 000 m³. Les autres options sont donc fausses."
+  },
+  "v1-h-0090": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme explicitement que l'archipel, ses habitants et tous les faits décrits sont inventés. Les autres options (légendes locales, archives historiques, explorateurs) sont donc fausses ou non pertinentes."
+  },
+  "v1-h-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Cité dans les deux extraits fournis, section 'Apache'.",
+   "rationale": "La directive Redirect dans Apache renvoie par défaut un code 302 (redirection temporaire). Les autres codes ne sont pas renvoyés par défaut."
+  },
+  "v1-h-0092": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise qu'il faut indiquer en pied de page que la note a été préparée avec l'assistance d'une IA et validée par le rédacteur. Les autres options ne sont pas mentionnées ou contredisent cette instruction."
+  },
+  "v1-h-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement A. L. Samuel comme l'auteur de l'article de 1959 intitulé 'Some Studies in Machine Learning Using the Game of Checkers', publié dans l'IBM Journal of Research and Development. Cela correspond à l'option 0."
+  },
+  "v1-h-0094": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que 'les effets escomptés et non échus doivent être retirés du bilan financier' (vrai pour l'option 0). Le tantième correspond à une partie du super dividende, pas à sa totalité (faux pour l'option 1). Une subvention d'investissement constitue des capitaux propres sur le plan comptable (vrai pour l'option 2). La réserve statutaire ne peut être redistribuée que sur décision de l'assemblée générale extraordinaire (vrai pour l'option 3)."
+  },
+  "v1-h-0095": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement l'article de B. J. Dietvorst, J. P. Simmons et C. Massey (2015) intitulé 'People erroneously avoid algorithms after seeing them err', ce qui correspond à l'option 1. Les autres options ne correspondent pas à ce titre."
+  },
+  "v1-h-0096": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 1 est vraie car le document explique que le tuyau étroit fait suivre au flotteur le niveau moyen, et que le niveau du lac à Callan Ferry, influencé par la pluie, a rendu l'horloge inefficace. L'option 2 est vraie car le document indique que le pewterine, plus mou, a nécessité un épaississement de la chambre, rendant l'horloge plus lourde et nécessitant un nouveau cadre. Les options 0 et 3 sont fausses : le document ne mentionne pas un rapport de 4 pieds pour un tour complet (0), ni que le remplacement du cuivre était dû à des fissures causées par les vagues (3)."
+  },
+  "v1-h-0097": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique clairement que Visio assure la transcription automatique et le résumé des réunions en visioconférence. Les autres outils cités n'ont pas cette fonction."
+  },
+  "v1-h-0098": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que l'utilisation des coûts médicaux passés pour prédire les besoins en interventions de santé future conduit à une sous-prédiction sévère des besoins en soins de santé pour les groupes n'ayant pas un accès suffisant aux soins de santé, comme les Afro-Américains. Cela correspond à l'option 0."
+  },
+  "v1-h-0099": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande de créer un ou plusieurs postes dédiés à la cybersécurité, notamment un RSSI, confirmant l'option 0. Les autres options ne sont pas pertinentes dans ce contexte."
+  },
+  "v1-h-0100": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le pitch deck ne doit contenir que des informations non sensibles, disponibles en sources ouvertes ou non stratégiques, confirmant l'option 2. Les autres options sont contraires aux recommandations."
+  },
+  "v1-h-0101": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les tables de marée imprimées étaient moins précises que l'horloge par temps de tempête, mais pouvaient être emportées à bord, ce que l'horloge fixe ne permettait pas. L'option 1 décrit exactement cette situation. Les autres options sont fausses : les tables n'ont pas remplacé l'horloge en raison de sa précision (0), elles ne servaient pas à éviter de descendre au quai (2), et elles n'ont pas remplacé la chambre en pewterine (3)."
+  },
+  "v1-h-0102": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les citations précisent qu'il faut conserver une trace de l'outil, du résultat proposé, de la décision et des critères, et mentionner à l'usager le rôle de l'IA. Les autres options contredisent ces instructions ou ne sont pas mentionnées."
+  },
+  "v1-h-0103": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement A. Caliskan, J. J. Bryson et A. Narayanan comme les auteurs de l'article de 2017 intitulé 'Semantics derived automatically from language corpora contain human-like biases'. Cela correspond à l'option 0."
+  },
+  "v1-h-0104": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement la critique du marxisme par Böhm-Bawerk portant sur la théorie de la valeur. Les autres économistes ne sont pas cités pour cette critique spécifique."
+  },
+  "v1-h-0105": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne PySHACL pour la validation des graphes RDF avec un rapport détaillé des violations SHACL. Il indique aussi le stockage sur une instance Virtuoso proposée par la DipSO. Les autres outils (rdflib, NetworkX, py2neo) ne correspondent pas aux besoins décrits ou aux services INRAE."
+  },
+  "v1-h-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le triplet ex:Jean rdf:type ex:Personne signifie que Jean est une instance de la classe Personne, comme expliqué dans le document. Les autres options inversent les rôles ou utilisent des termes incorrects (prédicat, sujet)."
+  },
+  "v1-h-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'objectif de l'école maternelle en matière d'univers sonores est d'enrichir les possibilités de création et l'imaginaire musical des enfants au contact de la diversité des univers musicaux, ce qui correspond à l'option 0. Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-h-0108": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'il n'y aura pas de médias sociaux avant 13 ans et que les enfants entre 13 et 15 ans auront des mini-comptes surveillés par les parents avec une durée limitée à une heure par jour. Il n'y a pas de mention d'une limite de deux heures ou de comptes personnels ouverts dès 13 ans."
+  },
+  "v1-h-0109": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les cactus, plantes CAM, ouvrent leurs stomates la nuit pour stocker le CO₂ et les referment le jour pour économiser l'eau (première citation). La voie à quatre carbones concerne d'autres plantes comme le maïs (deuxième citation). Fermer les stomates la nuit ou les ouvrir le jour ne correspond pas à la stratégie des cactus."
+  },
+  "v1-h-0110": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document attribue à Edward Jenner l'inoculation d'un garçon avec du matériel issu d'une pustule de vaccine pour démontrer la protection contre la variole. Les autres médecins cités n'ont pas ce rôle dans le texte."
+  },
+  "v1-l-0001": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "Les citations fournies ne couvrent pas l'absence de diffusion de l'adresse courriel (option 2), qui est mentionnée ailleurs dans le document.",
+   "rationale": "0) Les coordonnées du centre sont explicitement données en latitude et longitude dans le document. 1) Le document indique que le téléphone du centre n'est pas public. 2) Le document précise que l'adresse courriel du centre n'est pas publique. 3) La date de fermeture est indiquée comme une date, pas une valeur booléenne."
+  },
+  "v1-l-0002": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que les députés, exclus de leur salle de réunion, se sont rendus à la salle du jeu de paume. La citation fournie confirme ce choix : « d'autres proposent la salle du jeu de paume; on s'y rend aussitôt; le maître la cède avec joie. » Les autres options ne sont pas mentionnées ou sont contredites par le texte."
+  },
+  "v1-l-0003": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande de boire au moins 1,5 litre de liquide par jour et de consommer des aliments riches en fibres pour lutter contre la constipation. Rester allongée après les repas et limiter l'apport en liquide sont des conseils non mentionnés ou contradictoires."
+  },
+  "v1-l-0004": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation explique que le symbole [MASK] n'apparaît pas pendant le fine-tuning, créant un désalignement. Pour atténuer cela, les tokens sélectionnés ne sont pas toujours remplacés par [MASK]. L'option 0 est confirmée par la citation. Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-l-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est contredite par le document qui insiste sur l'importance de comprendre les approches théoriques et les débats. L'option 1 est fausse car la problématique ne se réduit pas à une question générale sans délimitation. L'option 2 correspond directement aux citations qui mentionnent les résultats établis, les questions ouvertes et les dimensions peu étudiées. L'option 3 est fausse car le document critique l'accumulation simple de références."
+  },
+  "v1-l-0006": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Louis XVI, en se présentant devant l'assemblée, exprime sa confiance envers les députés malgré leurs craintes. La citation « Vous avez craint, leur dit-il; eh bien! c'est moi qui me fie à vous. » confirme cette attitude. Les autres options sont soit contradictoires, soit non mentionnées dans le texte."
+  },
+  "v1-l-0007": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est confirmée par la citation sur Charles Pathé et son frère Émile formant un holding. L'option 1 est soutenue par la citation sur Méliès et son film de 1899. L'option 2 est contredite par le document qui place la première projection en 1895, non en 1894. L'option 3 est validée par la citation sur la présentation publique des frères Lumière en 1895."
+  },
+  "v1-l-0008": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document attribue explicitement à Hipparque la compilation d'un catalogue des étoiles fixes (0) et l'invention de la trigonométrie (1). Aucune mention n'est faite d'observations d'éclipses à Babylone (2) ni d'une activité à Alexandrie sous les Ptolémées (3)."
+  },
+  "v1-l-0009": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique qu'un seul enregistrement au niveau de la collection dans une base de données permet de modifier les métadonnées pour tous les jeux de données d'une collection en une seule édition. Écrire la référence dans chaque fichier ou avoir des fichiers séparés pour chaque jeu de données nécessite des modifications individuelles. Un fichier README par dossier n'est pas une méthode structurée pour gérer les métadonnées au niveau de la collection."
+  },
+  "v1-l-0010": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La thèse examine la phytothérapie, l'homéopathie et l'aromathérapie comme alternatives de prise en charge. Le serment de Galien n'est pas une approche thérapeutique mais un serment professionnel."
+  },
+  "v1-l-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les troubles digestifs fréquents comme le RGO sont principalement dus aux modifications hormonales physiologiques de la gestation. Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-l-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Hipparque a conclu que les équinoxes se déplacent lentement par rapport aux étoiles, avec une période de 25 000 ans pour un circuit complet (1). Les autres options sont soit incorrectes (0, 2), soit contredites par le texte (3)."
+  },
+  "v1-l-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que les métadonnées au niveau du jeu de données décrivent des objets individuels, comme les mesures de sol d'une année spécifique dans une expérience à long terme. Les autres niveaux (licence, collection, composant) ne correspondent pas à cette description."
+  },
+  "v1-l-0014": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que si la réaction est interrompue avant l'équilibre thermodynamique, le produit majoritaire est celui qui se forme le plus rapidement (contrôle cinétique). Les proportions sont alors déterminées par les constantes de vitesse. À l'équilibre, le produit majoritaire est le plus stable et les proportions sont données par les constantes d'équilibre."
+  },
+  "v1-l-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que Gaston Maspero a été mis en lumière par deux mémoires en 1867, dont l'_Essai sur l'inscription dédicatoire du Temple d'Abydos_. Les autres options ne correspondent pas à ce passage ou ne sont pas citées comme mémoires de 1867."
+  },
+  "v1-l-0016": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Mariette Pacha a fondé le service des Antiquités en Égypte. Les autres options ne sont pas mentionnées comme institutions créées par Mariette dans ce contexte."
+  },
+  "v1-l-0017": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'une base de données permet de modifier un seul enregistrement pour mettre à jour la référence de collection pour tous les jeux de données, et facilite la recherche rapide. Les autres options nécessitent d'ouvrir chaque fichier ou de modifier chaque ligne, ce qui est lent et inefficace."
+  },
+  "v1-l-0018": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Mirabeau propose de demander au roi le renvoi des troupes. La citation « Mirabeau fait suspendre les travaux de la constitution, et propose de demander au roi le renvoi des troupes. » confirme cette proposition. Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0019": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le champ _edit_datemaj est décrit comme la date de dernière mise à jour de la fiche. Les autres options ne correspondent pas à cette description."
+  },
+  "v1-l-0020": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "0) La définition d'une combinaison convexe impose des coefficients positifs ou nuls, pas négatifs. 1) Le lemme 1 du document confirme que l'intersection d'ensembles convexes est convexe. 2) La définition 1 du document correspond exactement à cette affirmation. 3) La définition 1 du document indique que le segment doit rester inclus, pas en sortir."
+  },
+  "v1-l-0021": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "0) Les conditions initiales pour x1 et x2 sont données par les équations (8.11) et (8.12), pas celles-ci. 1) Le document indique que p(0) est libre, donc aucune condition initiale sur p. 2) Les conditions aux limites à t=4 concernent x1 et x2, pas p2. 3) Les équations (8.26) et (8.27) du document correspondent exactement à ces conditions."
+  },
+  "v1-l-0022": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document souligne que la collecte automatique de métadonnées évite les erreurs de saisie et réduit l'effort. Les autres options impliquent une saisie manuelle ou une extraction ultérieure, ce qui augmente le risque d'erreurs et l'effort."
+  },
+  "v1-l-0023": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La valeur True du champ lieu_accessibilite indique que le centre est accessible aux personnes en situation de handicap. Les autres options ne correspondent pas à cette définition."
+  },
+  "v1-l-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement le nombre d'élèves de CM1 et CM2 ayant participé à l'étude. La citation mentionne explicitement 43 élèves."
+  },
+  "v1-l-0025": {
+   "options": [
+    "true",
+    "undetermined",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "La température n'est pas explicitement mentionnée comme variable dans le modèle, mais le document indique que les réactions peuvent dégager de la chaleur.",
+   "rationale": "Le modèle du réacteur ouvert parfaitement agité suppose des concentrations homogènes en tout point. Le temps de séjour est défini comme le volume divisé par le débit volumique. La température peut varier si la réaction dégage de la chaleur, mais le modèle ne le suppose pas explicitement. Le débit volumique en sortie n'augmente pas car la réaction ne crée pas de volume supplémentaire (liquides uniquement)."
+  },
+  "v1-l-0026": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est fausse car le document ne mentionne pas la naissance de l'Action française comme conséquence directe de l'affaire Dreyfus. L'option 1 est fausse car le document lie la rupture économique à 1896, non à l'affaire Dreyfus. L'option 2 est vraie car le document indique que l'affaire Dreyfus a révélé l'impossibilité d'un consensus national et les contradictions de la tradition patriotique. L'option 3 est fausse car le régime républicain était déjà installé en 1879."
+  },
+  "v1-l-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la prédiction de la phrase suivante est ajoutée pour capturer les relations entre deux phrases, ce que la modélisation du langage seule ne fait pas. L'option 1 est confirmée. Les autres options ne sont pas soutenues ou contredites par le texte."
+  },
+  "v1-l-0028": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation donnée explique que l'on craignait la disparition soudaine de Mariette, laissant vacante une place que la France avait intérêt à conserver. Les autres options ne sont pas soutenues par le document ou sont contredites par celui-ci."
+  },
+  "v1-l-0029": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La première option est fausse car la charge extrinsèque augmente selon le document, et non diminue. La deuxième option est fausse car l'information n'est pas transférée prématurément en mémoire à long terme. La troisième option est vraie car le document explique que le rafraîchissement de l'information est interrompu par une nouvelle information. La quatrième option est fausse car le document ne mentionne pas de compétition entre canaux visuel et auditif."
+  },
+  "v1-l-0030": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le télescope de Galilée permet de voir un objet à une distance de cinquante miles comme s'il n'était qu'à cinq miles (0). Les autres distances proposées ne sont pas mentionnées ou sont incorrectes."
+  },
+  "v1-l-0031": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le Dublin Core original contient 15 éléments, pas 55, donc l'option 0 est fausse. Les autres options sont confirmées par le document : un namespace définit un ensemble unique d'éléments, un schéma peut imposer une syntaxe comme XML, et une entrée libre peut rendre une valeur ambiguë."
+  },
+  "v1-l-0032": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document donne explicitement la formule pour la concentration en sortie d'une série de réacteurs identiques en série pour une réaction d'ordre 1. Monter les réacteurs en parallèle ne change pas le taux de conversion. Plus le nombre de réacteurs en série augmente, plus le taux de conversion est élevé."
+  },
+  "v1-l-0033": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est vraie car le document décrit Vincent d'Indy comme un disciple de César Franck, fondateur de la Schola Cantorum, conservateur et antidreyfusard. Les autres options (Fauré, Debussy, Ravel) ne correspondent pas à cette description."
+  },
+  "v1-l-0034": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La partie consacrée aux troubles veineux traite des hémorroïdes. Les autres affections listées relèvent des troubles digestifs."
+  },
+  "v1-l-0035": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Revillout a édité la Revue égyptologique de 1880 jusqu'à sa mort en 1912. Les autres années ne correspondent pas à cette information."
+  },
+  "v1-l-0036": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les coordonnées GPS exactes, la profondeur d'échantillonnage et d'autres détails comme la date ou la méthode d'analyse sont nécessaires pour interpréter ou comparer les données de sol. La licence n'est pas mentionnée comme un détail nécessaire pour l'interprétation des données de sol."
+  },
+  "v1-l-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document donne l'expression du champ magnétique à l'intérieur d'un cylindre plein (r ≤ R) : B⃗_int = μ0Ir/(2πR²) e⃗_θ. Cela montre que B est proportionnel à r, pas constant, pas au carré de r, ni inversement proportionnel à r."
+  },
+  "v1-l-0038": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que Lefébure s'est isolé dans un enseignement très technique, ce qui a limité son influence sur le développement de l'égyptologie. Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0039": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est confirmée par la citation indiquant que la responsabilité est contractuelle lorsque la mission provient d'un contrat de mandat. L'option 1 est directement soutenue par la citation précisant que le notaire ne commet une faute qu'en méconnaissant une obligation inhérente à son statut. L'option 2 est fausse car le document ne mentionne pas que la distinction entre responsabilité contractuelle et délictuelle change largement les effets de la réparation, hormis la prescription. L'option 3 est fausse car le choix libre du notaire par le client n'implique pas automatiquement une responsabilité délictuelle."
+  },
+  "v1-l-0040": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que Tycho Brahe considérait que tous les planètes tournaient autour du soleil, et que le soleil lui-même décrivait un grand cercle autour de la terre (1). Les autres options ne correspondent pas à cette description."
+  },
+  "v1-l-0041": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que ELMo utilise une concaténation de modèles gauche-droite et droite-gauche (donc bidirectionnel), contredisant l'option 0. BERT utilise une attention bidirectionnelle, GPT une attention gauche seulement (option 1 vraie). BERT et GPT sont des approches de fine-tuning, ELMo est feature-based (option 3 vraie, option 2 fausse)."
+  },
+  "v1-l-0042": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "Les citations ne couvrent pas entièrement l'option 2, qui nécessite une lecture du document.",
+   "rationale": "L'option 0 est confirmée par la citation qui mentionne explicitement le dataset MASSIVE pour la détection d'hallucinations. L'option 1 concerne la traduction automatique neuronale, absente du document pour AMR. L'option 2 est soutenue par la mention des prédictions juridiques équitables via AMR. L'option 3 traite de pré-entraînement multilingue texte vers texte, sans lien direct avec AMR pour une tâche précise."
+  },
+  "v1-l-0043": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le texte indique que Tycho a appelé les serviteurs pour s'assurer que l'objet était bien réel et non une illusion (0). Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-l-0044": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit explicitement l'utilisation d'une paire de compas et d'un cercle divisé pour mesurer l'angle entre deux étoiles (0), ainsi que l'estimation et la correction des erreurs de fabrication de l'instrument (2). Les autres options sont soit incorrectes (1), soit non mentionnées (3)."
+  },
+  "v1-l-0045": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que Flesselles est accusé d'avoir trompé le peuple en promettant des armes sans les donner. La citation « On prétendait qu'il avait trompé le peuple en lui promettant plusieurs fois des armes qu'il ne voulait pas lui donner. » et la lettre interceptée « Tenez bon, tandis que j'amuse les Parisiens avec des cocardes. » confirment cette trahison. Les autres options ne correspondent pas aux faits décrits."
+  },
+  "v1-l-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que Ptolémée a utilisé le fait qu'une éclipse lunaire commence au même instant pour tous les observateurs pour démontrer que le coucher du soleil ne se produit pas partout en même temps (0). Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0047": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que la salle des états est fermée sous prétexte de préparatifs pour la séance royale, mais que ces préparatifs auraient pu être faits rapidement. La vraie raison est que le clergé avait décidé de se réunir aux communes, et on voulait empêcher cette réunion. La citation « Ces préparatifs pouvaient se faire en une demi-journée; mais le clergé avait résolu la veille de se réunir aux communes, et on voulait empêcher cette réunion. » confirme cette explication."
+  },
+  "v1-l-0048": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est fausse car la population n'a pas presque doublé depuis le milieu du XIXe siècle. L'option 1 est vraie car le document indique une population à peine accrue et une société largement rurale. L'option 2 est fausse car la population en 1914 est inférieure à celle d'aujourd'hui. L'option 3 est fausse car la population n'est pas en net recul."
+  },
+  "v1-l-0049": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation donnée décrit exactement la phase exploratoire (pré-enquête) comme celle où l'objet de recherche, la problématique et les hypothèses sont construits. Les autres options décrivent des phases différentes (enquête, analyse, restitution)."
+  },
+  "v1-l-0050": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "Les citations ne mentionnent pas la publication dans le Journal des Débats.",
+   "rationale": "Le document indique que Maspero assignait aux arabisants la tâche de restituer la topographie du Caire de Makrîzî, et aux égyptologues d'explorer les temples et tombeaux de Thèbes ou de rechercher les restes de littérature copte. La publication dans le Journal des Débats n'est pas mentionnée comme tâche confiée aux spécialistes."
+  },
+  "v1-l-0051": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le maréchal de Broglie a reçu le commandement général des troupes royales. La citation « le vieux maréchal de Broglie en avait reçu le commandement général, et le baron de Besenval avait reçu le commandement particulier de celles qui environnaient Paris » confirme cette information. Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0052": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les gardes-françaises étaient mécontents de voir leurs jeunes officiers ne faire presque aucun service et ne paraître que les jours de parade. La citation « ils étaient blessés de voir leurs jeunes officiers ne faire presque aucun service, ne figurer que les jours de parade » confirme cette raison. Les autres options ne sont pas mentionnées ou sont contredites."
+  },
+  "v1-l-0053": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Ptolémée a conclu que les étoiles devaient toutes se trouver à la même distance, car si elles étaient à des distances variées, il serait improbable qu'elles accomplissent toutes leur révolution en même temps (2). Les autres options ne correspondent pas à cette explication."
+  },
+  "v1-l-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que l'approche quantitative permet de mesurer un phénomène, décrire les caractéristiques d'une population et comparer des groupes. Les autres options décrivent des aspects de l'approche qualitative, qui ne correspond pas à l'objectif de comparaison de groupes."
+  },
+  "v1-l-0055": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le sigle RGO désigne le reflux gastro-œsophagien, lié au sphincter inférieur de l'œsophage. Les autres options ne correspondent pas aux informations du document."
+  },
+  "v1-l-0056": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que le but de garder les tokens inchangés est de biaiser la représentation vers le mot réellement observé. Cela correspond à l'option 3. Les autres options ne sont pas soutenues par le document."
+  },
+  "v1-l-0057": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La date de création de l'Association du Notariat Francophone (ANF) est clairement indiquée dans la citation comme étant le 17 mars 1992. Les autres options ne correspondent pas à cette date."
+  },
+  "v1-l-0058": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "partial",
+   "comment": "Les citations ne confirment pas l'association de Virey avec les Hypogées royaux de Thèbes.",
+   "rationale": "Le document mentionne les ouvrages de Loret et Virey spécifiquement cités. Les autres associations ne sont pas confirmées par le texte."
+  },
+  "v1-l-0059": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est fausse car le modèle est d'abord ajusté sur le corpus anglais LDC. L'option 1 est fausse car le corpus LDC n'est pas traduit, mais utilisé directement. L'option 2 est fausse car le corpus MASSIVE n'est pas le seul utilisé. L'option 3 est vraie, confirmée par les deux citations qui décrivent la stratégie en deux phases."
+  },
+  "v1-l-0060": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Pour soulager les brûlures d'estomac, il est recommandé de boire en dehors des repas et d'éviter les aliments acides. Manger des aliments riches en fibres et se coucher juste après les repas ne sont pas des conseils appropriés."
+  },
+  "v1-l-0061": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "0) et 1) Les équations (8.11) et (8.12) du document confirment ces conditions initiales. 2) L'équation (8.13) confirme cette condition finale. 3) Aucune condition initiale sur p1 n'est mentionnée dans le document."
+  },
+  "v1-l-0062": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les arabisants étaient chargés de reconstituer la topographie du Caire médiéval, tandis que les égyptologues exploraient les temples et tombeaux de Thèbes. Les autres options sont incorrectes selon le texte."
+  },
+  "v1-l-0063": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La fonction principale des notaires, selon les citations, est de prévenir les conflits juridiques en encadrant la rédaction des actes. Les autres options ne correspondent pas à cette description."
+  },
+  "v1-l-0064": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Pour éviter l'exposition de l'enfant à l'aluminium, il est préférable de privilégier les anti-acides à base d'alginates de sodium et de magnésium."
+  },
+  "v1-l-0065": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que dF⃗ est perpendiculaire à d⃗l et B⃗, que dB⃗ n'a pas de signification physique, et que B⃗ est la grandeur mesurable obtenue par intégration de dB⃗."
+  },
+  "v1-l-0066": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Copernic a compris que les étoiles pouvaient se trouver à des distances très variées les unes des autres après avoir abandonné l'idée d'une sphère céleste matérielle (1). Les autres options sont soit incorrectes (0, 2), soit contredites par le texte (3)."
+  },
+  "v1-l-0067": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La thèse aborde la physiopathologie des troubles fréquents de la grossesse, une fiche pratique des conseils à donner aux patientes, et les règles hygiénodiététiques. Le dosage des médicaments destinés au nouveau-né n'est pas mentionné."
+  },
+  "v1-l-0068": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est fausse car en démarche qualitative, l'hypothèse ne se réduit pas à une mesure chiffrée. L'option 1 est vraie selon la citation sur les indicateurs. L'option 2 est fausse car une hypothèse est une proposition provisoire, non démontrée avant l'enquête. L'option 3 est vraie selon la citation sur les variables."
+  },
+  "v1-l-0069": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La première option est fausse car le modèle comprend plusieurs composants. La deuxième option est fausse car le calepin visuo-spatial traite les informations visuelles et spatiales, non verbales. La troisième option est vraie car la boucle phonologique est dédiée au traitement des informations verbales. La quatrième option est vraie car l'administrateur central coordonne les ressources attentionnelles et supervise le système."
+  },
+  "v1-l-0070": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation donne explicitement l'année 2011 pour la publication du papier. L'option 2 est donc vraie. Les autres options sont fausses."
+  },
+  "v1-l-0071": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit plusieurs actions lors de la journée du 14 juillet : la foule s'empare de canons et de fusils à l'Hôtel des Invalides, les chaînes d'un pont de la Bastille sont brisées à coups de hache, et la garnison promet de ne pas faire feu tant qu'elle n'est pas attaquée. Les citations confirment ces actions. L'option concernant le commandant des Invalides n'est pas soutenue par le texte."
+  },
+  "v1-l-0072": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La première option est fausse car le document ne mentionne pas une diminution de la complexité du contenu. La deuxième option est fausse car les élèves disposent d'un bouton de contrôle. La troisième option est vraie car le document explique que les élèves manquent de connaissances métacognitives. La quatrième option est fausse car les élèves ne craignent pas une augmentation de la charge extrinsèque."
+  },
+  "v1-l-0073": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "0) La définition 1 du document correspond exactement à cette affirmation. 1) La convexité n'implique pas nécessairement que l'ensemble contienne son origine ou soit borné. 2) La convexité n'est pas définie par la fermeture pour l'addition de Minkowski. 3) La convexité n'est pas définie par l'image d'un espace vectoriel par une application linéaire."
+  },
+  "v1-l-0074": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document fournit l'expression du champ magnétique au centre d'une spire circulaire : B⃗_0 = μ0I/(2R) e⃗_z. Les autres options ne correspondent pas à cette expression."
+  },
+  "v1-l-0075": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Chabas s'est appliqué surtout au déchiffrement des textes. Les autres activités ne sont pas mentionnées comme principales."
+  },
+  "v1-l-0076": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La première option est vraie car l'auteure souhaite que les élèves restent actifs et se questionnent sur leurs connaissances. La deuxième option est fausse car le document ne mentionne pas une réduction de la durée des vidéos. La troisième option est fausse car les pauses ne visent pas à revoir chaque séquence sans la quitter. La quatrième option est fausse car les pauses ne remplacent pas le rôle de l'enseignant."
+  },
+  "v1-l-0077": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "0) La proposition 3 du document indique que la Hessienne doit être définie non négative, donc aucune valeur propre négative. 1) Un minimum local n'est pas strictement supérieur à tous les points voisins, mais seulement supérieur ou égal. 2) La Hessienne doit être non négative, pas strictement négative. 3) La proposition 3 du document confirme que le gradient s'annule au point x̄."
+  },
+  "v1-l-0078": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La valeur « vrai » pour rdv_consultation_prevaccination signifie qu'il y a possibilité de faire une consultation de prévaccination sur place. Les autres options ne correspondent pas à cette définition."
+  },
+  "v1-l-0079": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les Parisiens se rassemblaient souvent au jardin du Palais-Royal pour s'informer des événements, faute de journaux rendant compte des séances de l'assemblée nationale. La citation « Il n'existait point encore de feuilles publiques, rendant compte des séances de l'assemblée nationale; on avait besoin de se rapprocher pour s'entretenir et s'instruire des évènemens. » confirme cette raison."
+  },
+  "v1-l-0080": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que la principale prérogative du notaire est d'authentifier les actes. Les autres options ne sont pas mentionnées comme prérogatives principales."
+  },
+  "v1-l-0081": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La loi d'Arrhénius définit l'énergie d'activation comme la barrière énergétique à franchir pour que la réaction se fasse. Les autres termes (constante de vitesse apparente, ordre partiel, molécularité) ne correspondent pas à cette définition."
+  },
+  "v1-l-0082": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Bailly a été désigné pour succéder à Flesselles comme prévôt des marchands (maire) de Paris. La citation « La mort de l'infortuné Flesselles, chef de la municipalité, et le refus du duc d'Aumont d'accepter le commandement de la milice bourgeoise, laissaient un prévôt et un commandant-général à nommer. Bailly fut désigné... » confirme cette information."
+  },
+  "v1-l-0083": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la cour et la haute aristocratie se sont rapprochées parce que la résolution du tiers-état nuisait autant au roi qu'aux premiers ordres. La citation « Le danger était égal pour toutes deux. La dernière résolution nuisait autant au roi qu'aux premiers ordres eux-mêmes dont les communes déclaraient pouvoir se passer. » confirme cette explication."
+  },
+  "v1-l-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Lafayette a été nommé vice-président de l'assemblée pour soulager l'archevêque de Vienne. La citation « nomme M. de Lafayette vice-président, pour soulager le respectable archevêque de Vienne, à qui son âge ne permettait pas de siéger jour et nuit. » confirme cette nomination."
+  },
+  "v1-l-0085": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que l'âge minimum pour accéder à la fonction de notaire est de vingt-deux ans. Les autres âges ne correspondent pas à cette exigence."
+  },
+  "v1-l-0086": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Maspero proposa en 1873 de créer au Caire une école analogue à celle d'Athènes pour l'étude des monuments grecs. Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0087": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que le Dialogue de Galilée a été condamné car il défendait le copernicanisme, ce qui était interdit par l'admonestation de 1616 (2). Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0088": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La première option est vraie car le document indique que la mémoire de travail des enfants n'est pas aussi développée que celle des adultes. La deuxième option est fausse car elle contredit le document. La troisième option est fausse car le document ne mentionne pas un entraînement régulier rendant les élèves moins performants. La quatrième option est fausse car elle contredit le document."
+  },
+  "v1-l-0089": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Maspero a été nommé répétiteur du cours d'archéologie égyptienne à l'École pratique des hautes études en 1869. Les autres options ne correspondent pas à cette information."
+  },
+  "v1-l-0090": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document attribue explicitement à Hipparque la compilation du premier catalogue d'étoiles fixes (0) et l'invention de la trigonométrie (1). Les autres options ne sont pas mentionnées ou sont incorrectes (2, 3)."
+  },
+  "v1-l-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement un score moyen de 73,6 pour le modèle entraîné sur le corpus français complet. Les autres options sont contredites par cette information."
+  },
+  "v1-l-0092": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Galilée a publié le Dialogue en défendant le système copernicien malgré l'ordre de 1616 de ne pas enseigner ou défendre cette doctrine (2). Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Pour z très grand devant R, sin(α) ≈ R/z. Le document donne B⃗(z) = μ0I/(2R) sin³(α) e⃗_z, ce qui se simplifie en μ0IR²/(2z³) pour z >> R."
+  },
+  "v1-l-0094": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Pour améliorer la circulation, il est conseillé de porter des chaussures à talon de 3 à 5 centimètres et de passer les jambes à l'eau froide sous la douche. Croiser les jambes et prendre de longs bains chauds ne sont pas recommandés."
+  },
+  "v1-l-0095": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'emprisonnement de Galilée était destiné à servir d'avertissement aux autres (0). Les autres options ne sont pas mentionnées ou sont incorrectes."
+  },
+  "v1-l-0096": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "0) Le document indique explicitement que la forme optimale est un cosinus hyperbolique. 1) Aucune mention d'une sinusoïde dans le document. 2) Aucune mention d'une parabole dans le document. 3) Aucune mention d'une droite inclinée dans le document."
+  },
+  "v1-l-0097": {
+   "options": [
+    "true",
+    "true",
+    "undetermined",
+    "undetermined"
+   ],
+   "support": "partial",
+   "comment": "Le document ne mentionne pas explicitement le musée d'Assiout ni les Causeries d'Égypte.",
+   "rationale": "Le document mentionne que les Annales du Service des Antiquités ont été fondées en 1899 par M. Loret, et que le traité Égypte (1912) a été publié dans la collection Ars una. Les autres affirmations ne sont pas soutenues par le texte."
+  },
+  "v1-l-0098": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que Galilée a remarqué que chaque oscillation du lustre durait sensiblement le même temps, qu'elle soit large ou étroite (2). Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0099": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est vraie car Xue et al. (2021) est cité comme publié à NAACL 2021. L'option 1 n'est pas mentionnée comme publiée à NAACL 2021. L'option 2 est vraie car Procopio et al. (2021) est explicitement cité dans les actes de NAACL 2021. L'option 3 n'est pas mentionnée comme publiée à NAACL 2021."
+  },
+  "v1-l-0100": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les députés ont prêté serment de ne pas se séparer avant que la constitution soit établie. La citation « Aussitôt toutes les bouches profèrent le serment; tous les bras sont tendus vers Bailly, qui, debout et immobile, reçoit cet engagement solennel d'assurer par des lois l'exercice des droits nationaux. » et la formule du serment confirment cet engagement."
+  },
+  "v1-l-0101": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "À l'équilibre, les vitesses des réactions directe et inverse sont égales selon la loi de Van't Hoff. Les autres options sont contradictoires avec cette définition."
+  },
+  "v1-l-0102": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'option 0 est fausse car la loi de 1910 exigeait 30 cotisations et un âge de 65 ans, non 60 ans. L'option 1 est vraie car le document indique qu'il n'y avait aucune couverture légale contre la maladie et que les ouvriers devaient se tourner vers des sociétés de secours mutuel. L'option 2 est fausse car la loi de 1910 ne couvrait pas la maladie. L'option 3 est vraie car le document mentionne que les mineurs bénéficiaient d'une journée de 8 heures depuis 1905 et d'un régime de retraite antérieur à 1910."
+  },
+  "v1-l-0103": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la Mission a changé de nom pour devenir l'Institut français d'Archéologie orientale du Caire et a obtenu la personnalité civile. Les autres options ne sont pas soutenues par le texte."
+  },
+  "v1-l-0104": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les citations indiquent que les observations contraires doivent être examinées et que l'hypothèse doit être confrontée à l'ensemble des résultats. Les options 0, 1 et 2 contredisent cette démarche en écartant ou ignorant les observations contraires. L'option 3 correspond exactement à la démarche décrite."
+  },
+  "v1-l-0105": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le siège de la Chambre Nationale des Notaires du Cameroun est fixé dans la capitale politique Yaoundé. Les autres villes ne sont pas mentionnées comme siège."
+  },
+  "v1-l-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les députés du tiers-état rejetaient l'étiquette imposée car elle était humiliante et contraire à leur dignité. Les citations « On avait même déterminé les costumes, et imposé au tiers-état une étiquette humiliante. » et « Les hommes ne sont pas moins jaloux de leur dignité que de leurs droits: par une fierté bien juste, les cahiers défendaient aux députés de condescendre à tout cérémonial outrageant. » confirment cette raison."
+  },
+  "v1-l-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit le gradient comme un opérateur transformant un champ scalaire en champ vectoriel, et la divergence comme un opérateur transformant un champ vectoriel en champ scalaire. Le gradient est perpendiculaire aux surfaces où f est constante, pas parallèle."
+  },
+  "v1-l-0108": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "En première intention, les alginates sont à privilégier car ils forment un gel protecteur persistant 2 à 4 heures. Les autres options ne sont pas recommandées en première intention."
+  },
+  "v1-l-0109": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le corpus LDC 3.0 contient 59 255 phrases annotées en AMR. Les autres options correspondent à d'autres corpus ou sous-ensembles mentionnés ailleurs dans le document."
+  },
+  "v1-l-0110": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que le test de Levene met en évidence une hétérogénéité des variances. Les autres options ne correspondent pas à cette information."
+  }
+ }
+}

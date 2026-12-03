@@ -13,10 +13,14 @@ id = "generic-api-key"
 
     # Eval reports store each candidate's fingerprint under "key": the first
     # 16 hex digits of a SHA-256 (evals.key_rules.candidate_key), not a
-    # credential. Only that exact line in an eval benchmark report is allowed.
+    # credential. Only that exact line in an eval benchmark report, or in a
+    # component report of a frozen benchmark, is allowed.
     [[rules.allowlists]]
     description = "Candidate fingerprints in eval benchmark reports"
     condition = "AND"
-    paths = ['''^evals/benchmark/[^/]+\.json$''']
+    paths = [
+        '''^evals/benchmark/[^/]+\.json$''',
+        '''^evals/results/bench-v[0-9]+/components/[^/]+\.json$''',
+    ]
     regexTarget = "line"
     regexes = ['''^\s*"key": "[0-9a-f]{16}",?\s*$''']

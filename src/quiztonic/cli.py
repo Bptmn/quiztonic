@@ -97,8 +97,12 @@ def eval_command(
     """Run an evaluation suite against the real models (costs a few cents)."""
     # The ``evals`` package lives at the repository root, outside the installed package.
     sys.path.insert(0, str(Path.cwd()))
-    from evals.runner import CatalogCheckFailed, load_manifest, run_eval
+    from evals.runner import CatalogCheckFailed, is_benchmark, load_manifest, run_eval
 
+    if is_benchmark(suite):
+        raise typer.BadParameter(
+            "a frozen benchmark runs with `quiztonic bench run`", param_hint="--suite"
+        )
     try:
         load_manifest(suite)
     except FileNotFoundError:
@@ -167,8 +171,12 @@ def benchmark_command(
     # The ``evals`` package lives at the repository root, outside the installed package.
     sys.path.insert(0, str(Path.cwd()))
     import evals.benchmark as benchmark_module
-    from evals.runner import load_manifest
+    from evals.runner import is_benchmark, load_manifest
 
+    if is_benchmark(suite):
+        raise typer.BadParameter(
+            "a frozen benchmark runs with `quiztonic bench run`", param_hint="--suite"
+        )
     try:
         load_manifest(suite)
     except FileNotFoundError:
@@ -646,3 +654,12 @@ def blind_solve_command(
         f"{sum(bool(o.accepted) for o in judged)}, spent {solved.spent_usd:.4f} USD, "
         f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )
+
+
+def _register_bench() -> None:
+    from quiztonic.cli_bench import bench_app
+
+    app.add_typer(bench_app, name="bench")
+
+
+_register_bench()

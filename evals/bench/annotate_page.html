@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Annotation du vérifieur · __TITLE__</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;display:grid;grid-template-columns:minmax(26rem,1fr) 1fr;height:100vh}
+#q{padding:1rem 1.5rem;overflow:auto;border-right:1px solid #ccc}#doc{display:flex;flex-direction:column;height:100vh}
+#text{white-space:pre-wrap;overflow:auto;padding:1rem;font-size:.92rem;line-height:1.45}
+#bar{padding:.5rem 1rem;border-bottom:1px solid #ccc;display:flex;gap:.5rem}
+.opt{margin:.4rem 0;padding:.4rem;border:1px solid #ddd;border-radius:6px}.opt.sel{outline:2px solid #36c}
+.opt button{margin-right:.25rem}.on{background:#36c;color:#fff}mark{background:#ffe066}mark.cur{background:#ff922b}
+.help{color:#555;font-size:.85rem}.cite{background:#f4f4f4;padding:.3rem;margin:.3rem 0;cursor:pointer}
+textarea{width:100%;height:3.5rem}.warn{background:#fff3bf;padding:.4rem;border-radius:6px}
+</style></head><body>
+<div id="q"></div>
+<div id="doc"><div id="bar"><input id="find" placeholder="Rechercher dans le document (Entrée : suivant)" style="flex:1">
+<span id="hits"></span></div><div id="text"></div></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent), KEY='quiztonic-annot-'+D.name;
+// Storage can be refused (private window, data: URL): the page then works without it and says so.
+const store=(()=>{try{localStorage.setItem(KEY+'-probe','1');localStorage.removeItem(KEY+'-probe');return localStorage;}catch(e){return null;}})();
+let S=JSON.parse((store&&store.getItem(KEY))||'{"annotator":"","labels":{}}'), i=0, sel=0, hits=[], hit=-1;
+const L={true:'Vraie',false:'Fausse',undetermined:'Indéterminable'};
+function save(){if(store)store.setItem(KEY,JSON.stringify(S));}
+function lab(){const it=D.items[i];return S.labels[it.item]||(S.labels[it.item]={options:it.options.map(()=>null),support:null,comment:''});}
+function done(){return D.items.filter(it=>{const l=S.labels[it.item];return l&&l.options.every(x=>x)&&l.support;}).length;}
+function render(){const it=D.items[i], l=lab(), q=document.getElementById('q');
+q.innerHTML=(store?'':`<p class="warn">Ce navigateur refuse la sauvegarde automatique : exportez le JSON avant de fermer la page.</p>`)+`<p class="help">Question ${i+1}/${D.items.length} · ${done()} complètes · annotateur
+<input id="who" value="${S.annotator}" size="10"> · <button id="exp">Exporter le JSON</button></p>
+<p class="help">Raccourcis : ↑↓ option · v vraie · f fausse · i indéterminable · o/n/p citations (oui/non/partiel) · → ← question.
+D'après le document seul (pas vos connaissances) : « vraie » si le document l'établit, « fausse » s'il la contredit
+ou si elle est hors du document de façon évidente, « indéterminable » si le document ne permet pas de trancher.</p>
+<h3>${esc(it.stem)}</h3><p class="help">Type : ${it.type==='single'?'une seule réponse attendue':'plusieurs réponses possibles'}</p>`+
+it.options.map((o,k)=>`<div class="opt ${k===sel?'sel':''}"><b>${'ABCDEFGH'[k]}.</b> ${esc(o)}<br>`+
+['true','false','undetermined'].map(v=>`<button data-k="${k}" data-v="${v}" class="${l.options[k]===v?'on':''}">${L[v]}</button>`).join('')+`</div>`).join('')+
+`<h4>Les passages cités justifient-ils les options que vous avez marquées vraies ?</h4>`+
+['yes','partial','no'].map(v=>`<button data-s="${v}" class="${l.support===v?'on':''}">${{yes:'Oui',partial:'En partie',no:'Non'}[v]}</button>`).join(' ')+
+it.citations.map((c,k)=>`<div class="cite" data-c="${k}">« ${esc(c.quote)} »</div>`).join('')+
+`<p><textarea id="com" placeholder="Commentaire (une ligne, citez le passage)">${esc(l.comment)}</textarea></p>`;
+showDoc(it.document);
+q.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{l.options[+b.dataset.k]=b.dataset.v;save();render();});
+q.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{l.support=b.dataset.s;save();render();});
+q.querySelectorAll('.cite').forEach(c=>c.onclick=()=>find(it.citations[+c.dataset.c].quote.slice(0,60)));
+document.getElementById('com').oninput=e=>{l.comment=e.target.value;save();};
+document.getElementById('who').oninput=e=>{S.annotator=e.target.value;save();};
+document.getElementById('exp').onclick=exportJson;}
+let shown=null;function showDoc(id){if(shown===id)return;shown=id;document.getElementById('text').textContent=D.documents[id]||'(document absent)';hits=[];}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function find(term){const t=document.getElementById('text'), txt=D.documents[shown]||'';document.getElementById('find').value=term;
+if(!term){t.textContent=txt;return;}const low=txt.toLowerCase(), q=term.toLowerCase();let out='',p=0,n=0,j;
+while((j=low.indexOf(q,p))>=0){out+=esc(txt.slice(p,j))+'<mark>'+esc(txt.slice(j,j+q.length))+'</mark>';p=j+q.length;n++;}
+t.innerHTML=out+esc(txt.slice(p));hits=[...t.querySelectorAll('mark')];hit=-1;document.getElementById('hits').textContent=n+' trouvé(s)';next();}
+function next(){if(!hits.length)return;if(hit>=0)hits[hit].classList.remove('cur');hit=(hit+1)%hits.length;hits[hit].classList.add('cur');hits[hit].scrollIntoView({block:'center'});}
+document.getElementById('find').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(hits.length&&e.target.value===e.target.dataset.last)next();else{e.target.dataset.last=e.target.value;find(e.target.value);}}};
+function exportJson(){const blob=new Blob([JSON.stringify({benchmark:D.name,annotator:S.annotator,labels:S.labels},null,1)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`labels-${S.annotator||'anonyme'}.json`;a.click();}
+document.onkeydown=e=>{if(['INPUT','TEXTAREA'].includes(e.target.tagName))return;const it=D.items[i],l=lab();
+const m={v:'true',f:'false',i:'undetermined'}, s={o:'yes',p:'partial',n:'no'};
+if(e.key==='ArrowDown'){sel=Math.min(sel+1,it.options.length-1);render();}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);render();}
+else if(m[e.key]){l.options[sel]=m[e.key];sel=Math.min(sel+1,it.options.length-1);save();render();}
+else if(s[e.key]){l.support=s[e.key];save();render();}
+else if(e.key==='ArrowRight'&&i<D.items.length-1){i++;sel=0;render();}else if(e.key==='ArrowLeft'&&i>0){i--;sel=0;render();}};
+render();
+</script></body></html>

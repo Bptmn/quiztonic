@@ -84,31 +84,56 @@ def _pause(host: str) -> None:
     time.sleep(PAUSE_S["wikimedia" if wikimedia else "other"])
 
 
+def check_format(label: str, fmt: str, head: bytes) -> None:
+    """Refuse a file whose first bytes do not match its declared format ``fmt``."""
+    if fmt in _SIGNATURES:
+        if not head.startswith(_SIGNATURES[fmt]):
+            raise FetchError(f"{label}: not a {fmt} file (starts with {head[:8]!r})")
+    elif fmt == "webp":
+        if not (head.startswith(b"RIFF") and head[8:12] == b"WEBP"):
+            raise FetchError(f"{label}: not a WebP file")
+    elif fmt in _TEXT_FORMATS:
+        if b"\x00" in head:
+            raise FetchError(f"{label}: a {fmt} file with NUL bytes")
+    else:
+        raise FetchError(f"{label}: no download rule for format {fmt}")
+
+
 def check_signature(entry: Entry, head: bytes) -> None:
     """Refuse a file whose first bytes do not match the format the manifest declares."""
-    if entry.format in _SIGNATURES:
-        if not head.startswith(_SIGNATURES[entry.format]):
-            raise FetchError(f"{entry.id}: not a {entry.format} file (starts with {head[:8]!r})")
-    elif entry.format == "webp":
-        if not (head.startswith(b"RIFF") and head[8:12] == b"WEBP"):
-            raise FetchError(f"{entry.id}: not a WebP file")
-    elif entry.format in _TEXT_FORMATS:
-        if b"\x00" in head:
-            raise FetchError(f"{entry.id}: a {entry.format} file with NUL bytes")
-    else:
-        raise FetchError(f"{entry.id}: no download rule for format {entry.format}")
+    check_format(entry.id, entry.format, head)
 
 
 def _download(client: httpx.Client, entry: Entry, target: Path, budget: int) -> int:
-    """Stream the file of ``entry`` to ``target``; returns its size. Redirects checked by hand."""
+    """Stream the file of ``entry`` to ``target``; returns its size."""
     if entry.download is None:
         raise FetchError(f"{entry.id}: no download block")
-    url = entry.download.url
+    return download_file(
+        client,
+        label=entry.id,
+        url=entry.download.url,
+        fmt=entry.format,
+        target=target,
+        budget=budget,
+    )
+
+
+def download_file(
+    client: httpx.Client,
+    *,
+    label: str,
+    url: str,
+    fmt: str,
+    target: Path,
+    budget: int,
+    allowed_hosts: frozenset[str] = ALLOWED_HOSTS,
+) -> int:
+    """Stream ``url`` to ``target``; returns its size. Every redirect is checked by hand."""
     retries = 0
     for _ in range(MAX_REDIRECTS + MAX_RETRIES + 1):
         host = urlsplit(url).hostname or ""
-        if urlsplit(url).scheme != "https" or host not in ALLOWED_HOSTS:
-            raise FetchError(f"{entry.id}: host not allowed: {url}")
+        if urlsplit(url).scheme != "https" or host not in allowed_hosts:
+            raise FetchError(f"{label}: host not allowed: {url}")
         with client.stream("GET", url) as response:
             if response.is_redirect:
                 url = urljoin(url, response.headers["location"])
@@ -123,23 +148,23 @@ def _download(client: httpx.Client, entry: Entry, target: Path, budget: int) -> 
             response.raise_for_status()
             declared = int(response.headers.get("content-length", "0"))
             if declared > min(MAX_FILE_BYTES, budget):
-                raise FetchError(f"{entry.id}: {declared} bytes announced, above the cap")
+                raise FetchError(f"{label}: {declared} bytes announced, above the cap")
             size = 0
             partial = target.with_name(target.name + ".part")
             with partial.open("wb") as out:
                 for chunk in response.iter_bytes():
                     if size == 0:
-                        check_signature(entry, chunk[:16])
+                        check_format(label, fmt, chunk[:16])
                     size += len(chunk)
                     if size > min(MAX_FILE_BYTES, budget):
                         out.close()
                         partial.unlink()
-                        raise FetchError(f"{entry.id}: above the cap after {size} bytes")
+                        raise FetchError(f"{label}: above the cap after {size} bytes")
                     out.write(chunk)
             partial.replace(target)
             _pause(host)
             return size
-    raise FetchError(f"{entry.id}: too many redirects or 429 answers")
+    raise FetchError(f"{label}: too many redirects or 429 answers")
 
 
 def record(entry_id: str, sha256: str, size: int, manifest: Path = MANIFEST_PATH) -> None:

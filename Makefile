@@ -1,4 +1,5 @@
-.PHONY: install lint format typecheck test run demo eval corpus corpus-check
+.PHONY: install lint format typecheck test run demo eval corpus corpus-check \
+	bench-fetch bench-verify bench-check bench-estimate bench-smoke bench-dev bench-test bench-compare
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
@@ -43,3 +44,37 @@ corpus:
 # evals/datasets/corpus/results/ingestion_check.md (local, offline, free).
 corpus-check:
 	uv run python -I evals/corpus/check.py
+
+# Frozen benchmark (evals/datasets/bench-v1, DESIGN C-25, skill .claude/skills/benchmark).
+# Free: bring the downloads (release archive with RELEASE=bench-v1, else corpus copies and
+# original URLs), check every file against SHA256SUMS and the manifest, check the ingestion.
+bench-fetch:
+	uv run quiztonic bench fetch $(if $(RELEASE),--release $(RELEASE))
+	uv run quiztonic bench verify --require-downloads
+
+bench-verify:
+	uv run quiztonic bench verify
+
+bench-check:
+	uv run quiztonic bench check
+
+# Expected spend of a tier: make bench-estimate TIER=dev ARGS="--judge --repeat 2"
+bench-estimate:
+	uv run quiztonic bench estimate --tier $(or $(TIER),smoke) $(ARGS)
+
+# Paid (OpenRouter): each run checks its estimate against BUDGET (dollars) before any call.
+# smoke ~0.10 $, dev ~0.55 $, test ~0.57 $ without judge. The test split also needs REASON.
+bench-smoke:
+	uv run $(ENV_FILE) quiztonic bench run --tier smoke --budget-usd $(or $(BUDGET),0.2) $(ARGS)
+
+bench-dev:
+	uv run $(ENV_FILE) quiztonic bench run --tier dev --budget-usd $(or $(BUDGET),1.0) $(ARGS)
+
+bench-test:
+	uv run $(ENV_FILE) quiztonic bench run --tier test --budget-usd $(or $(BUDGET),1.0) \
+		--reason "$(REASON)" $(ARGS)
+
+# make bench-compare BASE=evals/results/bench-v1/runs/<a>.json CAND=evals/results/bench-v1/runs/<b>.json
+bench-compare:
+	uv run quiztonic bench compare $(foreach f,$(BASE),--baseline $(f)) \
+		$(foreach f,$(CAND),--candidate $(f))

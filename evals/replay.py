@@ -18,7 +18,7 @@ from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
 
 from evals.report import SuiteReport, _pct, _table
-from evals.runner import DATASETS_DIR, load_manifest, source_for, tracked
+from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
@@ -195,7 +195,7 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
 async def replay_item(
     model: StructuredModel,
     document: Document,
-    index: PassageIndex,
+    index: PassageIndex | None,
     item: ReplayItem,
     *,
     timeout_s: float,
@@ -204,9 +204,10 @@ async def replay_item(
 ) -> ReplayOutcome:
     """Verify one recorded candidate with ``model``.
 
-    ``evidence_k`` passages are retrieved per option, as in the product (§5.3); ``None`` gives
-    the verifier every passage of the document instead, with the same prompt. Model failures
-    and an invalid verifier output are non-verdicts (``accepted=None``).
+    ``evidence_k`` passages are retrieved per option from ``index``, as in the product (§5.3);
+    ``None`` gives the verifier every passage of the document instead, with the same prompt, and
+    needs no index. Model failures and an invalid verifier output are non-verdicts
+    (``accepted=None``).
     """
     candidate = item.candidate
     identity: dict[str, Any] = {
@@ -222,6 +223,8 @@ async def replay_item(
         if evidence_k is None:
             evidence = full_evidence(document)
         else:
+            if index is None:
+                raise ValueError("retrieved evidence needs a passage index")
             evidence = await gather_evidence(
                 index, document, candidate.stem, candidate.options, k=evidence_k
             )
@@ -597,12 +600,17 @@ async def run_budgeted(
     return stopped
 
 
+def read_report(path: Path) -> SuiteReport:
+    """A suite report, or the report inside a recorded benchmark run (pins and report)."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and {"pins", "report"} <= raw.keys():
+        raw = raw["report"]
+    return SuiteReport.model_validate(raw)
+
+
 def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, SuiteReport]]]:
     stems = [path.stem for path in sources]
-    reports = [
-        (stem, SuiteReport.model_validate_json(path.read_text(encoding="utf-8")))
-        for stem, path in zip(stems, sources, strict=True)
-    ]
+    reports = [(stem, read_report(path)) for stem, path in zip(stems, sources, strict=True)]
     return stems, reports
 
 
@@ -616,7 +624,9 @@ def ingest_documents(
     if unknown:
         raise ValueError(f"documents absent from the {suite!r} manifest: {', '.join(unknown)}")
     return {
-        document_id: ingest(source_for(entries[document_id], datasets_dir / suite), settings.limits)
+        document_id: ingest(
+            source_for(entries[document_id], datasets_dir / suite_folder(suite)), settings.limits
+        )
         for document_id in unique
     }
 

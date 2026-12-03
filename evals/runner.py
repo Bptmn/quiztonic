@@ -71,12 +71,37 @@ class ManifestEntry(BaseModel):
     options: QuizOptions
 
 
+def suite_folder(suite: str) -> str:
+    """Folder of a suite; a benchmark run names its suite ``bench-v1:<tier>``."""
+    return suite.split(":", 1)[0]
+
+
 def _manifest_path(suite: str, datasets_dir: Path) -> Path:
-    return datasets_dir / suite / "manifest.yaml"
+    return datasets_dir / suite_folder(suite) / "manifest.yaml"
+
+
+def is_benchmark(suite: str, datasets_dir: Path = DATASETS_DIR) -> bool:
+    """A frozen benchmark folder (DESIGN C-25): run it with ``quiztonic bench run`` only."""
+    path = _manifest_path(suite, datasets_dir)
+    if not path.is_file():
+        return False
+    raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return isinstance(raw, dict) and raw.get("kind") == "quiztonic-bench"
 
 
 def load_manifest(suite: str, datasets_dir: Path = DATASETS_DIR) -> list[ManifestEntry]:
+    """Documents of an evaluation suite, or the main files of a frozen benchmark.
+
+    Benchmark documents serve the commands that re-read a recorded benchmark run (replay,
+    retrieval, answer and key-rule checks); new runs go through ``quiztonic bench run``.
+    """
     raw = yaml.safe_load(_manifest_path(suite, datasets_dir).read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and raw.get("kind") == "quiztonic-bench":
+        from evals.bench.manifest import Benchmark
+        from evals.bench.run import entry_for
+
+        bench = Benchmark(datasets_dir / suite_folder(suite))
+        return [entry_for(bench, document) for document in bench.manifest.documents]
     return [ManifestEntry.model_validate(item) for item in raw]
 
 
