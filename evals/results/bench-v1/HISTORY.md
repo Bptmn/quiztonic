@@ -5,5 +5,7 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | Date | Run | Version | Niveau | Config | Commit | Livraison | Rejet 1er essai | Couverture | Clé exacte (juge) | $/question | p95 (s) | Réf. |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-03 | `2026-12-03_full_4627ea8a_nojudge` | 1.0.0 | full | `4627ea8a` | `d615b82d` | 98.6% | 30.2% | 91.7% | - | 0.0029 | 114 | oui |
+| 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r1` | 1.0.0 | dev | `4627ea8a` | `1127b8ba` | 98.9% | 33.8% | 88.6% | - | 0.0028 | 111 |  |
+| 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r2` | 1.0.0 | dev | `4627ea8a` | `1127b8ba` | 95.6% | 34.7% | 88.5% | - | 0.0029 | 115 |  |
 
 \* modifications non commitées au moment du run.
