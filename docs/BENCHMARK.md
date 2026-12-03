@@ -4,6 +4,14 @@ QuizTonic transforme un cours, un article ou un rapport en quiz à choix multipl
 
 Pour le détail : la méthode et ses sources sont dans [la note de stratégie](research/BENCHMARK_STRATEGY.md), la fiche technique du jeu de documents dans [`evals/datasets/bench-v1/README.md`](../evals/datasets/bench-v1/README.md) et la première mesure dans [`evals/results/bench-v1/REFERENCE.md`](../evals/results/bench-v1/REFERENCE.md).
 
+> **En bref**
+>
+> - **À quoi il sert** : dire si un changement de prompt, de modèle ou de réglage rend QuizTonic meilleur, pire, ou ne change rien, sur 33 documents qui ne bougent jamais.
+> - **Au quotidien** : les tests gratuits à chaque changement ; le test rapide (environ 0,08 $) pour vérifier que rien ne casse ; le jeu d'entraînement (environ 0,55 $) pour mesurer ; puis la comparaison, qui dit si l'écart dépasse le hasard.
+> - **Ce que dit la version 1** : 99 % des questions demandées sont livrées, et 2 % des questions livrées ont un défaut selon la référence. Mais 4 questions sur 5 se devinent sans lire le document, quand le hasard en donnerait 1 sur 4.
+> - **À quel point se fier à la référence** : elle est faite par des modèles (Claude, contrôlé par Mistral), pas par des personnes. Claude se trompe rarement sur la bonne réponse, mais il est sévère : une partie des défauts qu'il signale sont sans doute de fausses alertes.
+> - **Pour aller plus loin** : les chiffres clés en [section 9](#9-résultats-de-référence-version-1), les décisions à prendre en [section 10](#10-ce-qui-reste-à-décider).
+
 ## 1. Pourquoi un benchmark
 
 Changer un prompt ou un modèle peut améliorer une chose et en abîmer une autre. Pour le savoir, il faut une **règle graduée qui ne bouge pas** : les mêmes documents, les mêmes questions demandées, les mêmes calculs, à chaque mesure. Le benchmark est cette règle.
@@ -28,6 +36,8 @@ Pour chaque quiz :
 | Refus au premier essai | La part des questions que le vérifieur refuse la première fois. Chaque refus coûte un nouvel essai. |
 | Coût par question | En dollars, tout compris : génération, vérification, recherche des passages. |
 | Durée | Le temps pour un document entier, et surtout le pire temps courant (95 % des documents font mieux). |
+
+Et pour le vérifieur lui-même, **des erreurs plantées exprès** : on prend des questions qu'il a acceptées, on les abîme volontairement, puis on les lui fait relire. Trois sortes d'erreurs : la bonne réponse prévue remplacée par une mauvaise ; une mauvaise réponse remplacée par une affirmation vraie ; le passage cité remplacé par son voisin dans le document (« citation décalée »). On compte combien il en attrape.
 
 ## 3. Les documents
 
@@ -75,11 +85,15 @@ Pour savoir si le vérifieur fait bien son travail, il faut une référence : po
 1. **Claude, avec un raisonnement poussé**, lit chaque document en entier et juge chaque réponse : vraie, fausse ou impossible à trancher d'après le document. Il ne voit ni la bonne réponse prévue, ni l'avis du vérifieur.
 2. **Mistral Large**, d'une autre famille de modèles, fait le même travail de son côté. C'est un second avis indépendant : Claude et le générateur du produit sont tous deux des modèles d'Anthropic, et pourraient partager les mêmes angles morts.
 3. **Quand les deux ne concluent pas la même chose**, une passe d'arbitrage relit le document et les deux raisonnements, sans savoir lequel vient de qui. Ces questions sont marquées « confiance basse ».
-4. **La fiabilité de Claude est mesurée** sur 200 questions de lecture publiques (Belebele, publiées par Meta) dont la bonne réponse a été vérifiée par des personnes. Claude trouve la bonne réponse 195 fois sur 200 (97,5 %). Il est en revanche sévère : il verrait un défaut dans près d'une bonne question sur cinq.
+4. **La fiabilité de Claude est mesurée** sur 200 questions de lecture publiques (Belebele, publiées par Meta) dont la bonne réponse a été vérifiée par des personnes. Claude trouve la bonne réponse 195 fois sur 200 (97,5 %). Mais il est sévère. Sur les 148 questions affirmatives, toutes justes (les autres sont des « Laquelle n'est pas… », comptées à part), il en marque presque 1 sur 5 comme défectueuse, le plus souvent parce qu'il juge une mauvaise réponse impossible à trancher d'après le texte. S'il tolérait ce cas, il n'en marquerait plus que 1 sur 15.
 
-**Résultat.** Claude et Mistral donnent la même étiquette à 98 % des réponses proposées, mais ne signalent pas les mêmes questions comme défectueuses : Claude en voit 12, Mistral 6, dont 2 en commun. Les 14 désaccords ont été arbitrés, toujours en faveur de Claude. La référence compte donc 12 questions défectueuses sur 220 ; 204 sont en confiance haute, 14 en confiance basse.
+**Résultat.** Claude et Mistral donnent la même étiquette à 98 % des réponses proposées, mais ne signalent pas les mêmes questions comme défectueuses : Claude en voit 12, Mistral 6, dont 2 en commun. Les 14 désaccords ont été arbitrés, toujours en faveur de Claude : le second avis n'a changé aucun verdict. La référence compte donc 12 questions défectueuses sur 220 ; 204 questions sont en confiance haute, 14 en confiance basse, 2 entre les deux.
 
-**Ce qu'elle montre.** Le vérifieur laisse passer peu de défauts : 2 % des questions livrées. Mais il refuse beaucoup de bonnes questions, surtout quand une mauvaise réponse reste « impossible à trancher ».
+Vu la sévérité de Claude sur Belebele, **une partie de ces 12 défauts peut être de fausses alertes** : 6 d'entre eux ne tiennent qu'à une mauvaise réponse jugée impossible à trancher, et 10 sont en confiance basse.
+
+**Ce qu'elle montre.** Le vérifieur laisse passer peu de défauts : 2 % des questions livrées. Mais il refuse beaucoup de bonnes questions, surtout quand une mauvaise réponse reste « impossible à trancher » : le document ne dit ni qu'elle est vraie, ni qu'elle est fausse.
+
+D'où la **règle (b)**, à décider ([section 10](#10-ce-qui-reste-à-décider)) : dans ce cas, accepter la question au lieu de la refuser, à une condition. Un modèle d'une autre famille relit la question et ses passages sans connaître la bonne réponse ; s'il trouve une autre réponse défendable, la question reste refusée. Selon la référence, la règle (b) livrerait environ 60 questions de plus sur les 220 relues, avec le même taux de défauts qu'aujourd'hui : 1 sur 60.
 
 **Les limites, honnêtement :**
 
@@ -129,11 +143,11 @@ Configuration mesurée le 2026-12-03 : génération par Claude Haiku 5.5, vérif
 | Questions livrées | 359 sur 364 (99 %). Les 5 manquantes viennent du délai de 2 minutes. |
 | Citations retrouvées dans le document | 100 % |
 | Couverture du document | 92 % |
-| Refus au premier essai | environ 1 question sur 3 |
+| Refus au premier essai | environ 1 question sur 3, contre environ 1 sur 4 sur la petite suite `mini`, dont les quatre textes de manuel scolaire sont bien connus des modèles. Ici, les documents connus des modèles sont refusés 20 % du temps, les plus récents 41 %, et les questions difficiles 48 %. |
 | Coût par question | environ 0,003 $, soit 1 $ pour tout le benchmark |
-| Pire temps courant | environ 115 s par document (10 à 20 questions) |
-| Questions devinables sans lire | 4 sur 5 ; 38 % sur les textes aux faits inventés |
-| Erreurs plantées exprès et attrapées | 38 clés fausses sur 38, 76 mauvaises réponses vraies sur 76, mais 9 citations décalées sur 38 |
+| Pire temps courant | environ 115 s par document : au-dessus de la cible de 90 s du PRD, mais les documents du benchmark demandent jusqu'à 20 questions, contre 10 pour le quiz de la cible (la suite `mini`, 8 à 10 questions par document, est à 84 s). |
+| Questions devinables sans lire | 4 sur 5, quand le hasard en donne 1 sur 4 ; 38 % sur les textes aux faits inventés. Une mesure plus ancienne donnait 56 % sur deux de ces textes : d'autres questions (59 sur trois runs, contre 29 ici sur un seul), et des échantillons trop petits pour départager les deux chiffres. |
+| Erreurs plantées exprès et attrapées (section 2) | 38 bonnes réponses remplacées sur 38, 76 mauvaises réponses rendues vraies sur 76, mais seulement 9 citations décalées sur 38 : le vérifieur ne contrôle presque pas que le passage cité est le bon. |
 | Défauts parmi les questions livrées, selon la référence | 2 % |
 | Bonnes questions Belebele refusées par le vérifieur | plus d'1 sur 3 ; 1 sur 8 avec la règle (b) |
 | Fiabilité de Claude, la référence (Belebele) | bonne réponse dans 97,5 % des cas |
@@ -143,16 +157,26 @@ Entre deux mesures identiques, la livraison a varié d'environ 3 points et le re
 
 L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-v1/HISTORY.md).
 
-## 10. Limites connues
+## 10. Ce qui reste à décider
 
-- **Des questions trop faciles à deviner** : sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5 (38 % sur les textes aux faits inventés).
+| Décision | Recommandation | Coût |
+|---|---|---|
+| **Règle (b)** : accepter une question quand une mauvaise réponse est seulement « impossible à trancher » (section 5) | Oui, avec le contrôle par un modèle d'une autre famille. Mesurer sur le jeu d'entraînement avant et après. | Environ 0,55 $ par mesure, jusqu'à 3 mesures si l'écart est petit |
+| **Questions « Laquelle n'est pas… »** : le vérifieur n'a pas de règle pour elles | Les interdire à la génération : elles sont rares (2 sur 359). À mesurer en même temps que la règle (b). | Rien de plus |
+| **Critère de réussite du vérifieur et du juge** | Remplacer « 85 % d'accord avec la référence » par « au moins 8 mauvaises questions sur 10 attrapées, et au moins 9 bonnes sur 10 gardées ». L'accord trompe quand les défauts sont rares. | 0 $ |
+| **Calibrage du juge** sur la référence | Après le critère, qui fixe le seuil à atteindre. | Environ 2 $ |
+| **Facultatif** : une dizaine de questions vérifiées par une personne | Les prendre parmi les 14 en confiance basse. | 0 $, environ une demi-heure |
+
+## 11. Limites connues
+
+- **Des questions trop faciles à deviner** : sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5, quand le hasard en donne 1 sur 4 (38 % sur les textes aux faits inventés ; voir la section 9 pour l'ancien chiffre de 56 %).
 - **Le délai de 2 minutes par document** fait manquer quelques questions sur les longs documents.
 - **Le vérifieur refuse trop de bonnes questions**, surtout quand une mauvaise réponse reste impossible à trancher, et il ne sait pas juger les questions « Laquelle n'est pas… ».
 - **Le juge de qualité n'est pas encore calibré** : ses notes ne sont pas publiées comme des mesures.
 - **La référence est faite par des modèles**, sans contrôle humain (section 5).
 - **Le fournisseur exact qui sert chaque modèle** n'est pas encore enregistré avec chaque mesure.
 
-## 11. Petit glossaire
+## 12. Petit glossaire
 
 | Terme | Sens |
 |---|---|
