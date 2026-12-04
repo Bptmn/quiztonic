@@ -1,6 +1,6 @@
 # Premier levier sur les mauvaises réponses des questions faciles (2026-12-04)
 
-> **État au 2026-12-04** : à jour. Mesure du premier levier du chantier « mauvaises réponses » ([QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md), §4.6 et §5 point 2). Verdict : **pas de gain**, les deux réglages restent éteints. Référence de justesse faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
+> **État au 2026-12-04** : à jour. Mesure du premier levier du chantier « mauvaises réponses » ([QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md), §4.6 et §5 point 2). Verdict : **pas de gain**, les deux réglages restent éteints. L'explication par un écho de sens, avancée ci-dessous, a été mesurée ensuite et ne tient que pour quelques questions ([`easy-single-echo/`](../easy-single-echo/README.md)). Référence de justesse faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
 
 **Ce qui a été essayé.** Deux réglages, éteints par défaut (DESIGN C-43), allumés ensemble :
 
@@ -29,7 +29,7 @@ Comparaison appariée par document avec les deux runs de référence `2026-12-04
 | Option nettement plus longue qui est la bonne réponse | 30 sur 53 | 0 sur 16 | supprimé par construction |
 | Défauts sur 8 documents (90 questions) | 1 (run 1) | 1 | identique |
 
-- **La devinabilité ne baisse pas.** Les mauvaises réponses viennent bien du document, mais sur les faits inventés la bonne réponse se devine par un écho de sens avec l'énoncé : une matière « blanche » appelle « cendre de lune », un objet « laiteux » appelle « verre de brume ». L'origine des mauvaises réponses n'y change rien.
+- **La devinabilité ne baisse pas.** Les mauvaises réponses viennent bien du document, mais l'origine des mauvaises réponses n'y change rien. On a d'abord cru à un écho de sens avec l'énoncé : une matière « blanche » appelle « cendre de lune ». La mesure qui a suivi ([`easy-single-echo/`](../easy-single-echo/README.md)) montre que la cause principale est autre : les documents inventés suivent le monde réel, et la bonne réponse y est souvent la seule réaliste.
 - **C'est plus lent et plus cher.** Le générateur écrit en moyenne 1 050 tokens par essai, contre 450. Le coût de génération passe de 0,09 à 0,17 $ par run, et 13 essais dépassent le délai, contre 1 par run. Le délai de 120 s par document est atteint, et 2 questions manquent.
 - **La justesse ne bouge pas.** Le seul défaut trouvé vient du levier lui-même : à « Que rejette une plante le jour ? », la mauvaise réponse « De l'eau » est prise de ce que le document attache à la respiration, mais il dit aussi que les feuilles laissent sortir de la vapeur d'eau.
 
