@@ -11,15 +11,15 @@
   "text_sha256": "995ee88b0699e047b9c54506bc76b3b4f592091ac0c3632df231a2deae340e4d"
  },
  "documents/fiction-en-halvren-tide-clock/variants/document.pdf": {
-  "chars": 3809,
+  "chars": 3822,
   "damaged_pages": [],
   "document": "fiction-en-halvren-tide-clock",
   "language": "en",
   "pages": 2,
-  "passages": 5,
+  "passages": 4,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "a1f270aafe3e8c518d933640edcbac19efaaf61e604f8d788652f1e3b27ad69b"
+  "text_sha256": "7d031efbd801aa6de8a78b13fa115528de86d9a2e9a8510c1fd8e38a8ebe80ea"
  },
  "documents/fiction-en-halvren-tide-clock/variants/scan.pdf": {
   "document": "fiction-en-halvren-tide-clock",
@@ -48,15 +48,15 @@
   "text_sha256": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320"
  },
  "documents/fiction-fr-archipel-kerstal/variants/document.pdf": {
-  "chars": 5156,
+  "chars": 5175,
   "damaged_pages": [],
   "document": "fiction-fr-archipel-kerstal",
   "language": "fr",
   "pages": 3,
-  "passages": 7,
+  "passages": 5,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "df19c4a81cc0e7cf378eb4037c84edafb96ed905fea5b1d58de6d99c0cf07f9e"
+  "text_sha256": "0f7f99111401fc0a5b5a547d399e6b487c83347131f6bcc724f88fc543c044bf"
  },
  "documents/fiction-fr-archipel-kerstal/variants/scan.pdf": {
   "document": "fiction-fr-archipel-kerstal",
@@ -74,7 +74,7 @@
   "text_sha256": "f18233178cf48b8844f2bed458ed1ed01e0cea8eb861887fa97611405f7e30bf"
  },
  "documents/fiction-fr-glaciers-valdessie/variants/document.pdf": {
-  "chars": 7391,
+  "chars": 7424,
   "damaged_pages": [],
   "document": "fiction-fr-glaciers-valdessie",
   "language": "fr",
@@ -82,7 +82,7 @@
   "passages": 7,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "7135645477a13a2dbcada5e64a95519ca223bb9e033ba53b102f8e4c46b8bcdb"
+  "text_sha256": "966857887cb449a00c762c7aeb331874ffddbadbb72a3eb76147f2a4201b7aec"
  },
  "documents/fiction-fr-glaciers-valdessie/variants/scan.pdf": {
   "document": "fiction-fr-glaciers-valdessie",
@@ -122,15 +122,15 @@
   "text_sha256": "8bd67b11c93045a13196d094f2c1207af86a3fabf68530c3a04e9ea1b665aeec"
  },
  "documents/long-fr-thiers-revolution/thiers_revolution.pdf": {
-  "chars": 90263,
+  "chars": 90341,
   "damaged_pages": [],
   "document": "long-fr-thiers-revolution",
   "language": "fr",
   "pages": 21,
-  "passages": 97,
+  "passages": 103,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "33ecd743ea24a3b5d15dcaa0b30af29533b0cf7f623cdf5047c20784f1e6aa68"
+  "text_sha256": "30eeaa492f0e243adc5c0b787ca6acdd7813d0104acfa3a889a3bff4c1c4b8b6"
  },
  "documents/long-fr-thiers-revolution/thiers_revolution.txt": {
   "chars": 90327,
@@ -141,7 +141,7 @@
   "passages": 102,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "24d546d0b3432953ffde701337fca14c9b3ccfff62aa694553286262918762ee"
+  "text_sha256": "1488b24043329ad83a955c123dd1c5530df0c36c73fccd39c5f96d36c3cb0217"
  },
  "documents/mini-en-plate-tectonics/plate_tectonics.md": {
   "chars": 9473,
@@ -155,15 +155,15 @@
   "text_sha256": "af5d4448cc234e7e71f8b0e4a4e44ad2bf9086128d3b1c6f6c9dfe9a6517899c"
  },
  "documents/mini-en-vaccines/vaccins.pdf": {
-  "chars": 8908,
+  "chars": 8932,
   "damaged_pages": [],
   "document": "mini-en-vaccines",
   "language": "en",
   "pages": 3,
-  "passages": 9,
+  "passages": 10,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "d236148cfd6cd1d47743177489ea7d54fae2a15dc7c861c60aa9a7b35f99d0ee"
+  "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf"
  },
  "documents/mini-en-vaccines/vaccins.txt": {
   "chars": 8948,
@@ -174,18 +174,18 @@
   "passages": 10,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "8cd09c528b75a4f5e6179c1df040ac726ff5e58ecce279a3463dad4141339abb"
+  "text_sha256": "dfc17b39cab8caf7bbcc521ac3b90fbd079bd61ca5223839bc26b687136d800a"
  },
  "documents/mini-fr-photosynthese/photosynthese.pdf": {
-  "chars": 9750,
+  "chars": 9775,
   "damaged_pages": [],
   "document": "mini-fr-photosynthese",
   "language": "fr",
   "pages": 3,
-  "passages": 11,
+  "passages": 12,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "54df9b07067d6d0ab09f57ee79d038f31736c865535d0ad947658221c8e4fd38"
+  "text_sha256": "416e6d7e876b753ed5b0e3256d356522abcdba8f7dbf38979c0e66ff5434d2b1"
  },
  "documents/mini-fr-photosynthese/photosynthese.txt": {
   "chars": 9790,
@@ -196,7 +196,7 @@
   "passages": 12,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "edd3682e8d1ec66f0a240205bab2c4dec076252ad88b5dfde3c940c1a971a312"
+  "text_sha256": "2402a13d9d33653d423315b7fa9cf0a52cdedadad66c1c43c56667c5c2843e52"
  },
  "documents/mini-fr-photosynthese/variants/scan.pdf": {
   "document": "mini-fr-photosynthese",
@@ -225,207 +225,207 @@
   "text_sha256": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4"
  },
  "downloads/acl-en-bert/N19-1423.pdf": {
-  "chars": 63625,
+  "chars": 63884,
   "damaged_pages": [],
   "document": "acl-en-bert",
   "language": "en",
   "pages": 16,
-  "passages": 67,
+  "passages": 75,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "e773d518f99301b21ba6511f9d9c46f965caf1bb8c17de58e5cc42a397ccb9ae"
+  "text_sha256": "9cd699b29f6adf15e7dd2ffae20af16fc9f8b86281374b4d86db7a0cd2306145"
  },
  "downloads/anssi-fr-cybersecurite-startups/guide.pdf": {
-  "chars": 62084,
+  "chars": 62459,
   "damaged_pages": [],
   "document": "anssi-fr-cybersecurite-startups",
   "language": "fr",
   "pages": 40,
-  "passages": 72,
+  "passages": 61,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "1b7a570a3d3346b2f7cfa3153af273a1c0bfc917d9dffb2d116c494048a7d53c"
+  "text_sha256": "9fe9bf4837a1c8a1e8130e6b65266676a5f7d2f876cb8d381362fbd755d56eac"
  },
  "downloads/datagouv-fr-programme-maternelle/programme.pdf": {
-  "chars": 95855,
+  "chars": 95955,
   "damaged_pages": [],
   "document": "datagouv-fr-programme-maternelle",
   "language": "fr",
   "pages": 26,
-  "passages": 98,
+  "passages": 124,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "5eeef075bfc8539861bb0a00aaad1008026d91148b58dce1bb8fbec9364af5e7"
+  "text_sha256": "c1f88fd81bd562ddd84158fdbda65c13b1bf0f81ada97b7ef8bd70438e21cba0"
  },
  "downloads/datagouv-fr-si-vaccin/description.pdf": {
-  "chars": 5096,
+  "chars": 5107,
   "damaged_pages": [],
   "document": "datagouv-fr-si-vaccin",
   "language": "fr",
   "pages": 3,
-  "passages": 6,
+  "passages": 7,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "4320e36a15c732f9515b81cc6158d5f6924aae03a3fdf9015e054179e3c921fb"
+  "text_sha256": "17286eb359028b57c485eaf9614fae57688b1ad9ead1196d782ed66b235bdfba"
  },
  "downloads/dinum-fr-guide-ia-agents/guide.pdf": {
-  "chars": 78427,
+  "chars": 78733,
   "damaged_pages": [],
   "document": "dinum-fr-guide-ia-agents",
   "language": "fr",
   "pages": 44,
-  "passages": 91,
+  "passages": 87,
   "sections": 1,
   "skipped_pages": [
    1
   ],
-  "text_sha256": "b468b8c4491977f0d60a0efe65474cd8dee88f53a069e1ac2dd1beaeacee0fa1"
+  "text_sha256": "38cfb0b27d4a9104b81281752a1d411d77a0c11a1f9c112747fbb249d2f34daf"
  },
  "downloads/dumas-fr-grossesse-troubles/these.pdf": {
-  "chars": 97213,
+  "chars": 97645,
   "damaged_pages": [],
   "document": "dumas-fr-grossesse-troubles",
   "language": "fr",
   "pages": 66,
-  "passages": 116,
+  "passages": 107,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "6b72b9fc1969683cbd958a9b9df397ebe635cf4fd448214ff1b26d369c36d5be"
+  "text_sha256": "d2c10b21a2f3dc6bb1c82b5f13a0fbe440ed853180b1edcd43b9cb9ce4c7cc9b"
  },
  "downloads/dumas-fr-lambert-memoire/memoire.pdf": {
-  "chars": 99562,
+  "chars": 99698,
   "damaged_pages": [],
   "document": "dumas-fr-lambert-memoire",
   "language": "fr",
   "pages": 45,
-  "passages": 108,
+  "passages": 134,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "f74df40bca563e35bd08b2f4a9db1dba788d0672aba1626645a74cf5c7a9e214"
+  "text_sha256": "24d9ac5351486fed5958de2d72612885873da93be05ae983ee6cbe4729855432"
  },
  "downloads/ec-fr-etat-union-2026/discours.pdf": {
-  "chars": 56022,
+  "chars": 56220,
   "damaged_pages": [],
   "document": "ec-fr-etat-union-2026",
   "language": "fr",
   "pages": 17,
-  "passages": 61,
+  "passages": 59,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "fd187b2c5035c3e08b41127620efb88a1c9bc8569750784aa69cbd5b4c579a27"
+  "text_sha256": "2be4fdd28d7a877413b5b31cbd121f8bc1b3095664401a725f56e75fb16dda92"
  },
  "downloads/hal-fr-cinetique-chimique/cours.pdf": {
-  "chars": 94798,
+  "chars": 95229,
   "damaged_pages": [],
   "document": "hal-fr-cinetique-chimique",
   "language": "fr",
   "pages": 39,
-  "passages": 107,
+  "passages": 112,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "b78bc311e8496e40bdf46a60a136f9523bd6535099ff35be6c87df364f36fbd2"
+  "text_sha256": "c3dda278ef2d6a294a7510b2fb19ed076c12b55e194cb54768e6a065b14d5383"
  },
  "downloads/hal-fr-droit-notarial/cours.pdf": {
-  "chars": 77536,
+  "chars": 77700,
   "damaged_pages": [],
   "document": "hal-fr-droit-notarial",
   "language": "fr",
   "pages": 32,
-  "passages": 101,
+  "passages": 100,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "302926ca0b5f6cfda3a020f3dd3ddf462f27b92a66dbcf2b5c4a644ddf65f85d"
+  "text_sha256": "0b61f422fe86dddd8cf901e18938b044a95ab03db1c5537b9844c99bd1e8fb7c"
  },
  "downloads/hal-fr-financement-organisations/cours.pdf": {
-  "chars": 80382,
+  "chars": 80517,
   "damaged_pages": [],
   "document": "hal-fr-financement-organisations",
   "language": "fr",
   "pages": 33,
-  "passages": 86,
+  "passages": 101,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "a108c78f225742affefb07615e61279bc199ba4b3485551c8b6c771b6d7922dd"
+  "text_sha256": "d24d45abf1e3ff105637ec82a98626240a4a419361b7c70f2ca2dbeeee6737cf"
  },
  "downloads/hal-fr-graphes-connaissances/slides.pdf": {
-  "chars": 13452,
+  "chars": 13553,
   "damaged_pages": [],
   "document": "hal-fr-graphes-connaissances",
   "language": "fr",
   "pages": 37,
-  "passages": 15,
+  "passages": 14,
   "sections": 1,
   "skipped_pages": [
    16,
    17
   ],
-  "text_sha256": "329dec333048a1203e93756f95cbe543a6752102a8a5f7bbbe098dda57f5bf35"
+  "text_sha256": "f61069eb7e1ee4441905a8ceedb39aab0e23a618b33f7d367a35c18f5e5e2518"
  },
  "downloads/hal-fr-magnetostatique/cours.pdf": {
-  "chars": 50275,
+  "chars": 50727,
   "damaged_pages": [],
   "document": "hal-fr-magnetostatique",
   "language": "fr",
   "pages": 41,
-  "passages": 60,
+  "passages": 51,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "e37212e16fcef90defaff537121e05247029809b1beb790f9d35840170ed3b94"
+  "text_sha256": "331cb388689ac2d01be9dcef7752dbdd6a28700cccd11ec685ba61b9e8d82276"
  },
  "downloads/hal-fr-optimisation/cours.pdf": {
-  "chars": 110406,
+  "chars": 111289,
   "damaged_pages": [],
   "document": "hal-fr-optimisation",
   "language": "fr",
   "pages": 86,
-  "passages": 137,
+  "passages": 115,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "5ff6415b73e6dd2ef8b3cd3bdfb28f4eb1433d4e0a8ddb580884387460e48092"
+  "text_sha256": "69c3cc0c2b15a7a428dca3e0715155b3a15a004c7d43070f7dcbe7d7a6307848"
  },
  "downloads/hal-fr-pensee-economique/cours.pdf": {
-  "chars": 18197,
+  "chars": 18266,
   "damaged_pages": [],
   "document": "hal-fr-pensee-economique",
   "language": "fr",
   "pages": 11,
-  "passages": 20,
+  "passages": 21,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "37033b561dce5ca92087f7784bc27152fc6384f443c14c33b94b4f36e57cf51c"
+  "text_sha256": "bdff5da1ec7eb6764ff9efb0a1c7ec388d55df6af19efb14799b116cb1433f94"
  },
  "downloads/hal-fr-taln-amr/article.pdf": {
-  "chars": 33575,
+  "chars": 33655,
   "damaged_pages": [],
   "document": "hal-fr-taln-amr",
   "language": "fr",
   "pages": 12,
-  "passages": 37,
+  "passages": 44,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "ed1179e5420b00f13c4e46e3c77b4a291696193daf45f00a7318e9acd2781af7"
+  "text_sha256": "00b2cbfce2aecee419ee0888c79d6756a3a084058d18fa06f8ac1e6d28678dee"
  },
  "downloads/halshs-fr-belle-epoque/cours.pdf": {
-  "chars": 61974,
+  "chars": 62092,
   "damaged_pages": [],
   "document": "halshs-fr-belle-epoque",
   "language": "fr",
   "pages": 24,
-  "passages": 66,
+  "passages": 73,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "3278f1f15fcef6dbea9267f9731d278fc780576f6e5de5af61d4889326f2301e"
+  "text_sha256": "ef818198739290a7bb0a7d89c5356462d0e31f67d0e1b4f2835c10870f6fe29b"
  },
  "downloads/halshs-fr-sociologie-recherche/slides.pdf": {
-  "chars": 20793,
+  "chars": 20883,
   "damaged_pages": [],
   "document": "halshs-fr-sociologie-recherche",
   "language": "fr",
   "pages": 40,
-  "passages": 23,
+  "passages": 20,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "2406fb6a6edac8d53635e69f9f3f1ede826fd4ff65d13bfa8c10b29e1e783192"
+  "text_sha256": "14af7f7a6722d69e17dc521457dfcd849ecb1a851c874ffc0b6634e162c8d38f"
  },
  "downloads/mdn-fr-redirections/index.md": {
   "chars": 16392,
@@ -439,18 +439,18 @@
   "text_sha256": "fac13b87461c68eceaf322f0d15e0e681829182fdcd47ecd29bcb9be0c2d439a"
  },
  "downloads/nist-en-sp1270/NIST.SP.1270.pdf": {
-  "chars": 224996,
+  "chars": 225321,
   "damaged_pages": [],
   "document": "nist-en-sp1270",
   "language": "en",
   "pages": 86,
-  "passages": 239,
+  "passages": 305,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "d3b2e82bd393e9c8cec018eefc05d5f2ca7b253d9bf2aa932b2f728c0ca73054"
+  "text_sha256": "26fb7a977f1d8141c235a6a963c12a5add1978281978226b4e4a1eb590ca8faf"
  },
  "downloads/zenodo-en-metadata-guide/guide.pdf": {
-  "chars": 23392,
+  "chars": 23492,
   "damaged_pages": [],
   "document": "zenodo-en-metadata-guide",
   "language": "en",
@@ -458,19 +458,19 @@
   "passages": 26,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "67e88867255aec0d82b187b45308a21711b6101778ae08a44467e402f61b0c29"
+  "text_sha256": "9437d7f3d5f89d809ccad5815169eb79c5e2b13e1022386910bce2eb7abc11c8"
  },
  "downloads/zenodo-en-model-cards/slides.pdf": {
-  "chars": 9488,
+  "chars": 9555,
   "damaged_pages": [],
   "document": "zenodo-en-model-cards",
   "language": "en",
   "pages": 23,
-  "passages": 11,
+  "passages": 9,
   "sections": 1,
   "skipped_pages": [
    17
   ],
-  "text_sha256": "693ed65d8dd5d78627cf47b307495e4d5507dd36bd7681925267065aa572607f"
+  "text_sha256": "3b195cafb8f6a6b420964df59c792665b327260fa6440ce6725ca24fa9f03df3"
  }
 }

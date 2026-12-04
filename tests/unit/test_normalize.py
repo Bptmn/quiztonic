@@ -1,3 +1,5 @@
+from quiztonic.ingestion.normalize import LINE_BREAK as LB
+from quiztonic.ingestion.normalize import PARAGRAPH_BREAK as PB
 from quiztonic.ingestion.normalize import find_quote, normalize_text
 
 
@@ -50,3 +52,21 @@ def test_normalize_replaces_lone_surrogates():
     text = normalize_text("Le ch\ud800ne et la lune\udfff.")
     assert text == "Le ch�ne et la lune�."
     text.encode("utf-8")
+
+
+def test_line_and_paragraph_separators_survive_line_joining():
+    # PDF extraction marks the breaks that carry structure (layout.py).
+    raw = f"Plan{PB}1) La cellule{LB}- le noyau qui\ncontient l'ADN{LB}- la membrane"
+    expected = "Plan\n\n1) La cellule\n- le noyau qui contient l'ADN\n- la membrane"
+    assert normalize_text(raw) == expected
+
+
+def test_separators_are_folded_with_the_surrounding_whitespace():
+    assert normalize_text(f"a {LB} b\n{PB}\n\nc") == "a\nb\n\nc"
+    assert normalize_text(f"a{LB}b", keep_line_breaks=True) == "a\nb"
+    assert normalize_text(f"x{LB}{PB}y") == "x\n\ny"
+
+
+def test_dehyphenation_does_not_cross_a_kept_line_break():
+    assert normalize_text("exem-\nple") == "exemple"
+    assert normalize_text(f"Mill (1806-{LB}1873)") == "Mill (1806-\n1873)"

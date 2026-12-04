@@ -70,7 +70,7 @@ class Pins(BaseModel):
     judge: bool
     started_at: str
     reason: str | None = None
-    # Absent from the runs recorded before 2026-12-04: compare then warns instead of checking.
+    # Absent from the runs recorded before DESIGN 0.25 (C-34): compare warns instead of checking.
     ingestion: IngestionPin | None = None
 
 

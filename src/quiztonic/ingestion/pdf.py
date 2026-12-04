@@ -15,6 +15,7 @@ from quiztonic.domain.errors import (
     TooManyPages,
     UnsupportedMediaType,
 )
+from quiztonic.ingestion.layout import mark_line_breaks, read_lines
 
 MIN_PAGE_CHARS = 50
 # A text layer is damaged when at least this share of its visible characters are glyphs
@@ -54,7 +55,11 @@ _SKIP_REASONS: dict[SkipReason, tuple[str, str]] = {
 
 @dataclass(frozen=True)
 class PdfPage:
-    """One page: its raw text, or ``None`` with the reason when it has no usable text."""
+    """One page: its raw text, or ``None`` with the reason when it has no usable text.
+
+    The raw text keeps PDFium's "\\r\\n" for wrapped lines; the breaks that carry structure are
+    already ``LINE_BREAK`` or ``PARAGRAPH_BREAK`` (``layout.py``).
+    """
 
     text: str | None
     skip_reason: SkipReason | None = None
@@ -107,6 +112,7 @@ def _extract_page(pdf: pdfium.PdfDocument, index: int) -> PdfPage:
         textpage = page.get_textpage()
         try:
             text = _clean_page_text(textpage.get_text_bounded())
+            text = mark_line_breaks(text, read_lines(textpage))
         finally:
             textpage.close()
         chars = sum(1 for char in text if not char.isspace())
