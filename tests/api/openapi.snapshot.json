@@ -635,6 +635,11 @@
             "title": "Cost Usd",
             "type": "number"
           },
+          "estimated": {
+            "default": false,
+            "title": "Estimated",
+            "type": "boolean"
+          },
           "input_tokens": {
             "title": "Input Tokens",
             "type": "integer"
