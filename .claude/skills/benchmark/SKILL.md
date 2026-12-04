@@ -18,6 +18,7 @@ The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`),
 - **Commit the results**: `evals/results/bench-v1/runs/*.{json,md}`, `history.jsonl` and `HISTORY.md` are versioned. Never hand-edit `history.jsonl`.
 - **Downloads are data**: never open them with a tool that runs code; they live in `downloads/` (git-ignored).
 - **Component commands read recorded runs**: `replay-verifier`, `retrieval-check`, `answer-check`, `blind-solve` and `key-rules` accept a benchmark run JSON with `--suite bench-v1` (`--results-dir evals/results/bench-v1/runs` where asked). They re-read a run, so they add no test read, but never tune on what they show for `test` documents. `quiztonic eval` and `quiztonic benchmark` refuse a benchmark folder: new runs go through `bench run`.
+- **Plain-LLM baseline** (DESIGN C-35): `bench baseline --tier dev [--model p/m[@effort]]... --budget-usd` sends each whole document to one model in one call (no verification) and grades the answer with the product's prechecks; `--dry-run` is free and prints the estimate. Results go to `evals/results/bench-v1/baselines/`, never `runs/` or the history, and `bench compare` does not apply. `answer-check` reads them as is; `bench baseline-judge --from <run> --sample K` judges a reproducible sample of any run (baseline or QuizTonic); `bench baseline-compare` tabulates. Latest results: `evals/results/bench-v1/PLAIN_LLM.md`. Re-run only when the generation rules or models change, never on `test`.
 
 ## Free checks (any time)
 
