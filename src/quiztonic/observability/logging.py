@@ -26,7 +26,12 @@ def configure_logging(level: str = "INFO", log_format: LogFormat = "auto") -> No
     if console:
         processors += [
             structlog.processors.TimeStamper(fmt="%Y-%m-%d %H:%M:%S", utc=False),
-            structlog.dev.ConsoleRenderer(colors=not os.environ.get("NO_COLOR")),
+            structlog.dev.ConsoleRenderer(
+                colors=not os.environ.get("NO_COLOR"),
+                # The default (rich) formatter prints every frame's local variables, which hold
+                # the document text and the ASGI scope with the client's Authorization header.
+                exception_formatter=structlog.dev.plain_traceback,
+            ),
         ]
     else:
         processors += [

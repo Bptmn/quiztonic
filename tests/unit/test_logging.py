@@ -70,3 +70,19 @@ def test_console_rendering_keeps_exceptions(monkeypatch: pytest.MonkeyPatch) -> 
         structlog.get_logger().exception("failed")
     out = stream.getvalue()
     assert "failed" in out and "ValueError" in out and "boom" in out
+
+
+def test_console_tracebacks_never_print_local_variables(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Frame locals of a failing request hold the document text and the Authorization header.
+    stream = io.StringIO()
+    monkeypatch.setattr("sys.stdout", stream)
+    configure_logging(log_format="console")
+    document_text = "Zorglub confidential paragraph 7f3a9c"
+    authorization = "Bearer qt_secret_client_key"
+    try:
+        raise RuntimeError(f"failed after {len(document_text) + len(authorization)} chars")
+    except RuntimeError:
+        structlog.get_logger().exception("unhandled_exception")
+    out = stream.getvalue()
+    assert "RuntimeError" in out
+    assert document_text not in out and authorization not in out
