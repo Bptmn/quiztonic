@@ -390,7 +390,7 @@ def precheck(
 ) -> list[Citation] | Failure:
     """Run the deterministic checks; return the resolved citations or the first failure.
 
-    ``key_length_check`` adds ``key_length_cue`` (DESIGN C-new), off by default.
+    ``key_length_check`` adds ``key_length_cue`` (DESIGN C-43), off by default.
     """
     failure = _check_options(candidate) or _check_key(candidate, slot) or _check_stem(candidate)
     if failure is None and key_length_check:

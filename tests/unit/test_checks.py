@@ -344,7 +344,7 @@ def test_stem_check_runs_before_the_citations(doc: Document) -> None:
     assert isinstance(result, Failure) and result.code == "negated_stem"
 
 
-# --- key length cue (DESIGN C-new) ------------------------------------------------------------
+# --- key length cue (DESIGN C-43) ------------------------------------------------------------
 
 
 def _with_options(options: list[str], key: int = 0) -> CandidateQuestion:

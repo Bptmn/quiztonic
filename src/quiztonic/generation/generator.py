@@ -105,7 +105,7 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
     Both depend on the settings only, so the system prompt stays the same for every slot of a
     document (DESIGN C-38).
     """
-    if ctx.settings.easy_distractors:  # DESIGN C-new
+    if ctx.settings.easy_distractors:  # DESIGN C-43
         messages = with_system_section(messages, fragment("easy_distractors"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39) et 0.next (C-new, le levier du §4.6), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
+| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39) et 0.36 (C-43, le levier du §4.6), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
 | **Dépense** | 1,04 $ (0,90 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6) ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
@@ -365,7 +365,7 @@ On ne pouvait pas trancher #4 en relançant Belebele : l'échantillon est fixe, 
 
 ### 4.6 Premier levier sur les mauvaises réponses : pas de gain (2026-12-04)
 
-**Ce qui a été essayé.** Deux réglages, éteints par défaut (DESIGN C-new), allumés ensemble pour la mesure :
+**Ce qui a été essayé.** Deux réglages, éteints par défaut (DESIGN C-43), allumés ensemble pour la mesure :
 
 - **Des mauvaises réponses prises dans le document** (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`). Une section ajoutée à la consigne du générateur ([`easy_distractors.md`](../../src/quiztonic/llm/prompts/easy_distractors.md)) demande, pour une question facile, trois mauvaises réponses du même type que la bonne, que le document attache à autre chose : une autre date, un autre nom, un autre terme qu'il cite. Elle demande aussi de vérifier que le document ne les rend pas vraies, et quatre options de même forme et de même longueur. Elle n'ajoute aucun indice de forme. C'est la définition du §2.3, et la règle 29 de Haladyna et al. (2002) : des mauvaises réponses plausibles.
 - **Un contrôle gratuit de la longueur** (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Avant le vérifieur, il refuse une question à réponse unique dont la bonne réponse dépasse chaque mauvaise réponse d'au moins 10 caractères et 10 %, et demande au générateur de rééquilibrer. Haladyna et al. (2002) demandent des options de longueur à peu près égale (règle 24) et pas de bonne réponse qui se remarque (règle 28). Le contrôle ne regarde que la bonne réponse : c'est elle qui donne l'indice, et exiger quatre longueurs égales forcerait du remplissage.

@@ -2,7 +2,7 @@
 
 > **État au 2026-12-04** : à jour. Mesure du premier levier du chantier « mauvaises réponses » ([QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md), §4.6 et §5 point 2). Verdict : **pas de gain**, les deux réglages restent éteints. Référence de justesse faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
 
-**Ce qui a été essayé.** Deux réglages, éteints par défaut (DESIGN C-new), allumés ensemble :
+**Ce qui a été essayé.** Deux réglages, éteints par défaut (DESIGN C-43), allumés ensemble :
 
 - `QUIZTONIC_GENERATION__EASY_DISTRACTORS=true` : la consigne du générateur reçoit la section [`easy_distractors.md`](../../../../../src/quiztonic/llm/prompts/easy_distractors.md). Pour une question facile, les trois mauvaises réponses sont prises dans le document : des valeurs, noms ou termes du même type que la bonne réponse, qu'il attache à autre chose.
 - `QUIZTONIC_GENERATION__KEY_LENGTH_CHECK=true` : un contrôle gratuit, avant le vérifieur, refuse une question à réponse unique dont la bonne réponse dépasse chaque mauvaise réponse d'au moins 10 caractères et 10 %, et demande au générateur de rééquilibrer.
