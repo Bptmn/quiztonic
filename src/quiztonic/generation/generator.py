@@ -13,7 +13,7 @@ from quiztonic.generation.checks import Failure
 from quiztonic.generation.planner import Slot, zone_context
 from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion
-from quiztonic.llm.prompts import render, with_cache_breakpoint
+from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_system_section
 
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
@@ -100,6 +100,13 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
 
 
 def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[BaseMessage]:
+    """Apply the system-prompt settings: the easy-distractor rule, then the cache breakpoint.
+
+    Both depend on the settings only, so the system prompt stays the same for every slot of a
+    document (DESIGN C-38).
+    """
+    if ctx.settings.easy_distractors:  # DESIGN C-new
+        messages = with_system_section(messages, fragment("easy_distractors"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 
 

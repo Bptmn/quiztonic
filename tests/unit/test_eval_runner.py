@@ -368,3 +368,22 @@ def test_config_hash_follows_the_cost_levers(settings: Settings) -> None:
     batched.generation.batch_size = 4
     assert len({base, config_hash(cached), config_hash(batched)}) == 3
     assert config_hash(settings.model_copy(deep=True)) == base
+
+
+def test_config_hash_follows_the_distractor_levers_only_when_one_is_on(
+    settings: Settings,
+) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.easy_distractors = False
+    explicit_off.generation.key_length_check = False
+    rule = settings.model_copy(deep=True)
+    rule.generation.easy_distractors = True
+    check = settings.model_copy(deep=True)
+    check.generation.key_length_check = True
+    both = settings.model_copy(deep=True)
+    both.generation.easy_distractors = both.generation.key_length_check = True
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert len({base, config_hash(rule), config_hash(check), config_hash(both)}) == 4

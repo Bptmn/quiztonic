@@ -207,6 +207,7 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
         allowed_ids={passage.id for passage in ctx.document.passages},
         focus_ids=ctx.focus_ids,
         language=ctx.language if ctx.check_language else None,
+        key_length_check=ctx.settings.key_length_check,
     )
     if isinstance(outcome, Failure):
         return _rejected(state, [outcome])

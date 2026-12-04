@@ -40,6 +40,19 @@ def render(
     return render_text(_read(name), name=name, **variables)
 
 
+def fragment(name: Literal["easy_distractors"]) -> str:
+    """A prompt fragment (no ``---USER---`` part), appended to a system prompt by its setting."""
+    return _read(name).strip()
+
+
+def with_system_section(messages: list[BaseMessage], section: str) -> list[BaseMessage]:
+    """Append ``section`` to the system message, after a blank line."""
+    system, *rest = messages
+    if not isinstance(system, SystemMessage) or not isinstance(system.content, str):
+        raise TypeError("the first message must be a plain-text system message")
+    return [SystemMessage(f"{system.content}\n\n{section}"), *rest]
+
+
 def render_text(text: str, *, name: str = "prompt", **variables: str) -> list[BaseMessage]:
     """``render`` for a prompt given as text, such as a candidate prompt tried offline."""
     system, separator, user = text.partition(_SEPARATOR)

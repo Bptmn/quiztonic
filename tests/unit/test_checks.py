@@ -3,7 +3,7 @@ from collections.abc import Callable
 import pytest
 
 from quiztonic.domain.document import Document, DocumentStats, Page, Passage, Section
-from quiztonic.generation.checks import Failure, inverted_stem, precheck
+from quiztonic.generation.checks import Failure, inverted_stem, key_length_cue, precheck
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 
@@ -342,3 +342,61 @@ def test_stem_check_runs_before_the_citations(doc: Document) -> None:
     )
     result = run(q, doc)
     assert isinstance(result, Failure) and result.code == "negated_stem"
+
+
+# --- key length cue (DESIGN C-new) ------------------------------------------------------------
+
+
+def _with_options(options: list[str], key: int = 0) -> CandidateQuestion:
+    return valid_single().model_copy(update={"options": options, "correct_indices": [key]})
+
+
+@pytest.mark.parametrize(
+    ("options", "flagged"),
+    [
+        # 10 characters and 10 % longer than every distractor: flagged.
+        (["a" * 50, "b" * 40, "c" * 38, "d" * 30], True),
+        (["a" * 22, "b" * 12, "c" * 12, "d" * 12], True),
+        # 9 characters longer only, or 10 characters but under 10 % on long options.
+        (["a" * 49, "b" * 40, "c" * 38, "d" * 30], False),
+        (["a" * 210, "b" * 200, "c" * 190, "d" * 180], False),
+        # A distractor as long as the key, or longer: no cue on the key.
+        (["a" * 50, "b" * 50, "c" * 20, "d" * 20], False),
+        (["a" * 20, "b" * 60, "c" * 20, "d" * 20], False),
+    ],
+)
+def test_key_length_cue(options: list[str], flagged: bool) -> None:
+    failure = key_length_cue(_with_options(options))
+    assert (failure is not None) is flagged
+    if failure is not None:
+        assert failure.code == "length_cue" and str(len(options[0])) in failure.detail
+
+
+def test_key_length_cue_counts_visible_characters_and_the_key_only() -> None:
+    padded = ["a" * 15 + " " * 10, "b" * 12, "c" * 12, "d" * 12]  # 15 characters once collapsed
+    assert key_length_cue(_with_options(padded)) is None
+    assert key_length_cue(_with_options(["a" * 22, "b" * 12, "c" * 12, "d" * 12], 1)) is None
+
+
+def test_key_length_cue_ignores_multiple_questions() -> None:
+    question = valid_multi().model_copy(
+        update={"options": ["a" * 60, "b" * 10, "c" * 60, "d" * 10]}
+    )
+    assert key_length_cue(question) is None
+
+
+def test_precheck_runs_the_key_length_check_only_when_asked(doc: Document) -> None:
+    long_key = valid_single().model_copy(
+        update={
+            "options": [
+                "La mitochondrie, qui produit l'essentiel de l'ATP",
+                "Le noyau",
+                "Le ribosome",
+                "La membrane",
+            ]
+        }
+    )
+    assert not isinstance(run(long_key, doc), Failure)
+    failure = run(long_key, doc, key_length_check=True)
+    assert isinstance(failure, Failure) and failure.code == "length_cue"
+    assert not isinstance(run(valid_single(), doc, key_length_check=True), Failure)
