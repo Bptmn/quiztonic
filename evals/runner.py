@@ -16,7 +16,7 @@ import yaml
 from langchain_core.embeddings import Embeddings
 from langchain_core.runnables import RunnableConfig
 from langchain_core.runnables.config import var_child_runnable_config
-from langsmith import Client
+from langsmith import Client, traceable
 from pydantic import BaseModel, ConfigDict
 
 from evals.judge import CRITERIA, judge_question
@@ -181,6 +181,32 @@ def _slot_record(result: SlotResult) -> SlotRecord:
     )
 
 
+def _document_inputs(inputs: dict[str, Any]) -> dict[str, Any]:
+    """Inputs of a document's trace: its id and options, never its text."""
+    entry = inputs["entry"]
+    return {
+        "document_id": entry.id,
+        "format": entry.format,
+        "options": entry.options.model_dump(mode="json", by_alias=True),
+    }
+
+
+def _document_outputs(report: DocumentReport | None) -> dict[str, Any]:
+    """Outputs of a document's trace: counts and cost, not the questions."""
+    if report is None:  # the run failed
+        return {}
+    return {
+        "delivered": report.delivered,
+        "requested": report.requested,
+        "error": report.error,
+        "cost_usd": sum(report.cost_by_task.values()) + report.judge_cost_usd,
+    }
+
+
+def _hide_inputs(_: dict[str, Any]) -> dict[str, Any]:
+    return {}
+
+
 class _Evaluator:
     def __init__(
         self,
@@ -197,6 +223,14 @@ class _Evaluator:
         self._embeddings = embeddings
         self._suite_dir = suite_dir
 
+    # One trace per document when tracing is on (CLI --langsmith): its quiz_generation run and
+    # its judge calls nest under it. A no-op when tracing is off, the CLI default.
+    @traceable(
+        run_type="chain",
+        name="eval_document",
+        process_inputs=_document_inputs,
+        process_outputs=_document_outputs,
+    )
     async def __call__(self, entry: ManifestEntry) -> DocumentReport:
         base = DocumentReport(
             id=entry.id,
@@ -263,6 +297,7 @@ class _Evaluator:
             }
         )
 
+    @traceable(run_type="chain", name="judge", process_inputs=_hide_inputs)
     async def _judge_quiz(
         self, judge: StructuredModel, document: Document, questions: list[Question]
     ) -> dict[str, Any]:

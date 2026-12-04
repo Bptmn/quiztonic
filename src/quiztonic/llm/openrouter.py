@@ -307,4 +307,8 @@ async def _smoke() -> None:
 if __name__ == "__main__":
     if "--smoke" not in sys.argv[1:]:
         raise SystemExit("usage: python -m quiztonic.llm.openrouter --smoke")
-    asyncio.run(_smoke())
+    from langsmith.run_helpers import tracing_context
+
+    # A diagnostic, not a quiz: never traced, whatever LANGSMITH_TRACING says (DESIGN section 14).
+    with tracing_context(enabled=False):
+        asyncio.run(_smoke())
