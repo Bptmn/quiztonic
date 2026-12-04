@@ -78,6 +78,17 @@ flowchart LR
 
 Ces coûts sont des ordres de grandeur, sans le juge. Avant une mesure, `make quality-estimate TIER=dev` (gratuit) donne l'estimation à jour : il part du coût par question du dernier run de la même configuration.
 
+### Mesurer un seul genre de question : les profils
+
+Le benchmark fixe, document par document, les questions demandées : leur nombre, et un mélange de difficultés (20 à 30 % de faciles) et de types (environ 30 % de questions à plusieurs bonnes réponses). Ce mélange ne bouge jamais, puisque le dossier est figé.
+
+Or la phase qualité commence par les **questions faciles à une seule bonne réponse**, et ne passe aux autres qu'une fois celles-ci bonnes. Pour les mesurer seules sans toucher au dossier, une mesure peut prendre un **profil** :
+
+- `mixed` (par défaut) : le mélange du benchmark, tel quel ;
+- `easy-single` : toutes les questions faciles, à une seule bonne réponse. Chaque document garde son nombre de questions, sa zone éventuelle et sa graine : seul le genre de question change.
+
+Exemple : `make quality-smoke ARGS="--profile easy-single"`. La mesure note son profil (dans son nom de fichier, son en-tête et l'historique), et l'outil de comparaison **refuse deux mesures de profils différents**, comme il refuse deux mesures qui n'ont pas lu le même texte : elles n'ont pas posé les mêmes questions. Les mesures faites avant les profils comptent comme `mixed`. D'autres profils pourront suivre (questions moyennes, par exemple), chacun sous un nouveau nom : un profil déjà utilisé ne change jamais de définition.
+
 Le juge de qualité ajoute environ 0,024 $ par question : 4,4 $ pour le jeu d'entraînement, 8,7 $ pour le niveau complet, soit environ 8 fois le coût de la génération. Il ne tourne donc pas par défaut (section 5). Chaque commande payante exige un plafond de dépense et s'arrête quand il est atteint.
 
 ## 5. La référence : qui dit qu'une question est bonne ?
@@ -120,6 +131,7 @@ Le juge ne compte plus comme une erreur une mauvaise réponse seulement « impos
 - **Une mesure varie toute seule.** Deux passages identiques ne donnent pas le même résultat, car les modèles ne répondent jamais deux fois pareil. Entre trois passages identiques, les questions livrées ont varié d'environ 3 points et les refus au premier essai de 6 points.
 - **Un intervalle de confiance** encadre la vraie valeur : « 98 % [95 ; 99] » veut dire que la vraie valeur est très probablement entre 95 et 99 %. Plus il y a de questions, plus l'intervalle est étroit.
 - **On ne compare que des mesures de même version** du benchmark et de même niveau, **qui ont lu le même texte**. Quand on change la façon de lire les documents (un PDF découpé autrement, par exemple), les mesures d'avant et d'après ne portent plus sur le même texte. Chaque mesure note donc une empreinte du texte qu'elle a lu, et l'outil de comparaison refuse deux mesures dont les empreintes diffèrent. Les mesures plus anciennes, dont la référence actuelle, n'ont pas cette empreinte : l'outil les compare quand même, mais avec un avertissement.
+- **On ne compare que des mesures de même profil** (section 4) : une mesure de questions faciles et une mesure du mélange habituel n'ont pas posé les mêmes questions. L'outil de comparaison et les rejeux refusent de les mêler.
 - **On compare document par document**, pas des moyennes globales : chaque document sert de témoin à lui-même, ce qui élimine une grande partie du hasard.
 - **On ne conclut jamais sur quelques points d'un seul passage.** Si l'écart est petit, on répète la mesure (3 fois au plus de chaque côté, décidé à l'avance).
 
@@ -143,8 +155,8 @@ Les questions obtenues passent ensuite par les contrôles automatiques de QuizTo
 | `make test` | Tous les tests automatiques, dont l'intégrité du benchmark | 0 $ |
 | `make quality-fetch` | Télécharge les documents et vérifie leurs empreintes | 0 $ |
 | `make quality-verify` | Vérifie que rien n'a changé dans le benchmark | 0 $ |
-| `make quality-estimate TIER=dev` | Estime le coût d'une mesure | 0 $ |
-| `make quality-smoke` | Test rapide, 3 documents | ≈ 0,08 $ |
+| `make quality-estimate TIER=dev` | Estime le coût d'une mesure (`ARGS="--profile easy-single"` pour un profil) | 0 $ |
+| `make quality-smoke` | Test rapide, 3 documents (`ARGS="--profile easy-single"` : questions faciles à une seule bonne réponse) | ≈ 0,08 $ |
 | `make quality-dev` | Jeu d'entraînement | ≈ 0,55 $ |
 | `make quality-test REASON="…"` | Jeu d'examen, aux grandes étapes | ≈ 0,55 $ |
 | `make quality-compare BASE=… CAND=…` | Dit si l'écart entre deux mesures dépasse le hasard | 0 $ |

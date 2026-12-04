@@ -815,6 +815,19 @@ async def test_run_tier_records_a_run_with_its_pins(
     page = written[0].read_text(encoding="utf-8")
     assert "| Split |" in page
     assert f"- Ingestion : texte lu `{run.pins.ingestion.sha256[:16]}` (1 documents)" in page
+    assert run.pins.profile == "mixed"
+    assert {s.difficulty for s in run.report.documents[0].slots} != {"easy"}  # the manifest's mix
+
+    [easy_page] = await run_tier(fresh, "smoke", settings, budget_usd=0.5, profile="easy-single",
+                                 **common)  # fmt: skip
+    easy = load_run(easy_page.with_suffix(".json"))
+    assert easy_page.stem.startswith(f"{date.today().isoformat()}_smoke-easy-single_")
+    assert easy.pins.profile == "easy-single"
+    assert easy.report.totals.requested == 4  # the manifest's count is kept
+    slots = [s for s in easy.report.documents[0].slots if s.replacement_of is None]
+    assert {(s.difficulty, s.type) for s in slots} == {("easy", "single")}
+    assert len(slots) == 4
+    assert read_history(fresh, results)[-1]["profile"] == "easy-single"
     with pytest.raises(BudgetExceeded):
         await run_tier(fresh, "dev", settings, budget_usd=0.0001, **common)
     with pytest.raises(SplitReadRefused):

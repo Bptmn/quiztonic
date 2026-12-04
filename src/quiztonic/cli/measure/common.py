@@ -1,5 +1,6 @@
 """What the measurement commands share: settings without API keys, the bench to load, options."""
 
+from enum import StrEnum
 from typing import Annotated
 
 import typer
@@ -14,6 +15,23 @@ DatasetOption = Annotated[
 ]
 TierOption = Annotated[
     str, typer.Option(help="Tier: smoke, dev, test or full (dev + test).", show_default=False)
+]
+
+
+class ProfileName(StrEnum):
+    """Mirrors ``evals.bench.profiles.PROFILES`` (``evals`` is imported only when needed)."""
+
+    mixed = "mixed"
+    easy_single = "easy-single"
+
+
+ProfileOption = Annotated[
+    ProfileName,
+    typer.Option(
+        "--profile",
+        help="Request profile of the whole run: mixed (the manifest's options) or easy-single "
+        "(every question easy, single answer; count, focus and seed kept).",
+    ),
 ]
 
 
