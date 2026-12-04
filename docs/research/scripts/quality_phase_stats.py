@@ -23,7 +23,7 @@ from evals.bench.stats import wilson
 
 VERIFIER = Path("evals/datasets/bench-v1/components/verifier")
 RUNS = Path("evals/results/bench-v1/runs")
-DEFAULT_RUNS = ("2026-12-04_dev_f6d0da0a_nojudge", "2026-12-04_dev_f6d0da0a_nojudge-2")
+DEFAULT_RUNS = ("2026-12-04_dev_f6d0da0a_nojudge-2", "2026-12-04_dev_f6d0da0a_nojudge-3")
 
 
 def binom_cdf(k: int, n: int, p: float) -> float:

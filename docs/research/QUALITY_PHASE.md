@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | PRD 0.22 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` |
+| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; référence `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3`, profil mélangé |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
 | **Dépense** | 0,028 $ (0,02 €) : un test rapide `easy-single`, juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
@@ -30,7 +30,7 @@
   La part de questions devinables sans le document reste suivie, sans seuil bloquant, puisque les choix produit qui la font baisser sont reportés (§3).
 - **L'ordre des chantiers.** D'abord la mesure de départ, puis les mauvaises réponses trop faciles à écarter, puis les bonnes questions que le vérifieur refuse à tort, puis le contrôle des citations (§5).
 
-**Aujourd'hui, un seuil bloquant est déjà manqué.** Le vérifieur refuse à tort environ 1 bonne question sur 8 : 13 % sur les questions publiques Belebele, 17 % sur les questions faciles relues de la référence. Le seuil du PRD est de 1 sur 10. La cible indicative de devinabilité est aussi dépassée : sur les documents aux faits inventés, une question à réponse unique sur deux se devine, contre 40 % visés. Les autres seuils semblent atteints, mais il faut la mesure de départ pour le dire.
+**Aujourd'hui, un seuil bloquant est déjà manqué.** Le vérifieur refuse à tort environ 1 bonne question sur 8 : 13 % sur les questions publiques Belebele, 17 % sur les questions faciles relues de la référence. Le seuil du PRD est de 1 sur 10. La cible indicative de devinabilité est aussi dépassée : sur les documents aux faits inventés, une question à réponse unique sur deux se devine, contre 40 % visés. En profil mélangé, le pire temps dépasse aussi 90 s (106 et 120 s) ; le test rapide des seules questions faciles est à 23 s, mais sur des documents courts. Les autres seuils semblent atteints, et seule la mesure de départ dira où en sont les questions faciles.
 
 **À décider (Baptiste) :**
 
@@ -50,9 +50,9 @@ Le profil `easy-single` garde le nombre de questions, la zone éventuelle et la 
 
 ### 1.2 Ce qu'on sait déjà des questions faciles
 
-Dans les deux derniers runs d'entraînement de la configuration actuelle (`f6d0da0a`, profil `mixed`) :
+Dans les deux runs d'entraînement de la configuration actuelle qui lisent le texte d'aujourd'hui (`f6d0da0a`, profil `mixed` : `nojudge-2` et la référence `nojudge-3`) :
 
-- **refus au premier essai** : 2 et 4 questions faciles à réponse unique sur 37 (5 et 11 %), contre 20 à 30 % pour les moyennes et la moitié des difficiles. Motifs : mauvaises réponses jugées trop faciles à écarter (3), bonne réponse contestée (1), citation qui ne soutient pas la réponse (1), énoncé qui renvoie au document (1) ;
+- **refus au premier essai** : 4 et 5 questions faciles à réponse unique sur 37 (11 et 14 %), contre 18 à 24 % pour les moyennes et 36 à 46 % pour les difficiles, toujours à réponse unique. Motifs : mauvaises réponses jugées trop faciles à écarter (4), bonne réponse contestée (2), options invalides (1), difficulté jugée non conforme (1), délai dépassé (1) ;
 - **devinables sans le document** : 74 % des questions faciles, contre 84 % des moyennes et 80 % des difficiles. Le hasard donne 25 %. Pour les faciles, c'est surtout le savoir du domaine qui permet de deviner : 46 % des questions devinées, contre 53 % de bon sens pour les moyennes ([GUESSABILITY.md](GUESSABILITY.md), §3) ;
 - **défauts selon la référence** : 2 questions faciles à réponse unique sur 55 relues (4 %). Toutes deux ont une mauvaise réponse que le document ne permet pas d'écarter.
 
@@ -161,14 +161,14 @@ Coûts d'un run d'entraînement (182 questions). « Gratuit » veut dire lu dans
 
 | # | Seuil | Valeur | Comment on le mesure | Coût par run | Runs pour décider | Aujourd'hui |
 |---|---|---|---|---|---|---|
-| 1 | Questions livrées | **≥ 98 %**, plancher bloquant 95 % (manifeste) | rapport du run | gratuit (le run lui-même : 0,21 à 0,39 $, soit 0,18 à 0,34 €) | 1 si 181 ou 182 sur 182 ; sinon 2 | 100 % (smoke) ; 100 % (dev mélangé, 2 runs) |
+| 1 | Questions livrées | **≥ 98 %**, plancher bloquant 95 % (manifeste) | rapport du run | gratuit (le run lui-même : 0,21 à 0,39 $, soit 0,18 à 0,34 €) | 1 si 181 ou 182 sur 182 ; sinon 2 | 100 % (smoke) ; 98 et 100 % (dev mélangé, 2 runs ; la référence en livre 178 sur 182) |
 | 2 | Bonne réponse exacte | **≤ 3 %** de questions livrées fausses : au plus 5 sur 182 | référence faite par des modèles, ou juge calibré | 0,25 $ (0,22 €) en référence ; 4,4 $ (3,78 €) au juge | 1 run annoté ; 2 pour une borne plus serrée | ~2 % (référence, profil mélangé) |
 | 3 | Citation qui prouve la réponse | **≤ 3 %** : au plus 5 sur 182 | idem | inclus dans le #2 | idem | ~1 défaut naturel sur 220 (référence) |
 | 4 | Le vérifieur garde les bonnes questions | **≥ 90 %** (PRD N-3) | Belebele, 139 questions affirmatives à clé humaine ; en appoint, les questions faciles relues de la référence | 0,16 $ (0,14 €) ; référence gratuite | 1 (l'échantillon est fixe) | **87 %** (80 à 92) Belebele ; **83 %** (71 à 91) référence : **manqué** |
 | 5 | Le vérifieur attrape une mauvaise clé | **≥ 95 %** | Belebele, clé fausse glissée exprès | inclus dans le #4 | 1 | 98 % |
 | 6 | Coût par question livrée | **≤ 0,0021 $ (0,0018 €)**, soit pas plus que le mélange actuel | rapport du run | gratuit | 1 | 0,0012 $ (smoke) |
-| 7 | Pire temps (p95 par document) | **≤ 90 s** (PRD N-7) | rapport du run | gratuit | 1 si ≤ 70 s ; sinon 2 (±20 s selon la charge du fournisseur) | 23 s (smoke) ; 87 à 106 s (dev mélangé) |
-| 8 | Refus au premier essai | **≤ 15 %**, non bloquant (coût et délai) | rapport du run | gratuit | 2 (un run : ±7 points) | 18 % (smoke, 28 questions) ; 5 à 11 % (faciles du dev mélangé) |
+| 7 | Pire temps (p95 par document) | **≤ 90 s** (PRD N-7) | rapport du run | gratuit | 1 si ≤ 70 s ; sinon 2 (±20 s selon la charge du fournisseur) | 23 s (smoke, documents courts) ; 106 et 120 s (dev mélangé, 2 runs) : **au-dessus** en profil mélangé |
+| 8 | Refus au premier essai | **≤ 15 %**, non bloquant (coût et délai) | rapport du run | gratuit | 2 (un run : ±7 points) | 18 % (smoke, 28 questions) ; 11 et 14 % (faciles à réponse unique du dev mélangé) |
 | 9 | Devinable sans le document, documents aux faits inventés | **≤ 40 %** (hasard : 25 %), **indicatif** | `answer-check` sur les 2 documents `fiction-*` du jeu d'entraînement (20 questions par run) | 0,035 $ (0,03 €) pour tout le run | 3 (60 questions : ±11 points) | **50 %** des réponses uniques (10 sur 20, référence) ; 59 % en regroupant 61 questions ([GUESSABILITY.md](GUESSABILITY.md)) : **au-dessus** |
 | 10 | Devinable sans le document, tous documents | **suivi seulement**, sans seuil | `answer-check` | inclus dans le #9 | — | 74 % des faciles (référence) |
 
@@ -242,7 +242,7 @@ Juge en option, au jalon de sortie seulement : `--judge` sur un run d'entraînem
 Chaque chantier se mesure d'abord par la voie la moins chère : rejeu des questions enregistrées (quelques centimes), puis test rapide (0,03 €), puis jeu d'entraînement (0,20 à 0,35 € le run). Sa réussite se lit sur les seuils du §3.
 
 1. **Mesure de départ et définition (§2.3, §4).** Sans elles, « c'est bon » n'a pas de sens. Coût : environ 0,80 € une fois, plus deux indicateurs à coder (ancrage, gratuit ; réponse avec la phrase seule, quelques centimes).
-2. **Des mauvaises réponses moins faciles à écarter.** C'est le premier motif de refus des questions faciles : mauvaises réponses jugées trop faciles à écarter (6 motifs sur 12 dans les trois runs ci-dessus). C'est aussi ce qui reste devinable par défaut d'écriture : une question à réponse unique sur deux se résout par le bon sens ([GUESSABILITY.md](GUESSABILITY.md)), et la consigne « réponses rivales » n'a gagné que 7 points ([PROMPT_A.md](../../evals/results/bench-v1/PROMPT_A.md)).
+2. **Des mauvaises réponses moins faciles à écarter.** C'est le premier motif de refus des questions faciles : mauvaises réponses jugées trop faciles à écarter (7 motifs sur 15 dans les trois runs ci-dessus). C'est aussi ce qui reste devinable par défaut d'écriture : une question à réponse unique sur deux se résout par le bon sens ([GUESSABILITY.md](GUESSABILITY.md)), et la consigne « réponses rivales » n'a gagné que 7 points ([PROMPT_A.md](../../evals/results/bench-v1/PROMPT_A.md)).
    - **La piste** : pour une question facile, des mauvaises réponses prises dans le document, des valeurs, noms ou termes qu'il attache à autre chose, comme le demande la définition. Haladyna et al. (2002) recommandent des mauvaises réponses plausibles tirées des erreurs typiques des élèves, et sans indice de forme.
    - **Mesure** : devinabilité sur les documents aux faits inventés, et refus au premier essai.
    - **Coût** : un test rapide, puis un run d'entraînement (moins de 0,40 €).
