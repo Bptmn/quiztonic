@@ -54,7 +54,7 @@ target-version = "py314"
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S"]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "FAST"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
@@ -69,6 +69,8 @@ module = ["py3langid.*", "pypdfium2.*", "reportlab.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
+# Unknown options and markers, duplicate parametrize ids and passing xfails are errors.
+strict = true
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
