@@ -49,6 +49,7 @@ The judge adds ~0.024 $ per question (~4.4 $ on `dev`, ~8.7 $ on `full`) and is 
 ```bash
 make quality-smoke BUDGET=0.2
 make quality-dev BUDGET=1.2 ARGS="--repeat 2"
+make quality-dev BUDGET=1.0 ARGS="--profile easy-single"   # easy single-answer only (below)
 make quality-test BUDGET=1.0 REASON="switch verifier to <model>"
 make quality-compare BASE="evals/results/bench-v1/runs/<base>.json" CAND="evals/results/bench-v1/runs/<cand>.json"
 uv run quiztonic quality reference <run-stem>     # mark a reference in the history
@@ -56,10 +57,31 @@ uv run quiztonic quality reference <run-stem>     # mark a reference in the hist
 
 - The paid targets load `.env` when present. In a worktree without `.env`, prefix the CLI with `uv run --env-file <main checkout>/.env` (never read the file).
 - `compare` pairs documents, gives a t interval and a cluster bootstrap, and applies the gates of `manifest.yaml`. Verdicts: `régression` (blocking unless the rule says otherwise, exit 1), `à confirmer` (noise: add runs, at most 3 per side, decided before looking), `amélioration`, `stable`. Exit 2 means the runs are not comparable (other core, tier or text read). Runs recorded before the ingestion pin carry none (every run up to `2026-12-04_dev_243cce92_nojudge-3`, the baseline after the line-structure changes): `compare` warns (stderr and the report's header) instead of refusing, so check with `git log -- evals/results/bench-v1/ingestion.json` that no ingestion change separates them.
-- A comparison is valid only between runs with the same core and tier, and the same configuration except the variable under study. After any model, provider or prompt change that is not the variable, make a new reference.
+- A comparison is valid only between runs with the same core, tier and request profile, and the same configuration except the variable under study. After any model, provider or prompt change that is not the variable, make a new reference.
 - Current reference and measured noise: `evals/results/bench-v1/REFERENCE.md` (config `4627ea8a`, 2026-12-03). Between two identical `dev` runs the paired 95 % interval is about ±4 pts on delivery, ±6 pts on coverage and ±10 pts on first-pass rejection; latency drifts by ~20 s with provider load. Missing questions come from the 120 s document deadline, on different documents each run. Option positions are not a product metric in the benchmark: the fixed plan seed gives every document the same per-slot shuffle.
 - Component commands on the reference run write to `evals/results/bench-v1/components/` (`--out`).
 - Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
+
+## Request profiles (DESIGN C-new)
+
+The frozen manifest fixes each document's options: 20–30 % easy questions and about 30 % `multiple` on most documents. A **request profile** overrides the difficulty and type mix of every document for a whole run, without touching the frozen folder (`evals/bench/profiles.py`):
+
+| Profile | Mix | Use |
+|---|---|---|
+| `mixed` (default) | the manifest as is | regression checks, references of the full product |
+| `easy-single` | every question easy, single answer; count, focus, language and seed kept | the quality phase, first step (`docs/research/QUALITY_PHASE.md`) |
+
+```bash
+make quality-estimate TIER=dev ARGS="--profile easy-single"
+make quality-smoke BUDGET=0.15 ARGS="--profile easy-single"
+make quality-dev BUDGET=1.0 ARGS="--profile easy-single"
+```
+
+- The run records its profile: `pins.profile`, the stem (`<date>_<tier>-easy-single_<config>…`; unchanged for `mixed`), the report header and the `Profil` column of `HISTORY.md`. Runs recorded before profiles read as `mixed`.
+- `quality compare` refuses runs of different profiles (exit 2), on either side or between repeats, like the ingestion pin. Every replay command (`replay-verifier`, `retrieval-check`, `answer-check`, `key-rules`, `blind-solve`) and `baseline-compare` refuse to read runs of two profiles together, before any call. A replay's profile is the profile of the runs it read. The plain-LLM baseline uses the manifest's options, so it reads as `mixed`.
+- `quality estimate --profile` prices from the latest run of the same configuration and profile, else from the same configuration under another profile (the basis says so; easy questions are usually cheaper, so it is an upper bound).
+- Every profile needs its own baseline: an `easy-single` candidate compares only with an `easy-single` baseline of the same tier.
+- A profile's definition never changes once a run used it (`tests/unit/test_bench_profiles.py` pins them): another mix is another name. Add one (say `medium-single`) with an entry in `PROFILES` and in `ProfileName` (`src/quiztonic/cli/measure/common.py`).
 
 ## Verifier reference (version 1.2.0)
 
