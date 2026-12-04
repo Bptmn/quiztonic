@@ -33,8 +33,8 @@ from evals.replay import (
     ReplayItem,
     ReplayReport,
     extract_replay_items,
-    ingest_documents,
     read_reports,
+    recorded_documents,
 )
 from evals.report import _pct, _table
 from evals.runner import DATASETS_DIR, tracked
@@ -417,8 +417,12 @@ async def run_retrieval_check(
     """
     stems, reports = read_reports(sources)
     items = extract_replay_items(reports)
-    documents = ingest_documents(
-        [item.document_id for item in items], suite, settings, datasets_dir
+    documents = recorded_documents(
+        [report for _, report in reports],
+        [item.document_id for item in items],
+        suite,
+        settings,
+        datasets_dir,
     )
     oracle_reports = [
         ReplayReport.model_validate_json(path.read_text(encoding="utf-8")) for path in oracle

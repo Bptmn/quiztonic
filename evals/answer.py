@@ -16,7 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from evals.replay import _usd, ingest_documents, read_reports, run_budgeted
+from evals.replay import _usd, read_reports, recorded_documents, run_budgeted
 from evals.report import SuiteReport, _pct, _table
 from evals.runner import DATASETS_DIR, tracked
 from quiztonic.config import Settings
@@ -277,8 +277,12 @@ async def run_answer_check(
     stems, reports = read_reports(sources)
     items = extract_answer_items(reports)
     multi = [i for i, item in enumerate(items) if _is_multi_passage_hard(item)]
-    documents = ingest_documents(
-        [items[i].document_id for i in multi], suite, settings, datasets_dir
+    documents = recorded_documents(
+        [report for _, report in reports],
+        [items[i].document_id for i in multi],
+        suite,
+        settings,
+        datasets_dir,
     )
     missing = sorted(
         {

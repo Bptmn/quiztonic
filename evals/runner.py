@@ -23,16 +23,16 @@ from pydantic import BaseModel, ConfigDict
 
 from evals.judge import CRITERIA, judge_question
 from evals.metrics import deterministic_metrics
-from evals.report import AttemptRow, DocumentReport, SlotRecord
+from evals.report import AttemptRow, DocumentReading, DocumentReport, SlotRecord
 from quiztonic.config import Settings
-from quiztonic.domain.document import Document
+from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Question
 from quiztonic.generation.generator import rubric_version
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
-from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
+from quiztonic.ingestion.sources import PdfSource, Source, TextSource
 from quiztonic.llm.cache import CacheStats, ResponseCache
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
@@ -245,9 +245,11 @@ class _Evaluator:
         started = time.monotonic()
         cache_before = self._cache.stats if self._cache is not None else None
         slot_results: list[SlotResult] = []
+        # The document the service read (with OCR): the metrics, the judge and the replays
+        # (through DocumentReport.reading) see the text the questions were made from.
+        read: list[tuple[Document, OcrTranscripts | None]] = []
         try:
             source = source_for(entry, self._suite_dir)
-            document = ingest(source, self._settings.limits)
             result = await self._service.generate(
                 source,
                 entry.options,
@@ -255,6 +257,7 @@ class _Evaluator:
                 trace_id=uuid.uuid7(),
                 api_key_id=EVAL_API_KEY_ID,
                 on_slots=lambda results: slot_results.extend(results),
+                on_document=lambda document, ocr: read.append((document, ocr)),
             )
         except QuizTonicError as exc:
             logger.warning("eval_document_failed", document=entry.id, code=exc.code)
@@ -270,6 +273,7 @@ class _Evaluator:
                     "cache": self._cache_usage(cache_before),
                 }
             )
+        document, ocr = read[0]
         report = result.report
         judged = (
             await self._judge_quiz(self._judge, document, result.quiz.questions)
@@ -290,6 +294,7 @@ class _Evaluator:
                 "metrics": deterministic_metrics(result, document),
                 "slots": [_slot_record(r) for r in slot_results],
                 "questions": [q.model_dump(mode="json") for q in result.quiz.questions],
+                "reading": DocumentReading.of(document, ocr),
                 "usage_by_task": {
                     task: {
                         "input_tokens": u.input_tokens,
