@@ -22,6 +22,7 @@ from typing import Any, Literal, cast
 
 import httpx
 import structlog
+from langchain_core.caches import BaseCache
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import BaseMessage
 from langchain_core.runnables import Runnable, RunnableConfig
@@ -67,7 +68,10 @@ def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> Qu
 
 
 class OpenRouterStructuredModel:
-    """``StructuredModel`` backed by ``ChatOpenRouter`` (one client per schema, built lazily)."""
+    """``StructuredModel`` backed by ``ChatOpenRouter`` (one client per schema, built lazily).
+
+    ``cache`` is the measurement commands' response cache (DESIGN C-30); the API never sets it.
+    """
 
     def __init__(
         self,
@@ -78,6 +82,7 @@ class OpenRouterStructuredModel:
         provider: dict[str, Any],
         max_retries: int = 2,
         reasoning_effort: ReasoningEffort | None = None,
+        cache: BaseCache | None = None,
     ) -> None:
         self.model_id = model_id
         self._api_key = api_key
@@ -85,6 +90,7 @@ class OpenRouterStructuredModel:
         self._provider = provider
         self._max_retries = max_retries
         self._reasoning_effort = reasoning_effort
+        self._cache = cache
         self._runnables: dict[type[Any], Runnable[Any, Any]] = {}
 
     def _runnable_for(self, schema: type[T]) -> Runnable[Any, Any]:
@@ -93,6 +99,8 @@ class OpenRouterStructuredModel:
             extra: dict[str, Any] = {}
             if self._reasoning_effort is not None:
                 extra["reasoning"] = {"effort": self._reasoning_effort}
+            if self._cache is not None:
+                extra["cache"] = self._cache
             chat = ChatOpenRouter(
                 model_name=self.model_id,
                 api_key=self._api_key,
@@ -158,7 +166,8 @@ def provider_preferences(settings: Settings) -> dict[str, Any]:
     return preferences
 
 
-def build_model_set(settings: Settings) -> ModelSet:
+def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> ModelSet:
+    """The models of each task; ``cache`` only from the measurement commands (DESIGN C-30)."""
     provider = provider_preferences(settings)
 
     def build(
@@ -170,6 +179,7 @@ def build_model_set(settings: Settings) -> ModelSet:
             temperature=temperature,
             provider=provider,
             reasoning_effort=reasoning_effort,
+            cache=cache,
         )
 
     reasoning = settings.reasoning
@@ -307,4 +317,8 @@ async def _smoke() -> None:
 if __name__ == "__main__":
     if "--smoke" not in sys.argv[1:]:
         raise SystemExit("usage: python -m quiztonic.llm.openrouter --smoke")
-    asyncio.run(_smoke())
+    from langsmith.run_helpers import tracing_context
+
+    # A diagnostic, not a quiz: never traced, whatever LANGSMITH_TRACING says (DESIGN section 14).
+    with tracing_context(enabled=False):
+        asyncio.run(_smoke())

@@ -7,7 +7,7 @@
   - avant de rendre sa question, il relit les quatre options comme s'il n'avait pas lu le document ;
   - la bonne réponse ne reprend plus les mots de l'énoncé.
 
-  Le vérifieur, les contrôles automatiques et la règle (b) ne changent pas (DESIGN 0.20, C-29). C'est la piste A de l'étude de devinabilité (`docs/research/GUESSABILITY.md`, PR #6), recalée sur la règle (b).
+  Le vérifieur, les contrôles automatiques et la règle (b) ne changent pas (DESIGN 0.22, C-31). C'est la piste A de l'étude de devinabilité (`docs/research/GUESSABILITY.md`, PR #6), recalée sur la règle (b).
 - **Qualité : un peu moins de mauvaises réponses qu'on écarte par simple bon sens.**
   - Questions où un lecteur sans le document écarte au moins deux mauvaises réponses : 46 % → 38 % sur ce run.
   - En cumulant avec le run de l'étude, la baisse est d'environ 7 points (intervalle à 95 % : −12 à −2).

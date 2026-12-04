@@ -114,7 +114,7 @@ Critères de sortie du MVP ([PRD](PRD.md) §10.2), vérifiés le 2026-11-27 sur 
 | Quiz vérifié depuis un texte et depuis un PDF, dans Docker, avec `single` et `multiple` | ✅ | Image Docker lancée par `docker compose`. Markdown (`plate_tectonics.md`) : 200, 6/6 questions (3 `single`, 3 `multiple`), 65 s, 0,016 $ ; PDF (`photosynthese.pdf`) : 200, 5/5 (3 `single`, 2 `multiple`), 106 s, 0,017 $. Coût complet et citations présentes dans les deux cas. |
 | 100 % de citations valides, aucune erreur 500 sur l'évaluation minimale | ✅ | Citations valides à 100 % et aucune erreur sur les 4 documents (`evals/results/2026-11-27_6e97ef0b.md`). |
 | Coût réel et latence dans chaque rapport | ✅ | `report.cost` (total, par tâche, `complete`) et `report.latency_ms` dans chaque réponse et dans chaque rapport d'évaluation. |
-| Une trace LangSmith par génération | ⏳ | Le traçage est branché (`trace_id` renvoyé, run racine `quiz_generation`), mais la clé LangSmith du `.env` local a été refusée (HTTP 401) lors du contrôle : aucune trace n'a pu être consultée. À refaire avec une clé valide, de la même région que `LANGSMITH_ENDPOINT` (voir « Configurer LangSmith »). |
+| Une trace LangSmith par génération | ⏳ | Le traçage est branché (`trace_id` renvoyé, run racine `quiz_generation`) et un test hors ligne vérifie qu'une génération donne exactement une trace, régénérations, contrôle à l'aveugle et remplacements compris. Le contrôle en conditions réelles reste à faire : le quota gratuit de LangSmith a été épuisé le 2 décembre par les outils de mesure, qui ne tracent plus par défaut. |
 | CI verte (lint, typage, tests, build Docker, scan de secrets) | ⏳ | Équivalent local : `ruff check`, `ruff format --check`, `mypy --strict`, 391 tests et `docker build` passent. CI sur GitHub : en attente du premier push. |
 | Mesure de référence versionnée | ✅ | `evals/results/2026-11-27_30d59308.{json,md}` (référence) et `2026-11-27_6e97ef0b.{json,md}` (configuration finale). |
 
@@ -144,6 +144,7 @@ Résultat du 2026-12-02 : le vérifieur par défaut devient `openai/gpt-oss-120b
 La couverture des résultats versionnés est une borne basse : le calcul initial ne regardait que la première citation de chaque question, alors que le PRD compte toutes les citations. Il est corrigé dans le code, sans réexécution payante des mesures.
 
 Depuis le 2026-12-03, la référence de qualité est un **benchmark figé** : [`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md), 33 documents (75 % des questions en français, 2 à 86 pages), un jeu `dev` pour régler et un jeu `test` réservé aux jalons. Chaque fichier est épinglé par son empreinte, et une modification fait échouer les tests. `make bench-verify` et `make bench-check` sont gratuits ; `make bench-smoke` (≈ 0,08 $) et `make bench-dev` (≈ 0,50 $ mesuré) consomment des crédits OpenRouter ; `make bench-compare` dit si l'écart entre deux runs dépasse le bruit. L'approche est expliquée simplement dans [`docs/BENCHMARK.md`](docs/BENCHMARK.md). La méthode et ses sources sont dans [`docs/research/BENCHMARK_STRATEGY.md`](docs/research/BENCHMARK_STRATEGY.md), l'historique des runs dans `evals/results/bench-v1/HISTORY.md` et la première mesure dans [`evals/results/bench-v1/REFERENCE.md`](evals/results/bench-v1/REFERENCE.md).
+Depuis le 2026-12-04, les mesures coûtent moins cher : `quiztonic eval`, `benchmark` et `bench run` n'appellent le juge qu'avec `--judge` (≈ 0,024 $ par question), et rejouent depuis un cache local (`.cache/quiztonic/`) les appels de modèle déjà payés, avec leur coût et leur durée d'origine. Les rapports gardent ainsi le coût réel du produit et donnent à côté la dépense effective du run ; `--no-cache` repaie chaque appel. Après un changement du seul vérifieur, une relance ne paie que la vérification ([DESIGN](DESIGN.md) C-30).
 
 ## Où vont vos données
 
@@ -153,7 +154,8 @@ QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le
   QuizTonic envoie par défaut la politique `data_collection: deny` (les fournisseurs qui conservent ou entraînent sur les données sont exclus) ;
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
 - **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,
-  avec une conservation de 14 jours sur l'offre gratuite. Sans cette variable, aucun appel n'est fait vers LangSmith.
+  avec une conservation de 14 jours sur l'offre gratuite, à raison d'une trace par quiz généré. Sans cette variable, aucun appel n'est fait vers LangSmith.
+  Les commandes de mesure (`quiztonic eval`, `bench`, rejeux) ne tracent jamais, même avec cette variable, sauf si on leur passe `--langsmith`.
   Les étapes d'ingestion et d'indexation n'y envoient qu'un résumé (type, tailles, empreinte), jamais le texte complet du document.
 - Les logs de QuizTonic (JSON sur la sortie standard) ne contiennent ni texte de document ni clé.
 
@@ -169,6 +171,8 @@ LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 
 La clé doit appartenir à la région de `LANGSMITH_ENDPOINT` : une clé créée sur `eu.smith.langchain.com` est refusée (HTTP 401) par le point d'accès US, et inversement.
 Hors Docker, ces variables ne sont prises en compte que si `.env` est chargé dans l'environnement (`uv run --env-file .env …`, `make run`, `make eval`).
+`LANGSMITH_TRACING=true` trace l'API, une trace par quiz. Les commandes `quiztonic` qui appellent des modèles ne tracent que si on leur passe `--langsmith` (par exemple `make eval ARGS=--langsmith`) : une trace par document pour les évaluations, une par commande pour les rejeux.
+Sans cette option, elles n'envoient rien, ce qui évite d'épuiser le quota gratuit (environ 5 000 traces par mois).
 
 ## Développement
 
