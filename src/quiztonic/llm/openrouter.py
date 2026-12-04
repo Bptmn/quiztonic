@@ -83,6 +83,7 @@ class OpenRouterStructuredModel:
         max_retries: int = 2,
         reasoning_effort: ReasoningEffort | None = None,
         cache: BaseCache | None = None,
+        max_tokens: int | None = None,
     ) -> None:
         self.model_id = model_id
         self._api_key = api_key
@@ -91,6 +92,9 @@ class OpenRouterStructuredModel:
         self._max_retries = max_retries
         self._reasoning_effort = reasoning_effort
         self._cache = cache
+        # Unset in the product (the provider's default); the plain-LLM baseline of the benchmark
+        # asks for a whole quiz in one answer and sets it so the answer is not cut short.
+        self._max_tokens = max_tokens
         self._runnables: dict[type[Any], Runnable[Any, Any]] = {}
 
     def _runnable_for(self, schema: type[T]) -> Runnable[Any, Any]:
@@ -101,6 +105,8 @@ class OpenRouterStructuredModel:
                 extra["reasoning"] = {"effort": self._reasoning_effort}
             if self._cache is not None:
                 extra["cache"] = self._cache
+            if self._max_tokens is not None:
+                extra["max_tokens"] = self._max_tokens
             chat = ChatOpenRouter(
                 model_name=self.model_id,
                 api_key=self._api_key,
