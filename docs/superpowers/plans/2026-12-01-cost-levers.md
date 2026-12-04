@@ -1,5 +1,7 @@
 # Leviers de coût (rejets au premier passage, raisonnement) — Plan d'implémentation
 
+> **Archivé** : plan livré le 2026-12-01 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal :** baisser le coût par question livrée d'environ 30 % sans dépendre d'un modèle précis. On réduit les tentatives perdues (rejets au premier passage) et les tokens de sortie inutiles (raisonnement, justifications), et on mesure chaque étape avec les evals.

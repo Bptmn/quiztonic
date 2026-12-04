@@ -76,6 +76,8 @@ flowchart LR
 | **Complet** (33 documents) | Pour une nouvelle référence | ≈ 1,10 $ |
 | **Examen** (17 documents) | Aux grandes étapes seulement, avec une raison écrite | ≈ 0,55 $ |
 
+Ces coûts sont des ordres de grandeur, sans le juge. Avant une mesure, `make quality-estimate TIER=dev` (gratuit) donne l'estimation à jour : il part du coût par question du dernier run de la même configuration.
+
 Le juge de qualité ajoute environ 0,024 $ par question : 4,4 $ pour le jeu d'entraînement, 8,7 $ pour le niveau complet, soit environ 8 fois le coût de la génération. Il ne tourne donc pas par défaut (section 5). Chaque commande payante exige un plafond de dépense et s'arrête quand il est atteint.
 
 ## 5. La référence : qui dit qu'une question est bonne ?

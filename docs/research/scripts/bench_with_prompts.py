@@ -7,10 +7,10 @@ never shares a hash with the product configuration.
 
     uv run --env-file <main checkout>/.env python docs/research/scripts/bench_with_prompts.py \
         --prompt generation=docs/research/prompts/generation_guess.md -- \
-        bench run --tier dev --budget-usd 1.2 --repeat 2 --no-langsmith
+        quality run --tier dev --budget-usd 1.2 --repeat 2
 
-    # free: print the configuration hash the runs would carry
-    uv run python docs/research/scripts/bench_with_prompts.py \
+    # free (the key is only read, never used): print the configuration hash the runs would carry
+    uv run --env-file <main checkout>/.env python docs/research/scripts/bench_with_prompts.py \
         --prompt generation=docs/research/prompts/generation_guess.md --print-hash
 """
 
@@ -40,9 +40,9 @@ def main() -> None:
     sys.path.insert(0, str(Path.cwd()))
     if args.print_hash:
         from evals.runner import config_hash, prompt_versions
-        from quiztonic.cli import _eval_settings
+        from quiztonic.cli.measure.common import eval_settings
 
-        print(config_hash(_eval_settings()), prompt_versions())
+        print(config_hash(eval_settings()), prompt_versions())
         return
     from quiztonic.cli import app
 

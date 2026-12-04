@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | 0.29 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; 0.11 → 0.12 : gains rapides de l'étude des formats ; 0.12 → 0.13 : formats d'entrée de la v1 ; 0.13 → 0.14 : décision C-24 sur le moteur d'OCR ; 0.14 → 0.15 : benchmark figé et versionné, C-25 ; 0.15 → 0.16 : signatures avant le repli sur le texte, plafond de slides, HTML collé ; 0.16 → 0.17 : composant Belebele et référence d'annotation faite par des modèles ; 0.17 → 0.18 : contrôle à l'aveugle des options indéterminables et énoncés inversés interdits ; 0.18 → 0.19 : calibrage du juge d'évaluation ; 0.19 → 0.20 : une trace LangSmith par quiz, outils CLI non tracés par défaut ; 0.20 → 0.21 : mesures moins chères, juge sur demande et cache des réponses ; 0.21 → 0.22 : distracteurs « réponses rivales » dans le prompt de génération ; 0.22 → 0.23 : structure des lignes des PDF ; 0.23 → 0.24 : structure des lignes du texte brut ; 0.24 → 0.25 : le texte lu épinglé dans chaque run du benchmark ; 0.25 → 0.26 : ligne de base « LLM seul » du benchmark ; 0.26 → 0.27 : OCR des pages PDF sans texte exploitable ; 0.27 → 0.28 : suites d'évaluation retirées, bancs qualité et lecture ; 0.28 → 0.29 : leviers de coût, cache du prompt de génération par défaut et génération groupée en option ; voir l'historique en fin de document) |
-| **Date** | 2026-11-27 |
-| **Référence** | [PRD.md](PRD.md) v0.4 |
+| **Version** | 0.30 (historique des versions en fin de document ; état du projet : [docs/STATUS.md](docs/STATUS.md)) |
+| **Date** | 2026-12-04 |
+| **Référence** | [PRD.md](PRD.md) v0.22 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
 | **Statut** | Document vivant, révisé avec le PRD |
 
@@ -30,7 +30,7 @@
 flowchart LR
     subgraph Adaptateurs
         API[API REST FastAPI]
-        CLI[CLI : eval, benchmark, hash-key]
+        CLI[CLI : hash-key ; commandes de mesure dans un checkout]
         MCP[Serveur MCP - après v1]
     end
     subgraph Coeur["Cœur : quiztonic"]
@@ -60,13 +60,13 @@ quiztonic/
 ├── PRD.md, DESIGN.md, README.md, LICENSE (MIT)
 ├── pyproject.toml, uv.lock
 ├── Dockerfile, compose.yaml, .env.example, .dockerignore
-├── Makefile                      # install, lint, typecheck, test, run, eval
+├── Makefile                      # install, lint, typecheck, test, run, demo, quality-*, reading-*
 ├── .pre-commit-config.yaml       # ruff, gitleaks
 ├── .github/workflows/ci.yml
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)
 │   ├── service.py                # QuizService : point d'entrée public du cœur
-│   ├── wiring.py                 # câblage réel partagé par l'API (lifespan) et la CLI d'évaluation
+│   ├── wiring.py                 # câblage réel partagé par l'API (lifespan) et les commandes de mesure
 │   ├── smoke.py                  # diagnostic réel des modèles : python -m quiztonic.smoke
 │   ├── png.py                    # PNG en niveaux de gris (numpy et zlib) pour l'OCR
 │   ├── domain/                   # modèles Pydantic purs, sans dépendance externe
@@ -80,7 +80,9 @@ quiztonic/
 │   │   └── errors.py             # exceptions métier avec code machine stable
 │   ├── ingestion/
 │   │   ├── sources.py            # ingest() : source → Document (P1 : ImageSource, UrlSource)
-│   │   ├── pdf.py                # extraction pypdfium2, page par page
+│   │   ├── pdf.py                # extraction pypdfium2, page par page ; pages à lire par OCR
+│   │   ├── render.py             # image d'une page PDF pour l'OCR (§4.2)
+│   │   ├── layout.py, lines.py   # structure des lignes d'une page PDF et du texte brut (§4.3)
 │   │   ├── normalize.py          # normalisation du texte
 │   │   ├── segment.py            # sections, passages, offsets
 │   │   └── language.py           # détection FR/EN
@@ -94,6 +96,8 @@ quiztonic/
 │   │   ├── costs.py              # CostTracker (callback LangChain)
 │   │   ├── cache.py              # cache des réponses des commandes de mesure (C-30), jamais l'API
 │   │   ├── catalog.py            # validation des modèles au démarrage, CatalogMonitor (/v1/ready)
+│   │   ├── ocr.py                # OCR des images de pages par un modèle de vision (F-35)
+│   │   ├── prompts.py            # chargement et version des gabarits
 │   │   └── prompts/              # gabarits versionnés (.md)
 │   ├── generation/
 │   │   ├── planner.py            # zones et slots (déterministe)
@@ -101,14 +105,18 @@ quiztonic/
 │   │   ├── generator.py          # nœud de génération
 │   │   ├── checks.py             # pré-contrôles déterministes
 │   │   ├── verifier.py           # nœud de vérification et agrégation
+│   │   ├── blind.py              # contrôle à l'aveugle des options indéterminées (§9.3)
+│   │   ├── nodes.py              # étapes et routeurs du sous-graphe de slot
 │   │   ├── runtime.py            # contexte d'exécution : budget, échéance, collecteur
 │   │   ├── graph.py              # graphe parent et sous-graphe de slot
 │   │   └── assemble.py           # quiz et rapport finaux
 │   ├── api/
 │   │   ├── app.py                # fabrique FastAPI, lifespan
+│   │   ├── deps.py               # dépendances FastAPI (réglages, service, catalogue)
+│   │   ├── demo.py               # page de test GET /demo
 │   │   ├── limits.py             # BodyLimitMiddleware (plafond de corps de requête)
 │   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready
-│   │   ├── schemas.py            # DTO d'API (distincts du domaine)
+│   │   ├── schemas.py            # DTO d'API des requêtes ; la réponse réutilise QuizResult du domaine
 │   │   ├── auth.py               # dépendance FastAPI : clé client exigée
 │   │   ├── problems.py           # erreurs RFC 9457
 │   │   └── middleware.py         # request_id, logs d'accès
@@ -573,7 +581,7 @@ Le paramètre `openrouter_provider={"data_collection": "deny"}` est envoyé par 
 - **`CostTracker`** : un `BaseCallbackHandler` LangChain, créé par requête. Dans `on_llm_end`, il lit `response_metadata["cost"]` (renseigné par `ChatOpenRouter` à partir de `usage.cost`) et `usage_metadata` (tokens), et agrège par tâche grâce au tag `task:*`. Les embeddings y écrivent directement (§5.1).
 - Le rapport contient le coût total et par tâche, les tokens, et `cost.complete: false`, avec l'avertissement `cost_incomplete`, si un appel n'a pas renvoyé de coût ou a été **coupé par un délai** : LangChain n'envoie alors ni fin ni erreur, mais le fournisseur peut facturer l'appel. Le `CostTracker` compte donc tout appel commencé et jamais terminé, avec un coût inconnu ; le total devient un minimum. Une erreur HTTP n'est pas facturée et n'est pas comptée. `by_task.<tâche>.estimated: true` signale un coût estimé (§5.1). L'OCR (v0.27) est une tâche comme les autres : `by_task["ocr"]`, et `models["ocr"]` seulement quand des pages ont été envoyées à la vision.
 - **Clé fournisseur (BYOK)** : quand l'opérateur fait passer un modèle par sa propre clé de fournisseur sur OpenRouter, `cost` ne contient que les frais d'OpenRouter (0 dans son quota gratuit), et le fournisseur facture directement `cost_details.upstream_inference_cost`. Sur un appel normal, ce champ est aussi présent mais déjà inclus dans `cost` (les deux sont égaux). Le `CostTracker` ajoute donc l'`upstream_inference_cost` au coût seulement quand il dépasse `cost` (`openrouter_call_cost`), et le rapport donne cette part dans `cost.provider_billed_usd`. La documentation OpenRouter ne fixe pas cette règle explicitement : elle a été établie sur des appels réels le 2026-12-02 (Haiku via une clé Anthropic : `cost` = 0, `upstream_inference_cost` = 3,8e-06 ; `gpt-oss-120b` sans clé : les deux à 8,51e-06).
-- **Cache des réponses des mesures (v0.21, C-30)** : les commandes `eval`, `benchmark` et `bench run` rejouent les appels de modèle identiques depuis `.cache/quiztonic/llm.sqlite`, avec leur coût et leur durée enregistrés. Le coût rejoué passe par les mêmes callbacks, donc le rapport garde le **coût produit** (ce que la mesure aurait coûté sans cache) ; il donne à côté la **dépense réelle** du run et la part d'appels rejoués. L'API et le service n'ont jamais de cache.
+- **Cache des réponses des mesures (v0.21, C-30)** : les commandes `quality run`, `quality baseline` et `quality baseline-judge` (avant la v0.28 : `eval`, `benchmark` et `bench run`) rejouent les appels de modèle identiques depuis `.cache/quiztonic/llm.sqlite`, avec leur coût et leur durée enregistrés. Le coût rejoué passe par les mêmes callbacks, donc le rapport garde le **coût produit** (ce que la mesure aurait coûté sans cache) ; il donne à côté la **dépense réelle** du run et la part d'appels rejoués. L'API et le service n'ont jamais de cache.
 - **LangSmith** : le coût réel par tâche et le coût total sont écrits dans les métadonnées du run racine. La colonne de coût native de LangSmith, calculée à partir de ses propres tables de prix, n'est qu'indicative pour les modèles OpenRouter *(C-7)*.
 
 ### 11.2 Estimation pour le quiz de référence (10 questions, 30 pages)
@@ -732,6 +740,8 @@ Toute réponse porte `X-Request-ID`. Dès qu'une route de quiz a généré le `t
 | `QUIZTONIC_GENERATION__ATTEMPT_BUDGET_FACTOR` | `2.0` | Budget = facteur × N |
 | `QUIZTONIC_GENERATION__MAX_REGENERATIONS` | `2` | Par question |
 | `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `10` | Tâches parallèles du graphe |
+| `QUIZTONIC_GENERATION__LLM_TIMEOUT_S` | `60` | Délai d'un appel de génération ou de vérification, borné aussi par l'échéance |
+| `QUIZTONIC_GENERATION__MIN_ATTEMPT_S` | `15` | Temps restant minimal pour lancer une tentative (§7.3) |
 | `QUIZTONIC_GENERATION__BLIND_TIMEOUT_S` | `60` | Délai d'un appel du solveur à l'aveugle (§9.3), borné aussi par l'échéance |
 | `QUIZTONIC_GENERATION__PROMPT_CACHE` | `true` | Marque les consignes système de la génération comme point de cache du fournisseur (C-38, §8.1) |
 | `QUIZTONIC_GENERATION__BATCH_SIZE` | `1` | Au-delà de 1, premières tentatives de la vague initiale écrites par groupes de cette taille, en un appel par groupe (C-38, §8.1) ; 1 à 10 |
@@ -828,7 +838,7 @@ Les tests n'appellent aucun vrai modèle. L'évaluation, qui en appelle, est une
 
 - **uv** pour l'environnement et le lockfile ; **ruff** pour le lint et le formatage ; **ShellCheck** (paquet `shellcheck-py`, version figée par `uv.lock`) pour `start_demo.sh` ; **mypy** en mode strict avec le plugin Pydantic ; **pytest** avec pytest-asyncio.
 - **pre-commit** : ruff, gitleaks.
-- **GitHub Actions** (`ci.yml`) : installation `uv sync --frozen`, ruff, ShellCheck, mypy (`src evals`, comme le Makefile), pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. Jeton en lecture seule (`permissions: contents: read`) ; déclenchement sur `push` vers `main` et sur les pull requests, sans exécution en double sur les branches. En P1 : audit des vulnérabilités des dépendances et smoke eval.
+- **GitHub Actions** (`ci.yml`) : installation `uv sync --locked`, ruff, ShellCheck, mypy (`src evals`, comme le Makefile), pytest, vérification de l'instantané OpenAPI, gitleaks, build de l'image Docker. Jeton en lecture seule (`permissions: contents: read`) ; déclenchement sur les pull requests et sur `push` vers `feat/mvp` (branche d'intégration) et `main`, sans exécution en double sur les branches de travail. En P1 : audit des vulnérabilités des dépendances et smoke eval.
 - **Docker** : build multi-étapes sur `python:3.14-slim` avec uv, image finale sans outils de build, utilisateur non-root, `HEALTHCHECK` sur `/v1/health`. `compose.yaml` charge `.env`.
 - **Démarrage local (US-16)** :
 
@@ -840,7 +850,7 @@ docker compose up
 
 ---
 
-## 18. Dépendances (vérifiées le 2026-11-27)
+## 18. Dépendances (vérifiées le 2026-11-27, complétées le 2026-12-04)
 
 | Paquet | Version | Licence | Rôle |
 |---|---|---|---|
@@ -859,7 +869,9 @@ docker compose up
 | numpy | dernière | BSD-3 | similarité |
 | structlog | 26.1.0 | MIT / Apache-2.0 | logs |
 | typer | 0.29.3 | MIT | CLI |
-| *Dév.* pytest 9.2.0, pytest-asyncio 1.5.0, respx 0.23.1, mypy 2.4.1, ruff, pre-commit 4.7.0, shellcheck-py 0.11.0.1 (ShellCheck 0.11.0, GPL-3.0, outil de lint seulement, absent de l'image) | | MIT / Apache / BSD | |
+| openrouter | 1.3.211 | Apache-2.0 | SDK OpenRouter sous langchain-openrouter ; ses classes d'erreur sont classées (§10.1) |
+| pyyaml | 6.0.4 | MIT | manifestes du banc et du corpus |
+| *Dév.* pytest 9.2.0, pytest-asyncio 1.5.0, respx 0.23.1, mypy 2.4.1, ruff, pre-commit 4.7.0, reportlab 5.1.2 (BSD, PDF de test), types-pyyaml 6.0.12 (Apache-2.0), shellcheck-py 0.11.0.1 (ShellCheck 0.11.0, GPL-3.0, outil de lint seulement, absent de l'image) | | MIT / Apache / BSD | |
 
 Le paquet `langchain` (agents) n'est pas nécessaire : le projet n'utilise ni `create_agent` ni middleware. Aucune dépendance AGPL.
 
@@ -991,3 +1003,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.27 | 2026-12-04 | OCR des pages PDF sans texte exploitable (PRD 0.20, F-35, F-2, F-4). §3 et §4.2 : pages sans texte et pages au texte peu fiable lues par un modèle de vision, page par page, en parallèle dans un budget propre ; plafond de 30 pages (413 avant tout appel) ; 422 `pdf_no_text_layer` seulement quand l'OCR est désactivé, ne lit rien ou échoue. §4.4 : un passage ne mêle pas couche texte et OCR. §4.6 : plafonds de l'OCR. §10.2 et §10.3 : tâche `ocr`, modèle par défaut `google/gemini-3.1-flash-lite`, entrée image contrôlée au démarrage. §11.1, §12.3 et §12.4 : coût `by_task["ocr"]`, `ocr_pages`, `ocr_failed_pages`, avertissement `pages_ocr_failed`, origine `ocr` des citations. §13 : réglages `QUIZTONIC_OCR__*` et `QUIZTONIC_LIMITS__MAX_OCR_PAGES`. §14 : run enfant `ocr` dans la trace du quiz, logs `ocr_*`. §15 et §15.1 : commande `ocr-check`, pages à OCRiser dans l'empreinte d'ingestion du benchmark et modèle d'OCR dans le texte lu épinglé. §4.2 aussi : transcription rejetée quand elle est coupée, vide alors que l'audit voyait du texte, ou en boucle, avec une seule seconde chance ; page tournée relue à l'endroit ; 422 quand l'OCR perd plus de la moitié des pages qui portent du texte ; rendu calé sur le plus grand côté en pixels ; marques `(cid:N)` et bruit de scan détectés (étude des projets open source, `docs/research/INGESTION_OSS.md`, R1 et R2). §15.1 : la ligne de base « LLM seul » épingle le texte qu'elle lit vraiment, sans pages OCR ; le plafond de jetons de sortie de l'adaptateur OpenRouter sert aussi à l'OCR. §22 : C-36. Mesure dans `evals/results/OCR.md`. |
 | 0.28 | 2026-12-04 | Suites d'évaluation retirées, deux bancs de mesure nommés (PRD 0.21, F-38). §15 : `quiztonic eval`, `quiztonic benchmark` et les suites `mini`, `fiction` et `long` retirés, l'évaluateur par document gardé pour le banc qualité, `--suite bench-v1` par défaut pour les rejeux. §15.1 : « banc qualité », commandes `quiztonic quality` et `make quality-*`. Nouveau §15.2 : « banc lecture » (`make reading-fetch`, `make reading-check`, `make reading-bench-check`, `quiztonic reading check`). Anciens noms en alias dépréciés pour une version. §22 : C-37. |
 | 0.29 | 2026-12-04 | Leviers de coût (C-38). §8.1 : type et difficulté du slot dans le message utilisateur, consignes système marquées point de cache (activé par défaut), génération groupée des premières tentatives en option (`generation_batch.md`, `CandidateBatch`). §13 : `QUIZTONIC_GENERATION__PROMPT_CACHE`, `QUIZTONIC_GENERATION__BATCH_SIZE`. §22 : C-38. Mesures : `docs/research/COST_LEVERS.md`. |
+| 0.30 | 2026-12-04 | Revue complète du projet (`docs/review/2026-12-REVIEW.md`), sans changement des réponses de l'API. §2 : règle de couches réécrite et vérifiée par `tests/unit/test_layers.py` (descriptions de source et clés client dans `domain`, `CatalogMonitor` dans `llm`, diagnostic `quiztonic.smoke`, outils PNG dans `png`) ; la CLI du produit n'a que `hash-key`, les commandes de mesure (`cli/measure/`) n'apparaissent que dans un checkout qui contient `evals/`. §5.1, §11.1, §12.3, §12.4 : un appel coupé par un délai compte dans le rapport de coût, marqué incomplet avec l'avertissement `cost_incomplete`, et une tâche au coût estimé est signalée ; le contrat OpenAPI décrit les erreurs en `application/problem+json`. §15 : chaque run garde la lecture de chaque document (empreinte du texte, transcriptions OCR) et les rejeux relisent le même texte ou refusent ; les métriques et le juge de `quality run` portent sur le document lu par le service. §2.1, §13, §17, §18 : arborescence, deux réglages, ligne de CI et quatre dépendances mis à jour ; en-tête réduit à la version. |

@@ -1,5 +1,7 @@
 # OCR des pages PDF sans texte : choix du modèle et mesures (2026-12-04)
 
+> **État au 2026-12-04** : à jour — décrit l'OCR en production (DESIGN C-36) : modèle, qualité, coût par page, plafonds. Le point 3 reste à faire : aucune référence du banc qualité n'a encore été mesurée sur le texte lu avec l'OCR.
+
 ## En bref
 
 - **Ce qui change pour le produit.** Un PDF scanné, ou dont certaines pages n'ont pas de texte exploitable (texte dessiné en formes, image, couche OCR ratée), donne maintenant un quiz. Avant, ces pages étaient ignorées, et un PDF entièrement scanné finissait en erreur 422. Les pages qui ont déjà un bon texte ne passent jamais par l'OCR : elles ne coûtent rien de plus.
@@ -16,7 +18,7 @@
 
 1. **Garder Gemini 3.1 Flash Lite comme modèle d'OCR par défaut** (recommandé). L'alternative est Claude Haiku 5.5, un tiers moins cher (0,001 $ par page) et aussi exact sur les pages qu'il lit, mais il échoue à chaque fois sur une page de l'Encyclopédie de Diderot, sans raison visible : pour un utilisateur, ce serait une page perdue dans son quiz.
 2. **Au-delà de 30 pages sans texte, refuser la requête (413) plutôt que lire les 30 premières** (recommandé, c'est le comportement livré). Lire seulement le début d'un livre scanné donnerait un quiz sur une partie du document sans que l'utilisateur le sache. Le message d'erreur dit combien de pages sont en cause et quoi envoyer à la place.
-3. **Refaire une référence du benchmark quand une décision de qualité en aura besoin** (environ 0,55 $ pour le jeu `dev`). Trois documents du benchmark ont maintenant des pages lues par OCR (un dans `dev`, deux dans `test`) : le texte lu change, et la commande de comparaison refusera, à raison, de comparer un run d'avant ce changement avec un run d'après.
+3. **Refaire une référence du benchmark quand une décision de qualité en aura besoin** (environ 0,55 $ pour le jeu `dev`). Trois documents du benchmark ont maintenant des pages lues par OCR (un dans `dev`, deux dans `test`) : le texte lu change, et un run d'avant ce changement ne se compare pas à un run d'après. La commande de comparaison (`quiztonic quality compare`) ne le bloque pas toute seule : elle ne refuse que deux runs qui ont chacun enregistré le texte qu'ils ont lu (`pins.ingestion`, depuis DESIGN 0.25). Aucun run enregistré ne l'a fait : face à eux, elle avertit seulement (« Texte lu non vérifié ») et calcule quand même l'écart.
 4. **Garder le seuil « plus de la moitié des pages perdues → erreur »** (recommandé, choix par défaut). Il n'a jamais été atteint dans les mesures, où aucune page n'a échoué ; il sera à revoir si des utilisateurs le rencontrent.
 
 ## Méthode

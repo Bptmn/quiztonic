@@ -1,5 +1,7 @@
 # Leviers pour baisser le coût par question
 
+> **État au 2026-12-04** : à jour — le cache des consignes est actif par défaut (DESIGN C-38) ; la génération groupée reste une option (`QUIZTONIC_GENERATION__BATCH_SIZE=1`) ; la définition d'une question « difficile » reste à trancher.
+
 | | |
 |---|---|
 | **Date** | 2026-12-04 |

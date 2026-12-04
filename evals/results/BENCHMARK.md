@@ -1,6 +1,6 @@
 # Journal du benchmark des modèles (2026-12-02)
 
-> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+> **État au 2026-12-04** : historique — journal du choix des modèles du 2026-12-02, mesuré sur la suite `mini`, retirée depuis. Le choix tient (Claude Haiku 5.5 génère, gpt-oss-120b vérifie : DESIGN §10.2), mais ses chiffres ne se comparent pas au banc qualité, dont les mesures sont dans [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md).
 
 Suite `mini` : 4 documents, 36 questions demandées. Cible de coût du PRD 0.7 : **0,001 $ par question livrée**.
 

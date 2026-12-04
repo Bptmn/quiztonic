@@ -1,5 +1,7 @@
 # Audit des documents d'évaluation et choix du benchmark v1
 
+> **État au 2026-12-04** : historique — le choix des 33 documents tient, puisque le banc qualité est figé, et les étiquettes du vérifieur attendues au §6 sont faites (version 1.2.0). La fiche à jour est [`evals/datasets/bench-v1/README.md`](../../evals/datasets/bench-v1/README.md) ; les suites `mini`, `fiction` et `long` du §3 sont retirées, leurs documents sont dans `dev`.
+
 | | |
 |---|---|
 | **Date** | 2026-12-03 |

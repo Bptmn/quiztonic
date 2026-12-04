@@ -1,5 +1,7 @@
 # Référence du benchmark v1 (2026-12-03)
 
+> **État au 2026-12-04** : dépassé — ces chiffres ne servent plus de base de comparaison : la lecture des PDF a changé deux fois depuis (structure des lignes, puis OCR), et aucun run enregistré, `243cce92_nojudge-3` compris, n'est une référence valide pour le code actuel. Le prochain run `dev` marqué « Réf. » dans [`HISTORY.md`](HISTORY.md) la remplacera ; la description de la référence d'annotation reste valable.
+
 Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 questions demandées), avec la configuration par défaut `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. Le juge n'a pas tourné : il n'est pas encore calibré.
 
 > **Référence `dev` actuelle (2026-12-04)** : `2026-12-04_dev_f6d0da0a_nojudge-3`, configuration `f6d0da0a` (OCR des pages sans texte, cache de prompt de la génération actif par défaut). Elle remplace, pour les comparaisons `dev`, tous les runs faits avant l'OCR, dont ceux de cette page et `243cce92`, car le texte lu de `dinum-fr-guide-ia-agents` a changé. `quality compare` refuse le premier run `f6d0da0a` ; pour les runs plus anciens, qui n'épinglent pas leur texte, il ne fait qu'avertir : ne pas les comparer quand même. Résumé et comparaison avec le run du cache de prompt : en tête de `runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`. Le run `full` de cette page reste dans l'historique, mais ne sert plus de base pour le code actuel.
