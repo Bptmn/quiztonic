@@ -13,15 +13,31 @@ slides than ``limits.max_pages`` is a 413 before any slide is read.
 
 With ``ocr_side_px``, a slide without text that shows pictures also carries the page OCR reads
 (F-35): its pictures laid out where the slide shows them, cropped as shown, on a white page of
-the slide's shape, ``ocr_side_px`` long (``image.compose_png``); a picture no allowed decoder
-reads (vector, damaged) is left out. More such slides than ``limits.max_ocr_pages`` is a 413
-before any picture is decoded. A shape's rotation and flips are not drawn: the OCR model turns
-a page read sideways (``llm/ocr.py``), not a single picture.
+the slide's shape, ``ocr_side_px`` long. A shape's rotation and flips are not drawn: the OCR
+model turns a page read sideways (``llm/ocr.py``), not a single picture.
+
+The sizes a file states are untrusted (DESIGN section 4.7), so the pictures are bounded twice
+before any pixel is decoded:
+
+- each box is cut to the page, and the picture to the part shown in what is left: a box off
+  the page is not drawn, and no resize targets more pixels than the page has;
+- more such slides than ``limits.max_ocr_pages``, a picture above the pixel cap, or pictures
+  that would decode to more than ``MAX_PICTURE_PIXELS`` in all (each placement counted, at
+  least ``MIN_PLACEMENT_PIXELS``) is a 413.
+
+The pictures of a slide are then drawn one at a time, in drawing order: decoded (a JPEG at the
+smallest scale its boxes need), cut, stretched, pasted, and dropped before the next one, so
+that memory holds the page and one picture. A picture shown several times in a row is decoded
+once. A picture that is not embedded in the file (a link) or that no allowed decoder reads
+(vector, damaged) is left out and logged (``slide_picture_unreadable``).
 """
 
 import io
+import math
+from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from typing import Any
 
 import pptx
 import structlog
@@ -36,8 +52,24 @@ from pptx.slide import Slide
 from pptx.text.text import TextFrame
 
 from quiztonic.config import Limits
-from quiztonic.domain.errors import DocumentUnreadable, QuizTonicError, TooManyPages
-from quiztonic.ingestion.image import SLIDE_FORMATS, Box, UnreadablePicture, compose_png, decode
+from quiztonic.domain.errors import (
+    DocumentUnreadable,
+    PayloadTooLarge,
+    QuizTonicError,
+    TooManyPages,
+)
+from quiztonic.ingestion.image import (
+    SLIDE_FORMATS,
+    Box,
+    Region,
+    UnreadablePicture,
+    blank_page,
+    load_picture,
+    open_picture,
+    page_png,
+    paste_region,
+    reduce_jpeg,
+)
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.normalize import LINE_BREAK, PARAGRAPH_BREAK
 from quiztonic.ingestion.ooxml import check_archive, markdown_table
@@ -51,6 +83,22 @@ _DEFAULT_NOTES_LABEL = "Notes: "
 _REPEATED = frozenset({PP_PLACEHOLDER.FOOTER, PP_PLACEHOLDER.SLIDE_NUMBER, PP_PLACEHOLDER.DATE})
 # python-pptx's own default slide size (10 x 7.5 in), for a file that does not state one.
 _DEFAULT_SLIDE_EMU = (9_144_000, 6_858_000)
+# choix par défaut (N-14): pixels the pictures of a presentation's OCR slides may decode to,
+# each placement counted. Decoding and stretching cost about 5 ms per million pixels (measured
+# 2026-12-04), so the cap bounds that work to about a second. 30 slides that each show a
+# full-slide phone photo decode to about 90 million (a JPEG at reduced scale), 30 full-HD
+# screenshots to about 60 million; one picture may have 50 million.
+MAX_PICTURE_PIXELS = 250_000_000
+# The least a placement counts, for the fixed work of drawing it: a slide of thousands of tiny
+# pictures fills the budget too.
+MIN_PLACEMENT_PIXELS = 10_000
+# EXIF orientations that turn a picture a quarter turn, which swaps its width and height.
+_QUARTER_TURNS = frozenset({5, 6, 7, 8})
+_EXIF_ORIENTATION = 0x0112
+_GEOMETRY_ERRORS = (ValueError, TypeError, OverflowError, ZeroDivisionError)
+
+EmuBox = tuple[float, float, float, float]  # left, top, width, height on the slide, in EMU
+Fractions = tuple[float, float, float, float]  # left, top, right, bottom, as parts of 1
 
 
 @dataclass(frozen=True)
@@ -62,32 +110,49 @@ class _Frame:
     sx: float = 1.0
     sy: float = 1.0
 
-    def box(self, shape: BaseShape) -> tuple[float, float, float, float] | None:
-        """The shape's left, top, width and height on the slide; None when it has no size."""
-        left, top, width, height = shape.left, shape.top, shape.width, shape.height
-        if left is None or top is None or width is None or height is None:
+    def box(self, shape: BaseShape) -> EmuBox | None:
+        """The shape's left, top, width and height on the slide; None when it has no size, or a
+        size that cannot be placed (malformed, or beyond what a float holds)."""
+        try:
+            left, top, width, height = shape.left, shape.top, shape.width, shape.height
+            if left is None or top is None or width is None or height is None:
+                return None
+            box = (
+                self.dx + left * self.sx,
+                self.dy + top * self.sy,
+                width * self.sx,
+                height * self.sy,
+            )
+        except _GEOMETRY_ERRORS:
             return None
-        return (
-            self.dx + left * self.sx,
-            self.dy + top * self.sy,
-            width * self.sx,
-            height * self.sy,
-        )
+        return box if all(math.isfinite(value) for value in box) else None
 
     def inside(self, group: GroupShape) -> _Frame:
-        """The frame of the shapes of ``group``: its child offset and extent mapped onto it."""
+        """The frame of the shapes of ``group``: its child offset and extent mapped onto it. A
+        group whose child space cannot be placed leaves its shapes unplaced (``_UNPLACED``)."""
         xfrm = group.element.grpSpPr.find(qn("a:xfrm"))
         child_off = None if xfrm is None else xfrm.find(qn("a:chOff"))
         child_ext = None if xfrm is None else xfrm.find(qn("a:chExt"))
-        box = self.box(group)
-        if child_off is None or child_ext is None or box is None:
+        if child_off is None or child_ext is None:
             return self
+        box = self.box(group)
+        if box is None:
+            return _UNPLACED
         left, top, width, height = box
-        ext_x, ext_y = int(child_ext.get("cx", 0)), int(child_ext.get("cy", 0))
-        sx = width / ext_x if ext_x else self.sx
-        sy = height / ext_y if ext_y else self.sy
-        off_x, off_y = int(child_off.get("x", 0)), int(child_off.get("y", 0))
-        return _Frame(dx=left - off_x * sx, dy=top - off_y * sy, sx=sx, sy=sy)
+        try:
+            ext_x, ext_y = int(child_ext.get("cx", 0)), int(child_ext.get("cy", 0))
+            sx = width / ext_x if ext_x else self.sx
+            sy = height / ext_y if ext_y else self.sy
+            off_x, off_y = int(child_off.get("x", 0)), int(child_off.get("y", 0))
+            frame = _Frame(dx=left - off_x * sx, dy=top - off_y * sy, sx=sx, sy=sy)
+        except _GEOMETRY_ERRORS:
+            return _UNPLACED
+        values = (frame.dx, frame.dy, frame.sx, frame.sy)
+        return frame if all(math.isfinite(value) for value in values) else _UNPLACED
+
+
+# A frame whose shapes have no place on the slide: every box it gives is None.
+_UNPLACED = _Frame(dx=math.nan)
 
 
 def _shapes(
@@ -129,7 +194,7 @@ class _SlideContent:
     lines: list[str]
     notes: list[str]
     # The slide's pictures in drawing order, with their box on the slide (EMU).
-    pictures: list[tuple[Picture, tuple[float, float, float, float]]]
+    pictures: list[tuple[Picture, EmuBox]]
     drawn: bool  # the slide shows anything at all
 
 
@@ -153,54 +218,206 @@ def _slide_content(slide: Slide) -> _SlideContent:
     return _SlideContent(lines, notes, pictures, drawn)
 
 
-def _slide_png(
-    number: int,
-    pictures: list[tuple[Picture, tuple[float, float, float, float]]],
-    slide_emu: tuple[int, int],
-    side_px: int,
-) -> bytes | None:
-    """The page OCR reads for a slide of pictures; None when no picture can be decoded."""
+# --- the page OCR reads for a slide of pictures ---------------------------------------------
+
+
+@dataclass(frozen=True)
+class _Placement:
+    part: str  # the image part shown
+    box: Box  # where, on the page: inside it, at least one pixel
+    region: Fractions  # the part of the picture drawn in the box
+
+
+@dataclass(frozen=True)
+class _Source:
+    blob: bytes
+    draft: tuple[int, int] | None  # the size a JPEG must still cover once reduced
+    pixels: int  # the pixels it decodes to
+
+
+@dataclass(frozen=True)
+class _SlidePlan:
+    number: int
+    size: tuple[int, int]  # of the page, in pixels
+    placements: list[_Placement]  # in drawing order, each with a readable source
+    sources: dict[str, _Source]
+
+    @property
+    def pixels(self) -> int:
+        """What drawing the slide decodes and stretches: each placement counts its picture."""
+        return sum(
+            max(self.sources[placement.part].pixels, MIN_PLACEMENT_PIXELS)
+            for placement in self.placements
+        )
+
+
+def _crop(picture: Picture) -> Fractions:
+    """The part of a picture the slide shows: its crop, a negative one (which pads) ignored."""
+    try:
+        left, top, right, bottom = (
+            min(max(crop or 0.0, 0.0), 1.0)
+            for crop in (
+                picture.crop_left,
+                picture.crop_top,
+                picture.crop_right,
+                picture.crop_bottom,
+            )
+        )
+    except _GEOMETRY_ERRORS:
+        return (0.0, 0.0, 1.0, 1.0)
+    if left + right >= 1 or top + bottom >= 1:
+        return (0.0, 0.0, 1.0, 1.0)
+    return (left, top, 1 - right, 1 - bottom)
+
+
+def _place(
+    picture: Picture, box: EmuBox, scale: float, page: tuple[int, int]
+) -> tuple[Box, Fractions] | None:
+    """Where a picture lands on the page, cut to the page, and the part of the picture shown
+    there; None when nothing of it is on the page (off it, or under a pixel)."""
+    try:
+        left, top, width, height = (value * scale for value in box)
+    except OverflowError:
+        return None
+    if not all(math.isfinite(v) for v in (left, top, width, height)) or width <= 0 or height <= 0:
+        return None
+    x0, y0 = max(left, 0.0), max(top, 0.0)
+    x1, y1 = min(left + width, float(page[0])), min(top + height, float(page[1]))
+    px0, py0, px1, py1 = round(x0), round(y0), round(x1), round(y1)
+    if px1 <= px0 or py1 <= py0:
+        return None
+    crop_left, crop_top, crop_right, crop_bottom = _crop(picture)
+    shown_x, shown_y = crop_right - crop_left, crop_bottom - crop_top
+    region = (
+        crop_left + (x0 - left) / width * shown_x,
+        crop_top + (y0 - top) / height * shown_y,
+        crop_left + (x1 - left) / width * shown_x,
+        crop_top + (y1 - top) / height * shown_y,
+    )
+    return (px0, py0, px1 - px0, py1 - py0), region
+
+
+def _embedded(picture: Picture) -> tuple[str, bytes] | None:
+    """The name and bytes of the image part a picture shows; None for a picture that only
+    links to an image outside the file, or whose relationship leads nowhere."""
+    try:
+        element: Any = picture.element
+        rid = element.blip_rId
+        if rid is None:
+            return None
+        part = picture.part.related_part(rid)
+        return str(part.partname), part.blob
+    except KeyError, ValueError, AttributeError:
+        return None
+
+
+def _draft_size(image: Image.Image, placements: list[_Placement]) -> tuple[int, int] | None:
+    """The size a JPEG must still cover once reduced, so that each region it shows keeps at
+    least the pixels of its box; None for another format, which decodes whole."""
+    if image.format != "JPEG":
+        return None
+    try:
+        turned = image.getexif().get(_EXIF_ORIENTATION) in _QUARTER_TURNS
+    except Exception:  # untrusted metadata, read only to pick a reduced scale
+        turned = False
+    width, height = image.size
+    shown_w, shown_h = (height, width) if turned else (width, height)
+    need_w = need_h = 1
+    for placement in placements:
+        left, top, right, bottom = placement.region
+        _, _, box_w, box_h = placement.box
+        need_w = max(need_w, min(shown_w, math.ceil(box_w / max(right - left, 1e-9))))
+        need_h = max(need_h, min(shown_h, math.ceil(box_h / max(bottom - top, 1e-9))))
+    return (need_h, need_w) if turned else (need_w, need_h)
+
+
+def _plan_slide(
+    number: int, pictures: list[tuple[Picture, EmuBox]], slide_emu: tuple[int, int], side_px: int
+) -> _SlidePlan:
+    """What drawing a slide of pictures takes, read from the file and the pictures' headers,
+    before any pixel is decoded. A picture above the pixel cap is a 413."""
     scale = side_px / max(slide_emu)
     size = (max(1, round(slide_emu[0] * scale)), max(1, round(slide_emu[1] * scale)))
-    laid_out = []
-    for picture, (left, top, width, height) in pictures:
-        box: Box = (
-            round(left * scale),
-            round(top * scale),
-            round(width * scale),
-            round(height * scale),
-        )
+    placements: list[_Placement] = []
+    blobs: dict[str, bytes] = {}
+    for picture, box in pictures:
+        placed = _place(picture, box, scale, size)
+        if placed is None:
+            continue
+        source = _embedded(picture)
+        if source is None:
+            logger.info("slide_picture_unreadable", slide=number, error_type="NotEmbedded")
+            continue
+        part, blob = source
+        blobs[part] = blob
+        placements.append(_Placement(part, *placed))
+    by_part: dict[str, list[_Placement]] = defaultdict(list)
+    for placement in placements:
+        by_part[placement.part].append(placement)
+    sources = {}
+    for part, shown in by_part.items():
         try:
-            image = decode(
-                picture.image.blob,
-                formats=SLIDE_FORMATS,
-                what=f"A picture of slide {number}",
-                target_px=max(box[2], box[3], 1),
-            )
+            image = open_picture(blobs[part], formats=SLIDE_FORMATS, what=_what(number))
+            draft = _draft_size(image, shown)
+            if draft is not None:
+                reduce_jpeg(image, draft)
         except UnreadablePicture as error:
             logger.info("slide_picture_unreadable", slide=number, error_type=type(error).__name__)
             continue
-        laid_out.append((_cropped(image, picture), box))
-    return compose_png(size, laid_out) if laid_out else None
+        sources[part] = _Source(blobs[part], draft, image.width * image.height)
+    readable = [placement for placement in placements if placement.part in sources]
+    return _SlidePlan(number, size, readable, sources)
 
 
-def _cropped(image: Image.Image, picture: Picture) -> Image.Image:
-    """``image`` cropped as the slide shows it (a negative crop, which pads, is ignored)."""
-    left, top, right, bottom = (
-        min(max(crop or 0.0, 0.0), 1.0)
-        for crop in (picture.crop_left, picture.crop_top, picture.crop_right, picture.crop_bottom)
-    )
-    if not (left or top or right or bottom) or left + right >= 1 or top + bottom >= 1:
-        return image
-    width, height = image.size
-    return image.crop(
-        (
-            round(left * width),
-            round(top * height),
-            round(width * (1 - right)),
-            round(height * (1 - bottom)),
-        )
-    )
+def _what(number: int) -> str:
+    return f"A picture of slide {number}"
+
+
+def _pixels(region: Fractions, size: tuple[int, int]) -> Region:
+    """A region of a picture in its pixels, at least one pixel wide and high."""
+    width, height = size
+    left = min(math.floor(region[0] * width), width - 1)
+    top = min(math.floor(region[1] * height), height - 1)
+    right = min(max(math.ceil(region[2] * width), left + 1), width)
+    bottom = min(max(math.ceil(region[3] * height), top + 1), height)
+    return (max(left, 0), max(top, 0), right, bottom)
+
+
+def _decoded(plan: _SlidePlan, part: str) -> tuple[str, Image.Image] | None:
+    """An image part of the slide, decoded at the scale its boxes need; None when it fails."""
+    source = plan.sources[part]
+    try:
+        image = open_picture(source.blob, formats=SLIDE_FORMATS, what=_what(plan.number))
+        if source.draft is not None:
+            reduce_jpeg(image, source.draft)
+        return part, load_picture(image, what=_what(plan.number))
+    except UnreadablePicture as error:
+        logger.info("slide_picture_unreadable", slide=plan.number, error_type=type(error).__name__)
+        return None
+
+
+def _draw_slide(plan: _SlidePlan) -> bytes | None:
+    """The page OCR reads for a slide of pictures, drawn one picture at a time; None when no
+    picture could be drawn."""
+    if not plan.placements:
+        return None
+    page = blank_page(plan.size)
+    unreadable: set[str] = set()
+    current: tuple[str, Image.Image] | None = None
+    drawn = False
+    for placement in plan.placements:
+        if placement.part in unreadable:
+            continue
+        if current is None or current[0] != placement.part:
+            current = None  # drop the previous picture before decoding the next one
+            current = _decoded(plan, placement.part)
+            if current is None:
+                unreadable.add(placement.part)
+                continue
+        region = _pixels(placement.region, current[1].size)
+        paste_region(page, current[1], region, placement.box)
+        drawn = True
+    return page_png(page) if drawn else None
 
 
 def _too_many_picture_slides(numbers: list[int], max_pages: int) -> TooManyPages:
@@ -209,6 +426,15 @@ def _too_many_picture_slides(numbers: list[int], max_pages: int) -> TooManyPages
         f"pictures and need OCR, above the maximum of {max_pages} pages or slides read by OCR "
         "per request. Send fewer slides at a time, or the text itself as plain text or Markdown "
         "to POST /v1/quizzes."
+    )
+
+
+def _too_many_picture_pixels(numbers: list[int], pixels: int) -> PayloadTooLarge:
+    return PayloadTooLarge(
+        f"The pictures of the slides to read by OCR ({format_page_numbers(numbers)}) add up to "
+        f"{pixels // 1_000_000} million pixels, above the maximum of "
+        f"{MAX_PICTURE_PIXELS // 1_000_000} million per presentation. Send fewer slides at a "
+        "time, or the presentation exported as PDF."
     )
 
 
@@ -240,10 +466,17 @@ def read_pptx(data: bytes, limits: Limits, *, ocr_side_px: int | None = None) ->
                 raise _too_many_picture_slides(to_read, limits.max_ocr_pages)
             width, height = presentation.slide_width, presentation.slide_height
             slide_emu = (width, height) if width and height else _DEFAULT_SLIDE_EMU
-            for number in to_read:
-                png = _slide_png(number, contents[number - 1].pictures, slide_emu, ocr_side_px)
+            plans = [
+                _plan_slide(n, contents[n - 1].pictures, slide_emu, ocr_side_px) for n in to_read
+            ]
+            pixels = sum(plan.pixels for plan in plans)
+            if pixels > MAX_PICTURE_PIXELS:
+                numbers = [plan.number for plan in plans if plan.placements]
+                raise _too_many_picture_pixels(numbers, pixels)
+            for plan in plans:
+                png = _draw_slide(plan)
                 if png is not None:
-                    images[number] = png
+                    images[plan.number] = png
     except QuizTonicError:
         raise
     except Exception as error:  # an untrusted file: any parser failure is a damaged file

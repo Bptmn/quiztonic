@@ -14,9 +14,13 @@ from quiztonic.ingestion.image import (
     SLIDE_FORMATS,
     UPLOAD_FORMATS,
     UnreadablePicture,
-    compose_png,
+    blank_page,
     decode,
+    open_picture,
+    page_png,
+    paste_region,
     picture_png,
+    reduce_jpeg,
 )
 from quiztonic.png import decode_png
 
@@ -86,12 +90,36 @@ def test_large_pictures_shrink_to_the_page_side_small_ones_keep_their_size() -> 
     assert decode_png(picture_png(small, 1754)).shape == (200, 300)
 
 
-def test_composed_page_lays_each_picture_in_its_box_on_white() -> None:
-    black = Image.new("L", (5, 5), 0)
-    page = decode_png(
-        compose_png((100, 50), [(black, (10, 20, 30, 10)), (black, (90, 45, 30, 30))])
+def test_composed_page_lays_each_picture_region_in_its_box_on_white() -> None:
+    half = Image.new("L", (10, 5), 255)
+    half.paste(0, (0, 0, 5, 5))  # black on the left, white on the right
+    page = blank_page((100, 50))
+    paste_region(page, half, (0, 0, 5, 5), (10, 20, 30, 10))  # the black half, stretched
+    paste_region(page, half, (0, 0, 10, 5), (90, 45, 10, 5))  # the whole picture, in a corner
+    pixels = decode_png(page_png(page))
+    assert pixels.shape == (50, 100)
+    assert pixels[20:30, 10:40].max() == 0
+    assert pixels[:20].min() == 255 and pixels[30:45].min() == 255
+    assert pixels[45:, 90:95].max() == 0 and pixels[45:, 96:].min() == 255
+
+
+@pytest.mark.parametrize(
+    "box",
+    [(90, 45, 30, 30), (-1, 0, 10, 10), (0, 0, 0, 10), (0, 0, 10**8, 10**8), (0, 49, 10, 2)],
+)
+def test_a_box_outside_the_page_is_never_resized_to(box: tuple[int, int, int, int]) -> None:
+    page = blank_page((100, 50))
+    with pytest.raises(ValueError, match="not inside the page"):
+        paste_region(page, Image.new("L", (5, 5), 0), (0, 0, 5, 5), box)
+
+
+def test_a_jpeg_is_reduced_to_the_smallest_scale_that_covers_the_size_asked() -> None:
+    photo = encoded(Image.new("RGB", (4000, 3000), (90, 90, 90)), "JPEG")
+    image = open_picture(photo, formats=UPLOAD_FORMATS, what="x")
+    reduce_jpeg(image, (1754, 1316))
+    assert image.size == (2000, 1500)  # 1/2: 1/4 would be 1000 x 750, too small
+    flat = open_picture(
+        encoded(Image.new("L", (4000, 3000)), "PNG"), formats=SLIDE_FORMATS, what="x"
     )
-    assert page.shape == (50, 100)
-    assert page[20:30, 10:40].max() == 0  # the first box, stretched to 30 x 10
-    assert page[:20].min() == 255 and page[30:45].min() == 255
-    assert page[45:, 90:].max() == 0  # the second box, clipped at the page edge
+    reduce_jpeg(flat, (100, 100))
+    assert flat.size == (4000, 3000)  # a PNG decodes whole
