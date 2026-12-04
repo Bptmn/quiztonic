@@ -8,6 +8,8 @@ os.environ.pop("LANGSMITH_API_KEY", None)
 # when GITHUB_ACTIONS (or FORCE_COLOR) is set, and rich wraps its error boxes at the terminal
 # width, so a long path or message gets cut differently on CI and locally (two red CI runs on
 # 2026-12-04). Typer reads these when typer.rich_utils is imported: set them before any import.
+# This is a safety net only: tests read the command tree or plain() (tests/support/cli.py), never
+# rich help text.
 os.environ["_TYPER_FORCE_DISABLE_TERMINAL"] = "1"
 os.environ["TERMINAL_WIDTH"] = "200"
 os.environ["COLUMNS"] = "200"
