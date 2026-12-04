@@ -1,15 +1,15 @@
 # Phase qualité, étape 1 : les questions faciles à une seule bonne réponse
 
-> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). La définition de « facile » et les seuils restent à valider par Baptiste.
+> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). La définition de « facile » et les seuils restent à valider par Baptiste.
 
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
 | **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39) et 0.36 (C-43, le levier du §4.6), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
-| **Dépense** | 1,04 $ (0,90 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6) ; juge éteint, sans trace |
+| **Dépense** | 1,10 $ (0,95 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6), puis la mesure de l'écho 0,06 $ (§4.7) ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
-| **Calculs** | [`scripts/quality_phase_stats.py`](scripts/quality_phase_stats.py) et [`scripts/easy_reference_items.py`](scripts/easy_reference_items.py), gratuits et hors ligne |
+| **Calculs** | [`scripts/quality_phase_stats.py`](scripts/quality_phase_stats.py), [`scripts/easy_reference_items.py`](scripts/easy_reference_items.py) et [`scripts/echo_stats.py`](scripts/echo_stats.py), gratuits et hors ligne (sauf `echo_stats.py similarities`, une fraction de centime) |
 
 ## En bref
 
@@ -20,10 +20,11 @@
 - le vérifieur sur les questions publiques Belebele ;
 - une référence faite par des modèles (Claude, puis Mistral en second avis, puis un arbitrage) sur les 182 questions d'un run.
 
-Coût réel : 0,62 $ (0,53 €). Depuis, deux mesures de plus, pour 0,40 $ (0,35 €) :
+Coût réel : 0,62 $ (0,53 €). Depuis, trois mesures de plus, pour 0,46 $ (0,40 €) :
 
 - les 32 questions que le vérifieur a refusées au premier essai, relues de la même façon (§4.5) ;
-- un premier levier sur les mauvaises réponses, essayé sur un test rapide puis un run (§4.6).
+- un premier levier sur les mauvaises réponses, essayé sur un test rapide puis un run (§4.6) ;
+- l'écho de sens entre l'énoncé et la bonne réponse, mesuré sur les questions enregistrées, sans run (§4.7).
 
 **Ce qu'elle dit :**
 
@@ -51,6 +52,10 @@ Coût réel : 0,62 $ (0,53 €). Depuis, deux mesures de plus, pour 0,40 $ (0,35
   - La justesse ne bouge pas : sur 90 questions relues de la même façon, 1 défaut, comme le run de référence sur les mêmes documents.
 
   Les deux réglages restent donc éteints : la configuration par défaut ne change pas.
+- **Sur les faits inventés, la devinabilité vient du monde réel, pas d'un écho.** On soupçonnait un écho de sens entre l'énoncé et la bonne réponse (« blanche » appelle « cendre de lune »). Mesuré sur les questions enregistrées, il n'explique qu'un quart de la devinabilité au plus.
+  - Ce n'est pas de la chance : avec les options dans un autre ordre, la moitié des questions sont devinées les deux fois.
+  - Sur 29 de ces questions, 16 se devinent parce que la bonne réponse est la seule réaliste : les documents inventés suivent le monde réel (une salinité proche de l'eau de mer, le cuivre qui verdit dans l'eau saumâtre). 4 se devinent par un nom inventé qui a un sens, 4 ou 5 par la forme des options, 3 parce qu'elles demandent si le document est réel.
+  - Aucun réglage n'a donc été essayé.
 
 | Seuil | Résultat | Verdict |
 |---|---|---|
@@ -70,7 +75,7 @@ Ce tableau décrit la configuration par défaut, inchangée. Le levier essayé f
 
 1. **La définition de « facile » et les seuils** (§2.3, §3), inchangés depuis la proposition.
 2. **Comment lire le seuil du vérifieur** (#4). Sur la bonne réponse seule, comme on lit Belebele, il passe (99 %). En comptant aussi ses refus pour des mauvaises réponses trop faciles, il est à confirmer (92 %, fourchette de 87 à 96). Je recommande la première lecture pour le seuil, et de suivre à part les refus pour mauvaises réponses, qui coûtent un essai sans jamais livrer de question fausse.
-3. **La suite du chantier des mauvaises réponses** (§5, point 2). Le levier essayé ne marche pas. Sur les faits inventés, les questions se devinent par un écho de sens entre l'énoncé et des noms évocateurs du document (« cendre blanche » appelle « cendre de lune »), pas par l'origine des mauvaises réponses. Je propose de mesurer d'abord cet écho sur les questions enregistrées, pour quelques centimes, avant tout nouveau réglage.
+3. **La suite du chantier des mauvaises réponses** (§5, point 2). Deux consignes déjà essayées n'ont pas fait baisser la devinabilité, et la cause principale est que les documents inventés suivent le monde réel (§4.7). Le seul levier qui la viserait directement serait un test pendant la génération : un petit modèle répond sans le document, et une question qu'il devine est réécrite. Mais sur les documents réels, il réécrirait les trois quarts des questions, car c'est le savoir général qui permet de deviner. Il rejoint donc la décision produit reportée (des questions sur ce que seul le document dit), et coûterait environ 0,35 € à mesurer. Je recommande de clore ce chantier pour l'instant, la devinabilité restant suivie sans seuil bloquant. On passerait aux deux indicateurs de la définition (§5, point 1), gratuits ou presque, sauf si Baptiste veut trancher la décision produit.
 
 La proposition elle-même (définition, seuils, ordre des chantiers) n'a pas changé. Les §2 et §3 la détaillent, le §4 donne les résultats des mesures et le §5 l'ordre des chantiers, mis à jour.
 
@@ -392,11 +397,42 @@ Mesure la moins chère d'abord : un test rapide (0,04 $), puis un run d'entraîn
 
 **Pourquoi c'est plus lent.** Avec la nouvelle consigne, le générateur écrit en moyenne 1 050 tokens (des morceaux de mots) par essai, contre 450 : il cherche trois alternatives dans le texte. Le coût de génération passe de 0,09 à 0,17 $ par run, et 13 essais dépassent le délai, contre 1 par run. Le délai de 120 s par document est alors atteint, et 2 questions manquent.
 
-**Pourquoi la devinabilité ne baisse pas.** Les mauvaises réponses viennent bien du document, mais sur les faits inventés, la bonne réponse se devine par un écho de sens avec l'énoncé : une matière décrite comme « blanche » appelle « cendre de lune », un objet « laiteux » appelle « verre de brume », et les noms du récit portent leur sens (l'île « Ténu », la première capitale « Port-Hélice »). Haladyna et al. (2002) rangent déjà les échos de mots entre l'énoncé et une option parmi les indices à éviter (règle 28) ; ici, l'écho est de sens, pas de mots. L'origine des mauvaises réponses n'y change rien.
+**Pourquoi la devinabilité ne baisse pas.** Les mauvaises réponses viennent bien du document, mais l'origine des mauvaises réponses ne suffit pas. En lisant les questions devinées, on a d'abord vu un écho de sens avec l'énoncé : une matière décrite comme « blanche » appelle « cendre de lune », et les noms du récit portent leur sens (l'île « Ténu », la première capitale « Port-Hélice »). La mesure qui a suivi (§4.7) montre que cet écho ne concerne que quelques questions : la cause principale est que les documents inventés suivent le monde réel.
 
 **Un effet de bord.** Avec le contrôle, une option nettement plus longue n'est jamais la bonne réponse : un élève rusé pourrait l'écarter. Cela touche 16 questions sur 180 (9 %), un indice faible.
 
 **Verdict : pas de gain.** Ni la devinabilité ni la part des bonnes réponses les plus longues ne bougent au-delà du bruit, et le pire temps dépasse le seuil. Les deux réglages restent éteints ; la configuration par défaut ne change pas. Le contrôle de longueur seul n'a pas été mesuré à part : il retire un indice que des élèves exploitent mais que le modèle du test n'utilise pas, pour environ 6 % d'essais en plus, sans le surcoût de la consigne. Il pourra être réessayé seul si l'on vise des élèves rusés plutôt que la devinabilité mesurée.
+
+### 4.7 L'écho entre l'énoncé et la bonne réponse : n'explique pas la devinabilité (2026-12-04)
+
+**Ce qui a été fait.** Sur les questions déjà enregistrées des trois runs `easy-single` (r1, r2 et le levier), sans nouveau run, on a mesuré deux signaux d'écho entre l'énoncé et chaque option :
+- la proximité de sens, calculée par les vecteurs de mots du produit (`text-embedding-3-small`, 0,0007 $) ;
+- les mots partagés.
+
+On les a comparés aux questions devinées par le test de réponse. Le test a aussi été relancé avec les options dans un autre ordre (0,058 $), pour séparer la chance des vrais indices. La règle de décision a été fixée avant tout calcul : l'écho devait expliquer au moins la moitié de la devinabilité au-dessus du hasard sur les faits inventés, avec un écart net. Détail et fichiers : [`components/easy-single-echo/`](../../evals/results/bench-v1/components/easy-single-echo/README.md).
+
+**Résultat : non.** Sur les 59 questions des deux documents aux faits inventés :
+
+| Mesure | Proximité de sens | Mots partagés |
+|---|---|---|
+| La bonne réponse est l'option la plus proche de l'énoncé | 19 % (hasard : 25 %) | 2 % |
+| Devinées quand elle l'est / sinon | 64 % / 52 %, dans le bruit | — |
+| Part de la devinabilité au-dessus du hasard expliquée | 25 % | 4 % |
+
+- **Ce n'est pas de la chance.** Avec un second ordre des options, 29 questions sur 58 sont devinées les deux fois. La chance seule en donnerait environ 4.
+- **Pourquoi elles se devinent.** Deux Claude ont classé l'indice de chacune des 29 questions, chacun à l'aveugle de l'autre. Ils sont d'accord sur 28 :
+  - **16 par le monde réel** : la bonne réponse est la seule réaliste. Une salinité proche de celle de l'eau de mer, le cuivre qui verdit dans l'eau saumâtre, une vieille horloge aujourd'hui au musée.
+  - **4 par un nom inventé qui a un sens** : l'île « Ténu », l'alliage « pewterine », « Port-Hélice ». C'est l'écho soupçonné, mais il est rare.
+  - **4 ou 5 par la forme des options** : la seule option du bon genre, ou une bonne réponse qui partage un élément avec chaque mauvaise réponse.
+  - **3 parce qu'elles demandent si le document est réel.**
+  - **1 ou 2 sans indice visible.**
+- **Les questions jamais devinées** demandent une valeur arbitraire, avec des mauvaises réponses aussi vraisemblables : une année parmi des années proches. Le même fait bascule selon ce qu'on demande. « En quelle année le Conseil classe-t-il les lagunes en réserve ? » n'est jamais devinée ; « Que décide le Conseil en 1964 ? » l'est toujours.
+- **Le contrôle gratuit envisagé viserait mal.** Refuser une bonne réponse nettement plus proche de l'énoncé que les mauvaises toucherait 12 à 28 % des questions, mais seulement 1 ou 2 des 59 questions des faits inventés. Sur les documents réels, la bonne réponse est plus souvent la plus proche (42 %), et ces questions se devinent davantage, mais par le savoir général : les vecteurs de mots rapprochent une question connue de sa réponse connue.
+- **Deux indices de forme mineurs.** Quand les options sont des nombres, la bonne réponse est au milieu des valeurs 68 % du temps, contre 50 % au hasard ; le modèle du test ne s'en sert pas. Et 6 questions sur 544 portent sur la licence ou le caractère fictif d'un document dont le texte le mentionne.
+
+**Verdict : l'écho n'explique pas la devinabilité, et aucun réglage n'a été essayé.** La cause principale, des documents inventés qui suivent le monde réel, appellerait des mauvaises réponses aussi réalistes que la bonne. Deux consignes l'ont déjà demandé sans gain net : la règle « réponses rivales » (+7 points) et le levier du §4.6. Le levier qui viserait directement la mesure serait un test de devinabilité pendant la génération ; il rejoint la décision produit reportée (§5, point 2, et §6).
+
+**Limites** : 59 questions dans deux documents ; un seul modèle devine ; le classement des indices dit ce qui est plausible, pas ce que le modèle a réellement utilisé.
 
 ## 5. L'ordre des chantiers
 
@@ -410,8 +446,11 @@ Chaque chantier se mesure d'abord par la voie la moins chère : rejeu des questi
 
    Ce constat rejoint les trois runs mélangés du §1.2 (7 motifs sur 15). C'est aussi ce qui reste devinable par défaut d'écriture : une question à réponse unique sur deux se résout par le bon sens ([GUESSABILITY.md](GUESSABILITY.md)), et la consigne « réponses rivales » n'a gagné que 7 points ([PROMPT_A.md](../../evals/results/bench-v1/PROMPT_A.md)).
    - **Première piste, essayée le 2026-12-04 : pas de gain (§4.6).** Des mauvaises réponses prises dans le document, plus un contrôle gratuit de la longueur de la bonne réponse. La devinabilité ne baisse pas, le pire temps passe à 120 s. Les deux réglages restent éteints.
-   - **Piste suivante proposée : l'écho de sens.** Sur les faits inventés, la bonne réponse se devine parce que son nom fait écho à la description de l'énoncé (« blanche » appelle « cendre de lune »). D'abord mesurer, sans rien régler : sur les questions enregistrées des trois runs, calculer la proximité de sens entre l'énoncé et chaque option (les vecteurs de mots que le produit calcule déjà), et vérifier si « la bonne réponse est l'option la plus proche de l'énoncé » prédit les questions devinées par le test de réponse. Quelques centimes, sans run. Si c'est le cas, un contrôle gratuit du même genre que celui de la longueur deviendrait possible.
-   - **Mesure** : devinabilité sur les documents aux faits inventés, refus au premier essai, pire temps.
+   - **Deuxième piste, mesurée le 2026-12-04 sans run : l'écho de sens n'explique pas la devinabilité (§4.7).** Sur les faits inventés, elle vient surtout de documents qui suivent le monde réel : la bonne réponse est souvent la seule réaliste.
+   - **Ce qui resterait** : un test de devinabilité pendant la génération. Un petit modèle répond à chaque question facile sans le document, deux fois, options mélangées, pour environ 0,0001 € par question. Une question qu'il devine les deux fois est réécrite avec ce retour.
+     - Il viserait directement la mesure. Mais il toucherait aussi les trois quarts des questions des documents réels, devinées par le savoir général : il rejoint la décision produit reportée.
+     - **Mesure** : test rapide puis run, environ 0,35 € ; devinabilité sur les faits inventés, refus au premier essai, coût par question, pire temps.
+   - **Recommandation** : clore ce chantier pour l'instant. La devinabilité reste suivie, avec son seuil indicatif.
 3. **Les bonnes questions que le vérifieur refuse à tort.** Ces refus coûtent un nouvel essai et du délai, et peuvent faire manquer une zone du document.
    - **Mesuré le 2026-12-04 (§4.5)** : il refuse à tort 1 % des bonnes questions sur la bonne réponse, 8 % en comptant tous ses motifs. Les deux sont sous les 10 % que ce point s'était fixés : le chantier tombe, sauf si Baptiste retient la lecture « tous motifs » du seuil #4, dont l'intervalle chevauche 90 %.
    - **Si un réglage venait plus tard**, il porterait sur le critère « mauvaises réponses plausibles », pas sur la clé : 19 des 26 refus à tort viennent de lui.
@@ -437,7 +476,8 @@ Après les faciles, le même outil servira pour les moyennes : un profil `medium
 | Seuils de sortie (§3) | Valider, avec la devinabilité en suivi et le vérifieur à 90 % | 0 € |
 | Mesurer le vérifieur sur nos questions faciles refusées (§4.2) | Fait le 2026-12-04 (§4.5) : 26 refus à tort sur 32 | 0,07 € dépensés |
 | Lecture du seuil du vérifieur (#4) : la bonne réponse seule, ou tous ses motifs (§4.5) | La bonne réponse seule, comme sur Belebele (passe, 99 %) ; suivre à part les refus pour mauvaises réponses (92 % tous motifs, à confirmer) | 0 € |
-| Premier chantier (§5) | Les mauvaises réponses (point 2). Premier levier fait le 2026-12-04 (§4.6) : pas de gain, réglages laissés éteints. Suite proposée : mesurer l'écho de sens entre l'énoncé et la bonne réponse sur les questions enregistrées | 0,28 € dépensés pour le levier ; quelques centimes pour la suite |
+| Premier chantier (§5) | Les mauvaises réponses (point 2). Premier levier fait le 2026-12-04 (§4.6) : pas de gain, réglages laissés éteints. Écho de sens mesuré ensuite (§4.7) : n'explique pas la devinabilité. Recommandation : clore le chantier pour l'instant et passer aux indicateurs de la définition (point 1) | 0,28 € pour le levier, 0,05 € pour l'écho |
+| Test de devinabilité pendant la génération (§4.7, §5 point 2) | À décider avec la décision produit reportée (des questions sur ce que seul le document dit) : sur les documents réels, il réécrirait les trois quarts des questions | environ 0,35 € pour le mesurer |
 | Justesse des réponses : référence faite par des modèles ou juge ? | La référence pour la mesure de départ et les étapes ; le juge au jalon de sortie, si le budget le permet | 0,22 € contre 3,78 € par run |
 
 ## 7. Sources
@@ -472,6 +512,8 @@ Vérifiées en ligne le 2026-12-04 (résumé ou section lus).
 - le vérifieur sur les questions de la référence, par difficulté et par type ;
 - les refus au premier essai des questions faciles à réponse unique dans les runs enregistrés ;
 - la longueur des options des questions livrées : bonne réponse la plus longue (égalités comprises) contre le hasard, et options nettement plus longues que les autres (au moins 10 caractères et 10 % de plus que la suivante). Les runs se passent en arguments, par exemple les deux runs `easy-single` et celui du levier.
+
+`docs/research/scripts/echo_stats.py` donne la mesure de l'écho (§4.7) : `similarities` calcule la proximité de sens et les mots partagés entre l'énoncé et chaque option (une fraction de centime), `analyze` les compare aux questions devinées et compte les questions devinées avec deux ordres des options (gratuit).
 
 La référence tire autant de questions acceptées que refusées : ses taux décrivent le vérifieur sur ces questions, pas la fréquence des défauts dans un quiz livré.
 
