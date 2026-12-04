@@ -1,6 +1,6 @@
 """RFC 9457 problem responses and the exception handlers that produce them."""
 
-from typing import cast
+from typing import Any, cast
 
 import structlog
 from fastapi import FastAPI, Request
@@ -16,6 +16,7 @@ _MAX_VALIDATION_ITEMS = 5
 # Problem codes for the other HTTP errors Starlette raises itself, such as the multipart parser's
 # limits (too many fields, a form part over 1 MiB). Any other status gets ``http_error``.
 _HTTP_ERROR_CODES = {400: InvalidRequest.code, 413: PayloadTooLarge.code}
+PROBLEM_MEDIA_TYPE = "application/problem+json"
 
 
 def _request_id(request: Request) -> str:
@@ -39,7 +40,7 @@ def problem_response(
             "instance": request_id,
             "code": code,
         },
-        media_type="application/problem+json",
+        media_type=PROBLEM_MEDIA_TYPE,
         headers=headers,
     )
 
@@ -118,3 +119,26 @@ def install_problem_handlers(app: FastAPI) -> None:
     app.add_exception_handler(RequestValidationError, _validation_error)
     app.add_exception_handler(StarletteHTTPException, _http_exception)
     app.add_exception_handler(Exception, _unhandled)
+    _declare_problems_in_openapi(app)
+
+
+def _declare_problems_in_openapi(app: FastAPI) -> None:
+    """Declare every error response as ``application/problem+json``, as the handlers send it.
+
+    FastAPI documents an additional response's ``model`` under the route's own media type
+    (``application/json``), and every 4xx and 5xx of this API is a problem (DESIGN 12.4).
+    """
+    build = app.openapi
+
+    def openapi() -> dict[str, Any]:
+        if app.openapi_schema is None:
+            schema = build()  # cached by FastAPI in app.openapi_schema: patched once, in place
+            for operations in schema.get("paths", {}).values():
+                for operation in operations.values():
+                    for status, response in operation.get("responses", {}).items():
+                        content = response.get("content", {})
+                        if status[:1] in ("4", "5") and "application/json" in content:
+                            content[PROBLEM_MEDIA_TYPE] = content.pop("application/json")
+        return app.openapi_schema or build()
+
+    app.openapi = openapi  # type: ignore[method-assign]  # FastAPI's documented extension point

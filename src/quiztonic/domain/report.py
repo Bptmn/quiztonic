@@ -14,6 +14,9 @@ class TaskUsage(FrozenModel):
     input_tokens: int
     output_tokens: int
     calls: int
+    # At least one call returned no cost: its cost is tokens times the price read from the
+    # OpenRouter catalog (embeddings only today), not what OpenRouter billed.
+    estimated: bool = False
 
 
 class CostBreakdown(FrozenModel):

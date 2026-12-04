@@ -142,6 +142,19 @@ async def test_a_timeout_escaping_the_graph_is_not_taken_for_the_deadline(
         await generate(service)
 
 
+async def test_an_incomplete_cost_is_flagged_in_the_report(settings: Settings) -> None:
+    class UnpricedEmbeddings(CostedEmbeddings):
+        async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+            if self._tracker is not None:
+                self._tracker.record("embeddings", None, len(texts), 0)
+            return await FakeEmbeddings.aembed_documents(self, texts)
+
+    complete = (await generate(build_service(settings))).report
+    assert complete.cost.complete and "cost_incomplete" not in complete.warnings
+    report = (await generate(build_service(settings, embeddings=UnpricedEmbeddings()))).report
+    assert report.cost.complete is False and "cost_incomplete" in report.warnings
+
+
 async def test_service_warns_on_unsupported_language(settings: Settings) -> None:
     result = await generate(build_service(settings), GERMAN)
     assert "language_unsupported" in result.report.warnings

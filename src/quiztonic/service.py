@@ -217,6 +217,10 @@ def quiz_language(options: QuizOptions, document: Document) -> tuple[Literal["fr
     return (document.language if document.language != "other" else "en"), checkable
 
 
+# A call returned no cost or was cut by a timeout: the total is a lower bound (F-26).
+COST_INCOMPLETE_WARNING = "cost_incomplete"
+
+
 def report_warnings(options: QuizOptions, document: Document) -> list[str]:
     """The report's warnings about how the document was read (DESIGN section 12.3)."""
     stats = document.stats
@@ -388,6 +392,8 @@ class QuizService:
             on_slots(results)
 
         cost: CostBreakdown = tracker.breakdown()
+        if not cost.complete:
+            warnings = [*warnings, COST_INCOMPLETE_WARNING]
         try:
             result = assemble(
                 ctx,

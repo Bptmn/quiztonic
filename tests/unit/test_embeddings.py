@@ -96,7 +96,18 @@ async def test_embeddings_estimates_cost_when_missing() -> None:
         await _make(client, tracker, price=2e-8).aembed_documents(["a"])
     b = tracker.breakdown()
     assert b.by_task["embeddings"].cost_usd == pytest.approx(2e-6)
+    assert b.by_task["embeddings"].estimated is True
     assert b.complete is True
+
+
+@respx.mock
+async def test_embeddings_without_usage_is_unknown_not_an_estimated_zero() -> None:
+    respx.post(URL).mock(return_value=_reply([[1.0]], {}))
+    tracker = CostTracker()
+    async with httpx.AsyncClient() as client:
+        await _make(client, tracker, price=2e-8).aembed_documents(["a"])
+    b = tracker.breakdown()
+    assert b.complete is False and b.by_task["embeddings"].estimated is False
 
 
 @respx.mock
