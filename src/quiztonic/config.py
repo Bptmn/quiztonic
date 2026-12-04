@@ -89,6 +89,12 @@ class Limits(BaseModel):
     # Pages sent to OCR in one request (F-35): above it, pages without a usable text layer get
     # a 413 before any spend (DESIGN section 4.6).
     max_ocr_pages: int = Field(default=30, ge=1)
+    # Word and PowerPoint archives, checked before any parsing (N-14, DESIGN section 4.6): the
+    # entries, the bytes decompressed (counted while reading) and the compression ratio of an
+    # entry above 1 MiB decompressed. Above any of them, 413 payload_too_large.
+    max_archive_entries: int = Field(default=2000, ge=1)
+    max_archive_mb: int = Field(default=100, ge=1)
+    max_archive_ratio: int = Field(default=100, ge=1)
 
     @model_validator(mode="after")
     def _min_below_max(self) -> Self:

@@ -15,7 +15,7 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | bmp | 415 unsupported_media_type : 1 |
 | doc | 415 unsupported_media_type : 1 |
 | docm | 415 unsupported_media_type : 1 |
-| docx | 415 unsupported_media_type : 18 |
+| docx | 413 payload_too_large : 3, 415 unsupported_media_type : 1, 422 document_too_short : 2, 422 document_unreadable : 5, accepted : 7 |
 | epub | 415 unsupported_media_type : 3 |
 | gif | 415 unsupported_media_type : 1 |
 | heic | 415 unsupported_media_type : 1 |
@@ -27,7 +27,7 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | pdf | 413 payload_too_large : 1, 413 too_many_pages : 1, 422 document_too_short : 4, 422 pdf_no_text_layer : 10, 422 pdf_unreadable : 3, accepted : 28 |
 | png | 415 unsupported_media_type : 7 |
 | pptm | 415 unsupported_media_type : 1 |
-| pptx | 415 unsupported_media_type : 5 |
+| pptx | 413 too_many_pages : 1, accepted : 4 |
 | rtf | 415 unsupported_media_type : 1 |
 | srt | 415 unsupported_media_type : 2 |
 | svg | 415 unsupported_media_type : 1 |
@@ -50,6 +50,9 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `gen-fr-utf8-bom-md` | markdown | 0.0 % | 0.0 % |
 | `gen-fr-pdf-wikisource-sandwich` | pdf | 41.4 % | — |
 | `gen-mixed-pdf-text-and-scan` | pdf | 28.8 % | — |
+| `gen-fr-docx-titre-styles` | docx | 0.0 % | 0.0 % |
+| `gen-en-docx-structures` | docx | 0.0 % | 0.0 % |
+| `gen-fr-pptx-notes-tables` | pptx | 0.0 % | 0.0 % |
 
 ## Détail
 
@@ -115,14 +118,14 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `commons-en-blackboard-crypto-jpg` | jpeg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `commons-fr-capture-forneret-png` | png | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `commons-es-pizarra-jpg` | jpeg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
-| `zenodo-fr-grille-coherente-docx` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-en-metadata-guide-docx` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `datagouv-fr-si-vaccin-docx` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-de-spektor-praxisaufgaben-docx` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-fr-latour-norme-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-fr-outil-decisionnel-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-en-model-cards-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-en-intro-psychology-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 too_many_pages |  |
+| `zenodo-fr-grille-coherente-docx` | docx | accepté | accepté, fr ; 1757 car. | ok | P1 accepté |  |
+| `zenodo-en-metadata-guide-docx` | docx | accepté | accepté, en ; 23591 car. | ok | P1 accepté |  |
+| `datagouv-fr-si-vaccin-docx` | docx | accepté | accepté, fr ; 5427 car. | ok | P1 accepté |  |
+| `zenodo-de-spektor-praxisaufgaben-docx` | docx | accepté (language_unsupported) | accepté, other ; 5770 car. ; language_unsupported | ok | P1 accepté |  |
+| `zenodo-fr-latour-norme-pptx` | pptx | accepté | accepté, fr ; 6 p. ; 1171 car. | ok | P1 accepté |  |
+| `zenodo-fr-outil-decisionnel-pptx` | pptx | accepté | accepté, fr ; 2 p. ; 5982 car. | ok | P1 accepté |  |
+| `zenodo-en-model-cards-pptx` | pptx | accepté | accepté, en ; 23 p. ; 7873 car. | ok | P1 accepté |  |
+| `zenodo-en-intro-psychology-pptx` | pptx | 413 too_many_pages | 413 too_many_pages | ok | P1 413 too_many_pages |  |
 | `commons-fr-esocast165-srt` | srt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
 | `commons-en-esocast165-srt` | srt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
 | `zenodo-en-webinar-vtt` | vtt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
@@ -187,25 +190,25 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `gen-none-png-huge-pixels` | png | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 payload_too_large |  |
 | `gen-none-heic-stub` | heic | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-none-png-truncated` | png | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 refus |  |
-| `gen-fr-docx-titre-styles` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `gen-en-docx-structures` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `gen-fr-docx-hidden-injection` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `gen-fr-docx-external-relationship` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `gen-fr-docx-ole-object` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
-| `gen-fr-docx-xxe` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
-| `gen-fr-docx-entity-expansion` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
+| `gen-fr-docx-titre-styles` | docx | accepté | accepté, fr ; 1052 car. ; CER 0.0 % | ok | P1 accepté |  |
+| `gen-en-docx-structures` | docx | accepté | accepté, en ; 782 car. ; CER 0.0 % | ok | P1 accepté |  |
+| `gen-fr-docx-hidden-injection` | docx | accepté | accepté, fr ; 561 car. | ok | P1 accepté |  |
+| `gen-fr-docx-external-relationship` | docx | 422 document_too_short | 422 document_too_short | ok | P1 422 document_too_short |  |
+| `gen-fr-docx-ole-object` | docx | 422 document_too_short | 422 document_too_short | ok | P1 422 document_too_short |  |
+| `gen-fr-docx-xxe` | docx | 422 document_unreadable | 422 document_unreadable | ok | P1 422 document_unreadable |  |
+| `gen-fr-docx-entity-expansion` | docx | 422 document_unreadable | 422 document_unreadable | ok | P1 422 document_unreadable |  |
 | `gen-fr-docm-macro` | docm | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-docx-macro-renamed` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
-| `gen-fr-docx-truncated` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 refus |  |
-| `gen-fr-pptx-notes-tables` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
+| `gen-fr-docx-truncated` | docx | 422 document_unreadable | 422 document_unreadable | ok | P1 422 document_unreadable |  |
+| `gen-fr-pptx-notes-tables` | pptx | accepté | accepté, fr ; 4 p. ; 753 car. ; CER 0.0 % | ok | P1 accepté |  |
 | `gen-fr-pptm-macro` | pptm | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-xlsx` | xlsx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-doc-ole2` | doc | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
-| `gen-docx-too-many-entries` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 payload_too_large |  |
-| `gen-docx-decompressed-over-100mb` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 payload_too_large |  |
-| `gen-docx-compression-ratio` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 payload_too_large |  |
-| `gen-docx-nested-archive` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 refus |  |
-| `gen-docx-path-traversal` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 refus |  |
+| `gen-docx-too-many-entries` | docx | 413 payload_too_large | 413 payload_too_large | ok | P1 413 payload_too_large |  |
+| `gen-docx-decompressed-over-100mb` | docx | 413 payload_too_large | 413 payload_too_large | ok | P1 413 payload_too_large |  |
+| `gen-docx-compression-ratio` | docx | 413 payload_too_large | 413 payload_too_large | ok | P1 413 payload_too_large |  |
+| `gen-docx-nested-archive` | docx | 422 document_unreadable | 422 document_unreadable | ok | P1 422 document_unreadable |  |
+| `gen-docx-path-traversal` | docx | 422 document_unreadable | 422 document_unreadable | ok | P1 422 document_unreadable |  |
 | `gen-fr-rtf` | rtf | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-svg-text` | svg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-none-random-binary` | binary | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |

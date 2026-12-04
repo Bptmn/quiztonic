@@ -49,8 +49,22 @@ class PdfNoTextLayer(QuizTonicError):
     status = 422
 
 
+class NoTextDetected(QuizTonicError):
+    """No page of a presentation (or of an image, later) holds readable text."""
+
+    code = "no_text_detected"
+    status = 422
+
+
 class PdfUnreadable(QuizTonicError):
     code = "pdf_unreadable"
+    status = 422
+
+
+class DocumentUnreadable(QuizTonicError):
+    """A Word or PowerPoint file that is damaged, or built in a way refused for safety."""
+
+    code = "document_unreadable"
     status = 422
 
 

@@ -176,15 +176,20 @@ async def _ingest(
     """Ingest ``source``; a PDF's pages without a usable text layer go through OCR (F-35).
 
     An upload's format comes from its content (``detect_file``, in a thread: it decodes a text
-    file); a Markdown or plain-text file is read as the same text sent as JSON (F-40). OCR runs
-    on a PDF when it is enabled and a vision model is wired: the pages to read are chosen and
-    rendered in a thread, transcribed in parallel, then joined with the text layer.
+    file); a Markdown or plain-text file is read as the same text sent as JSON (F-40), a Word
+    or PowerPoint file by its adapter (F-39). OCR runs on a PDF when it is enabled and a vision
+    model is wired: the pages to read are chosen and rendered in a thread, transcribed in
+    parallel, then joined with the text layer.
     """
     limits = settings.limits
+    pdf = False
     if isinstance(source, FileSource):
-        detected = await anyio.to_thread.run_sync(detect_file, source.data, source.filename)
+        detected = await anyio.to_thread.run_sync(detect_file, source.data, source.filename, limits)
         source = detected.text_source() or source
-    if not (isinstance(source, FileSource) and settings.ocr.enabled and ocr_model is not None):
+        pdf = detected.format == "pdf"
+    if not (
+        pdf and isinstance(source, FileSource) and settings.ocr.enabled and ocr_model is not None
+    ):
         document = await anyio.to_thread.run_sync(ingest, source, limits)
         if on_document is not None:
             on_document(document, None)

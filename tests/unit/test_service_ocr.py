@@ -179,3 +179,22 @@ async def test_text_upload_is_read_as_text_without_ocr(settings: Settings) -> No
     [(document, transcripts)] = seen
     assert transcripts is None and document.source_type == "markdown"
     assert [s.title for s in document.sections] == ["Photosynthèse", "Stomates"]
+
+
+async def test_word_and_powerpoint_uploads_never_call_the_vision_model(settings: Settings) -> None:
+    import io
+
+    from pptx.util import Inches
+
+    from tests.support.office import png_bytes, presentation, save, slide_with, text_box
+
+    prs = presentation()
+    for text in OCR_TEXTS.values():
+        text_box(slide_with(prs, "Photosynthèse"), text * 2)
+    picture = slide_with(prs, layout=6)
+    picture.shapes.add_picture(io.BytesIO(png_bytes()), Inches(1), Inches(1))
+    model = vision()
+    result = await generate(build_service(settings, ocr=model), FileSource(data=save(prs)))
+    # Slide pictures are not read yet (F-36): the picture slide is reported as skipped.
+    assert model.calls == [] and "ocr" not in result.report.cost.by_task
+    assert result.report.skipped_pages == [4] and "pages_skipped" in result.report.warnings

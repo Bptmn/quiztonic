@@ -174,7 +174,7 @@ details pre {
 <main>
   <header>
     <h1>QuizTonic · interface de test</h1>
-    <p class="muted">Envoie un PDF, un fichier Markdown ou un texte à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
+    <p class="muted">Envoie un PDF, un fichier Word ou PowerPoint, un fichier Markdown ou un texte à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
   </header>
 
   <form id="demo-form" class="card" novalidate>
@@ -194,8 +194,8 @@ details pre {
     </div>
 
     <div class="field" id="file-field">
-      <label for="file">Fichier PDF (les pages scannées passent par l'OCR), Markdown ou texte</label>
-      <input id="file" name="file" type="file" accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt">
+      <label for="file">Fichier PDF (les pages scannées passent par l'OCR), Word (.docx), PowerPoint (.pptx), Markdown ou texte</label>
+      <input id="file" name="file" type="file" accept="application/pdf,.pdf,.docx,.pptx,text/markdown,.md,.markdown,text/plain,.txt">
       <p class="muted">Le fichier est envoyé tel quel à <code>/v1/quizzes/from-file</code>, qui reconnaît son format à son contenu. Texte en UTF-8, ou en UTF-16 avec marque d'ordre des octets.</p>
     </div>
 
@@ -323,7 +323,7 @@ details pre {
     const headers = { Authorization: `Bearer ${key}` };
     if (mode() === "file") {
       const file = $("file").files[0];
-      if (!file) throw new Error("Choisis un fichier PDF, Markdown ou texte.");
+      if (!file) throw new Error("Choisis un fichier PDF, Word, PowerPoint, Markdown ou texte.");
       // Every file is uploaded: the server reads its format from its content (F-40).
       const form = new FormData();
       form.append("file", file);

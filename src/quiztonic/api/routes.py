@@ -39,9 +39,10 @@ _TEXT_PROBLEMS = _problems(
 _FILE_PROBLEMS = _problems(
     {
         400: "The options field is not valid JSON, or the multipart form is malformed.",
-        413: "File size, page count, pages to read by OCR or document length above the limits.",
+        413: "File size, page or slide count, pages to read by OCR, Word or PowerPoint archive "
+        "or document length above the limits.",
         415: "The file format is not accepted; the message names it and lists the accepted "
-        "formats (PDF, Markdown, plain text).",
+        "formats (PDF, Word, PowerPoint, Markdown, plain text).",
         **_COMMON_PROBLEMS,
     }
 )
@@ -92,13 +93,14 @@ async def create_quiz_from_file(
     file: Annotated[
         UploadFile,
         File(
-            description="The document: a PDF, or a Markdown (.md) or plain-text (.txt) file in "
-            "UTF-8 or in UTF-16 with a byte order mark. The format is read from the content."
+            description="The document: a PDF, a Word (.docx) or PowerPoint (.pptx) file, or a "
+            "Markdown (.md) or plain-text (.txt) file in UTF-8 or in UTF-16 with a byte order "
+            "mark. The format is read from the content."
         ),
     ],
     options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",
 ) -> QuizResult:
-    """Generate a quiz from an uploaded file: PDF, Markdown or plain text."""
+    """Generate a quiz from an uploaded file: PDF, Word, PowerPoint, Markdown or plain text."""
     parsed = _parse_options(options)
     data = await _read_limited(file, settings.limits.max_file_mb)
     return await _generate(

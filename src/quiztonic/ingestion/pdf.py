@@ -3,7 +3,7 @@
 import re
 import threading
 import unicodedata
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Literal
 
@@ -12,8 +12,11 @@ import pypdfium2.raw as pdfium_c
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import (
+    NoTextDetected,
     PayloadTooLarge,
+    PdfNoTextLayer,
     PdfUnreadable,
+    QuizTonicError,
     TooManyPages,
     UnsupportedMediaType,
 )
@@ -78,6 +81,62 @@ _SKIP_REASONS: dict[SkipReason, tuple[str, str]] = {
     ),
     "no_text": ("has no text", "have no text"),
 }
+
+
+@dataclass(frozen=True)
+class PagedFormat:
+    """A format read page by page (PDF pages, presentation slides): how its messages name the
+    pages and the whole, its ``source_type`` and its error when no page has text."""
+
+    source_type: Literal["pdf", "pptx"]
+    unit: str
+    whole: str
+    # What a page lacks, without OCR and with it.
+    usable: tuple[str, str]
+    reasons: Mapping[SkipReason, tuple[str, str]]
+    advice: str
+    retry_advice: str
+    no_text_error: type[QuizTonicError]
+
+
+PDF = PagedFormat(
+    source_type="pdf",
+    unit="page",
+    whole="the PDF",
+    usable=("a usable text layer", "readable text"),
+    reasons=_SKIP_REASONS,
+    advice=(
+        "Send a PDF exported with its text layer, or the text itself as plain text or Markdown "
+        "to POST /v1/quizzes."
+    ),
+    retry_advice=(
+        "or send fewer pages at a time, a PDF exported with its text layer, or the text itself "
+        "as plain text or Markdown to POST /v1/quizzes."
+    ),
+    no_text_error=PdfNoTextLayer,
+)
+SLIDES = PagedFormat(
+    source_type="pptx",
+    unit="slide",
+    whole="the presentation",
+    usable=("readable text", "readable text"),
+    reasons={
+        **_SKIP_REASONS,
+        "image": (
+            "shows only a picture, whose text is not read",
+            "show only pictures, whose text is not read",
+        ),
+    },
+    advice=(
+        "Send the presentation exported as PDF, or the text itself as plain text or Markdown "
+        "to POST /v1/quizzes."
+    ),
+    retry_advice=(
+        "or send fewer slides at a time, the presentation exported as PDF, or the text itself "
+        "as plain text or Markdown to POST /v1/quizzes."
+    ),
+    no_text_error=NoTextDetected,
+)
 
 
 @dataclass(frozen=True)
@@ -361,17 +420,17 @@ def format_page_numbers(numbers: Sequence[int]) -> str:
     return ", ".join(parts)
 
 
-def pages_phrase(numbers: Sequence[int]) -> str:
-    """``"page 4"`` or ``"pages 1-3, 5"``."""
-    return f"{'page' if len(numbers) == 1 else 'pages'} {format_page_numbers(numbers)}"
+def pages_phrase(numbers: Sequence[int], unit: str = "page") -> str:
+    """``"page 4"`` or ``"pages 1-3, 5"`` (``"slides 2, 3"`` with ``unit="slide"``)."""
+    return f"{unit if len(numbers) == 1 else unit + 's'} {format_page_numbers(numbers)}"
 
 
-def describe_skipped_pages(pages: Sequence[PdfPage]) -> str:
+def describe_skipped_pages(pages: Sequence[PdfPage], paged: PagedFormat = PDF) -> str:
     """One sentence per skip reason, naming the pages, e.g. "Pages 1-5 are images ..."."""
     sentences: list[str] = []
-    for reason, (singular, plural) in _SKIP_REASONS.items():
+    for reason, (singular, plural) in paged.reasons.items():
         numbers = [n for n, page in enumerate(pages, start=1) if page.skip_reason == reason]
         if numbers:
             verb = singular if len(numbers) == 1 else plural
-            sentences.append(f"{pages_phrase(numbers).capitalize()} {verb}.")
+            sentences.append(f"{pages_phrase(numbers, paged.unit).capitalize()} {verb}.")
     return " ".join(sentences)
