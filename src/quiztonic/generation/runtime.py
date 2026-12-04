@@ -7,6 +7,7 @@ defense in depth for any caller running in a worker thread.
 """
 
 import asyncio
+import math
 import random
 import threading
 import time
@@ -31,6 +32,8 @@ from quiztonic.llm.port import ModelSet
 from quiztonic.retrieval.index import PassageIndex
 
 DUPLICATE_THRESHOLD = 0.92
+# One embeddings call answers in well under a second; past this, the check is skipped (§9.4).
+DUPLICATE_CHECK_TIMEOUT_S = 10.0
 
 
 class AttemptBudget:
@@ -101,27 +104,42 @@ class ResultCollector:
     """Records questions as soon as they are accepted and rejects near-duplicates (§9.4).
 
     A hard deadline can stop the graph at any time: the questions recorded here are never lost.
+    ``check_timeout_s`` bounds the embeddings call of the duplicate check, as does the time left.
     """
 
-    def __init__(self, index: PassageIndex, threshold: float = DUPLICATE_THRESHOLD) -> None:
+    def __init__(
+        self,
+        index: PassageIndex,
+        threshold: float = DUPLICATE_THRESHOLD,
+        check_timeout_s: float = DUPLICATE_CHECK_TIMEOUT_S,
+    ) -> None:
         self._index = index
         self._threshold = threshold
+        self.check_timeout_s = check_timeout_s
         self._lock = asyncio.Lock()
         self._vectors: list[NDArray[np.float64]] = []
         self.accepted: list[AcceptedQuestion] = []
+        self.unchecked = 0  # questions accepted without the duplicate check (§9.4)
 
     async def try_accept(
-        self, slot: Slot, candidate: CandidateQuestion, citations: list[Citation]
+        self,
+        slot: Slot,
+        candidate: CandidateQuestion,
+        citations: list[Citation],
+        *,
+        remaining_s: float = math.inf,
     ) -> bool:
         """Accept the question unless its "stem + correct answers" is too close to one accepted.
 
         The embedding is computed before taking the lock so that slots do not wait on each
-        other's embedding calls; the lock covers the compare-then-append section.
+        other's embedding calls; the lock covers the compare-then-append section. The call gets
+        ``check_timeout_s``, or ``remaining_s`` (the deadline's time left) if that is shorter:
+        it raises ``TimeoutError`` past it, and the provider's errors as they come.
         """
         correct = " ".join(candidate.options[i] for i in candidate.correct_indices)
-        vector = np.asarray(
-            await self._index.embed(f"{candidate.stem} {correct}"), dtype=np.float64
-        )
+        async with asyncio.timeout(max(min(self.check_timeout_s, remaining_s), 0.0)):
+            raw = await self._index.embed(f"{candidate.stem} {correct}")
+        vector = np.asarray(raw, dtype=np.float64)
         norm = float(np.linalg.norm(vector))
         if norm > 0:
             vector = vector / norm
@@ -131,6 +149,14 @@ class ResultCollector:
             self._vectors.append(vector)
             self.accepted.append(AcceptedQuestion(slot, candidate, citations))
             return True
+
+    async def accept_unchecked(
+        self, slot: Slot, candidate: CandidateQuestion, citations: list[Citation]
+    ) -> None:
+        """Accept a verified question whose duplicate check could not run (§9.4)."""
+        async with self._lock:
+            self.accepted.append(AcceptedQuestion(slot, candidate, citations))
+            self.unchecked += 1
 
     def accepted_per_zone(self) -> dict[int, int]:
         return dict(Counter(question.slot.zone_id for question in self.accepted))

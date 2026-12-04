@@ -5,6 +5,10 @@ model failures are caught inside the nodes; a node-level ``NodeTimeoutError`` (t
 over the adapter's own timeout) is raised by LangGraph outside the node, so ``on_node_timeout``
 (a node error handler) records it as a ``timeout`` failure instead of failing the run.
 
+No model call is sent once the deadline has passed, and a call that the deadline cut short is
+a ``timeout`` failure that does not count against the provider (DESIGN section 7.4): only the
+provider's own failures can turn a quiz without questions into a 503.
+
 Routers and nodes that touch the run context's shared objects (budget, deadline, collector,
 credit limit) are ``async``: LangGraph runs sync callables in a thread pool, async ones on the
 event loop. ``run_prechecks`` and ``give_up`` only read immutable data and stay sync.
@@ -61,7 +65,7 @@ def _retry_route(attempt: int, ctx: GenerationContext) -> SlotRoute:
         return "give_up"
     if attempt > ctx.settings.max_regenerations:
         return "give_up"
-    if ctx.deadline.remaining() < ctx.settings.min_attempt_s:
+    if ctx.deadline.expired() or ctx.deadline.remaining() < ctx.settings.min_attempt_s:
         return "give_up"
     # Acquired last, so that a retry denied for another reason does not consume budget.
     if not ctx.budget.try_acquire():
@@ -141,10 +145,28 @@ def _model_call_failed(
     if isinstance(exc, ModelOutputError):
         failure = Failure(invalid_output, str(exc))
         return _call_failed(state, failure, attempt=attempt, upstream=False)
-    if isinstance(exc, TimeoutError):  # counted as a provider failure for the 422/503 choice
+    if isinstance(exc, TimeoutError):
+        # A call's timeout is the smaller of its own and the time left: once the deadline has
+        # passed, the deadline cut it, not the provider (422/503 choice, DESIGN section 7.4).
+        if ctx.deadline.expired():
+            failure = Failure("timeout", "the model call was cut short by the deadline")
+            return _call_failed(state, failure, attempt=attempt, upstream=False)
         failure = Failure("timeout", "the model call timed out")
         return _call_failed(state, failure, attempt=attempt, upstream=True)
     return _upstream_failed(state, ctx, exc, attempt=attempt)
+
+
+def _past_deadline(
+    state: SlotState, *, attempt: int, candidate: CandidateQuestion | None
+) -> SlotState:
+    """The deadline passed before the step's model call: it is not sent (DESIGN section 7.4).
+
+    Nothing was judged and no provider failed; the candidate, if any, is kept in the history.
+    """
+    failure = Failure("timeout", "the deadline passed before the model call was sent")
+    failed = _call_failed(state, failure, attempt=attempt, upstream=False)
+    failed["history"] = [*state.get("history", []), AttemptRecord(attempt, candidate, (failure,))]
+    return failed
 
 
 def _candidate(state: SlotState) -> CandidateQuestion:
@@ -184,6 +206,11 @@ async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> Slo
     try:
         candidate = await _batched_candidate(state, runtime.context)
         if candidate is None:
+            if runtime.context.deadline.expired():  # possible with min_attempt_s at 0
+                return {
+                    **_past_deadline(state, attempt=attempt, candidate=None),
+                    "attempt": attempt,
+                }
             candidate = await generate_candidate(
                 runtime.context,
                 state["slot"],
@@ -216,10 +243,14 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
 async def verify(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
     ctx = runtime.context
     candidate = _candidate(state)
+    if ctx.deadline.expired():
+        return _past_deadline(state, attempt=state["attempt"], candidate=candidate)
     try:
-        evidence_ids = await evidence_passage_ids(
-            ctx.index, ctx.document, candidate.stem, candidate.options
-        )
+        # The evidence embeddings call has no timeout of its own: the deadline bounds it.
+        async with asyncio.timeout(ctx.deadline.remaining()):
+            evidence_ids = await evidence_passage_ids(
+                ctx.index, ctx.document, candidate.stem, candidate.options
+            )
         verification = await verify_candidate(
             ctx, candidate, _citations(state), slot=state["slot"], evidence_ids=evidence_ids
         )
@@ -253,6 +284,8 @@ async def blind_check(state: SlotState, runtime: Runtime[GenerationContext]) -> 
     """
     ctx = runtime.context
     candidate = _candidate(state)
+    if ctx.deadline.expired():
+        return _past_deadline(state, attempt=state["attempt"], candidate=candidate)
     started = time.monotonic()
     try:
         verdict = await run_blind_check(
@@ -326,12 +359,25 @@ def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResu
 
 
 async def accept(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
+    """Record the verified question, unless it duplicates one already accepted (§9.4).
+
+    The duplicate check is best effort: when its embeddings call times out or fails, the
+    question is accepted unchecked and the report warns (``duplicate_check_skipped``), rather
+    than throwing away a verified question to guard against a rare near-duplicate. A credit
+    limit is still recorded, so that no attempt starts after it.
+    """
+    ctx = runtime.context
+    slot, candidate, citations = state["slot"], _candidate(state), _citations(state)
     try:
-        accepted = await runtime.context.collector.try_accept(
-            state["slot"], _candidate(state), _citations(state)
+        accepted = await ctx.collector.try_accept(
+            slot, candidate, citations, remaining_s=ctx.deadline.remaining()
         )
-    except QuizTonicError as exc:  # the duplicate check calls the embeddings provider
-        return _upstream_failed(state, runtime.context, exc, attempt=state["attempt"])
+    except (TimeoutError, QuizTonicError) as exc:
+        if isinstance(exc, CreditLimitReached):
+            ctx.record_credit_limit(exc)
+        logger.warning("duplicate_check_skipped", slot_id=slot.id, error=type(exc).__name__)
+        await ctx.collector.accept_unchecked(slot, candidate, citations)
+        accepted = True
     if not accepted:
         duplicate = Failure("duplicate", "too similar to a question already accepted")
         return _rejected(state, [duplicate])

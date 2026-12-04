@@ -96,7 +96,12 @@ def dispatch(state: QuizState) -> list[Send] | Literal["finalize"]:
 
 
 async def replan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
-    """Plan a wave of replacements for the slots of the wave that failed definitively."""
+    """Plan a wave of replacements for the slots of the wave that failed definitively.
+
+    The wave holds at most one slot per attempt left in the budget: a replacement that could not
+    start would only inflate ``report.replacements``. The first failed slots, in slot order, are
+    the ones replaced.
+    """
     ctx = runtime.context
     results = state.get("results", [])
     wave = {slot.id for slot in state.get("slots_pending", [])}
@@ -104,12 +109,12 @@ async def replan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizS
     failed = sorted(
         (r for r in results if r.slot.id in wave and r.status == "failed" and r.attempts > 0),
         key=lambda r: r.slot.id,
-    )
+    )[: max(ctx.budget.remaining, 0)]
     next_wave = state.get("wave", 0) + 1
     if (
         not failed
         or ctx.credit_limit_error is not None
-        or ctx.budget.remaining <= 0
+        or ctx.deadline.expired()
         or ctx.deadline.remaining() < ctx.settings.min_attempt_s
     ):
         return {"slots_pending": [], "wave": next_wave}

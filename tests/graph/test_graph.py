@@ -298,16 +298,19 @@ async def test_budget_exhausted_gives_partial_quiz(run: GraphRunner) -> None:
 
 
 async def test_deadline_stops_new_attempts(run: GraphRunner, clock: FakeClock) -> None:
-    # One slot at a time: the first generation jumps past the deadline, so no other slot starts.
-    r = await run(
-        gen=valid_but_clock_jumps(clock, 200),
-        ver=always_pass,
-        count=4,
-        clock=clock,
-        max_concurrency=1,
-    )
-    assert r.report.partial_reason == "deadline_exceeded"
-    assert r.report.delivered == 1 and r.report.attempts == 1 and r.report.replacements == 0
+    # One slot at a time: the first generation jumps past the deadline, so no other slot starts
+    # and its own verification is not sent either (DESIGN section 7.4).
+    with pytest.raises(NoValidQuestion, match="deadline"):
+        await run(
+            gen=valid_but_clock_jumps(clock, 200),
+            ver=always_pass,
+            count=4,
+            clock=clock,
+            max_concurrency=1,
+        )
+    assert run.ctx is not None and run.ctx.budget.used == 1
+    verifier = run.ctx.models.verification
+    assert isinstance(verifier, ScriptedStructuredModel) and verifier.calls == []
 
 
 async def test_upstream_errors_map_to_503(run: GraphRunner) -> None:
@@ -719,27 +722,29 @@ async def test_credit_limit_after_some_questions_gives_partial_quiz_with_warning
 
 
 @pytest.mark.parametrize(
-    ("error", "attempts", "raised"),
+    ("error", "warnings"),
     [
-        (CREDIT, 1, CreditLimitReached),
-        (UpstreamUnavailable("embeddings returned HTTP 503."), 2, UpstreamUnavailable),
+        (CREDIT, {"credit_limit_reached", "duplicate_check_skipped"}),
+        (UpstreamUnavailable("embeddings returned HTTP 503."), {"duplicate_check_skipped"}),
     ],
 )
-async def test_embedding_errors_in_duplicate_check_fail_the_attempt(
-    run: GraphRunner, error: Exception, attempts: int, raised: type[Exception]
+async def test_embedding_errors_in_duplicate_check_keep_the_verified_question(
+    run: GraphRunner, monkeypatch: pytest.MonkeyPatch, error: Exception, warnings: set[str]
 ) -> None:
+    # DESIGN section 9.4: the duplicate check is best effort, it never discards a verified
+    # question; a credit limit is still recorded, so that no attempt starts after it.
     ctx = await run.context(gen=always_valid, ver=always_pass, count=1)
 
-    async def failing_embedding(*args: object) -> bool:
+    async def failing_embedding(text: str) -> list[float]:
         raise error
 
-    ctx.collector.try_accept = failing_embedding  # type: ignore[method-assign]
+    monkeypatch.setattr(ctx.collector._index, "embed", failing_embedding)
     state = await build_graph(ctx.settings).ainvoke({}, {}, context=ctx)
     [result] = state["results"]
-    # A credit limit stops the slot at once; an unavailable upstream is retried (budget 2).
-    assert result.attempts == attempts and result.failures == ["upstream_error"] * attempts
-    with pytest.raises(raised):
-        finish(ctx, state["results"])
+    assert result.status == "accepted" and result.attempts == 1 and result.failures == []
+    assert (ctx.credit_limit_error is not None) == isinstance(error, CreditLimitReached)
+    report = finish(ctx, state["results"]).report
+    assert report.delivered == 1 and warnings <= set(report.warnings)
 
 
 class _ScriptedRunnable:
