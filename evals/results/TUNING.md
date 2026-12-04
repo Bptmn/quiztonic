@@ -1,6 +1,6 @@
 # Journal de réglage de la qualité (tâche 12b)
 
-> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+> **État au 2026-12-04** : historique — réglage de la difficulté au MVP (2026-11-27), mesuré sur la suite `mini`, retirée depuis. Ce qui a marché est en production (rubrique de difficulté partagée, DESIGN C-12) ; les mesures actuelles sont dans [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md).
 
 Suite `mini` (4 documents, 36 questions demandées), modèles inchangés : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-6-luna`, juge `google/gemini-4-hydrogen`, embeddings `openai/text-embedding-3-small`. Les itérations intermédiaires sont mesurées sans juge (`--no-judge`) ; seules les mesures finales passent par le juge. Une seule exécution par configuration : à 36 questions, un écart de 2 à 3 questions est du bruit.
 

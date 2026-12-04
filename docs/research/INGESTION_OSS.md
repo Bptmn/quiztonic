@@ -1,5 +1,7 @@
 # Comment les projets open source branchent leur ingestion
 
+> **État au 2026-12-04** : à jour — les recommandations 1 et 2 (OCR robuste, détecteurs de pages illisibles) sont en production depuis DESIGN 0.27 (C-36). Les recommandations 3, 4 et 6 (en-têtes et pieds de page répétés, statut par page, sections minuscules) restent à faire.
+
 | | |
 |---|---|
 | **Date** | 2026-12-04 |

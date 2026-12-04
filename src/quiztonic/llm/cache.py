@@ -1,8 +1,8 @@
 """On-disk response cache for the model calls of the measurement commands (DESIGN C-30).
 
-Only the measurement commands of the CLI (``eval``, ``benchmark``, ``bench run``) build one and
-hand it to ``open_wiring``. The API and ``QuizService`` never get one: a product request always
-calls the models.
+Only the measurement commands of the CLI (``quality run``, ``quality baseline`` and
+``quality baseline-judge``) build one and hand it to ``open_wiring``. The API and ``QuizService``
+never get one: a product request always calls the models.
 
 Chat-model calls go through LangChain's own cache hook (``cache=`` of ``ChatOpenRouter``), so the
 key is LangChain's: the serialized model (id, temperature, reasoning effort, provider

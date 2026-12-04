@@ -1,5 +1,7 @@
 # Prompt « réponses rivales » (piste A) : mesure sur bench-v1 (2026-12-04)
 
+> **État au 2026-12-04** : à jour — le prompt « réponses rivales » mesuré ici est celui du produit (DESIGN C-31). Ses runs lisent le texte d'avant les changements de lecture des PDF (structure des lignes, OCR) : ils ne servent plus de base de comparaison.
+
 ## En bref
 
 - **Ce qui change.** Le générateur reçoit une consigne réécrite pour ses mauvaises réponses :

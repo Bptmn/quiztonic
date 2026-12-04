@@ -1,5 +1,7 @@
 # QuizTonic MVP — Plan d'implémentation
 
+> **Archivé** : plan livré le 2026-11-27 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal :** livrer le MVP de QuizTonic : une API synchrone qui transforme un texte, un Markdown ou un PDF à couche texte en QCM (`single` et `multiple`) couvrants, cités et vérifiés, avec rapport de coût réel, traces LangSmith et une évaluation minimale.

@@ -1,5 +1,7 @@
 # Référence du benchmark v1 (2026-12-03)
 
+> **État au 2026-12-04** : dépassé — ces chiffres ne servent plus de base de comparaison : la lecture des PDF a changé deux fois depuis (structure des lignes, puis OCR), et aucun run enregistré, `243cce92_nojudge-3` compris, n'est une référence valide pour le code actuel. Le prochain run `dev` marqué « Réf. » dans [`HISTORY.md`](HISTORY.md) la remplacera ; la description de la référence d'annotation reste valable.
+
 Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 questions demandées), avec la configuration par défaut `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. Le juge n'a pas tourné : il n'est pas encore calibré.
 
 > **Ingestion modifiée le 2026-12-04** : les PDF gardent désormais leurs retours à la ligne (listes, titres, paragraphes ; DESIGN 0.23, §4.3). Les runs de cette page lisent l'ancien texte, aplati : un run fait après ce changement ne se compare pas à eux. Refaire une référence avant. Premier run `dev` sur le nouveau texte : `2026-12-04_dev_243cce92_nojudge-3` (configuration `243cce92`), base des prochaines comparaisons `dev` de cette configuration.

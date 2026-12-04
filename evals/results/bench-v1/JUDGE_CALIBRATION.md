@@ -1,5 +1,7 @@
 # Calibrage du juge d'évaluation (bench-v1 1.2.0)
 
+> **État au 2026-12-04** : à jour — le juge est calibré pour la clé exacte et la fidélité des citations (DESIGN C-28), ses autres notes restent indicatives. À refaire seulement si le modèle, l'effort de raisonnement ou le prompt du juge changent.
+
 Date : 2026-12-04. Juge : `google/gemini-4-hydrogen` (Google), effort de raisonnement par défaut, prompt `judge.md` (`03b91c2fe417`). Référence : référence d'annotation du vérifieur (Claude avec un raisonnement poussé, second avis de Mistral Large, désaccords arbitrés), `evals/datasets/bench-v1/components/verifier/labels-final.json`.
 
 ## En bref

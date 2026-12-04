@@ -1,5 +1,7 @@
 # Règle (b) et énoncés inversés : mesure sur bench-v1 (2026-12-04)
 
+> **État au 2026-12-04** : à jour — la règle (b) et l'interdiction des énoncés inversés mesurées ici sont en production (DESIGN C-26 et C-27). Ses runs lisent le texte d'avant les changements de lecture des PDF : ils ne servent plus de base de comparaison.
+
 ## En bref
 
 - **Ce qui change.** Quand le vérifieur ne peut pas trancher sur une mauvaise réponse, la question n'est plus refusée d'office : un troisième modèle (DeepSeek), qui ne connaît pas la bonne réponse, vérifie qu'aucune autre option n'est défendable. La génération n'écrit plus de questions « Laquelle n'est pas… », et un contrôle automatique les refuse (DESIGN 0.18, C-26 et C-27 ; PRD 0.17).

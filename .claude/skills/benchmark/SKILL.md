@@ -35,10 +35,12 @@ If `reading-bench-check` (or `test_recorded_ingestion_matches_today_for_committe
 
 | Tier | When | Cost (no judge) |
 |---|---|---|
-| `smoke` (3 docs, 28 q.) | A change to generation, verification or prompts: catches breakage only (> 15 pts) | ~0.10 $ |
-| `dev` (16 docs, 182 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.51 $ per run (measured 2026-12-03) |
-| `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.53 $ |
-| `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.04 $ (measured) |
+| `smoke` (3 docs, 28 q.) | A change to generation, verification or prompts: catches breakage only (> 15 pts) | ~0.08 $ |
+| `dev` (16 docs, 182 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.55 $ per run |
+| `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.55 $ |
+| `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.10 $ |
+
+These are the rounded reference figures, also used in `CLAUDE.md` and `docs/BENCHMARK.md`. For the current estimate of a planned task, run `make quality-estimate TIER=<tier> [ARGS="--judge --repeat N"]` (free): it prices the tier from the latest stored run of the same configuration, or 0.0035 $ a question when there is none.
 
 The judge adds ~0.024 $ per question (~4.4 $ on `dev`, ~8.7 $ on `full`) and is off unless `--judge` is passed. It is calibrated for `key_exact` (PRD §10.1 definition) and `faithfulness` only, for the pinned configuration (`CALIBRATED_JUDGE` in `evals/report.py`); the other three criteria are indicative. Turn it on for changes that can move answer correctness (generation or verification model or prompt) and for a version's `full` reference. Recalibrate with `quality judge-calibrate` (paid, ~0.85 $ a split; `test` needs `--reason`) after changing the judge model, reasoning or `judge.md`: see `evals/results/bench-v1/JUDGE_CALIBRATION.md`.
 

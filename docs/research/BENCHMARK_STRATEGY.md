@@ -1,5 +1,7 @@
 # Stratégie de test et de benchmark
 
+> **État au 2026-12-04** : historique — les principes tiennent et sont appliqués (jeu figé, `dev` et `test`, fourchettes plutôt que chiffres, juge calibré : DESIGN C-25 et C-28). Les commandes `bench` s'appellent désormais `quality` et les expériences LangSmith du §9 sont retirées (C-29) : le mode d'emploi actuel est [`docs/BENCHMARK.md`](../BENCHMARK.md).
+
 | | |
 |---|---|
 | **Date** | 2026-12-03 |

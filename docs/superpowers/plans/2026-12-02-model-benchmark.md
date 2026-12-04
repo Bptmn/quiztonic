@@ -1,5 +1,7 @@
 # Model Benchmark Implementation Plan
 
+> **Archivé** : plan livré le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A replayable `quiztonic benchmark` command (one task varied at a time, versioned candidate list, spend cap, coded decision rule) and a `quiztonic replay-verifier` command that re-verifies recorded candidates with another model.

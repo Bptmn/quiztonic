@@ -1,6 +1,6 @@
 # Journal de réduction du coût par question (2026-12-01)
 
-> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+> **État au 2026-12-04** : historique — tour de réduction du coût du 2026-12-01, mesuré sur la suite `mini`, retirée depuis. Ses conclusions sont dans DESIGN (C-17 à C-20 : aucun réglage ne bat le bruit, le coût dépend surtout des modèles) ; les coûts actuels sont dans [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md).
 
 Suite `mini` (4 documents, 36 questions demandées). Modèles inchangés :
 - génération : `anthropic/claude-haiku-5.5` ;
