@@ -20,6 +20,8 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge-2` | 1.2.0 | dev | mixed | `5a5c6f66` | `8f838587`* | 100.0% | 23.8% | 88.6% | - | 0.0020 | 112 | - |  |
 | 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-3` | 1.2.0 | dev | mixed | `f6d0da0a` | `223b2af6` | 97.8% | 23.5% | 92.5% | - | 0.0021 | 120 | - | oui |
 | 2026-12-04 | `2026-12-04_smoke-easy-single_f6d0da0a_nojudge` | 1.2.0 | smoke | easy-single | `f6d0da0a` | `63d50cde` | 100.0% | 17.5% | 82.5% | - | 0.0012 | 23 | 17% |  |
+| 2026-12-04 | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` | 1.2.0 | dev | easy-single | `f6d0da0a` | `edbc78d7` | 100.0% | 10.8% | 89.6% | - | 0.0011 | 48 | 30% | oui |
+| 2026-12-04 | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2` | 1.2.0 | dev | easy-single | `f6d0da0a` | `edbc78d7` | 100.0% | 16.2% | 91.2% | - | 0.0010 | 44 | 0% |  |
 
 \* modifications non commitées au moment du run.
 

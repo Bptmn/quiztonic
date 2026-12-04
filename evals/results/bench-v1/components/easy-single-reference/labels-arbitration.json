@@ -1,0 +1,57 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max (arbitration)",
+ "labels": {
+  "es-0112": {
+   "rationale": "L01611-L01613 (lettre de Galilée à Landucci) : « to show an object at a distance of say fifty miles, as if it were but five miles » : cinquante milles est vrai. Deux milles est la portée de la lunette flamande (L01598-L01599), pas l'effet de l'instrument de Galilée ; cinq cents et dix milles sont contredits par le chiffre donné. Je suis B : les labels de A cochent « cinq cents milles » alors que sa propre justification dit cinquante (décalage d'indice).",
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Les labels de A contredisent sa justification (option 1 cochée au lieu de l'option 2)."
+  },
+  "es-0073": {
+   "rationale": "L00035 : Daressy « ouvrit la série en 1900, et la continua à quelques années d'intervalle par ses volumes de Dessins et de textes magiques, du Tombeau de Maherprâ et d'Aménophis II, des Momies royales de Deir-el-Baharî, des Figures de divinités égyptiennes » : le volume de 1900 n'est jamais nommé, et les Momies royales sont explicitement un volume de continuation paru quelques années après l'ouverture, donc C est contredite (les « Momies royales » de L00021 sont un tome des Mémoires de la Mission, de Maspero, sans lien avec 1900). Les trois autres titres sont attribués à d'autres auteurs dans la même ligne : Lacau, Jean Maspero, Lefebvre. Je suis B contre A, qui lit dans la citation un titre qu'elle ne donne pas, mais je passe C d'« indéterminé » à « faux », puisque le texte la range parmi les volumes de continuation.",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "comment": "Question mal fondée : le document ne nomme pas le volume d'ouverture de 1900 ; aucune option n'est vraie."
+  },
+  "es-0074": {
+   "rationale": "L00037 : Foucart « est, depuis janvier 1915, directeur de l'Institut archéologique du Caire » (A vraie). Le document nomme ce même établissement « Institut français d'Archéologie orientale du Caire » (L00033), puis, dans un même paragraphe, « Institut archéologique », « Institut français d'archéologie » et « Institut D'archéologie orientale » (L00035) : l'option B désigne donc le même poste et est vraie aussi. Bordeaux est un poste passé (1898-1906, L00037), et l'École des hautes études est le lieu d'enseignement de Guieysse puis de Moret, qui « y professe seul pour l'instant » (L00037) : C et D fausses. Je suis A, qui a relevé la synonymie ; B écarte le distracteur sans avoir confronté les autres noms de l'Institut.",
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "Distracteur B synonyme de la bonne réponse (même Institut sous deux noms) : deux options vraies ; la synonymie repose sur L00033 et L00035, hors du voisinage de la citation."
+  },
+  "es-0090": {
+   "rationale": "L00147 : Louis XVI somme Necker de partir le 11 juillet, puis « Le bruit se répandit à Paris que Necker avait été renvoyé, ainsi que MM. de Montmorin, de La Luzerne, de Puységur et de Saint-Priest » et « L'alarme se répand dans Paris » ; la foule s'empare des bustes de Necker (L00149) : D vraie. Breteuil et Foulon sont les remplaçants annoncés (« On annonçait, pour les remplacer… », L00147), renvoyés seulement après les journées de juillet pour satisfaire le vœu public (L00197) : faux. Montmorin est renvoyé dans la même nouvelle qui déclenche l'alarme (L00147 ; « ministres disgraciés », L00161), mais le texte ne lui attribue pas la colère, centrée sur Necker : ni établi ni contredit, donc indéterminé. Je suis A ; B le juge faux au seul motif que le texte ne lui prête pas la colère, ce qui relève de l'indéterminé, pas d'une contradiction.",
+   "options": [
+    "false",
+    "undetermined",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Distracteur Montmorin faible : renvoyé dans la même nouvelle que Necker (L00147), seule mention de son nom dans le document."
+  }
+ },
+ "note": "Claude Opus 5.5 at max effort; A/B order in arbitration-order (seed 20261204). es-0090 was judged on verbatim extracts of the Thiers text returned by a helper agent limited to the arbitration file (the full text did not fit in the remaining context).",
+ "order": {
+  "es-0073": "claude=B",
+  "es-0074": "claude=A",
+  "es-0090": "claude=A",
+  "es-0112": "claude=B"
+ }
+}
