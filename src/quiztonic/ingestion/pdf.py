@@ -85,10 +85,11 @@ _SKIP_REASONS: dict[SkipReason, tuple[str, str]] = {
 
 @dataclass(frozen=True)
 class PagedFormat:
-    """A format read page by page (PDF pages, presentation slides): how its messages name the
-    pages and the whole, its ``source_type`` and its error when no page has text."""
+    """A format read page by page (PDF pages, presentation slides, an image as its one page):
+    how its messages name the pages and the whole, its ``source_type`` and its error when no
+    page has text. ``single`` marks a format of one page, whose messages name the whole only."""
 
-    source_type: Literal["pdf", "pptx"]
+    source_type: Literal["pdf", "pptx", "image"]
     unit: str
     whole: str
     # What a page lacks, without OCR and with it.
@@ -97,6 +98,7 @@ class PagedFormat:
     advice: str
     retry_advice: str
     no_text_error: type[QuizTonicError]
+    single: bool = False
 
 
 PDF = PagedFormat(
@@ -136,6 +138,20 @@ SLIDES = PagedFormat(
         "as plain text or Markdown to POST /v1/quizzes."
     ),
     no_text_error=NoTextDetected,
+)
+IMAGE = PagedFormat(
+    source_type="image",
+    unit="image",
+    whole="the image",
+    usable=("readable text", "readable text"),
+    reasons={"image": ("is a picture: only OCR reads its text", "are pictures")},
+    advice=(
+        "Send a sharper photo or scan of the text, or the text itself as plain text or Markdown "
+        "to POST /v1/quizzes."
+    ),
+    retry_advice="or send the text itself as plain text or Markdown to POST /v1/quizzes.",
+    no_text_error=NoTextDetected,
+    single=True,
 )
 
 

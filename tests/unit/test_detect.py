@@ -80,22 +80,37 @@ def test_known_text_formats_are_refused_even_named_txt(data: bytes, named: str) 
 
 
 @pytest.mark.parametrize(
-    ("data", "named"),
+    ("data", "named", "advice"),
     [
-        (b"PK\x05\x06" + b"\x00" * 18, "empty ZIP archive"),
-        (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 30, "old Microsoft Office"),
-        (b"\x89PNG\r\n\x1a\n" + b"\x00" * 30, "PNG image"),
-        (b"\xff\xd8\xff\xe0" + b"\x00" * 30, "JPEG image"),
-        (b"GIF89a" + b"\x00" * 30, "GIF image"),
-        (b"II*\x00" + b"\x00" * 30, "TIFF image"),
-        (b"RIFF\x24\x00\x00\x00WEBPVP8 " + b"\x00" * 30, "WebP image"),
-        (b"BM\x36\x00\x0c\x00\x00\x00\x00\x00" + b"\x00" * 30, "BMP image"),
-        (b"\x00\x00\x00\x18ftypheic" + b"\x00" * 30, "HEIC"),
+        (b"PK\x05\x06" + b"\x00" * 18, "empty ZIP archive", None),
+        (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 30, "old Microsoft Office", None),
+        (b"GIF89a" + b"\x00" * 30, "GIF image", "save it as PNG or JPEG"),
+        (b"II*\x00" + b"\x00" * 30, "TIFF image", "save it as PNG or JPEG"),
+        (b"BM\x36\x00\x0c\x00\x00\x00\x00\x00" + b"\x00" * 30, "BMP image", "PNG or JPEG"),
+        (b"\x00\x00\x00\x18ftypheic" + b"\x00" * 30, "HEIC", "send it as JPEG"),
     ],
-    ids=["zip", "ole", "png", "jpeg", "gif", "tiff", "webp", "bmp", "heic"],
+    ids=["zip", "ole", "gif", "tiff", "bmp", "heic"],
 )
-def test_binary_formats_are_named(data: bytes, named: str) -> None:
-    assert named in refused(data, "notes.txt")
+def test_binary_formats_are_named(data: bytes, named: str, advice: str | None) -> None:
+    detail = refused(data, "notes.txt")
+    assert named in detail and detail.endswith(ACCEPTED_FORMATS)
+    if advice:
+        assert advice in detail
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        b"\x89PNG\r\n\x1a\n" + b"\x00" * 30,
+        b"\xff\xd8\xff\xe0" + b"\x00" * 30,
+        b"RIFF\x24\x00\x00\x00WEBPVP8 " + b"\x00" * 30,
+    ],
+    ids=["png", "jpeg", "webp"],
+)
+def test_png_jpeg_and_webp_are_images_whatever_the_name(data: bytes) -> None:
+    # F-36: read by OCR; the content decides, never the name or the declared type.
+    assert detect_file(data, "notes.txt").format == "image"
+    assert detect_file(data, None).format == "image"
 
 
 def test_text_needs_a_text_extension() -> None:

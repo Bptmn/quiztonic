@@ -64,7 +64,7 @@ class OcrTranscripts:
 
 class Document(FrozenModel):
     text: str
-    source_type: Literal["text", "markdown", "pdf", "docx", "pptx"]
+    source_type: Literal["text", "markdown", "pdf", "docx", "pptx", "image"]
     pages: list[Page]
     sections: list[Section]
     passages: list[Passage]

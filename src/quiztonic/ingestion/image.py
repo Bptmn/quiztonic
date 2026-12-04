@@ -7,9 +7,13 @@ for a decoder that would size the image later. A decoded picture is turned uprig
 orientation, laid on white where it is transparent, and made 8-bit grayscale (a 16-bit picture
 keeps its top 8 bits, where Pillow's own conversion would clip it to white).
 
-The result is the grayscale PNG of ``quiztonic.png``, like a rendered PDF page: an uploaded
-image keeps its size up to ``side_px`` on its longest side (``picture_png``), the pictures of a
-slide are laid out on a page of the slide's shape, ``side_px`` long (``compose_png``).
+The result is the grayscale PNG of ``quiztonic.png``, ``side_px`` on its longest side like a
+rendered PDF page: an uploaded image is scaled to that size, up or down (``picture_png``), the
+pictures of a slide are laid out on a page of the slide's shape (``compose_png``).
+
+An uploaded image (F-36) is one page without a text layer (``read_image``): OCR reads it, with
+the PDF pages' chain. It is decoded even without OCR, so that a damaged image is a 422
+``document_unreadable`` whether OCR runs or not.
 """
 
 import io
@@ -19,7 +23,9 @@ from collections.abc import Iterable, Sequence
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from quiztonic.domain.errors import PayloadTooLarge
+from quiztonic.config import Limits
+from quiztonic.domain.errors import DocumentUnreadable, PayloadTooLarge
+from quiztonic.ingestion.pdf import PdfPage
 from quiztonic.png import encode_png
 
 MAX_IMAGE_PIXELS = 50_000_000  # choix par défaut (N-14): a 50-megapixel photo is 8,660 px wide
@@ -94,10 +100,14 @@ def _png(image: Image.Image) -> bytes:
 
 
 def picture_png(image: Image.Image, side_px: int) -> bytes:
-    """A grayscale picture as PNG, scaled down to ``side_px`` on its longest side if larger
-    (never up: enlarging adds image tokens, not detail)."""
+    """A grayscale picture as PNG, scaled up or down to ``side_px`` on its longest side.
+
+    The OCR chain was measured at that size (DESIGN C-36), and the default model bills an image
+    the same whatever its size. Kept at its own size, a dense typed page of 1,663 pixels lost a
+    third of its text, every time, where the same page at 1,754 pixels was read whole (C-41).
+    """
     longest = max(image.size)
-    if longest > side_px:
+    if longest != side_px:
         scale = side_px / longest
         size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
         image = image.resize(size, Image.Resampling.LANCZOS)
@@ -115,3 +125,27 @@ def compose_png(size: tuple[int, int], pictures: Iterable[tuple[Image.Image, Box
         if width > 0 and height > 0:
             page.paste(picture.resize((width, height), Image.Resampling.LANCZOS), (left, top))
     return _png(page)
+
+
+def read_image(data: bytes, limits: Limits, *, ocr_side_px: int | None = None) -> list[PdfPage]:
+    """An image of text as its one page, without text; with ``ocr_side_px``, the page carries
+    the PNG OCR reads (F-36).
+
+    Above the file size cap, or above the pixel cap, a 413; a file no allowed decoder reads in
+    full (damaged, truncated), a 422 ``document_unreadable``.
+    """
+    max_bytes = limits.max_file_mb * 1024 * 1024
+    if len(data) > max_bytes:
+        raise PayloadTooLarge(
+            f"The image is {len(data)} bytes, above the maximum of {max_bytes} bytes "
+            f"({limits.max_file_mb} MB)."
+        )
+    try:
+        image = decode(data, formats=UPLOAD_FORMATS, what="The image", target_px=ocr_side_px)
+    except UnreadablePicture as error:
+        raise DocumentUnreadable(
+            "The image could not be decoded (it may be damaged or cut short): save it again as "
+            "PNG or JPEG."
+        ) from error
+    png = picture_png(image, ocr_side_px) if ocr_side_px is not None else None
+    return [PdfPage(text=None, skip_reason="image", image=png)]

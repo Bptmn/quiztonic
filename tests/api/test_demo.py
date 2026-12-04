@@ -19,9 +19,12 @@ async def test_demo_page_is_served_as_html(api_client: httpx.AsyncClient) -> Non
 
 
 async def test_demo_file_field_accepts_every_upload_format(api_client: httpx.AsyncClient) -> None:
-    # Every file is uploaded as it is: the server reads its format (F-39, F-40).
+    # Every file is uploaded as it is: the server reads its format (F-36, F-39, F-40).
     page = (await api_client.get("/demo")).text
-    accept = 'accept="application/pdf,.pdf,.docx,.pptx,text/markdown,.md,.markdown,text/plain,.txt"'
+    accept = (
+        'accept="application/pdf,.pdf,.docx,.pptx,image/png,image/jpeg,image/webp,.png,.jpg,'
+        '.jpeg,.webp,text/markdown,.md,.markdown,text/plain,.txt"'
+    )
     assert accept in page
     assert "textFileType" not in page
 

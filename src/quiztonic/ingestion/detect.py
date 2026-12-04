@@ -3,9 +3,9 @@
 The declared ``Content-Type`` is ignored and the file name never decides the format: it only
 tells Markdown from plain text, and lets a text file in. Known signatures come first, so that a
 format QuizTonic recognizes but does not read (RTF, XML or SVG, HTML, subtitles, other
-archives, images) gets a 415 that names it; a ZIP file is a Word or PowerPoint file only when
-its declared content types say so (F-39); text comes last, for ``.md`` and ``.txt`` files only
-(F-40).
+archives, other images) gets a 415 that names it; a ZIP file is a Word or PowerPoint file only
+when its declared content types say so (F-39); a PNG, JPEG or WebP file is an image of text,
+read by OCR (F-36); text comes last, for ``.md`` and ``.txt`` files only (F-40).
 """
 
 import re
@@ -19,12 +19,12 @@ from quiztonic.domain.sources import TextSource
 from quiztonic.ingestion.ooxml import UnreadPackage, office_format
 from quiztonic.ingestion.segment import has_atx_heading
 
-FileFormat = Literal["pdf", "docx", "pptx", "markdown", "text"]
+FileFormat = Literal["pdf", "docx", "pptx", "image", "markdown", "text"]
 
 ACCEPTED_FORMATS = (
-    "Accepted files: PDF, Word (.docx), PowerPoint (.pptx), Markdown (.md) and plain text "
-    "(.txt), the text in UTF-8 or in UTF-16 with a byte order mark; plain text or Markdown can "
-    "also be sent as JSON to POST /v1/quizzes."
+    "Accepted files: PDF, Word (.docx), PowerPoint (.pptx), images of text (PNG, JPEG, WebP), "
+    "Markdown (.md) and plain text (.txt), the text in UTF-8 or in UTF-16 with a byte order "
+    "mark; plain text or Markdown can also be sent as JSON to POST /v1/quizzes."
 )
 
 MARKDOWN_EXTENSIONS = frozenset({".md", ".markdown"})
@@ -42,13 +42,12 @@ _BINARY_SIGNATURES: tuple[tuple[bytes, str], ...] = (
         b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",
         "an old Microsoft Office document (.doc, .ppt or .xls)",
     ),
-    (b"\x89PNG\r\n\x1a\n", "a PNG image"),
-    (b"\xff\xd8\xff", "a JPEG image"),
     (b"GIF87a", "a GIF image"),
     (b"GIF89a", "a GIF image"),
     (b"II*\x00", "a TIFF image"),
     (b"MM\x00*", "a TIFF image"),
 )
+_IMAGE_ADVICE = "save it as PNG or JPEG"
 # ISO base media brands of HEIC and AVIF photos ("....ftypheic").
 _HEIF_BRANDS = frozenset({b"heic", b"heix", b"heim", b"heis", b"hevc", b"mif1", b"msf1", b"avif"})
 _SRT_BLOCK = re.compile(r"\d+[ \t]*\r?\n\d{1,2}:\d{2}:\d{2}[,.]\d{3}[ \t]*-->")
@@ -63,7 +62,7 @@ class DetectedFile:
 
     def text_source(self) -> TextSource | None:
         """The text an upload carries, as the JSON route would build it (None for a file read
-        by its own adapter: PDF, Word, PowerPoint)."""
+        by its own adapter: PDF, Word, PowerPoint, image)."""
         if self.text is None:
             return None
         return TextSource(
@@ -75,18 +74,29 @@ def _refuse(what: str) -> UnsupportedMediaType:
     return UnsupportedMediaType(f"{what} {ACCEPTED_FORMATS}")
 
 
+def is_image(data: bytes) -> bool:
+    """A PNG, JPEG or WebP file, the images of text QuizTonic reads (F-36)."""
+    return data.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")) or (
+        data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    )
+
+
 def _binary_format(data: bytes) -> str | None:
-    """The description of a binary format QuizTonic recognizes but does not read, or None."""
+    """What a binary format QuizTonic recognizes but does not read is, and what to do; or
+    None."""
     for prefix, description in _BINARY_SIGNATURES:
         if data.startswith(prefix):
-            return description
-    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
-        return "a WebP image"
+            if "image" in description:
+                return f"{description}, which this endpoint does not read: {_IMAGE_ADVICE}."
+            return f"{description}, which this endpoint does not read."
     # "BM", the file size, then 4 reserved zero bytes: no text file holds them.
     if data[:2] == b"BM" and data[6:10] == b"\x00\x00\x00\x00":
-        return "a BMP image"
+        return f"a BMP image, which this endpoint does not read: {_IMAGE_ADVICE}."
     if data[4:8] == b"ftyp" and data[8:12] in _HEIF_BRANDS:
-        return "a HEIC or AVIF photo"
+        return (
+            "a HEIC or AVIF photo, which this endpoint does not read: send it as JPEG (on an "
+            "iPhone, share it as JPEG, or set Camera > Formats to Most Compatible)."
+        )
     return None
 
 
@@ -155,8 +165,9 @@ def detect_file(data: bytes, filename: str | None, limits: Limits | None = None)
     Order (DESIGN section 4.7): the PDF signature; a ZIP file, Word or PowerPoint by its
     declared content types (``office_format``: other packages are a 415 that names them, a ZIP
     that does not open is a 422, too many entries a 413); binary formats recognized but not
-    read (old Office files, images); text formats recognized but not read (RTF, XML or SVG,
-    HTML, WebVTT, SRT), after a BOM and leading blanks; then text, only for a file named
+    read (old Office files, GIF, TIFF, BMP and HEIC images, after the PNG, JPEG and WebP images
+    read by OCR); text formats recognized but not read (RTF, XML or SVG, HTML, WebVTT, SRT),
+    after a BOM and leading blanks; then text, only for a file named
     ``.md``, ``.markdown`` or ``.txt``. A text file is Markdown when its name says so or when
     it has ATX headings (``# Title``), plain text otherwise.
     """
@@ -170,8 +181,10 @@ def detect_file(data: bytes, filename: str | None, limits: Limits | None = None)
             raise _refuse(
                 f"The file is {unread.what}, which this endpoint does not read{advice}."
             ) from None
+    if is_image(data):
+        return DetectedFile("image")
     if (binary := _binary_format(data)) is not None:
-        raise _refuse(f"The file is {binary}, which this endpoint does not read.")
+        raise _refuse(f"The file is {binary}")
     if (known := _text_format(_text_head(data))) is not None:
         raise _refuse(f"The file is {known}")
     extension = PurePath(filename or "").suffix.lower()

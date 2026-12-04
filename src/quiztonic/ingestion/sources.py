@@ -10,10 +10,12 @@ from quiztonic.domain.sources import FileSource as FileSource
 from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
 from quiztonic.ingestion.detect import FileFormat, detect_file
+from quiztonic.ingestion.image import read_image
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
 from quiztonic.ingestion.pdf import (
+    IMAGE,
     PDF,
     SLIDES,
     PagedFormat,
@@ -54,6 +56,8 @@ def _no_text_layer(
     ``kept`` are the pages whose text was read; ``unread`` holds, for each page, the page when
     its cause is worth naming, else a page without skip reason (``describe_skipped_pages``).
     """
+    if paged.single:
+        return _single_page_without_text(ocr, paged)
     usable = paged.usable[0] if ocr is None else paged.usable[1]
     unit = paged.unit
     if not kept:
@@ -79,6 +83,22 @@ def _no_text_layer(
         parts.append(skipped)
     parts.append(paged.advice)
     return paged.no_text_error(" ".join(parts))
+
+
+def _single_page_without_text(ocr: OcrTranscripts | None, paged: PagedFormat) -> QuizTonicError:
+    """The 422 of an image without text: OCR off, OCR failed, or OCR found no text."""
+    whole = paged.whole[0].upper() + paged.whole[1:]
+    if ocr is None:
+        return paged.no_text_error(
+            f"{whole} has no text layer: only OCR reads it, and OCR is not enabled on this "
+            "server. Send the text itself as plain text or Markdown to POST /v1/quizzes."
+        )
+    if ocr.failed:
+        return paged.no_text_error(
+            f"OCR failed or ran out of time on {paged.whole}; a new request may read it, "
+            f"{paged.retry_advice}"
+        )
+    return paged.no_text_error(f"OCR found no readable text in {paged.whole}. {paged.advice}")
 
 
 # A request fails rather than make a quiz from the rest when OCR lost (failed, with no text
@@ -198,12 +218,6 @@ def file_fingerprint(source: FileSource) -> str:
     return hashlib.sha256(source.data).hexdigest()
 
 
-def _ingest_pdf(source: FileSource, limits: Limits) -> Document:
-    """The PDF's text layer alone, without OCR (pages without usable text are skipped)."""
-    pages = extract_pdf_pages(source.data, limits)
-    return build_pdf_document(pages, file_fingerprint(source), limits)
-
-
 def _ingest_docx(source: FileSource, limits: Limits) -> Document:
     """A Word file, read as Markdown: its headings make the sections, without pages (F-39)."""
     return _text_document(
@@ -215,14 +229,9 @@ def _ingest_docx(source: FileSource, limits: Limits) -> Document:
     )
 
 
-def _ingest_pptx(source: FileSource, limits: Limits) -> Document:
-    """A PowerPoint file, one page per slide (F-39); slides without text are skipped."""
-    pages = read_pptx(source.data, limits)
-    return build_paged_document(pages, file_fingerprint(source), limits, paged=SLIDES)
-
-
-# The upload formats read page by page, whose pages without text OCR can read (F-35, F-39).
-PAGED_FORMATS: dict[FileFormat, PagedFormat] = {"pdf": PDF, "pptx": SLIDES}
+# The upload formats read page by page, whose pages without text OCR can read (F-35, F-36,
+# F-39).
+PAGED_FORMATS: dict[FileFormat, PagedFormat] = {"pdf": PDF, "pptx": SLIDES, "image": IMAGE}
 
 
 def read_pages(
@@ -232,12 +241,14 @@ def read_pages(
     *,
     ocr_side_px: int | None = None,
 ) -> tuple[list[PdfPage], PagedFormat]:
-    """The pages of a PDF or a presentation; with ``ocr_side_px``, those OCR should read also
-    carry their page image (``extract_pdf_pages``, ``read_pptx``)."""
+    """The pages of a PDF, a presentation or an image; with ``ocr_side_px``, those OCR should
+    read also carry their page image (``extract_pdf_pages``, ``read_pptx``, ``read_image``)."""
     if file_format == "pdf":
         return extract_pdf_pages(source.data, limits, ocr_side_px=ocr_side_px), PDF
     if file_format == "pptx":
         return read_pptx(source.data, limits, ocr_side_px=ocr_side_px), SLIDES
+    if file_format == "image":
+        return read_image(source.data, limits, ocr_side_px=ocr_side_px), IMAGE
     raise ValueError(f"{file_format} is not read page by page")
 
 
@@ -246,14 +257,17 @@ def ingest(source: Source, limits: Limits) -> Document:
 
     An upload's format comes from its content (``detect_file``): a Markdown or plain-text file
     is read exactly as the same text sent as JSON (F-40); a Word or PowerPoint file by its
-    adapter (F-39).
+    adapter (F-39); an image, whose text only OCR reads, is a 422 ``no_text_detected`` (F-36).
     """
     if isinstance(source, FileSource):
         detected = detect_file(source.data, source.filename, limits)
         text_source = detected.text_source()
         if text_source is None:  # a file read by its own adapter
-            adapters = {"pdf": _ingest_pdf, "docx": _ingest_docx, "pptx": _ingest_pptx}
-            return adapters[detected.format](source, limits)
+            if detected.format == "docx":
+                return _ingest_docx(source, limits)
+            # Page by page, without OCR: pages without usable text are skipped.
+            pages, paged = read_pages(source, detected.format, limits)
+            return build_paged_document(pages, file_fingerprint(source), limits, paged=paged)
         source = text_source
     return _ingest_text(source, limits)
 
