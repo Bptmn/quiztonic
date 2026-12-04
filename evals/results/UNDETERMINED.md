@@ -1,5 +1,7 @@
 # Options indéterminables : que faire quand le vérifieur ne tranche pas ? (2026-12-03)
 
+> **Décision (2026-12-04).** Baptiste a retenu la règle (b) le 2026-12-03. Elle est en production depuis DESIGN 0.18 et PRD 0.17 (C-26, F-13(b)), avec un délai propre de 60 s pour le solveur. La mesure sur le jeu `dev` de bench-v1 est dans `evals/results/bench-v1/RULE_B.md` : le rejet au premier passage passe de 34 % à 21 % et le coût par question livrée de 0,0028 $ à 0,0022 $. La section « Texte proposé » ci-dessous est l'état avant application : le texte retenu est celui du PRD et de DESIGN. Le rapport n'est pas réécrit.
+
 Le vérifieur juge chaque option `correct`, `incorrect` ou `not_determinable` (DESIGN §9.2). Aujourd'hui, le code rejette la question avec le motif `key_exact` dès qu'une option est `not_determinable`, même quand la clé est exacte (DESIGN §9.3). Ce rapport mesure ce que coûte cette règle, ce que cachent ces options, et ce que donneraient trois autres règles. Il les compare aussi à l'escalade que recommande RETRIEVAL.md : revérifier avec le document entier quand une option reste indéterminable.
 
 Configuration mesurée `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b` (effort par défaut), preuves top-3 dense.
@@ -300,7 +302,7 @@ Ces chiffres retrouvent ceux de RETRIEVAL.md (63,9 %, 75,1 %, 75,7 %). L'écart 
    - essayer deepseek sans raisonnement, ou un autre solveur moins cher, pour réduire les 945 tokens de sortie par appel ;
    - remplacer le classement à la main par l'annotation humaine de N-2.
 
-## Texte proposé (non appliqué)
+## Texte proposé (appliqué le 2026-12-04, sous une forme revue : voir PRD 0.17 et DESIGN 0.18)
 
 ### PRD F-13, critère (b)
 
