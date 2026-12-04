@@ -1,15 +1,15 @@
 # Phase qualité, étape 1 : les questions faciles à une seule bonne réponse
 
-> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). La définition de « facile » et les seuils restent à valider par Baptiste.
+> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). Le chantier des mauvaises réponses est en pause. Les deux indicateurs de la définition sont mesurés (§4.8) : l'ancrage sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule ne les sépare pas et reste une mesure à la demande. Aucun des deux ne repère les défauts. La définition de « facile » et les seuils restent à valider par Baptiste.
 
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39) et 0.36 (C-43, le levier du §4.6), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
+| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), 0.36 (C-43, le levier du §4.6) et 0.next (C-new, les indicateurs du §4.8), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
-| **Dépense** | 1,10 $ (0,95 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6), puis la mesure de l'écho 0,06 $ (§4.7) ; juge éteint, sans trace |
+| **Dépense** | 1,21 $ (1,04 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6), la mesure de l'écho 0,06 $ (§4.7) et les indicateurs de la définition 0,10 $ (§4.8) ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
-| **Calculs** | [`scripts/quality_phase_stats.py`](scripts/quality_phase_stats.py), [`scripts/easy_reference_items.py`](scripts/easy_reference_items.py) et [`scripts/echo_stats.py`](scripts/echo_stats.py), gratuits et hors ligne (sauf `echo_stats.py similarities`, une fraction de centime) |
+| **Calculs** | [`scripts/quality_phase_stats.py`](scripts/quality_phase_stats.py), [`scripts/easy_reference_items.py`](scripts/easy_reference_items.py), [`scripts/echo_stats.py`](scripts/echo_stats.py) et [`scripts/easy_indicators.py`](scripts/easy_indicators.py), gratuits et hors ligne (sauf `echo_stats.py similarities`, une fraction de centime, et `easy_indicators.py sentence-items`, 0,03 $) |
 
 ## En bref
 
@@ -20,11 +20,12 @@
 - le vérifieur sur les questions publiques Belebele ;
 - une référence faite par des modèles (Claude, puis Mistral en second avis, puis un arbitrage) sur les 182 questions d'un run.
 
-Coût réel : 0,62 $ (0,53 €). Depuis, trois mesures de plus, pour 0,46 $ (0,40 €) :
+Coût réel : 0,62 $ (0,53 €). Depuis, quatre mesures de plus, pour 0,56 $ (0,48 €) :
 
 - les 32 questions que le vérifieur a refusées au premier essai, relues de la même façon (§4.5) ;
 - un premier levier sur les mauvaises réponses, essayé sur un test rapide puis un run (§4.6) ;
-- l'écho de sens entre l'énoncé et la bonne réponse, mesuré sur les questions enregistrées, sans run (§4.7).
+- l'écho de sens entre l'énoncé et la bonne réponse, mesuré sur les questions enregistrées, sans run (§4.7) ;
+- les deux indicateurs de la définition de « facile », mesurés sur les questions enregistrées (§4.8).
 
 **Ce qu'elle dit :**
 
@@ -56,6 +57,9 @@ Coût réel : 0,62 $ (0,53 €). Depuis, trois mesures de plus, pour 0,46 $ (0,4
   - Ce n'est pas de la chance : avec les options dans un autre ordre, la moitié des questions sont devinées les deux fois.
   - Sur 29 de ces questions, 16 se devinent parce que la bonne réponse est la seule réaliste : les documents inventés suivent le monde réel (une salinité proche de l'eau de mer, le cuivre qui verdit dans l'eau saumâtre). 4 se devinent par un nom inventé qui a un sens, 4 ou 5 par la forme des options, 3 parce qu'elles demandent si le document est réel.
   - Aucun réglage n'a donc été essayé.
+- **Les deux indicateurs de la définition ne jouent pas le même rôle** (§4.8).
+  - **L'ancrage** compte les mots de la bonne réponse présents dans sa citation. Il range les niveaux dans l'ordre : dans le run mélangé, 86 % des faciles sont ancrées, 68 % des moyennes et 36 % des difficiles. Il est gratuit et entre dans le rapport de chaque run. Mais il ne voit aucun des défauts de la référence : une question fausse reprend bien les mots de sa citation.
+  - **La réponse avec la phrase seule** montre que les citations portent la réponse : 107 des 108 questions faciles que le modèle ne devine pas se résolvent avec leur seule citation. Mais les moyennes et les difficiles aussi (99 et 97 %) : elle vérifie la citation, pas le niveau. Elle reste une mesure à la demande, pour 0,0001 € par question.
 
 | Seuil | Résultat | Verdict |
 |---|---|---|
@@ -73,9 +77,9 @@ Ce tableau décrit la configuration par défaut, inchangée. Le levier essayé f
 
 **À décider (Baptiste) :**
 
-1. **La définition de « facile » et les seuils** (§2.3, §3), inchangés depuis la proposition.
+1. **La définition de « facile » et les seuils** (§2.3, §3), inchangés depuis la proposition. Ses deux indicateurs sont maintenant mesurés (§4.8). Ils ne demandent pas de changer la définition, mais montrent que seul l'ancrage distingue le niveau facile.
 2. **Comment lire le seuil du vérifieur** (#4). Sur la bonne réponse seule, comme on lit Belebele, il passe (99 %). En comptant aussi ses refus pour des mauvaises réponses trop faciles, il est à confirmer (92 %, fourchette de 87 à 96). Je recommande la première lecture pour le seuil, et de suivre à part les refus pour mauvaises réponses, qui coûtent un essai sans jamais livrer de question fausse.
-3. **La suite du chantier des mauvaises réponses** (§5, point 2). Deux consignes déjà essayées n'ont pas fait baisser la devinabilité, et la cause principale est que les documents inventés suivent le monde réel (§4.7). Le seul levier qui la viserait directement serait un test pendant la génération : un petit modèle répond sans le document, et une question qu'il devine est réécrite. Mais sur les documents réels, il réécrirait les trois quarts des questions, car c'est le savoir général qui permet de deviner. Il rejoint donc la décision produit reportée (des questions sur ce que seul le document dit), et coûterait environ 0,35 € à mesurer. Je recommande de clore ce chantier pour l'instant, la devinabilité restant suivie sans seuil bloquant. On passerait aux deux indicateurs de la définition (§5, point 1), gratuits ou presque, sauf si Baptiste veut trancher la décision produit.
+3. **La décision produit reportée** (des questions sur ce que seul le document dit). Le chantier des mauvaises réponses est en pause depuis le 2026-12-04 : deux consignes n'ont pas fait baisser la devinabilité, dont la cause principale est que les documents inventés suivent le monde réel (§4.7). Le seul levier qui la viserait directement, un test de devinabilité pendant la génération, attend cette décision : sur les documents réels, il réécrirait les trois quarts des questions. Il coûterait environ 0,35 € à mesurer.
 
 La proposition elle-même (définition, seuils, ordre des chantiers) n'a pas changé. Les §2 et §3 la détaillent, le §4 donne les résultats des mesures et le §5 l'ordre des chantiers, mis à jour.
 
@@ -154,14 +158,16 @@ Notre « facile » correspond donc au plus bas échelon de ces échelles : la co
 
 Ce test rend la définition mesurable sans juge non calibré :
 
-- **Ancrage** (gratuit, à coder) : la part des questions faciles dont la bonne réponse reprend l'essentiel des mots porteurs d'une seule phrase citée. C'est la définition de Sugawara appliquée à nos citations.
-- **Réponse avec la phrase seule** (quelques centimes, à coder) : un petit modèle reçoit la question et la seule phrase citée, et doit trouver la bonne réponse. `answer-check` le fait déjà pour les questions difficiles, avec un passage ; l'étendre aux faciles est un petit changement. C'est la mesure de « réponse possible avec le texte » de Säuberli et Clematide (2024), et elle contrôle aussi la clé : si le modèle choisit une autre option avec la bonne phrase sous les yeux, la question est ambiguë.
+- **Ancrage** (gratuit, codé et mesuré au §4.8) : la part des questions faciles dont la bonne réponse reprend l'essentiel des mots porteurs d'une seule phrase citée (au moins la moitié de ses mots). C'est la définition de Sugawara appliquée à nos citations. Il est dans le rapport de chaque run depuis le 2026-12-04, pour chaque niveau de difficulté.
+- **Réponse avec la phrase seule** (quelques centimes, codée et mesurée au §4.8) : un petit modèle reçoit la question et les seules phrases citées, et doit trouver la bonne réponse (`answer-check --condition cited_sentence`). C'est la mesure de « réponse possible avec le texte » de Säuberli et Clematide (2024). On attendait qu'elle contrôle aussi la clé : si le modèle choisit une autre option avec la bonne phrase sous les yeux, la question est ambiguë. En pratique, elle ne signale qu'un défaut sur 16.
+
+Mesurés le 2026-12-04 (§4.8), les deux critères du test ne jouent pas le même rôle. Le second (les mots de la bonne réponse dans la phrase citée) distingue le niveau facile : c'est l'ancrage. Le premier (la phrase suffit à répondre) est vrai de toute bonne question, quel que soit son niveau : il vérifie la citation. Le test peut rester tel quel.
 
 Changements à faire si la définition est adoptée (pas dans cette PR, puisque rien n'est réglé ici) :
 
 - dans le PRD (F-10), « rappel » devient « reconnaissance » et « un seul passage » devient « une phrase d'un passage » ;
 - le vérifieur et le juge reçoivent le même texte (`DIFFICULTY_DEFINITIONS`) ;
-- les deux indicateurs ci-dessus sont ajoutés au rapport.
+- les deux indicateurs ci-dessus sont ajoutés au rapport. C'est fait pour l'ancrage, sans attendre l'adoption, car il ne change rien au produit ; la phrase seule reste une mesure à la demande (§4.8).
 
 ### 2.4 Ce que le vérifieur contrôle, et ce qu'il ne contrôle pas
 
@@ -434,11 +440,41 @@ On les a comparés aux questions devinées par le test de réponse. Le test a au
 
 **Limites** : 59 questions dans deux documents ; un seul modèle devine ; le classement des indices dit ce qui est plausible, pas ce que le modèle a réellement utilisé.
 
+### 4.8 Les deux indicateurs de la définition : l'ancrage sépare les niveaux, la phrase seule vérifie la citation (2026-12-04)
+
+**Ce qui a été fait.** Les deux critères du test opérationnel (§2.3) ont été codés, puis mesurés sur les questions déjà enregistrées, sans nouveau run :
+
+- **l'ancrage**, gratuit (`evals/anchoring.py`) : la part des mots porteurs de chaque bonne réponse (mots d'au moins trois lettres hors mots outils, comparés sur leurs cinq premières lettres, et nombres) qui figurent dans une de ses citations. Une question est ancrée à partir de la moitié, entièrement ancrée quand tous y sont ;
+- **la réponse avec la phrase seule** : `answer-check --condition cited_sentence` donne à gpt-oss-120b l'énoncé, les options mélangées et les seules citations de la question (0,10 $ pour 942 questions).
+
+Les runs mesurés sont les trois runs `easy-single` et, en contraste, le run de référence en profil mélangé. Les défauts viennent des trois références faites par des modèles : le run 1, l'échantillon du levier et la référence du vérifieur, soit 16 défauts, dont 6 sur des questions faciles. La règle de décision a été fixée avant le calcul : un indicateur entre dans le rapport s'il sépare les faciles des moyennes (au moins 15 points, test de Fisher sous 5 %) ou s'il repère les défauts (deux fois plus de défauts parmi les questions qu'il signale), et s'il est gratuit. Détail et fichiers : [`components/easy-single-indicators/`](../../evals/results/bench-v1/components/easy-single-indicators/README.md).
+
+| | Ancrage | Phrase citée seule |
+|---|---|---|
+| Faciles des runs `easy-single` | 91 %, 91 % et 93 % ancrées | 99 % résolues |
+| Run mélangé : faciles, moyennes, difficiles | 86 %, 68 %, 36 % (entièrement : 55 %, 15 %, 3 %) | 92 %, 99 %, 97 % |
+| Sépare les faciles des moyennes | **oui** : +18 points, p = 0,025 | **non** |
+| Repère les défauts | **non** : les 6 défauts faciles sont tous ancrés | **non montré** : 1 défaut sur 16 |
+| Verdict | **dans le rapport de chaque run**, gratuit | **à la demande**, 0,0001 € par question |
+
+- **L'ancrage mesure la difficulté, pas la justesse.** Il range les trois niveaux dans l'ordre, et la référence du vérifieur, tirée d'un autre run, donne le même ordre (92 %, 71 %, 47 %). Mais une question fausse reprend bien les mots de sa citation : une question à deux bonnes réponses, ou dont une mauvaise réponse ne peut pas être écartée, reste ancrée. Même les deux citations « qui ne prouvent pas » de la référence des faciles contiennent les mots de la bonne réponse.
+- **Ce que signalent les questions faciles non ancrées.** Sur les 17 du run 1, lues une par une :
+  - 5 ont la réponse hors de la citation : la phrase citée dit le fait, mais nomme la réponse par un pronom ;
+  - 7 reformulent ou déduisent la bonne réponse, et sont en fait moyennes (« le principe du moindre privilège », que la phrase décrit sans le nommer) ;
+  - 5 sont des artefacts du calcul : prénoms ajoutés, symboles.
+
+  L'ancrage signale donc assez bien les questions qui ne sont pas faciles au sens proposé. Mais il n'en fait pas un contrôle : refuser ces questions écarterait 9 % des questions faciles, toutes justes selon la référence.
+- **La phrase seule vérifie la citation.** Sur les 108 questions faciles que le modèle ne devine pas sans le document, 107 se résolvent avec la seule citation : les citations portent la réponse, comme le dit la référence (2 citations insuffisantes sur 182). Mais les moyennes et les difficiles se résolvent aussi avec leurs citations : c'est une propriété de toute bonne question, pas une marque des faciles. Et une question ambiguë se résout avec sa citation, puisque celle-ci soutient la bonne réponse proposée : sur 491 questions annotées, le test n'en signale que 2, dont un défaut.
+
+**Verdict.** L'ancrage entre dans le rapport de chaque run (`quality run`, section « Ancrage des bonnes réponses par difficulté », et `totals.anchoring_by_difficulty` dans le JSON) ; c'est un indicateur, pas un contrôle du produit. La phrase seule reste une condition d'`answer-check`, à lancer quand une modification peut toucher les citations. La définition n'a pas besoin de changer.
+
+**Limites** : 16 défauts seulement, dont 6 faciles ; l'ancrage compte des mots et ne voit pas un synonyme ; le modèle de la phrase seule connaît le monde, d'où la lecture sur les questions qu'il ne devine pas ; 51 questions faciles dans le run mélangé, et un écart avec les moyennes qui dépasse de peu le seuil fixé ; le classement des 17 questions est une lecture de Claude, indicative.
+
 ## 5. L'ordre des chantiers
 
 Chaque chantier se mesure d'abord par la voie la moins chère : rejeu des questions enregistrées (quelques centimes), puis test rapide (0,03 €), puis jeu d'entraînement (0,20 à 0,35 € le run). Sa réussite se lit sur les seuils du §3.
 
-1. **Mesure de départ et définition (§2.3, §4).** La mesure de départ est faite (0,53 €). Restent la définition, à valider, et ses deux indicateurs, à coder : l'ancrage (gratuit) et la réponse avec la phrase seule (quelques centimes).
+1. **Mesure de départ et définition (§2.3, §4).** La mesure de départ est faite (0,53 €), et les deux indicateurs de la définition aussi (§4.8, 0,09 €) : l'ancrage sépare les niveaux et entre dans le rapport de chaque run ; la phrase seule vérifie la citation et reste une mesure à la demande. Reste la définition, à valider.
 2. **Des mauvaises réponses moins faciles à écarter.** La mesure de départ le confirme comme premier chantier :
    - c'est le premier motif de refus au premier essai (23 motifs sur 51 questions refusées) ;
    - 1 question sur 2 se devine sur les faits inventés ;
@@ -450,14 +486,15 @@ Chaque chantier se mesure d'abord par la voie la moins chère : rejeu des questi
    - **Ce qui resterait** : un test de devinabilité pendant la génération. Un petit modèle répond à chaque question facile sans le document, deux fois, options mélangées, pour environ 0,0001 € par question. Une question qu'il devine les deux fois est réécrite avec ce retour.
      - Il viserait directement la mesure. Mais il toucherait aussi les trois quarts des questions des documents réels, devinées par le savoir général : il rejoint la décision produit reportée.
      - **Mesure** : test rapide puis run, environ 0,35 € ; devinabilité sur les faits inventés, refus au premier essai, coût par question, pire temps.
-   - **Recommandation** : clore ce chantier pour l'instant. La devinabilité reste suivie, avec son seuil indicatif.
+   - **En pause depuis le 2026-12-04**, comme recommandé. La devinabilité reste suivie, avec son seuil indicatif ; le test de devinabilité pendant la génération attend la décision produit reportée.
 3. **Les bonnes questions que le vérifieur refuse à tort.** Ces refus coûtent un nouvel essai et du délai, et peuvent faire manquer une zone du document.
    - **Mesuré le 2026-12-04 (§4.5)** : il refuse à tort 1 % des bonnes questions sur la bonne réponse, 8 % en comptant tous ses motifs. Les deux sont sous les 10 % que ce point s'était fixés : le chantier tombe, sauf si Baptiste retient la lecture « tous motifs » du seuil #4, dont l'intervalle chevauche 90 %.
    - **Si un réglage venait plus tard**, il porterait sur le critère « mauvaises réponses plausibles », pas sur la clé : 19 des 26 refus à tort viennent de lui.
 4. **Le contrôle des citations.** Le vérifieur ne repère que 9 citations décalées exprès sur 38.
    - **La piste** : pour une question facile, un contrôle automatique et gratuit, qui vérifie que les mots de la bonne réponse sont dans une phrase citée. C'est l'indicateur d'ancrage du §2.3, utilisé comme contrôle.
-   - **Mesure** : rejeu avec des citations décalées exprès (`replay-verifier --plant wrong_passage`, quelques centimes).
-   - **Priorité basse** : la mesure de départ trouve 2 citations insuffisantes sur 182.
+   - **Affaiblie par le §4.8** : l'ancrage refuserait 9 % des questions faciles, toutes justes selon la référence, et laisserait passer les deux citations insuffisantes de la référence, qui contiennent les mots de la bonne réponse. Il ne resterait utile que contre une citation décalée vers un autre passage, un défaut que la référence n'a pas trouvé dans nos questions faciles.
+   - **Mesure, si on la reprend** : rejeu avec des citations décalées exprès (`replay-verifier --plant wrong_passage`, quelques centimes).
+   - **Priorité basse** : la mesure de départ trouve 2 citations insuffisantes sur 182, et la phrase seule confirme que les citations portent la réponse (§4.8).
 5. **Les doublons.** Ils se confirment sur la mesure de départ (9 refus sur 364 premiers essais), et la couverture est d'environ 2 points sous le profil mélangé. Les questions faciles convergent vers les faits les plus saillants. La piste serait de signaler au générateur les faits déjà pris dans les zones voisines. Priorité basse : un doublon ne coûte qu'un nouvel essai.
 
 Hors de cette étape :
@@ -472,11 +509,11 @@ Après les faciles, le même outil servira pour les moyennes : un profil `medium
 
 | Décision | Recommandation | Coût |
 |---|---|---|
-| Définition de « facile » (§2.3), mot « reconnaissance » dans le PRD, Q-13 tranchée côté facile | Adopter | 0 € |
+| Définition de « facile » (§2.3), mot « reconnaissance » dans le PRD, Q-13 tranchée côté facile | Adopter. Ses deux indicateurs, mesurés le 2026-12-04 (§4.8), ne demandent pas de la changer ; l'ancrage est déjà dans le rapport de chaque run | 0 € ; 0,09 € dépensés pour les indicateurs |
 | Seuils de sortie (§3) | Valider, avec la devinabilité en suivi et le vérifieur à 90 % | 0 € |
 | Mesurer le vérifieur sur nos questions faciles refusées (§4.2) | Fait le 2026-12-04 (§4.5) : 26 refus à tort sur 32 | 0,07 € dépensés |
 | Lecture du seuil du vérifieur (#4) : la bonne réponse seule, ou tous ses motifs (§4.5) | La bonne réponse seule, comme sur Belebele (passe, 99 %) ; suivre à part les refus pour mauvaises réponses (92 % tous motifs, à confirmer) | 0 € |
-| Premier chantier (§5) | Les mauvaises réponses (point 2). Premier levier fait le 2026-12-04 (§4.6) : pas de gain, réglages laissés éteints. Écho de sens mesuré ensuite (§4.7) : n'explique pas la devinabilité. Recommandation : clore le chantier pour l'instant et passer aux indicateurs de la définition (point 1) | 0,28 € pour le levier, 0,05 € pour l'écho |
+| Premier chantier (§5) | Les mauvaises réponses (point 2). Premier levier fait le 2026-12-04 (§4.6) : pas de gain, réglages laissés éteints. Écho de sens mesuré ensuite (§4.7) : n'explique pas la devinabilité. Chantier en pause depuis le 2026-12-04, et indicateurs de la définition mesurés (§4.8) | 0,28 € pour le levier, 0,05 € pour l'écho |
 | Test de devinabilité pendant la génération (§4.7, §5 point 2) | À décider avec la décision produit reportée (des questions sur ce que seul le document dit) : sur les documents réels, il réécrirait les trois quarts des questions | environ 0,35 € pour le mesurer |
 | Justesse des réponses : référence faite par des modèles ou juge ? | La référence pour la mesure de départ et les étapes ; le juge au jalon de sortie, si le budget le permet | 0,22 € contre 3,78 € par run |
 
@@ -512,6 +549,8 @@ Vérifiées en ligne le 2026-12-04 (résumé ou section lus).
 - le vérifieur sur les questions de la référence, par difficulté et par type ;
 - les refus au premier essai des questions faciles à réponse unique dans les runs enregistrés ;
 - la longueur des options des questions livrées : bonne réponse la plus longue (égalités comprises) contre le hasard, et options nettement plus longues que les autres (au moins 10 caractères et 10 % de plus que la suivante). Les runs se passent en arguments, par exemple les deux runs `easy-single` et celui du levier.
+
+`docs/research/scripts/easy_indicators.py` donne les indicateurs de la définition (§4.8) : `anchoring` l'ancrage des questions livrées par run et par difficulté, `reference` l'ancrage contre les défauts des trois références, `sentence` les résultats de la phrase seule (gratuits) ; `sentence-items` passe la phrase seule sur les questions de la référence du vérifieur, refusées comprises (0,03 $).
 
 `docs/research/scripts/echo_stats.py` donne la mesure de l'écho (§4.7) : `similarities` calcule la proximité de sens et les mots partagés entre l'énoncé et chaque option (une fraction de centime), `analyze` les compare aux questions devinées et compte les questions devinées avec deux ordres des options (gratuit).
 
