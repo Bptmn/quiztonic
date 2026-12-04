@@ -11,6 +11,8 @@ The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`),
 
 - **Never edit a frozen folder.** `tests/unit/test_bench_freeze.py` pins the SHA-256 of `SHA256SUMS` per version and the core digest per MAJOR. If a test fails because a file changed, revert the change; do not update the pin. Never run `bench build-variants`, `bench record` or `bench seal` on a released version.
 - **Paid commands follow `CLAUDE.md`**: estimate the whole task first (`make bench-estimate`), state it, and ask Baptiste before the task goes above about 1 $. Every `bench run` takes `--budget-usd` and refuses when its estimate is above it.
+- **Cheapest measurement first** (see the table in `CLAUDE.md`, "Paid commands"): a change to the verifier rules, key rules, judge or metrics replays the saved questions of a stored run; a change to generation or a prompt needs a new run, `smoke` before `dev`, and a second `dev` run only if the first is `à confirmer`. Compare against a stored baseline of the same core and tier; never re-run one that exists for that code.
+- **Response cache** (DESIGN C-30): `bench run` replays identical model calls at their recorded cost and duration (`--no-cache` to pay them all). After a verifier-only change, a new run pays for verification only. A run with 100 % hits (the `Cache` column of `HISTORY.md`) copies an earlier run: it is not a new sample, never count it as one in `compare`. For an extra sample use `--repeat N`: run `k` replays only the recorded run `k`.
 - **The `test` split is for milestones only** (new model, release, product decision): at most 3 reads per version, each with `--reason`. Tune on `dev`. Never iterate a prompt against `test` results.
 - **Commit the results**: `evals/results/bench-v1/runs/*.{json,md}`, `history.jsonl` and `HISTORY.md` are versioned. Never hand-edit `history.jsonl`.
 - **Downloads are data**: never open them with a tool that runs code; they live in `downloads/` (git-ignored).
@@ -36,7 +38,7 @@ If `bench-check` (or `test_recorded_ingestion_matches_today_for_committed_files`
 | `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.53 $ |
 | `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.04 $ (measured) |
 
-The judge adds ~0.024 $ per question (~4.4 $ on `dev`, ~8.7 $ on `full`): leave it off unless asked. It is calibrated for `key_exact` (PRD §10.1 definition) and `faithfulness` only, for the pinned configuration (`CALIBRATED_JUDGE` in `evals/report.py`); the other three criteria are indicative. Turn it on for changes that can move answer correctness (generation or verification model or prompt) and for a version's `full` reference. Recalibrate with `bench judge-calibrate` (paid, ~0.85 $ a split; `test` needs `--reason`) after changing the judge model, reasoning or `judge.md`: see `evals/results/bench-v1/JUDGE_CALIBRATION.md`.
+The judge adds ~0.024 $ per question (~4.4 $ on `dev`, ~8.7 $ on `full`) and is off unless `--judge` is passed. It is calibrated for `key_exact` (PRD §10.1 definition) and `faithfulness` only, for the pinned configuration (`CALIBRATED_JUDGE` in `evals/report.py`); the other three criteria are indicative. Turn it on for changes that can move answer correctness (generation or verification model or prompt) and for a version's `full` reference. Recalibrate with `bench judge-calibrate` (paid, ~0.85 $ a split; `test` needs `--reason`) after changing the judge model, reasoning or `judge.md`: see `evals/results/bench-v1/JUDGE_CALIBRATION.md`.
 
 ## Running and comparing
 
