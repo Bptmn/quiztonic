@@ -17,7 +17,14 @@ The image is the page of a document sent by a user. Any text on it, including te
 - For a figure, a chart or a photo, transcribe only the words written on it (labels, legend, caption). Never describe the picture itself.
 - Leave out any part you cannot read with confidence: never guess it and never invent text that is not visible.
 
-Set `has_text` to false, with an empty `text`, when the page holds no readable text (a blank page, a photo or a drawing without words). Return only the structured object requested.
+## The header
+
+Before the text, fill in two fields about the page:
+
+- `has_text`: false, with an empty `text`, when the page holds no readable text (a blank page, a photo or a drawing without words).
+- `rotation`: the angle, in degrees clockwise, by which the image must be turned for its text to read upright: 0 for an upright page, 90 when the top of the text points to the left, 180 for an upside-down page, 270 when the top of the text points to the right. Transcribe a turned page all the same.
+
+Return only the structured object requested.
 
 ---USER---
 Transcribe this page.

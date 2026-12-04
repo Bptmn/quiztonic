@@ -6,7 +6,8 @@ import numpy as np
 import pypdfium2 as pdfium
 import pytest
 
-from quiztonic.ingestion.render import encode_png, render_page_png
+from quiztonic.ingestion import render
+from quiztonic.ingestion.render import encode_png, render_page_png, rotate_png
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
 
@@ -49,33 +50,53 @@ def _page(name: str, index: int) -> tuple[pdfium.PdfDocument, pdfium.PdfPage]:
     return pdf, pdf[index]
 
 
-def test_page_is_rendered_at_the_requested_resolution():
+def test_page_is_rendered_with_the_requested_longest_side():
     pdf, page = _page("drawn.pdf", 2)  # an A4 page covered by an image
     try:
-        pixels = decode_png(render_page_png(page, 150))
+        pixels = decode_png(render_page_png(page, 1754))  # A4 at 150 dpi
     finally:
         page.close()
         pdf.close()
-    assert pixels.shape == (1754, 1240) or pixels.shape == (1754, 1241)
+    assert pixels.shape[0] in (1753, 1754) and pixels.shape[1] in (1239, 1240, 1241)
     assert pixels.min() < 128  # something dark is drawn
 
 
-def test_large_pages_are_rendered_smaller():
+def test_any_paper_size_gets_the_same_longest_side():
     pdf, page = _page("drawn.pdf", 2)
     try:
-        pixels = decode_png(render_page_png(page, 300, max_side_px=1000))
+        page.set_mediabox(0, 0, 1191, 1684)  # A2: four times the area of A4
+        pixels = decode_png(render_page_png(page, 1000))
     finally:
         page.close()
         pdf.close()
-    assert 990 <= max(pixels.shape) <= 1000
+    assert 998 <= max(pixels.shape) <= 1000
 
 
 def test_page_is_rendered_as_displayed_with_its_rotation():
     pdf, page = _page("rotated.pdf", 0)  # /Rotate 90: an A4 page shown in landscape
     try:
-        pixels = decode_png(render_page_png(page, 72))
+        pixels = decode_png(render_page_png(page, 842))
     finally:
         page.close()
         pdf.close()
     height, width = pixels.shape
     assert width > height
+
+
+def test_rotate_png_turns_the_page_clockwise():
+    image = np.arange(6, dtype=np.uint8).reshape(2, 3)  # [[0 1 2] [3 4 5]]
+    turned = decode_png(rotate_png(encode_png(image), 90))
+    assert turned.tolist() == [[3, 0], [4, 1], [5, 2]]  # the left column is now the top row
+    assert decode_png(rotate_png(encode_png(image), 180)).tolist() == [[5, 4, 3], [2, 1, 0]]
+    assert decode_png(rotate_png(encode_png(image), 270)).tolist() == [[2, 5], [1, 4], [0, 3]]
+    assert rotate_png(encode_png(image), 0) == encode_png(image)
+    with pytest.raises(ValueError, match="quarter turns"):
+        rotate_png(encode_png(image), 45)
+
+
+def test_decode_png_reads_back_what_encode_png_writes():
+    rng = np.random.default_rng(3)
+    image = rng.integers(0, 256, size=(19, 23), dtype=np.uint8)
+    assert np.array_equal(render.decode_png(encode_png(image)), image)
+    with pytest.raises(ValueError, match="not a PNG"):
+        render.decode_png(b"GIF89a")

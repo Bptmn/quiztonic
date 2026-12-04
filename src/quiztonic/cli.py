@@ -497,7 +497,10 @@ def ocr_check_command(
     case_ids: Annotated[
         list[str] | None, typer.Option("--case", help="Only this case id (repeat for several).")
     ] = None,
-    dpi: Annotated[int | None, typer.Option(min=50, max=300, help="Rendering resolution.")] = None,
+    side_px: Annotated[
+        int | None,
+        typer.Option(min=512, max=3000, help="Longest side of a rendered page, in pixels."),
+    ] = None,
     quiz: Annotated[
         bool, typer.Option(help="Generate a whole quiz per case instead of the OCR alone.")
     ] = False,
@@ -537,8 +540,8 @@ def ocr_check_command(
     if model is not None:
         settings.models.ocr = model
     settings.reasoning.ocr = reasoning
-    if dpi is not None:
-        settings.ocr.dpi = dpi
+    if side_px is not None:
+        settings.ocr.side_px = side_px
 
     async def _run() -> Path:
         from quiztonic.wiring import open_wiring

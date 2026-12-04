@@ -65,8 +65,20 @@ class NoValidQuestion(QuizTonicError):
 
 
 class UpstreamUnavailable(QuizTonicError):
+    """A model provider failed; ``upstream_status`` is its HTTP status, ``None`` without one."""
+
     code = "upstream_unavailable"
     status = 503
+
+    def __init__(self, detail: str, *, upstream_status: int | None = None) -> None:
+        super().__init__(detail)
+        self.upstream_status = upstream_status
+
+    @property
+    def transient(self) -> bool:
+        """Worth one more try: rate limit, provider error, timeout, or no HTTP answer at all."""
+        status = self.upstream_status
+        return status is None or status in (408, 429) or status >= 500
 
 
 class CreditLimitReached(QuizTonicError):

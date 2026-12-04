@@ -64,16 +64,25 @@ def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> Qu
         status = exc.status_code
         if is_credit_limit(status, exc.message):
             return CreditLimitReached(f"Model {model_id} returned HTTP {status}.")
-        return UpstreamUnavailable(f"Model {model_id} returned HTTP {status}.")
+        return UpstreamUnavailable(
+            f"Model {model_id} returned HTTP {status}.", upstream_status=status
+        )
     if isinstance(exc, httpx.TransportError | TimeoutError | NoResponseError):
         return UpstreamUnavailable(f"Request to model {model_id} failed: {type(exc).__name__}.")
     return None
+
+
+# The finish reasons of a complete answer, as OpenRouter normalizes them: any other one
+# (``length``, ``content_filter``, ``error``) means the output was cut or broken.
+COMPLETE_FINISH_REASONS = frozenset({"stop", "tool_calls"})
 
 
 class OpenRouterStructuredModel:
     """``StructuredModel`` backed by ``ChatOpenRouter`` (one client per schema, built lazily).
 
     ``cache`` is the measurement commands' response cache (DESIGN C-30); the API never sets it.
+    With ``require_complete`` (OCR), an answer whose finish reason says it was cut or broken is
+    a ``ModelOutputError`` even when it parses: a page cut by ``max_tokens`` lost its end.
     """
 
     def __init__(
@@ -87,8 +96,10 @@ class OpenRouterStructuredModel:
         reasoning_effort: ReasoningEffort | None = None,
         cache: BaseCache | None = None,
         max_tokens: int | None = None,
+        require_complete: bool = False,
     ) -> None:
         self.model_id = model_id
+        self._require_complete = require_complete
         self._max_tokens = max_tokens
         self._api_key = api_key
         self._temperature = temperature
@@ -97,33 +108,43 @@ class OpenRouterStructuredModel:
         self._reasoning_effort = reasoning_effort
         self._cache = cache
         self._runnables: dict[type[Any], Runnable[Any, Any]] = {}
+        # Clients at another temperature than the task's own (the OCR's retry), built lazily.
+        self._other_temperatures: dict[tuple[type[Any], float], Runnable[Any, Any]] = {}
 
-    def _runnable_for(self, schema: type[T]) -> Runnable[Any, Any]:
-        runnable = self._runnables.get(schema)
+    def _runnable_for(
+        self, schema: type[T], temperature: float | None = None
+    ) -> Runnable[Any, Any]:
+        if temperature is None or temperature == self._temperature:
+            runnable = self._runnables.get(schema)
+            if runnable is None:
+                runnable = self._runnables[schema] = self._build(schema, self._temperature)
+            return runnable
+        key = (schema, temperature)
+        runnable = self._other_temperatures.get(key)
         if runnable is None:
-            extra: dict[str, Any] = {}
-            if self._reasoning_effort is not None:
-                extra["reasoning"] = {"effort": self._reasoning_effort}
-            if self._cache is not None:
-                extra["cache"] = self._cache
-            if self._max_tokens is not None:
-                extra["max_tokens"] = self._max_tokens
-            chat = ChatOpenRouter(
-                model_name=self.model_id,
-                api_key=self._api_key,
-                temperature=self._temperature,
-                max_retries=self._max_retries,
-                openrouter_provider=self._provider,
-                **extra,
-            )
-            method: Literal["json_schema", "function_calling"] = (
-                "function_calling" if self.model_id in FUNCTION_CALLING_MODELS else "json_schema"
-            )
-            runnable = chat.with_structured_output(
-                schema, method=method, strict=True, include_raw=True
-            )
-            self._runnables[schema] = runnable
+            runnable = self._other_temperatures[key] = self._build(schema, temperature)
         return runnable
+
+    def _build(self, schema: type[T], temperature: float) -> Runnable[Any, Any]:
+        extra: dict[str, Any] = {}
+        if self._reasoning_effort is not None:
+            extra["reasoning"] = {"effort": self._reasoning_effort}
+        if self._cache is not None:
+            extra["cache"] = self._cache
+        if self._max_tokens is not None:
+            extra["max_tokens"] = self._max_tokens
+        chat = ChatOpenRouter(
+            model_name=self.model_id,
+            api_key=self._api_key,
+            temperature=temperature,
+            max_retries=self._max_retries,
+            openrouter_provider=self._provider,
+            **extra,
+        )
+        method: Literal["json_schema", "function_calling"] = (
+            "function_calling" if self.model_id in FUNCTION_CALLING_MODELS else "json_schema"
+        )
+        return chat.with_structured_output(schema, method=method, strict=True, include_raw=True)
 
     async def ainvoke(
         self,
@@ -133,8 +154,10 @@ class OpenRouterStructuredModel:
         timeout_s: float,
         tags: Sequence[str],
         callbacks: Sequence[BaseCallbackHandler] = (),
+        temperature: float | None = None,
     ) -> T:
-        runnable = self._runnable_for(schema)
+        """Call the model; ``temperature`` overrides the task's own for this call only."""
+        runnable = self._runnable_for(schema, temperature)
         try:
             async with asyncio.timeout(timeout_s):
                 config: RunnableConfig = {"tags": list(tags)}
@@ -158,6 +181,13 @@ class OpenRouterStructuredModel:
                 code=domain_error.code,
             )
             raise domain_error from exc
+        if self._require_complete:
+            raw = result.get("raw")
+            finish = getattr(raw, "response_metadata", {}).get("finish_reason")
+            if finish is not None and finish not in COMPLETE_FINISH_REASONS:
+                raise ModelOutputError(
+                    f"Model {self.model_id} stopped its answer early (finish reason {finish})."
+                )
         parsed = result.get("parsed")
         if result.get("parsing_error") is not None or parsed is None:
             raise ModelOutputError(
@@ -182,6 +212,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         temperature: float,
         reasoning_effort: ReasoningEffort | None,
         max_tokens: int | None = None,
+        require_complete: bool = False,
     ) -> OpenRouterStructuredModel:
         return OpenRouterStructuredModel(
             model_id=model_id,
@@ -191,6 +222,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
             reasoning_effort=reasoning_effort,
             cache=cache,
             max_tokens=max_tokens,
+            require_complete=require_complete,
         )
 
     reasoning = settings.reasoning
@@ -202,7 +234,11 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
         blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
         ocr=build(
-            settings.models.ocr, OCR_TEMPERATURE, reasoning.ocr, settings.ocr.max_output_tokens
+            settings.models.ocr,
+            OCR_TEMPERATURE,
+            reasoning.ocr,
+            settings.ocr.max_output_tokens,
+            require_complete=True,
         ),
     )
 

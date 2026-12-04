@@ -21,9 +21,13 @@ from quiztonic.ingestion.render import render_page_png
 
 MIN_PAGE_CHARS = 50
 # A text layer is damaged when at least this share of its visible characters are glyphs
-# without a Unicode value (control characters or U+FFFD), as when a font lacks its ToUnicode
-# table: normalization drops them, so accented letters vanish without this signal.
+# without a Unicode value (control characters, U+FFFD, or the "(cid:N)" some producers write),
+# as when a font lacks its ToUnicode table: normalization drops them, so accented letters
+# vanish without this signal. The same 1 % sends the page to OCR: the OCR model misreads about
+# 0.6 % of the characters of printed text (evals/results/OCR.md), so from 1 % it reads the page
+# better than its text layer, and a higher routing threshold would keep worse text.
 DAMAGED_TEXT_RATIO = 0.01
+_CID = re.compile(r"\(cid:\d+\)")
 # Drawing signals of a short page (thresholds of docs/research/FORMATS.md, section 4.2).
 _GLYPH_PATH_MAX_PT = 24  # a letter drawn as a path is at most about 24 pt high and wide
 _VECTOR_TEXT_MIN_PATHS = 100
@@ -32,9 +36,15 @@ _FIGURE_COVERAGE = 0.1
 _FIGURE_MIN_PATHS = 30
 # A scanned page's invisible OCR layer reads as garbage when fewer than 60 % of its words look
 # like words (2 to 25 letters, a vowel, a normal case) or at least 3 % of its tokens mix
-# letters and digits ("n0yau", "ce11ule"): docs/research/FORMATS.md, section 4.1.
+# letters and digits ("n0yau", "ce11ule"): docs/research/FORMATS.md, section 4.1. Scan noise
+# is the third sign: at least 30 characters, under 10 % digits, and not one run of 4 lowercase
+# Latin letters or of 4 non-ASCII letters, which any real sentence holds (RAGFlow's detector,
+# docs/research/INGESTION_OSS.md, R2).
 _PLAUSIBLE_WORD_MIN = 0.6
 _MIXED_TOKEN_MAX = 0.03
+_NOISE_MIN_CHARS = 30
+_NOISE_MAX_DIGITS = 0.1
+_WORD_RUN = re.compile(r"[a-z]{4}|[^\x00-\x7f\W\d_]{4}")
 _LETTERS = re.compile(r"[^\W\d_]+")
 _TOKEN = re.compile(r"\w+")
 _MIXED_TOKEN = re.compile(r"\b(?=\w*[^\W\d_])(?=\w*\d)\w+\b")
@@ -72,7 +82,7 @@ class PdfPage:
 
     The raw text keeps PDFium's "\\r\\n" for wrapped lines; the breaks that carry structure are
     already ``LINE_BREAK`` or ``PARAGRAPH_BREAK`` (``layout.py``). ``image`` is the page
-    rendered as PNG when it is sent to OCR (``extract_pdf_pages(..., ocr_dpi=...)``).
+    rendered as PNG when it is sent to OCR (``extract_pdf_pages(..., ocr_side_px=...)``).
     """
 
     text: str | None
@@ -96,16 +106,31 @@ class PdfPage:
         """The text layer is kept but OCR reads the page better (damaged, or a poor OCR layer)."""
         return self.text is not None and (self.damaged or self.poor_ocr_layer)
 
+    @property
+    def text_expected(self) -> bool:
+        """The audit saw text on the page (drawn as shapes, or in a bad text layer): an OCR
+        answer without text is suspect, unlike on a photo or a figure."""
+        return self.skip_reason == "vector_text" or self.unreliable_text
+
+
+def expected_text_pages(pages: Sequence[PdfPage]) -> frozenset[int]:
+    """The numbers of the pages sent to OCR on which the audit saw text."""
+    return frozenset(
+        n for n, page in enumerate(pages, start=1) if page.image is not None and page.text_expected
+    )
+
 
 def _clean_page_text(raw: str) -> str:
     return raw.translate(_HYPHEN_MARKERS)
 
 
-def extract_pdf_pages(data: bytes, limits: Limits, *, ocr_dpi: int | None = None) -> list[PdfPage]:
+def extract_pdf_pages(
+    data: bytes, limits: Limits, *, ocr_side_px: int | None = None
+) -> list[PdfPage]:
     """Return each page with its raw text, or without text and the reason it was skipped.
 
-    With ``ocr_dpi``, the pages that OCR should read (``select_ocr_pages``) also carry their
-    image, rendered at that resolution; more pages without a usable text layer than
+    With ``ocr_side_px``, the pages that OCR should read (``select_ocr_pages``) also carry their
+    image, rendered with that longest side in pixels; more pages without a usable text layer than
     ``limits.max_ocr_pages`` raise ``TooManyPages`` before any page is rendered.
     """
     if not data.startswith(_PDF_SIGNATURE):
@@ -134,12 +159,12 @@ def extract_pdf_pages(data: bytes, limits: Limits, *, ocr_dpi: int | None = None
             )
         extracted = [_extract_page(pdf, index) for index in range(page_count)]
         pages = [page for page, _ in extracted]
-        if ocr_dpi is None:
+        if ocr_side_px is None:
             return pages
         for number in select_ocr_pages(pages, limits.max_ocr_pages):
             rotation = extracted[number - 1][1]
             pages[number - 1] = replace(
-                pages[number - 1], image=_render(pdf, number - 1, rotation, ocr_dpi)
+                pages[number - 1], image=_render(pdf, number - 1, rotation, ocr_side_px)
             )
         return pages
     except pdfium.PdfiumError as error:
@@ -177,14 +202,15 @@ def _extract_page(pdf: pdfium.PdfDocument, index: int) -> tuple[PdfPage, int]:
         poor_layer = _reads_badly(text) and (drawing or _drawing(page)).scanned_with_invisible_text
     finally:
         page.close()
-    return PdfPage(text=text, damaged=_is_damaged(text), poor_ocr_layer=poor_layer), rotation
+    damaged = _unmapped_ratio(text) >= DAMAGED_TEXT_RATIO
+    return PdfPage(text=text, damaged=damaged, poor_ocr_layer=poor_layer), rotation
 
 
-def _render(pdf: pdfium.PdfDocument, index: int, rotation: int, dpi: int) -> bytes:
+def _render(pdf: pdfium.PdfDocument, index: int, rotation: int, side_px: int) -> bytes:
     page = pdf[index]
     try:
         page.set_rotation(rotation)  # rendered as displayed, as a reader sees it
-        return render_page_png(page, dpi)
+        return render_page_png(page, side_px)
     finally:
         page.close()
 
@@ -252,10 +278,20 @@ def _drawing(page: pdfium.PdfPage) -> _Drawing:
     )
 
 
+def _is_scan_noise(text: str) -> bool:
+    """Characters without a single word in them, as a bad OCR layer reads a dirty scan."""
+    visible = [char for char in text if not char.isspace()]
+    if len(visible) < _NOISE_MIN_CHARS:
+        return False
+    digits = sum(char.isdigit() for char in visible)
+    return digits / len(visible) < _NOISE_MAX_DIGITS and _WORD_RUN.search(text) is None
+
+
 def _reads_badly(text: str) -> bool:
-    """Too few plausible words, or too many letter-digit tokens: an OCR layer gone wrong."""
+    """Too few plausible words, too many letter-digit tokens, or scan noise: an OCR layer gone
+    wrong."""
     words = _LETTERS.findall(text)
-    if not words:
+    if not words or _is_scan_noise(text):
         return True
     plausible = sum(
         1
@@ -289,12 +325,14 @@ def select_ocr_pages(pages: Sequence[PdfPage], max_pages: int) -> list[int]:
     return sorted(missing + unreliable[: max_pages - len(missing)])
 
 
-def _is_damaged(text: str) -> bool:
-    visible = [char for char in text if not char.isspace()]
-    if not visible:
-        return False
-    unmapped = sum(1 for c in visible if c == "�" or unicodedata.category(c) == "Cc")
-    return unmapped / len(visible) >= DAMAGED_TEXT_RATIO
+def _unmapped_ratio(text: str) -> float:
+    """The share of visible glyphs without a Unicode value; a "(cid:N)" counts as one glyph."""
+    cids = len(_CID.findall(text))
+    visible = [char for char in _CID.sub("", text) if not char.isspace()]
+    if not visible and not cids:
+        return 0.0
+    unmapped = sum(1 for c in visible if c == "\ufffd" or unicodedata.category(c) == "Cc")
+    return (unmapped + cids) / (len(visible) + cids)
 
 
 def format_page_numbers(numbers: Sequence[int]) -> str:

@@ -35,7 +35,7 @@ from quiztonic.generation.runtime import (
     ResultCollector,
     SlotResult,
 )
-from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
 from quiztonic.ingestion.sources import (
     PdfSource,
     Source,
@@ -123,9 +123,15 @@ async def _ocr(
     budget_s: float,
     max_concurrency: int,
     tracker: CostTracker,
+    expect_text: frozenset[int],
 ) -> OcrRun:
     run = await transcribe_pages(
-        model, images, budget_s=budget_s, max_concurrency=max_concurrency, callbacks=[tracker]
+        model,
+        images,
+        budget_s=budget_s,
+        max_concurrency=max_concurrency,
+        callbacks=[tracker],
+        expect_text=expect_text,
     )
     usage = tracker.breakdown().by_task.get("ocr")
     logger.info(
@@ -170,7 +176,7 @@ async def _ingest(
     if not (isinstance(source, PdfSource) and settings.ocr.enabled and ocr_model is not None):
         return await anyio.to_thread.run_sync(ingest, source, limits)
     pages = await anyio.to_thread.run_sync(
-        partial(extract_pdf_pages, source.data, limits, ocr_dpi=settings.ocr.dpi)
+        partial(extract_pdf_pages, source.data, limits, ocr_side_px=settings.ocr.side_px)
     )
     images = {n: page.image for n, page in enumerate(pages, start=1) if page.image is not None}
     transcripts = None
@@ -181,6 +187,7 @@ async def _ingest(
             budget_s=_ocr_budget(settings, deadline or Deadline(settings.generation.deadline_s)),
             max_concurrency=settings.ocr.max_concurrency,
             tracker=tracker or CostTracker(),
+            expect_text=expected_text_pages(pages),
         )
         transcripts = run.transcripts
     return await anyio.to_thread.run_sync(

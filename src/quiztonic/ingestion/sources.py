@@ -93,6 +93,24 @@ def _no_text_layer(
     return PdfNoTextLayer(" ".join(parts))
 
 
+# A request fails rather than make a quiz from the rest when OCR lost (failed, with no text
+# layer to keep) more than this share of the pages that hold text (choix par défaut, to
+# measure; docs/research/INGESTION_OSS.md, R1).
+MAX_LOST_PAGE_SHARE = 0.5
+
+
+def _too_many_lost(pages: list[PdfPage], kept: list[int], lost: list[int]) -> PdfNoTextLayer:
+    with_text = len(kept) + len(lost)
+    return PdfNoTextLayer(
+        f"OCR failed or ran out of time on {pages_phrase(lost)}, {len(lost)} of the "
+        f"{with_text} pages of the PDF that hold text: a quiz made from the rest "
+        f"({pages_phrase(kept)}) would miss most of the document. A new request may read them; "
+        "or send fewer "
+        "pages at a time, a PDF exported with its text layer, or the text itself as plain "
+        "text or Markdown to POST /v1/quizzes."
+    )
+
+
 def normalize_ocr_text(transcript: str) -> str:
     """A page transcript normalized like plain text: its line structure kept (C-32), then NFKC."""
     return normalize_text(mark_text_line_breaks(transcript)).strip()
@@ -146,6 +164,9 @@ def build_pdf_document(
     lost = any(n in transcripts.failed for n in skipped)  # OCR failed, no text layer to keep
     if not text or (len(text) < limits.min_chars and (not_read or lost)):
         raise _no_text_layer(pages, text, kept, limits, ocr, unread)
+    lost_pages = [n for n in skipped if n in transcripts.failed]
+    if len(lost_pages) > MAX_LOST_PAGE_SHARE * (len(kept) + len(lost_pages)):
+        raise _too_many_lost(pages, kept, lost_pages)
     _check_length(text, limits)
 
     sections = single_section(text)

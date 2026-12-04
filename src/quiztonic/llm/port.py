@@ -33,7 +33,8 @@ class StructuredModel(Protocol):
 class VisionModel(Protocol):
     """A ``StructuredModel`` that reads images, called outside the graph (OCR, F-35).
 
-    The OCR runs before the graph, so the request's ``CostTracker`` comes as a callback.
+    The OCR runs before the graph, so the request's ``CostTracker`` comes as a callback;
+    ``temperature`` overrides the task's own for one call (the OCR's single retry).
     """
 
     model_id: str
@@ -46,6 +47,7 @@ class VisionModel(Protocol):
         timeout_s: float,
         tags: Sequence[str],
         callbacks: Sequence[BaseCallbackHandler] = (),
+        temperature: float | None = None,
     ) -> T: ...
 
 

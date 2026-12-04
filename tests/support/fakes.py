@@ -165,7 +165,7 @@ def transcribe(texts: dict[int, str]) -> VisionScript:
 
     def script(page: int) -> PageTranscription:
         text = texts.get(page, "")
-        return PageTranscription(text=text, has_text=bool(text))
+        return PageTranscription(has_text=bool(text), rotation=0, text=text)
 
     return script
 
@@ -190,6 +190,7 @@ class ScriptedVisionModel:
         self._delay_s = delay_s
         self._cost_usd = cost_usd
         self.calls: list[int] = []
+        self.temperatures: list[float | None] = []
         self.messages: list[Sequence[BaseMessage]] = []
         self.tags: list[list[str]] = []
         self.running = 0
@@ -203,9 +204,11 @@ class ScriptedVisionModel:
         timeout_s: float,
         tags: Sequence[str],
         callbacks: Sequence[BaseCallbackHandler] = (),
+        temperature: float | None = None,
     ) -> T:
         page = page_tag(tags)
         self.calls.append(page)
+        self.temperatures.append(temperature)
         self.messages.append(messages)
         self.tags.append(list(tags))
         self.running += 1

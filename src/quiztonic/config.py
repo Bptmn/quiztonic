@@ -114,13 +114,15 @@ class OcrSettings(BaseModel):
     when it runs out is reported in ``ocr_failed_pages`` and the quiz is made from the rest.
     ``max_output_tokens`` bounds one page: the densest corpus page (8,200 characters) takes about
     2,500 tokens, while a model caught in a repetition loop (the dot leaders of a table of
-    contents) would otherwise write, and bill, up to its own maximum.
+    contents) would otherwise write, and bill, up to its own maximum. ``side_px`` is the longest
+    side of a rendered page in pixels, whatever its paper size (an A4 page at 150 dpi is 1,754
+    pixels high), so a large page costs no more image tokens than an A4 page.
     """
 
     enabled: bool = True
     budget_s: float = Field(default=25, gt=0)
     max_concurrency: int = Field(default=10, ge=1)
-    dpi: int = Field(default=150, ge=50, le=300)
+    side_px: int = Field(default=1754, ge=512, le=3000)
     max_output_tokens: int = Field(default=8000, ge=256)
 
 

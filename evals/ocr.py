@@ -56,7 +56,7 @@ from quiztonic.config import Settings
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.normalize import normalize_text
-from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
 from quiztonic.ingestion.sources import PdfSource, normalize_ocr_text
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import transcribe_pages
@@ -299,6 +299,7 @@ class _TimedVisionModel:
         self.model_id = model.model_id
         self.duration_s: dict[int, float] = {}
         self.cost_usd: dict[int, float | None] = {}
+        self.calls: dict[int, int] = {}
 
     async def ainvoke(
         self,
@@ -308,7 +309,9 @@ class _TimedVisionModel:
         timeout_s: float,
         tags: Sequence[str],
         callbacks: Sequence[BaseCallbackHandler] = (),
+        temperature: float | None = None,
     ) -> Any:
+        """One call; a page's second call (its retry) adds to its duration and cost."""
         page = next(int(tag.removeprefix("page:")) for tag in tags if tag.startswith("page:"))
         page_tracker = CostTracker()
         started = time.monotonic()
@@ -319,11 +322,16 @@ class _TimedVisionModel:
                 timeout_s=timeout_s,
                 tags=tags,
                 callbacks=[*callbacks, page_tracker],
+                temperature=temperature,
             )
         finally:
-            self.duration_s[page] = time.monotonic() - started
+            self.duration_s[page] = self.duration_s.get(page, 0.0) + time.monotonic() - started
+            self.calls[page] = self.calls.get(page, 0) + 1
             usage = page_tracker.breakdown().by_task.get("ocr")
-            self.cost_usd[page] = None if usage is None else usage.cost_usd
+            if usage is not None:
+                self.cost_usd[page] = (self.cost_usd.get(page) or 0.0) + usage.cost_usd
+            else:
+                self.cost_usd.setdefault(page, None)
 
 
 PageStatus = Literal["read", "empty", "failed", "text_layer", "skipped"]
@@ -341,9 +349,10 @@ class PageResult(BaseModel):
     cer: float | None  # None: no truth for this page
     distance: int | None
     truth_chars: int
-    duration_s: float | None  # OCR call, None when the page was not sent
+    duration_s: float | None  # OCR calls, None when the page was not sent
     cost_usd: float | None
     text: str  # the normalized text the document would hold for this page
+    calls: int | None = None  # 2 when the page got its second call (retry or upright image)
 
 
 class CaseResult(BaseModel):
@@ -364,7 +373,8 @@ class OcrReport(BaseModel):
     reasoning: str | None
     prompt: str | None = None  # version of llm/prompts/ocr.md
     max_output_tokens: int | None = None
-    dpi: int
+    dpi: int | None = None  # reports before the rendering by longest side
+    side_px: int | None = None  # longest side of a rendered page, in pixels
     budget_s: float
     max_concurrency: int
     sets: list[CaseSet]
@@ -380,7 +390,7 @@ async def _run_case(
 ) -> tuple[CaseResult, list[PageResult]]:
     started = time.monotonic()
     pages = await asyncio.to_thread(
-        extract_pdf_pages, case.pdf, settings.limits, ocr_dpi=settings.ocr.dpi
+        extract_pdf_pages, case.pdf, settings.limits, ocr_side_px=settings.ocr.side_px
     )
     render_s = time.monotonic() - started
     images = {n: p.image for n, p in enumerate(pages, start=1) if p.image is not None}
@@ -393,6 +403,7 @@ async def _run_case(
         budget_s=settings.ocr.budget_s,
         max_concurrency=settings.ocr.max_concurrency,
         callbacks=[tracker],
+        expect_text=expected_text_pages(pages),
     )
     ocr_s = time.monotonic() - started
     transcripts = run.transcripts
@@ -428,6 +439,7 @@ async def _run_case(
                 duration_s=timed.duration_s.get(number),
                 cost_usd=timed.cost_usd.get(number),
                 text=text,
+                calls=timed.calls.get(number),
             )
         )
     summary = CaseResult(
@@ -487,7 +499,7 @@ async def run_ocr_check(
         reasoning=settings.reasoning.ocr,
         prompt=prompt_version("ocr"),
         max_output_tokens=settings.ocr.max_output_tokens,
-        dpi=settings.ocr.dpi,
+        side_px=settings.ocr.side_px,
         budget_s=settings.ocr.budget_s,
         max_concurrency=settings.ocr.max_concurrency,
         sets=list(sets),
@@ -505,7 +517,8 @@ async def run_ocr_check(
 def report_stem(report: OcrReport) -> str:
     slug = report.model.replace("/", "-") + (f"@{report.reasoning}" if report.reasoning else "")
     prompt = f"_p{report.prompt[:6]}" if report.prompt else ""
-    return f"{report.day}_ocr_{slug}_{report.dpi}dpi{prompt}_{'-'.join(report.sets)}"
+    size = f"{report.side_px}px" if report.side_px else f"{report.dpi}dpi"
+    return f"{report.day}_ocr_{slug}_{size}{prompt}_{'-'.join(report.sets)}"
 
 
 def _pct(value: float | None) -> str:
@@ -535,6 +548,7 @@ class GroupStats(BaseModel):
     median_cer: float | None
     within_target: int  # scored pages with CER <= TARGET_CER
     failed: int
+    second_calls: int = 0  # pages called twice (rejected answer retried, or turned page)
     cost_per_ocr_page: float | None
     median_page_s: float | None
     p95_page_s: float | None
@@ -555,6 +569,7 @@ def group_stats(pages: Sequence[PageResult]) -> GroupStats:
         median_cer=statistics.median(p.cer or 0.0 for p in scored) if scored else None,
         within_target=sum(1 for p in scored if (p.cer or 0.0) <= TARGET_CER),
         failed=sum(1 for p in pages if p.status == "failed"),
+        second_calls=sum(1 for p in pages if (p.calls or 0) > 1),
         cost_per_ocr_page=statistics.fmean(costs) if costs else None,
         median_page_s=statistics.median(durations) if durations else None,
         p95_page_s=_p95(durations),
@@ -585,8 +600,12 @@ def report_to_markdown(report: OcrReport) -> str:
             if report.max_output_tokens
             else "sortie non plafonnée"
         )
-        + f", rendu à {report.dpi} dpi,"
-        f" {report.max_concurrency} pages en parallèle, budget OCR de {report.budget_s:g} s par"
+        + (
+            f", rendu à {report.side_px} pixels sur le plus grand côté,"
+            if report.side_px
+            else f", rendu à {report.dpi} dpi,"
+        )
+        + f" {report.max_concurrency} pages en parallèle, budget OCR de {report.budget_s:g} s par"
         f" document. Dépense : {report.spent_usd:.4f} $"
         f" sur un plafond de {report.budget_usd:g} $"
         + (" (arrêt au plafond)." if report.stopped_by_budget else "."),
@@ -611,6 +630,7 @@ def report_to_markdown(report: OcrReport) -> str:
                 _pct(stats.median_cer),
                 f"{stats.within_target}/{stats.scored}",
                 str(stats.failed),
+                str(stats.second_calls),
                 _usd(stats.cost_per_ocr_page),
                 _seconds(stats.median_page_s),
                 _seconds(stats.p95_page_s),
@@ -625,6 +645,7 @@ def report_to_markdown(report: OcrReport) -> str:
             "CER médian",
             f"Pages ≤ {TARGET_CER:.0%}",
             "Échecs",
+            "Seconds appels",
             "Coût par page OCR",
             "Durée médiane d'une page",
             "p95",
@@ -650,12 +671,16 @@ def report_to_markdown(report: OcrReport) -> str:
     )
     lines += ["## Par page", ""]
     lines += _table(
-        ["Document", "Page", "Statut", "CER", "Caractères", "Durée", "Coût", "Catégories"],
+        [
+            *("Document", "Page", "Statut", "Appels", "CER"),
+            *("Caractères", "Durée", "Coût", "Catégories"),
+        ],
         [
             [
                 p.case,
                 str(p.page),
                 p.status,
+                "" if p.calls is None else str(p.calls),
                 _pct(p.cer),
                 str(p.truth_chars),
                 _seconds(p.duration_s),

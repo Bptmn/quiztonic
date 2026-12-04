@@ -85,7 +85,7 @@ async def test_a_failed_page_is_reported_without_failing_the_request(settings: S
     def script(page: int) -> PageTranscription | Exception:
         if page == 4:
             return TimeoutError()
-        return PageTranscription(text=OCR_TEXTS[page] * 2, has_text=True)
+        return PageTranscription(has_text=True, rotation=0, text=OCR_TEXTS[page] * 2)
 
     service = build_service(settings, ocr=ScriptedVisionModel("vendor/vision", script))
     report = (await generate(service)).report

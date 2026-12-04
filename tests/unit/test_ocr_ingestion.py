@@ -10,7 +10,14 @@ from quiztonic.config import Limits
 from quiztonic.domain.document import OcrTranscripts
 from quiztonic.domain.errors import DocumentTooShort, PdfNoTextLayer, TooManyPages
 from quiztonic.ingestion.normalize import find_quote
-from quiztonic.ingestion.pdf import extract_pdf_pages, select_ocr_pages
+from quiztonic.ingestion.pdf import (
+    _is_scan_noise,
+    _reads_badly,
+    _unmapped_ratio,
+    expected_text_pages,
+    extract_pdf_pages,
+    select_ocr_pages,
+)
 from quiztonic.ingestion.sources import PdfSource, build_pdf_document, ingest
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
@@ -90,7 +97,7 @@ def test_unreliable_pages_only_take_the_places_left():
 
 
 def test_only_the_pages_sent_to_ocr_are_rendered():
-    pages = extract_pdf_pages(read("drawn.pdf"), Limits(), ocr_dpi=100)
+    pages = extract_pdf_pages(read("drawn.pdf"), Limits(), ocr_side_px=1200)
     assert pages[0].image is None
     assert all(p.image is not None and p.image.startswith(b"\x89PNG") for p in pages[1:])
     assert all(p.image is None for p in extract_pdf_pages(read("drawn.pdf"), Limits()))
@@ -98,7 +105,28 @@ def test_only_the_pages_sent_to_ocr_are_rendered():
 
 def test_the_ocr_cap_is_checked_before_any_rendering():
     with pytest.raises(TooManyPages):
-        extract_pdf_pages(read("drawn.pdf"), Limits(max_ocr_pages=2), ocr_dpi=150)
+        extract_pdf_pages(read("drawn.pdf"), Limits(max_ocr_pages=2), ocr_side_px=1754)
+
+
+def test_cid_markers_count_as_glyphs_without_unicode():
+    # Some producers write "(cid:N)" for a glyph without a Unicode value.
+    assert _unmapped_ratio("abcdef (cid:12)(cid:7)") == pytest.approx(2 / 8)
+    assert _unmapped_ratio("abc\ufffd") == pytest.approx(1 / 4)
+    assert _unmapped_ratio("") == 0.0
+
+
+def test_scan_noise_reads_badly():
+    noise = "Il|l !I. ;: ,. lI Il| .; I! l: II ll ,. ;; I| .I l; !! Il"
+    assert _is_scan_noise(noise) and _reads_badly(noise)
+    assert not _is_scan_noise("Le cours de géographie physique, chapitre premier.")
+    assert not _is_scan_noise("Il|l !I. ;:")  # too short to judge
+    assert not _is_scan_noise("12 3,4 | 56 7.8 | 90 1,2 | 34 5.6 | 78 9,0 | 12 3.4")  # a table
+
+
+def test_the_pages_where_the_audit_saw_text_are_known():
+    pages = extract_pdf_pages(read("drawn.pdf"), Limits(), ocr_side_px=1200)
+    # Page 2 draws its text as shapes; page 3 is a scan, page 4 a figure: no text expected.
+    assert expected_text_pages(pages) == {2}
 
 
 # --- joining the transcripts ----------------------------------------------------------------
@@ -219,3 +247,19 @@ def test_ingest_without_ocr_is_unchanged():
     assert doc.stats.skipped_pages == [2]
     assert doc.stats.ocr_pages == [] and doc.stats.ocr_failed_pages == []
     assert all(p.origin == "text_layer" for p in doc.passages)
+
+
+def test_more_than_half_of_the_pages_lost_to_ocr_fails_the_request():
+    # A quiz on page 1 alone would miss most of the document (docs/research/INGESTION_OSS.md).
+    with pytest.raises(PdfNoTextLayer) as error:
+        build("drawn.pdf", OcrTranscripts(failed=frozenset({2, 3, 4})), min_chars=10)
+    detail = error.value.detail
+    assert "OCR failed or ran out of time on pages 2-4, 3 of the 4 pages" in detail
+    assert "made from the rest (page 1)" in detail
+    assert "A new request may read them" in detail
+
+
+def test_half_of_the_pages_lost_still_makes_a_quiz():
+    texts = {2: OCR_TEXTS[2] * 3}
+    doc = build("drawn.pdf", OcrTranscripts(texts=texts, failed=frozenset({3, 4})), min_chars=10)
+    assert doc.stats.ocr_failed_pages == [3, 4] and doc.stats.ocr_pages == [2]

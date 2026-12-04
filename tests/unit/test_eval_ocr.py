@@ -113,7 +113,8 @@ async def test_ocr_check_scores_the_text_the_product_would_use(settings: Setting
     def script(page: int) -> PageTranscription | Exception:
         if page == 4:
             return TimeoutError()
-        return PageTranscription(text=TRUTH[page].replace("stroma", "strorna"), has_text=True)
+        text = TRUTH[page].replace("stroma", "strorna")
+        return PageTranscription(has_text=True, rotation=0, text=text)
 
     model = ScriptedVisionModel("vendor/vision", script)
     page_one = extract_pdf_pages(DRAWN, Limits())[0].text or ""
