@@ -1,0 +1,43 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max (arbitration)",
+ "note": "Two arbitrators, one per long document file (long-en-ball-great-astronomers alone; mini-en-vaccines and long-fr-maspero-egyptologie together); each read the whole document text.",
+ "labels": {
+  "esr-0017": {
+   "rationale": "L00049 : le virus de la grippe « mutates continuously, a process called antigenic drift », d'où la recommandation annuelle d'un nouveau vaccin : l'option 0 est vraie. L'option 1 reprend une phrase exacte de L00049 sur la rougeole, mais elle ne dit rien de la grippe et ne répond pas à la question ; un lecteur l'écarte sans hésiter, elle est donc fausse au sens du barème (hors sujet). Les options 2 (aucune perte d'efficacité au froid, L00053 parle au contraire d'assurer la « cold storage ») et 3 (la polio a reculé de plus de 99 %, L00053) sont fausses. Je suis B : A étiquette l'option 1 vraie tout en écrivant elle-même qu'elle ne répond pas à la question.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Option 1 : énoncé vrai du document mais hors sujet pour la question posée (distracteur vrai mais non pertinent).",
+   "order": "claude=B"
+  },
+  "esr-0019": {
+   "rationale": "L00021 : c'est M. Grébaut qui succéda à Maspero à la direction du Service des Antiquités en 1886 ; Urbain Bouriant le remplaça seulement comme directeur de l'École, ce que confirme L00025 (Service « sous M. Grébaut », Mission « dirigée par M. Bouriant »), et Georges Daressy prit le poste de Bouriant au Musée. Victor Loret ne dirigea le Service qu'à partir de juillet 1897, après de Morgan (L00031), et Mariette, mort le 18 janvier 1881, fut le prédécesseur de Maspero (L00017, L00005). Aucune option n'est correcte : je suis A ; B confond la direction de l'École avec celle du Service des Antiquités.",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "comment": "Aucune bonne réponse parmi les options : la citation nomme Grébaut, absent des options.",
+   "order": "claude=A"
+  },
+  "esr-0023": {
+   "rationale": "Option 0 : la première moitié est littérale (L00873-L00875), mais le texte ne dit jamais que la grandeur des étoiles empêche de les placer sur une sphère ; il déduit au contraire cette grandeur de la taille immense de la sphère (L00871-L00875), s'en sert contre la rotation quotidienne du ciel autour d'une terre fixe (L00877-L00886), puis fait tomber la sphère parce que les étoiles n'ont plus besoin d'être équidistantes (L00888-L00893), en précisant qu'une disposition à distances égales n'est pas impossible, seulement très improbable (L00859-L00864) : le « so … cannot » n'est pas établi, donc `undetermined`. Les options 1 et 2 sont contredites par « vast objects » (L00874-L00875) et par l'improbabilité des distances identiques puis la variété des distances (L00861-L00864, L00890-L00893), la 2 étant la conclusion de Ptolémée (L00480-L00482), et la 3 est hors sujet (aucune étoile ne tourne autour de la lune dans le texte). Je suis A : B accepte le lien de cause sur la seule foi de la première moitié, que la citation confirme, alors que la question porte justement sur ce « pourquoi ».",
+   "options": [
+    "undetermined",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "comment": "Clé défectueuse : elle invente un lien grandeur des étoiles → pas de sphère que le texte ne fait pas (il raisonne de la sphère vers la grandeur) ; aucune option n'est vraie.",
+   "order": "claude=A"
+  }
+ }
+}

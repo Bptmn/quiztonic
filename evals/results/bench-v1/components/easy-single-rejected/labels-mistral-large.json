@@ -1,0 +1,365 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "mistralai/mistral-large-2512",
+ "labels": {
+  "esr-0001": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que le Comité de salut public est créé en avril 1793 et qu'il concentre peu à peu le pouvoir exécutif. Le Tribunal révolutionnaire et le Directoire ne sont pas décrits comme concentrant le pouvoir exécutif. La loi du Maximum est une mesure économique, sans lien avec le pouvoir exécutif."
+  },
+  "esr-0002": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que le virus de la grippe mute continuellement par un processus appelé dérive antigénique, ce qui nécessite une mise à jour annuelle du vaccin. La citation fournie confirme directement l'option 0. Les autres options ne sont pas mentionnées ou sont hors sujet par rapport à la grippe saisonnière."
+  },
+  "esr-0003": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation fournie suffit à établir l'option 0 comme vraie et les autres comme fausses.",
+   "rationale": "Le document indique clairement que Albane Corvisart a obtenu du conseil d'Orvade le droit d'exploiter les lagunes pendant cent ans. Aucune mention n'est faite d'un droit de fonder une flotte, d'un monopole sur le commerce du sel ou de la propriété des fours à verre de Sélande."
+  },
+  "esr-0004": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que la Guilde des Pilotes a commencé à publier des tables de marée imprimées calculées un an à l'avance en 1840. Les autres années (1809, 1859, 1877) ne sont pas mentionnées dans ce contexte ou sont liées à d'autres événements (comme le retrait de l'horloge en 1859)."
+  },
+  "esr-0005": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La thèse de M. Grébaut en 1875 est explicitement mentionnée dans le document comme étant 'Hymne à Ammon Râ des papyrus égyptiens du Musée de Boulaq'. Les autres options ne correspondent pas à cette description. La citation fournie confirme directement l'option 0."
+  },
+  "esr-0006": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "comment": "Le passage décisif se trouve vers la fin du paragraphe commençant par 'Cependant, des raisons de santé ayant obligé M. Maspero à quitter l'Égypte...'. La citation fournie ne mentionne pas directement la succession, mais le document le fait.",
+   "rationale": "Le document indique clairement que M. Grébaut succéda à Gaston Maspero à la direction du Service des Antiquités en 1886. Urbain Bouriant devint directeur de l'École française, et Georges Daressy prit un poste au Musée. Auguste Mariette est mort avant 1886, et Victor Loret succéda plus tard à Jacques de Morgan, pas directement à Maspero en 1886."
+  },
+  "esr-0007": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Jules Baillet a exposé ses idées sur la morale égyptienne vers 1912 dans un ouvrage intitulé 'Morale'. Les autres options mentionnent des titres ou des dates incorrects."
+  },
+  "esr-0008": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La question porte sur la division initiale des trois ordres lors de la première séance des états-généraux. Le document indique explicitement que la vérification des pouvoirs en commun ou par ordre a divisé les ordres dès le premier jour. Les autres options ne sont pas mentionnées ou sont hors sujet dans ce contexte précis."
+  },
+  "esr-0009": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le clergé a accepté purement et simplement le projet de conciliation proposé par Necker. Les autres ordres ou institutions (noblesse, communes, parlement de Paris) ne sont pas mentionnés comme ayant accepté ce projet de cette manière."
+  },
+  "esr-0010": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que les députés des communes devaient entrer par une porte détournée, distincte de celle réservée à la noblesse et au clergé. Les autres options ne correspondent pas à cette description."
+  },
+  "esr-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation fournie confirme directement l'option 0.",
+   "rationale": "Le document indique clairement que Copernic a déduit que les étoiles et autres corps célestes doivent être de vastes objets. Aucune mention n'est faite des étoiles comme étant à la même distance de la Terre, fixes sur une sphère matérielle ou de petits points de lumière en mouvement."
+  },
+  "esr-0012": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'année 1616.",
+   "rationale": "Le document précise explicitement que Galilée résidait à Florence en 1616 avec le titre de Mathématicien et Philosophe du Grand-Duc. Aucune mention n'est faite des années 1609, 1625 ou 1633 pour ce déménagement."
+  },
+  "esr-0013": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit explicitement le gradient d'un champ scalaire comme indiquant la direction de plus grande croissance de f. Il précise également que le gradient est orthogonal aux lignes où f est constant et dirigé vers les valeurs élevées de f. Les autres options sont soit contradictoires, soit hors sujet par rapport à la définition donnée."
+  },
+  "esr-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le tiers état regroupe plus de neuf Français sur dix à la fin du dix-huitième siècle. Le clergé et la noblesse sont des ordres privilégiés, minoritaires. La bourgeoisie urbaine fait partie du tiers état mais n'est pas présentée comme un groupe social distinct regroupant neuf Français sur dix."
+  },
+  "esr-0015": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que l'Assemblée constituante adopte la Déclaration des droits de l'homme et du citoyen le 26 août 1789. La Constitution civile du clergé et le Code civil des Français sont adoptés plus tard, et l'Acte de navigation de Cromwell n'a aucun lien avec la Révolution française."
+  },
+  "esr-0016": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que la force de traction de la plaque (slab pull) est généralement considérée comme la plus forte des deux mécanismes gravitationnels. La poussée de la dorsale (ridge push) est mentionnée comme un mécanisme secondaire. La convection mantellique et la désintégration radioactive ne sont pas présentées comme des forces directes agissant sur les plaques dans ce contexte."
+  },
+  "esr-0017": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "L'option 1 est vraie mais ne répond pas à la question posée.",
+   "rationale": "Comme pour esr-0002, le document indique que le virus de la grippe mute par dérive antigénique, justifiant la mise à jour annuelle du vaccin (option 0). L'option 1 est vraie selon le document, mais elle n'explique pas pourquoi le vaccin contre la grippe doit être mis à jour chaque année. Les options 2 et 3 sont fausses ou hors sujet."
+  },
+  "esr-0018": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le Recueil de Travaux a ajouté à son titre en 1881 la mention 'pour servir de Bulletin à la Mission archéologique du Caire'. Les autres options ne correspondent pas à cette formulation exacte."
+  },
+  "esr-0019": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que M. Grébaut succéda à Gaston Maspero à la direction du Service des Antiquités en 1886. Urbain Bouriant devint directeur de l'École française, et Victor Loret succéda plus tard à Jacques de Morgan. Auguste Mariette est mort avant 1886. La citation fournie confirme directement l'option 0."
+  },
+  "esr-0020": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Passage décisif : 'Bailly la retint, non par ambition, mais par devoir; et on vit un simple citoyen, connu seulement par ses vertus et ses talens, présider tous les grands du royaume et de l'église.'",
+   "rationale": "Le document décrit que Bailly, lors de la réunion de la minorité de la noblesse et du clergé le 27 juin, présidait l'assemblée et a déclaré « La famille est complète ». Aucune mention n'est faite des autres titres proposés (trésorier de la noblesse, chef de la garde royale, ministre des finances)."
+  },
+  "esr-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Les deux citations confirment que Ptolémée est l'astronome en question.",
+   "rationale": "Le document indique que Ptolémée a effectué ses observations entre 127 et 151 après J.-C. et que ses théories ont dominé l'astronomie pendant environ quatorze siècles. Hipparque, Copernic et Galilée ne correspondent pas à cette période ou à cette influence."
+  },
+  "esr-0022": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 0.",
+   "rationale": "Ptolémée a démontré, en comparant les heures d'une éclipse lunaire enregistrées à différents endroits, que le coucher du soleil n'était pas le même partout sur Terre. Aucune mention n'est faite de la lune recevant sa lumière de la Terre, des éclipses commençant à des instants différents dans la même ville, ou de la Terre soutenue par un océan."
+  },
+  "esr-0023": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 0.",
+   "rationale": "Copernic a déduit que les étoiles devaient être de vastes objets, ce qui remettait en cause l'idée d'une sphère céleste unique. Le document ne mentionne pas que les étoiles sont de petits points, à des distances identiques, ou qu'elles tournent autour de la lune."
+  },
+  "esr-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 0.",
+   "rationale": "Le document précise que le premier instrument utilisé par Tycho pour mesurer la distance angulaire entre deux étoiles était une simple paire de compas. Aucune mention d'un bâton de Jacob avec des lentilles, d'un globe marqué ou des tables astronomiques de Ptolémée."
+  },
+  "esr-0025": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement Colbert comme le principal artisan de la politique mercantiliste en France. Boisguillebert et Vauban sont mentionnés comme critiques du mercantilisme, tandis que Juan de Mariana est associé à l'école de Salamanque, sans lien avec la France."
+  },
+  "esr-0026": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "comment": "Le document ne mentionne aucun des autres économistes (Jevons, Proudhon, Fourier, Galatin) comme partisans de l'approche ricardienne, et la citation ne suffit pas à établir leur position.",
+   "rationale": "Le document indique clairement que Marx est présenté comme le dernier partisan de l'approche ricardienne dans l'analyse économique qui lui est consacrée. Aucun des autres économistes proposés (Jevons, Proudhon, Fourier, Galatin) n'est associé à cette idée dans le passage cité ou ailleurs dans le document."
+  },
+  "esr-0027": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Le passage cité liste explicitement 'Title' parmi les 15 éléments, et 'Identifier' et 'Subject' sont des exemples courants de métadonnées descriptives, souvent inclus dans des extensions du Dublin Core.",
+   "rationale": "Le document cite explicitement les 15 éléments du Dublin Core Metadata Element Set original, incluant 'Title', 'Date', 'Type', 'Format', 'Creator', 'Coverage' et 'Rights'. Les options 'Title', 'Identifier' et 'Subject' sont mentionnées comme des exemples généraux de métadonnées descriptives, mais seul 'Title' est explicitement listé parmi les 15 éléments. 'Language' n'est pas mentionné dans cette liste."
+  },
+  "esr-0028": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document donne l'exemple des appareils photo numériques qui enregistrent automatiquement des métadonnées de provenance au moment de la prise de vue, comme la localisation, l'heure et la date. Les autres options (permissions d'accès, vocabulaires institutionnels, identifiants de financement) ne sont pas générées automatiquement à ce moment-là."
+  },
+  "esr-0029": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation fournie définit explicitement le terme 'prénotions' selon Émile Durkheim comme les représentations préalables fondées sur les habitudes de pensée et les catégories du sens commun. Les autres options ne sont pas mentionnées dans ce contexte ou sont associées à d'autres concepts dans le document."
+  },
+  "esr-0030": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation fournie confirme directement l'option 0 comme mesure recommandée.",
+   "rationale": "La recommandation citée dans la question indique clairement que le fichier security.txt (RFC 9116) doit être mis à disposition sur le site Internet de l'entreprise pour rendre accessibles les informations et contacts relatifs à la sécurité. Les autres options, bien que pertinentes en cybersécurité, ne sont pas mentionnées dans ce contexte précis."
+  },
+  "esr-0031": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise explicitement de ne pas utiliser l'outil Transcripts pour les réunions portant sur des données classifiées ou à diffusion restreinte. Les autres options ne sont pas mentionnées comme déconseillées ou interdites dans le document."
+  },
+  "esr-0032": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement qu'il faut s'assurer que les commandes, chemins et paramètres sont strictement identiques à ceux utilisés en production. Les autres options ne sont pas mentionnées ou sont contradictoires avec le texte."
+  }
+ },
+ "model": "mistralai/mistral-large-2512",
+ "reasoning": null,
+ "prompt_version": "e5f45a30ce1b",
+ "documents": 14,
+ "failed": {},
+ "spent_usd": 0.0815135,
+ "stopped_by_budget": false
+}
