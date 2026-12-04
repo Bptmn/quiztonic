@@ -119,6 +119,12 @@ Le juge ne compte plus comme une erreur une mauvaise réponse seulement « impos
 - **On compare document par document**, pas des moyennes globales : chaque document sert de témoin à lui-même, ce qui élimine une grande partie du hasard.
 - **On ne conclut jamais sur quelques points d'un seul passage.** Si l'écart est petit, on répète la mesure (3 fois au plus de chaque côté, décidé à l'avance).
 
+## 6 bis. Comparer avec un modèle seul
+
+Que gagne-t-on à passer par QuizTonic plutôt que de donner le document entier à un modèle et de lui demander un quiz ? La commande `bench baseline` le mesure : un seul appel par document, le même texte que celui que lit QuizTonic, le même nombre de questions, les mêmes difficultés et les mêmes règles de rédaction, résumées. Personne ne vérifie ni ne corrige la réponse : c'est ce que recevrait un utilisateur.
+
+Les questions obtenues passent ensuite par les contrôles automatiques de QuizTonic (la citation existe-t-elle mot pour mot dans le document ? la bonne réponse est-elle justifiée ? l'énoncé demande-t-il « laquelle n'est pas » ?), puis, sur un échantillon, par le juge. Ces résultats sont rangés à part (`evals/results/bench-v1/baselines/`) : ce n'est pas QuizTonic, on ne les compare pas avec l'outil de comparaison habituel.
+
 ## 7. Faire évoluer le benchmark
 
 - **Une version figée ne change jamais.** Chaque fichier est identifié par son empreinte : modifier un seul caractère fait échouer les tests automatiques.
@@ -145,6 +151,10 @@ Le juge ne compte plus comme une erreur une mauvaise réponse seulement « impos
 | `quiztonic bench agreement` | Accord entre annotateurs, qualité du vérifieur | 0 $ |
 | `quiztonic bench judge-calibrate` | Note le juge contre la référence et des erreurs plantées | ≈ 0,85 $ par jeu |
 | `quiztonic bench judge-report` | Réécrit le rapport lisible d'un calibrage du juge | 0 $ |
+| `quiztonic bench baseline --dry-run` | Estime ce que coûterait la comparaison avec un modèle seul | 0 $ |
+| `quiztonic bench baseline` | Ce qu'un modèle seul produit en lisant chaque document en entier, sans vérification (§6 bis) | ≈ 0,05 $ à 0,5 $ par modèle |
+| `quiztonic bench baseline-judge` | Le juge sur un échantillon de questions d'une mesure | ≈ 0,024 $ par question |
+| `quiztonic bench baseline-compare` | Tableau côte à côte de QuizTonic et des modèles seuls | 0 $ |
 
 ## 9. Résultats de référence (version 1)
 
