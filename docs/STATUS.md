@@ -5,9 +5,9 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.25 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.34 (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.25 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.next (comment).
 - **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
-- **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Le seuil du vérifieur reste à trancher. Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
+- **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Sur nos propres questions, le vérifieur garde 99 % des bonnes questions quand on lit son verdict sur la bonne réponse, 92 % en comptant tous ses motifs. Un premier levier sur les mauvaises réponses n'a rien apporté : il reste éteint (0,35 € pour ces deux mesures). Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
 - **Le travail en cours n'est pas écrit ici**, il serait périmé en une heure. Il est dans les pull requests ouvertes (`gh pr list`), les branches `claude/*` et le tableau de suivi de la session de coordination.
 
@@ -16,7 +16,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.25 | Images de texte en upload (F-36) |
-| [DESIGN.md](../DESIGN.md) | 0.34 | Images de texte lues par OCR, une image valant une page (0.34, C-41) |
+| [DESIGN.md](../DESIGN.md) | 0.next | Deux réglages pour les mauvaises réponses des questions faciles, éteints par défaut faute de gain (0.next, C-new) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -57,6 +57,8 @@ Réglages de coût (DESIGN §8.1, C-38) :
 - **cache des consignes** actif (`QUIZTONIC_GENERATION__PROMPT_CACHE=true`) : les longues consignes de rédaction, identiques pour toutes les questions d'un document, sont facturées dix fois moins cher par Anthropic à partir de la deuxième question ;
 - **génération groupée** en option, désactivée (`QUIZTONIC_GENERATION__BATCH_SIZE=1`, une question par appel). À 2, environ 6 % de moins encore, un gain qui reste dans le bruit des mesures ; à 4, trop lent.
 
+Réglages de qualité des questions faciles (DESIGN C-new), éteints : les mauvaises réponses prises dans le document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) et le contrôle de la longueur de la bonne réponse (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Essayés ensemble le 2026-12-04 : la devinabilité ne baisse pas et le pire temps passe à 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md), §4.6).
+
 Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages).
 
 ## Mesures de référence
@@ -75,9 +77,9 @@ Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/result
 
 - **Phase qualité, questions faciles** ([QUALITY_PHASE.md](research/QUALITY_PHASE.md)) :
   - adopter la définition de « facile » (reconnaître un fait qu'une phrase du document énonce), qui tranche Q-13 côté facile ;
-  - valider les seuils de sortie ; la mesure de départ les passe tous, sauf celui du vérifieur, encore à trancher (86 % sur Belebele, contre 90 % demandés) ;
-  - mesurer le vérifieur sur nos propres questions faciles refusées (32 questions, environ 0,02 €) avant d'y toucher ;
-  - lancer le premier chantier, les mauvaises réponses trop faciles à écarter (moins de 0,40 €).
+  - valider les seuils de sortie ; la mesure de départ les passe tous, sauf celui du vérifieur, qui dépend de sa lecture ;
+  - choisir la lecture du seuil du vérifieur : sur la bonne réponse seule, comme sur Belebele, il passe (99 % sur nos questions) ; en comptant tous ses motifs, il est à confirmer (92 %, fourchette de 87 à 96). Recommandation : la première ;
+  - la suite du chantier des mauvaises réponses : le premier levier est sans gain et reste éteint ; proposé ensuite, mesurer pour quelques centimes l'écho de sens entre l'énoncé et la bonne réponse, qui explique la devinabilité sur les faits inventés.
 - **Ce qu'est une question « difficile »** : près de la moitié des questions refusées sont des questions difficiles jugées trop simples, soit 11 à 13 % du coût. Rien n'est réglé avant de l'avoir défini ([COST_LEVERS.md](research/COST_LEVERS.md), point 2).
 - **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :

@@ -30,7 +30,7 @@ Comparaison appariée par document avec les deux runs de référence `2026-12-04
 | Défauts sur 8 documents (90 questions) | 1 (run 1) | 1 | identique |
 
 - **La devinabilité ne baisse pas.** Les mauvaises réponses viennent bien du document, mais sur les faits inventés la bonne réponse se devine par un écho de sens avec l'énoncé : une matière « blanche » appelle « cendre de lune », un objet « laiteux » appelle « verre de brume ». L'origine des mauvaises réponses n'y change rien.
-- **C'est plus lent et plus cher.** Le générateur écrit en moyenne 1 050 tokens par essai, contre 450. Le coût de génération passe de 0,09 à 0,17 $ par run, et 13 appels dépassent le délai, contre 1 par run. Le délai de 120 s par document est atteint, et 2 questions manquent.
+- **C'est plus lent et plus cher.** Le générateur écrit en moyenne 1 050 tokens par essai, contre 450. Le coût de génération passe de 0,09 à 0,17 $ par run, et 13 essais dépassent le délai, contre 1 par run. Le délai de 120 s par document est atteint, et 2 questions manquent.
 - **La justesse ne bouge pas.** Le seul défaut trouvé vient du levier lui-même : à « Que rejette une plante le jour ? », la mauvaise réponse « De l'eau » est prise de ce que le document attache à la respiration, mais il dit aussi que les feuilles laissent sortir de la vapeur d'eau.
 
 Les chiffres de devinabilité viennent du test de réponse [`2026-12-04_answer_openai-gpt-oss-120b_8adff551`](../2026-12-04_answer_openai-gpt-oss-120b_8adff551.md) (0,014 $, 7 appels en erreur sur 180). Les longueurs d'options, de `docs/research/scripts/quality_phase_stats.py` avec les trois runs en arguments.
