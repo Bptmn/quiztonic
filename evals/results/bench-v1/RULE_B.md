@@ -79,6 +79,7 @@ Intervalles de Wilson à 95 %. L'échantillon sur-représente les questions refu
 
 - **Le défaut qui passe en plus** (`v1-h-0039`, document `nist-en-sp1270`) : la référence juge la bonne réponse vraie, deux distracteurs faux et le troisième « indéterminable », en confiance basse. La référence compte un distracteur indéterminable comme un défaut, ce que la règle (b) accepte par construction quand le solveur ne le trouve pas défendable. Ce n'est pas une mauvaise clé.
 - **Critère N-3** (sensibilité ≥ 0,80, spécificité ≥ 0,90) : la spécificité passe de 0,54 à 0,83, encore sous le seuil ; la sensibilité, sur 12 défauts, a un intervalle de plus de 40 points et ne permet pas de conclure. Les défauts plantés la complètent : sur le rejeu planté de bench-v1 (`components/2026-12-03_key_rules_dc21c0d8.md`), la règle (b) arrête les mêmes défauts que la règle stricte.
+- **Bonnes questions encore refusées** : 36 sous la règle (b). Motifs : `key_exact` 35 (le vérifieur conteste la clé, ou ne trouve pas de quoi confirmer une bonne réponse, ou le solveur refuse : 4 cas), `distractors_plausible` 25, `difficulty_matches` 11 (plusieurs motifs par question). Le prochain gain de spécificité est sur le verdict de clé du vérifieur.
 - **Pas de taux de défauts pour le run candidat** : ses questions n'ont pas d'étiquettes de référence.
 
 ## 5. Reproduire
