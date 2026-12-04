@@ -1,8 +1,8 @@
 """RFC 9457 problem responses and the exception handlers that produce them."""
 
+import re
 from typing import Any, cast
 
-import structlog
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
@@ -10,13 +10,12 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, QuizTonicError
 
-logger = structlog.get_logger(__name__)
-
 _MAX_VALIDATION_ITEMS = 5
 # Problem codes for the other HTTP errors Starlette raises itself, such as the multipart parser's
 # limits (too many fields, a form part over 1 MiB). Any other status gets ``http_error``.
 _HTTP_ERROR_CODES = {400: InvalidRequest.code, 413: PayloadTooLarge.code}
 PROBLEM_MEDIA_TYPE = "application/problem+json"
+_LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
 
 def _request_id(request: Request) -> str:
@@ -30,6 +29,10 @@ def problem_response(
     request_id: str,
     headers: dict[str, str] | None = None,
 ) -> JSONResponse:
+    """The problem document. A detail may echo the client's own input (the focus sections of
+    ``focus_empty``): a lone surrogate from a JSON ``\\ud800`` escape, which UTF-8 cannot
+    encode, becomes U+FFFD, as in the document text (DESIGN section 4.3), instead of a 500."""
+    detail = _LONE_SURROGATE.sub("\ufffd", detail)
     return JSONResponse(
         status_code=status,
         content={
@@ -100,18 +103,26 @@ async def _http_exception(request: Request, exc: Exception) -> Response:
     )
 
 
+def internal_error(request_id: str) -> JSONResponse:
+    """The 500 problem: a generic message, never the exception's text."""
+    return problem_response(500, "internal_error", "An unexpected error occurred.", request_id)
+
+
 async def _unhandled(request: Request, exc: Exception) -> Response:
+    """Last resort, in Starlette's ServerErrorMiddleware.
+
+    ``RequestContextMiddleware`` logs and answers unexpected exceptions itself; one reaches this
+    point only when its response had already started, or from that middleware itself. Starlette
+    re-raises it after this handler and the server logs it then: logging it here too would write
+    it twice.
+    """
     request_id = _request_id(request)
-    trace_id = getattr(request.state, "trace_id", None)
-    # Runs in ServerErrorMiddleware, outside RequestContextMiddleware, whose contextvars are
-    # already cleared: bind both ids and set the headers here.
-    logger.exception("unhandled_exception", request_id=request_id, trace_id=trace_id)
     headers = {"X-Request-ID": request_id}
-    if trace_id:
+    if trace_id := getattr(request.state, "trace_id", None):
         headers["X-Trace-ID"] = str(trace_id)
-    return problem_response(
-        500, "internal_error", "An unexpected error occurred.", request_id, headers=headers
-    )
+    response = internal_error(request_id)
+    response.headers.update(headers)
+    return response
 
 
 def install_problem_handlers(app: FastAPI) -> None:
