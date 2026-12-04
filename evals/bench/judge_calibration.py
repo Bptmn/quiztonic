@@ -80,8 +80,8 @@ _PLANTED_CRITERIA: dict[PlantedKind, frozenset[Criterion]] = {
     "true_distractor": frozenset({"key_exact", "key_exact_lenient"}),
     "wrong_passage": frozenset({"faithfulness"}),
 }
-# Judge cost per call measured in the suite runs of 2026-12-01 and 2026-12-02 (default judge).
-DEFAULT_CALL_USD = 0.018
+# Judge cost per call measured by the calibration of 2026-12-04 (default judge, 88 calls).
+DEFAULT_CALL_USD = 0.024
 
 
 class CalibrationItem(BaseModel):

@@ -10,3 +10,5 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_dev_6d19ee12_nojudge` | 1.2.0 | dev | `6d19ee12` | `679515f4`* | 100.0% | 20.8% | 92.7% | - | 0.0023 | 90 |  |
 
 \* modifications non commitées au moment du run.
+
+« Clé exacte (juge) » : taux de questions livrées dont le juge confirme la clé, selon la définition du PRD §10.1 depuis le 2026-12-04 (avant, règle stricte : non comparable). Le juge est calibré pour la clé exacte et la fidélité des citations seulement : `evals/results/bench-v1/JUDGE_CALIBRATION.md`.

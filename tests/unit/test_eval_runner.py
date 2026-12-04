@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 import evals.langsmith_experiment as ls_module
-from evals.report import SuiteReport, build_report
+from evals.report import CALIBRATED_JUDGE, SuiteReport, build_report, judge_is_calibrated
 from evals.runner import DATASETS_DIR, load_manifest, run_suite
 from quiztonic.config import Settings
 from quiztonic.llm.catalog import CatalogCheck
@@ -62,7 +62,8 @@ async def test_run_suite_writes_json_and_markdown(
     raw = (out / f"{stem}.json").read_text(encoding="utf-8")
     data = json.loads(raw)
     assert raw == json.dumps(data, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
-    assert data["judge_calibrated"] is False
+    # The default judge, reasoning and judge.md are the calibrated configuration.
+    assert data["judge_calibrated"] is True
     assert set(data["averages"]) >= {"citations_valid", "delivery_rate", "coverage"}
     assert data["averages"]["delivery_rate"] == 1.0
     assert data["models"]["generation"] == settings.models.generation
@@ -86,7 +87,8 @@ async def test_run_suite_writes_json_and_markdown(
     assert data["judge_cost_usd"] > 0 and data["total_cost_usd"] > data["generation_cost_usd"]
 
     markdown = (out / f"{stem}.md").read_text(encoding="utf-8")
-    assert "juge non calibré" in markdown.lower()
+    assert "juge calibré pour la clé exacte et la fidélité" in markdown.lower()
+    assert "## Juge (calibré : clé exacte, fidélité)" in markdown
     assert "Rejets par raison" in markdown
     assert (
         "- Raisonnement : generation = défaut du modèle, verification = défaut du modèle, "
@@ -144,6 +146,27 @@ async def test_judge_error_is_counted_not_fatal(
     document = report.documents[0]
     assert document.delivered == 2 and document.judged == 0 and document.judge_errors == 2
     assert document.judge == {}
+
+
+def test_only_the_calibrated_judge_configuration_is_marked_calibrated() -> None:
+    model, reasoning, prompt = CALIBRATED_JUDGE
+    models = {"generation": "anthropic/x", "judge": model}
+    assert judge_is_calibrated(models, {"judge": reasoning}, {"judge": prompt})
+    assert judge_is_calibrated(models, {}, {"judge": prompt})
+    assert not judge_is_calibrated({"judge": "mistralai/other"}, {}, {"judge": prompt})
+    assert not judge_is_calibrated(models, {"judge": "low"}, {"judge": prompt})
+    assert not judge_is_calibrated(models, {}, {"judge": "000000000000"})
+
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={"judge": "mistralai/other"},
+        prompt_versions={"judge": prompt},
+        documents=[],
+    )
+    assert not report.judge_calibrated
+    assert report.judge_note.startswith("Juge non calibré")
 
 
 def test_load_manifest_resolves_options(datasets: Path) -> None:

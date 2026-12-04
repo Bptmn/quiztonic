@@ -135,7 +135,7 @@ def run_command(
     tier: TierOption,
     budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap for the whole command.")],
     dataset: DatasetOption = "bench-v1",
-    judge: Annotated[bool, typer.Option(help="Run the LLM judge (not calibrated yet).")] = False,
+    judge: Annotated[bool, typer.Option(help="Run the LLM judge (~0.024 $ a question).")] = False,
     repeat: Annotated[int, typer.Option(min=1, help="Independent runs (noise, pairing).")] = 1,
     reason: Annotated[
         str | None, typer.Option(help="Milestone that justifies reading the test split.")
