@@ -11,7 +11,7 @@ import asyncio
 import json
 import sys
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
@@ -302,24 +302,97 @@ def annotate_page_command(
     typer.echo(f"Annotation page written: {out}")
 
 
+def _rate(part: int, whole: int) -> str:
+    """``73% (8/11, IC 43%-90%)``: a rate with its Wilson interval (``_evals()`` already ran)."""
+    from evals.bench.stats import wilson
+
+    if whole == 0:
+        return "n/a (0/0)"
+    low, high = wilson(part, whole)
+    return f"{part / whole:.0%} ({part}/{whole}, IC {low:.0%}-{high:.0%})"
+
+
 @bench_app.command("agreement")
 def agreement_command(
-    items: Annotated[Path, typer.Option(help="JSONL items from annotate-items.")],
+    items: Annotated[
+        list[Path], typer.Option(help="JSONL items from annotate-items (repeatable).")
+    ],
     labels: Annotated[
         list[Path], typer.Option(help="One or two label files exported by the page.")
     ],
+    corrected_by: Annotated[
+        Path | None,
+        typer.Option(
+            help="Spot-check labels laid over the first label file (a person's labels win); "
+            "scores are given under both labellings."
+        ),
+    ] = None,
+    blind: Annotated[
+        list[Path],
+        typer.Option(help="Blind solver report JSON (repeatable): also score rule (b)."),
+    ] = [],  # noqa: B006
+    results_dir: Annotated[
+        Path, typer.Option(help="Directory of the runs the items were drawn from (rule b).")
+    ] = Path("evals/results/bench-v1/runs"),
 ) -> None:
-    """Verifier scores against the labels; agreement when two label files are given (free)."""
+    """Verifier scores against the labels; agreement when two label files are given (free).
+
+    Scores are the TPR (defects rejected) and TNR (sound items delivered) with Wilson
+    intervals, under the strict rule recorded in the run and, with ``--blind``, under rule (b).
+    """
     _evals()
     from evals.bench.annotate import (
+        Agreement,
         agreement,
+        candidate_keys,
+        changed_verdicts,
+        corrected_labels,
         defects_by_outcome,
         items_from_jsonl,
+        rule_b_flags,
         verifier_scores,
     )
+    from evals.bench.run import load_run
+    from evals.blind import BlindReport, blind_decisions
+    from evals.key_rules import MissingBlindVerdict
 
-    drawn = items_from_jsonl(items.read_text(encoding="utf-8"))
+    if len(labels) > 2:
+        raise typer.BadParameter("give one or two label files", param_hint="--labels")
+    drawn = [i for path in items for i in items_from_jsonl(path.read_text(encoding="utf-8"))]
     files = [json.loads(p.read_text(encoding="utf-8")) for p in labels]
+    flags: dict[str, dict[str, bool] | None] = {"strict": None}
+    if blind:
+        reports = [BlindReport.model_validate_json(p.read_text(encoding="utf-8")) for p in blind]
+        stems = sorted({i.run for i in drawn if not i.accepted})
+        missing = [s for s in stems if not (results_dir / f"{s}.json").is_file()]
+        if missing:
+            raise typer.BadParameter(
+                f"run {missing[0]} not in {results_dir}", param_hint="--results-dir"
+            )
+        runs = {stem: load_run(results_dir / f"{stem}.json") for stem in stems}
+        try:
+            flags["rule (b)"] = rule_b_flags(
+                drawn, candidate_keys(drawn, runs), blind_decisions(reports)
+            )
+        except MissingBlindVerdict as error:
+            raise typer.BadParameter(str(error), param_hint="--blind") from error
+
+    def report(name: str, chosen: dict[str, Any]) -> None:
+        for rule, flagged in flags.items():
+            s = verifier_scores(drawn, chosen, flagged)
+            typer.echo(
+                f"{name}, {rule}: {s.items} labelled items, {s.defects} defects; "
+                f"TPR {_rate(s.caught, s.defects)}, TNR {_rate(s.kept, s.items - s.defects)}"
+            )
+
+    def agree(a: Agreement, first: str, second: str) -> None:
+        typer.echo(
+            f"Agreement of {second} with {first}: option labels "
+            f"{_rate(a.option_matches, a.options)}, kappa {a.kappa:.2f}, AC1 {a.ac1:.2f}; "
+            "defect verdicts "
+            f"{_rate(a.defect_matches, a.items)}, kappa {a.defect_kappa:.2f}"
+        )
+
     scores = verifier_scores(drawn, files[0])
     typer.echo(
         f"Verifier on {scores.items} labelled items ({scores.defects} defects): TPR "
@@ -331,6 +404,21 @@ def agreement_command(
         "Defects by verifier outcome: "
         + ", ".join(f"{outcome} {d}/{n}" for outcome, (n, d) in breakdown.items())
     )
+    report(labels[0].name, files[0])
+    if corrected_by is not None:
+        spot = json.loads(corrected_by.read_text(encoding="utf-8"))
+        agree(agreement(drawn, files[0], spot), labels[0].name, corrected_by.name)
+        corrected = corrected_labels(drawn, files[0], spot)
+        changed = changed_verdicts(drawn, files[0], corrected)
+        verdict = {True: "defect", False: "sound"}
+        typer.echo(
+            f"Contested by {corrected_by.name} ({len(changed)}): "
+            + (
+                ", ".join(f"{c.item} {verdict[c.before]} -> {verdict[c.after]}" for c in changed)
+                or "none"
+            )
+        )
+        report(f"{labels[0].name} corrected by {corrected_by.name}", corrected)
     if len(files) == 2:
         a = agreement(drawn, files[0], files[1])
         typer.echo(

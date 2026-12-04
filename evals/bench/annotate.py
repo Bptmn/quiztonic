@@ -18,12 +18,15 @@ N-3). Steps:
    (annotation is blind, docs/research/BENCHMARK_STRATEGY.md §6). Labels stay in the browser
    and are exported as JSON.
 3. ``agreement`` compares two annotators; ``verifier_scores`` compares the labels with the
-   verifier's verdicts (TPR and TNR on defects, with Wilson intervals).
+   verifier's verdicts (TPR and TNR on defects, with Wilson intervals), under the strict rule
+   recorded in the run or under rule (b) (``rule_b_flags``, from recorded blind verdicts).
+4. ``corrected_labels`` lays a person's spot-check labels over the model reference, in memory:
+   the reference file is never rewritten, and ``changed_verdicts`` names the contested items.
 """
 
 import json
 import random
-from collections.abc import Collection, Iterable
+from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass, field
 from html import escape
 from pathlib import Path
@@ -33,7 +36,8 @@ import yaml
 
 from evals.bench import stats
 from evals.bench.run import BenchRun
-from evals.key_rules import verdict_from_detail
+from evals.key_rules import MissingBlindVerdict, candidate_key, verdict_from_detail
+from quiztonic.generation.schemas import CandidateQuestion
 
 OptionLabel = Literal["true", "false", "undetermined"]
 # Rejections by the LLM verifier; deterministic prechecks (citations, duplicates) are left out.
@@ -309,6 +313,8 @@ class Agreement:
     items: int
     defect_percent: float
     defect_kappa: float
+    option_matches: int
+    defect_matches: int
 
 
 def agreement(items: list[Item], first: dict[str, Any], second: dict[str, Any]) -> Agreement:
@@ -337,6 +343,8 @@ def agreement(items: list[Item], first: dict[str, Any], second: dict[str, Any]) 
         items=len(a_def),
         defect_percent=stats.percent_agreement(a_def, b_def),
         defect_kappa=stats.cohen_kappa(a_def, b_def),
+        option_matches=sum(x == y for x, y in zip(a_opts, b_opts, strict=True)),
+        defect_matches=sum(x == y for x, y in zip(a_def, b_def, strict=True)),
     )
 
 
@@ -438,29 +446,133 @@ class VerifierScores:
     tpr_interval: tuple[float, float]
     tnr: float
     tnr_interval: tuple[float, float]
+    caught: int  # defects the verifier rejected
+    kept: int  # sound items the verifier delivered
 
 
-def verifier_scores(items: list[Item], labels: dict[str, Any]) -> VerifierScores:
-    """How the verifier's verdicts match the human defect labels."""
+def verifier_scores(
+    items: list[Item], labels: dict[str, Any], flagged: Mapping[str, bool] | None = None
+) -> VerifierScores:
+    """How the verifier's verdicts match the defect verdicts of ``labels``.
+
+    ``flagged`` maps an item id to whether the verifier rejects it (``rule_b_flags``); without
+    it, the verdict recorded in the run (strict rule) is used.
+    """
     truth: list[bool] = []
-    flagged: list[bool] = []
+    rejected: list[bool] = []
     for item in items:
         label = labels["labels"].get(item.item)
         defect = human_defect(item, label) if label else None
         if defect is None:
             continue
         truth.append(defect)
-        flagged.append(not item.accepted)
-    tpr, tnr = stats.detection_rates(truth, flagged)
+        rejected.append(not item.accepted if flagged is None else flagged[item.item])
+    tpr, tnr = stats.detection_rates(truth, rejected)
     positives = sum(truth)
     negatives = len(truth) - positives
-    caught = sum(f for t, f in zip(truth, flagged, strict=True) if t)
-    passed = sum(not f for t, f in zip(truth, flagged, strict=True) if not t)
+    caught = sum(f for t, f in zip(truth, rejected, strict=True) if t)
+    kept = sum(not f for t, f in zip(truth, rejected, strict=True) if not t)
     return VerifierScores(
         items=len(truth),
         defects=positives,
         tpr=tpr,
         tpr_interval=stats.wilson(caught, positives),
         tnr=tnr,
-        tnr_interval=stats.wilson(passed, negatives),
+        tnr_interval=stats.wilson(kept, negatives),
+        caught=caught,
+        kept=kept,
     )
+
+
+def candidate_keys(items: list[Item], runs: Mapping[str, BenchRun]) -> dict[str, str]:
+    """Item id -> ``evals.key_rules.candidate_key`` of its recorded candidate, rejected items only.
+
+    ``runs`` maps a run stem (``Item.run``) to the run the item was drawn from; the candidate is
+    the attempt ``Item.slot`` names (``<slot id>#<attempt>``). The key is how blind solver
+    reports (``evals.blind``) refer to a candidate.
+    """
+    keys: dict[str, str] = {}
+    for item in items:
+        if item.accepted:
+            continue
+        slot_id, _, attempt = item.slot.rpartition("#")
+        run = runs.get(item.run)
+        if run is None:
+            raise KeyError(f"{item.item}: run {item.run!r} not loaded")
+        row = next(
+            (
+                row
+                for doc in run.report.documents
+                if doc.id == item.document
+                for slot in doc.slots
+                if slot.id == slot_id
+                for row in slot.history
+                if row.attempt == int(attempt) and row.candidate is not None
+            ),
+            None,
+        )
+        if row is None or row.candidate is None:
+            raise KeyError(f"{item.item}: attempt {item.slot} not found in {item.run}")
+        candidate = CandidateQuestion.model_validate(row.candidate)
+        keys[item.item] = candidate_key(item.document, candidate)
+    return keys
+
+
+def rule_b_flags(
+    items: list[Item], keys: Mapping[str, str], blind: Mapping[str, bool | None]
+) -> dict[str, bool]:
+    """Whether the verifier rejects each item under rule (b) (DESIGN C-26).
+
+    An item rejected only because an option stayed undetermined (``Item.rule_b_case``) takes the
+    recorded blind solver decision (``evals.blind.blind_decisions``): rejected unless the solver
+    accepted it, so a failed call rejects, as in the product. Every other item keeps the verdict
+    recorded in its run. Raises ``MissingBlindVerdict`` when no call was recorded for a case.
+    """
+    flags: dict[str, bool] = {}
+    for item in items:
+        if not item.rule_b_case():
+            flags[item.item] = not item.accepted
+            continue
+        key = keys.get(item.item)
+        if key is None or key not in blind:
+            raise MissingBlindVerdict(f"{item.item}: no blind solver verdict recorded")
+        flags[item.item] = blind[key] is not True
+    return flags
+
+
+def corrected_labels(
+    items: list[Item], base: dict[str, Any], correction: dict[str, Any]
+) -> dict[str, Any]:
+    """``base`` with each item ``correction`` labels completely in its place, in memory.
+
+    The labelling where a person's spot check wins over the model reference (bench-v1 1.3.0,
+    GUIDE §11); incomplete labels of ``correction`` are ignored and no file is rewritten.
+    """
+    labels = dict(base["labels"])
+    for item in items:
+        label = correction["labels"].get(item.item)
+        if _usable(item, label):
+            labels[item.item] = label
+    names = f"{base.get('annotator', '?')} + {correction.get('annotator', '?')}"
+    return {**base, "annotator": names, "labels": labels}
+
+
+@dataclass(frozen=True)
+class ChangedVerdict:
+    item: str
+    before: bool  # defect by the first labels
+    after: bool  # defect by the second labels
+
+
+def changed_verdicts(
+    items: list[Item], before: dict[str, Any], after: dict[str, Any]
+) -> list[ChangedVerdict]:
+    """Items both label files label completely whose defect verdicts differ."""
+    changed = []
+    for item in items:
+        a, b = before["labels"].get(item.item), after["labels"].get(item.item)
+        if _usable(item, a) and _usable(item, b):
+            da, db = human_defect(item, a), human_defect(item, b)
+            if da != db:
+                changed.append(ChangedVerdict(item=item.item, before=bool(da), after=bool(db)))
+    return changed

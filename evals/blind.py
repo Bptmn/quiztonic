@@ -315,6 +315,20 @@ def blind_verdicts(reports: Sequence[BlindReport]) -> dict[str, bool]:
     }
 
 
+def blind_decisions(reports: Sequence[BlindReport]) -> dict[str, bool | None]:
+    """Candidate key -> accepted, or ``None`` when every recorded call for it failed.
+
+    Unlike ``blind_verdicts``, failed calls are kept: in the product a failed blind call fails
+    the attempt. A judged outcome wins over a failure; among judged ones, a later report wins.
+    """
+    decisions: dict[str, bool | None] = {}
+    for report in reports:
+        for outcome in report.outcomes:
+            if outcome.accepted is not None or outcome.key not in decisions:
+                decisions[outcome.key] = outcome.accepted
+    return decisions
+
+
 def blind_to_markdown(report: BlindReport) -> str:
     judged = [o for o in report.outcomes if o.accepted is not None]
     by_origin: dict[str, list[BlindOutcome]] = {}

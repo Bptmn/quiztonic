@@ -10,9 +10,11 @@ from typer.testing import CliRunner
 from evals.blind import (
     BlindItem,
     BlindOption,
+    BlindOutcome,
     BlindReport,
     BlindSolution,
     blind_decision,
+    blind_decisions,
     blind_stem,
     blind_verdicts,
     build_blind_messages,
@@ -331,3 +333,29 @@ def test_all_planted_takes_planted_items_whatever_their_verdict() -> None:
     assert items_from_replay(replay, [planted]) == []
     [forced] = items_from_replay(replay, [planted], ["uncited_true_distractor"])
     assert forced.origin == "uncited_true_distractor" and forced.undetermined == []
+
+
+def test_blind_decisions_keep_failed_calls_and_let_judged_ones_win() -> None:
+    def report(*outcomes: tuple[str, bool | None]) -> BlindReport:
+        common = {
+            "origin": "run", "source": "r", "suite": "s", "document_id": "d", "type": "single",
+            "stem": "Q", "options": ["a", "b"], "correct_indices": [0], "undetermined": [1],
+            "defensible": None, "rationales": [],
+        }  # fmt: skip
+        return BlindReport(
+            date="2026-12-04", model="v/m", reasoning=None, seed=0, budget_usd=1.0,
+            spent_usd=0.0, stopped_by_budget=False, cost_per_call_usd=None,
+            input_tokens_per_call=None, output_tokens_per_call=None,
+            outcomes=[
+                BlindOutcome(key=key, accepted=accepted, error=None if accepted is not None
+                             else "timeout", **common)
+                for key, accepted in outcomes
+            ],
+        )  # fmt: skip
+
+    first = report(("judged", True), ("failed", None), ("later", True), ("flaky", None))
+    second = report(("judged", None), ("later", False), ("flaky", True))
+    assert blind_decisions([first, second]) == {
+        "judged": True, "failed": None, "later": False, "flaky": True,
+    }  # fmt: skip
+    assert "failed" not in blind_verdicts([first, second])

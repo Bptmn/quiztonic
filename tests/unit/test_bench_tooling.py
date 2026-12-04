@@ -4,6 +4,7 @@ Everything runs offline on a small benchmark built in a temporary folder and on 
 """
 
 import io
+import json
 import math
 import zipfile
 from datetime import date
@@ -15,16 +16,21 @@ from pydantic import ValidationError
 
 from evals.bench import stats
 from evals.bench.annotate import (
+    ChangedVerdict,
     Focus,
     Item,
     agreement,
     build_page,
+    candidate_keys,
+    changed_verdicts,
+    corrected_labels,
     defects_by_outcome,
     focus_items,
     human_defect,
     items_from_jsonl,
     items_to_jsonl,
     load_selection,
+    rule_b_flags,
     select_items,
     verifier_scores,
 )
@@ -43,9 +49,12 @@ from evals.bench.run import (
     run_stem,
 )
 from evals.bench.variants import docx_file, html_page, markdown_from_text, parse_markdown, pptx_file
+from evals.blind import BlindOutcome, BlindReport
+from evals.key_rules import MissingBlindVerdict, candidate_key
 from evals.report import AttemptRow, DocumentReport, SlotRecord, build_report
 from evals.runner import config_hash
 from quiztonic.config import Settings
+from quiztonic.generation.schemas import CandidateQuestion
 
 PLACEHOLDER = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 TEXT = "Un cours de test. " * 60
@@ -443,6 +452,10 @@ def test_agreement_and_verifier_scores() -> None:
     assert same.items == 2
     scores = verifier_scores(items, labels)
     assert (scores.defects, scores.tpr, scores.tnr) == (1, 1.0, 1.0)
+    assert (scores.caught, scores.kept) == (1, 1)
+    assert (same.option_matches, same.defect_matches) == (6, 2)
+    flipped = verifier_scores(items, labels, {"v1-0001": True, "v1-0002": False})
+    assert (flipped.caught, flipped.kept, flipped.tpr, flipped.tnr) == (0, 0, 0.0, 0.0)
 
 
 def _annotation_run() -> BenchRun:
@@ -788,3 +801,165 @@ def test_reference_labels_follow_the_fixed_confidence_rule() -> None:
 
 def _ref_item(item: str) -> Item:
     return _item(item=item, options=["A", "B", "C", "D"], key=[1])
+
+
+# --- human spot check and rule (b) on the reference (bench-v1 1.3.0) --------------------------
+
+SOUND = ["true", "false", "false"]
+LOOSE = ["true", "false", "undetermined"]
+
+
+def _candidate(stem: str) -> dict[str, Any]:
+    return {
+        "type": "single", "stem": stem, "options": ["1789", "1790", "1791"],
+        "correct_indices": [0], "explanation": "e", "citations": [],
+    }  # fmt: skip
+
+
+def _spot_run() -> BenchRun:
+    """Document ``a``: slot s0 rejected once for an undetermined option (rule b case), slot s1
+    rejected once on a disputed key, slot s2 rejected for an undetermined option twice."""
+    doc = _doc("a", delivery=1.0)
+    undetermined = {"code": "key_exact", "detail": "not determinable: options [2]"}
+    disputed = {"code": "key_exact", "detail": "verifier disagrees on options [0, 1]"}
+    rows = {
+        "a-s0": [(1, "Q0", undetermined)],
+        "a-s1": [(1, "Q1", disputed)],
+        "a-s2": [(1, "Q2", undetermined), (2, "Q3", undetermined)],
+    }
+    doc.slots = [
+        SlotRecord(
+            id=slot_id,
+            zone_id=k,
+            difficulty="easy",
+            type="single",
+            replacement_of=None,
+            status="accepted",
+            attempts=len(history) + 1,
+            history=[
+                AttemptRow(attempt=n, candidate=_candidate(stem), failures=[failure])
+                for n, stem, failure in history
+            ],
+        )
+        for k, (slot_id, history) in enumerate(rows.items())
+    ]
+    return _run([doc])
+
+
+def _spot_items() -> list[Item]:
+    common = {"document": "a", "run": "r1", "type": "single", "options": ["1789", "1790", "1791"]}
+    return [
+        _item(item="v1-h-0001", slot="a-s0#1", stem="Q0", accepted=False, codes=["key_exact"],
+              undetermined=[2], **common),
+        _item(item="v1-h-0002", slot="a-s1#1", stem="Q1", accepted=False, codes=["key_exact"],
+              disputed=[0, 1], **common),
+        _item(item="v1-h-0003", slot="a-s2#2", stem="Q3", accepted=False, codes=["key_exact"],
+              undetermined=[2], **common),
+        _item(item="v1-h-0004", slot="a-q0", stem="Q4", **common),
+    ]  # fmt: skip
+
+
+def _key(stem: str) -> str:
+    return candidate_key("a", CandidateQuestion.model_validate(_candidate(stem)))
+
+
+def test_candidate_keys_find_the_recorded_attempt() -> None:
+    keys = candidate_keys(_spot_items(), {"r1": _spot_run()})
+    assert keys == {"v1-h-0001": _key("Q0"), "v1-h-0002": _key("Q1"), "v1-h-0003": _key("Q3")}
+    with pytest.raises(KeyError, match="not loaded"):
+        candidate_keys(_spot_items(), {})
+    lost = Item(**{**_spot_items()[0].__dict__, "slot": "a-s0#9"})
+    with pytest.raises(KeyError, match="not found"):
+        candidate_keys([lost], {"r1": _spot_run()})
+
+
+def test_rule_b_flags_take_the_blind_decision_only_for_rule_b_cases() -> None:
+    items = _spot_items()
+    keys = candidate_keys(items, {"r1": _spot_run()})
+    flags = rule_b_flags(items, keys, {_key("Q0"): True, _key("Q3"): None})
+    # Accepted by the solver; disputed key stays rejected; failed call rejects; delivered stays.
+    assert flags == {"v1-h-0001": False, "v1-h-0002": True, "v1-h-0003": True, "v1-h-0004": False}
+    assert rule_b_flags(items, keys, {_key("Q0"): False, _key("Q3"): True})["v1-h-0001"] is True
+    with pytest.raises(MissingBlindVerdict, match="v1-h-0003"):
+        rule_b_flags(items, keys, {_key("Q0"): True})
+
+
+def test_corrected_labels_let_complete_spot_check_labels_win() -> None:
+    items = _spot_items()
+    reference = {
+        "annotator": "ref",
+        "labels": {i.item: {"options": LOOSE, "support": "yes"} for i in items},
+    }
+    spot = {
+        "annotator": "Baptiste",
+        "labels": {
+            "v1-h-0001": {"options": SOUND, "support": "yes"},
+            "v1-h-0002": {"options": LOOSE, "support": None},
+            "v1-h-0003": {"options": [None, None, None], "support": None},
+        },
+    }
+    corrected = corrected_labels(items, reference, spot)
+    assert corrected["labels"]["v1-h-0001"]["options"] == SOUND
+    assert corrected["labels"]["v1-h-0003"]["options"] == LOOSE  # incomplete: reference kept
+    assert corrected["annotator"] == "ref + Baptiste"
+    assert reference["labels"]["v1-h-0001"]["options"] == LOOSE  # the reference is untouched
+    assert changed_verdicts(items, reference, corrected) == [
+        ChangedVerdict(item="v1-h-0001", before=True, after=False)
+    ]
+    assert changed_verdicts(items, reference, spot) == changed_verdicts(items, reference, corrected)
+
+
+def test_agreement_cli_scores_both_labellings_under_both_rules(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from quiztonic.cli import app
+
+    runs = tmp_path / "runs"
+    runs.mkdir()
+    (runs / "r1.json").write_text(_spot_run().model_dump_json(), encoding="utf-8")
+    items = tmp_path / "items.jsonl"
+    items.write_text(items_to_jsonl(_spot_items()), encoding="utf-8")
+    loose = {i.item: {"options": LOOSE, "support": "yes"} for i in _spot_items()}
+    reference = tmp_path / "reference.json"
+    reference.write_text(json.dumps({"annotator": "ref", "labels": loose}), encoding="utf-8")
+    spot = tmp_path / "spot.json"
+    spot.write_text(
+        json.dumps({"annotator": "B", "labels": {"v1-h-0001": {"options": SOUND}}}),
+        encoding="utf-8",
+    )
+    outcome = {
+        "origin": "run", "source": "r1", "suite": "bench-v1:dev", "document_id": "a",
+        "type": "single", "stem": "Q", "options": ["1789", "1790", "1791"],
+        "correct_indices": [0], "undetermined": [2], "rationales": [],
+    }  # fmt: skip
+    blind = BlindReport(
+        date="2026-12-04", model="v/solver", reasoning=None, seed=0, budget_usd=1.0,
+        spent_usd=0.0, stopped_by_budget=False, cost_per_call_usd=None,
+        input_tokens_per_call=None, output_tokens_per_call=None,
+        outcomes=[
+            BlindOutcome(key=_key("Q0"), defensible=[0], accepted=True, error=None, **outcome),
+            BlindOutcome(key=_key("Q3"), defensible=None, accepted=None, error="x", **outcome),
+        ],
+    )  # fmt: skip
+    blind_path = tmp_path / "blind.json"
+    blind_path.write_text(blind.model_dump_json(), encoding="utf-8")
+    base = ["bench", "agreement", "--items", str(items), "--labels", str(reference)]
+    result = CliRunner().invoke(
+        app,
+        [*base, "--corrected-by", str(spot), "--blind", str(blind_path),
+         "--results-dir", str(runs)],
+    )  # fmt: skip
+    assert result.exit_code == 0, result.output
+    lines = result.output.splitlines()
+    assert "reference.json, strict: 4 labelled items, 4 defects; TPR 75% (3/4" in result.output
+    assert "reference.json, rule (b): 4 labelled items, 4 defects; TPR 50% (2/4" in result.output
+    assert "Contested by spot.json (1): v1-h-0001 defect -> sound" in lines
+    assert any(
+        line.startswith("reference.json corrected by spot.json, rule (b): 4 labelled items, "
+                        "3 defects; TPR 67% (2/3") and "TNR 100% (1/1" in line
+        for line in lines
+    )  # fmt: skip
+    assert "option labels 67% (2/3" in result.output
+    missing = CliRunner().invoke(app, [*base, "--blind", str(blind_path), "--results-dir", "nope"])
+    assert missing.exit_code == 2
+    assert CliRunner().invoke(app, [*base, "--labels", str(spot), "--labels", str(spot)]).exit_code
