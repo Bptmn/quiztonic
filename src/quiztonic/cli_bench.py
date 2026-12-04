@@ -200,6 +200,13 @@ def compare_command(
     except IncomparableRuns as exc:
         typer.echo(f"Refused: {exc}", err=True)
         raise typer.Exit(code=2) from None
+    if result.unpinned_ingestion:
+        typer.echo(
+            f"Warning: {result.unpinned_ingestion} run(s) predate the ingestion pin, so nothing "
+            "checks that both sides read the same text: make sure no ingestion change "
+            f"separates them (git log -- evals/results/{bench.name}/ingestion.json).",
+            err=True,
+        )
     markdown = to_markdown(result, [p.stem for p in baseline], [p.stem for p in candidate])
     if out is not None:
         out.write_text(markdown, encoding="utf-8")

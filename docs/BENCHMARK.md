@@ -115,7 +115,7 @@ Le juge ne compte plus comme une erreur une mauvaise réponse seulement « impos
 
 - **Une mesure varie toute seule.** Deux passages identiques ne donnent pas le même résultat, car les modèles ne répondent jamais deux fois pareil. Entre trois passages identiques, les questions livrées ont varié d'environ 3 points et les refus au premier essai de 6 points.
 - **Un intervalle de confiance** encadre la vraie valeur : « 98 % [95 ; 99] » veut dire que la vraie valeur est très probablement entre 95 et 99 %. Plus il y a de questions, plus l'intervalle est étroit.
-- **On ne compare que des mesures de même version** du benchmark et de même niveau. L'outil de comparaison refuse les autres.
+- **On ne compare que des mesures de même version** du benchmark et de même niveau, **qui ont lu le même texte**. Quand on change la façon de lire les documents (un PDF découpé autrement, par exemple), les mesures d'avant et d'après ne portent plus sur le même texte. Chaque mesure note donc une empreinte du texte qu'elle a lu, et l'outil de comparaison refuse deux mesures dont les empreintes diffèrent. Les mesures faites avant le 4 décembre 2026 n'ont pas cette empreinte : l'outil les compare quand même, mais avec un avertissement.
 - **On compare document par document**, pas des moyennes globales : chaque document sert de témoin à lui-même, ce qui élimine une grande partie du hasard.
 - **On ne conclut jamais sur quelques points d'un seul passage.** Si l'écart est petit, on répète la mesure (3 fois au plus de chaque côté, décidé à l'avance).
 

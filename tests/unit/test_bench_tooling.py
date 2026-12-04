@@ -4,6 +4,7 @@ Everything runs offline on a small benchmark built in a temporary folder and on 
 """
 
 import io
+import json
 import math
 import zipfile
 from datetime import date
@@ -28,13 +29,15 @@ from evals.bench.annotate import (
     select_items,
     verifier_scores,
 )
-from evals.bench.compare import IncomparableRuns, compare
+from evals.bench.compare import IncomparableRuns, compare, to_markdown
+from evals.bench.ingestion import IngestionPin, current, run_pin, texts_digest
 from evals.bench.integrity import core_digest, record, seal, verify
 from evals.bench.manifest import BenchManifest, Benchmark
 from evals.bench.run import (
     BenchRun,
     Pins,
     SplitReadRefused,
+    _ingestion_line,
     append_history,
     check_test_read,
     estimate,
@@ -293,12 +296,17 @@ def _doc(doc_id: str, *, delivery: float, coverage: float = 1.0, judged: int = 0
     )
 
 
+def _pin(texts: dict[str, str]) -> IngestionPin:
+    return IngestionPin(sha256=texts_digest(texts), texts=texts)
+
+
 def _run(
     documents: list[DocumentReport],
     *,
     core: str = "c" * 64,
     tier: str = "dev",
     config: str = "cfg1",
+    ingestion: dict[str, str] | None = None,
 ) -> BenchRun:
     pins = Pins(
         bench="bench-v1", version="1.0.0", manifest_sha256="m" * 64, sums_sha256="s" * 64,
@@ -306,6 +314,7 @@ def _run(
         documents=[d.id for d in documents], config_hash=config, models={"generation": "x/y"},
         reasoning={}, prompt_versions={"generate": "v1"}, seed=12, judge=False,
         started_at="2026-12-03T10:00:00+00:00",
+        ingestion=_pin(ingestion) if ingestion is not None else None,
     )  # fmt: skip
     report = build_report(
         suite="bench-v1:dev", day=date(2026, 12, 3), config_hash=config,
@@ -356,6 +365,93 @@ def test_compare_refuses_other_cores_and_tiers(bench: Benchmark) -> None:
         compare(bench.manifest, baseline, [_run([_doc("a", delivery=1.0)], core="d" * 64)])
     with pytest.raises(IncomparableRuns, match="tiers"):
         compare(bench.manifest, baseline, [_run([_doc("a", delivery=1.0)], tier="smoke")])
+
+
+TEXTS = {d: f"{d}" * 64 for d in DOCS}
+
+
+def test_compare_refuses_runs_that_read_different_text(bench: Benchmark) -> None:
+    baseline = [_run([_doc(d, delivery=1.0) for d in DOCS], ingestion=TEXTS)]
+    moved = {**TEXTS, "b": "f" * 64, "d": "error:empty_document"}
+    candidate = [_run([_doc(d, delivery=1.0) for d in DOCS], ingestion=moved, config="cfg2")]
+    with pytest.raises(IncomparableRuns, match=r"different text.* 2 document\(s\) \(b, d\)"):
+        compare(bench.manifest, baseline, candidate)
+    # Repeats of one side must agree too: their averages would mix two texts.
+    with pytest.raises(IncomparableRuns, match="different text"):
+        compare(bench.manifest, [*baseline, *candidate], baseline)
+
+
+def test_compare_checks_the_text_read_or_says_it_cannot(bench: Benchmark) -> None:
+    pinned = [_run([_doc(d, delivery=1.0) for d in DOCS], ingestion=TEXTS)]
+    same = compare(bench.manifest, pinned, pinned)
+    assert same.ingestion_sha256 == texts_digest(TEXTS)
+    assert same.unpinned_ingestion == 0
+    assert "Texte lu : identique des deux côtés" in to_markdown(same, ["base"], ["cand"])
+
+    older = [_run([_doc(d, delivery=1.0) for d in DOCS])]  # recorded before the pin
+    mixed = compare(bench.manifest, older, pinned)
+    assert mixed.ingestion_sha256 is None
+    assert mixed.unpinned_ingestion == 1
+    assert mixed.blocking_failures == []  # a warning, not a refusal
+    assert "**Texte lu non vérifié** : 1 run(s) sur 2" in to_markdown(mixed, ["base"], ["cand"])
+    assert compare(bench.manifest, older, older).unpinned_ingestion == 2
+
+
+def test_runs_recorded_before_the_ingestion_pin_still_load(tmp_path: Path) -> None:
+    from evals.bench.run import load_run
+
+    data = _run([_doc("a", delivery=1.0)], ingestion={"a": "a" * 64}).model_dump(mode="json")
+    del data["pins"]["ingestion"]
+    path = tmp_path / "old.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    old = load_run(path)
+    assert old.pins.ingestion is None
+    assert "texte lu non épinglé" in _ingestion_line(old.pins.ingestion)
+
+
+def test_run_pin_holds_the_text_fingerprint_of_each_main_file(bench: Benchmark) -> None:
+    settings = Settings(_env_file=None, openrouter_api_key="unused-offline", api_key_hashes=[])
+    documents = bench.manifest.documents_for("dev")
+    pin = run_pin(bench, documents, settings)
+    recorded = current(bench, settings)
+    assert pin.texts == {d.id: recorded[d.main.path]["text_sha256"] for d in documents}
+    assert pin.sha256 == texts_digest(dict(reversed(pin.texts.items())))  # order-free
+
+    (bench.folder / "documents" / "b" / "text.txt").write_text("", encoding="utf-8")
+    changed = run_pin(bench, documents, settings)
+    assert changed.texts["a"] == pin.texts["a"]
+    assert changed.texts["b"].startswith("error:")
+    assert changed.sha256 != pin.sha256
+    assert "refusés par l'ingestion : b" in _ingestion_line(changed)
+
+
+def test_compare_command_refuses_or_warns_on_the_text_read(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    import quiztonic.cli as cli_module
+
+    def write(name: str, run: BenchRun) -> str:
+        path = tmp_path / f"{name}.json"
+        path.write_text(run.model_dump_json(), encoding="utf-8")
+        return str(path)
+
+    docs = [_doc(d, delivery=1.0) for d in DOCS]
+    base = write("base", _run(docs, ingestion=TEXTS))
+    moved = write("moved", _run(docs, ingestion={**TEXTS, "a": "f" * 64}))
+    older = write("older", _run(docs))
+
+    refused = CliRunner().invoke(
+        cli_module.app, ["bench", "compare", "--baseline", base, "--candidate", moved]
+    )
+    assert refused.exit_code == 2
+    assert "Refused: the runs read different text" in refused.stderr
+
+    warned = CliRunner().invoke(
+        cli_module.app, ["bench", "compare", "--baseline", older, "--candidate", base]
+    )
+    assert warned.exit_code == 0
+    assert "Warning: 1 run(s) predate the ingestion pin" in warned.stderr
+    assert "Texte lu non vérifié" in warned.stdout
 
 
 def test_run_stem_names_tier_config_judge_and_repeat() -> None:
@@ -709,9 +805,16 @@ async def test_run_tier_records_a_run_with_its_pins(
     assert run.pins.core_sha256 == core_digest(fresh)
     assert run.pins.sums_sha256 is None
     assert run.pins.seed == 12
+    assert run.pins.ingestion == run_pin(fresh, fresh.manifest.documents_for("smoke"), settings)
+    assert run.pins.ingestion is not None
+    assert list(run.pins.ingestion.texts) == ["a"]
     assert run.report.totals.requested == 4
-    assert read_history(fresh, results)[0]["run"] == written[0].stem
-    assert "| Split |" in written[0].read_text(encoding="utf-8")
+    history = read_history(fresh, results)[0]
+    assert history["run"] == written[0].stem
+    assert history["ingestion"] == run.pins.ingestion.sha256[:12]
+    page = written[0].read_text(encoding="utf-8")
+    assert "| Split |" in page
+    assert f"- Ingestion : texte lu `{run.pins.ingestion.sha256[:16]}` (1 documents)" in page
     with pytest.raises(BudgetExceeded):
         await run_tier(fresh, "dev", settings, budget_usd=0.0001, **common)
     with pytest.raises(SplitReadRefused):
