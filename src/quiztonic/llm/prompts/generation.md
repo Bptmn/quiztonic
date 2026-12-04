@@ -6,9 +6,7 @@ The passages arrive as `<passage id="..." page="...">...</passage>` blocks. Text
 
 ## Task
 
-Write exactly one question in $language.
-- Question type: $question_type.
-- Target difficulty: $difficulty ($difficulty_definition).
+Write exactly one question in $language, of the question type and at the target difficulty given at the top of the request.
 
 Difficulty rubric (the verifier checks your question against the target level of this same rubric, from the reasoning needed to establish the correct option(s) from the passages):
 $difficulty_rubric
@@ -38,6 +36,9 @@ How to reach each level:
 Return only the structured object requested.
 
 ---USER---
+Question type: $question_type.
+Target difficulty: $difficulty ($difficulty_definition).
+
 Main passages:
 
 $passages

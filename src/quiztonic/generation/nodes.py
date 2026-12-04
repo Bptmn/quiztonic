@@ -10,6 +10,7 @@ credit limit) are ``async``: LangGraph runs sync callables in a thread pool, asy
 event loop. ``run_prechecks`` and ``give_up`` only read immutable data and stay sync.
 """
 
+import asyncio
 import operator
 import time
 from collections.abc import Awaitable, Callable
@@ -160,15 +161,35 @@ def _citations(state: SlotState) -> list[Citation]:
     return citations
 
 
+async def _batched_candidate(state: SlotState, ctx: GenerationContext) -> CandidateQuestion | None:
+    """The slot's first candidate from its group's batch call, or None (C-36).
+
+    Any failure of the batch call leaves the slot to a call of its own: the batch is an
+    optimisation, never a new way to fail. ``shield`` keeps one slot's node timeout from
+    cancelling the call its neighbours share.
+    """
+    task = ctx.first_candidates.get(state["slot"].id)
+    if task is None or state["attempt"] != 0:
+        return None
+    try:
+        candidates = await asyncio.shield(task)
+    except _MODEL_ERRORS as exc:
+        logger.warning("batch_generation_failed", slot=state["slot"].id, error=type(exc).__name__)
+        return None
+    return candidates.get(state["slot"].id)
+
+
 async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
     attempt = state["attempt"] + 1
     try:
-        candidate = await generate_candidate(
-            runtime.context,
-            state["slot"],
-            previous=state.get("candidate"),
-            failures=state.get("feedback", []),
-        )
+        candidate = await _batched_candidate(state, runtime.context)
+        if candidate is None:
+            candidate = await generate_candidate(
+                runtime.context,
+                state["slot"],
+                previous=state.get("candidate"),
+                failures=state.get("feedback", []),
+            )
     except _MODEL_ERRORS as exc:
         failed = _model_call_failed(
             state, runtime.context, exc, "generator_output_invalid", attempt=attempt

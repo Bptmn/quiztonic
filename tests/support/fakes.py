@@ -103,7 +103,7 @@ def prompt_passages(messages: Sequence[BaseMessage]) -> list[tuple[str, str]]:
 
 def requested_type(messages: Sequence[BaseMessage]) -> QuestionType:
     """Return the question type requested by a generation prompt."""
-    match = _QUESTION_TYPE.search(str(messages[0].content))
+    match = _QUESTION_TYPE.search(" ".join(str(message.content) for message in messages))
     assert match is not None, "not a generation prompt"
     return "multiple" if match.group(1) == "multiple" else "single"
 
