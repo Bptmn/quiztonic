@@ -3,6 +3,7 @@
 QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, texte ou Markdown).
 
 Chaque question cite le passage du document qui la justifie. Un second modèle, d'une autre famille, revérifie les réponses avant livraison.
+Quand ce vérifieur ne peut pas trancher sur une mauvaise réponse, un troisième modèle, qui ne connaît pas la bonne réponse, s'assure qu'aucune autre option n'est défendable ([DESIGN](DESIGN.md) §9.3).
 Le rapport de génération indique le coût réel, la couverture et les éventuels avertissements.
 
 - [PRD](PRD.md) : le produit (quoi et pourquoi)
@@ -148,7 +149,7 @@ Depuis le 2026-12-03, la référence de qualité est un **benchmark figé** : [`
 
 QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le contenu du document transite néanmoins par des tiers :
 
-- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, embeddings).
+- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings).
   QuizTonic envoie par défaut la politique `data_collection: deny` (les fournisseurs qui conservent ou entraînent sur les données sont exclus) ;
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
 - **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,

@@ -32,7 +32,7 @@ from pydantic import BaseModel, SecretStr, ValidationError
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
-from quiztonic.generation.schemas import CandidateQuestion, Verification
+from quiztonic.generation.schemas import BlindSolution, CandidateQuestion, Verification
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, ModelSet, T
@@ -46,6 +46,7 @@ _PROGRAMMING_ERRORS = (ImportError, NameError, NotImplementedError, AssertionErr
 GENERATION_TEMPERATURE = 0.7
 VERIFICATION_TEMPERATURE = 0.0
 JUDGE_TEMPERATURE = 0.0
+BLIND_TEMPERATURE = 0.0  # as measured in evals/results/UNDETERMINED.md
 
 
 def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> QuizTonicError | None:
@@ -178,6 +179,7 @@ def build_model_set(settings: Settings) -> ModelSet:
             settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
         ),
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
+        blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
     )
 
 
@@ -266,10 +268,19 @@ def _smoke_messages() -> dict[str, tuple[type[BaseModel], list[BaseMessage]]]:
         "difficulty": "easy",
         "difficulty_definition": definition,
     }
+    blind = render(
+        "blind",
+        question_type="single",
+        stem="Où se déroule la photosynthèse ?",
+        options="0) Dans les mitochondries\n1) Dans les chloroplastes\n2) Dans le noyau\n"
+        "3) Dans les ribosomes",
+        passages=_SMOKE_PASSAGE,
+    )
     return {
         "generation": (CandidateQuestion, generation),
         "verification": (Verification, render("verification", **verification)),
         "judge": (Verification, render("judge", **verification)),
+        "blind": (BlindSolution, blind),
     }
 
 
@@ -287,6 +298,7 @@ async def _smoke() -> None:
         ("generation", models.generation),
         ("verification", models.verification),
         ("judge", models.judge),
+        ("blind", models.blind),
     ):
         schema, messages = cases[task]
         print((await smoke_model(task, model, schema, messages)).line())

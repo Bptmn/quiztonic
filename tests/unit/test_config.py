@@ -41,6 +41,10 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.models.generation == "anthropic/claude-haiku-5.5"
     assert s.models.embeddings == "openai/text-embedding-3-small"
     assert s.models.judge == "google/gemini-4-hydrogen"
+    # Blind check of undetermined options: the model and effort of evals/results/UNDETERMINED.md.
+    assert s.models.blind == "deepseek/deepseek-v4-flash-0731"
+    assert s.reasoning.blind == "low"
+    assert s.generation.blind_timeout_s == 60
     assert s.limits.max_chars == 250_000
     assert s.generation.deadline_s == 120
     # The 10-question reference quiz runs its whole first wave at once (Task 12b).
@@ -70,6 +74,19 @@ def test_same_family_generator_and_verifier_rejected(monkeypatch: pytest.MonkeyP
         Settings(_env_file=None)
     monkeypatch.setenv("QUIZTONIC_ALLOW_SAME_FAMILY", "true")
     assert Settings(_env_file=None).allow_same_family is True
+
+
+@pytest.mark.parametrize("blind", ["anthropic/claude-sonnet-5.5", "openai/gpt-6-luna"])
+def test_blind_model_of_the_generator_or_verifier_family_is_rejected(
+    monkeypatch: pytest.MonkeyPatch, blind: str
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv("QUIZTONIC_MODELS__BLIND", blind)
+    with pytest.raises(ValidationError, match="blind-check model must not share a family"):
+        Settings(_env_file=None)
+    monkeypatch.setenv("QUIZTONIC_ALLOW_SAME_FAMILY", "true")
+    assert Settings(_env_file=None).models.blind == blind
 
 
 def test_validation_errors_do_not_echo_secret_input(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -171,12 +188,13 @@ def test_unknown_reasoning_effort_is_rejected(monkeypatch: pytest.MonkeyPatch) -
 def test_empty_reasoning_env_means_model_default(monkeypatch: pytest.MonkeyPatch, raw: str) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
     monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
-    for task in ("GENERATION", "VERIFICATION", "JUDGE"):
+    for task in ("GENERATION", "VERIFICATION", "JUDGE", "BLIND"):
         monkeypatch.setenv(f"QUIZTONIC_REASONING__{task}", raw)
     s = Settings(_env_file=None)
     assert s.reasoning.generation is None
     assert s.reasoning.verification is None
     assert s.reasoning.judge is None
+    assert s.reasoning.blind is None
 
 
 def test_environment_variable_beats_the_env_file(

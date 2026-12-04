@@ -69,8 +69,15 @@ async def test_embeddings_price_is_read_after_the_catalog_recovers(
     models = api_settings.models
     chat = {
         "data": [
-            {"id": m, "supported_parameters": ["structured_outputs"]}
-            for m in (models.generation, models.verification, models.judge)
+            *(
+                {"id": m, "supported_parameters": ["structured_outputs"]}
+                for m in (models.generation, models.verification, models.judge)
+            ),
+            {
+                "id": models.blind,
+                "supported_parameters": ["structured_outputs", "reasoning"],
+                "reasoning": {"supported_efforts": ["low"], "mandatory": False},
+            },
         ]
     }
     embeddings = {"data": [{"id": models.embeddings, "pricing": {"prompt": "0.00000002"}}]}

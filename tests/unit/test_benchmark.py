@@ -25,7 +25,7 @@ from evals.benchmark import (
 )
 from evals.report import DocumentReport, MetricSpread, SuiteReport, build_report, to_json
 from evals.runner import CatalogCheckFailed, config_hash, prompt_versions
-from quiztonic.config import Settings
+from quiztonic.config import Settings, model_family
 
 
 @pytest.fixture
@@ -87,7 +87,18 @@ def test_candidate_exclusion_family_rules(settings: Settings) -> None:
     assert candidate_exclusion(settings, "generation", Candidate(model="google/g")) is not None
     assert candidate_exclusion(settings, "verification", Candidate(model="anthropic/h")) is not None
     assert candidate_exclusion(settings, "verification", Candidate(model="google/h")) is not None
-    assert candidate_exclusion(settings, "generation", Candidate(model="deepseek/m")) is None
+    assert candidate_exclusion(settings, "generation", Candidate(model="mistralai/m")) is None
+
+
+def test_candidate_exclusion_refuses_the_blind_solver_family(settings: Settings) -> None:
+    blind = model_family(settings.models.blind)
+    for task in ("generation", "verification"):
+        reason = candidate_exclusion(settings, task, Candidate(model=f"{blind}/m"))  # type: ignore[arg-type]
+        assert reason is not None and "aveugle" in reason
+    moved = settings.model_copy(
+        update={"models": settings.models.model_copy(update={"blind": "mistralai/b"})}
+    )
+    assert candidate_exclusion(moved, "generation", Candidate(model=f"{blind}/m")) is None
 
 
 def test_candidate_exclusion_honours_allow_same_family() -> None:
@@ -101,6 +112,11 @@ def test_candidate_exclusion_honours_allow_same_family() -> None:
 
 
 def test_shipped_candidate_files_are_valid(settings: Settings) -> None:
+    # The shipped files predate the blind solver (2026-12-02) and test several families: a rerun
+    # moves the blind route to a family none of its candidates uses, as here.
+    settings = settings.model_copy(
+        update={"models": settings.models.model_copy(update={"blind": "vendor/blind"})}
+    )
     paths = sorted(Path("evals/benchmark").glob("*.toml"))
     assert paths
     for path in paths:

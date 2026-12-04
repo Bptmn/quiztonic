@@ -34,3 +34,4 @@ class ModelSet:
     generation: StructuredModel
     verification: StructuredModel
     judge: StructuredModel
+    blind: StructuredModel  # blind check of undetermined options (DESIGN section 9.3)

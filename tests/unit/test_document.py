@@ -2,7 +2,7 @@ import pytest
 
 from quiztonic.domain.document import Document, DocumentStats, Page, Passage, Section
 from quiztonic.domain.errors import FocusEmpty, QuizTonicError, UpstreamUnavailable
-from quiztonic.domain.report import CostBreakdown, GenerationReport, TaskUsage
+from quiztonic.domain.report import BlindCheckReport, CostBreakdown, GenerationReport, TaskUsage
 
 
 def _document() -> Document:
@@ -68,6 +68,7 @@ def test_generation_report_serializes_design_shape() -> None:
         replacements=0,
         first_pass_rejections=0,
         rejections={},
+        blind_check=BlindCheckReport(checked=0, rejected=0, failed=0),
         coverage=1.0,
         cost=CostBreakdown(
             total_usd=0.01,

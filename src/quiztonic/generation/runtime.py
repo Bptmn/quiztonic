@@ -92,6 +92,8 @@ class SlotResult(BaseModel):
     attempts: int
     failures: list[FailureCode]
     upstream_errors: int  # provider-side failures: upstream errors and model-call timeouts
+    blind_checks: int = 0  # candidates sent to the blind solver (DESIGN section 9.3)
+    blind_failures: int = 0  # blind calls that failed, timed out or returned unusable output
     history: list[AttemptRecord] = []  # every failed attempt, in order
 
 

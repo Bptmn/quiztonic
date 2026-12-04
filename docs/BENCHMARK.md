@@ -93,7 +93,7 @@ Vu la sévérité de Claude sur Belebele, **une partie de ces 12 défauts peut �
 
 **Ce qu'elle montre.** Le vérifieur laisse passer peu de défauts : 2 % des questions livrées. Mais il refuse beaucoup de bonnes questions, surtout quand une mauvaise réponse reste « impossible à trancher » : le document ne dit ni qu'elle est vraie, ni qu'elle est fausse.
 
-D'où la **règle (b)**, à décider ([section 10](#10-ce-qui-reste-à-décider)) : dans ce cas, accepter la question au lieu de la refuser, à une condition. Un modèle d'une autre famille relit la question et ses passages sans connaître la bonne réponse ; s'il trouve une autre réponse défendable, la question reste refusée. Selon la référence, la règle (b) livrerait environ 60 questions de plus sur les 220 relues, avec le même taux de défauts qu'aujourd'hui : 1 sur 60.
+D'où la **règle (b)**, adoptée le 2026-12-04 : dans ce cas, la question n'est plus refusée d'office. Un troisième modèle, d'une autre famille que les deux premiers, relit la question et ses passages sans connaître la bonne réponse ; s'il trouve une autre réponse défendable, la question est refusée et régénérée. Sur les 220 questions relues, le vérifieur garde alors 83 % des bonnes questions au lieu de 54 %, et il arrête 9 défauts sur 12 au lieu de 10. Le défaut qui passe en plus est un cas limite : une mauvaise réponse que la référence elle-même ne sait pas trancher, en confiance basse.
 
 **Les limites, honnêtement :**
 
@@ -155,23 +155,22 @@ Configuration mesurée le 2026-12-03 : génération par Claude Haiku 5.5, vérif
 
 Entre deux mesures identiques, la livraison a varié d'environ 3 points et le refus au premier essai de 6 points (section 6). Synthèse complète : [`evals/results/bench-v1/REFERENCE.md`](../evals/results/bench-v1/REFERENCE.md).
 
+**Depuis le 2026-12-04 (règle (b) et questions « Laquelle n'est pas… » interdites)**, sur le jeu d'entraînement : toutes les questions livrées (182 sur 182), environ 1 refus au premier essai sur 5 au lieu de 1 sur 3, un coût par question en baisse d'environ 20 % (0,0022 $) et des documents servis plus vite. Un seul run, mais les écarts dépassent nettement le bruit. Détail : [`evals/results/bench-v1/RULE_B.md`](../evals/results/bench-v1/RULE_B.md).
+
 L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-v1/HISTORY.md).
 
 ## 10. Ce qui reste à décider
 
 | Décision | Recommandation | Coût |
 |---|---|---|
-| **Règle (b)** : accepter une question quand une mauvaise réponse est seulement « impossible à trancher » (section 5) | Oui, avec le contrôle par un modèle d'une autre famille. Mesurer sur le jeu d'entraînement avant et après. | Environ 0,55 $ par mesure, jusqu'à 3 mesures si l'écart est petit |
-| **Questions « Laquelle n'est pas… »** : le vérifieur n'a pas de règle pour elles | Les interdire à la génération : elles sont rares (2 sur 359). À mesurer en même temps que la règle (b). | Rien de plus |
-| **Critère de réussite du vérifieur et du juge** | Remplacer « 85 % d'accord avec la référence » par « au moins 8 mauvaises questions sur 10 attrapées, et au moins 9 bonnes sur 10 gardées ». L'accord trompe quand les défauts sont rares. | 0 $ |
-| **Calibrage du juge** sur la référence | Après le critère, qui fixe le seuil à atteindre. | Environ 2 $ |
+| **Calibrage du juge** sur la référence | Le seuil à atteindre est fixé (PRD N-3 : au moins 8 défauts sur 10 attrapés, au moins 9 bonnes questions sur 10 gardées). | Environ 2 $ |
 | **Facultatif** : une dizaine de questions vérifiées par une personne | Les prendre parmi les 14 en confiance basse. | 0 $, environ une demi-heure |
 
 ## 11. Limites connues
 
 - **Des questions trop faciles à deviner** : sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5, quand le hasard en donne 1 sur 4 (38 % sur les textes aux faits inventés ; voir la section 9 pour l'ancien chiffre de 56 %).
 - **Le délai de 2 minutes par document** fait manquer quelques questions sur les longs documents.
-- **Le vérifieur refuse trop de bonnes questions**, surtout quand une mauvaise réponse reste impossible à trancher, et il ne sait pas juger les questions « Laquelle n'est pas… ».
+- **Le vérifieur refuse encore des bonnes questions** : avec la règle (b), il en garde 83 % sur l'échantillon de la référence, sous le seuil de 90 % du PRD. Les questions « Laquelle n'est pas… » ne sont plus produites : la génération les interdit et un contrôle automatique les refuse.
 - **Le juge de qualité n'est pas encore calibré** : ses notes ne sont pas publiées comme des mesures.
 - **La référence est faite par des modèles**, sans contrôle humain (section 5).
 - **Le fournisseur exact qui sert chaque modèle** n'est pas encore enregistré avec chaque mesure.
@@ -191,4 +190,5 @@ L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`
 | Belebele | Un jeu public de questions de lecture, en plusieurs langues, corrigées par des personnes. |
 | Référence | L'avis jugé sûr sur chaque réponse proposée, qui sert à noter le vérifieur et le juge. Ici, faite par des modèles. |
 | Confiance basse | Une question où Claude et Mistral ne concluent pas la même chose ; un arbitrage a tranché. |
-| Règle (b) | Une variante du vérifieur, à décider : accepter une question quand une mauvaise réponse est seulement « impossible à trancher » d'après le document, au lieu de la refuser. |
+| Règle (b) | La règle du vérifieur depuis le 2026-12-04 : une mauvaise réponse seulement « impossible à trancher » d'après le document ne fait plus refuser la question ; un troisième modèle, sans connaître la bonne réponse, vérifie alors qu'aucune autre réponse n'est défendable. |
+| Sensibilité / spécificité | La part des questions défectueuses qu'un contrôle arrête, et la part des bonnes questions qu'il laisse passer. Le PRD demande au moins 0,80 et 0,90. |

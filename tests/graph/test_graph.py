@@ -18,6 +18,8 @@ from quiztonic.generation.graph import build_graph
 from quiztonic.generation.planner import build_zones
 from quiztonic.generation.runtime import AttemptBudget
 from quiztonic.generation.schemas import (
+    BlindOption,
+    BlindSolution,
     CandidateQuestion,
     CriterionVerdict,
     OptionVerdict,
@@ -194,6 +196,22 @@ def always_pass(
     return verdict(messages)
 
 
+def blind_solution(defensible: Sequence[int] = ()) -> BlindSolution:
+    """The blind solver's answer, by shown index (the options it sees are shuffled)."""
+    return BlindSolution(
+        options=[
+            BlindOption(index=i, defensible=i in defensible, rationale=f"shown option {i}")
+            for i in range(4)
+        ]
+    )
+
+
+def blind_none_defensible(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> Outcome:
+    return blind_solution()
+
+
 def always_fail(
     schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
 ) -> Outcome:
@@ -353,6 +371,7 @@ async def test_report_describes_a_full_quiz(run: GraphRunner, document: Document
     assert report.models == {
         "generation": "test/generator",
         "verification": "test/verifier",
+        "blind": "test/blind",
         "embeddings": "test/embeddings",
     }
     assert report.seed == 7 and report.warnings == ["sample_warning"]

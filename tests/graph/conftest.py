@@ -2,9 +2,12 @@
 
 import math
 import random
+from collections.abc import Sequence
 from typing import Any, cast
 
 import pytest
+from langchain_core.messages import BaseMessage
+from pydantic import BaseModel
 
 from quiztonic.config import GenerationSettings, Limits
 from quiztonic.domain.document import Document
@@ -20,6 +23,7 @@ from quiztonic.generation.runtime import (
     ResultCollector,
     SlotResult,
 )
+from quiztonic.generation.schemas import BlindOption, BlindSolution
 from quiztonic.ingestion.sources import TextSource, ingest
 from quiztonic.llm.port import ModelSet, StructuredModel
 from quiztonic.retrieval.index import PassageIndex
@@ -137,6 +141,15 @@ async def index(document: Document) -> PassageIndex:
     return await PassageIndex.build(document, FakeEmbeddings())
 
 
+def _blind_none_defensible(
+    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+) -> BaseModel:
+    """Default blind solver: no option is defensible, so the blind check always passes."""
+    return BlindSolution(
+        options=[BlindOption(index=i, defensible=False, rationale="refuted") for i in range(4)]
+    )
+
+
 def _model(model_id: str, model: Script | StructuredModel) -> StructuredModel:
     """Wrap a script in a ``ScriptedStructuredModel``; pass a ready model through."""
     if hasattr(model, "ainvoke"):
@@ -160,6 +173,7 @@ class GraphRunner:
         *,
         gen: Script | StructuredModel,
         ver: Script | StructuredModel,
+        blind: Script | StructuredModel | None = None,
         doc: Document | None = None,
         clock: FakeClock | None = None,
         **overrides: Any,
@@ -183,7 +197,10 @@ class GraphRunner:
             focus_ids={p.id for p in focus},
             zones=build_zones(focus, options.count),
             models=ModelSet(
-                generation=_model("test/generator", gen), verification=verifier, judge=verifier
+                generation=_model("test/generator", gen),
+                verification=verifier,
+                judge=verifier,
+                blind=_model("test/blind", blind or _blind_none_defensible),
             ),
             embeddings_model_id="test/embeddings",
             budget=AttemptBudget(math.ceil(settings.attempt_budget_factor * options.count)),
@@ -198,10 +215,11 @@ class GraphRunner:
         *,
         gen: Script | StructuredModel,
         ver: Script | StructuredModel,
+        blind: Script | StructuredModel | None = None,
         max_concurrency: int | None = None,
         **kwargs: Any,
     ) -> QuizResult:
-        ctx = await self.context(gen=gen, ver=ver, **kwargs)
+        ctx = await self.context(gen=gen, ver=ver, blind=blind, **kwargs)
         self.ctx = ctx
         graph = build_graph(ctx.settings)
         config = {"max_concurrency": max_concurrency or ctx.settings.max_concurrency}

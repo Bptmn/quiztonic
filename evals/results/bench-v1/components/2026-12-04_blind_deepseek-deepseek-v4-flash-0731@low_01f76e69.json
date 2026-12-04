@@ -1,0 +1,2430 @@
+{
+  "budget_usd": 0.05,
+  "cost_per_call_usd": 0.00030279712394366197,
+  "date": "2026-12-04",
+  "input_tokens_per_call": 1693.4507042253522,
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "outcomes": [
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "key": "d1e64234bb6349d8",
+      "latency_s": 9.806,
+      "options": [
+        "Parce que le pain représente surtout la dépense des privilégiés, qui paient la plus grande part des impôts",
+        "Parce que les privilégiés, en défendant le vote par ordre, ont provoqué eux-mêmes la hausse du prix du pain",
+        "Parce que les ouvriers y consacrent plus de la moitié de leur salaire, alors que le tiers état supporte l'essentiel des impôts",
+        "Parce que les ministres ont réservé la hausse des taxes aux seuls ouvriers des villes, afin d'éviter de toucher les nobles"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le pain est décrit comme la base de l'alimentation populaire, et ce sont les privilégiés qui échappent à l'essentiel des impôts, contrairement à ce que dit cette option.",
+        "Le vote par ordre défendu par les privilégiés concerne le fonctionnement des états généraux et n'est pas présenté comme une cause de la hausse du prix du pain.",
+        "Le passage indique que les ouvriers consacrent plus de la moitié de leur salaire au pain et que le tiers état supporte l'essentiel des impôts, ce qui explique que la hausse du pain pèse surtout sur lui.",
+        "Aucun passage ne mentionne une hausse des taxes réservée aux ouvriers des villes par les ministres, et la hausse du pain est due aux mauvaises récoltes, non à une décision fiscale."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pendant la crise de 1788-1789, une mauvaise récolte fait monter le prix du pain. Pourquoi cette hausse pèse-t-elle surtout sur le tiers état plutôt que sur les privilégiés ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "key": "b68243977595a0ef",
+      "latency_s": 3.028,
+      "options": [
+        "La Déclaration des droits de l'homme et du citoyen",
+        "La Constitution de l'an III",
+        "L'Acte d'union de la monarchie parlementaire",
+        "Le Code civil des Français"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0005 indique explicitement que le 26 août 1789 l'Assemblée constituante adopte la Déclaration des droits de l'homme et du citoyen, inspirée par les idées des Lumières.",
+        "La Constitution de l'an III date de 1795, sous le Directoire, et n'a pas été adoptée par la Constituante en 1789.",
+        "Aucun passage ne mentionne un tel texte, et il ne correspond à aucun acte adopté par la Constituante le 26 août 1789.",
+        "Le Code civil des Français a été promulgué en 1804, bien après la Constituante, et n'est pas mentionné comme un texte du 26 août 1789."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel texte la Constituante adopte-t-elle le 26 août 1789, inspiré par les idées des Lumières ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "key": "c85d72566221a7e0",
+      "latency_s": 5.398,
+      "options": [
+        "La loi du Maximum sur les prix des denrées",
+        "La levée de trois cent mille hommes",
+        "La création du Comité de salut public",
+        "L'exécution de Louis XVI en janvier 1793"
+      ],
+      "origin": "run",
+      "rationales": [
+        "La loi du Maximum est présentée comme une mesure contre la vie chère, sans lien avec le déclenchement de l'insurrection vendéenne.",
+        "Le passage affirme explicitement que l'insurrection de Vendée éclate au printemps 1793 à la suite de la levée de trois cent mille hommes décidée par la Convention.",
+        "La création du Comité de salut public est une réponse aux dangers, postérieure au déclenchement de l'insurrection, et n'en est pas la cause.",
+        "Le passage indique que l'exécution de Louis XVI provoque l'hostilité des monarchies européennes, mais pas l'insurrection de Vendée."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelle décision de la Convention a déclenché l'insurrection de Vendée au printemps 1793 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "key": "8a48a095ed0bb73d",
+      "latency_s": 6.762,
+      "options": [
+        "La hausse du prix du pain, due aux mauvaises récoltes de 1788, qui absorbait une grande part des salaires ouvriers",
+        "Le refus de Louis XVI de convoquer les états généraux, qui privait les Parisiens de représentants à Versailles",
+        "La dette creusée par la guerre d'indépendance américaine, que les ministres voulaient faire payer aux seuls ouvriers",
+        "Le serment du Jeu de paume, par lequel les députés avaient décidé de fixer un prix maximal du pain"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que les Parisiennes sont parties des marchés pour réclamer du pain, et que les mauvaises récoltes de 1788 avaient fait monter le prix du pain, qui absorbait plus de la moitié du salaire des ouvriers.",
+        "Louis XVI a au contraire convoqué les états généraux, et le passage n'indique pas qu'un refus de les convoquer aurait privé les Parisiens de représentants.",
+        "La dette due à la guerre d'indépendance américaine est une cause de la crise financière, mais le passage ne dit pas que les ministres voulaient la faire payer aux seuls ouvriers, et ce n'est pas la cause directe de la marche des Parisiennes.",
+        "Le serment du Jeu de paume concernait l'engagement des députés à donner une constitution, et non une décision de fixer un prix maximal du pain."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelle est la cause la plus directe de la marche de milliers de Parisiennes sur Versailles les 5 et 6 octobre 1789 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "key": "5a0f9f6f21aa7b9d",
+      "latency_s": 4.673,
+      "options": [
+        "La souveraineté de la nation, distincte de la souveraineté du peuple développée par Rousseau",
+        "La souveraineté du roi, que la Déclaration oppose à la souveraineté du peuple défendue par Rousseau",
+        "La séparation des pouvoirs, que la Déclaration affirme comme principe de la souveraineté de la nation",
+        "La souveraineté du peuple, que la Déclaration reprend telle que Rousseau la formule dans Du contrat social"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Les passages affirment que la Déclaration reconnaît la souveraineté de la nation, tandis que Rousseau développe la souveraineté du peuple, ce qui correspond à la distinction demandée.",
+        "La Déclaration ne retient pas la souveraineté du roi, mais affirme au contraire la souveraineté de la nation.",
+        "La séparation des pouvoirs est associée à Montesquieu et n'est pas présentée dans les passages comme le principe de souveraineté retenu par la Déclaration.",
+        "Les passages indiquent que la Déclaration affirme la souveraineté de la nation, non qu'elle reprend telle quelle la souveraineté du peuple de Rousseau."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel principe de souveraineté la Déclaration des droits de l'homme et du citoyen de 1789 retient-elle, et en quoi se distingue-t-il de la notion défendue par Rousseau dans Du contrat social ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "key": "90cabe3803f62e0a",
+      "latency_s": 5.163,
+      "options": [
+        "Networks of satellite-based positioning receivers placed on stations across different plates",
+        "Seismic depth profiles recorded along the edges of descending oceanic slabs",
+        "Radiometric dating of rock samples collected from the continental interiors",
+        "Magnetic striping analysis of the seafloor measured in ships sailing along ridges"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that networks of GPS receivers record station positions on different plates with millimetre precision and directly show plates moving apart, matching the question's criteria.",
+        "Seismic depth profiles trace the geometry of descending slabs but do not directly measure plate movement with millimetre precision.",
+        "Radiometric dating determines the ages of rocks, not the present-day movement of tectonic plates, and cannot directly observe motion.",
+        "Magnetic striping analysis is a historical method that provides indirect evidence of past seafloor spreading, not a direct measurement of current plate movement with millimetre precision."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Which measurement method allows scientists today to observe the movement of tectonic plates directly, with millimetre-level precision?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "key": "2e77c093fe880acb",
+      "latency_s": 6.11,
+      "options": [
+        "Parce qu'ils absorbent directement la lumière pour produire du glucose à partir de l'eau",
+        "Parce qu'ils ne peuvent pas fabriquer eux-mêmes leur matière organique à partir de substances minérales",
+        "Parce qu'ils utilisent le dioxyde de carbone de l'air pour fabriquer leurs propres sucres",
+        "Parce qu'ils transforment l'énergie chimique en énergie lumineuse pour se déplacer"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Absorber la lumière pour produire du glucose à partir de l'eau est une caractéristique de la photosynthèse, que les animaux ne réalisent pas.",
+        "Le texte définit les animaux comme hétérotrophes, c'est-à-dire incapables de fabriquer leur matière organique à partir de substances minérales, ce qui justifie cette réponse.",
+        "Utiliser le dioxyde de carbone de l'air pour fabriquer ses propres sucres est le propre des organismes autotrophes, pas des animaux.",
+        "Les animaux transforment l'énergie chimique en énergie mécanique ou thermique, et non en énergie lumineuse, donc cette affirmation est fausse."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pour quelle raison les animaux ne peuvent-ils pas produire seuls les sucres dont ils ont besoin ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "key": "1299125d41bdf709",
+      "latency_s": 3.122,
+      "options": [
+        "Dans les membranes des thylakoïdes",
+        "Dans le stroma",
+        "Dans l'enveloppe externe du chloroplaste",
+        "Dans le cytoplasme de la cellule végétale"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que la phase claire ou photochimique a lieu dans les membranes des thylakoïdes.",
+        "Le passage précise que le stroma est le lieu de la phase sombre (cycle de Calvin), non de la phase claire.",
+        "L'enveloppe externe du chloroplaste n'est pas le site de la phase claire, qui se déroule dans les membranes internes des thylakoïdes.",
+        "La photosynthèse se déroule dans les chloroplastes, et le cytoplasme n'est pas mentionné comme site de la phase claire."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Dans la photosynthèse, où a lieu la phase claire (photochimique) qui dépend directement de la lumière ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "key": "745e950c1bb49d57",
+      "latency_s": 5.559,
+      "options": [
+        "La chaleur de la lampe accélère l'absorption d'eau par les racines",
+        "La lumière, condition du dégagement de dioxygène, est reçue davantage quand la lampe est proche",
+        "Les racines immergées produisent le dioxygène, indépendamment de l'éclairage",
+        "La lampe fait monter le dioxyde de carbone dans le xylème des tiges"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The increase in bubbles is due to photosynthesis, not to heat accelerating root water absorption, which is not supported by the passages.",
+        "This matches Ingenhousz's discovery that light is necessary for oxygen release, and moving the lamp closer increases the light received by the plant.",
+        "Ingenhousz showed that oxygen production occurs only in light and in green parts, not independently of light from submerged roots.",
+        "The passages do not support the idea that the lamp moves carbon dioxide up the xylem, and xylem transports water and minerals, not carbon dioxide."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Dans l'expérience de l'élodée placée sous un entonnoir immergé, le nombre de bulles de gaz par minute augmente quand on rapproche la lampe. Quelle explication s'accorde avec la découverte de Jan Ingenhousz sur la production de dioxygène par la plante ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "key": "a60a29a41dab8f75",
+      "latency_s": 3.849,
+      "options": [
+        "Parce que l'air chaud venu du large rencontre l'eau froide du courant de Vaskel",
+        "Parce que les eaux très salées des hauts-fonds de Grise-Mer s'évaporent au lever du jour",
+        "Parce que les vents secs du nord repoussent l'humidité des îles vers les côtes voisines",
+        "Parce que le courant de Vaskel réchauffe l'air froid qui arrive des côtes voisines"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que « quand l'air chaud du large rencontre l'eau froide du courant, un brouillard épais recouvre les îles presque chaque matin ».",
+        "Les eaux salées de Grise-Mer sont transportées par le courant, mais le passage attribue le brouillard à la rencontre de l'air chaud avec l'eau froide, non à l'évaporation de ces eaux salées.",
+        "Aucun passage ne mentionne des vents secs du nord repoussant l'humidité des îles vers les côtes voisines comme cause du brouillard.",
+        "Le courant de Vaskel est froid, et le brouillard est dû à l'air chaud du large rencontrant cette eau froide, non à un réchauffement de l'air par le courant."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi un brouillard épais recouvre-t-il les îles de l'archipel presque chaque matin pendant l'été ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "key": "37da92ceb645ade7",
+      "latency_s": 3.609,
+      "options": [
+        "Le courant de Vaskel y apportait des eaux venues des hauts-fonds de Grise-Mer",
+        "Le courant de Vaskel y apportait des eaux venues des hauts-fonds de Ténu",
+        "Les brumes de la saison d'été y déposaient une fine couche de sel chaque matin",
+        "Les hivers secs et gelés y concentraient le sel laissé par la mer"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that the Vaskel current carried very salty waters from the hauts-fonds de Grise-Mer and that these waters bathed the southern islands until the mid-18th century, explaining the high lagoon salinity.",
+        "The passage states that the salty waters came from the hauts-fonds de Grise-Mer, not from Ténu, which is an island rather than a source of high-salinity waters.",
+        "The summer mists are described as a weather phenomenon, but nothing in the passage suggests they deposited a layer of salt on the lagoons.",
+        "The passage explicitly says Kerstal winters are humid and rarely frozen, and the high salinity is attributed to the Vaskel current, not to dry frozen winters."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les lagunes des îles du sud de l'archipel de Kerstal affichaient-elles une salinité très élevée jusqu'au milieu du XVIIIe siècle ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "key": "059b39c57c092a32",
+      "latency_s": 3.097,
+      "options": [
+        "Parce que son port profond peut accueillir les navires d'Orvade et que les lagunes à verrine les plus étendues sont proches",
+        "Parce qu'elle se trouve au sommet d'une montagne volcanique protégée des tempêtes de la côte",
+        "Parce que le conseil de Sélande y avait installé ses premiers fours à verre dès 1612",
+        "Parce qu'elle était la seule ville de l'archipel disposant d'une route terrestre vers le continent"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0004 affirme explicitement que Port-Hélice devient la première capitale parce que son port profond peut accueillir les navires d'Orvade et que les lagunes à verrine les plus étendues sont proches.",
+        "Aucun passage ne mentionne une montagne volcanique ni une protection contre les tempêtes comme raison du choix de Port-Hélice.",
+        "Les passages indiquent que les premiers colons viennent d'Orvade, non de Sélande, et que les fours à verre ne sont attestés qu'à partir de 1650.",
+        "Aucun passage ne mentionne une route terrestre vers le continent, et l'archipel est manifestement accessible par la mer."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi Port-Hélice a-t-elle été choisie comme première capitale de l'archipel au moment de la fondation ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "key": "cab0942c73fdf676",
+      "latency_s": 7.493,
+      "options": [
+        "Elle adoucit la lumière de la flamme sans diminuer la distance qu'elle éclaire",
+        "Elle intensifie la lumière de la flamme et double la distance qu'elle éclaire",
+        "Elle diminue la distance qu'elle éclaire mais rend la flamme plus vive",
+        "Elle colore la flamme en bleu et la rend visible seulement de près"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0004 dit explicitement que la teinte laiteuse du verre de brume « adoucit la flamme sans en réduire la portée », ce qui correspond exactement à cette option.",
+        "Le passage affirme que la teinte laiteuse adoucit la flamme sans en réduire la portée, mais ne dit pas qu'elle intensifie la lumière ni qu'elle double la distance éclairée.",
+        "Le passage indique que la teinte laiteuse adoucit la flamme sans réduire sa portée, et non qu'elle diminue la distance éclairée ni qu'elle rend la flamme plus vive.",
+        "Aucune source ne mentionne une coloration bleue de la flamme ni une visibilité uniquement de près."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel effet la teinte laiteuse du verre de brume produit-elle sur la flamme d'une lanterne ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "dac96ee4528a3aee",
+      "latency_s": 3.336,
+      "options": [
+        "Professeur titulaire",
+        "Chargé de cours",
+        "Candidat au doctorat ès lettres",
+        "Traducteur d'Hérodote"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Maspero succeeded de Rougé in the Champollion chair as chargé de cours in 1873 and “presque aussitôt après comme professeur titulaire (1874),” so one year later he held the title of professeur titulaire.",
+        "Chargé de cours was the title he held in 1873, the starting point of the question, not the title he occupied one year later.",
+        "Nothing in the passages indicates that Maspero was a doctoral candidate while holding the chair; his thesis is mentioned only as a work he published, not as a title in the chair.",
+        "The passages never describe Maspero as a translator of Herodotus, and this title is unsupported by the source material."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Une année après avoir été chargé de cours dans la chaire de Champollion, quel titre Maspero occupait-il dans cette même chaire ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "127c3b3c3c5ef977",
+      "latency_s": 4.644,
+      "options": [
+        "Pour former des conservateurs destinés au nouveau musée gréco-romain d'Alexandrie",
+        "Pour rassembler dans un même lieu les objets découverts lors des fouilles",
+        "Parce que le pays manquait de personnel local capable de devenir inspecteur des antiquités",
+        "Pour attirer des fouilleurs étrangers et régler leur activité par une loi"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage mentions an unsuccessful attempt to establish a Greco-Roman museum in Alexandria, but the school was meant to train inspectors, not curators for that museum.",
+        "The passage says the school was founded to train inspectors, not to gather excavated objects, which was the role of the Boulaq museum.",
+        "The passage explicitly states that because there were no individuals to form a competent staff of indigenous inspectors, Maspero founded the school to train six of them.",
+        "Attracting foreign excavators and regulating them by law is described as a separate administrative effort, not as the reason for founding the school."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi Maspero a-t-il fondé, à Boulaq, une petite école d'égyptologie entre 1882 et 1886 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "90ad809997a0f01a",
+      "latency_s": 5.691,
+      "options": [
+        "Le 1er juillet 1886",
+        "Le 1er juin 1886",
+        "Le 1er décembre 1886",
+        "Le 1er janvier 1883"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que des raisons de santé obligèrent M. Maspero à quitter l'Égypte le 1er juillet 1886.",
+        "Le 1er juin 1886 est la date à laquelle M. Grébaut succéda à M. Maspero à la direction du Service des Antiquités, pas celle du départ de Maspero.",
+        "Le 1er décembre 1886 est la date où M. Urbain Bouriant remplaça M. Maspero comme directeur de l'École, non celle du départ de Maspero.",
+        "Le 1er janvier 1883 n'est mentionné dans aucun passage comme date de départ de M. Maspero pour raisons de santé."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "À quelle date M. Maspero a-t-il quitté l'Égypte pour des raisons de santé ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "4da3b619a7902168",
+      "latency_s": 8.522,
+      "options": [
+        "M. Grébaut",
+        "M. Urbain Bouriant",
+        "M. Georges Daressy",
+        "M. Victor Loret"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that M. Grébaut, director of the French School, succeeded M. Maspero as director of the Antiquities Service in 1886.",
+        "M. Urbain Bouriant replaced M. Grébaut as director of the School in December 1886, but he did not succeed Maspero as director of the Antiquities Service.",
+        "The passage states that M. Georges Daressy took M. Bouriant's post at the Museum, not the directorship of the Antiquities Service.",
+        "M. Victor Loret is mentioned as one of the students taken to Egypt, but the passage does not state that he succeeded Maspero in 1886."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel directeur de l'École française a succédé à M. Maspero à la direction du Service des Antiquités en 1886, après que sa santé l'eut obligé à quitter l'Égypte ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "feea9a4ddb804b61",
+      "latency_s": 4.898,
+      "options": [
+        "L'Institut français d'archéologie orientale",
+        "L'École de Droit français",
+        "Le Musée du Caire",
+        "La nécropole d'Abou-roache"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que c'est l'Institut français d'archéologie orientale qui, pour le soustraire aux attaques de la presse française d'Égypte, fut transporté au quartier de Mounira.",
+        "L'École de Droit français n'est pas l'institution transférée à Mounira, mais celle à qui l'Institut donna asile sur le terrain de Mounira.",
+        "Le Musée du Caire a été transféré de Gizéh au Caire en 1902, non à Mounira, et sans lien avec les attaques de la presse.",
+        "La nécropole d'Abou-roache a été explorée, non transférée à Mounira, et n'est pas concernée par ces attaques."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelle institution a été transférée au quartier de Mounira pour la soustraire aux attaques de la presse française d'Égypte ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "e90aa8ba1895d78e",
+      "latency_s": 3.583,
+      "options": [
+        "Un véritable droit de préséance sur la protection des antiquités",
+        "L'exclusivité des fouilles accordée à la France en Égypte",
+        "La création de chaires d'égyptologie à Berlin et à Londres",
+        "Le transfert au Caire de toutes les collections du Louvre"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0062 affirme explicitement que toutes les nations européennes, et même l'Allemagne, ont dû reconnaître à la génération de Maspero « un véritable droit de préséance » pour la protection des antiquités en Égypte.",
+        "Le passage p-0021 indique au contraire que Maspero appela aux fouilles les étrangers que Mariette avait écartés, ce qui exclut l'idée d'une exclusivité accordée à la France.",
+        "Le passage p-0061 mentionne la création de chaires en France (Lyon, Alger, Bordeaux, Aix-Marseille), non à Berlin ou à Londres.",
+        "Aucun passage ne mentionne un transfert des collections du Louvre au Caire; au contraire, le texte décrit le transport de la collection égyptienne de Gizéh au Caire, non celle du Louvre."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelle reconnaissance les nations européennes ont-elles accordée à la génération de Maspero pour sa protection des antiquités en Égypte ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "fc24155b688919f4",
+      "latency_s": 3.425,
+      "options": [
+        "La troisième génération, celle d'aujourd'hui",
+        "La première génération, celle qui tenait la scène en 1867",
+        "La deuxième génération, celle de Maspero qui s'en va",
+        "La quatrième génération, encore à former"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme explicitement que « la génération actuelle, la troisième depuis 1867, ne faillira pas à maintenir de toutes ses forces l'édifice que la deuxième a bâti ».",
+        "La première génération est celle qui tenait la scène en 1867, et elle n'est pas celle appelée à maintenir l'édifice bâti par la deuxième.",
+        "Le passage indique que c'est la deuxième génération qui a bâti l'édifice, et non celle qui est appelée à le maintenir.",
+        "Le texte ne mentionne aucune quatrième génération et désigne la génération actuelle comme la troisième depuis 1867."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelle génération de l'égyptologie française, comptée depuis l'Exposition universelle de 1867, est appelée à maintenir l'édifice bâti par la génération précédente ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "8c613c3bd0c086ad",
+      "latency_s": 6.936,
+      "options": [
+        "Parce que le roi leur a ordonné de délibérer loin de Versailles avant la séance royale",
+        "Parce que la salle des états est trop petite pour accueillir tous les membres du clergé",
+        "Parce que le roi a suspendu les séances et leur a fermé la salle des états",
+        "Parce que Necker leur a demandé de se réunir pour approuver son plan modifié"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le roi n'a pas ordonné de délibérer loin de Versailles; il a suspendu les séances et fait fermer la salle des états, sans demander une délibération ailleurs.",
+        "La salle commune était assez vaste pour contenir les trois ordres réunis, et la raison du déplacement est la fermeture de la salle, non sa taille.",
+        "Le passage indique que la salle des états fut fermée sous prétexte des préparatifs de la séance royale et qu'un ordre du roi suspendit les séances, ce qui poussa les députés à se rendre au jeu de paume.",
+        "Necker n'a pas demandé aux députés de se réunir pour approuver son plan; son plan avait été modifié par le conseil et la séance royale était fixée."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les députés du tiers état et leurs alliés se réunissent-ils dans la salle du jeu de paume plutôt que dans leur salle habituelle, à la fin de juin 1789 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "84f613e92996e523",
+      "latency_s": 3.81,
+      "options": [
+        "Il craint les violences que les députés pourraient subir pendant le trajet, ainsi qu'une division de l'assemblée",
+        "Il souhaite que les députés s'installent dans des fauteuils pour mieux délibérer dans la salle du jeu de paume",
+        "Il veut que l'assemblée se réunisse sous les fenêtres du roi afin d'être entendue directement par lui",
+        "Il propose que les députés forcent la consigne des gardes-françaises pour pénétrer dans la salle des états"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que Bailly s'oppose au projet parce qu'il est « épouvanté des violences que pourrait essuyer l'assemblée pendant la route » et qu'il redoute « une scission ».",
+        "Le passage précise au contraire que Bailly refuse le fauteuil qu'on lui offre et veut demeurer debout avec l'assemblée.",
+        "Le texte attribue l'idée de tenir séance sous les fenêtres du roi à « quelques-uns », non à Bailly, et ce n'est pas la raison de son opposition.",
+        "Le texte montre que ce sont de jeunes députés qui veulent forcer la consigne, tandis que Bailly les apaise et les éloigne pour ne pas compromettre l'officier."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi Bailly s'oppose-t-il au projet de se rendre en corps à Paris, après la fermeture de la salle des états en juin 1789 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "95c9f6e04823d896",
+      "latency_s": 3.274,
+      "options": [
+        "Pour donner le temps de préparer la salle à la venue du roi",
+        "Pour contraindre les députés à se disperser dans leurs provinces",
+        "Pour empêcher le clergé de rejoindre les communes",
+        "Pour obtenir que les frères du roi siègent dans l'assemblée"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le texte précise que les préparatifs n'étaient qu'un « prétexte » et qu'ils pouvaient se faire en une demi-journée, donc ce n'est pas la raison réelle.",
+        "Le texte montre au contraire que les députés, loin de se disperser, se réunissent à la salle du jeu de paume.",
+        "Le passage affirme explicitement que « le clergé avait résolu la veille de se réunir aux communes, et on voulait empêcher cette réunion ».",
+        "Les frères du roi sont ajoutés au conseil, non à l'assemblée, et rien n'indique que la suspension visait à les y faire siéger."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le roi a-t-il ordonné la suspension des séances de l'assemblée jusqu'au 22 juin 1789 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "1cf9f159a6290d96",
+      "latency_s": 7.767,
+      "options": [
+        "le 3 juillet",
+        "le 10 juillet",
+        "le 11 juillet",
+        "le 14 juillet"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le 3 juillet, le passage indique que la noblesse comptait 138 membres présents, et non 93.",
+        "Le passage indique explicitement que « le 10 ils n'étaient plus que 93 » en parlant des membres de la noblesse présents.",
+        "Le 11 juillet, le passage indique que les membres de la noblesse n'étaient plus que 80, et non 93.",
+        "Le 14 juillet est mentionné pour la reprise de la séance de l'Assemblée nationale, mais aucun effectif de 93 membres de la noblesse n'y est associé."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "À quelle date la noblesse réunie à l'assemblée ne comptait-elle plus que 93 membres présents ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "11cbed590e6e0791",
+      "latency_s": 7.853,
+      "options": [
+        "Parce que la cour lui imposait une étiquette jugée humiliante, contraire à sa dignité",
+        "Parce que le roi lui avait accordé la présidence des débats dès la procession",
+        "Parce que ses députés étaient les seuls à porter des chapeaux à plumes",
+        "Parce que l'évêque de Nancy avait pris publiquement sa défense devant l'assemblée"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le texte explique que la cour avait imposé au tiers-état une étiquette humiliante et que, par une fierté bien juste, les cahiers lui défendaient de condescendre à tout cérémonial outrageant.",
+        "Aucun passage n'indique que le roi aurait accordé la présidence des débats au tiers-état dès la procession.",
+        "Le texte précise au contraire que les chapeaux à plumes étaient portés par les deux premiers ordres, tandis que les députés du tiers étaient vêtus de simples manteaux noirs.",
+        "Le discours de l'évêque de Nancy est seulement décrit comme plein de sentiments généreux, sans mention d'une prise de défense publique du tiers-état."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le tiers-état affichait-il une fierté particulière lors de la cérémonie d'ouverture préparée pour les états-généraux de 1789 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "9fa45153e3d29534",
+      "latency_s": 2.595,
+      "options": [
+        "Developing the mathematical method of calculation later known as trigonometry",
+        "Detecting the precession of the equinoxes",
+        "Compiling the earliest surviving catalogue of principal fixed stars",
+        "Recording the oldest known eclipse observations made at Babylon"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that Hipparchus devised the method of calculation now known as trigonometry.",
+        "The passages explicitly credit Hipparchus with detecting the precession of the equinoxes.",
+        "The passages say Hipparchus compiled a catalogue of the principal fixed stars, the earliest work of its kind handed down.",
+        "The passages attribute ancient Babylonian eclipse observations to remote Babylonian observers, not to Hipparchus."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Which achievements are credited to the astronomer Hipparchus, who lived and worked at Rhodes around 160 BC?",
+      "suite": "bench-v1:dev",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "f3e2372bf78bdbd3",
+      "latency_s": 2.993,
+      "options": [
+        "Because they believed circular motion was the perfect kind of movement",
+        "Because careful measurements had shown that the planets follow exact circular orbits",
+        "Because a circle was the easiest shape for their instruments to record accurately",
+        "Because they had proven that straight-line motion is impossible in the heavens"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages explicitly say early astronomers believed circular movement alone was 'perfect' and therefore the only fitting movement for heavenly bodies.",
+        "The passages state that observations actually showed planetary movements could not be explained by simple circular orbits, so exact circular orbits were not established by measurement.",
+        "The passages attribute the belief to ideas of perfection, not to practical convenience in recording observations.",
+        "The passages mention a belief that only perfect movements were possible, but they do not claim any proof that straight-line motion is impossible in the heavens."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Why did early astronomers, including Ptolemy, believe that the heavenly bodies must move in circles?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "e9e38462ebea9d25",
+      "latency_s": 2.95,
+      "options": [
+        "His servants, asked to look where he pointed, also saw the bright object",
+        "A letter from colleagues in Rostock confirmed the sighting the following week",
+        "He reached his conclusion after comparing the object with a star chart from Augsburg",
+        "He recorded its position with the cross-staff he had built as a boy"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Tycho called to his servants, asked if they could see the brilliant object, and when they could, he became convinced it was a real celestial body.",
+        "No letter from colleagues in Rostock is mentioned in the passages as confirming the sighting.",
+        "The passages do not mention comparing the object with a star chart from Augsburg as the basis for his conclusion.",
+        "The passage describes his first instrument as a simple pair of compasses, not a cross-staff, and says he recorded the star's position only after reaching home, not that this convinced him it was real."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "When Tycho saw a bright new star in Cassiopeia in November 1572 and first wondered whether he was hallucinating, what convinced him that it was a real celestial body?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "e5f09d38b372cf51",
+      "latency_s": 4.202,
+      "options": [
+        "Because the Dialogue openly defended Copernican views he had been ordered in 1616 not to teach or defend",
+        "Because his telescopic observations of Saturn had been formally condemned by the Congregation of the Index",
+        "Because he had announced the libration of the moon in print without first obtaining the Pope's written permission",
+        "Because Pope Urban VIII personally signed the decree condemning him, which ended their earlier friendship"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that Galileo was ordered in 1616 not to teach or defend Copernican doctrines and that the Dialogue was seen as distinctly disobeying that injunction by treating the earth's motion as open to discussion and favoring Copernican arguments.",
+        "The passages do not mention Saturn or any condemnation of Galileo's telescopic observations of Saturn by the Congregation of the Index.",
+        "Nothing in the passages mentions the libration of the moon or any requirement for the Pope's written permission for such an announcement.",
+        "The passages do not say that Pope Urban VIII personally signed the decree or that the trial was about ending their friendship, and the stated reason for the punishment is disobedience to the 1616 injunction."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Galileo was tried by the Inquisition in 1633 over his Dialogue on the two systems. Why was the Dialogue treated as a breach of the earlier 1616 ruling against him?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "346cf0a4f8ff9737",
+      "latency_s": 3.194,
+      "options": [
+        "To punish Galileo and warn others against similar offences",
+        "To show that the reigning Pope had personally signed the decrees",
+        "To shorten the imprisonment so Galileo could return home quickly",
+        "To require Galileo to publish his Dialogue again with corrections"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that the formal punishment was decreed so that it might serve both as a punishment to Galileo and as a warning to others.",
+        "The passages mention the Pope's involvement but never say the formal punishment was intended to show that he personally signed the decrees.",
+        "The passages say Galileo was condemned to imprisonment during the pleasure of the Papal authorities, not that the punishment was meant to shorten his imprisonment.",
+        "The passages describe Galileo's Dialogue as the offence and impose imprisonment and penance, not a corrected republication."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Why did the 1633 sentence against Galileo include a formal punishment in addition to the abjuration he was required to make?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "key": "f4d9b6955f0c3d21",
+      "latency_s": 3.867,
+      "options": [
+        "Knut Wicksell",
+        "Irving Fisher",
+        "Böhm-Bawerk",
+        "John Kenneth Galbraith"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Wicksell est mentionné comme marginaliste ultérieur, mais les passages ne l'associent pas à la critique de la théorie de la valeur de Marx.",
+        "Fisher est cité parmi les marginalistes, mais rien dans les passages ne le relie à la critique de la théorie de la valeur de Marx.",
+        "Les passages indiquent explicitement « La critique du marxisme par Böhm-Bawerk (la valeur) » et « La critique de Marx par Böhm Bawerk ».",
+        "Galbraith n'apparaît pas dans les passages et n'est pas associé au débat entre marxisme et marginalisme au tournant du XXe siècle."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel économiste est associé à la critique de la théorie de la valeur de Karl Marx, dans le cadre du débat entre marxisme et marginalisme au tournant du XXe siècle ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "key": "08cf48433c8070f9",
+      "latency_s": 3.194,
+      "options": [
+        "Böhm-Bawerk",
+        "Wicksell",
+        "Aftalion",
+        "Hawtrey"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages explicitly state 'La critique du marxisme par Böhm-Bawerk (la valeur)' and 'La critique de Marx par Böhm Bawerk', identifying him as the economist who criticized Marxism on the notion of value.",
+        "Wicksell is listed among later marginalists but no critique of Marx on the notion of value is attributed to him in the passages.",
+        "Aftalion is not mentioned in the passages and no known critique of Marx on value is supported by the source material.",
+        "Hawtrey is not mentioned in the passages and nothing in the source links him to a critique of Marx on value."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel économiste a formulé une critique du marxisme portant sur la notion de valeur ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "key": "3fba0b08fe497a6a",
+      "latency_s": 2.559,
+      "options": [
+        "The exact GPS coordinates of the sampling location",
+        "The sampling date",
+        "The price paid for the analysis equipment",
+        "The name of the laboratory's head technician"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that exact GPS coordinates of sampling locations are important metadata for soil samples.",
+        "The passage explicitly lists the sampling date as important metadata for soil samples so the data can be reliably interpreted later.",
+        "The price paid for analysis equipment is not listed in the passages as relevant metadata for soil samples or images.",
+        "The name of the laboratory's head technician is not mentioned anywhere in the passages as metadata that should be recorded."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Which of the following are listed as information that metadata should record about soil samples or satellite/drone images in agricultural field trials, so that the data can be reliably interpreted later?",
+      "suite": "bench-v1:dev",
+      "type": "multiple",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "key": "4f48d13253989345",
+      "latency_s": 2.772,
+      "options": [
+        "Collection level metadata",
+        "Dataset level metadata",
+        "Component level metadata",
+        "Repository level metadata"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Collection level metadata describes the collection as a whole, not an individual object such as a specific year's soil measurements.",
+        "The passage explicitly states that dataset level metadata describes individual objects, giving the example of soil measurements of a specific year within a long-term experiment.",
+        "Component level metadata describes component parts of a single object (e.g., soil layers), not the whole object like a year's soil measurements.",
+        "Repository level metadata is not mentioned in the passages, which define only collection, dataset, and component levels."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "In a data archive organized into collections, datasets, and components, which level of metadata describes an individual object such as the soil measurements of one specific year within a long-term experiment?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "key": "7edb0fc45f1902cf",
+      "latency_s": 2.87,
+      "options": [
+        "Build a new application profile that combines elements taken from different metadata schemas",
+        "Abandon metadata entirely and rely on file names to record the data's origin",
+        "Wait until a single schema is published by the community's main standards body",
+        "Copy the full schema of the largest discipline without changing any of its elements"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that after adapting or extending an existing schema, the alternative is to develop a new application profile combining elements from different metadata schemas.",
+        "The guidance never recommends abandoning metadata and relying on file names; it instead advises adapting, combining, or developing schemas.",
+        "The guidance does not recommend waiting for a future community standard, but rather gives immediate options such as adapting an existing schema or creating an application profile.",
+        "The guidance does not recommend copying the largest discipline's schema wholesale; it recommends adapting or extending an existing schema or mixing elements from different schemas."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "A research team must describe its data with metadata, but no existing schema fits its needs. Which approach does the guidance recommend as a second alternative, after extending an existing schema?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "key": "f2759b0bb78cff40",
+      "latency_s": 2.759,
+      "options": [
+        "La pré-enquête, ou phase exploratoire",
+        "L'enquête, qui consiste à recueillir les données",
+        "L'analyse, qui vise à traiter et interpréter les données",
+        "La restitution, qui diffuse les résultats auprès du public"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que la pré-enquête, ou phase exploratoire, permet de construire progressivement l'objet de recherche, de formuler une problématique et d'élaborer des hypothèses.",
+        "L'enquête est définie comme la phase de recueil des données, non comme celle de construction de l'objet, de la problématique et des hypothèses.",
+        "L'analyse est décrite comme le traitement et l'interprétation des données, et non comme la phase de construction de l'objet et d'élaboration des hypothèses.",
+        "La restitution n'est pas mentionnée dans les trois grandes phases et ne correspond pas à la construction de l'objet, de la problématique et des hypothèses."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Dans une recherche en sociologie, quelle phase consiste à construire progressivement l'objet de recherche, formuler une problématique et élaborer des hypothèses ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "03cadc63a67ba21f",
+      "latency_s": 6.278,
+      "options": [
+        "La confidentialité, car le code source est lu par une personne non autorisée",
+        "La disponibilité, car les données du produit ne sont plus accessibles sans difficulté",
+        "L'intégrité, car le produit livré n'est plus préservé de toute modification illégitime",
+        "La propriété intellectuelle, car le savoir-faire de l'entreprise est dévoilé à un tiers"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The scenario involves modification, not unauthorized reading, so confidentiality is not the most directly compromised objective.",
+        "The altered product is still delivered and accessible, so availability is not the objective most directly compromised by the modification.",
+        "The scenario directly describes an illegitimate modification of the source code, and the passage defines integrity as preserving data from any illegitimate modification.",
+        "The scenario does not state that the attacker disclosed the company's know-how to a third party, so intellectual property loss is not directly established."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Un attaquant parvient à modifier le code source d'une start-up depuis son environnement de développement, et une version altérée est ensuite livrée aux clients. Quel objectif de sécurité des données est le plus directement compromis par cette modification ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "83d8730e8a607100",
+      "latency_s": 5.612,
+      "options": [
+        "Accompagner les start-up les plus matures grâce au programme French Tech Next40/120",
+        "Permettre à des personnes éloignées de l'entrepreneuriat de créer leur start-up grâce à French Tech Tremplin",
+        "Être placée directement sous l'autorité du Premier ministre pour piloter le plan France 2030",
+        "Transmettre aux entreprises les alertes sur les ingérences économiques sous forme de flashs"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que la Mission French Tech accompagne les start-up les plus matures à travers le programme French Tech Next40/120.",
+        "Le passage affirme explicitement que, via le programme French Tech Tremplin, la Mission French Tech permet à des personnes éloignées de l'entrepreneuriat de créer leur start-up.",
+        "Le passage indique que la Mission French Tech est rattachée à la Direction Générale des Entreprises et que c'est le Secrétariat général pour l'investissement qui est sous l'autorité du Premier ministre pour France 2030.",
+        "Aucun passage n'attribue à la Mission French Tech la transmission d'alertes sur les ingérences économiques sous forme de flashs."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelles actions sont attribuées à la Mission French Tech dans le soutien aux start-up et aux entrepreneurs ?",
+      "suite": "bench-v1:dev",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "feff8e1847e45cca",
+      "latency_s": 7.884,
+      "options": [
+        "Assurer la cohérence et le suivi de la politique d'investissement de l'État",
+        "Déployer le plan France 2030 sous l'autorité du Premier ministre",
+        "Accompagner les start-up les plus matures via le programme Next40/120",
+        "Gérer le guichet unique de dépôt des projets d'innovation de défense"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that the SGPI is responsible for 'assurer la cohérence et le suivi de la politique d'investissement de l'État'.",
+        "The passage explicitly states that the SGPI deploys the France 2030 plan 'sous l'autorité du Premier ministre'.",
+        "The passage attributes the Next40/120 program to the Mission French Tech, not to the SGPI.",
+        "No passage or well-established knowledge supports the claim that the SGPI manages a single window for defense innovation projects."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelles missions le Secrétariat général pour l'investissement (SGPI) exerce-t-il au sujet de la politique d'investissement de l'État ?",
+      "suite": "bench-v1:dev",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "4b17583272ce95a6",
+      "latency_s": 3.416,
+      "options": [
+        "Assistant IA interministériel",
+        "Visio",
+        "Assistant Transcripts",
+        "Gemini"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The Assistant IA interministériel is described as a secure conversational assistant for writing, summarizing, and reformulating, not for automatically recording in-person meetings.",
+        "Visio is described as providing automatic transcription and summaries for videoconference meetings, not for in-person meetings.",
+        "The passage explicitly states that Assistant Transcripts provides automatic recording of in-person meetings.",
+        "Gemini is not mentioned in the passages as an interministerial tool for recording in-person meetings."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel outil interministériel de l'État enregistre automatiquement les réunions en présentiel ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "98fd8918039c8412",
+      "latency_s": 3.495,
+      "options": [
+        "Utiliser l'IA pour reformuler un courriel de 3 lignes",
+        "Utiliser l'IA pour résumer un rapport de cent pages",
+        "Utiliser l'IA pour traduire un texte long et complexe",
+        "Utiliser l'IA pour rédiger une synthèse de documents internes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le guide indique explicitement « Usage excessif : Utiliser l'IA pour reformuler un courriel de 3 lignes », ce qui correspond exactement à cette option.",
+        "Le guide cite explicitement « Utiliser l'IA pour résumer un rapport de cent pages » comme un usage pertinent, donc cet exemple ne peut pas illustrer un usage excessif.",
+        "Le guide recommande de réserver l'IA pour des traductions longues et complexes, donc cet exemple est présenté comme un usage pertinent, non excessif.",
+        "Rien dans le guide ne présente la rédaction d'une synthèse de documents internes comme un usage excessif, et cela peut au contraire être un usage pertinent si l'IA apporte un gain réel."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Selon le guide d'usage de l'IA pour les agents publics de l'État, quel exemple illustre un usage excessif de l'IA ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "dde24da83cbf7e8d",
+      "latency_s": 3.697,
+      "options": [
+        "Le format attendu : longueur, structure, ton",
+        "Le nom du fournisseur de l'outil utilisé",
+        "La date à laquelle le résultat doit être diffusé",
+        "Le nombre maximal de mots que l'outil peut produire"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le guide recommande explicitement de préciser le format attendu dans le prompt, notamment la longueur, la structure et le ton.",
+        "Le nom du fournisseur de l'outil n'est pas une information à indiquer dans le prompt et n'apparaît pas dans les bonnes pratiques décrites.",
+        "La date de diffusion du résultat n'est pas mentionnée comme un élément à préciser systématiquement dans le prompt pour obtenir une réponse adaptée.",
+        "Le nombre maximal de mots que l'outil peut produire est une caractéristique technique de l'outil, pas une information à préciser dans le prompt pour obtenir une réponse adaptée."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Pour obtenir une réponse adaptée à sa demande, que faut-il préciser à l'outil d'IA générative dans son prompt ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "ae50871939f7dcd4",
+      "latency_s": 5.747,
+      "options": [
+        "Que la note a été préparée avec l'assistance d'une IA et validée par le rédacteur",
+        "Que la note a été validée par la direction générale avant diffusion",
+        "Que la note remplace intégralement la circulaire d'origine",
+        "Que la note a été rédigée uniquement par un juriste de l'administration"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le guide indique explicitement de préciser en pied de page que la note a été préparée avec l'assistance d'une IA et validée par le rédacteur.",
+        "Aucun passage n'exige une validation par la direction générale avant diffusion pour la mention en pied de page.",
+        "Le guide ne mentionne jamais que la note remplace intégralement la circulaire d'origine, et il insiste au contraire sur le renvoi au texte juridique de référence.",
+        "Le guide indique que la note est préparée avec l'assistance d'une IA et validée par le rédacteur, et non qu'elle est rédigée uniquement par un juriste."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Selon le guide, quelle mention faut-il indiquer en pied de page d'une note RH reformulée à partir d'une circulaire ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "158128cd94204d96",
+      "latency_s": 3.151,
+      "options": [
+        "Sophie",
+        "Marc",
+        "Daniel",
+        "Sophie et Marc"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Aucun passage ne mentionne Sophie comme ayant fait cette déclaration.",
+        "Marc est mentionné dans un autre conseil, mais rien n'indique qu'il a déclaré devoir différencier décisions et pistes de travail.",
+        "Le passage p-0059 attribue explicitement à Daniel la déclaration selon laquelle c'est à lui de différencier décisions et pistes de travail après le résumé de l'IA.",
+        "Sophie n'apparaît pas dans les passages fournis et Marc n'est pas cité pour cette déclaration."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quel professionnel, dans les cas d'usage du guide, a déclaré qu'il lui revenait de différencier les décisions et les pistes de travail après un résumé produit par l'IA ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "c20c6fd64df80fa9",
+      "latency_s": 2.732,
+      "options": [
+        "Une mention indiquant que la note a été préparée avec l'assistance d'une IA et validée par le rédacteur",
+        "Une mention indiquant que la note a été rédigée sans IA, uniquement par le rédacteur",
+        "Une mention indiquant que la note a été générée automatiquement par l'IA et diffusée telle quelle",
+        "Une mention indiquant que la note a été préparée avec l'assistance d'une IA et publiée sans relecture"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Les passages indiquent explicitement qu'une note préparée avec l'aide d'une IA doit porter en pied de page une mention précisant l'assistance de l'IA et la validation par le rédacteur.",
+        "Les passages concernent des notes préparées avec l'aide d'une IA, donc une mention affirmant une rédaction sans IA serait contraire au contexte.",
+        "Les passages imposent une validation humaine et une relecture, ce qui exclut une diffusion automatique telle quelle.",
+        "Les passages exigent une relecture et une validation humaine, jamais une diffusion sans relecture."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Quelle mention doit figurer en pied de page d'une note préparée avec l'aide d'une IA ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "d078d0c9842372d8",
+      "latency_s": 3.612,
+      "options": [
+        "La diffuser directement, car l'IA a déjà reformulé le texte sans risque juridique",
+        "La relire en la comparant au texte source et la faire valider par un responsable humain",
+        "La transmettre à l'IA une seconde fois pour qu'elle ajoute les exceptions oubliées",
+        "La raccourcir au maximum pour qu'elle soit lue plus facilement par les agents"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Les passages indiquent explicitement qu'il ne faut pas utiliser la note de l'IA sans retour au texte source et validation humaine, donc une diffusion directe sans risque juridique est contredite.",
+        "Les passages recommandent de relire la note en la comparant au texte source et de la faire valider par un responsable humain avant diffusion.",
+        "Aucun passage ne recommande de renvoyer la note à l'IA pour ajouter des exceptions oubliées ; la démarche décrite repose sur la vérification humaine et la comparaison avec le texte source.",
+        "Raccourcir au maximum n'est pas une bonne pratique décrite ; au contraire, les passages mettent en garde contre une simplification excessive au détriment de la conformité réglementaire."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1",
+      "stem": "Selon les bonnes pratiques décrites pour l'usage de l'IA dans la vulgarisation d'un texte réglementaire destiné à des agents non juristes, que doit faire le responsable avant de diffuser la note produite par l'IA ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "key": "dc30c61a51b51819",
+      "latency_s": 3.415,
+      "options": [
+        "Networks of satellite-based GPS receivers tracking station positions over time",
+        "Seismic tomography imaging the density of the mantle beneath the ocean floor",
+        "Radiometric dating of rock layers exposed along continental margins",
+        "Paleomagnetic records preserved in sediments on the deep ocean floor"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that networks of GPS receivers measure plate motion directly with millimetre precision and show that North America and Europe are moving apart.",
+        "Seismic tomography images mantle density structure, which helps understand plate-driving forces, but it does not directly measure the movement of plates.",
+        "Radiometric dating provides ages of rocks, not direct measurements of current plate movement, so it cannot show plates drifting apart today.",
+        "Paleomagnetic records in seafloor sediments document past magnetic reversals and support seafloor spreading, but they do not directly observe present-day plate motion."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Which measurement method allows scientists today to observe the movement of tectonic plates directly, showing for example that North America and Europe are drifting apart?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "key": "273783dfc84ca8e0",
+      "latency_s": 4.749,
+      "options": [
+        "Parce qu'elle restitue un carbone fixé par des êtres vivants très anciens",
+        "Parce qu'elle restitue le carbone stocké récemment par les arbres des forêts actuelles",
+        "Parce qu'elle bloque la respiration des mitochondries dans les cellules végétales",
+        "Parce qu'elle transforme le dioxyde de carbone en sucres dans les océans"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que les combustibles fossiles résultent de la transformation de matière organique d'êtres vivants du passé et que leur combustion libère le carbone fixé il y a très longtemps, augmentant ainsi le CO2 atmosphérique.",
+        "Le charbon, le pétrole et le gaz naturel proviennent de matière organique très ancienne, et non du carbone stocké récemment par les arbres des forêts actuelles.",
+        "La combustion des combustibles fossiles n'a aucun lien avec le blocage de la respiration des mitochondries dans les cellules végétales.",
+        "La combustion des combustibles fossiles ne transforme pas le dioxyde de carbone en sucres dans les océans ; c'est la photosynthèse qui fixe le CO2, et non sa combustion."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la combustion du charbon, du pétrole ou du gaz naturel augmente-t-elle la quantité de dioxyde de carbone dans l'atmosphère ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "mini-en-vaccines",
+      "error": null,
+      "key": "0ea80cd43eb2009e",
+      "latency_s": 3.886,
+      "options": [
+        "Measles",
+        "Smallpox",
+        "Yellow fever",
+        "Rabies"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Measles is discussed as a contagious disease with vaccination challenges, but it is not the disease declared eliminated in 1980.",
+        "The passage explicitly states that smallpox was eradicated through a global vaccination campaign and that the World Health Organization declared it eliminated in 1980.",
+        "The passage mentions yellow fever only as a disease with a live attenuated vaccine, not as the disease eradicated in 1980.",
+        "Rabies is mentioned only as a disease for which Pasteur developed a vaccine, not as the disease declared eliminated in 1980."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Which human disease was declared eliminated by the World Health Organization in 1980 through a global vaccination campaign?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "key": "7dfff49e7210c92e",
+      "latency_s": 3.663,
+      "options": [
+        "Les eaux très salées des hauts-fonds de Grise-Mer s'évaporent et forment un voile de brume sur les lagunes",
+        "Les hivers humides et rarement gelés laissent persister la brume jusqu'à la fin de l'été",
+        "L'air chaud venu du large se heurte à l'eau froide du courant, ce qui forme un brouillard quasi quotidien",
+        "Le courant de Vaskel se réchauffe brusquement en juin et fait monter une vapeur au-dessus des îles"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage mentionne les eaux salées de Grise-Mer mais ne dit pas qu'elles s'évaporent pour former la brume estivale.",
+        "Les hivers humides sont évoqués, mais la brume d'été est expliquée par la rencontre de l'air chaud et de l'eau froide, non par une persistance hivernale.",
+        "Le passage indique explicitement que l'été est appelé « saison des brumes » parce que l'air chaud du large rencontre l'eau froide du courant, formant un brouillard presque chaque matin.",
+        "Le courant de Vaskel est décrit comme froid, non comme se réchauffant brusquement en juin."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi les habitants de l'archipel de Kerstal appellent-ils l'été la « saison des brumes » ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "40523d2ad8e63dad",
+      "latency_s": 2.981,
+      "options": [
+        "M. de Watteville",
+        "M. Xavier Charmes",
+        "M. Louis Vassali",
+        "M. Urbain Bouriant"
+      ],
+      "origin": "run",
+      "rationales": [
+        "M. de Watteville est présenté comme celui qui a rejeté le projet en 1873, non comme celui qui l'a relancé.",
+        "Le passage indique explicitement que le projet, rejeté par M. de Watteville, « fut repris par M. Xavier Charmes ».",
+        "M. Louis Vassali n'est mentionné dans aucun des passages fournis et rien ne permet de lui attribuer la relance du projet.",
+        "M. Urbain Bouriant n'apparaît que comme élève emmené par Maspero puis futur directeur de l'école, sans lien avec la relance du projet."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Qui a relancé le projet de créer au Caire une école française comparable à celle d'Athènes, après que Maspero l'eut proposé en 1873 et qu'il eut été rejeté ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "bd5921c1729051b0",
+      "latency_s": 3.801,
+      "options": [
+        "Réunir des œuvres de l'égyptologie dispersées dans des publications rares et les rendre accessibles à tous",
+        "Publier les résultats des fouilles d'Abydos financées par des amateurs français",
+        "Rédiger une version abrégée de l'histoire des peuples de l'Orient classique",
+        "Retrouver les hypogées des rois des premières dynasties enfouis dans le sable"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0038 indique explicitement que Maspero a entrepris la Bibliothèque égyptologique pour rechercher et réunir les œuvres des maîtres de l'égyptologie dispersées dans des publications rares et les rendre accessibles à tous.",
+        "Les passages ne mentionnent pas de fouilles d'Abydos financées par des amateurs français comme but de la Bibliothèque égyptologique.",
+        "La version abrégée de l'Histoire des peuples de l'Orient classique est présentée comme une autre entreprise distincte de Maspero, non comme le but de la Bibliothèque égyptologique.",
+        "Aucun passage ne rattache la Bibliothèque égyptologique à la recherche d'hypogées des premières dynasties enfouis dans le sable."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Dans quel but M. Maspero a-t-il entrepris la constitution de la Bibliothèque égyptologique ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "a3a5f362b88f11b6",
+      "latency_s": 9.802,
+      "options": [
+        "La noblesse a refusé tout arrangement proposé en conférence, notamment une vérification confiée à des commissaires pris dans les trois ordres",
+        "Le tiers-état a accepté de vérifier les pouvoirs séparément, ce que la noblesse a jugé inacceptable",
+        "Le clergé a quitté les conférences dès la première séance en exigeant la présence du roi",
+        "Le roi a interdit la reprise des conférences après la sommation adressée au clergé"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage rapporte que la noblesse a refusé l'arrangement proposé, notamment la vérification par des commissaires pris dans les trois ordres, et que ses envoyés se sont retirés, rompant la transaction.",
+        "Le tiers-état a constamment refusé la vérification séparée et a exigé la vérification commune, donc l'option inverse est contredite par les passages.",
+        "Les passages décrivent le clergé comme silencieux en conférence et non comme quittant la première séance en exigeant la présence du roi.",
+        "Aucun passage n'indique que le roi a interdit la reprise des conférences après une sommation au clergé; les conférences sont suspendues pour obtenir l'adhésion des ordres, non interdites par le roi."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi les conférences entre les trois ordres au sujet de la vérification des pouvoirs n'ont-elles pas abouti, selon le déroulement des échanges du mois de mai ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "4915b5802c1452ed",
+      "latency_s": 8.415,
+      "options": [
+        "Parce que les Chartreux avaient gardé pour eux les armes promises",
+        "Parce que les caisses d'artillerie annoncées ne contenaient que de vieux chiffons",
+        "Parce qu'il avait ordonné de brûler les barrières de la ville",
+        "Parce qu'il refusait encore de remettre des armes aux électeurs"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le texte dit que les Chartreux convainquent la foule qu'ils ne possédaient rien, donc ils n'avaient pas gardé d'armes promises.",
+        "Le passage indique explicitement que la multitude s'indigne contre le prévôt lorsque les caisses d'artillerie annoncées sont ouvertes et trouvées pleines de vieux linges.",
+        "Ce sont les habitants qui forcent et brûlent les barrières, et non Flesselles qui en aurait donné l'ordre.",
+        "Le soir du 13 juillet, Flesselles ne refusait plus de remettre des armes : il en avait promis et avait fait conduire des caisses, mais celles-ci ne contenaient que de vieux linges."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la multitude s'indigne-t-elle contre le prévôt Flesselles le soir du lundi 13 juillet 1789 ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "75b1ce284f48f68c",
+      "latency_s": 3.992,
+      "options": [
+        "douze mille hommes",
+        "quarante-huit mille hommes",
+        "cinquante mille hommes",
+        "vingt-quatre mille hommes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The 12,000 figure refers to fusils promised by Flesselles, not to the milice's effectif.",
+        "The passage states explicitly that the milice bourgeoise was to be composed of quarante-huit mille hommes, fournis par les districts.",
+        "The 50,000 figure refers to piques ordered later, not to the milice's effectif.",
+        "No passage mentions 24,000 men in connection with the milice bourgeoise."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Selon le plan d'armement rédigé par la municipalité le lundi matin, quel devait être l'effectif total de la milice bourgeoise, les hommes étant fournis par les districts ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "7c1c9d172213eea5",
+      "latency_s": 6.711,
+      "options": [
+        "Des armes qu'il avait promises plusieurs fois sans jamais les livrer, et une lettre saisie sur Delaunay où il semblait amuser les Parisiens",
+        "Des armes qu'il avait promises plusieurs fois sans jamais les livrer, et un billet de Besenval encourageant Delaunay à résister en attendant des secours",
+        "Le refus d'admettre la milice parisienne dans la forteresse, et une lettre saisie sur Delaunay où il semblait amuser les Parisiens",
+        "L'ordre donné de défendre l'entrée du dépôt d'armes des Invalides, et un billet de Besenval encourageant Delaunay à résister en attendant des secours"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le texte indique que Flesselles fut accusé d'avoir promis plusieurs fois des armes sans les livrer et qu'une lettre saisie sur Delaunay le montrait disant qu'il amusait les Parisiens avec des cocardes.",
+        "Le billet de Besenval encourageait Delaunay à résister, mais il n'est pas présenté comme un fondement de l'accusation de trahison contre Flesselles.",
+        "Le refus d'admettre la milice parisienne dans la forteresse n'est pas mentionné dans les passages comme un motif d'accusation contre Flesselles.",
+        "L'ordre de défendre l'entrée du dépôt d'armes des Invalides et le billet de Besenval ne sont pas reliés par les passages à l'accusation portée contre Flesselles."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Quels deux éléments ont fondé, juste avant sa mort, l'accusation de trahison portée contre le prévôt des marchands Flesselles lors de la prise de la Bastille ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "be40b12bd950f082",
+      "latency_s": 3.193,
+      "options": [
+        "By noting when a lunar eclipse began, since it starts at the same moment wherever the moon can be seen",
+        "By measuring how long the sun took to cross the sky between two distant cities",
+        "By comparing the recorded lengths of the longest day at each observing station",
+        "By carrying a portable chronometer from one observer to the next across the land"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage describes Ptolemy using lunar eclipses, which begin at the same instant wherever the moon is visible, to compare local times at different places.",
+        "Nothing in the passages supports measuring the sun's crossing time between cities as a method of comparing local times, and it is not a coherent ancient technique.",
+        "Comparing the lengths of the longest day relates to latitude, not to comparing local times at different longitudes, and the passages do not suggest this method.",
+        "The passage explicitly states there was no chronometer or watch that could be transported from place to place, so this method was unavailable."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Without clocks, telegraphs or portable timekeepers, how could an observer in ancient times compare the local time at two distant places?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "8a6895d05c21eba2",
+      "latency_s": 5.2,
+      "options": [
+        "Because he believed the air would be left behind, so a rotating earth would produce violent blasts that would sweep mankind away",
+        "Because he had measured the distances of the stars and found they lay on one sphere",
+        "Because he observed that the constellations gradually changed their relative places over centuries",
+        "Because he calculated that a stationary earth would make the stars move at varied speeds"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state Ptolemy argued that if the earth rotated, the air would be left behind and mankind would be swept away by violent blasts, leading him to conclude the earth does not rotate.",
+        "Ptolemy inferred, not measured, that the stars lay on one sphere, and this conclusion came after he had already rejected the earth's rotation.",
+        "The passages say the constellations preserved their relative places for centuries, not that they gradually changed, and this was used to support the sphere of stars, not to reject rotation.",
+        "The passages say Ptolemy found the celestial sphere's rotation would require portentous star speeds, not that a stationary earth would make stars move at varied speeds."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "According to Ptolemy's reasoning, why did he conclude that the earth does not rotate?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "ccc87cd51e3cf91d",
+      "latency_s": 3.439,
+      "options": [
+        "To check whether his senses were deceiving him, by seeing if others also perceived the object",
+        "To borrow their eyes for a closer measurement of the star's exact position in the sky",
+        "To find out whether the star had shone in that same spot on earlier nights",
+        "To have them record the hour so he could later compare it with a royal event"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states he suspected hallucination and called the servants to ask whether they too could see the brilliant object, confirming his senses were not deceiving him.",
+        "He used his own quadrant later for measurements; the servants were asked only to verify the visual perception, not to help measure the star's position.",
+        "He asked whether they could see the object at that moment, not whether the star had shone there on earlier nights.",
+        "The passage says he called the servants to confirm the sight, not to record the hour for comparison with a royal event."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "When a brilliant light appeared in the sky in 1572 and Tycho Brahe doubted what he was seeing, why did he call over the servants who were with him?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "bed2eec7d59c3337",
+      "latency_s": 7.806,
+      "options": [
+        "Galileo had ignored the 1616 order of silence by publishing the Dialogue",
+        "Galileo had refused to travel to Rome when first summoned by the Inquisition",
+        "Galileo had printed the Dialogue with wording different from the submitted manuscript",
+        "Galileo had been cleared of heresy by the Inquisition itself in 1633"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that exemplary punishment was necessary because by publishing the Dialogue Galileo had distinctly disobeyed the injunction of silence laid upon him by the decree of 1616.",
+        "Galileo did not refuse to travel to Rome; he expressed submission and only pleaded for a respite on grounds of age and health, but the Pope insisted he set out at once.",
+        "The claim that the book was not printed in the precise terms of the manuscript was the Master of the Sacred Palace's plea, not the Pope's stated reason for insisting on punishment.",
+        "Galileo claimed he had been acquitted in 1616 by Cardinal Bellarmine, not cleared by the Inquisition in 1633, and the Inquisition was inclined to clemency rather than acquittal."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "In mid-1633, why did the Pope refuse to accept the Inquisitors' favourable view of Galileo and insist on further punishment despite the clemency shown?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "fd374a7368546715",
+      "latency_s": 5.201,
+      "options": [
+        "To spare her father the effort of remembering them, because she held that obedient prayer is effective",
+        "To spare her father the effort of remembering them, because the Mother Abbess had ordered the nuns to pray for him",
+        "To win the Pope's permission for her father to return to his old home, because prayer was her only means of influence",
+        "To take her father's place in the Holy Office, because she wished to be imprisoned in his stead"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states she took over the psalms to save her father the trouble of remembering them and because she believed prayer in obedience to Holy Church is efficacious.",
+        "The passage does not mention any order from the Mother Abbess regarding the psalms; the Mother Abbess appears only in a different context.",
+        "The passage gives no indication that she sought to win the Pope's permission or that prayer was her only means of influence; her stated reasons are different.",
+        "The passage mentions her willingness to enter a straiter prison to set him at liberty, but not as the reason for reciting the psalms, and the Holy Office is not mentioned."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Why did Sister Maria Celeste offer to take over her father's recitation of the Penitential Psalms?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "key": "92f013c09a2f0262",
+      "latency_s": 2.71,
+      "options": [
+        "La densité de charge électrique ρ",
+        "La densité de courant électrique J⃗",
+        "La divergence du champ électrique E⃗",
+        "Le laplacien du champ magnétique B⃗"
+      ],
+      "origin": "run",
+      "rationales": [
+        "La densité de charge ρ est la source du champ électrique dans l'équation de Gauss, pas la source du champ magnétique dans la loi d'Ampère locale.",
+        "La loi d'Ampère locale ∇ ∧ B⃗ = μ0 J⃗ indique explicitement que la densité de courant électrique J⃗ est la source du champ magnétique.",
+        "La divergence du champ électrique est liée à la densité de charge, non à la source du champ magnétique dans la loi d'Ampère locale.",
+        "Le laplacien du champ magnétique n'apparaît pas dans la loi d'Ampère locale et n'est pas présenté comme une source du champ magnétique."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Selon la loi d'Ampère locale ∇ ∧ B⃗ = μ0 J⃗, quelle grandeur physique est la source du champ magnétique B⃗ ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "key": "6d7dd0172e4829cc",
+      "latency_s": 4.632,
+      "options": [
+        "Une analyse du cycle fondée sur la structure de production héritée de Böhm-Bawerk et sur la théorie du capital",
+        "Une critique de la théorie marxiste de la valeur fondée sur l'argument de Böhm-Bawerk contre le travail",
+        "Une théorie du commerce international fondée sur les dotations factorielles, prolongeant Ricardo et Heckscher-Ohlin",
+        "Une analyse du bimétallisme et de la loi de Gresham, prolongeant les travaux d'Oresme au Moyen Âge"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages explicitly connect the cycle debate to Böhm-Bawerk's structure of production and capital theory, and Hayek's Prices and Production is presented in the Keynes-Hayek debate, making this the correct characterization.",
+        "Böhm-Bawerk's critique of Marx is mentioned in the passages, but it is not the subject of Hayek's Prices and Production, which concerns the business cycle and capital structure.",
+        "Prices and Production is not about international trade theory based on factor endowments, and nothing in the passages links Hayek's 1931 work to Ricardo or Heckscher-Ohlin.",
+        "Bimetallism and Gresham's law are discussed in the passages only in the context of medieval and early modern monetary history, not in relation to Hayek's cycle theory."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Dans le débat des années 1930 sur le cycle économique, à quelle approche se rattache l'ouvrage de Hayek de 1931 intitulé Prices and Production, par opposition à la macroéconomie keynésienne ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "key": "3d932ee3fc8eb54c",
+      "latency_s": 2.988,
+      "options": [
+        "L'en-tête Location contenant l'URL de destination",
+        "L'en-tête Content-Type indiquant le format de la nouvelle page",
+        "L'en-tête Cache-Control précisant la durée de conservation",
+        "L'en-tête Host désignant le nom du serveur d'origine"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that redirect responses include a Location header containing the URL to redirect to, which the browser loads.",
+        "Content-Type describes the format of the response body, not the redirect destination.",
+        "Cache-Control specifies caching behavior, not the destination URL of a redirect.",
+        "Host identifies the target server for the request, not the new address to load after a redirect."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Quel en-tête HTTP une réponse de redirection doit-elle contenir pour indiquer au navigateur la nouvelle adresse à charger ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "key": "53803aeb16d64324",
+      "latency_s": 3.866,
+      "options": [
+        "Pour que le rechargement de la page réaffiche seulement la page de résultat sans rejouer la requête modifiant le serveur",
+        "Pour que le navigateur mette en cache la requête modifiante et l'exécute plus rapidement la fois suivante",
+        "Pour indiquer au client que la ressource demandée a été définitivement déplacée vers une nouvelle adresse",
+        "Pour empêcher toute redirection ultérieure vers les liens externes qui pointent vers l'ancienne adresse"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Les passages expliquent que le 303 après PUT/POST/DELETE permet au rechargement de réafficher seulement la page de résultat sans rejouer la requête non sécurisée.",
+        "Un 303 ne sert pas à mettre en cache la requête modifiante, et les passages n'indiquent aucun objectif de rapidité ultérieure.",
+        "Le déplacement définitif d'une ressource correspond aux codes 301/308, pas au 303 qui est temporaire.",
+        "Un 303 est une redirection temporaire et ne vise pas à empêcher les redirections vers d'anciennes adresses, contrairement aux redirections permanentes 301/308."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi un serveur peut-il répondre à une requête non sécurisée (comme PUT, POST ou DELETE) par une redirection 303 vers une autre URL plutôt que par la page résultante directement ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "key": "52981e7f5d984f6e",
+      "latency_s": 8.256,
+      "options": [
+        "Writing the collection reference and licence terms into each data file's internal metadata fields",
+        "Keeping each dataset's metadata in a separate XML file that shares the data file's name stem",
+        "Recording each dataset's file name and location in a database that points to one collection-level record",
+        "Storing the licence terms only in the naming convention of the collection's folder and files"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Writing collection reference and licence terms into each data file's internal metadata means every file must be edited to change the licensing terms, as the passage warns.",
+        "Separate XML files per dataset still require opening and editing every file if collection-level licensing terms are stored in them, and the passage notes this approach does not make collection-level changes easy.",
+        "The passage explicitly states that in a database, datasets are flagged and pointed to a collection-level record, so changing that one record updates licensing for all datasets in the collection with minimal editing.",
+        "Storing licence terms only in naming conventions would require renaming many folders and files to change the terms, which is not a metadata storage approach and does not minimize editing."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "A research team holds metadata for hundreds of soil datasets that all belong to one collection, and it must change the collection's licensing terms while doing as little editing as possible. Which storage approach best supports this?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "329830ad9d28bf02",
+      "latency_s": 3.645,
+      "options": [
+        "La confidentialité, car des personnes non légitimes peuvent lire les journaux",
+        "La disponibilité, car les journaux deviennent difficiles à consulter",
+        "L'intégrité, car les données sont modifiées de façon illégitime",
+        "La propriété intellectuelle, car le savoir-faire de l'entreprise est exposé"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le scénario décrit une modification des journaux, pas une lecture par des personnes non légitimes, donc la confidentialité n'est pas principalement atteinte.",
+        "L'ajout de fausses alertes ne rend pas nécessairement les journaux indisponibles ou difficiles à consulter, donc la disponibilité n'est pas la propriété principalement atteinte.",
+        "L'insertion de fausses alertes dans les journaux constitue une modification illégitime des données, ce qui correspond directement à une atteinte à l'intégrité.",
+        "L'insertion de fausses alertes n'expose pas le savoir-faire de l'entreprise et ne relève pas d'une atteinte à la propriété intellectuelle."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Un attaquant parvient à insérer de fausses alertes dans les journaux d'évènements de production d'une start-up, sans supprimer les données existantes. Quelle propriété de sécurité est principalement atteinte ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "9b711cb7bcb4aca5",
+      "latency_s": 4.192,
+      "options": [
+        "Une perte de disponibilité des sauvegardes, qui retarde la reprise de l'activité après un incident",
+        "Une fuite de savoir-faire sans effet pour les clients, car le produit livré ne dépend pas du code source",
+        "Une exposition des clients à des cyberattaques, ainsi qu'une perte de propriété intellectuelle de l'entreprise",
+        "Un risque juridique limité à la revue des comptes utilisateurs, à effectuer tous les six mois"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The scenario of open-source publication with exposed credentials is not linked to backup availability or business recovery in the passages, making this option irrelevant.",
+        "The passage explicitly says the delivered product is generated from the source code (p-0025), so a leak of source code and credentials does affect clients, contradicting the claim of no effect.",
+        "The passages state that open-source publication can lead to loss of intellectual property (p-0009) and that the product delivered to clients is generated from source code, so vulnerabilities or exposed credentials can expose clients to cyberattacks (p-0025), combining both company and client risks.",
+        "No passage supports a legal risk limited to a six-month review of user accounts; this is an unsupported and arbitrary claim."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Une start-up publie en open-source une partie de son produit et laisse des identifiants d'accès dans le dépôt public. Quelle conséquence combine le mieux les risques pour l'entreprise et pour ses clients ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "671a20ff983102ec",
+      "latency_s": 2.611,
+      "options": [
+        "Assistant Transcripts",
+        "Visio",
+        "Assistant IA interministériel",
+        "OCR (reconnaissance de caractères)"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Assistant Transcripts est présenté comme l'outil d'enregistrement automatique des réunions en présentiel, non des réunions en visioconférence.",
+        "Le passage indique explicitement que Visio assure la transcription automatique et le résumé de réunions en visioconférence.",
+        "L'Assistant IA interministériel est décrit comme un assistant conversationnel pour la rédaction, le résumé et la reformulation, mais pas comme l'outil assurant la transcription automatique et le résumé des réunions en visioconférence.",
+        "OCR est une technologie de reconnaissance de caractères, sans lien avec la transcription ou le résumé de réunions en visioconférence."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Quel outil interministériel assure la transcription automatique et le résumé des réunions tenues en visioconférence ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "2c8c3993fa3b314a",
+      "latency_s": 2.212,
+      "options": [
+        "Le format attendu",
+        "Le rôle de l'utilisateur",
+        "La date de la demande",
+        "Le nom de l'outil utilisé"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement qu'il faut « préciser le format attendu » en mentionnant longueur, structure et ton pour obtenir la réponse voulue.",
+        "Le rôle de l'utilisateur est un élément de contexte, mais il ne permet pas de préciser la longueur ou la structure de la réponse.",
+        "La date de la demande n'est pas mentionnée comme un élément à préciser pour contrôler la longueur ou la structure de la réponse.",
+        "Le nom de l'outil utilisé n'a pas d'incidence sur la longueur ou la structure de la réponse générée."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pour obtenir une réponse de la longueur et de la structure voulues, quel élément faut-il préciser à l'outil d'IA générative ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "ab45d625c66e915d",
+      "latency_s": 3.198,
+      "options": [
+        "Que la FAQ a été élaborée avec l'aide d'une IA et vérifiée par le service RH avant publication",
+        "Que la FAQ a été rédigée par le service juridique et publiée sans relecture",
+        "Que la FAQ a été validée par les managers avant diffusion aux agents",
+        "Que la FAQ a été traduite automatiquement à partir d'un autre règlement"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le guide indique explicitement de préciser sur l'intranet que la FAQ a été élaborée avec l'aide d'une IA et vérifiée par le service RH avant publication.",
+        "Le passage précise au contraire que la FAQ doit être vérifiée par le service RH avant publication, et non publiée sans relecture.",
+        "Aucun passage n'indique que la FAQ doit être validée par les managers avant diffusion.",
+        "La FAQ est créée à partir du règlement interne existant, et non traduite automatiquement à partir d'un autre règlement."
+      ],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r2",
+      "stem": "Pour la FAQ sur le télétravail que Marc prépare à partir du règlement interne, quelle mention doit être indiquée sur l'intranet ?",
+      "suite": "bench-v1:dev",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "output_tokens_per_call": 632.2394366197183,
+  "reasoning": "low",
+  "seed": 0,
+  "spent_usd": 0.0252081958,
+  "stopped_by_budget": false
+}

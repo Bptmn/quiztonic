@@ -12,7 +12,13 @@ from typing import Literal
 from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.domain.quiz import Citation, Question, Quiz
-from quiztonic.domain.report import CostBreakdown, GenerationReport, PartialReason, QuizResult
+from quiztonic.domain.report import (
+    BlindCheckReport,
+    CostBreakdown,
+    GenerationReport,
+    PartialReason,
+    QuizResult,
+)
 from quiztonic.generation.planner import coverage_at_n
 from quiztonic.generation.runtime import AcceptedQuestion, GenerationContext, SlotResult
 
@@ -140,12 +146,18 @@ def assemble(
             if result.slot.replacement_of is None
         ),
         rejections=dict(sorted(rejections.items())),
+        blind_check=BlindCheckReport(
+            checked=sum(result.blind_checks for result in results),
+            rejected=rejections.get("blind_defensible", 0),
+            failed=sum(result.blind_failures for result in results),
+        ),
         coverage=coverage,
         cost=cost,
         latency_ms=latency_ms,
         models={
             "generation": ctx.models.generation.model_id,
             "verification": ctx.models.verification.model_id,
+            "blind": ctx.models.blind.model_id,
             "embeddings": ctx.embeddings_model_id,
         },
         seed=seed,

@@ -115,7 +115,7 @@ def _candidate(key: list[int], question_type: str = "single", stem: str = "Q ?")
 def test_the_key_exact_detail_round_trips_to_the_statuses(
     key: list[int], statuses: list[Status]
 ) -> None:
-    outcome = aggregate(_candidate(key), _verification(statuses))
+    outcome = aggregate(_candidate(key), _verification(statuses), strict=True)
     detail = next(f.detail for f in outcome.failures if f.code == "key_exact")
     by_index = dict(enumerate(statuses))
     assert verdict_from_detail(key, detail) == verdict_from_statuses(key, by_index)

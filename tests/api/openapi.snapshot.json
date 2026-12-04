@@ -1,6 +1,30 @@
 {
   "components": {
     "schemas": {
+      "BlindCheckReport": {
+        "description": "Blind check of undetermined options (rule (b)): questions sent, and why it rejected some.",
+        "properties": {
+          "checked": {
+            "title": "Checked",
+            "type": "integer"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "rejected": {
+            "title": "Rejected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "checked",
+          "rejected",
+          "failed"
+        ],
+        "title": "BlindCheckReport",
+        "type": "object"
+      },
       "Body_create_quiz_from_file_v1_quizzes_from_file_post": {
         "properties": {
           "file": {
@@ -148,6 +172,9 @@
             "title": "Attempts",
             "type": "integer"
           },
+          "blind_check": {
+            "$ref": "#/components/schemas/BlindCheckReport"
+          },
           "by_difficulty": {
             "additionalProperties": {
               "type": "integer"
@@ -280,6 +307,7 @@
           "replacements",
           "first_pass_rejections",
           "rejections",
+          "blind_check",
           "coverage",
           "cost",
           "latency_ms",

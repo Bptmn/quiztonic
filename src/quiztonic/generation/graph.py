@@ -4,7 +4,10 @@ Parent graph: ``plan`` fans out one ``Send("solve_slot")`` per slot; ``replan`` 
 whole wave is done and either fans out replacements for the slots that failed or ends with
 ``finalize``. ``solve_slot`` is a compiled subgraph used as a node (steps in ``nodes.py``):
 
-    START -(can_retry)-> generate -> precheck -> verify -> accept -> END
+    START -(can_retry)-> generate -> precheck -> verify [-> blind_check] -> accept -> END
+
+``blind_check`` runs only when the verifier confirmed the key but left a distractor undetermined
+(rule (b), DESIGN section 9.3).
 
 ``plan`` and ``replan`` use the run context (RNG, budget, deadline, collector) and are async so
 that LangGraph runs them on the event loop; ``dispatch`` and ``finalize`` only use the state.
@@ -22,6 +25,8 @@ from quiztonic.config import GenerationSettings
 from quiztonic.generation.nodes import (
     SlotState,
     accept,
+    after_verify,
+    blind_check,
     can_retry,
     generate,
     give_up,
@@ -116,18 +121,21 @@ def build_graph(
     settings: GenerationSettings,
 ) -> CompiledStateGraph[QuizState, GenerationContext, QuizState, QuizState]:
     llm_timeout = TimeoutPolicy(run_timeout=settings.llm_timeout_s + NODE_TIMEOUT_MARGIN_S)
+    blind_timeout = TimeoutPolicy(run_timeout=settings.blind_timeout_s + NODE_TIMEOUT_MARGIN_S)
 
     slot = StateGraph(SlotState, context_schema=GenerationContext)
     slot.add_node("generate", generate, timeout=llm_timeout, error_handler=on_node_timeout)
     slot.add_node("precheck", run_prechecks)
     slot.add_node("verify", verify, timeout=llm_timeout, error_handler=on_node_timeout)
+    slot.add_node("blind_check", blind_check, timeout=blind_timeout, error_handler=on_node_timeout)
     slot.add_node("accept", accept)
     slot.add_node("give_up", give_up)
     retry: list[str] = ["generate", "give_up"]
     slot.add_conditional_edges(START, can_retry, retry)
     slot.add_conditional_edges("generate", proceed_or_retry("precheck"), ["precheck", *retry])
     slot.add_conditional_edges("precheck", proceed_or_retry("verify"), ["verify", *retry])
-    slot.add_conditional_edges("verify", proceed_or_retry("accept"), ["accept", *retry])
+    slot.add_conditional_edges("verify", after_verify, ["blind_check", "accept", *retry])
+    slot.add_conditional_edges("blind_check", proceed_or_retry("accept"), ["accept", *retry])
     slot.add_conditional_edges("accept", proceed_or_retry(END), [END, *retry])
     slot.add_edge("give_up", END)
 

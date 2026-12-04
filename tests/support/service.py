@@ -9,7 +9,7 @@ from quiztonic.config import Settings
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.service import QuizService
-from tests.graph.test_graph import always_pass, always_valid
+from tests.graph.test_graph import always_pass, always_valid, blind_none_defensible
 from tests.support.fakes import FakeEmbeddings, Script, ScriptedStructuredModel
 
 
@@ -53,7 +53,11 @@ class CostedEmbeddings(FakeEmbeddings):
 
 
 def build_service(
-    settings: Settings, *, gen: Script = always_valid, ver: Script = always_pass
+    settings: Settings,
+    *,
+    gen: Script = always_valid,
+    ver: Script = always_pass,
+    blind: Script = blind_none_defensible,
 ) -> QuizService:
     verifier = CostedModel("test/verifier", ver, "verification")
     return QuizService(
@@ -62,6 +66,7 @@ def build_service(
             generation=CostedModel("test/generator", gen, "generation"),
             verification=verifier,
             judge=verifier,
+            blind=CostedModel("test/blind", blind, "blind"),
         ),
         embeddings=CostedEmbeddings(),
     )

@@ -3,7 +3,7 @@ from collections.abc import Callable
 import pytest
 
 from quiztonic.domain.document import Document, DocumentStats, Page, Passage, Section
-from quiztonic.generation.checks import Failure, precheck
+from quiztonic.generation.checks import Failure, inverted_stem, precheck
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 
@@ -214,3 +214,112 @@ def test_passage_not_allowed_is_not_found(doc: Document) -> None:
 
 def test_language_check_skipped_when_none(doc: Document) -> None:
     assert isinstance(run(_in_english(valid_single()), doc, language=None), list)
+
+
+# --- inverted stems --------------------------------------------------------------------------
+
+INVERTED_STEMS = [
+    # French: negated selector, false statement, least likely, exception.
+    "Laquelle de ces affirmations sur la photosynthèse n'est pas exacte ?",
+    "Lequel des éléments suivants ne fait pas partie du cycle de l'eau ?",
+    "Parmi ces propositions, laquelle n'est pas mentionnée comme une cause de la Révolution ?",
+    "Quelle proposition ne correspond pas au rôle des mitochondries ?",
+    "Lesquelles de ces planètes ne sont pas rocheuses ?",
+    "Quel organe n\N{RIGHT SINGLE QUOTATION MARK}intervient jamais dans la digestion ?",
+    "Laquelle de ces molécules la plante ne produit-elle pas ?",
+    "Parmi les éléments suivants, lequel un notaire n'est-il pas qualifié pour constater ?",
+    "Quelle information à propos de la collision n'est pas encore certaine ?",
+    "Qu'est-ce qui n'est pas inclus dans la loi signée par le gouverneur ?",
+    "Quelle affirmation est fausse concernant les volcans ?",
+    "Quelle est l'affirmation inexacte au sujet de l'imprimerie ?",
+    "Selon les observations décrites, quelle hypothèse est la moins probable ?",
+    "Quel scénario est le moins plausible pour expliquer la formation des nuages ?",
+    "Quelle caractéristique les clients seraient-ils les moins enclins à privilégier ?",
+    "Où un observatoire a-t-il le moins de chances de se trouver ?",
+    "Toutes ces propositions décrivent la digestion, sauf une. Laquelle ?",
+    "Les châteaux forts possédaient tous ces éléments, à l'exception de :",
+    # English.
+    "Which of the following is NOT a function of the mitochondria?",
+    "Which planets aren't rocky?",
+    "What isn\N{RIGHT SINGLE QUOTATION MARK}t a part of the bill signed by the governor?",
+    "Which scientist never accepted the heliocentric model?",
+    "Which of the following cannot be inferred from the experiment?",
+    "What does not happen during condensation?",
+    "What did Gutenberg not invent?",
+    "What will the U.N.'s global warming fund not be used for?",
+    "Who did not continue running after the results of the caucus?",
+    "Which statement about volcanoes is false?",
+    "Which is the incorrect statement about Gutenberg's press?",
+    "Which of these outcomes is least likely, given the described experiment?",
+    "All of the following were causes of the French Revolution EXCEPT:",
+]
+
+LEGITIMATE_STEMS = [
+    # A negation inside a cause, condition or consequence question.
+    "Pourquoi le plastique ne laisse-t-il pas passer le courant électrique ?",
+    "Que se passe-t-il lorsqu'une plante ne reçoit plus de lumière ?",
+    "Quelle est la raison pour laquelle la lave ne refroidit pas immédiatement ?",
+    "Pour quelle raison l'ADN ne quitte-t-il jamais le noyau ?",
+    "Dans quel cas une éruption n'est-elle pas explosive ?",
+    "Quel phénomène explique que les isolants ne conduisent pas le courant ?",
+    "Quelle conséquence a le fait que la Terre ne soit pas plate ?",
+    "Quelle propriété permet au plastique de ne pas conduire le courant ?",
+    "Quel rôle jouent les douves, qui ne gèlent pas en hiver ?",
+    "Pourquoi le cycle de Calvin, qui n'a pas besoin de lumière, s'arrête-t-il la nuit ?",
+    "Un webmestre n'a pas accès au serveur. Quelle solution convient, et pourquoi les autres "
+    "ne conviennent-elles pas ?",
+    "Why can't mRNA change a person's DNA?",
+    "What happens when a cell does not receive enough oxygen?",
+    "What is the main reason the lava does not cool immediately?",
+    "Under what conditions does a volcano not erupt explosively?",
+    "Which factor explains why insulators do not conduct current?",
+    "Why do killed-pathogen vaccines, which cannot multiply in the body, need several doses?",
+    "Which statement best describes what this plate boundary allows and does not allow?",
+    "In which case does the plant not perform photosynthesis?",
+    # "ne... que" means "only"; a factual superlative is not a judgement.
+    "Quelle proposition n'est vraie que pour les cellules végétales ?",
+    "Quelle planète est la moins dense du système solaire ?",
+    "Quel pays compte le moins d'habitants ?",
+    "Which planet is the least dense in the solar system?",
+    "Which airline alliance covers the least amount of ocean crossings?",
+    # "qui" after a comma is a relative pronoun, even at the end of the stem.
+    "Si la photosynthèse cessait, quelle conséquence toucherait les animaux, qui ne fabriquent "
+    "pas leur matière organique ?",
+    # "Except" or "sauf" that is not "all but one".
+    "À l'exception de l'Antarctique, quel continent compte le plus de volcans actifs ?",
+    "Except for Antarctica, which continent has the most active volcanoes?",
+    "Un intrus modifie les journaux d'événements : quelle mesure le détecte le plus tôt ?",
+    # Ordinary stems.
+    "Quelle affirmation est exacte ?",
+    "Parmi ces propositions, laquelle reste vraie ?",
+    "Which misconception about the climate does the course correct?",
+]
+
+
+@pytest.mark.parametrize("stem", INVERTED_STEMS)
+def test_inverted_stems_are_rejected(doc: Document, stem: str) -> None:
+    assert inverted_stem(stem) is not None
+    result = run(valid_single().model_copy(update={"stem": stem}), doc, language=None)
+    assert isinstance(result, Failure)
+    assert result.code == "negated_stem"
+    assert "ask for what is true" in result.detail
+
+
+@pytest.mark.parametrize("stem", LEGITIMATE_STEMS)
+def test_legitimate_negations_and_superlatives_pass(stem: str) -> None:
+    assert inverted_stem(stem) is None
+
+
+def test_inverted_stem_names_its_reason() -> None:
+    assert inverted_stem("Lequel n'est pas un gaz ?") == "negation"
+    assert inverted_stem("Which answer is false?") == "false"
+    assert inverted_stem("Quelle issue est la moins probable ?") == "least"
+    assert inverted_stem("All of these are mammals except which one?") == "exception"
+
+
+def test_stem_check_runs_before_the_citations(doc: Document) -> None:
+    q = _with_passage(valid_single(), "p-9999").model_copy(
+        update={"stem": "Laquelle de ces structures ne produit pas d'énergie ?"}
+    )
+    result = run(q, doc)
+    assert isinstance(result, Failure) and result.code == "negated_stem"

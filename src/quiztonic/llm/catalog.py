@@ -5,7 +5,7 @@ from typing import Any
 
 import httpx
 
-from quiztonic.config import Settings, model_family
+from quiztonic.config import Settings, family_errors, model_family
 
 __all__ = [
     "EMBEDDING_MODELS_URL",
@@ -88,6 +88,7 @@ async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> Catalo
         ("generation", models.generation, settings.reasoning.generation),
         ("verification", models.verification, settings.reasoning.verification),
         ("judge", models.judge, settings.reasoning.judge),
+        ("blind", models.blind, settings.reasoning.blind),
     ):
         row = chat_by_id.get(model_id)
         if row is None:
@@ -109,10 +110,9 @@ async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> Catalo
         if price is None:
             errors.append(f"embeddings model {models.embeddings!r} has no readable input price")
 
-    generator_family = model_family(models.generation)
-    if generator_family == model_family(models.verification) and not settings.allow_same_family:
-        errors.append(
-            f"generation and verification models share the same family ({generator_family!r}); "
-            "set QUIZTONIC_ALLOW_SAME_FAMILY=true to allow it"
+    if not settings.allow_same_family:
+        errors.extend(
+            f"{error}; set QUIZTONIC_ALLOW_SAME_FAMILY=true to allow it"
+            for error in family_errors(models)
         )
     return CatalogCheck(ok=not errors, errors=errors, embedding_price_per_token=price)

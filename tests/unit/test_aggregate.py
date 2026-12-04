@@ -61,11 +61,38 @@ def test_aggregate_key_exact_computed_from_option_verdicts() -> None:
     assert "2" in out.failures[0].detail
 
 
-def test_aggregate_not_determinable_fails_key() -> None:
-    out = aggregate(question([1]), verdicts(correct={1}, undetermined=frozenset({3})))
-    assert not out.accepted
-    assert out.failures[0].code == "key_exact"
-    assert "3" in out.failures[0].detail
+def test_undetermined_distractor_goes_to_the_blind_check_instead_of_failing_the_key() -> None:
+    out = aggregate(question([1]), verdicts(correct={1}, undetermined=frozenset({3, 0})))
+    assert out.accepted and out.failures == []
+    assert out.undetermined == (0, 3)
+
+
+def test_undetermined_key_option_still_fails_the_key() -> None:
+    out = aggregate(question([0, 1]), verdicts(correct={0}, undetermined=frozenset({1})))
+    assert not out.accepted and out.undetermined == ()
+    assert out.failures == [
+        Failure("key_exact", "verifier disagrees on options [1]; not determinable: options [1]")
+    ]
+
+
+def test_no_blind_check_when_the_key_disagrees_or_another_criterion_fails() -> None:
+    wrong_key = aggregate(question([1]), verdicts(correct={2}, undetermined=frozenset({3})))
+    assert not wrong_key.accepted and wrong_key.undetermined == ()
+    assert wrong_key.failures[0].detail == (
+        "verifier disagrees on options [1, 2]; not determinable: options [3]"
+    )
+    bad = CriterionVerdict(passed=False, rationale="needs the document")
+    other = aggregate(
+        question([1]), verdicts(correct={1}, undetermined=frozenset({3}), self_contained=bad)
+    )
+    assert not other.accepted
+    assert [f.code for f in other.failures] == ["self_contained"]
+
+
+def test_strict_rule_kept_for_the_offline_tools() -> None:
+    out = aggregate(question([1]), verdicts(correct={1}, undetermined=frozenset({3})), strict=True)
+    assert not out.accepted and out.undetermined == ()
+    assert out.failures == [Failure("key_exact", "not determinable: options [3]")]
 
 
 def test_aggregate_criterion_failure_keeps_rationale() -> None:

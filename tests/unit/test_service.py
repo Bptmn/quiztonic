@@ -104,6 +104,7 @@ async def test_service_falls_back_to_collector_on_hard_timeout(
             generation=SlowAfterFirst("test/generator", always_valid, "generation"),
             verification=verifier,
             judge=verifier,
+            blind=verifier,
         ),
         embeddings=FakeEmbeddings(),
     )
@@ -212,7 +213,12 @@ def test_trace_metadata_carries_reasoning_settings(settings: Settings) -> None:
         reasoning=reasoning,
         seed=1,
     )
-    assert metadata["reasoning"] == {"generation": None, "verification": "low", "judge": None}
+    assert metadata["reasoning"] == {
+        "generation": None,
+        "verification": "low",
+        "judge": None,
+        "blind": "low",
+    }
 
 
 def test_trace_metadata_has_no_document_text(settings: Settings) -> None:

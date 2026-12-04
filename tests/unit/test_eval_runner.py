@@ -66,7 +66,12 @@ async def test_run_suite_writes_json_and_markdown(
     assert set(data["averages"]) >= {"citations_valid", "delivery_rate", "coverage"}
     assert data["averages"]["delivery_rate"] == 1.0
     assert data["models"]["generation"] == settings.models.generation
-    assert data["reasoning"] == {"generation": None, "verification": None, "judge": None}
+    assert data["reasoning"] == {
+        "generation": None,
+        "verification": None,
+        "judge": None,
+        "blind": "low",
+    }
     assert set(data["prompt_versions"]) == {
         "generation",
         "verification",
@@ -283,12 +288,15 @@ def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
         "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
     }
     legacy_hash = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()[:8]
-    assert config_hash(settings) == legacy_hash
-    tuned = settings.model_copy(deep=True)
+    unset = settings.model_copy(deep=True)
+    unset.reasoning.blind = None  # the only effort set by default (blind check, ``low``)
+    assert config_hash(unset) == legacy_hash
+    tuned = unset.model_copy(deep=True)
     tuned.reasoning.verification = "low"
-    other = settings.model_copy(deep=True)
+    other = unset.model_copy(deep=True)
     other.reasoning.judge = "low"
-    assert len({legacy_hash, config_hash(tuned), config_hash(other)}) == 3
+    hashes = {legacy_hash, config_hash(tuned), config_hash(other), config_hash(settings)}
+    assert len(hashes) == 4
 
 
 async def test_report_stem_marks_runs_without_judge(

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.17 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; 0.11 → 0.12 : gains rapides de l'étude des formats ; 0.12 → 0.13 : formats d'entrée de la v1 ; 0.13 → 0.14 : décision C-24 sur le moteur d'OCR ; 0.14 → 0.15 : benchmark figé et versionné, C-25 ; 0.15 → 0.16 : signatures avant le repli sur le texte, plafond de slides, HTML collé ; 0.16 → 0.17 : composant Belebele et référence d'annotation faite par des modèles ; voir l'historique en fin de document) |
+| **Version** | 0.18 (0.1 → 0.2 : détection de langue sur le modèle complet, normalisation NFKC, trace racine `@traceable` avec UUID v7, remplacement hors zones en échec ; 0.2 → 0.3 : retour de l'implémentation du MVP ; 0.3 → 0.4 : corrections de la revue finale du MVP ; 0.4 → 0.5 : page de test `/demo` ; 0.5 → 0.6 : retours du premier test manuel ; 0.6 → 0.7 : tour de réduction du coût par question ; 0.7 → 0.8 : cible de coût du PRD 0.7 ; 0.8 → 0.9 : commandes de benchmark et de rejeu du vérifieur ; 0.9 → 0.10 : mélange reproductible des options à l'assemblage ; 0.10 → 0.11 : démo locale en une commande et logs lisibles dans un terminal ; 0.11 → 0.12 : gains rapides de l'étude des formats ; 0.12 → 0.13 : formats d'entrée de la v1 ; 0.13 → 0.14 : décision C-24 sur le moteur d'OCR ; 0.14 → 0.15 : benchmark figé et versionné, C-25 ; 0.15 → 0.16 : signatures avant le repli sur le texte, plafond de slides, HTML collé ; 0.16 → 0.17 : composant Belebele et référence d'annotation faite par des modèles ; 0.17 → 0.18 : contrôle à l'aveugle des options indéterminables et énoncés inversés interdits ; voir l'historique en fin de document) |
 | **Date** | 2026-11-27 |
 | **Référence** | [PRD.md](PRD.md) v0.4 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -303,6 +303,9 @@ flowchart TD
         pc -->|échec| d{tentative possible ?}
         pc -->|ok| v[verify]
         v -->|accepté| acc[accept]
+        v -->|clé confirmée, option indéterminable| b[blind_check]
+        b -->|aucune autre option défendable| acc
+        b -->|autre option défendable| d
         v -->|rejeté| d
         d -->|oui| g
         d -->|non| fail[give_up]
@@ -311,7 +314,7 @@ flowchart TD
 ```
 
 - **Graphe parent** : `plan` → fan-out `Send("solve_slot", {"slot": s})` pour chaque slot → `replan`. LangGraph n'exécute `replan` qu'une fois tous les slots de la vague terminés. `replan` relance une vague de remplacements via `Send`, ou passe à `finalize`.
-- **Sous-graphe `solve_slot`** : un graphe compilé utilisé comme nœud. Chaque étape (génération, pré-contrôle, vérification) devient une étape visible dans la trace LangSmith.
+- **Sous-graphe `solve_slot`** : un graphe compilé utilisé comme nœud. Chaque étape (génération, pré-contrôle, vérification, contrôle à l'aveugle) devient une étape visible dans la trace LangSmith. `blind_check` ne tourne que si le vérifieur confirme la clé sans pouvoir trancher sur au moins une option (§9.3, v0.18).
 - **Pas de checkpointer** : une requête est une exécution unique et sans état (D2, N-12).
 
 ### 7.2 État et contexte
@@ -389,6 +392,7 @@ Exécutés avant tout appel au vérifieur, du moins cher au plus cher. Le premie
 |---|---|
 | Exactement 4 options, non vides, distinctes après normalisation | `options_invalid` |
 | Clé valide : 1 index pour `single` ; ≥ 2 bonnes et ≥ 1 mauvaise pour `multiple` ; type conforme au slot | `key_invalid` |
+| Énoncé non inversé : il ne demande ni l'option fausse ni l'exception (« Laquelle n'est pas… », « Quelle affirmation est fausse ? », « le moins probable », « Which … NOT », « EXCEPT »), en français comme en anglais *(C-27, v0.18)* | `negated_stem` |
 | Chaque citation : passage existant et extrait trouvé tel quel, après normalisation des espaces, dans le passage | `citation_not_found` |
 | Chaque citation dans la zone ciblée (`focus`) | `citation_out_of_focus` |
 | Chaque bonne réponse couverte par au moins une citation (`supports_options`) | `answer_unsupported` |
@@ -421,9 +425,21 @@ class Verification(BaseModel):
 
 ### 9.3 Agrégation en code
 
-- **Clé exacte (b)** = l'ensemble des options `correct` est égal à `correct_indices`, et aucune option n'est `not_determinable`. C'est calculé par le code à partir des verdicts par option, pas demandé au modèle.
-- **Acceptée** = clé exacte ∧ (a) ∧ (c) ∧ (d) ∧ (e). Le critère (f) est couvert par les pré-contrôles.
+- **Clé exacte (b)** = l'ensemble des options `correct` est égal à `correct_indices`. Un distracteur `not_determinable` ne fait pas échouer la clé à elle seule ; une bonne réponse `not_determinable` la fait échouer, puisqu'elle n'est pas jugée correcte. C'est calculé par le code à partir des verdicts par option, pas demandé au modèle. Le motif `key_exact` garde la forme « verifier disagrees on options [...] » et y ajoute « not determinable: options [...] » quand des options sont indéterminables.
+- **Option indéterminable (v0.18, C-26)** : une option `not_determinable` ne rejette plus la question à elle seule. Si la clé est confirmée et que les critères (a), (c), (d), (e) passent, la question part au **contrôle à l'aveugle** ci-dessous. Avant la v0.18, toute option indéterminable rejetait la question ; les évals, le juge et les rejeux gardent cette règle stricte (`aggregate(..., strict=True)`), pour rester comparables aux mesures passées.
+- **Acceptée** = clé exacte ∧ (a) ∧ (c) ∧ (d) ∧ (e) ∧ (contrôle à l'aveugle passé, s'il a eu lieu). Le critère (f) est couvert par les pré-contrôles.
 - Les motifs d'échec (critère, justification, options en désaccord) alimentent la régénération (F-14) et le rapport (F-17).
+
+#### Contrôle à l'aveugle (`generation/blind.py`, v0.18, C-26)
+
+- **Modèle** : la route `blind` (§10.2), d'une famille différente du générateur et du vérifieur, température 0, effort de raisonnement `low` par défaut.
+- **Entrée** (prompt `blind.md`) : l'énoncé, le type, les options **mélangées** et les passages vus par le vérifieur (passages cités et preuves top-3 par option, fusionnés dans l'ordre du document). Jamais la clé ni l'explication. L'ordre est tiré de `random.Random(f"{seed}:blind:{slot.id}:{attempt}")`, donc reproductible, et la position de la bonne réponse ne porte aucun signal.
+- **Sortie** (`BlindSolution`) : chaque option, jugée défendable ou non, avec une justification. Chaque index affiché doit apparaître une seule fois, sinon la sortie est invalide.
+- **Décision** : la question passe si aucune option hors de la clé n'est défendable. Que le solveur ne retrouve pas la bonne réponse ne la rejette pas : c'est le rôle du vérifieur. Une option hors clé défendable rejette la tentative avec `blind_defensible` ; la justification du solveur alimente la régénération.
+- **Échecs d'appel** : délai dépassé (`timeout`) et erreur fournisseur (`upstream_error`) comptent comme les autres échecs de fournisseur (C-15) ; une sortie inutilisable donne `blind_output_invalid`. Dans les trois cas la tentative est rejetée et l'historique garde la candidate, pour que la régénération voie ce qui a été tenté.
+- **Bornes** : l'appel est borné par `min(blind_timeout_s, temps restant)` et le nœud par la même `TimeoutPolicy` que les autres appels LLM ; il compte dans le budget de tentatives et l'échéance du créneau, et son coût est étiqueté `task:blind`.
+- **Rapport** : `GenerationReport.blind_check` compte les questions contrôlées (`checked`), rejetées (`rejected`) et les appels en échec (`failed`) ; `models.blind` nomme le modèle.
+- **Mesuré** : `evals/results/UNDETERMINED.md` (choix de la règle) et `evals/results/bench-v1/RULE_B.md` (run `dev` de la v0.18 : rejet au premier passage de 34 % à 21 %, coût par question livrée −0,0006 $, 37 appels du solveur pour 230 vérifications, 1 refus, aucun délai dépassé).
 
 ### 9.4 Doublons
 
@@ -464,6 +480,7 @@ class StructuredModel(Protocol):
 | `generation` | QCM candidats | `anthropic/claude-haiku-5.5` | 0,10 / 0,50 |
 | `verification` | verdicts | `openai/gpt-oss-120b` (raisonnement obligatoire, effort `medium` par défaut ; `openai/gpt-6-luna` jusqu'au 2026-12-02) | 0,03 / 0,19 (relevé le 2026-12-02) |
 | `embeddings` | index, preuves, doublons | `openai/text-embedding-3-small` | 0,02 |
+| `blind` (v0.18) | contrôle à l'aveugle des options indéterminables (§9.3), appelé seulement dans ce cas | `deepseek/deepseek-v4-flash-0731` (effort `low`, température 0) | 0,0003 à 0,0004 $ par appel mesurés (`evals/results/UNDETERMINED.md`) |
 | `judge` (évaluation uniquement) | notation hors production | `google/gemini-4-hydrogen` | 1,50 / 7,50 |
 | `ocr` (P1) | transcription des pages | candidats du benchmark OCR | — |
 
@@ -474,7 +491,8 @@ Le plan de couverture étant déterministe (C-5), il n'a pas de modèle (le PRD 
 Au démarrage, le catalogue `GET /api/v1/models` (public) est chargé une fois. Pour chaque tâche, on vérifie que :
 - le modèle existe ;
 - il prend en charge `structured_outputs` (et l'entrée image pour l'OCR) ;
-- le générateur et le vérifieur ont des préfixes de fournisseur différents, sauf `QUIZTONIC_ALLOW_SAME_FAMILY=true` (dérogation consignée dans le rapport).
+- le générateur et le vérifieur ont des préfixes de fournisseur différents, et le solveur à l'aveugle (`blind`) un préfixe différent des deux, sauf `QUIZTONIC_ALLOW_SAME_FAMILY=true` (dérogation consignée dans le rapport) ;
+- l'effort de raisonnement demandé (`QUIZTONIC_REASONING__<TÂCHE>`) fait partie de ceux que le modèle annonce.
 
 Si OpenRouter est injoignable au démarrage, l'application démarre mais `/v1/ready` renvoie 503 jusqu'à ce que la validation réussisse.
 
@@ -581,19 +599,24 @@ Les champs inconnus sont refusés à tous les niveaux (`source`, `options`, `foc
     "by_type": { "single": 7, "multiple": 3 },
     "by_difficulty": { "easy": 3, "medium": 5, "hard": 2 },
     "attempts": 13, "regenerations": 3, "replacements": 0, "first_pass_rejections": 3,
-    "rejections": { "citation_not_found": 1, "key_exact": 2 },
+    "rejections": { "citation_not_found": 1, "key_exact": 1, "blind_defensible": 1 },
+    "blind_check": { "checked": 2, "rejected": 1, "failed": 0 },
     "coverage": 0.9,
-    "cost": { "total_usd": 0.0214, "complete": true,
-              "by_task": { "generation": 0.0108, "verification": 0.0101, "embeddings": 0.0005 } },
+    "cost": { "total_usd": 0.0222, "complete": true,
+              "by_task": { "generation": 0.0108, "verification": 0.0101, "embeddings": 0.0005,
+                           "blind": 0.0008 } },
     "latency_ms": 41250,
     "models": { "generation": "anthropic/claude-haiku-5.5", "verification": "openai/gpt-oss-120b",
-                "embeddings": "openai/text-embedding-3-small" },
+                "embeddings": "openai/text-embedding-3-small",
+                "blind": "deepseek/deepseek-v4-flash-0731" },
     "seed": 81723, "partial_reason": null,
     "warnings": [], "skipped_pages": [], "damaged_pages": [],
     "request_id": "req_…", "trace_id": "…"
   }
 }
 ```
+
+`blind_check` (v0.18) compte les questions passées au contrôle à l'aveugle (`checked`), celles qu'il a rejetées (`rejected`, égal à `rejections.blind_defensible`) et ses appels en échec (`failed`) ; tout est à zéro quand aucune option n'est restée indéterminable.
 
 Les avertissements sont des codes stables : `pages_skipped`, `text_layer_damaged`, `language_unsupported`, `credit_limit_reached`. `skipped_pages` et `damaged_pages` donnent les numéros des pages PDF concernées (§4.2) ; ils sont vides pour du texte.
 
@@ -634,14 +657,15 @@ Toute réponse porte `X-Request-ID`. Dès qu'une route de quiz a généré le `t
 |---|---|---|
 | `OPENROUTER_API_KEY` | — (requis) | Clé OpenRouter |
 | `QUIZTONIC_API_KEY_HASHES` | — (requis) | Empreintes des clés client |
-| `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE` | voir §10.2 | Routage par tâche |
-| `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE` | vide (défaut du modèle) | Effort de raisonnement OpenRouter (`none` … `max`), validé contre le catalogue |
-| `QUIZTONIC_ALLOW_SAME_FAMILY` | `false` | Dérogation D7 |
+| `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE`, `__BLIND` | voir §10.2 | Routage par tâche |
+| `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE`, `__BLIND` | vide (défaut du modèle), sauf `__BLIND` : `low` | Effort de raisonnement OpenRouter (`none` … `max`), validé contre le catalogue ; une valeur vide revient au défaut du modèle |
+| `QUIZTONIC_ALLOW_SAME_FAMILY` | `false` | Dérogation D7 (couvre aussi la famille du solveur à l'aveugle) |
 | `QUIZTONIC_OPENROUTER_DATA_COLLECTION` / `_ZDR` | `deny` / `false` | Politique de données |
 | `QUIZTONIC_GENERATION__DEADLINE_S` | `120` | Échéance serveur |
 | `QUIZTONIC_GENERATION__ATTEMPT_BUDGET_FACTOR` | `2.0` | Budget = facteur × N |
 | `QUIZTONIC_GENERATION__MAX_REGENERATIONS` | `2` | Par question |
 | `QUIZTONIC_GENERATION__MAX_CONCURRENCY` | `10` | Tâches parallèles du graphe |
+| `QUIZTONIC_GENERATION__BLIND_TIMEOUT_S` | `60` | Délai d'un appel du solveur à l'aveugle (§9.3), borné aussi par l'échéance |
 | `QUIZTONIC_LIMITS__MAX_FILE_MB`, `__MAX_PAGES`, `__MAX_CHARS`, `__MIN_CHARS` | `20`, `100`, `250000`, `500` | Plafonds |
 | `QUIZTONIC_CORS_ORIGINS` | vide | CORS (F-12) |
 | `QUIZTONIC_DEMO_ENABLED` | `true` | Page de test `GET /demo` (et redirection de `/`) |
@@ -679,6 +703,7 @@ Les réglages sont bornés au démarrage : durées et facteur de budget > 0, con
   - `quiztonic replay-verifier --from <rapport.json> --model <modèle> --budget-usd <plafond>` rejoue les questions candidates enregistrées dans des rapports d'évaluation à travers un autre vérifieur, sans régénérer. Les vérifieurs sont ainsi comparés sur les mêmes questions, avec beaucoup moins de bruit. Le plafond est vérifié avant chaque vérification : elle n'est lancée que si la dépense cumulée plus le coût moyen des vérifications terminées tient dans le plafond (aucune estimation avant la première), les vérifications en cours se terminent, et le rapport indique que le rejeu a été interrompu par le plafond. Avant toute vérification, il refuse les questions qui citent un passage absent du document réingéré. Le suffixe que l'assemblage ajoute à l'énoncé d'une question livrée à réponses multiples est retiré avant le rejeu. Une sortie invalide du vérifieur (indices d'options incorrects) n'est pas un verdict : elle est comptée à part des erreurs d'appel et, comme elles, exclue de l'accord et des rejets. Il écrit le JSON et le Markdown de rejeu (accord avec le vérifieur d'origine, « n/d » sans aucun verdict, erreurs, sorties invalides, rejets critiques manqués avec la liste des questions concernées, rejets supplémentaires, coût par vérification) dans `evals/benchmark/`.
   - `quiztonic replay-verifier … --plant <défaut>` (répétable, avec `--per-kind`, 50 par défaut, et `--seed`, 0 par défaut) mesure ce que le vérifieur attrape à coup sûr : au lieu de rejouer les questions enregistrées, il rejoue uniquement des questions acceptées par la référence, abîmées volontairement. `wrong_key` remplace une bonne réponse de la clé par celle d'un distracteur (code attendu `key_exact`) ; `true_distractor` transforme une question à réponses multiples en réponse unique en ne gardant qu'une bonne réponse, les autres, vraies, restant parmi les options (`key_exact`) ; `wrong_passage` remplace chaque passage cité par le voisin le plus proche dans l'ordre du document (le suivant, puis le précédent, puis plus loin) qui n'est pas cité d'origine et ne contient aucun extrait cité (`faithfulness`) ; une question sans tel voisin n'est pas éligible. Le tirage par type utilise `random.Random(f"{seed}:{type}")` sur les éléments éligibles et prend `min(per-kind, éligibles)`, donc il est reproductible. Les éléments plantés portent `defect`, `reference_accepted=False` et le code attendu. Le rapport ajoute `defect_detection` (par type : éléments jugés, détectés pour n'importe quel motif, détectés avec le code attendu ; erreurs et sorties invalides exclues) et une section « Défauts plantés » ; le rapport enregistre `seed` et `per_kind`, et la distance moyenne, en passages, entre chaque passage cité et son remplaçant pour `wrong_passage`. Les éléments plantés sont rejoués en alternant les types (un de chacun à tour de rôle), pour qu'un arrêt par le plafond coupe tous les types à égalité. Les fichiers portent `_plant-<types>` dans leur nom, suivi de `_s<seed>_n<per-kind>` quand la graine ou le nombre diffère des défauts, pour ne jamais écraser un rapport existant. Le taux de détection de `wrong_passage` est une borne basse : le passage voisin peut encore étayer la réponse (les passages se recouvrent de 150 caractères et seuls les extraits sont exclus, pas les paraphrases) et les preuves que le vérifieur récupère dans tout le document peuvent contenir le passage d'origine.
   - `quiztonic answer-check --from <rapport.json> --model <modèle> --budget-usd <plafond>` demande à un modèle bon marché de répondre aux questions livrées, pour mesurer si elles se devinent. Le modèle passé en argument est celui qui est appelé, et son entrée du catalogue est vérifiée avant toute dépense. Les options sont mélangées par question avec `random.Random(f"{seed}:{indice}")` (`--seed`, 0 par défaut) et la clé est renumérotée, car les questions enregistrées avant le mélange à l'assemblage ont leur bonne réponse en A dans 63 % des cas ; une réponse est juste quand l'ensemble choisi égale la clé (un indice hors bornes ou en double la rend fausse). Le modèle ne voit jamais la clé, l'explication ni les extraits cités (prompt `answer.md`, hors du hash de configuration). Condition `options_only` : énoncé et options seuls, exactitude globale, par type, par difficulté, et pour les questions à réponse unique selon que la bonne réponse est l'option la plus longue (égalités comprises) ou non, à comparer aux 25 % du hasard. Condition `single_passage` : pour chaque question difficile qui cite au moins deux passages distincts, un appel par passage cité ; le rapport donne le nombre de ces questions, combien sont résolues avec au moins un passage seul, et l'exactitude par appel. Les appels `single_passage` sont répartis régulièrement parmi les appels `options_only`, pour qu'un arrêt par le plafond ne les supprime pas tous ; le rapport donne aussi le nombre de questions dont tous les appels ont été jugés, et avertit qu'un score `options_only` au-dessus du hasard mêle devinabilité et culture générale du modèle. Plafond et concurrence comme `replay-verifier` ; les erreurs d'appel sont comptées à part. Il écrit `evals/benchmark/<date>_answer_<modèle>_<empreinte>.json` et `.md`.
+  - `quiztonic key-rules --runs <rapport.json> --replay <rejeu.json> --blind <solveur.json>` recalcule hors ligne, sans appel de modèle, le rejet au premier passage, les tentatives, les questions livrées et le coût par question livrée sous plusieurs règles de clé (stricte, (a), (c), (b)), à partir des verdicts enregistrés ; `quiztonic blind-solve --model <modèle> --budget-usd <plafond>` (payant) passe ces candidates par le solveur à l'aveugle du produit (même prompt, même mélange, route `blind`) et enregistre son verdict et sa latence par appel (v0.18).
   - Les rapports de chaque run mesuré restent dans `evals/results/`.
 
 ### 15.1 Benchmark figé et versionné (C-25)
@@ -830,6 +855,8 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | C-23 | python-docx et python-pptx (MIT) pour DOCX et PPTX | MarkItDown ; Docling ; Unstructured | Légers, et ils donnent la main sur les titres, les tableaux, les notes de slides et la localisation. MarkItDown tirerait magika et onnxruntime sans mieux faire ; Docling et Unstructured pèsent jusqu'à plus d'un Go pour une instance à 20 $ par mois |
 | C-24 | OCR par modèle de vision, page par page, via OpenRouter (D13) | Moteur `mistral-ocr` du plugin PDF d'OpenRouter | Étude des formats du 2026-12-02 : 0,0004 à 0,0007 $ par page pour cinq modèles de vision contre 0,002 $ ; découpage par page du moteur observé mais non documenté, alors que les citations en dépendent ; prompt, schéma et modèle (benchmark F-38) restent maîtrisés. Le moteur sert de témoin au benchmark OCR et de repli possible : il lit une page couchée que deux modèles de vision sur cinq ratent |
 | C-25 | Benchmark figé : un dossier par version majeure, fichiers épinglés par SHA-256, `SHA256SUMS` et cœur épinglés dans les tests, splits `dev` et `test`, release GitHub pour les téléchargements, comparaison appariée par document | Suites `mini`/`fiction`/`long` corrigées en place ; datasets LangSmith versionnés comme source de vérité ; Git LFS ; fichiers téléchargés depuis leur seule URL | Les suites ont servi au réglage et sont trop petites pour conclure sous 7 points ; corriger en place rend les anciens runs incomparables (MMLU, SWE-bench) ; LangSmith ne garde ni les fichiers source ni la règle des lectures du `test`, et ne bloque pas une modification ; LFS facture la bande passante de la CI ; 38 % des pages de 2013 ont disparu (stratégie de benchmark, §2) |
+| C-26 | Règle (b) : un distracteur `not_determinable` ne rejette plus la question à lui seul ; un solveur à l'aveugle d'une troisième famille (`deepseek/deepseek-v4-flash-0731`, effort `low`), qui ne voit ni la clé ni l'explication, doit ne trouver aucune option défendable hors de la clé (§9.3) | Règle stricte d'avant (toute option indéterminable rejette) ; (a) accepter l'indéterminable sans contrôle ; (c) selon le type ; escalade vers le document entier | Décision de Baptiste du 2026-12-03 sur `evals/results/UNDETERMINED.md` : sur les verdicts enregistrés de bench-v1, le rejet au premier passage baisse d'environ 11 points et le coût par question livrée d'environ 12 %, et le trou mesuré de (a) (un distracteur vrai non cité) est refermé ; l'escalade coûte 11 à 33 % de plus. Les évals, le juge et les rejeux gardent la règle stricte pour rester comparables |
+| C-27 | Énoncés inversés interdits : règle 11 du prompt de génération et pré-contrôle déterministe FR/EN `negated_stem` (§9.1) | Les laisser passer ; une règle de prompt seule ; un critère du vérifieur | Un énoncé « laquelle n'est pas… » fait d'une option fausse la bonne réponse, ce que la clé exacte et le contrôle à l'aveugle ne savent pas lire (Belebele en contient 48 sur 200). Le pré-contrôle coûte zéro appel ; il ne marque que 2 des 3 682 énoncés enregistrés, deux vrais énoncés inversés, et laisse passer les négations légitimes (« Pourquoi le plastique ne conduit-il pas… ») |
 
 ---
 
@@ -853,3 +880,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.15 | 2026-12-03 | Benchmark figé et versionné (PRD 0.14, N-1, N-2, F-38). Nouveau §15.1 : jeu `bench-v1`, gel par `SHA256SUMS` et cœur, splits `dev` et `test` avec 3 lectures par version, niveaux, contamination, commandes `quiztonic bench` et `make bench-*`, comparaison appariée par document et seuils de régression du manifeste, composants vérifieur et OCR. §16 : tests du gel et de l'outillage. §22 : C-25. |
 | 0.16 | 2026-12-03 | Décisions de l'auteur sur le corpus (PRD 0.15). §4.6 : le plafond de 100 pages couvre les slides PPTX, les slides sans texte comptent dans les pages à OCRiser. §4.7 : signatures RTF, XML et SVG, HTML, WebVTT et SRT testées avant le repli sur le texte, réservé aux extensions `.txt` et `.md` ; HTML collé converti par l'extracteur de F-6 avec l'avertissement `html_converted`. |
 | 0.17 | 2026-12-03 | Benchmark `bench-v1` 1.1.0 et 1.2.0 (PRD 0.16, N-2). §15.1 : composant `belebele` et commandes `belebele-sample`, `belebele` ; référence d'annotation du vérifieur faite par des modèles (Claude avec un raisonnement poussé, Mistral Large, arbitrage des désaccords, confiance par étiquette), commandes `annotate-llm` et `belebele-labels`, `annotate-page --annotator`. Benchmark 1.2.0. |
+| 0.18 | 2026-12-04 | Règle (b) et énoncés inversés (PRD 0.17, F-13, N-3). §7.1 : nœud `blind_check` du sous-graphe. §9.1 : pré-contrôle `negated_stem`. §9.3 : un distracteur indéterminable ne rejette plus à lui seul, contrôle à l'aveugle (motifs `blind_defensible`, `blind_output_invalid`), règle stricte gardée pour les évals. §10.2 : route `blind`. §10.3 : contrôle de famille du solveur. §12.3 : `blind_check` et `models.blind` dans le rapport. §13 : `QUIZTONIC_MODELS__BLIND`, `QUIZTONIC_REASONING__BLIND`, `QUIZTONIC_GENERATION__BLIND_TIMEOUT_S`. §22 : C-26, C-27. |

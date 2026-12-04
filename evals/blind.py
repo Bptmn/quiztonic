@@ -1,5 +1,7 @@
-"""Blind solver for the ``lenient_blind`` key rule (``evals.key_rules``).
+"""Blind solver for the ``lenient_blind`` key rule (``evals.key_rules``), measured offline.
 
+The product runs the same check in its pipeline (rule (b), ``quiztonic.generation.blind``): this
+module reuses its prompt, schema, shuffle and decision, so a replay measures what production does.
 A cheap model of another family sees the stem, the options (shuffled per candidate, so the
 position of the key carries no signal) and the passages the verifier saw (cited passages and the
 top-3 evidence per option, merged in document order), but neither the key nor the explanation.
@@ -12,7 +14,7 @@ verifier refuted every distractor, the rule does not call the solver.
 
 import hashlib
 import json
-import random
+import time
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
@@ -28,32 +30,22 @@ from evals.key_rules import (
     needs_blind,
     verdict_from_statuses,
 )
-from evals.replay import VERIFIER_CODES, ReplayItem, ReplayReport, _block_ids, _usd, run_budgeted
+from evals.replay import VERIFIER_CODES, ReplayItem, ReplayReport, _usd, run_budgeted
 from evals.report import SuiteReport, _pct, _table
 from evals.runner import tracked
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuestionType
-from quiztonic.generation.generator import format_passage
-from quiztonic.generation.schemas import CandidateQuestion
-from quiztonic.generation.verifier import gather_evidence
+from quiztonic.generation import blind as product
+from quiztonic.generation.blind import blind_decision
+from quiztonic.generation.schemas import BlindOption, BlindSolution, CandidateQuestion
+from quiztonic.generation.verifier import evidence_passage_ids
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
-from quiztonic.llm.prompts import render
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
 from quiztonic.retrieval.index import PassageIndex
 
-
-class BlindOption(BaseModel):
-    index: int
-    defensible: bool
-    rationale: str
-
-
-class BlindSolution(BaseModel):
-    """The solver's judgement of every option, indexed as shown (shuffled)."""
-
-    options: list[BlindOption]
+__all__ = ["BlindOption", "BlindSolution", "blind_decision"]
 
 
 class BlindItem(BaseModel):
@@ -82,6 +74,7 @@ class BlindOutcome(BaseModel):
     rationales: list[str]  # by original index; empty when the call failed
     accepted: bool | None  # no option outside the key is defensible
     error: str | None
+    latency_s: float | None = None  # wall time of the call; None in reports before 2026-12-04
 
 
 class BlindReport(BaseModel):
@@ -100,32 +93,21 @@ class BlindReport(BaseModel):
 
 def shuffled_order(key: str, seed: int, count: int) -> list[int]:
     """``order[shown] = original`` index, drawn with ``random.Random(f"{seed}:{key}")``."""
-    order = list(range(count))
-    random.Random(f"{seed}:{key}").shuffle(order)  # noqa: S311 - not crypto
-    return order
-
-
-def blind_decision(defensible: Sequence[int], correct_indices: Sequence[int]) -> bool:
-    """Accept when no option outside the key is defensible."""
-    return set(defensible) <= set(correct_indices)
+    return product.shuffled_order(f"{seed}:{key}", count)
 
 
 def build_blind_messages(
-    document: Document, item: BlindItem, evidence: Sequence[str], order: Sequence[int]
+    document: Document, item: BlindItem, evidence_ids: Sequence[str], order: Sequence[int]
 ) -> list[BaseMessage]:
     """Render the blind prompt: options in ``order``, cited and evidence passages merged."""
     candidate = item.candidate
-    wanted = {c.passage_id for c in candidate.citations} | set(_block_ids(evidence))
-    shown = [p.id for p in document.passages if p.id in wanted]
-    return render(
-        "blind",
+    return product.build_blind_messages(
+        document,
         question_type=item.type,
         stem=candidate.stem,
-        options="\n".join(
-            f"{shown_index}) {candidate.options[original]}"
-            for shown_index, original in enumerate(order)
-        ),
-        passages="\n\n".join(format_passage(document, pid) for pid in shown),
+        options=candidate.options,
+        order=order,
+        passage_ids=[*(c.passage_id for c in candidate.citations), *evidence_ids],
     )
 
 
@@ -152,10 +134,13 @@ async def solve_item(
         "undetermined": item.undetermined,
     }
     order = shuffled_order(item.key, seed, len(candidate.options))
+    started = time.perf_counter()
     try:
-        evidence = await gather_evidence(index, document, candidate.stem, candidate.options)
+        evidence_ids = await evidence_passage_ids(
+            index, document, candidate.stem, candidate.options
+        )
         solution = await model.ainvoke(
-            build_blind_messages(document, item, evidence, order),
+            build_blind_messages(document, item, evidence_ids, order),
             BlindSolution,
             timeout_s=timeout_s,
             tags=["task:blind", "blind"],
@@ -164,25 +149,25 @@ async def solve_item(
         return BlindOutcome(
             **identity, defensible=None, rationales=[], accepted=None, error=type(exc).__name__
         )
-    shown = sorted(option.index for option in solution.options)
-    if shown != list(range(len(order))):
+    latency_s = round(time.perf_counter() - started, 3)
+    try:
+        verdict = product.read_solution(solution, order)
+    except ModelOutputError:
         return BlindOutcome(
-            **identity, defensible=None, rationales=[], accepted=None, error="invalid_indexes"
+            **identity,
+            defensible=None,
+            rationales=[],
+            accepted=None,
+            error="invalid_indexes",
+            latency_s=latency_s,
         )
-    rationales = [""] * len(order)
-    defensible: list[int] = []
-    for option in solution.options:
-        original = order[option.index]
-        rationales[original] = option.rationale
-        if option.defensible:
-            defensible.append(original)
-    defensible.sort()
     return BlindOutcome(
         **identity,
-        defensible=defensible,
-        rationales=rationales,
-        accepted=blind_decision(defensible, candidate.correct_indices),
+        defensible=list(verdict.defensible),
+        rationales=list(verdict.rationales),
+        accepted=blind_decision(verdict.defensible, candidate.correct_indices),
         error=None,
+        latency_s=latency_s,
     )
 
 

@@ -1,0 +1,123 @@
+{
+  "blind_cost_per_call_usd": 0.00034984927915933096,
+  "blind_model": "deepseek/deepseek-v4-flash-0731",
+  "date": "2026-12-04",
+  "replays": [],
+  "suites": [
+    {
+      "cost_per_attempt_usd": 0.0018936495147058822,
+      "escalation_cost_usd": null,
+      "fixed_cost_usd": 0.01325542,
+      "recorded_attempts": 544,
+      "recorded_delivered": 359,
+      "rules": {
+        "by_type": {
+          "attempts": 484,
+          "blind_calls": 0,
+          "delivered": 363,
+          "escalations": 0,
+          "first_pass_rejections": 83,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 42
+        },
+        "lenient": {
+          "attempts": 469,
+          "blind_calls": 0,
+          "delivered": 363,
+          "escalations": 0,
+          "first_pass_rejections": 76,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 52
+        },
+        "lenient_blind": {
+          "attempts": 473,
+          "blind_calls": 53,
+          "delivered": 363,
+          "escalations": 0,
+          "first_pass_rejections": 79,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 49
+        },
+        "strict": {
+          "attempts": 544,
+          "blind_calls": 0,
+          "delivered": 359,
+          "escalations": 0,
+          "first_pass_rejections": 119,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 0
+        }
+      },
+      "sources": [
+        "2026-12-03_full_4627ea8a_nojudge"
+      ],
+      "suite": "bench-v1:full"
+    },
+    {
+      "cost_per_attempt_usd": 0.0017835240991150442,
+      "escalation_cost_usd": null,
+      "fixed_cost_usd": 0.009698640000000001,
+      "recorded_attempts": 565,
+      "recorded_delivered": 354,
+      "rules": {
+        "by_type": {
+          "attempts": 485,
+          "blind_calls": 0,
+          "delivered": 361,
+          "escalations": 0,
+          "first_pass_rejections": 91,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 53
+        },
+        "lenient": {
+          "attempts": 480,
+          "blind_calls": 0,
+          "delivered": 361,
+          "escalations": 0,
+          "first_pass_rejections": 88,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 56
+        },
+        "lenient_blind": {
+          "attempts": 480,
+          "blind_calls": 56,
+          "delivered": 361,
+          "escalations": 0,
+          "first_pass_rejections": 88,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 56
+        },
+        "strict": {
+          "attempts": 565,
+          "blind_calls": 0,
+          "delivered": 354,
+          "escalations": 0,
+          "first_pass_rejections": 130,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 0
+        }
+      },
+      "sources": [
+        "2026-12-03_dev_4627ea8a_nojudge_r1",
+        "2026-12-03_dev_4627ea8a_nojudge_r2"
+      ],
+      "suite": "bench-v1:dev"
+    }
+  ]
+}
