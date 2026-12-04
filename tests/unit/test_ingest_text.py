@@ -1,4 +1,5 @@
 import hashlib
+import textwrap
 
 import pytest
 
@@ -58,3 +59,17 @@ def test_ingest_text_with_lone_surrogate():
     assert "�" in doc.text
     doc.text.encode("utf-8")
     assert doc.fingerprint == hashlib.sha256(raw.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def test_plain_text_keeps_list_items_and_one_paragraph_per_line() -> None:
+    # Wrapped text: list items keep their line (lines.py); Markdown is not concerned.
+    wrapped = "\n".join(textwrap.wrap(PARAGRAPH * 6, width=72))
+    raw = f"{wrapped}\nIngrédients :\n- farine\n- sucre"
+    doc = ingest(TextSource(text=raw, format="plain"), Limits())
+    assert doc.text.endswith(f"{PARAGRAPH.strip()}\nIngrédients :\n- farine\n- sucre")
+    assert doc.text.count("\n") == 3
+    # One paragraph per line, as copied from a web page: every newline is kept.
+    raw = "\n".join([PARAGRAPH.strip()] * 6)
+    doc = ingest(TextSource(text=raw, format="plain"), Limits())
+    assert doc.text == raw
+    assert all(doc.text[p.start - 1] == "\n" for p in doc.passages if p.start)

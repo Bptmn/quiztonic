@@ -9,7 +9,6 @@ untouched, so offsets and citations work as before.
 """
 
 import ctypes
-import re
 import statistics
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -18,6 +17,7 @@ from enum import Enum
 import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 
+from quiztonic.ingestion.lines import SHORT_LINE, ends_sentence, starts_list_item
 from quiztonic.ingestion.normalize import LINE_BREAK, PARAGRAPH_BREAK
 
 WRAP = "\r\n"
@@ -34,15 +34,7 @@ _PITCH_RANGE = (0.5, 3.0)
 _PITCH_WINDOW = 3  # breaks on each side that give the local pitch
 _DEFAULT_PITCH = 1.2
 _SPACE = 0.25  # width of a space
-_SHORT_LINE = 0.6  # share of the column width below which a line is short
 _WINDOW = 5  # lines on each side that give the right margin of a block
-
-# A list item: a bullet glyph, a dash, Word's "o" sub-bullet, "1)", "1.", "a)" or "1.2".
-_LIST_MARKER = re.compile(
-    r"[•●○◦▪■□❏➢►→✓✔❖\uf0a7\uf0b7\uf0d8]"
-    r"|(?:[-\u2013\u2014*o]|\d{1,2}[.)]|[a-z]\)|\d{1,2}(?:\.\d{1,2})+\.?)\s"
-)
-_SENTENCE_END = re.compile(r"[.!?:;…][\"'»)\]]*$")
 
 
 @dataclass(frozen=True)
@@ -173,9 +165,7 @@ def _separator(
         return WRAP
     if block in (_Block.FONT, _Block.GAP):
         return PARAGRAPH_BREAK
-    ends = bool(_LIST_MARKER.match(below_text.lstrip())) or _ends_here(
-        above, below, below_text, margin, geometric
-    )
+    ends = starts_list_item(below_text) or _ends_here(above, below, below_text, margin, geometric)
     if not ends:
         return WRAP
     return PARAGRAPH_BREAK if block is _Block.COLUMN else LINE_BREAK
@@ -190,12 +180,12 @@ def _ends_here(above: Line, below: Line, below_text: str, margin: float, geometr
     space = _SPACE * below.size if geometric else 1.0
     if above.right + space + below.first_word > margin:
         return False
-    if _SENTENCE_END.search(above.text):
+    if ends_sentence(above.text):
         return True
     first = below_text.lstrip()[:1]
     if first and not first.islower():
         return True
-    return above.right - above.left < _SHORT_LINE * (margin - above.left)
+    return above.right - above.left < SHORT_LINE * (margin - above.left)
 
 
 def _block(above: Line | None, below: Line | None, pitch: float) -> _Block | None:

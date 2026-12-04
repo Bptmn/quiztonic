@@ -141,7 +141,7 @@
   "passages": 102,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "24d546d0b3432953ffde701337fca14c9b3ccfff62aa694553286262918762ee"
+  "text_sha256": "1488b24043329ad83a955c123dd1c5530df0c36c73fccd39c5f96d36c3cb0217"
  },
  "documents/mini-en-plate-tectonics/plate_tectonics.md": {
   "chars": 9473,
@@ -174,7 +174,7 @@
   "passages": 10,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "8cd09c528b75a4f5e6179c1df040ac726ff5e58ecce279a3463dad4141339abb"
+  "text_sha256": "dfc17b39cab8caf7bbcc521ac3b90fbd079bd61ca5223839bc26b687136d800a"
  },
  "documents/mini-fr-photosynthese/photosynthese.pdf": {
   "chars": 9775,
@@ -196,7 +196,7 @@
   "passages": 12,
   "sections": 1,
   "skipped_pages": [],
-  "text_sha256": "edd3682e8d1ec66f0a240205bab2c4dec076252ad88b5dfde3c940c1a971a312"
+  "text_sha256": "2402a13d9d33653d423315b7fa9cf0a52cdedadad66c1c43c56667c5c2843e52"
  },
  "documents/mini-fr-photosynthese/variants/scan.pdf": {
   "document": "mini-fr-photosynthese",
