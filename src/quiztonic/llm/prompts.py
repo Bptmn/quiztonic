@@ -28,7 +28,12 @@ def render(
     Raises ``KeyError`` when a template variable is missing. Substitution is single-pass, so a
     ``$`` inside a substituted value (for example passage text) is never interpreted.
     """
-    system, separator, user = _read(name).partition(_SEPARATOR)
+    return render_text(_read(name), name=name, **variables)
+
+
+def render_text(text: str, *, name: str = "prompt", **variables: str) -> list[BaseMessage]:
+    """``render`` for a prompt given as text, such as a candidate prompt tried offline."""
+    system, separator, user = text.partition(_SEPARATOR)
     if not separator:
         raise ValueError(f"prompt {name!r} has no ---USER--- separator")
     return [
