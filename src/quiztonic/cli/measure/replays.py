@@ -31,6 +31,20 @@ class DefectKind(StrEnum):
     uncited_true_distractor = "uncited_true_distractor"
 
 
+def refuse_mixed_profiles(
+    runs: list[Path], replays: list[Path] | None = None, results_dir: Path = Path("evals/results")
+) -> None:
+    """Exit 2 before any spend when the runs (and the runs the replays read) do not share one
+    request profile: they asked different questions (``evals.bench.profiles``)."""
+    from evals.key_rules import check_inputs_profile
+
+    try:
+        check_inputs_profile(runs, replays or [], results_dir)
+    except ValueError as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(code=2) from None
+
+
 RETIRED_EVAL = (
     "`quiztonic eval` is retired: the eval suites mini, fiction and long now live in the quality "
     "bench (bench-v1, DESIGN C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
@@ -125,6 +139,7 @@ def replay_verifier_command(
     missing = [path for path in sources if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
+    refuse_mixed_profiles(sources)
     configure_logging()
     settings = apply_candidate(
         eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
@@ -209,6 +224,7 @@ def retrieval_check_command(
     missing = [path for path in [*sources, *oracle] if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from/--oracle")
+    refuse_mixed_profiles(sources)
     configure_logging()
     settings = eval_settings()
 
@@ -275,6 +291,7 @@ def answer_check_command(
     missing = [path for path in sources if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
+    refuse_mixed_profiles(sources)
     configure_logging()
     # The answering model is the verification-task model of these settings, so the catalog
     # check below covers the model id given on the command line.
@@ -381,6 +398,7 @@ def key_rules_command(
     from evals.key_rules import build_key_rules_report, group_runs, load_replays, write_key_rules
     from evals.runner import DATASETS_DIR
 
+    refuse_mixed_profiles(runs, list(dict.fromkeys([*replays, *paired, *whole])), results_dir)
     settings = offline_settings()
     blind_reports = [BlindReport.model_validate_json(p.read_text(encoding="utf-8")) for p in blind]
     costs = [r.cost_per_call_usd for r in blind_reports if r.cost_per_call_usd is not None]
@@ -458,6 +476,7 @@ def blind_solve_command(
     from evals.runner import DATASETS_DIR
     from quiztonic.config import model_family
 
+    refuse_mixed_profiles(runs, replays, results_dir)
     configure_logging()
     base = offline_settings() if dry_run else eval_settings()
     family = model_family(model)

@@ -14,6 +14,8 @@ import typer
 
 from quiztonic.cli.measure.common import (
     DatasetOption,
+    ProfileName,
+    ProfileOption,
     TierOption,
     eval_settings,
     load_bench,
@@ -77,14 +79,15 @@ def estimate_command(
     dataset: DatasetOption = "bench-v1",
     judge: Annotated[bool, typer.Option(help="Include the LLM judge.")] = False,
     repeat: Annotated[int, typer.Option(min=1)] = 1,
+    profile: ProfileOption = ProfileName.mixed,
 ) -> None:
     """Expected cost of a run (free)."""
     bench = load_bench(dataset)
     from evals.bench.run import estimate
 
-    planned = estimate(bench, tier, judge=judge, settings=offline_settings())
+    planned = estimate(bench, tier, judge=judge, settings=offline_settings(), profile=profile.value)
     typer.echo(
-        f"{tier}: {planned.questions} questions x {repeat} run(s): generation "
+        f"{tier} ({profile.value}): {planned.questions} questions x {repeat} run(s): generation "
         f"{planned.generation_usd * repeat:.2f} $, judge {planned.judge_usd * repeat:.2f} $, "
         f"total {planned.total_usd * repeat:.2f} $ ({planned.basis})"
     )
@@ -102,6 +105,7 @@ def run_command(
     ] = None,
     langsmith: LangSmithFlag = False,
     use_cache: CacheFlag = True,
+    profile: ProfileOption = ProfileName.mixed,
 ) -> None:
     """Run a tier against the real models and record it (paid: estimate first)."""
     bench = load_bench(dataset)
@@ -122,6 +126,7 @@ def run_command(
                     repeat=repeat,
                     reason=reason,
                     cache=cache,
+                    profile=profile.value,
                 )
             )
     except (BudgetExceeded, SplitReadRefused) as exc:
