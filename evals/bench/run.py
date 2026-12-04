@@ -30,6 +30,7 @@ from evals.bench.manifest import REPO_ROOT, RESULTS_DIR, BenchDocument, Benchmar
 from evals.report import DocumentReport, SuiteReport, build_report, to_markdown
 from evals.runner import ManifestEntry, config_hash, prompt_versions
 from quiztonic.config import Settings
+from quiztonic.llm.cache import ResponseCache
 
 logger = structlog.get_logger("evals.bench")
 
@@ -70,11 +71,19 @@ class Pins(BaseModel):
 
 
 class BenchRun(BaseModel):
+    """``spent_usd`` is the money spent; with the response cache, below the report's cost."""
+
     pins: Pins
     budget_usd: float
     spent_usd: float
     stopped_for_budget: bool
     report: SuiteReport
+
+
+def document_spend(report: DocumentReport) -> float:
+    """Money spent on one document: its cost minus what the response cache replayed."""
+    replayed = report.cache.replayed_usd if report.cache is not None else 0.0
+    return sum(report.cost_by_task.values()) + report.judge_cost_usd - replayed
 
 
 @dataclass(frozen=True)
@@ -234,6 +243,22 @@ def _strata_rows(documents: list[DocumentReport], by: Callable[[str], str]) -> l
     return rows
 
 
+def _cache_line(run: BenchRun) -> str:
+    cache = run.report.cache
+    if cache is None:
+        return "- Cache des réponses : non utilisé (`--no-cache`), chaque appel a été payé"
+    share = f" ({cache.hit_rate:.0%})" if cache.hit_rate is not None else ""
+    copy = (
+        " : **copie d'un run déjà enregistré, pas un nouvel échantillon**"
+        if cache.calls and cache.hits == cache.calls
+        else ""
+    )
+    return (
+        f"- Cache des réponses : {cache.hits}/{cache.calls} appels de modèle rejoués{share}, "
+        f"coût produit {run.report.total_cost_usd:.3f} $ pour {run.spent_usd:.3f} $ dépensés" + copy
+    )
+
+
 def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
     """French Markdown: the pins, results by stratum with intervals, then the suite report."""
     pins, report = run.pins, run.report
@@ -251,9 +276,11 @@ def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
         f"- Configuration `{pins.config_hash}` : "
         + ", ".join(f"{task} `{model}`" for task, model in pins.models.items()),
         "- Prompts : " + ", ".join(f"{k} {v}" for k, v in pins.prompt_versions.items()),
-        f"- Graine des plans : {pins.seed} ; juge : {'oui' if pins.judge else 'non'}",
+        f"- Graine des plans : {pins.seed} ; juge : "
+        + ("oui" if pins.judge else "non (désactivé par défaut, `--judge` pour l'activer)"),
         f"- Début : {pins.started_at} ; dépense {run.spent_usd:.3f} $ pour un budget de "
         f"{run.budget_usd:.2f} $" + (" (**arrêt sur budget**)" if run.stopped_for_budget else ""),
+        _cache_line(run),
     ]
     if pins.reason:
         lines.append(f"- Raison (lecture du test) : {pins.reason}")
@@ -306,6 +333,9 @@ def history_row(run: BenchRun, stem: str, reference: bool = False) -> dict[str, 
         "citations_valid": averages.get("citations_valid"),
         "generation_cost_usd": report.generation_cost_usd,
         "judge_cost_usd": report.judge_cost_usd,
+        "spent_usd": run.spent_usd,
+        "cache_hits": report.cache.hits if report.cache is not None else None,
+        "cache_calls": report.cache.calls if report.cache is not None else None,
         "cost_per_delivered_usd": report.totals.cost_per_delivered_usd,
         "latency_p95_s": report.latency_p95_s,
         "judge_averages": report.judge_averages,
@@ -329,23 +359,29 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
         "référence. Comparer deux runs : `quiztonic bench compare`.",
         "",
         "| Date | Run | Version | Niveau | Config | Commit | Livraison | Rejet 1er essai | "
-        "Couverture | Clé exacte (juge) | $/question | p95 (s) | Réf. |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         key = (row.get("judge_averages") or {}).get("key_exact")
         cost = row.get("cost_per_delivered_usd")
+        hits, calls = row.get("cache_hits"), row.get("cache_calls")
+        cache = f"{hits / calls:.0%}" if hits is not None and calls else "-"
         lines.append(
             f"| {row['date']} | `{row['run']}` | {row['version']} | {row['tier']} | "
             f"`{row['config_hash']}` | `{row['commit'][:8]}`{'*' if row['dirty'] else ''} | "
             f"{_percent(row['delivery_rate'])} | {_percent(row['first_pass_rejection_rate'])} | "
             f"{_percent(row['coverage'])} | {_percent(key)} | "
             + ("-" if cost is None else f"{cost:.4f}")
-            + f" | {row['latency_p95_s']:.0f} | {'oui' if row.get('reference') else ''} |"
+            + f" | {row['latency_p95_s']:.0f} | {cache} | {'oui' if row.get('reference') else ''} |"
         )
     lines += [
         "",
         "\\* modifications non commitées au moment du run.",
+        "",
+        "« Cache » : part des appels de modèle rejoués depuis le cache des réponses (DESIGN "
+        "C-30), au coût et à la durée enregistrés ; 100 % veut dire que le run copie un run déjà "
+        "fait, ce n'est pas un nouvel échantillon. « - » : cache non utilisé.",
         "",
         "« Clé exacte (juge) » : taux de questions livrées dont le juge confirme la clé, selon la "
         "définition du PRD §10.1 depuis le 2026-12-04 (avant, règle stricte : non comparable). "
@@ -407,17 +443,16 @@ async def run_tier(
     *,
     budget_usd: float,
     use_judge: bool,
-    use_langsmith: bool,
     repeat: int = 1,
     reason: str | None = None,
     results_dir: Path = RESULTS_DIR,
+    cache: ResponseCache | None = None,
 ) -> list[Path]:
-    """Run ``tier`` ``repeat`` times with the real services; returns the Markdown reports."""
-    import os
+    """Run ``tier`` ``repeat`` times with the real services; returns the Markdown reports.
 
-    from langsmith import Client
-
-    from evals.langsmith_experiment import run_experiment
+    With ``cache``, run ``k`` replays the recorded answers of run ``k`` (DESIGN C-30) and the
+    budget counts only the money actually spent.
+    """
     from evals.runner import CatalogCheckFailed, _Evaluator
     from quiztonic.wiring import open_wiring
 
@@ -432,10 +467,9 @@ async def run_tier(
     entries = [entry_for(bench, d) for d in documents]
     commit, dirty = git_state()
     sealed = (bench.folder / "SHA256SUMS").exists()
-    client = Client() if use_langsmith and os.environ.get("LANGSMITH_API_KEY") else None
     written: list[Path] = []
     spent_total = 0.0
-    async with open_wiring(settings) as wiring:
+    async with open_wiring(settings, cache=cache) as wiring:
         check = await wiring.catalog.current()
         if not check.ok:
             raise CatalogCheckFailed(check.errors)
@@ -445,8 +479,11 @@ async def run_tier(
             settings=settings,
             embeddings=wiring.embeddings,
             suite_dir=bench.folder,
+            cache=cache,
         )
         for k in range(1, repeat + 1):
+            if cache is not None:
+                cache.start_run(k)
             pins = Pins(
                 bench=bench.name,
                 version=bench.manifest.version,
@@ -468,36 +505,24 @@ async def run_tier(
             )
             reports: list[DocumentReport] = []
             stopped = False
-            if client is not None:
-                done = await run_experiment(
-                    name=f"{bench.name}-{tier}-{pins.config_hash}",
-                    suite=f"{bench.name}-{tier}",
-                    manifest_bytes=bench.manifest_path.read_bytes() + tier.encode(),
-                    entries=entries,
-                    evaluate=evaluate,
-                    client=client,
+            spent = 0.0
+            for entry in entries:
+                if spent_total + spent >= budget_usd:
+                    stopped = True
+                    logger.warning("bench_stopped_for_budget", spent=spent, tier=tier)
+                    break
+                started = time.monotonic()
+                report = await evaluate(entry)
+                reports.append(report)
+                spent += document_spend(report)
+                logger.info(
+                    "bench_document_done",
+                    document=entry.id,
+                    delivered=report.delivered,
+                    requested=report.requested,
+                    seconds=round(time.monotonic() - started, 1),
+                    spent_usd=round(spent_total + spent, 4),
                 )
-                reports = [done[e.id] for e in entries]
-                spent = sum(sum(r.cost_by_task.values()) + r.judge_cost_usd for r in reports)
-            else:
-                spent = 0.0
-                for entry in entries:
-                    if spent_total + spent >= budget_usd:
-                        stopped = True
-                        logger.warning("bench_stopped_for_budget", spent=spent, tier=tier)
-                        break
-                    started = time.monotonic()
-                    report = await evaluate(entry)
-                    reports.append(report)
-                    spent += sum(report.cost_by_task.values()) + report.judge_cost_usd
-                    logger.info(
-                        "bench_document_done",
-                        document=entry.id,
-                        delivered=report.delivered,
-                        requested=report.requested,
-                        seconds=round(time.monotonic() - started, 1),
-                        spent_usd=round(spent_total + spent, 4),
-                    )
             spent_total += spent
             suite = build_report(
                 suite=f"{bench.name}:{tier}",

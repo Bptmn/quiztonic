@@ -13,3 +13,4 @@ dist/
 evals/datasets/corpus/downloads/
 evals/datasets/corpus/generated/
 evals/datasets/bench-v*/downloads/
+.cache/

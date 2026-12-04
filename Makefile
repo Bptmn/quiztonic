@@ -3,6 +3,8 @@
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
+# LANGSMITH_TRACING=true traces the API (one trace per quiz). The quiztonic commands below
+# never trace unless given --langsmith (ARGS=--langsmith): traces cost a monthly quota.
 ENV_FILE := $(if $(wildcard .env),--env-file .env)
 
 install:
@@ -31,8 +33,9 @@ run:
 demo:
 	@./start_demo.sh $(ARGS)
 
+# make eval ARGS="--repeat 3" (judge off, cache on); add --judge, --no-cache or --langsmith as needed.
 eval:
-	uv run $(ENV_FILE) quiztonic eval --suite mini
+	uv run $(ENV_FILE) quiztonic eval --suite mini $(ARGS)
 
 # Test corpus (evals/datasets/corpus): download the listed files and check their SHA-256, then
 # generate the synthetic ones. Free, no model, no .env: python -I, untrusted files as data.

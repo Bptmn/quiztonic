@@ -1,14 +1,11 @@
 import json
-from collections.abc import Awaitable, Callable
 from datetime import date
 from pathlib import Path
 from typing import Any
-from unittest.mock import MagicMock
 
 import pytest
 import yaml
 
-import evals.langsmith_experiment as ls_module
 from evals.report import CALIBRATED_JUDGE, SuiteReport, build_report, judge_is_calibrated
 from evals.runner import DATASETS_DIR, load_manifest, run_suite
 from quiztonic.config import Settings
@@ -194,34 +191,6 @@ def test_shipped_fiction_manifest_is_valid() -> None:
         assert (DATASETS_DIR / "fiction" / entry.path).is_file()
 
 
-async def test_langsmith_experiment_runs_target_and_evaluators(
-    settings: Settings, datasets: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    client = MagicMock()
-    client.has_dataset.return_value = False
-    captured: dict[str, Any] = {}
-
-    async def fake_aevaluate(
-        target: Callable[[dict[str, Any]], Awaitable[dict[str, Any]]], **kwargs: Any
-    ) -> None:
-        captured.update(kwargs)
-        inputs = client.create_examples.call_args.kwargs["inputs"]
-        for example in inputs:
-            outputs = await target(example)
-            for evaluator in kwargs["evaluators"]:
-                captured.setdefault("scores", []).append(evaluator(outputs))
-
-    monkeypatch.setattr(ls_module, "aevaluate", fake_aevaluate)
-    report = await _run(settings, datasets, tmp_path / "r", langsmith_client=client)
-
-    assert captured["experiment_prefix"] == f"mini-{report.config_hash}"
-    assert captured["max_concurrency"] == 0
-    assert client.create_dataset.called
-    assert report.documents[0].delivered == 2
-    keys = {r["key"] for scores in captured["scores"] for r in scores["results"]}
-    assert {"delivery_rate", "citations_valid", "judge_key_exact"} <= keys
-
-
 async def test_run_suite_without_judge_skips_judging(
     settings: Settings, datasets: Path, tmp_path: Path
 ) -> None:
@@ -247,7 +216,9 @@ async def test_run_suite_without_judge_skips_judging(
     stem = f"2026-11-27_{report.config_hash}_nojudge"
     assert {p.name for p in out.iterdir()} == {f"{stem}.json", f"{stem}.md"}
     markdown = (out / f"{stem}.md").read_text(encoding="utf-8")
-    assert "Juge non exécuté (--no-judge)" in markdown
+    assert "Juge non exécuté : désactivé par défaut" in markdown
+    assert "> **Juge non exécuté" in markdown  # the banner says so too, not the calibration
+    assert "Cache des réponses | non utilisé" in markdown
 
 
 async def test_run_suite_with_judge_is_not_marked_skipped(
@@ -257,11 +228,14 @@ async def test_run_suite_with_judge_is_not_marked_skipped(
     assert report.judge_skipped is False
 
 
-def test_eval_cli_no_judge_flag_disables_the_judge(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_eval_cli_judge_is_opt_in_and_cache_on_by_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     from typer.testing import CliRunner
 
     import evals.runner as runner_module
     import quiztonic.cli as cli_module
+    from quiztonic.llm.cache import ResponseCache
 
     captured: dict[str, Any] = {}
 
@@ -273,16 +247,23 @@ def test_eval_cli_no_judge_flag_disables_the_judge(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(cli_module, "_eval_settings", lambda: object())
     monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
 
-    result = CliRunner().invoke(
-        cli_module.app, ["eval", "--suite", "mini", "--no-judge", "--no-langsmith"]
-    )
+    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini"])
     assert result.exit_code == 0, result.output
-    assert captured["use_judge"] is False and captured["use_langsmith"] is False
+    assert captured["use_judge"] is False and "use_langsmith" not in captured
+    assert isinstance(captured["cache"], ResponseCache)
+    assert "Response cache: 0/0 model calls" in result.output
+
+    for args, judge in ((["--judge"], True), (["--no-judge"], False)):  # --no-judge: a no-op
+        captured.clear()
+        result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", *args])
+        assert result.exit_code == 0, result.output
+        assert captured["use_judge"] is judge
 
     captured.clear()
-    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--no-langsmith"])
+    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--no-cache"])
     assert result.exit_code == 0, result.output
-    assert captured["use_judge"] is True
+    assert captured["cache"] is None
+    assert "Response cache: off" in result.output
 
 
 def test_config_hash_follows_the_difficulty_rubric(
@@ -483,12 +464,10 @@ async def test_repeat_writes_one_report_per_run_and_a_summary(
     import quiztonic.wiring as wiring_module
 
     monkeypatch.setattr(runner_module, "run_suite", fake_run_suite)
-    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings: FakeContext())
+    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings, **_: FakeContext())
 
     out = tmp_path / "results"
-    path = await runner_module.run_eval(
-        "mini", out, settings, use_langsmith=False, use_judge=False, repeat=3
-    )
+    path = await runner_module.run_eval("mini", out, settings, use_judge=False, repeat=3)
     base = "2026-11-27_abcd1234_nojudge"
     assert {p.name for p in out.iterdir()} == {
         f"{base}_{suffix}.{ext}" for suffix in ("r1", "r2", "r3", "x3") for ext in ("json", "md")
@@ -607,12 +586,10 @@ async def test_run_eval_aborts_when_the_catalog_check_fails(
             return None
 
     monkeypatch.setattr(runner_module, "run_suite", fake_run_suite)
-    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings: FakeContext())
+    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings, **_: FakeContext())
 
     with pytest.raises(runner_module.CatalogCheckFailed) as caught:
-        await runner_module.run_eval(
-            "mini", tmp_path, settings, use_langsmith=False, use_judge=False
-        )
+        await runner_module.run_eval("mini", tmp_path, settings, use_judge=False)
     assert "reasoning effort 'low'" in str(caught.value)
     assert not calls
 
@@ -642,9 +619,9 @@ async def test_run_eval_delegates_to_evaluate_configuration(
 
     monkeypatch.setattr(runner_module, "evaluate_configuration", fake_evaluate)
 
-    path = await runner_module.run_eval("mini", tmp_path, settings, use_langsmith=False)
+    path = await runner_module.run_eval("mini", tmp_path, settings)
     assert path == tmp_path / f"{runner_module.report_stem(report)}.md"
-    path = await runner_module.run_eval("mini", tmp_path, settings, use_langsmith=False, repeat=3)
+    path = await runner_module.run_eval("mini", tmp_path, settings, repeat=3)
     summary = runner_module.summarize_runs([report] * 3)
     assert path == tmp_path / f"{summary_stem(summary)}.md"
     assert [s["repeat"] for s in seen] == [1, 3]

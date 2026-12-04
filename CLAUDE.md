@@ -39,11 +39,23 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 
 ### Paid commands (real OpenRouter credits)
 
-- **Evals:** `make eval` runs `quiztonic eval --suite mini`. Use `--suite fiction` for the other suite. Options: `--no-judge`, `--repeat N`, `--no-langsmith`.
+- **Evals:** `make eval` runs `quiztonic eval --suite mini`. Use `--suite fiction` for the other suite. Options: `--judge`, `--repeat N`, `--no-cache`, `--langsmith`.
 - **Benchmark runs:** `make bench-smoke`, `make bench-dev`, `make bench-test` (`quiztonic bench run`, always with `--budget-usd`).
 - **Other paid commands:** `quiztonic benchmark`, `quiztonic replay-verifier` (`--plant wrong_key|true_distractor|wrong_passage` measures planted defects) and `quiztonic answer-check`.
 - **Reports:** written to `evals/results/` and versioned.
+- **LangSmith traces are off by default** for every `quiztonic` command, even with `LANGSMITH_TRACING=true` from `.env` (DESIGN §14, C-29). Pass `--langsmith` only when a trace is needed, on a small run: it gives one trace per document for evals and bench runs, one per command for replays. No LangSmith experiment is uploaded any more. The API keeps tracing per `LANGSMITH_TRACING`, one trace per quiz.
 - **Before running any of them:** estimate the total cost of the whole task and state it. Ask Baptiste before the task as a whole goes above about 1 $.
+- **Judge off by default** (DESIGN C-30): `eval`, `benchmark` and `bench run` call it only with `--judge` (~0.024 $ a question, ~4.4 $ on `dev`). Use it for a change that can move answer correctness, or for a version's milestone run.
+- **Response cache** (DESIGN C-30): `eval`, `benchmark` and `bench run` replay identical model calls from `.cache/quiztonic/llm.sqlite` in the main checkout (shared by worktrees), at their recorded cost and duration, so reports keep the product cost and latency and also show the money actually spent and the hit rate. Run `k` of `--repeat` replays only run `k`: `--repeat 2` after a single run pays for run 2 only. A run at 100 % hits is a copy, not a new sample. `--no-cache` pays every call.
+- **Cheapest measurement first** (measures 3 and 5):
+
+  | Change | Measure |
+  |---|---|
+  | Verifier rules, key rules, judge, metrics, reports | Replay the saved questions: `replay-verifier`, `key-rules`, `blind-solve`, `answer-check` on stored runs (cents) |
+  | Verifier model or prompt | Replay first; then a new run, where the cache replays every first generation and only verification is paid |
+  | Generation model, prompt or settings | New run: `smoke` (~0.08 $) first, then one `dev` (~0.55 $); a second `dev` run only if the first is `à confirmer` |
+
+  Compare with a stored baseline of the same core and tier (`evals/results/bench-v1/runs/`, listed in `HISTORY.md`, `Réf.` marks references; eval suites in `evals/results/`). Never re-run a baseline that already exists for that code.
 
 ## Secrets, git and dependencies
 

@@ -10,6 +10,7 @@ import numpy as np
 from pydantic import BaseModel
 
 from evals.judge import CRITERIA
+from quiztonic.llm.cache import CacheStats
 
 JUDGE_NOTE = (
     "Juge non calibré : cette configuration du juge n'a pas été mesurée contre la référence "
@@ -23,6 +24,10 @@ CALIBRATED_JUDGE_NOTE = (
 # The judge configuration measured against the bench-v1 reference on 2026-12-04 (model,
 # reasoning setting, judge.md version): PRD N-3 is met for key_exact and faithfulness only.
 CALIBRATED_JUDGE = ("google/gemini-4-hydrogen", None, "03b91c2fe417")
+JUDGE_SKIPPED_NOTE = (
+    "Juge non exécuté : il est désactivé par défaut (DESIGN C-30) et `--judge` l'active. Ce "
+    "rapport ne mesure ni la clé exacte ni la fidélité des citations selon le juge."
+)
 
 
 def judge_is_calibrated(
@@ -80,6 +85,7 @@ class DocumentReport(BaseModel):
     slots: list[SlotRecord] = []
     questions: list[dict[str, Any]] = []
     usage_by_task: dict[str, dict[str, float]] = {}
+    cache: CacheStats | None = None  # calls replayed from the response cache (DESIGN C-30)
 
 
 class Totals(BaseModel):
@@ -117,6 +123,13 @@ class SuiteReport(BaseModel):
     generation_cost_usd: float
     judge_cost_usd: float
     total_cost_usd: float
+    cache: CacheStats | None = None
+
+    @property
+    def spent_usd(self) -> float:
+        """Money actually spent: the product cost minus what the response cache replayed."""
+        replayed = self.cache.replayed_usd if self.cache is not None else 0.0
+        return self.total_cost_usd - replayed
 
 
 def _mean(values: Sequence[float]) -> float:
@@ -192,6 +205,7 @@ def build_report(
     generation_cost = sum(cost_by_task.values())
     judge_cost = sum(d.judge_cost_usd for d in documents)
     calibrated = judge_is_calibrated(models, reasoning or {}, prompt_versions)
+    cached = [d.cache for d in documents if d.cache is not None]
     return SuiteReport(
         suite=suite,
         date=day.isoformat(),
@@ -227,6 +241,7 @@ def build_report(
         generation_cost_usd=generation_cost,
         judge_cost_usd=judge_cost,
         total_cost_usd=generation_cost + judge_cost,
+        cache=sum(cached, start=CacheStats()) if cached else None,
     )
 
 
@@ -291,13 +306,29 @@ def _single_answer_position_section(documents: Sequence[DocumentReport]) -> list
     return lines
 
 
+def _cache_rows(report: SuiteReport) -> list[list[str]]:
+    """Real spend and hit rate of the response cache, or a row saying it was off."""
+    cache = report.cache
+    if cache is None:
+        return [["Cache des réponses", "non utilisé : chaque appel a été payé"]]
+    rate = cache.hit_rate
+    return [
+        ["Dépense réelle de ce run", f"{report.spent_usd:.4f} $"],
+        [
+            "Appels de modèle rejoués depuis le cache",
+            f"{cache.hits} / {cache.calls}" + (f" ({_pct(rate)})" if rate is not None else ""),
+        ],
+    ]
+
+
 def to_markdown(report: SuiteReport) -> str:
     totals = report.totals
     avg = report.averages
+    cache = report.cache
     lines = [
         f"# Évaluation QuizTonic, suite `{report.suite}`",
         "",
-        f"> **{report.judge_note}**",
+        f"> **{JUDGE_SKIPPED_NOTE if report.judge_skipped else report.judge_note}**",
         "",
         f"- Date : {report.date}",
         f"- Configuration : `{report.config_hash}`",
@@ -312,7 +343,9 @@ def to_markdown(report: SuiteReport) -> str:
         ),
         "- Prompts : "
         + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.prompt_versions.items())),
-        "- Juge calibré : "
+        "- Juge : non exécuté (désactivé par défaut, `--judge` pour l'activer)"
+        if report.judge_skipped
+        else "- Juge calibré : "
         + ("clé exacte et fidélité seulement" if report.judge_calibrated else "non"),
         "",
         "## Synthèse",
@@ -333,7 +366,11 @@ def to_markdown(report: SuiteReport) -> str:
                 "Tentatives / régénérations / remplacements",
                 f"{totals.attempts} / {totals.regenerations} / {totals.replacements}",
             ],
-            ["Latence p50 / p95", f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"],
+            [
+                "Latence p50 / p95",
+                f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"
+                + (" (appels rejoués à leur durée enregistrée)" if cache and cache.hits else ""),
+            ],
             [
                 "Coût par question livrée",
                 "-"
@@ -341,12 +378,21 @@ def to_markdown(report: SuiteReport) -> str:
                 else f"{totals.cost_per_delivered_usd:.4f} $",
             ],
             [
-                "Coût génération / juge / total",
+                "Coût génération / juge / total"
+                + (" (comme sans cache)" if cache is not None else ""),
                 f"{report.generation_cost_usd:.4f} $ / {report.judge_cost_usd:.4f} $ / "
                 f"{report.total_cost_usd:.4f} $",
             ],
+            *_cache_rows(report),
         ],
     )
+    if cache is not None and (cache.hits or cache.embedding_hits):
+        lines += [
+            "Cache des réponses (DESIGN C-30) : un appel rejoué reprend le coût, les tokens et "
+            "la durée de l'appel enregistré. Les coûts et latences ci-dessus sont donc ceux du "
+            "produit sans cache ; seule la dépense réelle baisse.",
+            "",
+        ]
 
     lines += ["## Par document", ""]
     rows = []
@@ -440,7 +486,10 @@ def to_markdown(report: SuiteReport) -> str:
         "",
     ]
     if report.judge_skipped:
-        lines += ["Juge non exécuté (--no-judge).", ""]
+        lines += [
+            "Juge non exécuté : désactivé par défaut (DESIGN C-30), `--judge` pour l'activer.",
+            "",
+        ]
     elif report.judge_averages:
         lines += _table(
             ["Critère", "Global", *[d.id for d in report.documents]],

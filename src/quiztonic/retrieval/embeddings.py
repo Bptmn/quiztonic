@@ -15,6 +15,7 @@ from langchain_core.embeddings import Embeddings
 from pydantic import SecretStr
 
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
+from quiztonic.llm.cache import EmbeddingsEntry, ResponseCache
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.upstream import is_credit_limit
 
@@ -162,3 +163,86 @@ class OpenRouterEmbeddings(Embeddings):
         else:
             cost_usd = None
         self._tracker.record("embeddings", cost_usd, tokens, 0, estimated=estimated)
+
+
+class _RequestRecorder(CostTracker):
+    """Forwards each request's cost to ``target`` and keeps a copy, to store with the vectors."""
+
+    def __init__(self, target: CostTracker | None) -> None:
+        super().__init__()
+        self._target = target
+        self.requests: list[tuple[float | None, int]] = []
+
+    def record(
+        self,
+        task: str,
+        cost_usd: float | None,
+        input_tokens: int,
+        output_tokens: int,
+        *,
+        estimated: bool = False,
+        provider_billed_usd: float = 0.0,
+    ) -> None:
+        self.requests.append((cost_usd, input_tokens))
+        if self._target is not None:
+            self._target.record(
+                task,
+                cost_usd,
+                input_tokens,
+                output_tokens,
+                estimated=estimated,
+                provider_billed_usd=provider_billed_usd,
+            )
+
+
+class CachedEmbeddings(Embeddings):
+    """Embeddings replayed from the measurement commands' ``ResponseCache`` (DESIGN C-30).
+
+    A hit returns the recorded vectors after the recorded duration and records each recorded
+    request's cost and tokens on the tracker, as the live call did; a miss calls ``inner`` and
+    stores what it returned. Never used by the API.
+    """
+
+    def __init__(
+        self,
+        inner: TrackableEmbeddings,
+        cache: ResponseCache,
+        *,
+        model: str,
+        provider: dict[str, Any],
+        tracker: CostTracker | None = None,
+    ) -> None:
+        self._inner = inner
+        self._cache = cache
+        self._model = model
+        self._provider = provider
+        self._tracker = tracker
+
+    def with_tracker(self, tracker: CostTracker | None) -> Self:
+        clone = copy.copy(self)
+        clone._tracker = tracker
+        return clone
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        raise NotImplementedError("async only")
+
+    def embed_query(self, text: str) -> list[float]:
+        raise NotImplementedError("async only")
+
+    async def aembed_query(self, text: str) -> list[float]:
+        return (await self.aembed_documents([text]))[0]
+
+    async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+        key = self._cache.embeddings_key(self._model, self._provider, texts)
+        entry = await self._cache.lookup_embeddings(key)
+        if entry is not None:
+            if self._tracker is not None:
+                for cost_usd, tokens in entry.requests:
+                    self._tracker.record("embeddings", cost_usd, tokens, 0)
+            return entry.vectors
+        recorder = _RequestRecorder(self._tracker)
+        started = self._cache.clock()
+        vectors = await self._inner.with_tracker(recorder).aembed_documents(texts)
+        latency_s = self._cache.clock() - started
+        self._cache.store_embeddings(key, EmbeddingsEntry(vectors, recorder.requests, latency_s))
+        return vectors

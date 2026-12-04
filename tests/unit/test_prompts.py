@@ -121,9 +121,25 @@ def test_generation_prompt_carries_the_distractor_and_hard_question_rules() -> N
     for needle in (
         "mutually exclusive",
         "the passages do not settle",
-        "ruled out by the wording of the stem",
+        "ruled out by the stem's wording",
         "the explanation",
         "at least one fact from another passage",
+    ):
+        assert needle in text
+
+
+def test_generation_prompt_asks_for_rival_answers() -> None:
+    # Guessability study (docs/research/GUESSABILITY.md, option A): distractors that do not answer
+    # the stem were the main common-sense cue; rule 11 (no inverted stem) stays alongside.
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    for needle in (
+        "a rival answer to the exact question asked",
+        "fits every word and presupposition of the stem",
+        "A true statement that does not answer the question is not a distractor",
+        "as if you had never seen the passages",
+        "must not repeat a distinctive word or phrase of the stem",
+        "each half appears in exactly two options",
+        "Never write an inverted stem",
     ):
         assert needle in text
 

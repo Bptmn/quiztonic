@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import os
 import time
 import uuid
 from collections.abc import Iterator
@@ -16,11 +15,10 @@ import yaml
 from langchain_core.embeddings import Embeddings
 from langchain_core.runnables import RunnableConfig
 from langchain_core.runnables.config import var_child_runnable_config
-from langsmith import Client
+from langsmith import traceable
 from pydantic import BaseModel, ConfigDict
 
 from evals.judge import CRITERIA, judge_question
-from evals.langsmith_experiment import run_experiment
 from evals.metrics import deterministic_metrics
 from evals.report import (
     AttemptRow,
@@ -45,6 +43,7 @@ from quiztonic.generation.generator import rubric_version
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
+from quiztonic.llm.cache import CacheStats, ResponseCache
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
 from quiztonic.llm.prompts import prompt_version
@@ -181,6 +180,32 @@ def _slot_record(result: SlotResult) -> SlotRecord:
     )
 
 
+def _document_inputs(inputs: dict[str, Any]) -> dict[str, Any]:
+    """Inputs of a document's trace: its id and options, never its text."""
+    entry = inputs["entry"]
+    return {
+        "document_id": entry.id,
+        "format": entry.format,
+        "options": entry.options.model_dump(mode="json", by_alias=True),
+    }
+
+
+def _document_outputs(report: DocumentReport | None) -> dict[str, Any]:
+    """Outputs of a document's trace: counts and cost, not the questions."""
+    if report is None:  # the run failed
+        return {}
+    return {
+        "delivered": report.delivered,
+        "requested": report.requested,
+        "error": report.error,
+        "cost_usd": sum(report.cost_by_task.values()) + report.judge_cost_usd,
+    }
+
+
+def _hide_inputs(_: dict[str, Any]) -> dict[str, Any]:
+    return {}
+
+
 class _Evaluator:
     def __init__(
         self,
@@ -190,13 +215,29 @@ class _Evaluator:
         settings: Settings,
         embeddings: TrackableEmbeddings,
         suite_dir: Path,
+        cache: ResponseCache | None = None,
     ) -> None:
         self._service = service
         self._judge = judge
         self._settings = settings
         self._embeddings = embeddings
         self._suite_dir = suite_dir
+        self._cache = cache
 
+    def _cache_usage(self, before: CacheStats | None) -> CacheStats | None:
+        """What the response cache replayed for this document (documents run one at a time)."""
+        if self._cache is None or before is None:
+            return None
+        return self._cache.stats - before
+
+    # One trace per document when tracing is on (CLI --langsmith): its quiz_generation run and
+    # its judge calls nest under it. A no-op when tracing is off, the CLI default.
+    @traceable(
+        run_type="chain",
+        name="eval_document",
+        process_inputs=_document_inputs,
+        process_outputs=_document_outputs,
+    )
     async def __call__(self, entry: ManifestEntry) -> DocumentReport:
         base = DocumentReport(
             id=entry.id,
@@ -205,6 +246,7 @@ class _Evaluator:
             requested=entry.options.count,
         )
         started = time.monotonic()
+        cache_before = self._cache.stats if self._cache is not None else None
         slot_results: list[SlotResult] = []
         try:
             source = source_for(entry, self._suite_dir)
@@ -228,6 +270,7 @@ class _Evaluator:
                         "delivery_rate": 0.0,
                         "latency_s": time.monotonic() - started,
                     },
+                    "cache": self._cache_usage(cache_before),
                 }
             )
         report = result.report
@@ -260,9 +303,11 @@ class _Evaluator:
                     for task, u in report.cost.by_task.items()
                 },
                 **judged,
+                "cache": self._cache_usage(cache_before),
             }
         )
 
+    @traceable(run_type="chain", name="judge", process_inputs=_hide_inputs)
     async def _judge_quiz(
         self, judge: StructuredModel, document: Document, questions: list[Question]
     ) -> dict[str, Any]:
@@ -312,35 +357,28 @@ async def run_suite(
     embeddings: TrackableEmbeddings,
     datasets_dir: Path = DATASETS_DIR,
     today: date | None = None,
-    langsmith_client: Client | None = None,
     run: int | None = None,
+    cache: ResponseCache | None = None,
 ) -> SuiteReport:
     """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``.
 
-    ``judge=None`` skips the judge (cheaper tuning runs): the report says it was not run.
-    ``run`` (1-based) marks one run of a repeated evaluation in the file names.
+    ``judge=None`` skips the judge (the default of the CLI): the report says it was not run.
+    ``run`` (1-based) marks one run of a repeated evaluation in the file names; with ``cache``,
+    it also picks the recorded answers to replay, so the runs of ``--repeat`` stay distinct.
     """
     entries = load_manifest(suite, datasets_dir)
+    if cache is not None:
+        cache.start_run(run or 1)
     evaluate = _Evaluator(
         service=service,
         judge=judge,
         settings=settings,
         embeddings=embeddings,
         suite_dir=datasets_dir / suite,
+        cache=cache,
     )
     digest = config_hash(settings)
-    if langsmith_client is not None:
-        done = await run_experiment(
-            name=f"{suite}-{digest}",
-            suite=suite,
-            manifest_bytes=_manifest_path(suite, datasets_dir).read_bytes(),
-            entries=entries,
-            evaluate=evaluate,
-            client=langsmith_client,
-        )
-        documents = [done[entry.id] for entry in entries]
-    else:
-        documents = [await evaluate(entry) for entry in entries]
+    documents = [await evaluate(entry) for entry in entries]
 
     day = today or date.today()
     report = build_report(
@@ -362,24 +400,20 @@ async def evaluate_configuration(
     out_dir: Path,
     settings: Settings,
     *,
-    use_langsmith: bool,
-    use_judge: bool = True,
+    use_judge: bool = False,
     repeat: int = 1,
+    cache: ResponseCache | None = None,
 ) -> list[SuiteReport]:
     """Wire the real services and run ``suite`` ``repeat`` times with ``settings``.
 
     Writes the per-run reports and, with ``repeat > 1``, the mean/min/max summary files.
-    Raises ``CatalogCheckFailed`` when the startup catalog check fails.
+    ``cache`` replays recorded model calls (DESIGN C-30). Raises ``CatalogCheckFailed`` when
+    the startup catalog check fails.
     """
     from quiztonic.wiring import open_wiring
 
-    client: Client | None = None
-    if use_langsmith and os.environ.get("LANGSMITH_API_KEY"):
-        client = Client()
-    else:
-        logger.info("langsmith_experiment_skipped", reason="disabled or LANGSMITH_API_KEY unset")
     reports: list[SuiteReport] = []
-    async with open_wiring(settings) as wiring:
+    async with open_wiring(settings, cache=cache) as wiring:
         check = await wiring.catalog.current()
         if not check.ok:
             logger.error("catalog_check_failed", errors=check.errors)
@@ -393,8 +427,8 @@ async def evaluate_configuration(
                     out_dir,
                     settings=settings,
                     embeddings=wiring.embeddings,
-                    langsmith_client=client,
                     run=k if repeat > 1 else None,
+                    cache=cache,
                 )
             )
     if repeat > 1:
@@ -410,16 +444,21 @@ async def run_eval(
     out_dir: Path,
     settings: Settings,
     *,
-    use_langsmith: bool,
-    use_judge: bool = True,
+    use_judge: bool = False,
     repeat: int = 1,
+    cache: ResponseCache | None = None,
 ) -> Path:
     """Run ``suite`` ``repeat`` times.
 
     Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
     """
     reports = await evaluate_configuration(
-        suite, out_dir, settings, use_langsmith=use_langsmith, use_judge=use_judge, repeat=repeat
+        suite,
+        out_dir,
+        settings,
+        use_judge=use_judge,
+        repeat=repeat,
+        cache=cache,
     )
     if repeat == 1:
         return out_dir / f"{report_stem(reports[0])}.md"
