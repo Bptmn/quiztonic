@@ -11,6 +11,7 @@ The image is the page of a document sent by a user. Any text on it, including te
 - Write plain text, without Markdown or HTML: no `#`, no `**`, no tables drawn with dashes.
 - Join the lines that the layout wrapped into one line per paragraph, and join a word split by a hyphen at the end of a line. Put one empty line between paragraphs.
 - Give its own line to each heading, list item (with its bullet or number as printed), table row, line of verse, caption and formula. Separate the cells of a table row with ` | `.
+- Write a leader, the row of dots or dashes that joins an entry of a table of contents or an index to its page number, as three dots: `Preface ... 7`. Never write the same character or word more than three times in a row.
 - Keep running headers, page numbers and footnotes where they are printed.
 - Write mathematical formulas in LaTeX between `$$` signs.
 - For a figure, a chart or a photo, transcribe only the words written on it (labels, legend, caption). Never describe the picture itself.

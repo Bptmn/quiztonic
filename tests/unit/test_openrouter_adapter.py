@@ -12,6 +12,7 @@ from pydantic import BaseModel, SecretStr
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached, UpstreamUnavailable
 from quiztonic.generation.schemas import CandidateQuestion
+from quiztonic.llm.ocr import PageTranscription
 from quiztonic.llm.openrouter import (
     OpenRouterStructuredModel,
     build_model_set,
@@ -330,3 +331,20 @@ def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPat
     for model in (models.generation, models.verification, models.judge):
         model._runnable_for(CandidateQuestion)  # type: ignore[attr-defined]
     assert [c.get("reasoning") for c in _RecordingChat.calls] == [None, {"effort": "low"}, None]
+
+
+def test_only_the_ocr_model_caps_its_output(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A vision model caught in a repetition loop would write, and bill, up to its own maximum.
+    _RecordingChat.calls = []
+    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    settings = Settings(
+        _env_file=None,
+        openrouter_api_key="sk-or-test",
+        api_key_hashes=["0" * 64],
+        ocr={"max_output_tokens": 4000},
+    )
+    models = build_model_set(settings)
+    assert models.ocr is not None
+    for model in (models.generation, models.verification, models.ocr):
+        model._runnable_for(PageTranscription)  # type: ignore[attr-defined]
+    assert [c.get("max_tokens") for c in _RecordingChat.calls] == [None, None, 4000]

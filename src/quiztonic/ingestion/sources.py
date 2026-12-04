@@ -93,6 +93,11 @@ def _no_text_layer(
     return PdfNoTextLayer(" ".join(parts))
 
 
+def normalize_ocr_text(transcript: str) -> str:
+    """A page transcript normalized like plain text: its line structure kept (C-32), then NFKC."""
+    return normalize_text(mark_text_line_breaks(transcript)).strip()
+
+
 def build_pdf_document(
     pages: list[PdfPage],
     fingerprint: str,
@@ -114,7 +119,7 @@ def build_pdf_document(
         page_text = ""
         origin: TextOrigin = "text_layer"
         if number in transcripts.texts:
-            page_text = normalize_text(mark_text_line_breaks(transcripts.texts[number])).strip()
+            page_text = normalize_ocr_text(transcripts.texts[number])
             origin = "ocr"
         if not page_text and raw.text is not None:
             page_text, origin = normalize_text(raw.text), "text_layer"

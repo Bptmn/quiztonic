@@ -112,12 +112,16 @@ class OcrSettings(BaseModel):
 
     ``budget_s`` bounds the whole OCR phase inside the request deadline: a page still running
     when it runs out is reported in ``ocr_failed_pages`` and the quiz is made from the rest.
+    ``max_output_tokens`` bounds one page: the densest corpus page (8,200 characters) takes about
+    2,500 tokens, while a model caught in a repetition loop (the dot leaders of a table of
+    contents) would otherwise write, and bill, up to its own maximum.
     """
 
     enabled: bool = True
     budget_s: float = Field(default=25, gt=0)
     max_concurrency: int = Field(default=10, ge=1)
     dpi: int = Field(default=150, ge=50, le=300)
+    max_output_tokens: int = Field(default=8000, ge=256)
 
 
 class Settings(BaseSettings):

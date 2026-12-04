@@ -86,8 +86,10 @@ class OpenRouterStructuredModel:
         max_retries: int = 2,
         reasoning_effort: ReasoningEffort | None = None,
         cache: BaseCache | None = None,
+        max_tokens: int | None = None,
     ) -> None:
         self.model_id = model_id
+        self._max_tokens = max_tokens
         self._api_key = api_key
         self._temperature = temperature
         self._provider = provider
@@ -104,6 +106,8 @@ class OpenRouterStructuredModel:
                 extra["reasoning"] = {"effort": self._reasoning_effort}
             if self._cache is not None:
                 extra["cache"] = self._cache
+            if self._max_tokens is not None:
+                extra["max_tokens"] = self._max_tokens
             chat = ChatOpenRouter(
                 model_name=self.model_id,
                 api_key=self._api_key,
@@ -174,7 +178,10 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
     provider = provider_preferences(settings)
 
     def build(
-        model_id: str, temperature: float, reasoning_effort: ReasoningEffort | None
+        model_id: str,
+        temperature: float,
+        reasoning_effort: ReasoningEffort | None,
+        max_tokens: int | None = None,
     ) -> OpenRouterStructuredModel:
         return OpenRouterStructuredModel(
             model_id=model_id,
@@ -183,6 +190,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
             provider=provider,
             reasoning_effort=reasoning_effort,
             cache=cache,
+            max_tokens=max_tokens,
         )
 
     reasoning = settings.reasoning
@@ -193,7 +201,9 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         ),
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
         blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
-        ocr=build(settings.models.ocr, OCR_TEMPERATURE, reasoning.ocr),
+        ocr=build(
+            settings.models.ocr, OCR_TEMPERATURE, reasoning.ocr, settings.ocr.max_output_tokens
+        ),
     )
 
 
