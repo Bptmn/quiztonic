@@ -39,10 +39,11 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 
 ### Paid commands (real OpenRouter credits)
 
-- **Evals:** `make eval` runs `quiztonic eval --suite mini`. Use `--suite fiction` for the other suite. Options: `--no-judge`, `--repeat N`, `--no-langsmith`.
+- **Evals:** `make eval` runs `quiztonic eval --suite mini`. Use `--suite fiction` for the other suite. Options: `--no-judge`, `--repeat N`, `--langsmith`.
 - **Benchmark runs:** `make bench-smoke`, `make bench-dev`, `make bench-test` (`quiztonic bench run`, always with `--budget-usd`).
 - **Other paid commands:** `quiztonic benchmark`, `quiztonic replay-verifier` (`--plant wrong_key|true_distractor|wrong_passage` measures planted defects) and `quiztonic answer-check`.
 - **Reports:** written to `evals/results/` and versioned.
+- **LangSmith traces are off by default** for every `quiztonic` command, even with `LANGSMITH_TRACING=true` from `.env` (DESIGN §14, C-29). Pass `--langsmith` only when a trace is needed, on a small run: it gives one trace per document for evals and bench runs, one per command for replays, and it uploads the eval experiment. The API keeps tracing per `LANGSMITH_TRACING`, one trace per quiz.
 - **Before running any of them:** estimate the total cost of the whole task and state it. Ask Baptiste before the task as a whole goes above about 1 $.
 
 ## Secrets, git and dependencies

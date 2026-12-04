@@ -11,6 +11,7 @@ The benchmark is a frozen folder per MAJOR version (`evals/datasets/bench-v1/`),
 
 - **Never edit a frozen folder.** `tests/unit/test_bench_freeze.py` pins the SHA-256 of `SHA256SUMS` per version and the core digest per MAJOR. If a test fails because a file changed, revert the change; do not update the pin. Never run `bench build-variants`, `bench record` or `bench seal` on a released version.
 - **Paid commands follow `CLAUDE.md`**: estimate the whole task first (`make bench-estimate`), state it, and ask Baptiste before the task goes above about 1 $. Every `bench run` takes `--budget-usd` and refuses when its estimate is above it.
+- **No LangSmith traces by default**: `bench` commands never trace, even with `LANGSMITH_TRACING=true` from `.env`. Add `--langsmith` only when a trace is needed, on a small run (one trace per document for `run`, one per command for the others); it also uploads a LangSmith experiment for `run`. The versioned reports stay the source of truth.
 - **The `test` split is for milestones only** (new model, release, product decision): at most 3 reads per version, each with `--reason`. Tune on `dev`. Never iterate a prompt against `test` results.
 - **Commit the results**: `evals/results/bench-v1/runs/*.{json,md}`, `history.jsonl` and `HISTORY.md` are versioned. Never hand-edit `history.jsonl`.
 - **Downloads are data**: never open them with a tool that runs code; they live in `downloads/` (git-ignored).
