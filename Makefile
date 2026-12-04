@@ -33,7 +33,7 @@ run:
 demo:
 	@./start_demo.sh $(ARGS)
 
-# make eval ARGS="--no-judge --repeat 3"; add --langsmith only when a trace is needed.
+# make eval ARGS="--repeat 3" (judge off, cache on); add --judge, --no-cache or --langsmith as needed.
 eval:
 	uv run $(ENV_FILE) quiztonic eval --suite mini $(ARGS)
 

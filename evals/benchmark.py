@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict
 from evals.report import MetricSpread, SuiteReport, _pct, _table, report_stem, summarize_runs
 from evals.runner import CatalogCheckFailed, config_hash, evaluate_configuration, prompt_versions
 from quiztonic.config import ReasoningEffort, Settings, model_family
+from quiztonic.llm.cache import ResponseCache
 
 logger = structlog.get_logger("evals.benchmark")
 
@@ -193,7 +194,7 @@ def summarize_config(
         metrics=summary.metrics,
         judged=any(not r.judge_skipped for r in runs),
         citations_valid_min=min(citations) if citations else None,
-        spent_usd=sum(r.total_cost_usd for r in reports),
+        spent_usd=sum(r.spent_usd for r in reports),
     )
 
 
@@ -500,7 +501,7 @@ def benchmark_to_markdown(report: BenchmarkReport) -> str:
         if report.spent_includes_estimates
         else ""
     )
-    judge = "oui" if report.use_judge else "non (--no-judge)"
+    judge = "oui" if report.use_judge else "non (désactivé par défaut, `--judge` pour l'activer)"
     lines = [
         f"# Benchmark de modèles QuizTonic, tâche `{report.task}`, suite `{report.suite}`",
         "",
@@ -619,6 +620,7 @@ async def run_benchmark(
     prior_paths: Sequence[Path] = (),
     today: date | None = None,
     evaluate: Callable[..., Awaitable[list[SuiteReport]]] | None = None,
+    cache: ResponseCache | None = None,
 ) -> BenchmarkReport:
     """Measure each candidate of ``task`` under a spend cap and write the benchmark report.
 
@@ -668,7 +670,7 @@ async def run_benchmark(
                     run, suite, settings, task, candidate, results_dir, reference,
                     priors=[(stem, r) for stem, r in priors if r.config_hash == digest],
                     estimate=last_spend,
-                    use_judge=use_judge, repeat=repeat,
+                    use_judge=use_judge, repeat=repeat, cache=cache,
                 )  # fmt: skip
                 spent += row.spent_usd
                 estimated = estimated or estimate_used
@@ -717,6 +719,7 @@ async def _measure(
     estimate: float | None,
     use_judge: bool,
     repeat: int,
+    cache: ResponseCache | None = None,
 ) -> tuple[ConfigRow, bool]:
     """Run the candidate ``repeat`` times and summarise the new runs with its ``priors``.
 
@@ -731,6 +734,7 @@ async def _measure(
                 apply_candidate(settings, task, candidate),
                 use_judge=use_judge,
                 repeat=repeat,
+                cache=cache,
             )
         except CatalogCheckFailed as exc:
             reason = "; ".join(exc.errors) or "catalogue"

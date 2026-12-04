@@ -15,6 +15,7 @@ from typing import Annotated
 
 import typer
 
+from quiztonic.cli_costs import CacheFlag, cache_summary, response_cache
 from quiztonic.cli_tracing import LangSmithFlag, command_tracing
 from quiztonic.config import ReasoningEffort
 
@@ -142,6 +143,7 @@ def run_command(
         str | None, typer.Option(help="Milestone that justifies reading the test split.")
     ] = None,
     langsmith: LangSmithFlag = False,
+    use_cache: CacheFlag = True,
 ) -> None:
     """Run a tier against the real models and record it (paid: estimate first)."""
     bench = _bench(dataset)
@@ -151,6 +153,7 @@ def run_command(
     from quiztonic.observability.logging import configure_logging
 
     configure_logging()
+    cache = response_cache(use_cache)
     try:
         with command_tracing(langsmith):  # one trace per document when on
             written = asyncio.run(
@@ -162,6 +165,7 @@ def run_command(
                     use_judge=judge,
                     repeat=repeat,
                     reason=reason,
+                    cache=cache,
                 )
             )
     except (BudgetExceeded, SplitReadRefused) as exc:
@@ -174,6 +178,7 @@ def run_command(
         raise typer.Exit(code=1) from None
     for path in written:
         typer.echo(f"Run written: {path} (and the .json next to it)")
+    typer.echo(cache_summary(cache))
 
 
 @bench_app.command("compare")

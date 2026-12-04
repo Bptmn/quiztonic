@@ -688,7 +688,7 @@ async def test_run_tier_records_a_run_with_its_pins(
             return CatalogCheck(ok=True)
 
     @asynccontextmanager
-    async def fake_wiring(_: Settings) -> Any:
+    async def fake_wiring(_: Settings, **__: Any) -> Any:
         yield SimpleNamespace(
             service=build_service(settings),
             models=SimpleNamespace(judge=None),

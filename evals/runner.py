@@ -43,6 +43,7 @@ from quiztonic.generation.generator import rubric_version
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
+from quiztonic.llm.cache import CacheStats, ResponseCache
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
 from quiztonic.llm.prompts import prompt_version
@@ -214,12 +215,20 @@ class _Evaluator:
         settings: Settings,
         embeddings: TrackableEmbeddings,
         suite_dir: Path,
+        cache: ResponseCache | None = None,
     ) -> None:
         self._service = service
         self._judge = judge
         self._settings = settings
         self._embeddings = embeddings
         self._suite_dir = suite_dir
+        self._cache = cache
+
+    def _cache_usage(self, before: CacheStats | None) -> CacheStats | None:
+        """What the response cache replayed for this document (documents run one at a time)."""
+        if self._cache is None or before is None:
+            return None
+        return self._cache.stats - before
 
     # One trace per document when tracing is on (CLI --langsmith): its quiz_generation run and
     # its judge calls nest under it. A no-op when tracing is off, the CLI default.
@@ -237,6 +246,7 @@ class _Evaluator:
             requested=entry.options.count,
         )
         started = time.monotonic()
+        cache_before = self._cache.stats if self._cache is not None else None
         slot_results: list[SlotResult] = []
         try:
             source = source_for(entry, self._suite_dir)
@@ -260,6 +270,7 @@ class _Evaluator:
                         "delivery_rate": 0.0,
                         "latency_s": time.monotonic() - started,
                     },
+                    "cache": self._cache_usage(cache_before),
                 }
             )
         report = result.report
@@ -292,6 +303,7 @@ class _Evaluator:
                     for task, u in report.cost.by_task.items()
                 },
                 **judged,
+                "cache": self._cache_usage(cache_before),
             }
         )
 
@@ -346,19 +358,24 @@ async def run_suite(
     datasets_dir: Path = DATASETS_DIR,
     today: date | None = None,
     run: int | None = None,
+    cache: ResponseCache | None = None,
 ) -> SuiteReport:
     """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``.
 
-    ``judge=None`` skips the judge (cheaper tuning runs): the report says it was not run.
-    ``run`` (1-based) marks one run of a repeated evaluation in the file names.
+    ``judge=None`` skips the judge (the default of the CLI): the report says it was not run.
+    ``run`` (1-based) marks one run of a repeated evaluation in the file names; with ``cache``,
+    it also picks the recorded answers to replay, so the runs of ``--repeat`` stay distinct.
     """
     entries = load_manifest(suite, datasets_dir)
+    if cache is not None:
+        cache.start_run(run or 1)
     evaluate = _Evaluator(
         service=service,
         judge=judge,
         settings=settings,
         embeddings=embeddings,
         suite_dir=datasets_dir / suite,
+        cache=cache,
     )
     digest = config_hash(settings)
     documents = [await evaluate(entry) for entry in entries]
@@ -383,18 +400,20 @@ async def evaluate_configuration(
     out_dir: Path,
     settings: Settings,
     *,
-    use_judge: bool = True,
+    use_judge: bool = False,
     repeat: int = 1,
+    cache: ResponseCache | None = None,
 ) -> list[SuiteReport]:
     """Wire the real services and run ``suite`` ``repeat`` times with ``settings``.
 
     Writes the per-run reports and, with ``repeat > 1``, the mean/min/max summary files.
-    Raises ``CatalogCheckFailed`` when the startup catalog check fails.
+    ``cache`` replays recorded model calls (DESIGN C-30). Raises ``CatalogCheckFailed`` when
+    the startup catalog check fails.
     """
     from quiztonic.wiring import open_wiring
 
     reports: list[SuiteReport] = []
-    async with open_wiring(settings) as wiring:
+    async with open_wiring(settings, cache=cache) as wiring:
         check = await wiring.catalog.current()
         if not check.ok:
             logger.error("catalog_check_failed", errors=check.errors)
@@ -409,6 +428,7 @@ async def evaluate_configuration(
                     settings=settings,
                     embeddings=wiring.embeddings,
                     run=k if repeat > 1 else None,
+                    cache=cache,
                 )
             )
     if repeat > 1:
@@ -424,15 +444,21 @@ async def run_eval(
     out_dir: Path,
     settings: Settings,
     *,
-    use_judge: bool = True,
+    use_judge: bool = False,
     repeat: int = 1,
+    cache: ResponseCache | None = None,
 ) -> Path:
     """Run ``suite`` ``repeat`` times.
 
     Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
     """
     reports = await evaluate_configuration(
-        suite, out_dir, settings, use_judge=use_judge, repeat=repeat
+        suite,
+        out_dir,
+        settings,
+        use_judge=use_judge,
+        repeat=repeat,
+        cache=cache,
     )
     if repeat == 1:
         return out_dir / f"{report_stem(reports[0])}.md"

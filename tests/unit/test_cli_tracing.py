@@ -75,7 +75,8 @@ def test_eval_sends_no_run_without_langsmith(fake_eval: dict[str, Any], flag: li
         result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", *flag])
     assert result.exit_code == 0, result.output
     assert client.created == []
-    assert fake_eval == {"use_judge": True, "repeat": 1}
+    assert fake_eval.keys() == {"use_judge", "repeat", "cache"}
+    assert fake_eval["use_judge"] is False and fake_eval["repeat"] == 1
 
 
 def test_eval_with_langsmith_traces(fake_eval: dict[str, Any]) -> None:
