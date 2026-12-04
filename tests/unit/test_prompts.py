@@ -215,7 +215,7 @@ def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
 
 
 def test_generation_system_part_is_the_same_for_every_slot() -> None:
-    # DESIGN C-37: the slot's type and difficulty go to the user part, so the system part can
+    # DESIGN C-38: the slot's type and difficulty go to the user part, so the system part can
     # be cached once per document language.
     other = {
         **GENERATION_VARS,

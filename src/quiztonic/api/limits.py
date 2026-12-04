@@ -12,7 +12,8 @@ ENVELOPE_ALLOWANCE_BYTES = 1024 * 1024
 # Worst case of a JSON-encoded character (``\uXXXX``) and slack for the other JSON fields.
 JSON_BYTES_PER_CHAR = 6
 JSON_OVERHEAD_BYTES = 64 * 1024
-UPLOAD_PATH = "/v1/quizzes/from-file"
+QUIZ_PATH_PREFIX = "/v1/quizzes"
+UPLOAD_PATH = f"{QUIZ_PATH_PREFIX}/from-file"
 
 
 class _BodyTooLarge(Exception):
@@ -34,19 +35,17 @@ class BodyLimitMiddleware:
         *,
         max_file_mb: int,
         max_chars: int,
-        prefix: str = "/v1/quizzes",
     ) -> None:
         self.app = app
         self._upload_limit = max_file_mb * 1024 * 1024 + ENVELOPE_ALLOWANCE_BYTES
         self._json_limit = max_chars * JSON_BYTES_PER_CHAR + JSON_OVERHEAD_BYTES
-        self._prefix = prefix
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http" or scope["method"] != "POST":
             await self.app(scope, receive, send)
             return
         path = scope["path"]
-        if not path.startswith(self._prefix):
+        if not path.startswith(QUIZ_PATH_PREFIX):
             await self.app(scope, receive, send)
             return
         limit = self._upload_limit if path == UPLOAD_PATH else self._json_limit

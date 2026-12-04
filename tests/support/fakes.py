@@ -174,7 +174,9 @@ class ScriptedVisionModel:
     """``VisionModel`` double: the script decides each page's transcription from its number.
 
     Like the OpenRouter adapter, a call is bounded by ``timeout_s`` (``delay_s`` simulates a
-    slow page) and reports its cost to the ``CostTracker`` passed as a callback.
+    slow page) and reports its cost to the ``CostTracker`` passed as a callback. ``interrupted``
+    lists the pages whose call was cut (timeout or cancellation) before its delay ended, so a test
+    proves that nothing waited for a slow page without measuring wall-clock time.
     """
 
     def __init__(
@@ -195,6 +197,7 @@ class ScriptedVisionModel:
         self.tags: list[list[str]] = []
         self.running = 0
         self.max_running = 0
+        self.interrupted: list[int] = []
 
     async def ainvoke(
         self,
@@ -216,6 +219,9 @@ class ScriptedVisionModel:
         try:
             async with asyncio.timeout(timeout_s):
                 await asyncio.sleep(self._delay_s(page))
+        except TimeoutError, asyncio.CancelledError:
+            self.interrupted.append(page)
+            raise
         finally:
             self.running -= 1
         outcome = self._script(page)

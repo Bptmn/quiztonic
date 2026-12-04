@@ -8,10 +8,8 @@ from pydantic import ValidationError
 
 from quiztonic import __version__
 from quiztonic.api.auth import require_api_key
-from quiztonic.api.deps import ServiceDep, get_catalog, get_settings
-from quiztonic.api.readiness import CatalogMonitor
+from quiztonic.api.deps import CatalogDep, ServiceDep, SettingsDep
 from quiztonic.api.schemas import Problem, QuizFromTextRequest
-from quiztonic.config import Settings
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
@@ -44,12 +42,14 @@ async def health() -> dict[str, str]:
     "/ready",
     responses={503: {"model": Problem, "description": "Model catalog check failing."}},
 )
-async def ready(catalog: Annotated[CatalogMonitor | None, Depends(get_catalog)]) -> dict[str, str]:
+async def ready(catalog: CatalogDep) -> dict[str, str]:
     if catalog is None:
         raise UpstreamUnavailable("The model catalog has not been checked yet.")
     check = await catalog.current()
     if not check.ok:
-        raise UpstreamUnavailable("; ".join(check.errors))
+        raise UpstreamUnavailable(
+            "The OpenRouter model catalog check is failing; the server logs give the reasons."
+        )
     return {"status": "ready"}
 
 
@@ -71,7 +71,7 @@ async def create_quiz(
 async def create_quiz_from_file(
     request: Request,
     service: ServiceDep,
-    settings: Annotated[Settings, Depends(get_settings)],
+    settings: SettingsDep,
     api_key_id: ApiKeyId,
     file: Annotated[UploadFile, File(description="The PDF document.")],
     options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",

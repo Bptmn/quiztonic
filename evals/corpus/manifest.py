@@ -70,7 +70,7 @@ class Download(_Model):
 
 
 class Today(_Model):
-    """Result of today's ``ingest()``: what ``make corpus-check`` compares."""
+    """Result of today's ``ingest()``: what ``make reading-check`` compares."""
 
     result: Literal["accepted", "rejected", "not_checked"]
     http: int | None = None

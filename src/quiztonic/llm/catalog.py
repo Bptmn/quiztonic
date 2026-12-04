@@ -5,7 +5,7 @@ from typing import Any
 
 import httpx
 
-from quiztonic.config import Settings, family_errors, model_family
+from quiztonic.config import Settings, family_errors
 
 __all__ = [
     "EMBEDDING_MODELS_URL",
@@ -13,7 +13,6 @@ __all__ = [
     "MODELS_URL",
     "CatalogCheck",
     "check_catalog",
-    "model_family",
 ]
 
 MODELS_URL = "https://openrouter.ai/api/v1/models"

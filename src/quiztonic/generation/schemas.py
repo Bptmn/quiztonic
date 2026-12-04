@@ -21,7 +21,7 @@ class CandidateQuestion(BaseModel):
 
 
 class CandidateBatch(BaseModel):
-    """Batch generation (DESIGN C-37): one question per slot of the request, in slot order."""
+    """Batch generation (DESIGN C-38): one question per slot of the request, in slot order."""
 
     questions: list[CandidateQuestion]
 

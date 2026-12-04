@@ -477,10 +477,10 @@ def test_bench_run_spends_only_what_the_cache_did_not_replay(settings: Settings)
     assert "pas un nouvel échantillon" in line
 
 
-async def test_run_suite_records_cache_usage_per_document_and_run(
+async def test_evaluator_records_cache_usage_per_document(
     settings: Settings, tmp_path: Path
 ) -> None:
-    from evals.runner import run_suite
+    from evals.runner import _Evaluator, load_manifest
     from tests.support.service import CostedEmbeddings, build_service
 
     datasets = tmp_path / "datasets"
@@ -491,30 +491,18 @@ async def test_run_suite_records_cache_usage_per_document_and_run(
         "  source_url: null\n  options: {count: 2, seed: 3}\n",
         encoding="utf-8",
     )
-    runs: list[int] = []
-
-    class Recording(ResponseCache):
-        def start_run(self, run: int) -> None:
-            runs.append(run)
-            super().start_run(run)
-
-    cache = Recording(tmp_path / "llm.sqlite")
-    for run in (None, 2):
-        report = await run_suite(
-            "mini",
-            build_service(settings),
-            None,
-            tmp_path / "results",
-            settings=settings,
-            embeddings=CostedEmbeddings(),
-            datasets_dir=datasets,
-            run=run,
-            cache=cache,
-        )
-        # The scripted models bypass LangChain, so nothing is replayed, but it is measured.
-        assert report.documents[0].cache == CacheStats()
-        assert report.cache == CacheStats()
-    assert runs == [1, 2]
+    evaluate = _Evaluator(
+        service=build_service(settings),
+        judge=None,
+        settings=settings,
+        embeddings=CostedEmbeddings(),
+        suite_dir=datasets / "mini",
+        cache=ResponseCache(tmp_path / "llm.sqlite"),
+    )
+    (entry,) = load_manifest("mini", datasets)
+    document = await evaluate(entry)
+    # The scripted models bypass LangChain, so nothing is replayed, but it is measured.
+    assert document.cache == CacheStats()
 
 
 async def test_an_ocr_answer_is_replayed_only_for_the_same_image_and_prompt(

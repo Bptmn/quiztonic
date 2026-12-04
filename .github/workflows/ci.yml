@@ -1,29 +1,39 @@
 name: CI
 
-# Pushes to feature branches are covered by their pull request: no duplicate runs.
+# Pull requests, plus the branches they merge into: feat/mvp (integration branch, where PRs
+# land) and main. Pushes to feature branches are covered by their pull request.
 on:
   push:
-    branches: [main]
+    branches: [feat/mvp, main]
   pull_request:
 
 permissions:
   contents: read
 
+# A new push to the same branch or pull request cancels the run it makes obsolete.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --frozen
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - run: uv run shellcheck start_demo.sh
-      - run: uv run mypy src evals
-      - run: uv run pytest -q
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          # Same uv as the Dockerfile (uv:0.11) and the build backend (uv_build<0.12).
+          version: ">=0.11.3,<0.12"
+      - run: uv sync --locked
+      # The Makefile targets developers run before pushing, so CI and local checks match.
+      - run: make lint
+      - run: make typecheck
+      - run: make test
 
   secrets:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: read # gitleaks lists the commits of a pull request
@@ -39,6 +49,21 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: docker build .
+      - uses: actions/checkout@v7.0.1
+      - run: docker build -t quiztonic:ci .
+      # The image must also start and answer its healthcheck (prompts packaged, imports
+      # resolved). Fake keys: the startup catalog check may fail, the API still starts.
+      - name: Start the image and wait for /v1/health
+        run: |
+          docker run -d --name api -p 127.0.0.1:8000:8000 \
+            -e OPENROUTER_API_KEY=sk-or-ci-placeholder \
+            -e QUIZTONIC_API_KEY_HASHES=0000000000000000000000000000000000000000000000000000000000000000 \
+            quiztonic:ci
+          for _ in $(seq 30); do
+            curl -fsS http://127.0.0.1:8000/v1/health && exit 0
+            sleep 2
+          done
+          docker logs api
+          exit 1

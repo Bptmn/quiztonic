@@ -22,7 +22,7 @@ from quiztonic.ingestion.normalize import LINE_BREAK, PARAGRAPH_BREAK
 
 WRAP = "\r\n"
 # PDFium marks a generated hyphen with U+0002 or U+FFFE (see pdf.py); they are not visible text.
-_INVISIBLE = "\x02\ufffe"
+HYPHEN_MARKERS = "\x02\ufffe"
 
 # Thresholds, in units of the line height (font ascent to descent).
 _SAME_ROW_BELOW = 0.5  # a smaller drop is a subscript or a fraction part, not a new line
@@ -84,7 +84,7 @@ def read_lines(textpage: pdfium.PdfTextPage) -> list[Line]:
         elif char.isspace():
             if entries and entries[-1][1] != " ":
                 entries.append((index, " "))
-        elif char not in _INVISIBLE:
+        elif char not in HYPHEN_MARKERS:
             entries.append((index, char))
         index += step
     return lines
@@ -260,7 +260,7 @@ def _block_margin(
 
 
 def _visible(text: str) -> str:
-    return "".join(char for char in text if not char.isspace() and char not in _INVISIBLE)
+    return "".join(char for char in text if not char.isspace() and char not in HYPHEN_MARKERS)
 
 
 def _align(rows: list[str], lines: Sequence[Line]) -> list[Line | None] | None:

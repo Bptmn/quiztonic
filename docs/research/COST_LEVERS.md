@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | DESIGN 0.28 (C-37), benchmark `bench-v1` 1.2.0, niveau `dev` (16 documents, 182 questions), [QuizTonic face à un modèle seul](../../evals/results/bench-v1/PLAIN_LLM.md) |
+| **Base** | DESIGN 0.29 (C-38), benchmark `bench-v1` 1.2.0, niveau `dev` (16 documents, 182 questions), [QuizTonic face à un modèle seul](../../evals/results/bench-v1/PLAIN_LLM.md) |
 | **Référence** | les trois runs `2026-12-04_dev_243cce92_nojudge` (`-2`, `-3`), même code hors leviers |
 | **Dépense** | 1,55 $ (1,33 €) : quatre runs `dev` (dont deux de confirmation), deux runs `smoke`, deux tests « devinable » ; juge éteint |
 | **Taux** | 1 $ = 0,86 € pour toutes les conversions de ce document |
@@ -89,7 +89,7 @@ Tous les runs : niveau `dev` sauf mention, juge éteint, sans trace LangSmith. L
 | `2026-12-04_smoke_bfed9ed6_nojudge` (`smoke`) | cache + groupes de 4 | 27 / 28 | 0,0017 $ | 97 % | 12 % | 102 s / 118 s | 12 |
 | `2026-12-04_smoke_5a5c6f66_nojudge` (`smoke`) | cache + groupes de 2 | 28 / 28 | 0,0013 $ | 97 % | 8 % | 32 s / 36 s | 16 |
 
-**Comparaisons appariées** (`quiztonic bench compare`, intervalle à 95 %) :
+**Comparaisons appariées** (`quiztonic quality compare`, intervalle à 95 %) :
 
 | Comparaison | Coût / question | Livraison | Couverture | Rejet 1er essai | Délai |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Aucun écart. La bonne réponse est l'option la plus longue un peu plus souvent 
 ## 6. Réserves
 
 - **Deux runs par configuration en `dev`** (trois pour la référence). Les écarts de quelques points sont dans le bruit (REFERENCE.md : ±4 pts sur la livraison, ±6 sur la couverture, ±10 sur le rejet au premier essai).
-- **Texte lu.** Les runs de référence datent d'avant l'épinglage du texte lu (C-34), et `compare` le signale. Pour les trois documents en texte brut, ils ont lu un texte aux retours à la ligne légèrement différents (C-33). `make bench-check` ne montre aucune différence entre l'ingestion actuelle et `ingestion.json`.
+- **Texte lu.** Les runs de référence datent d'avant l'épinglage du texte lu (C-34), et `compare` le signale. Pour les trois documents en texte brut, ils ont lu un texte aux retours à la ligne légèrement différents (C-33). `make reading-bench-check` ne montre aucune différence entre l'ingestion actuelle et `ingestion.json`.
 - **OCR (C-36).** Les premiers runs (`f6d0da0a`, `5a5c6f66`) ont tourné avant l'arrivée de l'OCR, comme la référence : ils lisent le même texte. Les runs de confirmation (`-2`) lisent en plus, par OCR, la page 1 du guide de la DINUM (`+ocr:…:1` dans `pins.ingestion`). Les comparaisons qui les incluent laissent donc ce document de côté (15 documents sur 16). Les deux documents du `test` touchés par l'OCR (HAL, Zenodo) ne sont pas lus ici.
 - **Le cache dépend du trafic.** Il ne sert que si deux appels du même document, ou du même texte de consignes, partent à moins de cinq minutes d'écart. Les appels partis en même temps au début d'un quiz peuvent tous écrire le cache (1,25 fois le prix d'entrée de leurs consignes) sans le lire. Sur le benchmark, 4 documents tournent en parallèle et le cache reste chaud ; un quiz isolé en profite moins, et le surcoût au pire est de +0,00002 $ par appel.
 - **Juge éteint.** La justesse des réponses n'est pas re-mesurée. Le cache ne change pas les réponses ; la rédaction groupée garde la vérification de chaque question. Un échantillon jugé (~0,5 $ pour 20 questions par système) le confirmerait si tu actives l'option.

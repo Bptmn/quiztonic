@@ -3,7 +3,11 @@
 import time
 from collections.abc import Awaitable, Callable
 
+import structlog
+
 from quiztonic.llm.catalog import CatalogCheck
+
+logger = structlog.get_logger("quiztonic.catalog")
 
 RECHECK_INTERVAL_S = 60.0
 
@@ -30,6 +34,10 @@ class CatalogMonitor:
     async def refresh(self) -> CatalogCheck:
         self._last = await self._checker()
         self._checked_at = self._clock()
+        if not self._last.ok:
+            # /v1/ready is public and only says that the check fails: the reasons (model ids,
+            # provider errors) are for the operator.
+            logger.warning("catalog_check_failed", errors=self._last.errors)
         return self._last
 
     async def current(self) -> CatalogCheck:

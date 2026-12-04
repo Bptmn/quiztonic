@@ -1,4 +1,8 @@
-"""Suite runner: generate, measure and judge every manifest document, then write the reports."""
+"""Per-document evaluation shared by the quality bench (``quiztonic quality run``, DESIGN C-25).
+
+Generate, measure and judge one manifest document; ``evals.bench.run`` loops over a tier and
+writes the run. Also loads dataset manifests for the commands that re-read recorded runs.
+"""
 
 import hashlib
 import json
@@ -6,7 +10,6 @@ import time
 import uuid
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast
 
@@ -20,20 +23,7 @@ from pydantic import BaseModel, ConfigDict
 
 from evals.judge import CRITERIA, judge_question
 from evals.metrics import deterministic_metrics
-from evals.report import (
-    AttemptRow,
-    DocumentReport,
-    SlotRecord,
-    SuiteReport,
-    build_report,
-    report_stem,
-    summarize_runs,
-    summary_stem,
-    summary_to_json,
-    summary_to_markdown,
-    to_json,
-    to_markdown,
-)
+from evals.report import AttemptRow, DocumentReport, SlotRecord
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
@@ -71,7 +61,7 @@ class ManifestEntry(BaseModel):
 
 
 def suite_folder(suite: str) -> str:
-    """Folder of a suite; a benchmark run names its suite ``bench-v1:<tier>``."""
+    """Dataset folder of a recorded run: a quality bench run names its suite ``bench-v1:<tier>``."""
     return suite.split(":", 1)[0]
 
 
@@ -80,7 +70,7 @@ def _manifest_path(suite: str, datasets_dir: Path) -> Path:
 
 
 def is_benchmark(suite: str, datasets_dir: Path = DATASETS_DIR) -> bool:
-    """A frozen benchmark folder (DESIGN C-25): run it with ``quiztonic bench run`` only."""
+    """A frozen quality bench folder (DESIGN C-25): run it with ``quiztonic quality run``."""
     path = _manifest_path(suite, datasets_dir)
     if not path.is_file():
         return False
@@ -89,10 +79,11 @@ def is_benchmark(suite: str, datasets_dir: Path = DATASETS_DIR) -> bool:
 
 
 def load_manifest(suite: str, datasets_dir: Path = DATASETS_DIR) -> list[ManifestEntry]:
-    """Documents of an evaluation suite, or the main files of a frozen benchmark.
+    """Main files of a frozen quality bench, or the entries of a plain list manifest.
 
-    Benchmark documents serve the commands that re-read a recorded benchmark run (replay,
-    retrieval, answer and key-rule checks); new runs go through ``quiztonic bench run``.
+    They serve the commands that re-read a recorded run (replay, retrieval, answer and key-rule
+    checks); new runs go through ``quiztonic quality run``. The list form is the format of the
+    retired eval suites (``mini``, ``fiction``, ``long``), kept for small test datasets.
     """
     raw = yaml.safe_load(_manifest_path(suite, datasets_dir).read_text(encoding="utf-8"))
     if isinstance(raw, dict) and raw.get("kind") == "quiztonic-bench":
@@ -129,8 +120,8 @@ def config_hash(settings: Settings) -> str:
     """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
 
     The reasoning settings join the payload only when at least one is set, and the cost levers
-    of DESIGN C-37 (with the batch prompt's version) only when one is on: the prompt cache is on by
-    default since DESIGN 0.28, whose generation prompt changed anyway.
+    of DESIGN C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
+    default since DESIGN 0.29, whose generation prompt changed anyway.
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -141,7 +132,7 @@ def config_hash(settings: Settings) -> str:
     if any(value is not None for value in reasoning.values()):
         payload["reasoning"] = reasoning  # absent when unset, so earlier hashes stay valid
     generation = settings.generation
-    if generation.prompt_cache or generation.batch_size > 1:  # DESIGN C-37
+    if generation.prompt_cache or generation.batch_size > 1:  # DESIGN C-38
         payload["cost_levers"] = {
             "prompt_cache": generation.prompt_cache,
             "batch_size": generation.batch_size,
@@ -354,128 +345,3 @@ class _Evaluator:
             "judge_errors": errors,
             "judge_cost_usd": tracker.breakdown().total_usd,
         }
-
-
-def write_reports(report: SuiteReport, out_dir: Path, run: int | None = None) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
-    stem = report_stem(report, run)
-    (out_dir / f"{stem}.json").write_text(to_json(report), encoding="utf-8")
-    (out_dir / f"{stem}.md").write_text(to_markdown(report), encoding="utf-8")
-
-
-async def run_suite(
-    suite: str,
-    service: QuizService,
-    judge: StructuredModel | None,
-    out_dir: Path,
-    *,
-    settings: Settings,
-    embeddings: TrackableEmbeddings,
-    datasets_dir: Path = DATASETS_DIR,
-    today: date | None = None,
-    run: int | None = None,
-    cache: ResponseCache | None = None,
-) -> SuiteReport:
-    """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``.
-
-    ``judge=None`` skips the judge (the default of the CLI): the report says it was not run.
-    ``run`` (1-based) marks one run of a repeated evaluation in the file names; with ``cache``,
-    it also picks the recorded answers to replay, so the runs of ``--repeat`` stay distinct.
-    """
-    entries = load_manifest(suite, datasets_dir)
-    if cache is not None:
-        cache.start_run(run or 1)
-    evaluate = _Evaluator(
-        service=service,
-        judge=judge,
-        settings=settings,
-        embeddings=embeddings,
-        suite_dir=datasets_dir / suite,
-        cache=cache,
-    )
-    digest = config_hash(settings)
-    documents = [await evaluate(entry) for entry in entries]
-
-    day = today or date.today()
-    report = build_report(
-        suite=suite,
-        day=day,
-        config_hash=digest,
-        models=settings.models.model_dump(),
-        reasoning=settings.reasoning.model_dump(),
-        prompt_versions=prompt_versions(),
-        documents=documents,
-        judge_skipped=judge is None,
-    )
-    write_reports(report, out_dir, run)
-    return report
-
-
-async def evaluate_configuration(
-    suite: str,
-    out_dir: Path,
-    settings: Settings,
-    *,
-    use_judge: bool = False,
-    repeat: int = 1,
-    cache: ResponseCache | None = None,
-) -> list[SuiteReport]:
-    """Wire the real services and run ``suite`` ``repeat`` times with ``settings``.
-
-    Writes the per-run reports and, with ``repeat > 1``, the mean/min/max summary files.
-    ``cache`` replays recorded model calls (DESIGN C-30). Raises ``CatalogCheckFailed`` when
-    the startup catalog check fails.
-    """
-    from quiztonic.wiring import open_wiring
-
-    reports: list[SuiteReport] = []
-    async with open_wiring(settings, cache=cache) as wiring:
-        check = await wiring.catalog.current()
-        if not check.ok:
-            logger.error("catalog_check_failed", errors=check.errors)
-            raise CatalogCheckFailed(check.errors)
-        for k in range(1, repeat + 1):
-            reports.append(
-                await run_suite(
-                    suite,
-                    wiring.service,
-                    wiring.models.judge if use_judge else None,
-                    out_dir,
-                    settings=settings,
-                    embeddings=wiring.embeddings,
-                    run=k if repeat > 1 else None,
-                    cache=cache,
-                )
-            )
-    if repeat > 1:
-        summary = summarize_runs(reports)
-        stem = summary_stem(summary)
-        (out_dir / f"{stem}.json").write_text(summary_to_json(summary), encoding="utf-8")
-        (out_dir / f"{stem}.md").write_text(summary_to_markdown(summary), encoding="utf-8")
-    return reports
-
-
-async def run_eval(
-    suite: str,
-    out_dir: Path,
-    settings: Settings,
-    *,
-    use_judge: bool = False,
-    repeat: int = 1,
-    cache: ResponseCache | None = None,
-) -> Path:
-    """Run ``suite`` ``repeat`` times.
-
-    Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
-    """
-    reports = await evaluate_configuration(
-        suite,
-        out_dir,
-        settings,
-        use_judge=use_judge,
-        repeat=repeat,
-        cache=cache,
-    )
-    if repeat == 1:
-        return out_dir / f"{report_stem(reports[0])}.md"
-    return out_dir / f"{summary_stem(summarize_runs(reports))}.md"

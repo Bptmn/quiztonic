@@ -2,9 +2,17 @@ FROM python:3.14-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /bin/
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
+# Dependencies first, in their own layer: a change to src/ does not reinstall them
+# (uv's Docker guide). --locked fails if uv.lock no longer matches pyproject.toml.
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    --mount=type=bind,source=.python-version,target=.python-version \
+    uv sync --locked --no-install-project --no-dev --no-editable
 COPY pyproject.toml uv.lock .python-version ./
 COPY src ./src
-RUN uv sync --frozen --no-dev --no-editable
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-editable
 
 FROM python:3.14-slim
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1

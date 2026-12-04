@@ -2,26 +2,21 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
-
+from quiztonic.domain.base import FrozenModel
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.domain.quiz import Quiz
 
 PartialReason = Literal["budget_exhausted", "deadline_exceeded", "credit_limit_reached"]
 
 
-class _Frozen(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-
-class TaskUsage(_Frozen):
+class TaskUsage(FrozenModel):
     cost_usd: float
     input_tokens: int
     output_tokens: int
     calls: int
 
 
-class CostBreakdown(_Frozen):
+class CostBreakdown(FrozenModel):
     total_usd: float
     complete: bool
     by_task: dict[str, TaskUsage]
@@ -30,7 +25,7 @@ class CostBreakdown(_Frozen):
     provider_billed_usd: float = 0.0
 
 
-class BlindCheckReport(_Frozen):
+class BlindCheckReport(FrozenModel):
     """Blind check of undetermined options (rule (b)): questions sent, and why it rejected some."""
 
     checked: int  # candidates sent to the blind solver
@@ -38,7 +33,7 @@ class BlindCheckReport(_Frozen):
     failed: int  # call failed, timed out or returned unusable output (also a rejection)
 
 
-class GenerationReport(_Frozen):
+class GenerationReport(FrozenModel):
     requested: int
     delivered: int
     by_type: dict[QuestionType, int]
@@ -66,6 +61,6 @@ class GenerationReport(_Frozen):
     trace_id: str
 
 
-class QuizResult(_Frozen):
+class QuizResult(FrozenModel):
     quiz: Quiz
     report: GenerationReport

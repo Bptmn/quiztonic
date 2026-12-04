@@ -4,24 +4,22 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
+
+from quiztonic.domain.base import FrozenModel
 
 TextOrigin = Literal["text_layer", "ocr"]
 Language = Literal["fr", "en", "other"]
 
 
-class _Frozen(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-
-class Page(_Frozen):
+class Page(FrozenModel):
     number: int
     start: int
     end: int
     origin: TextOrigin
 
 
-class Section(_Frozen):
+class Section(FrozenModel):
     id: str
     title: str | None
     level: int
@@ -29,7 +27,7 @@ class Section(_Frozen):
     end: int
 
 
-class Passage(_Frozen):
+class Passage(FrozenModel):
     id: str
     start: int
     end: int
@@ -39,7 +37,7 @@ class Passage(_Frozen):
     origin: TextOrigin
 
 
-class DocumentStats(_Frozen):
+class DocumentStats(FrozenModel):
     pages: int
     chars: int
     skipped_pages: list[int]
@@ -64,7 +62,7 @@ class OcrTranscripts:
     failed: frozenset[int] = frozenset()
 
 
-class Document(_Frozen):
+class Document(FrozenModel):
     text: str
     source_type: Literal["text", "markdown", "pdf"]
     pages: list[Page]
