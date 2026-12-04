@@ -5,7 +5,16 @@ from collections.abc import Callable
 from typing import Literal
 
 from quiztonic.config import Limits
-from quiztonic.domain.document import Document, DocumentStats, OcrTranscripts, Page, TextOrigin
+from quiztonic.domain.document import (
+    Chapter,
+    CueSpan,
+    Document,
+    DocumentStats,
+    OcrTranscripts,
+    Page,
+    Section,
+    TextOrigin,
+)
 from quiztonic.domain.errors import (
     DocumentTooLong,
     DocumentTooShort,
@@ -17,13 +26,16 @@ from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
 from quiztonic.domain.sources import UrlSource as UrlSource
 from quiztonic.ingestion.detect import FileFormat, detect_file
+from quiztonic.ingestion.epub import read_epub
 from quiztonic.ingestion.html import decode_html, html_to_markdown, looks_like_html
 from quiztonic.ingestion.image import read_image
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
+from quiztonic.ingestion.opendocument import read_odp, read_odt
 from quiztonic.ingestion.pdf import (
     IMAGE,
+    ODP_SLIDES,
     PDF,
     SLIDES,
     PagedFormat,
@@ -34,10 +46,12 @@ from quiztonic.ingestion.pdf import (
 )
 from quiztonic.ingestion.powerpoint import read_pptx
 from quiztonic.ingestion.segment import build_passages, single_section, split_markdown_sections
+from quiztonic.ingestion.subtitles import paragraphs, read_subtitles
 from quiztonic.ingestion.web import WebPage
 from quiztonic.ingestion.word import read_docx
 
 _PAGE_SEPARATOR = "\n\n"
+_PARAGRAPH_SEPARATOR = "\n\n"
 
 
 def _check_length(text: str, limits: Limits) -> None:
@@ -227,20 +241,106 @@ def file_fingerprint(source: FileSource) -> str:
     return hashlib.sha256(source.data).hexdigest()
 
 
-def _ingest_docx(source: FileSource, limits: Limits) -> Document:
-    """A Word file, read as Markdown: its headings make the sections, without pages (F-39)."""
+def _ingest_markdown_file(
+    source: FileSource,
+    markdown: str,
+    source_type: Literal["docx", "odt", "epub"],
+    limits: Limits,
+) -> Document:
+    """A Word, OpenDocument text or EPUB file read as Markdown: its headings make the
+    sections, without pages (F-39, F-41)."""
     return _text_document(
-        read_docx(source.data, limits),
+        markdown,
         markdown=True,
-        source_type="docx",
+        source_type=source_type,
         fingerprint=file_fingerprint(source),
         limits=limits,
     )
 
 
+def book_chapters(sections: list[Section]) -> list[Chapter]:
+    """The chapters a citation names in a book: each titled section, under its heading (the
+    nearest heading above a quote is its chapter or section title, F-41)."""
+    return [
+        Chapter(title=section.title, start=section.start, end=section.end)
+        for section in sections
+        if section.title
+    ]
+
+
+def _ingest_epub(source: FileSource, limits: Limits) -> Document:
+    """An EPUB book, read as Markdown; the citations name the chapter of the quote (F-41)."""
+    document = _ingest_markdown_file(source, read_epub(source.data, limits), "epub", limits)
+    return document.model_copy(update={"chapters": book_chapters(document.sections)})
+
+
+def build_subtitle_document(text: str, fingerprint: str, limits: Limits) -> Document:
+    """A subtitle file as paragraphs of cues, each cue keeping its start time (F-41).
+
+    Each cue's text is normalized on its own, then cues are joined by a space within a
+    paragraph and by a blank line between paragraphs (``subtitles.paragraphs``), so that the
+    span of every cue in the text is exact; a paragraph starts with its speaker's name when
+    the file gives one. Without a single cue of text: 422 ``document_too_short``.
+    """
+    parts: list[str] = []
+    cues: list[CueSpan] = []
+    offset = 0
+    for paragraph in paragraphs(read_subtitles(text)):
+        pieces: list[str] = []
+        for index, cue in enumerate(paragraph.cues):
+            speaker = f"{paragraph.speaker}: " if index == 0 and paragraph.speaker else ""
+            piece = normalize_text(speaker + cue.text).strip()
+            if not piece:
+                continue
+            if pieces:
+                offset += 1  # the space between two cues
+            elif parts:
+                offset += len(_PARAGRAPH_SEPARATOR)
+            cues.append(CueSpan(start=offset, end=offset + len(piece), time_ms=cue.start_ms))
+            pieces.append(piece)
+            offset += len(piece)
+        if pieces:
+            parts.append(" ".join(pieces))
+    joined = _PARAGRAPH_SEPARATOR.join(parts)
+    _check_length(joined, limits)
+    sections = single_section(joined)
+    return Document(
+        text=joined,
+        source_type="subtitles",
+        pages=[],
+        sections=sections,
+        passages=build_passages(joined, sections, pages=[]),
+        language=detect_language(joined),
+        fingerprint=fingerprint,
+        stats=DocumentStats(pages=0, chars=len(joined), skipped_pages=[]),
+        cues=cues,
+    )
+
+
+def _ingest_file(
+    source: FileSource, file_format: FileFormat, text: str | None, limits: Limits
+) -> Document:
+    """An upload read by its own adapter, without OCR (pages without text are skipped)."""
+    if file_format == "docx":
+        return _ingest_markdown_file(source, read_docx(source.data, limits), "docx", limits)
+    if file_format == "odt":
+        return _ingest_markdown_file(source, read_odt(source.data, limits), "odt", limits)
+    if file_format == "epub":
+        return _ingest_epub(source, limits)
+    if file_format == "subtitles" and text is not None:
+        return build_subtitle_document(text, file_fingerprint(source), limits)
+    pages, paged = read_pages(source, file_format, limits)
+    return build_paged_document(pages, file_fingerprint(source), limits, paged=paged)
+
+
 # The upload formats read page by page, whose pages without text OCR can read (F-35, F-36,
-# F-39).
-PAGED_FORMATS: dict[FileFormat, PagedFormat] = {"pdf": PDF, "pptx": SLIDES, "image": IMAGE}
+# F-39); the pictures of OpenDocument slides are not read (F-41).
+PAGED_FORMATS: dict[FileFormat, PagedFormat] = {
+    "pdf": PDF,
+    "pptx": SLIDES,
+    "odp": ODP_SLIDES,
+    "image": IMAGE,
+}
 
 
 def read_pages(
@@ -251,11 +351,14 @@ def read_pages(
     ocr_side_px: int | None = None,
 ) -> tuple[list[PdfPage], PagedFormat]:
     """The pages of a PDF, a presentation or an image; with ``ocr_side_px``, those OCR should
-    read also carry their page image (``extract_pdf_pages``, ``read_pptx``, ``read_image``)."""
+    read also carry their page image (``extract_pdf_pages``, ``read_pptx``, ``read_image``;
+    never for an OpenDocument presentation, ``read_odp``)."""
     if file_format == "pdf":
         return extract_pdf_pages(source.data, limits, ocr_side_px=ocr_side_px), PDF
     if file_format == "pptx":
         return read_pptx(source.data, limits, ocr_side_px=ocr_side_px), SLIDES
+    if file_format == "odp":
+        return read_odp(source.data, limits, ocr_side_px=ocr_side_px), ODP_SLIDES
     if file_format == "image":
         return read_image(source.data, limits, ocr_side_px=ocr_side_px), IMAGE
     raise ValueError(f"{file_format} is not read page by page")
@@ -303,9 +406,10 @@ def ingest(source: Source, limits: Limits) -> Document:
     """Ingest without OCR: offline, free and deterministic (the service adds OCR, F-35).
 
     An upload's format comes from its content (``detect_file``): a Markdown or plain-text file
-    is read exactly as the same text sent as JSON (F-40); a Word or PowerPoint file by its
-    adapter (F-39); an image, whose text only OCR reads, is a 422 ``no_text_detected`` (F-36).
-    A web page is fetched by the service (``PageFetcher``), then read by ``ingest_page``.
+    is read exactly as the same text sent as JSON (F-40); a Word, PowerPoint, OpenDocument,
+    EPUB or subtitle file by its adapter (F-39, F-41); an image, whose text only OCR reads, is
+    a 422 ``no_text_detected`` (F-36). A web page is fetched by the service (``PageFetcher``),
+    then read by ``ingest_page``.
     """
     if isinstance(source, UrlSource):
         raise TypeError("a web page is fetched first (PageFetcher), then read by ingest_page")
@@ -313,11 +417,7 @@ def ingest(source: Source, limits: Limits) -> Document:
         detected = detect_file(source.data, source.filename, limits)
         text_source = detected.text_source()
         if text_source is None:  # a file read by its own adapter
-            if detected.format == "docx":
-                return _ingest_docx(source, limits)
-            # Page by page, without OCR: pages without usable text are skipped.
-            pages, paged = read_pages(source, detected.format, limits)
-            return build_paged_document(pages, file_fingerprint(source), limits, paged=paged)
+            return _ingest_file(source, detected.format, detected.text, limits)
         source = text_source
     return _ingest_text(source, limits)
 
@@ -349,7 +449,7 @@ def _text_document(
     raw: str,
     *,
     markdown: bool,
-    source_type: Literal["text", "markdown", "docx", "html"],
+    source_type: Literal["text", "markdown", "docx", "odt", "epub", "html"],
     fingerprint: str,
     limits: Limits,
     url: str | None = None,

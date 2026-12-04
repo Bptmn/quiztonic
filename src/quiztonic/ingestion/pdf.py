@@ -89,7 +89,7 @@ class PagedFormat:
     how its messages name the pages and the whole, its ``source_type`` and its error when no
     page has text. ``single`` marks a format of one page, whose messages name the whole only."""
 
-    source_type: Literal["pdf", "pptx", "image"]
+    source_type: Literal["pdf", "pptx", "odp", "image"]
     unit: str
     whole: str
     # What a page lacks, without OCR and with it.
@@ -138,6 +138,18 @@ SLIDES = PagedFormat(
         "as plain text or Markdown to POST /v1/quizzes."
     ),
     no_text_error=NoTextDetected,
+)
+# OpenDocument slides (F-41): read as PowerPoint slides are, but OCR never reads their pictures.
+ODP_SLIDES = replace(
+    SLIDES,
+    source_type="odp",
+    reasons={
+        **_SKIP_REASONS,
+        "image": (
+            "shows only a picture, whose text is not read in an OpenDocument presentation",
+            "show only pictures, whose text is not read in an OpenDocument presentation",
+        ),
+    },
 )
 IMAGE = PagedFormat(
     source_type="image",

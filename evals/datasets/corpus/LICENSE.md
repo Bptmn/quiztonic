@@ -35,6 +35,15 @@ Textes sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), mod
 |---|---|---|
 | `files/html/creativecommons-en-open-culture-five-years.html` | Creative Commons, "Five Years of CC's Open Culture Program: Landmarks, Lessons, and Legacy", 2026-11-18, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ; scripts, styles, commentaires et gestionnaires d'événements retirés | https://creativecommons.org/2026/11/18/five-years-of-ccs-open-culture-program/ |
 
+## Sous-titres de Wikimedia Commons (CC BY-SA 4.0)
+
+Les fichiers `files/subtitles/*.truth.txt` sont le texte des répliques de sous-titres de Wikimedia Commons, par les contributeurs de Wikimedia Commons, sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Ils ont été modifiés : numéros et minutages retirés, une réplique par ligne.
+
+| Fichier | Attribution | Source |
+|---|---|---|
+| `files/subtitles/commons-fr-esocast165.truth.txt` | Sous-titres français de « ESOcast 165 » (vidéo ESO, CC BY 4.0), contributeurs de Wikimedia Commons, TimedText révision 307708800 | https://commons.wikimedia.org/wiki/TimedText:ESOcast_165.webm.fr.srt |
+| `files/subtitles/commons-en-esocast165.truth.txt` | English subtitles of "ESOcast 165" (ESO video, CC BY 4.0), Wikimedia Commons contributors, TimedText revision 307708772 | https://commons.wikimedia.org/wiki/TimedText:ESOcast_165.webm.en.srt |
+
 ## Transcriptions de Wikisource (CC BY-SA 4.0)
 
 Les fichiers `ocr_truth/*.txt` sont les transcriptions relues et validées (niveau 4) de pages de Wikisource, par les contributeurs de Wikisource, sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Elles ont été modifiées : passées en texte brut, sans les appels de note, avec les espaces normalisées. Les scans sont dans le domaine public. Chaque fichier porte le nom de l'entrée du manifeste, qui donne la page source (`source_url`), la révision lue (`params.revid`) et l'œuvre imprimée (`attribution`).

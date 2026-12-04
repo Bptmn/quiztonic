@@ -438,6 +438,21 @@ def _too_many_picture_pixels(numbers: list[int], pixels: int) -> PayloadTooLarge
     )
 
 
+def notes_label(lines: Iterable[str]) -> str:
+    """``Notes : `` when the slides' text is French, else ``Notes: ``."""
+    return _NOTES_LABEL.get(detect_language(" ".join(lines)), _DEFAULT_NOTES_LABEL)
+
+
+def slide_text(lines: list[str], notes: list[str], label: str) -> str:
+    """A slide's page: its lines, one per ``LINE_BREAK``, then its notes after a
+    ``PARAGRAPH_BREAK``, behind ``label`` (also used for OpenDocument slides)."""
+    text = LINE_BREAK.join(lines)
+    if notes:
+        notes_text = label + LINE_BREAK.join(notes)
+        text = f"{text}{PARAGRAPH_BREAK}{notes_text}" if text else notes_text
+    return text
+
+
 def read_pptx(data: bytes, limits: Limits, *, ocr_side_px: int | None = None) -> list[PdfPage]:
     """Each slide of a PowerPoint file as a page, after the archive checks (F-39); with
     ``ocr_side_px``, the slides of pictures also carry the page OCR reads.
@@ -484,14 +499,10 @@ def read_pptx(data: bytes, limits: Limits, *, ocr_side_px: int | None = None) ->
             "The PowerPoint file could not be read (it may be damaged, or not a real .pptx): "
             "save it again as .pptx or PDF."
         ) from error
-    language = detect_language(" ".join(line for c in contents for line in c.lines))
-    label = _NOTES_LABEL.get(language, _DEFAULT_NOTES_LABEL)
+    label = notes_label(line for c in contents for line in c.lines)
     pages = []
     for number, content in enumerate(contents, start=1):
-        text = LINE_BREAK.join(content.lines)
-        if content.notes:
-            notes_text = label + LINE_BREAK.join(content.notes)
-            text = f"{text}{PARAGRAPH_BREAK}{notes_text}" if text else notes_text
+        text = slide_text(content.lines, content.notes, label)
         if text:
             pages.append(PdfPage(text=text))
         elif content.pictures:

@@ -424,6 +424,8 @@ def precheck(
                 origin=passage.origin,
                 supports_options=list(candidate_citation.supports_options),
                 url=document.url,
+                timestamp=document.timestamp_at(char_start),
+                chapter=document.chapter_at(char_start),
             )
         )
 

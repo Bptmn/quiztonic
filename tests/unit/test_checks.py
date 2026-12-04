@@ -2,7 +2,15 @@ from collections.abc import Callable
 
 import pytest
 
-from quiztonic.domain.document import Document, DocumentStats, Page, Passage, Section
+from quiztonic.domain.document import (
+    Chapter,
+    CueSpan,
+    Document,
+    DocumentStats,
+    Page,
+    Passage,
+    Section,
+)
 from quiztonic.generation.checks import Failure, inverted_stem, key_length_cue, precheck
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
@@ -118,6 +126,27 @@ def test_resolved_citation_uses_passage_offset_page_and_origin(doc: Document) ->
     assert cits[0].char_start == TEXT.index("Le ribosome")
     assert cits[0].page == 2
     assert cits[0].origin == "ocr"
+
+
+def test_citations_say_when_in_a_video_and_in_which_chapter_of_a_book(doc: Document) -> None:
+    # F-41: the cue holding the quote's first character gives the time, the nearest heading
+    # above it the chapter; both stay None for a source without them.
+    s2 = TEXT.index(P2)
+    timed = doc.model_copy(
+        update={
+            "cues": [
+                CueSpan(start=0, end=10, time_ms=1_500),
+                CueSpan(start=10, end=s2, time_ms=62_000),
+            ],
+            "chapters": [Chapter(title="Les organites", start=0, end=s2)],
+        }
+    )
+    cits = run(valid_single(), timed)
+    assert isinstance(cits, list)
+    assert (cits[0].timestamp, cits[0].chapter) == ("00:01:02.000", "Les organites")
+    plain = run(valid_single(), doc)
+    assert isinstance(plain, list)
+    assert (plain[0].timestamp, plain[0].chapter) == (None, None)
 
 
 def _with_quote(q: CandidateQuestion, quote: str) -> CandidateQuestion:

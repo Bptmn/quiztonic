@@ -1,5 +1,5 @@
-"""Word and PowerPoint packages: format by content types, archive checks before any parser
-(N-14, DESIGN sections 4.6 and 4.7)."""
+"""ZIP packages: Word and PowerPoint by content types, OpenDocument and EPUB by mimetype,
+archive checks before any parser (N-14, DESIGN sections 4.6 and 4.7)."""
 
 import io
 import struct
@@ -15,7 +15,7 @@ from quiztonic.ingestion.ooxml import (
     UnreadPackage,
     check_archive,
     markdown_table,
-    office_format,
+    package_format,
     parse_xml,
 )
 from tests.support.office import rezip
@@ -25,18 +25,45 @@ PPTX, _ = pptx("notes_tables")
 
 
 def test_word_and_powerpoint_by_their_content_types_whatever_the_name() -> None:
-    assert office_format(DOCX, Limits()) == "docx"
-    assert office_format(PPTX, Limits()) == "pptx"
+    assert package_format(DOCX, Limits()) == "docx"
+    assert package_format(PPTX, Limits()) == "pptx"
     assert detect_file(DOCX, "cours.pdf").format == "docx"
     assert detect_file(PPTX, None).format == "pptx"
 
 
-def _open_document(mimetype: bytes) -> bytes:
+def _open_document(mimetype: bytes, *extra: str) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
         archive.writestr("mimetype", mimetype)  # stored first, as OpenDocument requires
         archive.writestr("content.xml", "<office:document-content/>")
+        for name in extra:
+            archive.writestr(name, "<x/>")
     return buffer.getvalue()
+
+
+@pytest.mark.parametrize(
+    ("mimetype", "expected"),
+    [
+        (b"application/vnd.oasis.opendocument.text", "odt"),
+        (b"application/vnd.oasis.opendocument.presentation", "odp"),
+        (b"application/epub+zip", "epub"),
+    ],
+)
+def test_open_document_and_epub_by_their_mimetype_whatever_the_name(
+    mimetype: bytes, expected: str
+) -> None:
+    assert package_format(_open_document(mimetype), Limits()) == expected
+    assert detect_file(_open_document(mimetype), "cours.pdf").format == expected
+
+
+def test_open_document_macros_are_415_but_empty_library_indexes_are_not() -> None:
+    text = b"application/vnd.oasis.opendocument.text"
+    for macro in ("Basic/Standard/Module1.xml", "Scripts/python/run.py"):
+        with pytest.raises(UnreadPackage, match="macros") as error:
+            package_format(_open_document(text, macro), Limits())
+        assert error.value.advice == "save it without macros"
+    library = _open_document(text, "Basic/script-lc.xml", "Basic/Standard/script-lb.xml")
+    assert package_format(library, Limits()) == "odt"
 
 
 @pytest.mark.parametrize(
@@ -46,15 +73,21 @@ def _open_document(mimetype: bytes) -> bytes:
         (docx("macro")[0], "macro-enabled", "save it without macros"),
         (pptx("macro")[0], "macro-enabled", "save it without macros"),
         (zip_cap("plain_zip"), "a ZIP archive", None),
-        (_open_document(b"application/vnd.oasis.opendocument.text"), "(.odt)", ".docx or PDF"),
         (
-            _open_document(b"application/vnd.oasis.opendocument.presentation"),
-            "(.odp)",
-            ".pptx or PDF",
+            _open_document(b"application/vnd.oasis.opendocument.text-template"),
+            "text template (.ott)",
+            "save it as .odt",
         ),
-        (_open_document(b"application/epub+zip"), "EPUB", None),
+        (
+            _open_document(b"application/vnd.oasis.opendocument.presentation-template"),
+            "(.otp)",
+            "save it as .odp",
+        ),
+        (_open_document(b"application/vnd.oasis.opendocument.spreadsheet"), "spreadsheet", None),
+        (_open_document(b"application/vnd.oasis.opendocument.graphics"), "OpenDocument", None),
+        (_open_document(b"application/x-unknown"), "a ZIP archive", None),
     ],
-    ids=["xlsx", "docm", "pptm", "plain-zip", "odt", "odp", "epub"],
+    ids=["xlsx", "docm", "pptm", "plain-zip", "ott", "otp", "ods", "odg", "unknown-mimetype"],
 )
 def test_other_packages_are_415_naming_them(data: bytes, named: str, advice: str | None) -> None:
     with pytest.raises(UnsupportedMediaType) as error:
@@ -68,7 +101,7 @@ def test_macros_are_found_by_content_not_by_name() -> None:
     # A macro project in a package whose main part claims to be a plain document.
     data = rezip(DOCX, {"word/vbaProject.bin": b"\xd0\xcf\x11\xe0inert"})
     with pytest.raises(UnreadPackage) as error:
-        office_format(data, Limits())
+        package_format(data, Limits())
     assert "macro" in error.value.what
 
 
@@ -95,7 +128,7 @@ def test_too_many_entries_is_413_before_the_central_directory_is_read() -> None:
     # The count of the end record is enough: the directory it points to is never parsed.
     fake_end = b"PK\x05\x06" + struct.pack("<HHHHIIH", 0, 0, 0xFFFF, 0xFFFF, 0, 0, 0)
     with pytest.raises(PayloadTooLarge, match="65535 entries"):
-        office_format(b"PK\x03\x04" + fake_end, Limits())
+        package_format(b"PK\x03\x04" + fake_end, Limits())
 
 
 def test_decompressed_bytes_are_counted_while_reading() -> None:
@@ -181,9 +214,15 @@ def test_file_above_the_size_cap_is_413() -> None:
         check_archive(DOCX + bytes(1024 * 1024), Limits(max_file_mb=1))
 
 
-def test_parser_never_expands_entities() -> None:
-    root = parse_xml(b'<!DOCTYPE r [<!ENTITY e "EXPANDED">]><r>&e;</r>')
-    assert "EXPANDED" not in (root.text or "")
+def test_parser_refuses_entity_declarations_in_any_encoding_and_loads_no_dtd() -> None:
+    with pytest.raises(DocumentUnreadable, match="declares an entity"):
+        parse_xml(b'<!DOCTYPE r [<!ENTITY e "EXPANDED">]><r>&e;</r>')
+    utf32 = '<?xml version="1.0" encoding="UTF-32"?><!DOCTYPE r [<!ENTITY e "x">]><r/>'
+    with pytest.raises(DocumentUnreadable, match="declares an entity"):
+        parse_xml(utf32.encode("utf-32"))
+    # A document type without entities is read, its DTD never fetched (an XHTML file).
+    external = b'<!DOCTYPE r SYSTEM "http://127.0.0.1:9/never.dtd"><r>text</r>'
+    assert parse_xml(external).text == "text"
     with pytest.raises(DocumentUnreadable, match="malformed"):
         parse_xml(b"<r><unclosed></r>")
 

@@ -2,10 +2,12 @@
 
 The declared ``Content-Type`` is ignored and the file name never decides the format: it only
 tells Markdown from plain text, and lets a text file in. Known signatures come first, so that a
-format QuizTonic recognizes but does not read (RTF, XML or SVG, HTML, subtitles, other
-archives, other images) gets a 415 that names it; a ZIP file is a Word or PowerPoint file only
-when its declared content types say so (F-39); a PNG, JPEG or WebP file is an image of text,
-read by OCR (F-36); text comes last, for ``.md`` and ``.txt`` files only (F-40).
+format QuizTonic recognizes but does not read (RTF, XML or SVG, HTML, other archives, other
+images) gets a 415 that names it; a ZIP file is a Word or PowerPoint file when its declared
+content types say so (F-39), an OpenDocument text or presentation or an EPUB book when its
+``mimetype`` entry does (F-41); a PNG, JPEG or WebP file is an image of text, read by OCR
+(F-36); a file that starts like WebVTT or SRT is subtitles, whatever its name (F-41); text
+comes last, for ``.md`` and ``.txt`` files only (F-40).
 """
 
 import re
@@ -16,13 +18,16 @@ from typing import Literal
 from quiztonic.config import Limits
 from quiztonic.domain.errors import UnsupportedMediaType
 from quiztonic.domain.sources import TextSource
-from quiztonic.ingestion.ooxml import UnreadPackage, office_format
+from quiztonic.ingestion.ooxml import UnreadPackage, package_format
 from quiztonic.ingestion.segment import has_atx_heading
 
-FileFormat = Literal["pdf", "docx", "pptx", "image", "markdown", "text"]
+FileFormat = Literal[
+    "pdf", "docx", "pptx", "odt", "odp", "epub", "image", "subtitles", "markdown", "text"
+]
 
 ACCEPTED_FORMATS = (
-    "Accepted files: PDF, Word (.docx), PowerPoint (.pptx), images of text (PNG, JPEG, WebP), "
+    "Accepted files: PDF, Word (.docx), PowerPoint (.pptx), OpenDocument text and presentations "
+    "(.odt, .odp), EPUB books, subtitles (.srt, .vtt), images of text (PNG, JPEG, WebP), "
     "Markdown (.md) and plain text (.txt), the text in UTF-8 or in UTF-16 with a byte order "
     "mark; plain text or Markdown can also be sent as JSON to POST /v1/quizzes."
 )
@@ -51,19 +56,21 @@ _IMAGE_ADVICE = "save it as PNG or JPEG"
 # ISO base media brands of HEIC and AVIF photos ("....ftypheic").
 _HEIF_BRANDS = frozenset({b"heic", b"heix", b"heim", b"heis", b"hevc", b"mif1", b"msf1", b"avif"})
 _SRT_BLOCK = re.compile(r"\d+[ \t]*\r?\n\d{1,2}:\d{2}:\d{2}[,.]\d{3}[ \t]*-->")
+_WEBVTT = re.compile(r"WEBVTT(?:[ \t\r\n]|$)")
 
 
 @dataclass(frozen=True)
 class DetectedFile:
-    """The format of an upload, and its decoded text when it is Markdown or plain text."""
+    """The format of an upload, and its decoded text when it is Markdown, plain text or
+    subtitles."""
 
     format: FileFormat
     text: str | None = None
 
     def text_source(self) -> TextSource | None:
         """The text an upload carries, as the JSON route would build it (None for a file read
-        by its own adapter: PDF, Word, PowerPoint, image)."""
-        if self.text is None:
+        by its own adapter: PDF, Word, PowerPoint, OpenDocument, EPUB, image, subtitles)."""
+        if self.text is None or self.format not in ("markdown", "text"):
             return None
         return TextSource(
             text=self.text, format="markdown" if self.format == "markdown" else "plain"
@@ -119,9 +126,12 @@ def _text_format(head: str) -> str | None:
         return "an XML or SVG file, which this endpoint does not read."
     if lowered.startswith(("<!doctype html", "<html")):
         return "an HTML page: save it as PDF, or send its text."
-    if head.startswith("WEBVTT") or _SRT_BLOCK.match(head):
-        return "a subtitle file (WebVTT or SRT), which this endpoint does not read yet."
     return None
+
+
+def _is_subtitles(head: str) -> bool:
+    """WebVTT (``WEBVTT`` then a blank, or nothing) or SRT (a number, then a timing line)."""
+    return bool(_WEBVTT.match(head) or _SRT_BLOCK.match(head))
 
 
 def _decode(data: bytes) -> str:
@@ -163,19 +173,20 @@ def detect_file(data: bytes, filename: str | None, limits: Limits | None = None)
     """The format of an upload from its content, its decoded text for a text file; else 415.
 
     Order (DESIGN section 4.7): the PDF signature; a ZIP file, Word or PowerPoint by its
-    declared content types (``office_format``: other packages are a 415 that names them, a ZIP
-    that does not open is a 422, too many entries a 413); binary formats recognized but not
-    read (old Office files, GIF, TIFF, BMP and HEIC images, after the PNG, JPEG and WebP images
-    read by OCR); text formats recognized but not read (RTF, XML or SVG, HTML, WebVTT, SRT),
-    after a BOM and leading blanks; then text, only for a file named
-    ``.md``, ``.markdown`` or ``.txt``. A text file is Markdown when its name says so or when
-    it has ATX headings (``# Title``), plain text otherwise.
+    declared content types, OpenDocument or EPUB by its ``mimetype`` entry (``package_format``:
+    other packages are a 415 that names them, a ZIP that does not open is a 422, too many
+    entries a 413); binary formats recognized but not read (old Office files, GIF, TIFF, BMP
+    and HEIC images, after the PNG, JPEG and WebP images read by OCR); text formats recognized
+    but not read (RTF, XML or SVG, HTML), after a BOM and leading blanks; subtitles (WebVTT,
+    SRT), decoded as text is; then text, only for a file named ``.md``, ``.markdown`` or
+    ``.txt``. A text file is Markdown when its name says so or when it has ATX headings
+    (``# Title``), plain text otherwise.
     """
     if data.startswith(b"%PDF-"):
         return DetectedFile("pdf")
     if data.startswith(b"PK\x03\x04"):
         try:
-            return DetectedFile(office_format(data, limits or Limits()))
+            return DetectedFile(package_format(data, limits or Limits()))
         except UnreadPackage as unread:
             advice = f": {unread.advice}" if unread.advice else ""
             raise _refuse(
@@ -185,8 +196,11 @@ def detect_file(data: bytes, filename: str | None, limits: Limits | None = None)
         return DetectedFile("image")
     if (binary := _binary_format(data)) is not None:
         raise _refuse(f"The file is {binary}")
-    if (known := _text_format(_text_head(data))) is not None:
+    head = _text_head(data)
+    if (known := _text_format(head)) is not None:
         raise _refuse(f"The file is {known}")
+    if _is_subtitles(head):
+        return DetectedFile("subtitles", _decode(data))
     extension = PurePath(filename or "").suffix.lower()
     if extension not in TEXT_EXTENSIONS:
         if data and _looks_like_text(data):

@@ -29,7 +29,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
-            "description": "The document: a PDF, a Word (.docx) or PowerPoint (.pptx) file, an image of text (PNG, JPEG or WebP, read by OCR), or a Markdown (.md) or plain-text (.txt) file in UTF-8 or in UTF-16 with a byte order mark. The format is read from the content.",
+            "description": "The document: a PDF, a Word (.docx) or PowerPoint (.pptx) file, an OpenDocument text or presentation (.odt, .odp), an EPUB book, a subtitle file (.srt, .vtt), an image of text (PNG, JPEG or WebP, read by OCR), or a Markdown (.md) or plain-text (.txt) file; text files in UTF-8 or in UTF-16 with a byte order mark. The format is read from the content.",
             "title": "File",
             "type": "string"
           },
@@ -48,6 +48,17 @@
       },
       "Citation": {
         "properties": {
+          "chapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chapter"
+          },
           "char_end": {
             "title": "Char End",
             "type": "integer"
@@ -89,6 +100,17 @@
             },
             "title": "Supports Options",
             "type": "array"
+          },
+          "timestamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timestamp"
           },
           "url": {
             "anyOf": [
@@ -883,7 +905,7 @@
     },
     "/v1/quizzes/from-file": {
       "post": {
-        "description": "Generate a quiz from an uploaded file: PDF, Word, PowerPoint, image, Markdown or plain\ntext.",
+        "description": "Generate a quiz from an uploaded file: PDF, Word, PowerPoint, OpenDocument, EPUB,\nsubtitles, image, Markdown or plain text.",
         "operationId": "create_quiz_from_file_v1_quizzes_from_file_post",
         "requestBody": {
           "content": {
@@ -934,7 +956,7 @@
                 }
               }
             },
-            "description": "File size, page or slide count, pages to read by OCR, image pixels, Word or PowerPoint archive or document length above the limits."
+            "description": "File size, page or slide count, pages to read by OCR, image pixels, archive (Word, PowerPoint, OpenDocument, EPUB) or document length above the limits."
           },
           "415": {
             "content": {
@@ -944,7 +966,7 @@
                 }
               }
             },
-            "description": "The file format is not accepted; the message names it and lists the accepted formats (PDF, Word, PowerPoint, PNG, JPEG or WebP image, Markdown, plain text)."
+            "description": "The file format is not accepted; the message names it and lists the accepted formats (PDF, Word, PowerPoint, OpenDocument text or presentation, EPUB, SRT or WebVTT subtitles, PNG, JPEG or WebP image, Markdown, plain text)."
           },
           "422": {
             "content": {

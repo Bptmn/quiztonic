@@ -1,11 +1,14 @@
-"""Word and PowerPoint packages: format, archive safety and XML (N-14, DESIGN sections 4.6, 4.7).
+"""ZIP packages: format, archive safety and XML (N-14, DESIGN sections 4.6, 4.7).
 
-A DOCX or PPTX file is a ZIP archive of XML parts (Open Packaging Conventions). Nothing in it is
-parsed before ``check_archive`` has bounded it: entry count (from the end record, before the
-central directory is even read), names, bytes decompressed counted while reading, compression
-ratio, nested archives and DTDs. Macros make the file a 415; OLE objects and external
-relationships are never opened nor followed, and python-docx and python-pptx parse XML with
-lxml without resolving entities nor using the network.
+A DOCX or PPTX file is a ZIP archive of XML parts (Open Packaging Conventions); so are an
+OpenDocument file (ODT, ODP) and an EPUB book, whose first entry ``mimetype`` names the format
+(F-41). Nothing in a package is parsed before ``check_archive`` has bounded it: entry count
+(from the end record, before the central directory is even read), names, bytes decompressed
+counted while reading, compression ratio, nested archives, and DTDs (Office) or entity
+declarations (OpenDocument and EPUB, whose XHTML and older manifests declare a document type).
+Macros make the file a 415; OLE objects and external relationships are never opened nor
+followed, and every XML part is parsed with lxml without resolving entities nor using the
+network.
 """
 
 import io
@@ -13,7 +16,8 @@ import re
 import struct
 import zipfile
 import zlib
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Literal
 
@@ -22,11 +26,11 @@ from lxml import etree
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentUnreadable, PayloadTooLarge
 
-OfficeFormat = Literal["docx", "pptx"]
+PackageFormat = Literal["docx", "pptx", "odt", "odp", "epub"]
 
 _CONTENT_TYPES = "[Content_Types].xml"
 _CT_NS = "{http://schemas.openxmlformats.org/package/2006/content-types}"
-_MAIN_TYPES: dict[str, OfficeFormat] = {
+_MAIN_TYPES: dict[str, PackageFormat] = {
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml": "docx",
     "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml": "pptx",
 }
@@ -40,15 +44,38 @@ _REFUSED_TYPES: tuple[tuple[str, str, str | None], ...] = (
     ("presentationml.template", "a PowerPoint template (.potx)", "save it as .pptx"),
     ("presentationml.slideshow", "a PowerPoint slide show (.ppsx)", "save it as .pptx"),
 )
-_OPEN_DOCUMENT = (
-    (b"application/vnd.oasis.opendocument.text", "an OpenDocument text (.odt)", ".docx"),
+# The ``mimetype`` entry of the OpenDocument and EPUB packages read (F-41), matched exactly: a
+# template's type extends the document's (``...opendocument.text-template``).
+_MIMETYPES: dict[bytes, PackageFormat] = {
+    b"application/vnd.oasis.opendocument.text": "odt",
+    b"application/vnd.oasis.opendocument.presentation": "odp",
+    b"application/epub+zip": "epub",
+}
+# The other ``mimetype`` values recognized, by prefix in this order: (prefix, what, advice).
+_REFUSED_MIMETYPES: tuple[tuple[bytes, str, str | None], ...] = (
     (
-        b"application/vnd.oasis.opendocument.presentation",
-        "an OpenDocument presentation (.odp)",
-        ".pptx",
+        b"application/vnd.oasis.opendocument.text-template",
+        "an OpenDocument text template (.ott)",
+        "save it as .odt",
     ),
-    (b"application/vnd.oasis.opendocument", "an OpenDocument file", None),
-    (b"application/epub+zip", "an EPUB book", None),
+    (
+        b"application/vnd.oasis.opendocument.presentation-template",
+        "an OpenDocument presentation template (.otp)",
+        "save it as .odp",
+    ),
+    (
+        b"application/vnd.oasis.opendocument.text-master",
+        "an OpenDocument master document (.odm)",
+        "save it as .odt",
+    ),
+    (b"application/vnd.oasis.opendocument.spreadsheet", "an OpenDocument spreadsheet", None),
+    (b"application/vnd.oasis.opendocument", "an OpenDocument file other than text or slides", None),
+)
+_ODF_MACROS = ("an OpenDocument file with macros", "save it without macros")
+# Index files LibreOffice writes for its macro and dialog libraries, empty libraries included:
+# not code. Any other entry under Basic/ is a macro module; any file under Scripts/ a script.
+_ODF_LIBRARY_INDEXES = frozenset(
+    {"script-lc.xml", "dialog-lc.xml", "script-lb.xml", "dialog-lb.xml"}
 )
 _SAVE_AGAIN = "save it again as PDF, .docx or .pptx"
 
@@ -80,19 +107,26 @@ _ARCHIVE_SIGNATURES = (
     b"BZh",
 )
 _EMBEDDED_PACKAGE = re.compile(r"^(word|ppt)/embeddings/[^/]+\.(xlsx|docx|pptx)$", re.IGNORECASE)
+# The Office packages an OpenDocument file or an EPUB book may carry (a chart or an object
+# converted from Office, the theme a Word export leaves in a book), never opened either.
+_CARRIED_OFFICE_PACKAGE = re.compile(r"^(?:[^/]+/)*[^/]+\.(xlsx|docx|pptx|thmx)$", re.IGNORECASE)
 _XML_SUFFIXES = (".xml", ".rels", ".vml")
 _DTD_MARKERS = tuple(
     marker.encode(codec)
     for marker in ("<!DOCTYPE", "<!ENTITY")
     for codec in ("ascii", "utf-16-le", "utf-16-be")
 )
+# OpenDocument and EPUB files may declare a document type (``<!DOCTYPE html>`` in XHTML, the DTD
+# of an older OpenOffice manifest): the parser never loads it. Only an entity declaration is
+# refused, the one way to an entity bomb or an external entity.
+_ENTITY_MARKERS = tuple("<!ENTITY".encode(codec) for codec in ("ascii", "utf-16-le", "utf-16-be"))
 _DTD_WINDOW = 32  # bytes kept between chunks, so that a marker cut in two is still seen
 _END_RECORD = b"PK\x05\x06"
 _END_RECORD_SIZE = 22
 
 
 class UnreadPackage(Exception):
-    """A ZIP file that is not a Word nor a PowerPoint file: ``what`` names it for the 415, and
+    """A ZIP file that is none of the packages read: ``what`` names it for the 415, and
     ``advice`` says what to send instead when there is a better answer than the list."""
 
     def __init__(self, what: str, advice: str | None = None) -> None:
@@ -106,22 +140,67 @@ def _safe_parser() -> etree.XMLParser:
     return etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True)
 
 
-def parse_xml(blob: bytes) -> etree._Element:
-    """Parse an XML part with entities, DTDs and network off; a malformed part is damaged."""
+def parse_xml(blob: bytes, advice: str = _SAVE_AGAIN) -> etree._Element:
+    """Parse an XML part with entities, DTDs and network off; a malformed part is damaged, and
+    a part that declares an entity is refused, whatever its encoding (the archive check only
+    sees ASCII and UTF-16)."""
     try:
-        return etree.fromstring(blob, parser=_safe_parser())
+        root = etree.fromstring(blob, parser=_safe_parser())
     except etree.XMLSyntaxError as error:
         raise DocumentUnreadable(
-            f"An XML part of the file is malformed: the file may be damaged; {_SAVE_AGAIN}."
+            f"An XML part of the file is malformed: the file may be damaged; {advice}."
         ) from error
+    dtd = root.getroottree().docinfo.internalDTD
+    if dtd is not None and any(True for _ in dtd.iterentities()):
+        raise _refused("An XML part of the file declares an entity", advice)
+    return root
 
 
-def _damaged(detail: str) -> DocumentUnreadable:
-    return DocumentUnreadable(f"{detail} The file may be damaged; {_SAVE_AGAIN}.")
+def _damaged(detail: str, advice: str = _SAVE_AGAIN) -> DocumentUnreadable:
+    return DocumentUnreadable(f"{detail} The file may be damaged; {advice}.")
 
 
-def _refused(detail: str) -> DocumentUnreadable:
-    return DocumentUnreadable(f"{detail}, refused for safety; {_SAVE_AGAIN}.")
+def _refused(detail: str, advice: str = _SAVE_AGAIN) -> DocumentUnreadable:
+    return DocumentUnreadable(f"{detail}, refused for safety; {advice}.")
+
+
+@dataclass(frozen=True)
+class ArchiveRules:
+    """What ``check_archive`` refuses in a package beyond the bounds common to all of them.
+
+    ``markers`` are refused in the entries ``scanned`` selects (``what`` names them in the
+    message); ``embedded`` matches the nested archives allowed; ``advice`` ends the messages.
+    """
+
+    markers: tuple[bytes, ...]
+    scanned: Callable[[str], bool]
+    what: str
+    embedded: re.Pattern[str] | None
+    advice: str
+
+
+OFFICE_RULES = ArchiveRules(
+    markers=_DTD_MARKERS,
+    scanned=lambda name: name.lower().endswith(_XML_SUFFIXES),
+    what="declares a DTD or an entity, which Office never writes",
+    embedded=_EMBEDDED_PACKAGE,
+    advice=_SAVE_AGAIN,
+)
+# Every entry is scanned: a content document may have any name its manifest gives it.
+OPEN_DOCUMENT_RULES = ArchiveRules(
+    markers=_ENTITY_MARKERS,
+    scanned=lambda name: True,
+    what="declares an XML entity, which an OpenDocument file never needs",
+    embedded=_CARRIED_OFFICE_PACKAGE,
+    advice="save it again as PDF, .odt or .odp",
+)
+EPUB_RULES = ArchiveRules(
+    markers=_ENTITY_MARKERS,
+    scanned=lambda name: True,
+    what="declares an XML entity, which an EPUB book never needs",
+    embedded=_CARRIED_OFFICE_PACKAGE,
+    advice="send the book as PDF, or its text as plain text or Markdown",
+)
 
 
 def _declared_entries(data: bytes) -> int | None:
@@ -140,7 +219,8 @@ def _too_many_entries(entries: int, limits: Limits) -> PayloadTooLarge:
     )
 
 
-def _open(data: bytes, limits: Limits) -> zipfile.ZipFile:
+def open_archive(data: bytes, limits: Limits, advice: str = _SAVE_AGAIN) -> zipfile.ZipFile:
+    """The package as a ``ZipFile``, its entry count bounded before its directory is read."""
     # A ZIP64 archive writes 0xFFFF here: above the cap too, as it should be for an Office file.
     declared = _declared_entries(data)
     if declared is not None and declared > limits.max_archive_entries:
@@ -148,7 +228,7 @@ def _open(data: bytes, limits: Limits) -> zipfile.ZipFile:
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
     except (zipfile.BadZipFile, zipfile.LargeZipFile, ValueError, EOFError) as error:
-        raise _damaged("The file starts like a ZIP archive but does not open.") from error
+        raise _damaged("The file starts like a ZIP archive but does not open.", advice) from error
     entries = len(archive.infolist())
     if entries > limits.max_archive_entries:
         archive.close()
@@ -156,12 +236,15 @@ def _open(data: bytes, limits: Limits) -> zipfile.ZipFile:
     return archive
 
 
-def _read_bounded(archive: zipfile.ZipFile, name: str, max_bytes: int) -> bytes:
+def read_entry(
+    archive: zipfile.ZipFile, name: str, max_bytes: int, advice: str = _SAVE_AGAIN
+) -> bytes:
+    """An entry's bytes, at most ``max_bytes`` of them (above: 413); unreadable: damaged."""
     try:
         with archive.open(name) as handle:
             blob = handle.read(max_bytes + 1)
     except _READ_ERRORS as error:
-        raise _damaged(f"The archive entry {name} cannot be read.") from error
+        raise _damaged(f"The archive entry {name} cannot be read.", advice) from error
     if len(blob) > max_bytes:
         raise PayloadTooLarge(f"The archive entry {name} is above {max_bytes} bytes.")
     return blob
@@ -171,26 +254,50 @@ def _has_dtd(blob: bytes) -> bool:
     return any(marker in blob for marker in _DTD_MARKERS)
 
 
-def office_format(data: bytes, limits: Limits) -> OfficeFormat:
-    """Whether a ZIP file is a Word or a PowerPoint file, from its declared content types.
+def _mimetype_format(kind: bytes) -> PackageFormat:
+    """The OpenDocument or EPUB format a ``mimetype`` entry names, or ``UnreadPackage``."""
+    if (found := _MIMETYPES.get(kind)) is not None:
+        return found
+    for prefix, what, advice in _REFUSED_MIMETYPES:
+        if kind.startswith(prefix):
+            raise UnreadPackage(what, advice)
+    raise UnreadPackage("a ZIP archive")
 
-    Anything else raises ``UnreadPackage``, which names it: OpenDocument or EPUB (``mimetype``
-    entry), plain archive (no ``[Content_Types].xml``), macros (a ``vbaProject.bin`` entry, or
-    a macro-enabled main part), spreadsheet, template, slide show. Too many entries is a 413; a
-    ZIP that does not open is damaged (422).
+
+def _has_odf_macros(names: Sequence[str]) -> bool:
+    for name in names:
+        path = PurePosixPath(name)
+        top = path.parts[0] if path.parts else ""
+        if name.endswith("/"):
+            continue
+        if top == "Scripts" or (top == "Basic" and path.name not in _ODF_LIBRARY_INDEXES):
+            return True
+    return False
+
+
+def package_format(data: bytes, limits: Limits) -> PackageFormat:
+    """Which package a ZIP file is: Word or PowerPoint by its declared content types,
+    OpenDocument text or presentation, or EPUB, by its ``mimetype`` entry (F-39, F-41).
+
+    Anything else raises ``UnreadPackage``, which names it: other OpenDocument files and
+    templates, plain archive (no ``[Content_Types].xml`` and no ``mimetype``), macros (a
+    ``vbaProject.bin`` entry or a macro-enabled main part; a macro module under ``Basic/`` or a
+    script under ``Scripts/`` in an OpenDocument file), spreadsheet, template, slide show. Too
+    many entries is a 413; a ZIP that does not open is damaged (422).
     """
-    with _open(data, limits) as archive:
+    with open_archive(data, limits) as archive:
         names = archive.namelist()
-        if names and names[0] == "mimetype":
-            kind = _read_bounded(archive, "mimetype", 200).strip()
-            for prefix, what, extension in _OPEN_DOCUMENT:
-                if kind.startswith(prefix):
-                    raise UnreadPackage(what, extension and f"save it as {extension} or PDF")
+        if "mimetype" in names:
+            kind = read_entry(archive, "mimetype", 200).strip()
+            declared = _mimetype_format(kind)
+            if declared != "epub" and _has_odf_macros(names):
+                raise UnreadPackage(*_ODF_MACROS)
+            return declared
         if _CONTENT_TYPES not in names:
             raise UnreadPackage("a ZIP archive")
         if any(PurePosixPath(name).name.lower() == "vbaproject.bin" for name in names):
             raise UnreadPackage(*_MACROS)
-        blob = _read_bounded(archive, _CONTENT_TYPES, _CONTENT_TYPES_MAX_BYTES)
+        blob = read_entry(archive, _CONTENT_TYPES, _CONTENT_TYPES_MAX_BYTES)
     if _has_dtd(blob):
         raise _refused("The content types of the archive declare a DTD, which Office never writes")
     types = [
@@ -214,29 +321,31 @@ def _unsafe_name(name: str) -> str | None:
     return None
 
 
-def _entries(archive: zipfile.ZipFile) -> Iterator[zipfile.ZipInfo]:
+def _entries(archive: zipfile.ZipFile, advice: str) -> Iterator[zipfile.ZipInfo]:
     seen: set[str] = set()
     for info in archive.infolist():
         if (unsafe := _unsafe_name(info.filename)) is not None:
-            raise _refused(f"The archive holds an entry with {unsafe}")
-        # Part names are case-insensitive (Open Packaging Conventions): two would be ambiguous.
+            raise _refused(f"The archive holds an entry with {unsafe}", advice)
+        # Part names are case-insensitive (Open Packaging Conventions; EPUB asks for names
+        # unique after case folding): two would be ambiguous.
         key = info.filename.lower()
         if key in seen:
-            raise _refused(f"The archive holds two entries named {info.filename!r}")
+            raise _refused(f"The archive holds two entries named {info.filename!r}", advice)
         seen.add(key)
         yield info
 
 
-def check_archive(data: bytes, limits: Limits) -> None:
-    """Bound a DOCX or PPTX archive before any parser opens it (N-14, DESIGN section 4.6).
+def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULES) -> None:
+    """Bound a package before any parser opens it (N-14, DESIGN section 4.6).
 
     Every entry is read once and its decompressed bytes are counted as they come (the sizes
     the archive declares are not trusted): above ``max_archive_mb`` in all, or for an entry
     above 1 MiB that deflated more than ``max_archive_ratio`` times, the file is a 413. An
     entry that fails its CRC or cannot be read makes the file damaged (422). Absolute or ``..``
     names, duplicate names, an archive nested in the package (other than an embedded Office
-    package) and an XML part that declares a DTD or an entity are refused (422
-    ``document_unreadable``).
+    package in a Word or PowerPoint file) and a scanned entry that holds one of the ``rules``'
+    markers (a DTD or an entity in Office XML, an entity declaration anywhere in an
+    OpenDocument file or an EPUB book) are refused (422 ``document_unreadable``).
     """
     max_bytes = limits.max_file_mb * 1024 * 1024
     if len(data) > max_bytes:
@@ -246,11 +355,12 @@ def check_archive(data: bytes, limits: Limits) -> None:
         )
     budget = limits.max_archive_mb * 1024 * 1024
     total = 0
-    with _open(data, limits) as archive:
-        for info in _entries(archive):
+    advice = rules.advice
+    with open_archive(data, limits, advice) as archive:
+        for info in _entries(archive, advice):
             if info.is_dir():
                 continue
-            xml = info.filename.lower().endswith(_XML_SUFFIXES)
+            scanned = rules.scanned(info.filename)
             read, head, tail = 0, b"", b""
             try:
                 with archive.open(info) as handle:
@@ -270,18 +380,20 @@ def check_archive(data: bytes, limits: Limits) -> None:
                                 f"{limits.max_archive_ratio} times, the maximum."
                             )
                         head = head or chunk[:16]
-                        if xml:
+                        if scanned:
                             window = tail + chunk
-                            if _has_dtd(window):
+                            if any(marker in window for marker in rules.markers):
                                 raise _refused(
-                                    f"The XML part {info.filename} declares a DTD or an entity, "
-                                    "which Office never writes"
+                                    f"The archive entry {info.filename} {rules.what}", advice
                                 )
                             tail = window[-_DTD_WINDOW:]
             except _READ_ERRORS as error:
-                raise _damaged(f"The archive entry {info.filename} cannot be read.") from error
-            if head.startswith(_ARCHIVE_SIGNATURES) and not _EMBEDDED_PACKAGE.match(info.filename):
-                raise _refused(f"The archive holds another archive ({info.filename})")
+                raise _damaged(f"The archive entry {info.filename} cannot be read.", advice) from (
+                    error
+                )
+            embedded = rules.embedded is not None and rules.embedded.match(info.filename)
+            if head.startswith(_ARCHIVE_SIGNATURES) and not embedded:
+                raise _refused(f"The archive holds another archive ({info.filename})", advice)
 
 
 def markdown_table(rows: Sequence[Sequence[str]]) -> list[str]:

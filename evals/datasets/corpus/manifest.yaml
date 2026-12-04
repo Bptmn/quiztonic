@@ -1039,9 +1039,10 @@
   submit: upload
   categories: [subtitles, srt, timestamps]
   download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.fr.srt&action=raw&oldid=307708800", sha256: 5c78077db4c289a76075b42a9fe77682ebe657a9344d2dcf32a4d75c4fd3e344, bytes: 10109}
+  ground_truth: files/subtitles/commons-fr-esocast165.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). En P1, la signature SRT est reconnue et refusée en 415 (F-40, décision du 2026-12-03)."}
+    today: {result: accepted, language: fr, max_cer: 0.0}
+    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). Avant F-41, la signature SRT était reconnue et refusée en 415 (F-40)."}
 - id: commons-en-esocast165-srt
   path: downloads/commons-en-esocast165-srt/captions.srt
   format: srt
@@ -1053,8 +1054,9 @@
   submit: upload
   categories: [subtitles, srt, timestamps]
   download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.en.srt&action=raw&oldid=307708772", sha256: 367d4be8cce4ecb79a7b1af5def1b2cefd9118af78262fe2205ffcafca6ecc04, bytes: 9042}
+  ground_truth: files/subtitles/commons-en-esocast165.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, max_cer: 0.0}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-webinar-vtt
   path: downloads/zenodo-en-webinar-vtt/webinar.vtt
@@ -1068,7 +1070,7 @@
   categories: [subtitles, vtt, timestamps, speech_transcript]
   download: {url: "https://zenodo.org/api/records/15479417/files/webinar-recording.vtt/content", sha256: 4a00d4717764b741703f6320315b8e0611b847a31ffbbb54ec1c4cb265f8b977, bytes: 54700}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted}
 - id: datagouv-fr-programme-maternelle-epub
   path: downloads/datagouv-fr-programme-maternelle-epub/programme.epub
@@ -1082,7 +1084,7 @@
   categories: [epub, chapters, official_text]
   download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145231/Programme_enseignement_ecole_maternelle_MENESR.epub", sha256: f91a0b4978a60d203f41386beb26026895b9cab4fe7ab50be31f1aab34d46e51, bytes: 78908}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted, notes: "Même texte que datagouv-fr-programme-maternelle-pdf et -odt."}
 - id: zenodo-fr-laval-reussite-epub
   path: downloads/zenodo-fr-laval-reussite-epub/livre.epub
@@ -1096,7 +1098,7 @@
   categories: [epub, chapters, long, images]
   download: {url: "https://zenodo.org/api/records/14107156/files/Construire-ma-reussite-une-boite-a-outils-pour-developper-les-competences-numeriques-1731435484.epub/content", sha256: 4de2c956811c0b1fde7a61217bf15e548df76faa9a80c7ea34ad891fe4a9408a, bytes: 2091736}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-oa-metadata-epub
   path: downloads/zenodo-en-oa-metadata-epub/report.epub
@@ -1110,7 +1112,7 @@
   categories: [epub, chapters, long]
   download: {url: "https://zenodo.org/api/records/18173982/files/2026%20International%20Metadata%20Recommendations%20for%20OA%20Books%20and%20Chapters%20final%20report.epub/content", sha256: fd68c68a5e64843d0a5905df12c30e139fde8a4feb37fe83541fe842e631a551, bytes: 295989}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted, notes: "Même texte que zenodo-en-oa-metadata-md."}
 - id: datagouv-fr-programme-maternelle-odt
   path: downloads/datagouv-fr-programme-maternelle-odt/programme.odt
@@ -1124,7 +1126,7 @@
   categories: [odt, headings, official_text]
   download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145208/Programme_enseignement_ecole_maternelle.odt", sha256: 2410695f7d9096dc858030b4905897eb40b4290196ffe478859efa02fde18a37, bytes: 122437}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-metadata-guide-odt
   path: downloads/zenodo-en-metadata-guide-odt/guide.odt
@@ -1138,7 +1140,7 @@
   categories: [odt, headings, tables]
   download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.odt/content", sha256: c35e76b0b9d6cabcb5d75243a17084e0b5753c226028feb43ff61408f4c00f12, bytes: 72605}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted, notes: "Même document en PDF, DOCX et ODT."}
 - id: zenodo-mixed-balli-video-odt
   path: downloads/zenodo-mixed-balli-video-odt/astuces.odt
@@ -1152,7 +1154,7 @@
   categories: [odt, mixed_language]
   download: {url: "https://zenodo.org/api/records/5625231/files/engage_video_oct21.odt/content", sha256: 52a325e00590ae6526a7e04d7088b21d124421f65b273809a7412ccc5dd2b67a, bytes: 47465}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-fr-l2-deroule-odt
   path: downloads/zenodo-fr-l2-deroule-odt/deroule.odt
@@ -1166,7 +1168,7 @@
   categories: [odt, course, tables]
   download: {url: "https://zenodo.org/api/records/19201532/files/26-REL-Deroule_pedagogique_L2.odt/content", sha256: 16c2aed1a0a7ab4408d84ac664cab2a7c0eed93bd756a9b5c0289f6951a1b863, bytes: 115972}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-open-syllabus-odt
   path: downloads/zenodo-en-open-syllabus-odt/syllabus.odt
@@ -1180,7 +1182,7 @@
   categories: [odt, course, lists]
   download: {url: "https://zenodo.org/api/records/5823531/files/Open%20Syllabus%20UNESCO%20Recommendation%20on%20Open%20Science.odt/content", sha256: e3b1fb26246888f35561c664e9a6370e44e7b23750e15a009ebe81e53df2d8f6, bytes: 52028}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted}
 - id: zenodo-fr-l2-exercices-odp
   path: downloads/zenodo-fr-l2-exercices-odp/exercices.odp
@@ -1194,7 +1196,7 @@
   categories: [odp, slides, exercises]
   download: {url: "https://zenodo.org/api/records/19201532/files/Exercices_L2_2026.odp/content", sha256: ea18cc4135c0e50ae6f84c2e1fad5a20251aab324262d458edbd9d8669069f91, bytes: 332148}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [20], pages: 20}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-model-cards-odp
   path: downloads/zenodo-en-model-cards-odp/slides.odp
@@ -1208,7 +1210,7 @@
   categories: [odp, slides]
   download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.odp/content", sha256: d9359eab0920f8e8d9216a83e09ffa38e163a8dacd5f64c10e5f5a936eb77b2b, bytes: 690119}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, pages: 23}
     target: {phase: P2, result: accepted}
 
 # --- Fixtures déjà dans le dépôt (étude des formats et tests), CC0 ---------------------------
@@ -2367,6 +2369,7 @@
   categories: [subtitles, vtt, timestamps]
   generator: srt_to_vtt
   params: {entry: commons-fr-esocast165-srt}
+  ground_truth: files/subtitles/commons-fr-esocast165.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, max_cer: 0.0}
     target: {phase: P2, result: accepted}
