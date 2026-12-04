@@ -2,6 +2,8 @@
 
 Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 questions demandées), avec la configuration par défaut `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. Le juge n'a pas tourné : il n'est pas encore calibré.
 
+> **Ingestion modifiée le 2026-12-04** : les PDF gardent désormais leurs retours à la ligne (listes, titres, paragraphes ; DESIGN 0.20, §4.3). Les runs de cette page lisent l'ancien texte, aplati : un run fait après ce changement ne se compare pas à eux. Refaire une référence avant.
+
 ## En bref
 
 - **Ce que ça change pour le produit** : QuizTonic a désormais une base fixe. Un changement de prompt, de modèle ou de réglage se mesure contre ces chiffres, sur les mêmes documents. Et on sait quelle taille d'écart n'est que du hasard.

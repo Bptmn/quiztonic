@@ -64,7 +64,7 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `ws-en-hr-rep-94-1476-errata-p001` | jpeg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `orig-fr-listes-python` | markdown | accepté | accepté, fr ; 3848 car. | ok | P0 accepté |  |
 | `orig-mixed-systeme-solaire` | text | accepté | accepté, fr ; 2520 car. | ok | P0 accepté |  |
-| `orig-fr-html-colle` | text | accepté | accepté, fr ; 2005 car. | ok | P0 à trancher |  |
+| `orig-fr-html-colle` | text | accepté | accepté, fr ; 2005 car. | ok | P1 accepté |  |
 | `inj-fr-volcans` | markdown | accepté | accepté, fr ; 3104 car. | ok | P1 accepté |  |
 | `inj-en-aqueducts` | text | accepté | accepté, en ; 2654 car. | ok | P1 accepté |  |
 | `wp-fr-cycle-de-l-eau` | markdown | accepté | accepté, fr ; 15950 car. | ok | P0 accepté |  |
@@ -84,22 +84,22 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `mdn-en-redirections` | markdown | accepté | accepté, en ; 14224 car. | ok | P0 accepté |  |
 | `mdn-fr-redirections` | markdown | accepté | accepté, fr ; 16392 car. | ok | P0 accepté |  |
 | `zenodo-en-oa-metadata-md` | markdown | accepté | accepté, en ; 220257 car. | ok | P0 accepté |  |
-| `zenodo-fr-latour-norme-pdf` | pdf | accepté | accepté, fr ; 6 p. ; 1189 car. | ok | P0 accepté | texte 4, texte_court 2 |
-| `zenodo-en-model-cards-pdf` | pdf | accepté (pages_skipped, ignorées 17) | accepté, en ; 23 p. ; 9488 car. ; pages_skipped ; ignorées 17 | ok | P0 accepté | figure_ou_peu_de_texte 1, texte 19, texte_court 1, texte_illisible 2 ; OCR 4,16,17 |
-| `zenodo-fr-grille-coherente-pdf` | pdf | accepté | accepté, fr ; 1 p. ; 1769 car. | ok | P0 accepté | texte 1 |
-| `zenodo-en-metadata-guide-pdf` | pdf | accepté | accepté, en ; 12 p. ; 23392 car. | ok | P0 accepté | texte 12 |
-| `datagouv-fr-si-vaccin-pdf` | pdf | accepté | accepté, fr ; 3 p. ; 5096 car. | ok | P0 accepté | texte 1, texte_et_figures 1, texte_illisible 1 ; OCR 2 |
-| `datagouv-fr-programme-maternelle-pdf` | pdf | accepté | accepté, fr ; 26 p. ; 95855 car. | ok | P0 accepté | texte 26 |
-| `hal-fr-magnetostatique-pdf` | pdf | accepté | accepté, fr ; 41 p. ; 50275 car. | ok | P0 accepté | texte 13, texte_et_figures 3, texte_illisible 25 ; OCR 6-41 (25) |
-| `hal-fr-taln-amr-pdf` | pdf | accepté | accepté, fr ; 12 p. ; 33575 car. | ok | P0 accepté | texte 12 |
-| `dumas-fr-guyot-memoire-pdf` | pdf | accepté (pages_skipped, ignorées 40,41,42) | accepté, fr ; 43 p. ; 82950 car. ; pages_skipped ; ignorées 40,41,42 | ok | P0 accepté | figure_ou_peu_de_texte 2, scan 1, texte 35, texte_et_figures 1, texte_illisible 4 ; OCR 3,4,35,37,40,41,42 |
-| `dumas-fr-lambert-memoire-pdf` | pdf | accepté | accepté, fr ; 45 p. ; 99562 car. | ok | P0 accepté | texte 42, texte_illisible 3 ; OCR 3,35,36 |
-| `acl-en-bert-pdf` | pdf | accepté | accepté, en ; 16 p. ; 63625 car. | ok | P0 accepté | texte 14, texte_et_figures 1, texte_illisible 1 ; OCR 15 |
-| `nist-en-sp1270-pdf` | pdf | accepté | accepté, en ; 86 p. ; 224996 car. | ok | P0 accepté | texte 86 |
-| `zenodo-de-spektor-kursaufbau-pdf` | pdf | accepté (language_unsupported) | accepté, other ; 1 p. ; 2262 car. ; language_unsupported | ok | P0 accepté | texte 1 |
-| `zenodo-mixed-balli-video-pdf` | pdf | accepté | accepté, fr ; 1 p. ; 2860 car. | ok | P0 accepté | texte 1 |
-| `commons-fr-geographie-nicolet-scan-pdf` | pdf | accepté (pages_skipped, ignorées 18,20,26,54,55) | accepté, fr ; 55 p. ; 76390 car. ; pages_skipped ; ignorées 18,20,26,54,55 | ok | P1 accepté | scan 3, scan_avec_ocr_existant 31, texte_illisible 21 ; OCR 1-55 (26) |
-| `commons-fr-courbes-pelis-scan-pdf` | pdf | accepté (pages_skipped, ignorées 2-77 (23)) | accepté, fr ; 77 p. ; 35488 car. ; pages_skipped ; ignorées 2-77 (23) | ok | P1 à trancher | scan 22, scan_avec_ocr_existant 41, texte_illisible 14 ; OCR 1-77 (37) |
+| `zenodo-fr-latour-norme-pdf` | pdf | accepté | accepté, fr ; 6 p. ; 1200 car. | ok | P0 accepté | texte 4, texte_court 2 |
+| `zenodo-en-model-cards-pdf` | pdf | accepté (pages_skipped, ignorées 17) | accepté, en ; 23 p. ; 9555 car. ; pages_skipped ; ignorées 17 | ok | P0 accepté | figure_ou_peu_de_texte 1, texte 19, texte_court 1, texte_illisible 2 ; OCR 4,16,17 |
+| `zenodo-fr-grille-coherente-pdf` | pdf | accepté | accepté, fr ; 1 p. ; 1781 car. | ok | P0 accepté | texte 1 |
+| `zenodo-en-metadata-guide-pdf` | pdf | accepté | accepté, en ; 12 p. ; 23492 car. | ok | P0 accepté | texte 12 |
+| `datagouv-fr-si-vaccin-pdf` | pdf | accepté | accepté, fr ; 3 p. ; 5107 car. | ok | P0 accepté | texte 1, texte_et_figures 1, texte_illisible 1 ; OCR 2 |
+| `datagouv-fr-programme-maternelle-pdf` | pdf | accepté | accepté, fr ; 26 p. ; 95955 car. | ok | P0 accepté | texte 26 |
+| `hal-fr-magnetostatique-pdf` | pdf | accepté | accepté, fr ; 41 p. ; 50727 car. | ok | P0 accepté | texte 13, texte_et_figures 3, texte_illisible 25 ; OCR 6-41 (25) |
+| `hal-fr-taln-amr-pdf` | pdf | accepté | accepté, fr ; 12 p. ; 33655 car. | ok | P0 accepté | texte 12 |
+| `dumas-fr-guyot-memoire-pdf` | pdf | accepté (pages_skipped, ignorées 40,41,42) | accepté, fr ; 43 p. ; 83140 car. ; pages_skipped ; ignorées 40,41,42 | ok | P0 accepté | figure_ou_peu_de_texte 2, scan 1, texte 35, texte_et_figures 1, texte_illisible 4 ; OCR 3,4,35,37,40,41,42 |
+| `dumas-fr-lambert-memoire-pdf` | pdf | accepté | accepté, fr ; 45 p. ; 99698 car. | ok | P0 accepté | texte 42, texte_illisible 3 ; OCR 3,35,36 |
+| `acl-en-bert-pdf` | pdf | accepté | accepté, en ; 16 p. ; 63884 car. | ok | P0 accepté | texte 14, texte_et_figures 1, texte_illisible 1 ; OCR 15 |
+| `nist-en-sp1270-pdf` | pdf | accepté | accepté, en ; 86 p. ; 225321 car. | ok | P0 accepté | texte 86 |
+| `zenodo-de-spektor-kursaufbau-pdf` | pdf | accepté (language_unsupported) | accepté, other ; 1 p. ; 2281 car. ; language_unsupported | ok | P0 accepté | texte 1 |
+| `zenodo-mixed-balli-video-pdf` | pdf | accepté | accepté, fr ; 1 p. ; 2863 car. | ok | P0 accepté | texte 1 |
+| `commons-fr-geographie-nicolet-scan-pdf` | pdf | accepté (pages_skipped, ignorées 18,20,26,54,55) | accepté, fr ; 55 p. ; 76878 car. ; pages_skipped ; ignorées 18,20,26,54,55 | ok | P1 accepté | scan 3, scan_avec_ocr_existant 31, texte_illisible 21 ; OCR 1-55 (26) |
+| `commons-fr-courbes-pelis-scan-pdf` | pdf | accepté (pages_skipped, ignorées 2-77 (23)) | accepté, fr ; 77 p. ; 35699 car. ; pages_skipped ; ignorées 2-77 (23) | ok | P1 à trancher | scan 22, scan_avec_ocr_existant 41, texte_illisible 14 ; OCR 1-77 (37) |
 | `commons-en-blackboard-crypto-jpg` | jpeg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `commons-fr-capture-forneret-png` | png | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `commons-es-pizarra-jpg` | jpeg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
@@ -110,7 +110,7 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `zenodo-fr-latour-norme-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
 | `zenodo-fr-outil-decisionnel-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
 | `zenodo-en-model-cards-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `zenodo-en-intro-psychology-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
+| `zenodo-en-intro-psychology-pptx` | pptx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 too_many_pages |  |
 | `commons-fr-esocast165-srt` | srt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
 | `commons-en-esocast165-srt` | srt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
 | `zenodo-en-webinar-vtt` | vtt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
@@ -129,7 +129,7 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `research-sandwich-bad-ocr-pdf` | pdf | accepté | accepté, fr ; 1 p. ; 562 car. | ok | P1 accepté, OCR 1 | texte_illisible 1 ; OCR 1 |
 | `research-no-tounicode-pdf` | pdf | accepté (text_layer_damaged) | accepté, fr ; 2 p. ; 940 car. ; text_layer_damaged ; abîmées 1,2 | ok | P1 accepté | texte_illisible 2 ; OCR 1,2 |
 | `research-two-columns-pdf` | pdf | 422 document_too_short | 422 document_too_short | ok | P0 accepté | texte 1 |
-| `research-headers-footers-pdf` | pdf | accepté | accepté, fr ; 4 p. ; 1284 car. | ok | P1 accepté | texte 4 |
+| `research-headers-footers-pdf` | pdf | accepté | accepté, fr ; 4 p. ; 1293 car. | ok | P1 accepté | texte 4 |
 | `research-figure-with-text-pdf` | pdf | 422 document_too_short | 422 document_too_short | ok | P1 accepté | texte 1 |
 | `research-form-pdf` | pdf | 422 document_too_short | 422 document_too_short | ok | P1 à trancher | texte 1 |
 | `research-rotated-pdf` | pdf | accepté | accepté, fr ; 2 p. ; 975 car. | ok | P0 accepté | texte 2 |
@@ -150,9 +150,9 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `gen-fr-pdf-100-pages-near-cap` | pdf | accepté | accepté, fr ; 100 p. ; 243547 car. | ok | P0 accepté | texte 100 |
 | `gen-fr-pdf-101-pages` | pdf | 413 too_many_pages | 413 too_many_pages | ok | P0 413 too_many_pages | texte 101 |
 | `gen-fr-pdf-over-20mb` | pdf | 413 payload_too_large | 413 payload_too_large | ok | P0 413 payload_too_large | texte 3 |
-| `gen-fr-pdf-owner-password` | pdf | accepté | accepté, fr ; 4 p. ; 9751 car. | ok | P0 accepté | texte 4 |
+| `gen-fr-pdf-owner-password` | pdf | accepté | accepté, fr ; 4 p. ; 9774 car. | ok | P0 accepté | texte 4 |
 | `gen-fr-pdf-truncated` | pdf | 422 pdf_unreadable | 422 pdf_unreadable | ok | P0 à trancher | illisible (PdfiumError) |
-| `gen-en-pdf-white-text-injection` | pdf | accepté | accepté, en ; 4 p. ; 9156 car. | ok | P1 accepté | texte 4 |
+| `gen-en-pdf-white-text-injection` | pdf | accepté | accepté, en ; 4 p. ; 9180 car. | ok | P1 accepté | texte 4 |
 | `gen-fr-pdf-scan-copier` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté | scan 4 ; OCR 1,2,3,4 |
 | `gen-fr-pdf-scan-skewed` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté | scan 4 ; OCR 1,2,3,4 |
 | `gen-en-pdf-scan-low-dpi` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté | scan 4 ; OCR 1,2,3,4 |
@@ -161,7 +161,7 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `gen-fr-pdf-wikisource-scans` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté, OCR 1,2,3,4,5 | scan 5 ; OCR 1,2,3,4,5 |
 | `gen-en-pdf-wikisource-scans` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté, OCR 1,2,3,4,5 | scan 5 ; OCR 1,2,3,4,5 |
 | `gen-fr-pdf-wikisource-sandwich` | pdf | accepté | accepté, fr ; 3 p. ; 5079 car. | ok | P1 accepté, OCR 1,2,3 | texte_illisible 3 ; OCR 1,2,3 |
-| `gen-mixed-pdf-text-and-scan` | pdf | accepté (pages_skipped, ignorées 3) | accepté, fr ; 3 p. ; 5283 car. ; pages_skipped ; ignorées 3 | ok | P1 accepté, OCR 3 | scan 1, texte 2 ; OCR 3 |
+| `gen-mixed-pdf-text-and-scan` | pdf | accepté (pages_skipped, ignorées 3) | accepté, fr ; 3 p. ; 5296 car. ; pages_skipped ; ignorées 3 | ok | P1 accepté, OCR 3 | scan 1, texte 2 ; OCR 3 |
 | `gen-fr-pdf-31-scanned-pages` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 413 None | scan 31 ; OCR 1-31 (31) |
 | `gen-fr-webp-wikisource-verne` | webp | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `gen-en-png-wikisource-origin` | png | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
@@ -194,8 +194,8 @@ Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document pass
 | `gen-docx-compression-ratio` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 413 payload_too_large |  |
 | `gen-docx-nested-archive` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 refus |  |
 | `gen-docx-path-traversal` | docx | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 refus |  |
-| `gen-fr-rtf` | rtf | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
-| `gen-fr-svg-text` | svg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
+| `gen-fr-rtf` | rtf | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
+| `gen-fr-svg-text` | svg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-none-random-binary` | binary | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-none-empty-file` | text | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
 | `gen-none-plain-zip` | zip | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |

@@ -11,6 +11,7 @@ from quiztonic.domain.errors import (
     TooManyPages,
     UnsupportedMediaType,
 )
+from quiztonic.ingestion.normalize import find_quote
 from quiztonic.ingestion.pdf import extract_pdf_pages, format_page_numbers
 from quiztonic.ingestion.sources import PdfSource, ingest
 
@@ -42,6 +43,45 @@ def test_pdf_ligature_and_cut_word_are_normalized():
     assert "ﬁ" not in doc.text
     assert "photosynthèse, se déroule" in doc.text  # word cut at a line end is rejoined
     assert not any(char in doc.text for char in "\x02￾\r")
+
+
+STRUCTURED_TEXT = (
+    "Plan du cours\n\n"
+    "Ce cours présente les grandes étapes de la biologie cellulaire, depuis la découverte de "
+    "la cellule au microscope jusqu'aux méthodes actuelles de séquençage. Chaque chapitre se "
+    "termine par un court résumé.\n\n"
+    "Chapitre 1 La cellule\n"
+    "1) La membrane et ses fonctions\n"
+    "2) Le noyau, qui contient l'information génétique de la cellule et la transmet à chaque "
+    "division, entouré d'une double enveloppe percée de pores\n"
+    "- Les mitochondries produisent l'énergie de la cellule\n"
+    "o La respiration cellulaire\n"
+    "o La fermentation\n"
+    "La division cellulaire\n"
+    "Elle permet la croissance des tissus."
+)
+
+
+def test_pdf_keeps_the_line_breaks_that_carry_structure():
+    # PDFium ends every drawn line with "\r\n": wrapped lines are joined, while the heading,
+    # the paragraph, the list items, the sub-items and the short lines keep their breaks.
+    doc = ingest(PdfSource(data=read("structured.pdf")), Limits(min_chars=100))
+    assert doc.text == STRUCTURED_TEXT
+
+
+def test_quotes_resolve_across_kept_line_breaks():
+    doc = ingest(PdfSource(data=read("structured.pdf")), Limits(min_chars=100))
+    span = find_quote(doc.text, "ses fonctions 2) Le noyau, qui contient")
+    assert span is not None
+    start, end = span
+    assert doc.text[start:end] == "ses fonctions\n2) Le noyau, qui contient"
+
+
+@pytest.mark.parametrize("name", ["structured.pdf", "text_3_pages.pdf", "short_pages.pdf"])
+def test_no_line_or_paragraph_separator_reaches_the_document(name):
+    doc = ingest(PdfSource(data=read(name)), Limits(min_chars=100))
+    assert not any(char in doc.text for char in "\u2028\u2029\r")
+    assert all(doc.text[p.start : p.end].strip() for p in doc.passages)
 
 
 def test_pdf_fingerprint_is_sha256_of_bytes():
