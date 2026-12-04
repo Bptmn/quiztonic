@@ -2,6 +2,8 @@
 
 QuizTonic transforme un cours, un article ou un rapport en quiz à choix multiples. Chaque question cite le passage qui la justifie, et un second modèle vérifie les réponses avant la livraison. Ce document explique comment on mesure la qualité de ces quiz, et pourquoi on peut croire les chiffres.
 
+Depuis le 2026-12-04, ce benchmark s'appelle le **banc qualité** : il fabrique des quiz et mesure leur qualité. Il a un voisin, le **banc lecture**, qui vérifie seulement comment les fichiers sont lus, sans modèle et gratuitement (voir [section 8](#8-les-commandes)). Le dossier garde son nom, `bench-v1`, et les anciennes suites d'essai `mini`, `fiction` et `long` sont retirées : leurs documents font partie du banc qualité.
+
 Pour le détail : la méthode et ses sources sont dans [la note de stratégie](research/BENCHMARK_STRATEGY.md), la fiche technique du jeu de documents dans [`evals/datasets/bench-v1/README.md`](../evals/datasets/bench-v1/README.md) et la première mesure dans [`evals/results/bench-v1/REFERENCE.md`](../evals/results/bench-v1/REFERENCE.md).
 
 > **En bref**
@@ -137,24 +139,33 @@ Les questions obtenues passent ensuite par les contrôles automatiques de QuizTo
 | Commande | Ce qu'elle fait | Coût |
 |---|---|---|
 | `make test` | Tous les tests automatiques, dont l'intégrité du benchmark | 0 $ |
-| `make bench-fetch` | Télécharge les documents et vérifie leurs empreintes | 0 $ |
-| `make bench-verify` | Vérifie que rien n'a changé dans le benchmark | 0 $ |
-| `make bench-check` | Montre ce que la lecture des documents a changé | 0 $ |
-| `make bench-estimate TIER=dev` | Estime le coût d'une mesure | 0 $ |
-| `make bench-smoke` | Test rapide, 3 documents | ≈ 0,08 $ |
-| `make bench-dev` | Jeu d'entraînement | ≈ 0,55 $ |
-| `make bench-test REASON="…"` | Jeu d'examen, aux grandes étapes | ≈ 0,55 $ |
-| `make bench-compare BASE=… CAND=…` | Dit si l'écart entre deux mesures dépasse le hasard | 0 $ |
-| `quiztonic bench belebele` | Le vérifieur sur les 200 questions Belebele | ≈ 0,16 $ |
-| `quiztonic bench annotate-llm` | Annotation par un modèle d'une autre famille | ≈ 0,30 $ |
-| `quiztonic bench belebele-labels` | Score d'un annotateur sur Belebele | 0 $ |
-| `quiztonic bench agreement` | Accord entre annotateurs, qualité du vérifieur | 0 $ |
-| `quiztonic bench judge-calibrate` | Note le juge contre la référence et des erreurs plantées | ≈ 0,85 $ par jeu |
-| `quiztonic bench judge-report` | Réécrit le rapport lisible d'un calibrage du juge | 0 $ |
-| `quiztonic bench baseline --dry-run` | Estime ce que coûterait la comparaison avec un modèle seul | 0 $ |
-| `quiztonic bench baseline` | Ce qu'un modèle seul produit en lisant chaque document en entier, sans vérification (§6 bis) | ≈ 0,05 $ à 0,5 $ par modèle |
-| `quiztonic bench baseline-judge` | Le juge sur un échantillon de questions d'une mesure | ≈ 0,024 $ par question |
-| `quiztonic bench baseline-compare` | Tableau côte à côte de QuizTonic et des modèles seuls | 0 $ |
+| `make quality-fetch` | Télécharge les documents et vérifie leurs empreintes | 0 $ |
+| `make quality-verify` | Vérifie que rien n'a changé dans le benchmark | 0 $ |
+| `make quality-estimate TIER=dev` | Estime le coût d'une mesure | 0 $ |
+| `make quality-smoke` | Test rapide, 3 documents | ≈ 0,08 $ |
+| `make quality-dev` | Jeu d'entraînement | ≈ 0,55 $ |
+| `make quality-test REASON="…"` | Jeu d'examen, aux grandes étapes | ≈ 0,55 $ |
+| `make quality-compare BASE=… CAND=…` | Dit si l'écart entre deux mesures dépasse le hasard | 0 $ |
+| `quiztonic quality belebele` | Le vérifieur sur les 200 questions Belebele | ≈ 0,16 $ |
+| `quiztonic quality annotate-llm` | Annotation par un modèle d'une autre famille | ≈ 0,30 $ |
+| `quiztonic quality belebele-labels` | Score d'un annotateur sur Belebele | 0 $ |
+| `quiztonic quality agreement` | Accord entre annotateurs, qualité du vérifieur | 0 $ |
+| `quiztonic quality judge-calibrate` | Note le juge contre la référence et des erreurs plantées | ≈ 0,85 $ par jeu |
+| `quiztonic quality judge-report` | Réécrit le rapport lisible d'un calibrage du juge | 0 $ |
+| `quiztonic quality baseline --dry-run` | Estime ce que coûterait la comparaison avec un modèle seul | 0 $ |
+| `quiztonic quality baseline` | Ce qu'un modèle seul produit en lisant chaque document en entier, sans vérification (§6 bis) | ≈ 0,05 $ à 0,5 $ par modèle |
+| `quiztonic quality baseline-judge` | Le juge sur un échantillon de questions d'une mesure | ≈ 0,024 $ par question |
+| `quiztonic quality baseline-compare` | Tableau côte à côte de QuizTonic et des modèles seuls | 0 $ |
+
+Le **banc lecture**, gratuit et hors ligne, complète ces commandes :
+
+| Commande | Ce qu'elle fait | Coût |
+|---|---|---|
+| `make reading-bench-check` | Montre ce que la lecture des documents du banc qualité a changé | 0 $ |
+| `make reading-fetch` | Télécharge le corpus multi-format (environ 150 fichiers de tous formats) et fabrique ses fichiers synthétiques | 0 $ |
+| `make reading-check` | Fait lire tout le corpus et compare au résultat attendu | 0 $ |
+
+Les anciens noms (`make bench-…`, `quiztonic bench …`, `make corpus`, `make corpus-check`) marchent encore pendant une version, avec un avertissement.
 
 ## 9. Résultats de référence (version 1)
 

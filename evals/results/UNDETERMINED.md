@@ -1,5 +1,7 @@
 # Options indéterminables : que faire quand le vérifieur ne tranche pas ? (2026-12-03)
 
+> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+
 > **Décision (2026-12-04).** Baptiste a retenu la règle (b) le 2026-12-03. Elle est en production depuis DESIGN 0.18 et PRD 0.17 (C-26, F-13(b)), avec un délai propre de 60 s pour le solveur. La mesure sur le jeu `dev` de bench-v1 est dans `evals/results/bench-v1/RULE_B.md` : le rejet au premier passage passe de 34 % à 21 % et le coût par question livrée de 0,0028 $ à 0,0022 $. La section « Texte proposé » ci-dessous est l'état avant application : le texte retenu est celui du PRD et de DESIGN. Le rapport n'est pas réécrit.
 
 Le vérifieur juge chaque option `correct`, `incorrect` ou `not_determinable` (DESIGN §9.2). Aujourd'hui, le code rejette la question avec le motif `key_exact` dès qu'une option est `not_determinable`, même quand la clé est exacte (DESIGN §9.3). Ce rapport mesure ce que coûte cette règle, ce que cachent ces options, et ce que donneraient trois autres règles. Il les compare aussi à l'escalade que recommande RETRIEVAL.md : revérifier avec le document entier quand une option reste indéterminable.

@@ -1,5 +1,7 @@
 # Journal du benchmark des modèles (2026-12-02)
 
+> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+
 Suite `mini` : 4 documents, 36 questions demandées. Cible de coût du PRD 0.7 : **0,001 $ par question livrée**.
 
 Références :
