@@ -29,7 +29,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
-            "description": "The PDF document.",
+            "description": "The document: a PDF, or a Markdown (.md) or plain-text (.txt) file in UTF-8 or in UTF-16 with a byte order mark. The format is read from the content.",
             "title": "File",
             "type": "string"
           },
@@ -803,7 +803,7 @@
     },
     "/v1/quizzes/from-file": {
       "post": {
-        "description": "Generate a quiz from a PDF upload.",
+        "description": "Generate a quiz from an uploaded file: PDF, Markdown or plain text.",
         "operationId": "create_quiz_from_file_v1_quizzes_from_file_post",
         "requestBody": {
           "content": {
@@ -864,7 +864,7 @@
                 }
               }
             },
-            "description": "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes)."
+            "description": "The file format is not accepted; the message names it and lists the accepted formats (PDF, Markdown, plain text)."
           },
           "422": {
             "content": {

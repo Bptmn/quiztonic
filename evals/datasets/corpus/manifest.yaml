@@ -1426,8 +1426,9 @@
   categories: [markdown, encoding, utf16_bom]
   generator: text_encoding
   params: {source: files/text/wikipedia-fr-cycle-de-l-eau.md, encoding: utf-16-le-bom}
+  ground_truth: files/text/wikipedia-fr-cycle-de-l-eau.md
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, max_cer: 0.0}
     target: {phase: P1, result: accepted, notes: "F-40 : UTF-16 avec BOM accepté, même texte que wp-fr-cycle-de-l-eau."}
 - id: gen-en-utf16be-bom-txt
   path: generated/gen-en-utf16be-bom-txt.txt
@@ -1441,8 +1442,9 @@
   categories: [plain_text, encoding, utf16_bom, big_endian]
   generator: text_encoding
   params: {source: files/text/wikipedia-en-water-cycle.txt, encoding: utf-16-be-bom}
+  ground_truth: files/text/wikipedia-en-water-cycle.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, max_cer: 0.0}
     target: {phase: P1, result: accepted}
 - id: gen-fr-utf8-bom-md
   path: generated/gen-fr-utf8-bom-md.md
@@ -1456,8 +1458,9 @@
   categories: [markdown, encoding, utf8_bom]
   generator: text_encoding
   params: {source: files/text/original-fr-listes-python.md, encoding: utf-8-bom}
+  ground_truth: files/text/original-fr-listes-python.md
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, max_cer: 0.0}
     target: {phase: P1, result: accepted, notes: "Le BOM UTF-8 (fichiers du Bloc-notes de Windows) est retiré, pas gardé dans le texte."}
 - id: gen-fr-cp1252-txt
   path: generated/gen-fr-cp1252-txt.txt
@@ -2333,8 +2336,8 @@
   generator: random_bytes
   params: {bytes: 0, seed: 0}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "415 (aucun format) ou 422 document_too_short (texte vide) : à trancher."}
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Tranché avec F-40 (DESIGN §4.7) : un fichier .txt vide est un texte valide mais vide, donc 422 document_too_short plutôt que 415."}
 - id: gen-none-plain-zip
   path: generated/gen-none-plain-zip.zip
   format: zip

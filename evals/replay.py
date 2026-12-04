@@ -35,11 +35,11 @@ from quiztonic.generation.verifier import (
 )
 from quiztonic.ingestion.pdf import extract_pdf_pages
 from quiztonic.ingestion.sources import (
-    PdfSource,
+    FileSource,
     Source,
     build_pdf_document,
+    file_fingerprint,
     ingest,
-    pdf_fingerprint,
 )
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
@@ -706,11 +706,11 @@ def _read_as_recorded(
             "(the OCR text is lost); replay a newer run"
         )
     if reading is not None and reading.ocr is not None:
-        if not isinstance(source, PdfSource):
+        if not isinstance(source, FileSource):
             raise ValueError(f"{document_id}: OCR transcripts recorded for a file that is no PDF")
         pages = extract_pdf_pages(source.data, limits)
         transcripts = reading.ocr.transcripts()
-        document = build_pdf_document(pages, pdf_fingerprint(source), limits, transcripts)
+        document = build_pdf_document(pages, file_fingerprint(source), limits, transcripts)
     else:
         document = ingest(source, limits)
     if reading is not None and text_sha256(document.text) != reading.text_sha256:

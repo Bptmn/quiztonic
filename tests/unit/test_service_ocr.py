@@ -11,7 +11,7 @@ from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached, PdfNoTextLayer, TooManyPages
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
-from quiztonic.ingestion.sources import PdfSource
+from quiztonic.ingestion.sources import FileSource
 from quiztonic.llm.ocr import PageTranscription
 from quiztonic.service import QuizService
 from tests.support.fakes import ScriptedVisionModel, transcribe
@@ -19,7 +19,7 @@ from tests.support.service import build_service
 from tests.support.tracing import capture_runs
 
 PDF_DIR = Path(__file__).parents[1] / "fixtures" / "pdf"
-DRAWN = PdfSource(data=(PDF_DIR / "drawn.pdf").read_bytes(), filename="drawn.pdf")
+DRAWN = FileSource(data=(PDF_DIR / "drawn.pdf").read_bytes(), filename="drawn.pdf")
 MARKER = "Zorglub7f3a"  # a word only the OCR transcripts contain
 # drawn.pdf: page 1 has a text layer; pages 2-4 (vector text, scan, figure) only OCR reads.
 OCR_TEXTS = {
@@ -161,3 +161,21 @@ async def test_the_ocr_step_is_traced_inside_the_quiz_trace(settings: Settings) 
     outputs = next(u["outputs"] for u in client.updated if str(u["run_id"]) == str(ocr["id"]))
     assert outputs["read"] == [2, 3, 4] and outputs["failed"] == []
     assert MARKER not in str(outputs)
+
+
+async def test_text_upload_is_read_as_text_without_ocr(settings: Settings) -> None:
+    model = vision()
+    course = "# Photosynthèse\n\n" + OCR_TEXTS[3] * 4 + "\n\n## Stomates\n\n" + OCR_TEXTS[2] * 4
+    seen = []
+    result = await build_service(settings, ocr=model).generate(
+        FileSource(data=b"\xef\xbb\xbf" + course.encode(), filename="cours.md"),
+        QuizOptions(count=1, seed=5),
+        request_id="req_test",
+        trace_id=uuid.uuid7(),
+        api_key_id="abcd1234",
+        on_document=lambda document, transcripts: seen.append((document, transcripts)),
+    )
+    assert model.calls == [] and "ocr" not in result.report.cost.by_task
+    [(document, transcripts)] = seen
+    assert transcripts is None and document.source_type == "markdown"
+    assert [s.title for s in document.sections] == ["Photosynthèse", "Stomates"]

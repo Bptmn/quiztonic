@@ -58,12 +58,14 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
      -d '{"source": {"type": "markdown", "text": "# Photosynthèse\n..."},
           "options": {"count": 5, "difficulty": {"easy": 2, "medium": 2, "hard": 1}}}'
 
-   # Depuis un PDF
+   # Depuis un fichier : PDF, Markdown (.md) ou texte (.txt)
    curl -X POST http://localhost:8000/v1/quizzes/from-file \
      -H "Authorization: Bearer $KEY" \
      -F "file=@cours.pdf;type=application/pdf" \
      -F 'options={"count": 5, "focus": {"pages": {"from": 1, "to": 3}}}'
    ```
+
+   Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (Word, PowerPoint, image, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme et liste les formats acceptés.
 
    La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith ; il figure aussi sur les réponses d'erreur dès que la génération a commencé.
    Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4). Un champ inconnu dans la requête est refusé (422 `validation_error`), un corps qui n'est pas du JSON aussi (400 `invalid_request`).

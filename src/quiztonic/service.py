@@ -35,13 +35,14 @@ from quiztonic.generation.runtime import (
     ResultCollector,
     SlotResult,
 )
+from quiztonic.ingestion.detect import detect_file
 from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
 from quiztonic.ingestion.sources import (
-    PdfSource,
+    FileSource,
     Source,
     build_pdf_document,
+    file_fingerprint,
     ingest,
-    pdf_fingerprint,
 )
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import OcrRun, transcribe_pages
@@ -64,8 +65,8 @@ def _summarize_inputs(inputs: dict[str, Any]) -> dict[str, Any]:
     """Root-run inputs shown in LangSmith: sizes and options, never the document itself."""
     source = inputs.get("source")
     summary: dict[str, Any]
-    if isinstance(source, PdfSource):
-        summary = {"type": "pdf", "filename": source.filename, "bytes": len(source.data)}
+    if isinstance(source, FileSource):
+        summary = {"type": "file", "filename": source.filename, "bytes": len(source.data)}
     else:
         summary = {
             "type": getattr(source, "format", None),
@@ -174,11 +175,16 @@ async def _ingest(
 ) -> Document:
     """Ingest ``source``; a PDF's pages without a usable text layer go through OCR (F-35).
 
-    OCR runs when it is enabled and a vision model is wired: the pages to read are chosen and
+    An upload's format comes from its content (``detect_file``, in a thread: it decodes a text
+    file); a Markdown or plain-text file is read as the same text sent as JSON (F-40). OCR runs
+    on a PDF when it is enabled and a vision model is wired: the pages to read are chosen and
     rendered in a thread, transcribed in parallel, then joined with the text layer.
     """
     limits = settings.limits
-    if not (isinstance(source, PdfSource) and settings.ocr.enabled and ocr_model is not None):
+    if isinstance(source, FileSource):
+        detected = await anyio.to_thread.run_sync(detect_file, source.data, source.filename)
+        source = detected.text_source() or source
+    if not (isinstance(source, FileSource) and settings.ocr.enabled and ocr_model is not None):
         document = await anyio.to_thread.run_sync(ingest, source, limits)
         if on_document is not None:
             on_document(document, None)
@@ -199,7 +205,7 @@ async def _ingest(
         )
         transcripts = run.transcripts
     document = await anyio.to_thread.run_sync(
-        build_pdf_document, pages, pdf_fingerprint(source), limits, transcripts
+        build_pdf_document, pages, file_fingerprint(source), limits, transcripts
     )
     if on_document is not None:
         on_document(document, transcripts)

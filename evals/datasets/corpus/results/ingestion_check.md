@@ -21,7 +21,7 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | heic | 415 unsupported_media_type : 1 |
 | html | skipped : 3 |
 | jpeg | 415 unsupported_media_type : 22 |
-| markdown | 415 unsupported_media_type : 2, accepted : 6 |
+| markdown | accepted : 8 |
 | odp | 415 unsupported_media_type : 2 |
 | odt | 415 unsupported_media_type : 5 |
 | pdf | 413 payload_too_large : 1, 413 too_many_pages : 1, 422 document_too_short : 4, 422 pdf_no_text_layer : 10, 422 pdf_unreadable : 3, accepted : 28 |
@@ -31,13 +31,25 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | rtf | 415 unsupported_media_type : 1 |
 | srt | 415 unsupported_media_type : 2 |
 | svg | 415 unsupported_media_type : 1 |
-| text | 413 document_too_long : 1, 415 unsupported_media_type : 4, 422 document_too_short : 1, accepted : 7, skipped : 1 |
+| text | 413 document_too_long : 1, 415 unsupported_media_type : 2, 422 document_too_short : 2, accepted : 8, skipped : 1 |
 | tiff | 415 unsupported_media_type : 1 |
 | url | skipped : 6 |
 | vtt | 415 unsupported_media_type : 2 |
 | webp | 415 unsupported_media_type : 1 |
 | xlsx | 415 unsupported_media_type : 1 |
 | zip | 415 unsupported_media_type : 1 |
+
+## Texte lu contre la vérité terrain
+
+Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à part (`evals/ocr.py`, `comparable`), pour chaque document accepté qui a une vérité terrain (texte entier ou une page par page).
+
+| Document | Format | CER | Plafond |
+|---|---|---|---|
+| `gen-fr-utf16le-bom-md` | markdown | 0.0 % | 0.0 % |
+| `gen-en-utf16be-bom-txt` | text | 0.0 % | 0.0 % |
+| `gen-fr-utf8-bom-md` | markdown | 0.0 % | 0.0 % |
+| `gen-fr-pdf-wikisource-sandwich` | pdf | 41.4 % | — |
+| `gen-mixed-pdf-text-and-scan` | pdf | 28.8 % | — |
 
 ## Détail
 
@@ -139,9 +151,9 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | `tests-mixed-pdf` | pdf | accepté (pages_skipped, ignorées 2) | accepté, fr ; 3 p. ; 629 car. ; pages_skipped ; ignorées 2 | ok | P1 accepté | texte 2, texte_court 1 |
 | `tests-no-text-pdf` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P0 422 pdf_no_text_layer | texte_court 2 |
 | `tests-short-pages-pdf` | pdf | accepté | accepté, fr ; 4 p. ; 693 car. | ok | P0 accepté | texte 2, texte_court 2 |
-| `gen-fr-utf16le-bom-md` | markdown | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `gen-en-utf16be-bom-txt` | text | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
-| `gen-fr-utf8-bom-md` | markdown | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté |  |
+| `gen-fr-utf16le-bom-md` | markdown | accepté | accepté, fr ; 15950 car. ; CER 0.0 % | ok | P1 accepté |  |
+| `gen-en-utf16be-bom-txt` | text | accepté | accepté, en ; 18438 car. ; CER 0.0 % | ok | P1 accepté |  |
+| `gen-fr-utf8-bom-md` | markdown | accepté | accepté, fr ; 3848 car. ; CER 0.0 % | ok | P1 accepté |  |
 | `gen-fr-cp1252-txt` | text | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-nul-byte-txt` | text | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-text-too-short` | text | 422 document_too_short | 422 document_too_short | ok | P0 422 document_too_short |  |
@@ -160,8 +172,8 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | `gen-fr-pdf-phone-photo` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté | scan 3 ; OCR 1,2,3 |
 | `gen-fr-pdf-wikisource-scans` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté, OCR 1,2,3,4,5 | scan 5 ; OCR 1,2,3,4,5 |
 | `gen-en-pdf-wikisource-scans` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté, OCR 1,2,3,4,5 | scan 5 ; OCR 1,2,3,4,5 |
-| `gen-fr-pdf-wikisource-sandwich` | pdf | accepté | accepté, fr ; 3 p. ; 5079 car. | ok | P1 accepté, OCR 1,2,3 | texte_illisible 3 ; OCR 1,2,3 |
-| `gen-mixed-pdf-text-and-scan` | pdf | accepté (pages_skipped, ignorées 3) | accepté, fr ; 3 p. ; 5296 car. ; pages_skipped ; ignorées 3 | ok | P1 accepté, OCR 3 | scan 1, texte 2 ; OCR 3 |
+| `gen-fr-pdf-wikisource-sandwich` | pdf | accepté | accepté, fr ; 3 p. ; 5079 car. ; CER 41.4 % | ok | P1 accepté, OCR 1,2,3 | texte_illisible 3 ; OCR 1,2,3 |
+| `gen-mixed-pdf-text-and-scan` | pdf | accepté (pages_skipped, ignorées 3) | accepté, fr ; 3 p. ; 5296 car. ; pages_skipped ; ignorées 3 ; CER 28.8 % | ok | P1 accepté, OCR 3 | scan 1, texte 2 ; OCR 3 |
 | `gen-fr-pdf-31-scanned-pages` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 413 None | scan 31 ; OCR 1-31 (31) |
 | `gen-fr-webp-wikisource-verne` | webp | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
 | `gen-en-png-wikisource-origin` | png | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 accepté, OCR 1 |  |
@@ -197,6 +209,6 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | `gen-fr-rtf` | rtf | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-svg-text` | svg | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-none-random-binary` | binary | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
-| `gen-none-empty-file` | text | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 à trancher |  |
+| `gen-none-empty-file` | text | 422 document_too_short | 422 document_too_short | ok | P1 422 document_too_short |  |
 | `gen-none-plain-zip` | zip | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-fr-vtt-from-srt` | vtt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |

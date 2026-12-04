@@ -63,6 +63,11 @@ def split_markdown_sections(text: str) -> list[Section]:
     return sections
 
 
+def has_atx_heading(text: str) -> bool:
+    """Whether ``text`` has an ATX heading (``# Title``) outside fenced code blocks."""
+    return any(section.level > 0 for section in split_markdown_sections(text))
+
+
 def _page_at(pages: Sequence[Page], offset: int) -> Page | None:
     for page in pages:
         if page.start <= offset < page.end:

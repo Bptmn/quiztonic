@@ -33,20 +33,20 @@ from evals.bench.manifest import (
 from quiztonic.config import Settings
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.ingestion.pdf import extract_pdf_pages, select_ocr_pages
-from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
+from quiztonic.ingestion.sources import FileSource, Source, TextSource, ingest
 
 
 def source_of(bench: Benchmark, file: BenchFile) -> Source:
     path = bench.path(file)
     if file.format == "pdf":
-        return PdfSource(data=path.read_bytes(), filename=path.name)
+        return FileSource(data=path.read_bytes(), filename=path.name)
     text = path.read_text(encoding="utf-8")
     return TextSource(text=text, format="markdown" if file.format == "markdown" else "plain")
 
 
 def ocr_route(source: Source, settings: Settings) -> list[int] | str:
     """The pages the service sends to OCR (empty for text), or the error code that stops it."""
-    if not isinstance(source, PdfSource):
+    if not isinstance(source, FileSource):
         return []
     try:
         pages = extract_pdf_pages(source.data, settings.limits)
