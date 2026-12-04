@@ -1,0 +1,19 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max (arbitration)",
+ "note": "One arbitrator, who read the whole document text; A and B in a random order (field order).",
+ "labels": {
+  "esl-0027": {
+   "rationale": "L00045 établit le dioxygène (« le jour, la photosynthèse l'emporte et la plante rejette du dioxygène ») ; les sucres sont fabriqués puis distribués aux autres organes par le phloème (L00007, L00013) et le dioxyde de carbone entre par les stomates et est consommé le jour (L00007, L00013, L00039), deux options qu'un lecteur écarte sans doute. Pour l'eau, le bilan de L00007 et L00045 (la photosynthèse consomme l'eau que rejette la respiration) la rend fausse quand la photosynthèse l'emporte, mais L00013 dit que les stomates qui laissent entrer le CO2 laissent aussi sortir la vapeur d'eau, et L00031 et L00033 lient leur ouverture à la photosynthèse et à une perte d'eau le jour : l'option est défendable sans être établie. Je suis B : A s'en tient au seul gaz nommé en L00045 sans tenir compte de L00013, qui interdit d'écarter l'eau sans doute, tandis que le cadre de la question (bilan photosynthèse/respiration) et l'absence d'énoncé direct empêchent de la tenir pour vraie.",
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "Distracteur tiré des rejets de la respiration (L00045), rendu défendable par la transpiration par les stomates (L00013).",
+   "order": "claude=B"
+  }
+ }
+}

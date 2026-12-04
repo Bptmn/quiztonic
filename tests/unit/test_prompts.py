@@ -8,7 +8,13 @@ from quiztonic.generation.generator import (
     rubric_version,
     target_definition,
 )
-from quiztonic.llm.prompts import prompt_version, render, with_cache_breakpoint
+from quiztonic.llm.prompts import (
+    fragment,
+    prompt_version,
+    render,
+    with_cache_breakpoint,
+    with_system_section,
+)
 
 GENERATION_VARS = {
     "language": "fr",
@@ -257,3 +263,22 @@ def test_cache_breakpoint_wraps_the_system_text_unchanged() -> None:
         "cache_control": {"type": "ephemeral"},
     }
     assert marked[1] is msgs[1]
+
+
+def test_easy_distractor_fragment_follows_the_easy_definition() -> None:
+    # QUALITY_PHASE.md section 2.3: distractors of the same kind, taken from the document.
+    text = fragment("easy_distractors")
+    assert text.startswith("## Distractors of easy questions")
+    assert "---USER---" not in text and "$" not in text
+    for needle in ("from the passages", "attach to something else", "same kind", "length"):
+        assert needle in text
+    assert len(prompt_version("easy_distractors")) == 12
+
+
+def test_system_section_is_appended_to_the_system_text_only() -> None:
+    msgs = render("generation", **GENERATION_VARS)
+    extended = with_system_section(msgs, "## Extra")
+    assert extended[0].content == f"{msgs[0].content}\n\n## Extra"
+    assert extended[1] is msgs[1]
+    with pytest.raises(TypeError):
+        with_system_section(with_cache_breakpoint(msgs), "## Extra")

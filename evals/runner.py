@@ -121,7 +121,8 @@ def config_hash(settings: Settings) -> str:
 
     The reasoning settings join the payload only when at least one is set, and the cost levers
     of DESIGN C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
-    default since DESIGN 0.29, whose generation prompt changed anyway.
+    default since DESIGN 0.29, whose generation prompt changed anyway. The distractor levers
+    (DESIGN C-43, with the easy-distractor fragment's version) join it only when one is on.
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -139,6 +140,13 @@ def config_hash(settings: Settings) -> str:
         }
         if generation.batch_size > 1:
             payload["prompts"].append(f"generation_batch={prompt_version('generation_batch')}")
+    if generation.easy_distractors or generation.key_length_check:  # DESIGN C-43
+        payload["distractor_levers"] = {
+            "easy_distractors": generation.easy_distractors,
+            "key_length_check": generation.key_length_check,
+        }
+        if generation.easy_distractors:
+            payload["prompts"].append(f"easy_distractors={prompt_version('easy_distractors')}")
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
 

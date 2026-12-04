@@ -1,13 +1,13 @@
 # Phase qualité, étape 1 : les questions faciles à une seule bonne réponse
 
-> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). La définition de « facile » et les seuils restent à valider par Baptiste ; aucun réglage n'est lancé.
+> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). La définition de « facile » et les seuils restent à valider par Baptiste.
 
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
+| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39) et 0.36 (C-43, le levier du §4.6), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
-| **Dépense** | 0,64 $ (0,55 €) : test rapide `easy-single` 0,03 $, puis mesure de départ 0,62 $ (détail au §4.1) ; juge éteint, sans trace |
+| **Dépense** | 1,04 $ (0,90 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6) ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
 | **Calculs** | [`scripts/quality_phase_stats.py`](scripts/quality_phase_stats.py) et [`scripts/easy_reference_items.py`](scripts/easy_reference_items.py), gratuits et hors ligne |
 
@@ -20,7 +20,10 @@
 - le vérifieur sur les questions publiques Belebele ;
 - une référence faite par des modèles (Claude, puis Mistral en second avis, puis un arbitrage) sur les 182 questions d'un run.
 
-Coût réel : 0,62 $ (0,53 €). Aucun réglage n'a été lancé.
+Coût réel : 0,62 $ (0,53 €). Depuis, deux mesures de plus, pour 0,40 $ (0,35 €) :
+
+- les 32 questions que le vérifieur a refusées au premier essai, relues de la même façon (§4.5) ;
+- un premier levier sur les mauvaises réponses, essayé sur un test rapide puis un run (§4.6).
 
 **Ce qu'elle dit :**
 
@@ -37,28 +40,39 @@ Coût réel : 0,62 $ (0,53 €). Aucun réglage n'a été lancé.
 - **Le point faible est la devinabilité.**
   - 8 questions sur 10 se devinent sans lire le document, et toutes sur les petits textes de culture générale.
   - Sur les documents aux faits inventés, 1 sur 2 se devine, contre 40 % visés.
-  - 4 bonnes réponses sur 10 sont l'option la plus longue, alors que le hasard en donnerait 2,5.
-- **Le vérifieur reste à trancher.** Sur Belebele, il garde 86 % des bonnes questions (fourchette de 80 à 91), sous le seuil de 90 %. Mais Belebele reformule, ce que nos questions faciles ne font pas. Sur nos questions, il ne refuse que 9 % des premiers essais, toutes raisons confondues : ses refus à tort sont donc au plus de cet ordre.
+  - Quand une option est nettement plus longue que les autres, c'est la bonne réponse 6 fois sur 10, contre 1 sur 4 au hasard (30 cas sur 53). Sur l'ensemble des questions, la bonne réponse n'est l'option la plus longue qu'un peu plus souvent que le hasard : 39 % contre 36 %, égalités comprises.
+- **Le vérifieur garde nos bonnes questions.** Sur les 32 questions faciles qu'il a refusées au premier essai, 26 étaient justes.
+  - Sur la bonne réponse, il ne se trompe presque jamais : il garde 99 % des bonnes questions (96 à 100), loin des 86 % mesurés sur Belebele, qui reformule.
+  - Ses refus à tort viennent surtout de son jugement sur les mauvaises réponses. En comptant tous ses motifs, il garde 92 % des bonnes questions (87 à 96). Ces refus coûtent un nouvel essai, pas une question fausse.
+- **Le premier levier n'apporte rien.** On a demandé au générateur de prendre les mauvaises réponses dans le document, et ajouté un contrôle gratuit qui refuse une bonne réponse nettement plus longue que les autres.
+  - L'indice de longueur disparaît, comme prévu.
+  - La devinabilité ne baisse pas : sur les faits inventés, 12 questions devinées sur 19, contre 10 sur 20 deux fois ; l'écart est dans le bruit.
+  - Le générateur écrit deux fois plus de texte à chaque essai. Le coût par question passe de 0,0009 à 0,0012 € (+35 %, toujours sous le seuil), et le pire temps de 45 à 120 s, au-dessus du seuil de 90 s.
+  - La justesse ne bouge pas : sur 90 questions relues de la même façon, 1 défaut, comme le run de référence sur les mêmes documents.
+
+  Les deux réglages restent donc éteints : la configuration par défaut ne change pas.
 
 | Seuil | Résultat | Verdict |
 |---|---|---|
 | Questions livrées ≥ 98 % | 100 % (2 runs) | **passe** |
 | Bonnes réponses fausses ≤ 3 % | 3 défauts sur 182, vrai taux au plus 4,2 % | **passe** |
 | Citations qui ne prouvent pas ≤ 3 % | 2 sur 182, au plus 3,4 % | **passe** |
-| Le vérifieur garde ≥ 90 % des bonnes questions | 86 % sur Belebele (80 à 91) | **à confirmer**, penche vers manqué |
+| Le vérifieur garde ≥ 90 % des bonnes questions | Nos questions : 99 % sur la bonne réponse (96 à 100), 92 % tous motifs (87 à 96). Belebele : 86 % (80 à 91) | **passe** sur la bonne réponse, comme on lit Belebele ; **à confirmer** tous motifs |
 | Le vérifieur attrape une mauvaise clé ≥ 95 % | 99 % | **passe** |
 | Coût ≤ 0,0018 € par question | 0,0009 € | **passe** |
 | Pire temps ≤ 90 s | 44 et 48 s | **passe** |
 | Refus au premier essai ≤ 15 % (non bloquant) | 14 % (10 à 20) | **à confirmer** |
 | Devinable, faits inventés ≤ 40 % (indicatif) | 50 % (35 à 65) | **au-dessus**, à confirmer |
 
+Ce tableau décrit la configuration par défaut, inchangée. Le levier essayé ferait manquer le pire temps (120 s) sans faire baisser la devinabilité (§4.6).
+
 **À décider (Baptiste) :**
 
 1. **La définition de « facile » et les seuils** (§2.3, §3), inchangés depuis la proposition.
-2. **Mesurer le vérifieur sur nos propres questions** avant d'y toucher. On annoterait de la même façon les 32 premiers essais qu'il a refusés, pour environ 0,02 €. C'est la mesure directe du seuil manquant ; Belebele n'est qu'un substitut.
-3. **Le premier chantier : les mauvaises réponses** (§5, point 2). Elles sont le premier motif de refus, et elles expliquent la devinabilité et l'indice de la réponse la plus longue.
+2. **Comment lire le seuil du vérifieur** (#4). Sur la bonne réponse seule, comme on lit Belebele, il passe (99 %). En comptant aussi ses refus pour des mauvaises réponses trop faciles, il est à confirmer (92 %, fourchette de 87 à 96). Je recommande la première lecture pour le seuil, et de suivre à part les refus pour mauvaises réponses, qui coûtent un essai sans jamais livrer de question fausse.
+3. **La suite du chantier des mauvaises réponses** (§5, point 2). Le levier essayé ne marche pas. Sur les faits inventés, les questions se devinent par un écho de sens entre l'énoncé et des noms évocateurs du document (« cendre blanche » appelle « cendre de lune »), pas par l'origine des mauvaises réponses. Je propose de mesurer d'abord cet écho sur les questions enregistrées, pour quelques centimes, avant tout nouveau réglage.
 
-La proposition elle-même (définition, seuils, ordre des chantiers) n'a pas changé. Les §2 et §3 la détaillent, le §4 donne les résultats de la mesure de départ et le §5 l'ordre des chantiers, mis à jour.
+La proposition elle-même (définition, seuils, ordre des chantiers) n'a pas changé. Les §2 et §3 la détaillent, le §4 donne les résultats des mesures et le §5 l'ordre des chantiers, mis à jour.
 
 ## 1. Le point de départ
 
@@ -269,7 +283,7 @@ Intervalles à 95 %. Pour les taux par run, les questions d'un même document co
 | 1 | Questions livrées ≥ 98 % | 182 sur 182, deux fois | 97,9 à 100 % | 2 | **passe** (règle du §3.1 : 181 ou 182 sur 182) |
 | 2 | Bonne réponse exacte : au plus 5 défauts sur 182 | **3 sur 182** (1,6 %) | vrai taux au plus 4,2 % | 1 run annoté | **passe** |
 | 3 | Citation qui prouve : au plus 5 sur 182 | **2 sur 182** (1,1 %) | au plus 3,4 % | 1 run annoté | **passe** |
-| 4 | Le vérifieur garde ≥ 90 % des bonnes questions | Belebele, 147 questions affirmatives : **86,4 %** (règle b simulée) ; 63,9 % avec la règle stricte | 80 à 91 % | 2 mesures du vérifieur (87 % le 2026-12-03) | **à confirmer**, penche vers manqué |
+| 4 | Le vérifieur garde ≥ 90 % des bonnes questions | Belebele, 147 questions affirmatives : **86,4 %** (règle b simulée) ; 63,9 % avec la règle stricte. Nos questions faciles (§4.5) : **98,8 %** sur la bonne réponse, 92,4 % tous motifs | Belebele 80 à 91 % ; nos questions 95,8 à 99,7 % (bonne réponse), 87,4 à 95,5 % (tous motifs) | 2 mesures sur Belebele (87 % le 2026-12-03), 1 sur nos questions | **passe** sur la bonne réponse, comme on lit Belebele ; **à confirmer** tous motifs (lecture à décider, §6) |
 | 5 | Le vérifieur attrape une mauvaise clé ≥ 95 % | 98,6 % (règle b) ; 99,3 % (règle stricte) | 95 à 100 % | 1 | **passe** |
 | 6 | Coût par question livrée ≤ 0,0021 $ | 0,0011 et 0,0010 $ (0,0009 €) | — | 2 | **passe** |
 | 7 | Pire temps (p95) ≤ 90 s | 48 et 44 s | — | 2 | **passe** (sous 70 s) |
@@ -279,12 +293,12 @@ Intervalles à 95 %. Pour les taux par run, les questions d'un même document co
 
 Garde-fous : 100 % des citations retrouvées mot pour mot, aucune erreur de document. La couverture est de 89,6 et 91,2 %, contre 92,5 % pour la référence en profil mélangé ; c'est la base de non-régression du profil `easy-single`.
 
-**Verdict.** Tous les seuils bloquants mesurés sur les questions passent, sauf un : celui du vérifieur (#4). Il n'est mesuré que sur Belebele, et sa fourchette chevauche le seuil.
+**Verdict.** Tous les seuils bloquants mesurés sur les questions passent. Le seuil du vérifieur (#4) n'était d'abord mesuré que sur Belebele, dont la fourchette chevauche le seuil ; mesuré depuis sur nos propres questions (§4.5), il passe si on lit, comme sur Belebele, le seul verdict sur la bonne réponse.
 
-On ne peut pas trancher #4 en relançant Belebele : l'échantillon est fixe, 147 questions, et deux mesures donnent déjà 86 et 87 %. Il faut une mesure sur nos propres questions faciles :
+On ne pouvait pas trancher #4 en relançant Belebele : l'échantillon est fixe, 147 questions, et deux mesures donnent déjà 86 et 87 %. Il fallait une mesure sur nos propres questions faciles :
 
 - **indirecte, gratuite.** Le vérifieur ne refuse que 32 premiers essais sur 364 (9 %, de 6 à 14 %), dont 6 sur la bonne réponse. Même si toutes ces questions étaient bonnes, il en garderait 91 %.
-- **directe, environ 0,02 €.** Il faut annoter ces 32 questions refusées, comme le run 1 : Claude à l'aveugle, Mistral en second avis, puis un arbitrage. La part de bonnes questions parmi elles donne le vrai taux de refus à tort.
+- **directe, 0,07 € (§4.5).** On a annoté ces 32 questions refusées, comme le run 1 : Claude à l'aveugle, Mistral en second avis, puis un arbitrage. La part de bonnes questions parmi elles donne le vrai taux de refus à tort.
 
 ### 4.3 Ce que montrent les questions
 
@@ -305,7 +319,7 @@ On ne peut pas trancher #4 en relançant Belebele : l'échantillon est fixe, 147
   Les doublons se confirment (2,5 % des premiers essais), mais ils coûtent peu : chacun n'exige qu'un nouvel essai.
 - **La devinabilité vient de deux sources.**
   - **Le savoir général.** Les quatre petits textes de culture générale (Révolution, vaccins, photosynthèse, tectonique) se devinent à 100 % : ces questions ne vérifient pas la lecture.
-  - **Des défauts d'écriture.** Sur les faits inventés, 1 question sur 2 se devine. Et 39 % des bonnes réponses sont l'option la plus longue, contre 25 % attendus : c'est un indice de forme que les guides d'écriture déconseillent (Haladyna et al. 2002, règle 24). Le modèle du test ne s'en sert pourtant pas : il devine moins bien quand la bonne réponse est la plus longue (75 %) que quand elle ne l'est pas (86 %).
+  - **Des défauts d'écriture.** Sur les faits inventés, 1 question sur 2 se devine. Et quand une option est nettement plus longue que les trois autres (au moins 10 caractères et 10 % de plus), c'est la bonne réponse 30 fois sur 53 (57 %, contre 25 % au hasard) : c'est un indice de forme que les guides d'écriture déconseillent (Haladyna et al. 2002, règles 24 et 28). Sur l'ensemble des questions, l'écart est faible : la bonne réponse est l'option la plus longue dans 39 % des questions, contre 36 % attendus au hasard en comptant les égalités. Une première version de ce document comparait ces 39 % à 25 %, sans compter les égalités, ce qui exagérait l'indice. Le modèle du test ne s'en sert pas : il devine moins bien quand la bonne réponse est la plus longue (75 %) que quand elle ne l'est pas (86 %).
 - **Accord des annotateurs.** Claude et Mistral donnent les mêmes étiquettes sur 178 questions sur 182 (99 % des options). Mistral ne voit presque aucun défaut : sur les 4 désaccords, l'arbitrage confirme les 3 défauts vus par Claude et corrige une étiquette décalée de Mistral.
 
 ### 4.4 Limites
@@ -321,6 +335,69 @@ On ne peut pas trancher #4 en relançant Belebele : l'échantillon est fixe, 147
 - **Trois documents rejoués.** Pour les trois documents du test rapide, le run 1 rejoue tel quel l'échantillon du test rapide (cache des réponses). Ce n'est pas un problème pour cette mesure, mais le test rapide et le run 1 ne sont pas indépendants sur ces 28 questions.
 - **Belebele mesure des passages courts**, écrits par des personnes qui reformulent : c'est un substitut pour le seuil #4, pas la mesure du produit.
 
+### 4.5 Le vérifieur sur nos questions refusées (2026-12-04)
+
+**Ce qui a été fait.** Les 32 premiers essais que le vérifieur a refusés dans les deux runs, pour l'un de ses cinq critères, ont été relus option par option avec le protocole de la référence : Claude à l'aveugle, Mistral en second avis (0,08 $), puis l'arbitrage des 3 désaccords. Rien n'a changé dans le vérifieur. Détail et fichiers : [`components/easy-single-rejected/`](../../evals/results/bench-v1/components/easy-single-rejected/README.md).
+
+**26 des 32 questions refusées sont justes.** Les 6 autres ont un vrai défaut, et le refus était mérité.
+
+| Motif du refus | Questions | Justes (refus à tort) | Défauts (refus mérité) |
+|---|---|---|---|
+| La bonne réponse ou sa citation | 8 | 4 | 4 |
+| Mauvaises réponses trop faciles seulement | 21 | 19 | 2 |
+| Difficulté ou énoncé seulement | 3 | 3 | 0 |
+| **Total** | **32** | **26** | **6** |
+
+**Le seuil #4.** Parmi les premiers essais que le vérifieur a jugés, il y a environ 343 bonnes questions : 26 refusées à tort, et environ 317 acceptées (322 acceptées, dont 1,6 % de défauts comme dans la référence du run 1). Intervalles à 95 %, effet de grappe de 2 :
+
+| Lecture | Bonnes questions gardées | Intervalle | Verdict |
+|---|---|---|---|
+| Verdict sur la bonne réponse seulement, comme on lit Belebele | **98,8 %** (4 refus à tort) | 95,8 à 99,7 % | **passe** |
+| Tous les motifs de refus | **92,4 %** (26 refus à tort) | 87,4 à 95,5 % | **à confirmer** |
+| Tous les motifs, sauf les 7 refus où Claude voit aussi une mauvaise réponse faible | 94,3 % | 89 à 97 % | à confirmer |
+
+- **Sur la bonne réponse, le vérifieur se trompe peu** : 4 clés justes contestées sur environ 340, loin des 14 % que suggérait Belebele. Belebele reformule ; nos questions faciles reprennent les mots du document.
+- **Ses refus à tort viennent surtout du critère « mauvaises réponses plausibles »** : 19 bonnes questions. La référence ne juge pas la plausibilité ; Claude, à qui l'on a demandé de signaler les mauvaises réponses faibles, en voit au moins une dans 7 de ces 19 questions. Un tel refus coûte un nouvel essai, jamais une question fausse.
+- **Dans les deux lectures, moins de 10 % des bonnes questions sont refusées**, le critère que le §5 (point 3) s'était fixé. Seul l'intervalle de la lecture « tous motifs » chevauche le seuil de 90 %. Quelle lecture compte est une décision (§6) ; je recommande la première, celle du seuil tel qu'il est mesuré sur Belebele.
+- **En passant** : le vérifieur arrête 6 défauts au premier essai, contre environ 5 qui passent (3 sur 182 livrées dans la référence du run 1). Sur ces petits nombres, il arrête environ un défaut naturel sur deux.
+
+**Limites** : 32 questions seulement ; les essais refusés ne sont jamais mélangés, si bien que la bonne réponse y est souvent la première option (les annotateurs ne le savaient pas) ; le taux de défauts parmi les acceptés vient du run 1, pas des premiers essais du run 2.
+
+### 4.6 Premier levier sur les mauvaises réponses : pas de gain (2026-12-04)
+
+**Ce qui a été essayé.** Deux réglages, éteints par défaut (DESIGN C-43), allumés ensemble pour la mesure :
+
+- **Des mauvaises réponses prises dans le document** (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`). Une section ajoutée à la consigne du générateur ([`easy_distractors.md`](../../src/quiztonic/llm/prompts/easy_distractors.md)) demande, pour une question facile, trois mauvaises réponses du même type que la bonne, que le document attache à autre chose : une autre date, un autre nom, un autre terme qu'il cite. Elle demande aussi de vérifier que le document ne les rend pas vraies, et quatre options de même forme et de même longueur. Elle n'ajoute aucun indice de forme. C'est la définition du §2.3, et la règle 29 de Haladyna et al. (2002) : des mauvaises réponses plausibles.
+- **Un contrôle gratuit de la longueur** (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Avant le vérifieur, il refuse une question à réponse unique dont la bonne réponse dépasse chaque mauvaise réponse d'au moins 10 caractères et 10 %, et demande au générateur de rééquilibrer. Haladyna et al. (2002) demandent des options de longueur à peu près égale (règle 24) et pas de bonne réponse qui se remarque (règle 28). Le contrôle ne regarde que la bonne réponse : c'est elle qui donne l'indice, et exiger quatre longueurs égales forcerait du remplissage.
+
+Mesure la moins chère d'abord : un test rapide (0,04 $), puis un run d'entraînement (0,22 $), comparé aux deux runs de référence avec `quiztonic quality compare`, même profil et même texte lu. La comparaison ne rend aucun « à confirmer » : pas de second run. Détail : [`components/easy-single-levers/`](../../evals/results/bench-v1/components/easy-single-levers/README.md).
+
+| Mesure | Référence (r1, r2) | Avec le levier | Lecture |
+|---|---|---|---|
+| Questions livrées | 182 et 182 sur 182 | 180 sur 182 | stable (−0,9 point, −2,4 à +0,5) |
+| Couverture | 89,6 et 91,2 % | 86,3 % | stable (−4,1 points, −10,3 à +2,1), sous la limite de 5 points |
+| Refus au premier essai, par document | 10,8 et 16,2 % | 16,2 % | stable (+2,7 points, −3,0 à +8,5) |
+| dont mauvaises réponses trop faciles | 9 et 14 | 6 | dans le bruit |
+| dont longueur (nouveau contrôle) | — | 10 | — |
+| dont délai dépassé | 1 et 1 | 7 | **pire** |
+| Coût par question livrée | 0,0011 et 0,0010 $ | 0,0014 $ | +35 à 40 % (+0,0002 à +0,0005 $), régression non bloquante ; sous le seuil #6 |
+| Pire temps (p95 par document) | 48 et 44 s | **120 s** | **seuil #7 manqué** |
+| Devinable, tous documents | 82 % (297 sur 364) | 76 % (132 sur 173) | −4,8 points apparié (−11,8 à +2,3) : bruit |
+| Devinable, faits inventés | 10 sur 20, deux fois (50 %) | 12 sur 19 (63 %, 33 à 86) | **pas de gain** |
+| Bonne réponse = option la plus longue, égalités comprises | 39 % (hasard 36 %) | 35 % (hasard 38 %) | dans le bruit |
+| Option nettement plus longue qui est la bonne réponse | 30 sur 53 | 0 sur 16 | supprimé, par construction |
+| Défauts, référence de modèles sur 8 documents | 1 sur 90 (run 1) | 1 sur 90 | identique ; aucune citation insuffisante de part et d'autre |
+
+**La justesse.** 8 documents sur 16, tirés au hasard par genre (les 2 aux faits inventés, 2 petits textes, 3 documents réels, 1 long texte historique), soit 90 questions, ont été relus avec le protocole de la référence : Claude à l'aveugle, Mistral en second avis (0,05 $), arbitrage du seul désaccord. Résultat : 1 défaut sur 90, comme le run 1 sur les mêmes documents. Le défaut vient du levier lui-même : à « Que rejette une plante le jour ? », la mauvaise réponse « De l'eau » est prise de ce que le document attache à la respiration, mais il dit aussi que les feuilles laissent sortir de la vapeur d'eau. C'est le risque que la consigne nomme (« vérifier que le document ne rend pas la mauvaise réponse vraie »), réalisé une fois.
+
+**Pourquoi c'est plus lent.** Avec la nouvelle consigne, le générateur écrit en moyenne 1 050 tokens (des morceaux de mots) par essai, contre 450 : il cherche trois alternatives dans le texte. Le coût de génération passe de 0,09 à 0,17 $ par run, et 13 essais dépassent le délai, contre 1 par run. Le délai de 120 s par document est alors atteint, et 2 questions manquent.
+
+**Pourquoi la devinabilité ne baisse pas.** Les mauvaises réponses viennent bien du document, mais sur les faits inventés, la bonne réponse se devine par un écho de sens avec l'énoncé : une matière décrite comme « blanche » appelle « cendre de lune », un objet « laiteux » appelle « verre de brume », et les noms du récit portent leur sens (l'île « Ténu », la première capitale « Port-Hélice »). Haladyna et al. (2002) rangent déjà les échos de mots entre l'énoncé et une option parmi les indices à éviter (règle 28) ; ici, l'écho est de sens, pas de mots. L'origine des mauvaises réponses n'y change rien.
+
+**Un effet de bord.** Avec le contrôle, une option nettement plus longue n'est jamais la bonne réponse : un élève rusé pourrait l'écarter. Cela touche 16 questions sur 180 (9 %), un indice faible.
+
+**Verdict : pas de gain.** Ni la devinabilité ni la part des bonnes réponses les plus longues ne bougent au-delà du bruit, et le pire temps dépasse le seuil. Les deux réglages restent éteints ; la configuration par défaut ne change pas. Le contrôle de longueur seul n'a pas été mesuré à part : il retire un indice que des élèves exploitent mais que le modèle du test n'utilise pas, pour environ 6 % d'essais en plus, sans le surcoût de la consigne. Il pourra être réessayé seul si l'on vise des élèves rusés plutôt que la devinabilité mesurée.
+
 ## 5. L'ordre des chantiers
 
 Chaque chantier se mesure d'abord par la voie la moins chère : rejeu des questions enregistrées (quelques centimes), puis test rapide (0,03 €), puis jeu d'entraînement (0,20 à 0,35 € le run). Sa réussite se lit sur les seuils du §3.
@@ -329,16 +406,15 @@ Chaque chantier se mesure d'abord par la voie la moins chère : rejeu des questi
 2. **Des mauvaises réponses moins faciles à écarter.** La mesure de départ le confirme comme premier chantier :
    - c'est le premier motif de refus au premier essai (23 motifs sur 51 questions refusées) ;
    - 1 question sur 2 se devine sur les faits inventés ;
-   - 39 % des bonnes réponses sont l'option la plus longue.
+   - une option nettement plus longue que les autres est la bonne réponse 30 fois sur 53 (sur l'ensemble, 39 % contre 36 % au hasard).
 
    Ce constat rejoint les trois runs mélangés du §1.2 (7 motifs sur 15). C'est aussi ce qui reste devinable par défaut d'écriture : une question à réponse unique sur deux se résout par le bon sens ([GUESSABILITY.md](GUESSABILITY.md)), et la consigne « réponses rivales » n'a gagné que 7 points ([PROMPT_A.md](../../evals/results/bench-v1/PROMPT_A.md)).
-   - **La piste** : pour une question facile, des mauvaises réponses prises dans le document, des valeurs, noms ou termes qu'il attache à autre chose, comme le demande la définition. Haladyna et al. (2002) recommandent des mauvaises réponses plausibles tirées des erreurs typiques des élèves, et sans indice de forme.
-   - **Mesure** : devinabilité sur les documents aux faits inventés, refus au premier essai, et part des bonnes réponses qui sont l'option la plus longue (gratuit, dans le rapport du test de réponse).
-   - **Coût** : un test rapide, puis un run d'entraînement (moins de 0,40 €).
-3. **Les bonnes questions que le vérifieur refuse à tort.** C'est le seul seuil bloquant non tranché (#4). Ces refus coûtent un nouvel essai et du délai, et peuvent faire manquer une zone du document.
-   - **D'abord mesurer** : annoter les 32 premiers essais qu'il a refusés dans les deux runs, environ 0,02 €. Si moins de 10 % des bonnes questions sont refusées, le seuil passe et le chantier tombe.
-   - **Sinon, la piste** : comprendre pourquoi il conteste des clés justes sur des faits énoncés en toutes lettres (9 des 53 bonnes questions faciles de l'ancienne référence).
-   - **Mesure** : rejeu du vérifieur sur ces questions et sur Belebele, pour quelques centimes, avant tout run.
+   - **Première piste, essayée le 2026-12-04 : pas de gain (§4.6).** Des mauvaises réponses prises dans le document, plus un contrôle gratuit de la longueur de la bonne réponse. La devinabilité ne baisse pas, le pire temps passe à 120 s. Les deux réglages restent éteints.
+   - **Piste suivante proposée : l'écho de sens.** Sur les faits inventés, la bonne réponse se devine parce que son nom fait écho à la description de l'énoncé (« blanche » appelle « cendre de lune »). D'abord mesurer, sans rien régler : sur les questions enregistrées des trois runs, calculer la proximité de sens entre l'énoncé et chaque option (les vecteurs de mots que le produit calcule déjà), et vérifier si « la bonne réponse est l'option la plus proche de l'énoncé » prédit les questions devinées par le test de réponse. Quelques centimes, sans run. Si c'est le cas, un contrôle gratuit du même genre que celui de la longueur deviendrait possible.
+   - **Mesure** : devinabilité sur les documents aux faits inventés, refus au premier essai, pire temps.
+3. **Les bonnes questions que le vérifieur refuse à tort.** Ces refus coûtent un nouvel essai et du délai, et peuvent faire manquer une zone du document.
+   - **Mesuré le 2026-12-04 (§4.5)** : il refuse à tort 1 % des bonnes questions sur la bonne réponse, 8 % en comptant tous ses motifs. Les deux sont sous les 10 % que ce point s'était fixés : le chantier tombe, sauf si Baptiste retient la lecture « tous motifs » du seuil #4, dont l'intervalle chevauche 90 %.
+   - **Si un réglage venait plus tard**, il porterait sur le critère « mauvaises réponses plausibles », pas sur la clé : 19 des 26 refus à tort viennent de lui.
 4. **Le contrôle des citations.** Le vérifieur ne repère que 9 citations décalées exprès sur 38.
    - **La piste** : pour une question facile, un contrôle automatique et gratuit, qui vérifie que les mots de la bonne réponse sont dans une phrase citée. C'est l'indicateur d'ancrage du §2.3, utilisé comme contrôle.
    - **Mesure** : rejeu avec des citations décalées exprès (`replay-verifier --plant wrong_passage`, quelques centimes).
@@ -359,8 +435,9 @@ Après les faciles, le même outil servira pour les moyennes : un profil `medium
 |---|---|---|
 | Définition de « facile » (§2.3), mot « reconnaissance » dans le PRD, Q-13 tranchée côté facile | Adopter | 0 € |
 | Seuils de sortie (§3) | Valider, avec la devinabilité en suivi et le vérifieur à 90 % | 0 € |
-| Mesurer le vérifieur sur nos questions faciles refusées (§4.2) | Le faire avant tout réglage du vérifieur | ~0,02 € |
-| Premier chantier (§5) | Les mauvaises réponses (point 2) | un test rapide puis un run, moins de 0,40 € |
+| Mesurer le vérifieur sur nos questions faciles refusées (§4.2) | Fait le 2026-12-04 (§4.5) : 26 refus à tort sur 32 | 0,07 € dépensés |
+| Lecture du seuil du vérifieur (#4) : la bonne réponse seule, ou tous ses motifs (§4.5) | La bonne réponse seule, comme sur Belebele (passe, 99 %) ; suivre à part les refus pour mauvaises réponses (92 % tous motifs, à confirmer) | 0 € |
+| Premier chantier (§5) | Les mauvaises réponses (point 2). Premier levier fait le 2026-12-04 (§4.6) : pas de gain, réglages laissés éteints. Suite proposée : mesurer l'écho de sens entre l'énoncé et la bonne réponse sur les questions enregistrées | 0,28 € dépensés pour le levier ; quelques centimes pour la suite |
 | Justesse des réponses : référence faite par des modèles ou juge ? | La référence pour la mesure de départ et les étapes ; le juge au jalon de sortie, si le budget le permet | 0,22 € contre 3,78 € par run |
 
 ## 7. Sources
@@ -393,7 +470,8 @@ Vérifiées en ligne le 2026-12-04 (résumé ou section lus).
 - les probabilités de passer selon le vrai taux ;
 - les intervalles de Wilson avec un effet de grappe de 2 ;
 - le vérifieur sur les questions de la référence, par difficulté et par type ;
-- les refus au premier essai des questions faciles à réponse unique dans les runs enregistrés.
+- les refus au premier essai des questions faciles à réponse unique dans les runs enregistrés ;
+- la longueur des options des questions livrées : bonne réponse la plus longue (égalités comprises) contre le hasard, et options nettement plus longues que les autres (au moins 10 caractères et 10 % de plus que la suivante). Les runs se passent en arguments, par exemple les deux runs `easy-single` et celui du levier.
 
 La référence tire autant de questions acceptées que refusées : ses taux décrivent le vérifieur sur ces questions, pas la fréquence des défauts dans un quiz livré.
 

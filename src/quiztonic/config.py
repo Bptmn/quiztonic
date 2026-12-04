@@ -117,6 +117,13 @@ class GenerationSettings(BaseModel):
     # that many slots; regenerations and replacements stay one call per slot.
     prompt_cache: bool = True
     batch_size: int = Field(default=1, ge=1, le=10)
+    # DESIGN C-43: distractor levers of the quality phase, off until a measure adopts them.
+    # ``easy_distractors`` adds a rule to the generation system prompt: easy questions take every
+    # distractor from the passages (prompts/easy_distractors.md). ``key_length_check`` rejects,
+    # before verification, a single-answer question whose correct option is conspicuously the
+    # longest (``generation.checks.key_length_cue``).
+    easy_distractors: bool = False
+    key_length_check: bool = False
 
 
 class OcrSettings(BaseModel):

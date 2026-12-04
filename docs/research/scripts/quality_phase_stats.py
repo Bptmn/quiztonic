@@ -7,6 +7,9 @@
    components/verifier, labels-final.json): good questions kept, by outcome. The reference
    draws accepted and rejected questions in equal shares, so these are not natural rates.
 3. Easy single-answer first attempts in stored runs: first-pass rejections and their codes.
+4. Option lengths of the delivered single-answer questions: how often the key is the longest
+   option, against chance with ties counted, and how often a conspicuously longer option (at
+   least 10 characters and 10 % longer than every other, ``key_length_cue``) is the key.
 
 Usage: PYTHONPATH=. uv run python docs/research/scripts/quality_phase_stats.py [run.json ...]
 """
@@ -122,7 +125,40 @@ def first_attempts(stems: list[str]) -> None:
         print(f"{path.stem}: {rejected}/{tried} rejected at the first attempt; {dict(codes)}")
 
 
+def option_lengths(stems: list[str]) -> None:
+    print("\n## Option lengths of delivered single-answer questions")
+    for stem in stems:
+        path = Path(stem) if stem.endswith(".json") else RUNS / f"{stem}.json"
+        report = json.loads(path.read_text(encoding="utf-8"))["report"]
+        n = longest = unique = unique_key = outliers = outlier_key = 0
+        chance = 0.0
+        for document in report["documents"]:
+            for question in document["questions"]:
+                if len(question["correct_indices"]) != 1:
+                    continue
+                lengths = [len(" ".join(option.split())) for option in question["options"]]
+                key = question["correct_indices"][0]
+                n += 1
+                top = max(lengths)
+                longest += lengths[key] == top
+                chance += lengths.count(top) / len(lengths)
+                if lengths.count(top) == 1:
+                    unique += 1
+                    unique_key += lengths[key] == top
+                ordered = sorted(lengths, reverse=True)
+                if ordered[0] - ordered[1] >= 10 and ordered[0] >= 1.1 * ordered[1]:
+                    outliers += 1
+                    outlier_key += lengths.index(ordered[0]) == key
+        print(
+            f"{path.stem}: {n} questions; key longest (ties) {longest} ({longest / n:.0%}), "
+            f"chance {chance:.1f} ({chance / n:.0%}); unique longest {unique}, key {unique_key} "
+            f"({unique_key / max(unique, 1):.0%}, chance 25 %); conspicuous option {outliers}, "
+            f"key {outlier_key}"
+        )
+
+
 if __name__ == "__main__":
     gates()
     reference()
     first_attempts(sys.argv[1:] or list(DEFAULT_RUNS))
+    option_lengths(sys.argv[1:] or list(DEFAULT_RUNS))

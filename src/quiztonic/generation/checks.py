@@ -16,6 +16,7 @@ FailureCode = Literal[
     "options_invalid",
     "key_invalid",
     "negated_stem",
+    "length_cue",
     "citation_not_found",
     "citation_out_of_focus",
     "answer_unsupported",
@@ -109,6 +110,36 @@ def _check_key(candidate: CandidateQuestion, slot: Slot) -> Failure | None:
                 return Failure(
                     "key_invalid", f"citation {number} supports out-of-range option {index}"
                 )
+    return None
+
+
+# Haladyna, Downing & Rodriguez (2002), guidelines 24 and 28: options of about the same length, no
+# conspicuous correct option. In the two easy-single reference runs of bench-v1 (364 questions),
+# an option longer than every other by at least 10 characters and 10 % was the key in 30 of 53
+# questions (57 %, against 25 % by chance); the overall "key is the longest" share was close to
+# chance once ties are counted (QUALITY_PHASE.md section 5).
+KEY_LENGTH_MARGIN_CHARS = 10
+KEY_LENGTH_MARGIN_RATIO = 1.1
+
+
+def key_length_cue(candidate: CandidateQuestion) -> Failure | None:
+    """A single-answer question whose correct option is conspicuously the longest."""
+    if candidate.type != "single" or len(candidate.correct_indices) != 1:
+        return None
+    key = candidate.correct_indices[0]
+    lengths = [len(" ".join(option.split())) for option in candidate.options]
+    longest_other = max(length for index, length in enumerate(lengths) if index != key)
+    if (
+        lengths[key] - longest_other >= KEY_LENGTH_MARGIN_CHARS
+        and lengths[key] >= KEY_LENGTH_MARGIN_RATIO * longest_other
+    ):
+        return Failure(
+            "length_cue",
+            f"the correct option is noticeably longer than every distractor ({lengths[key]} "
+            f"characters, against at most {longest_other}): a reader picks it without knowing the "
+            "answer. Make the four options about the same length, by shortening the correct "
+            "option or giving the distractors comparable detail",
+        )
     return None
 
 
@@ -355,9 +386,15 @@ def precheck(
     allowed_ids: set[str],
     focus_ids: set[str],
     language: Literal["fr", "en"] | None,
+    key_length_check: bool = False,
 ) -> list[Citation] | Failure:
-    """Run the deterministic checks; return the resolved citations or the first failure."""
+    """Run the deterministic checks; return the resolved citations or the first failure.
+
+    ``key_length_check`` adds ``key_length_cue`` (DESIGN C-43), off by default.
+    """
     failure = _check_options(candidate) or _check_key(candidate, slot) or _check_stem(candidate)
+    if failure is None and key_length_check:
+        failure = key_length_cue(candidate)
     if failure is not None:
         return failure
     if not candidate.citations:
