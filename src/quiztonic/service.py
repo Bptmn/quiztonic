@@ -41,11 +41,14 @@ from quiztonic.ingestion.sources import (
     PAGED_FORMATS,
     FileSource,
     Source,
+    UrlSource,
     build_paged_document,
     file_fingerprint,
     ingest,
+    ingest_page,
     read_pages,
 )
+from quiztonic.ingestion.web import PageFetcher, safe_host
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import OcrRun, transcribe_pages
 from quiztonic.llm.port import ModelSet, VisionModel
@@ -69,6 +72,8 @@ def _summarize_inputs(inputs: dict[str, Any]) -> dict[str, Any]:
     summary: dict[str, Any]
     if isinstance(source, FileSource):
         summary = {"type": "file", "filename": source.filename, "bytes": len(source.data)}
+    elif isinstance(source, UrlSource):
+        summary = {"type": "url", "host": safe_host(source.url)}  # never the path or query
     else:
         summary = {
             "type": getattr(source, "format", None),
@@ -174,18 +179,26 @@ async def _ingest(
     tracker: CostTracker,
     deadline: Deadline,
     on_document: DocumentHook | None = None,
+    fetcher: PageFetcher | None = None,
 ) -> Document:
-    """Ingest ``source``; the pages without usable text of a PDF or a presentation go through
-    OCR (F-35, F-39).
+    """Ingest ``source``; the pages without usable text of a PDF, a presentation or an image go
+    through OCR (F-35, F-36, F-39).
 
     An upload's format comes from its content (``detect_file``, in a thread: it decodes a text
     file); a Markdown or plain-text file is read as the same text sent as JSON (F-40), a Word
     or PowerPoint file by its adapter (F-39). OCR runs on a PDF or a presentation when it is
     enabled and a vision model is wired: the pages to read are chosen and drawn in a thread (a
     PDF page rendered, a slide's pictures laid out), transcribed in parallel, then joined with
-    the text read.
+    the text read. A web page is fetched by ``fetcher`` (F-6), then its main text extracted in
+    a thread.
     """
     limits = settings.limits
+    if isinstance(source, UrlSource):
+        page = await (fetcher or PageFetcher(settings.web)).fetch(source.url)
+        document = await anyio.to_thread.run_sync(ingest_page, page, limits)
+        if on_document is not None:
+            on_document(document, None)
+        return document
     file_format: FileFormat = "text"  # a JSON source; an upload's format is read below
     if isinstance(source, FileSource):
         detected = await anyio.to_thread.run_sync(detect_file, source.data, source.filename, limits)
@@ -269,6 +282,8 @@ def report_warnings(options: QuizOptions, document: Document) -> list[str]:
         )
         if present
     ]
+    if document.source_type == "html" and document.url is None:
+        warnings.append("html_converted")  # a text sent as such, read as HTML (DESIGN 4.7)
     if options.language is None and document.language == "other":
         warnings.append("language_unsupported")
     return warnings
@@ -276,11 +291,18 @@ def report_warnings(options: QuizOptions, document: Document) -> list[str]:
 
 class QuizService:
     def __init__(
-        self, *, settings: Settings, models: ModelSet, embeddings: TrackableEmbeddings
+        self,
+        *,
+        settings: Settings,
+        models: ModelSet,
+        embeddings: TrackableEmbeddings,
+        fetcher: PageFetcher | None = None,
     ) -> None:
         self._settings = settings
         self._models = models
         self._embeddings = embeddings
+        # Fetches web pages by address (F-6); tests give one with a fake resolver.
+        self._fetcher = fetcher or PageFetcher(settings.web)
         self._graph = build_graph(settings.generation)
 
     async def generate(
@@ -370,6 +392,7 @@ class QuizService:
             tracker=tracker,
             deadline=deadline,
             on_document=on_document,
+            fetcher=self._fetcher,
         )
         run = get_current_run_tree()  # None when tracing is off
         if run is not None:

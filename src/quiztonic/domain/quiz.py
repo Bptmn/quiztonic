@@ -15,6 +15,8 @@ class Citation(FrozenModel):
     quote: str
     origin: TextOrigin
     supports_options: list[int]
+    # The address of the web page the quote comes from (F-6); None for any other source.
+    url: str | None = None
 
 
 class Question(FrozenModel):

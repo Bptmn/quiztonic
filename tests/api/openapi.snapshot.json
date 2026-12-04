@@ -89,6 +89,17 @@
             },
             "title": "Supports Options",
             "type": "array"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
           }
         },
         "required": [
@@ -515,7 +526,23 @@
             }
           },
           "source": {
-            "$ref": "#/components/schemas/TextSourceIn"
+            "discriminator": {
+              "mapping": {
+                "markdown": "#/components/schemas/TextSourceIn",
+                "text": "#/components/schemas/TextSourceIn",
+                "url": "#/components/schemas/UrlSourceIn"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TextSourceIn"
+              },
+              {
+                "$ref": "#/components/schemas/UrlSourceIn"
+              }
+            ],
+            "title": "Source"
           }
         },
         "required": [
@@ -680,6 +707,29 @@
         ],
         "title": "TextSourceIn",
         "type": "object"
+      },
+      "UrlSourceIn": {
+        "additionalProperties": false,
+        "description": "A public web page, fetched by the server (F-6).",
+        "properties": {
+          "type": {
+            "const": "url",
+            "title": "Type",
+            "type": "string"
+          },
+          "url": {
+            "description": "Address of a public web page, starting with https:// or http://. Only its main text is read, without menus, banners or footer; pages built by JavaScript in the browser are not supported.",
+            "maxLength": 2048,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "url"
+        ],
+        "title": "UrlSourceIn",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -719,7 +769,7 @@
     },
     "/v1/quizzes": {
       "post": {
-        "description": "Generate a quiz from plain text or Markdown.",
+        "description": "Generate a quiz from plain text, Markdown or the address of a public web page.",
         "operationId": "create_quiz_v1_quizzes_post",
         "requestBody": {
           "content": {
@@ -770,7 +820,17 @@
                 }
               }
             },
-            "description": "Payload or document length above the limits."
+            "description": "Payload, web page or document length above the limits."
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The address leads to a file that is not a web page, such as a PDF to send to POST /v1/quizzes/from-file."
           },
           "422": {
             "content": {
@@ -780,7 +840,17 @@
                 }
               }
             },
-            "description": "Invalid request, unusable document or no valid question."
+            "description": "Invalid request, address refused (not a public web page), unusable document or no valid question."
+          },
+          "502": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The web page could not be fetched."
           },
           "503": {
             "content": {
@@ -791,6 +861,16 @@
               }
             },
             "description": "Model provider unavailable or credit limit reached."
+          },
+          "504": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The web page did not arrive in time."
           }
         },
         "security": [

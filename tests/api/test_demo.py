@@ -16,6 +16,7 @@ async def test_demo_page_is_served_as_html(api_client: httpx.AsyncClient) -> Non
     assert 'name="file"' in page
     assert "/v1/quizzes/from-file" in page
     assert "/v1/quizzes" in page
+    assert 'value="url"' in page and 'id="url"' in page  # a web page by address (F-6)
 
 
 async def test_demo_file_field_accepts_every_upload_format(api_client: httpx.AsyncClient) -> None:

@@ -64,13 +64,17 @@ class OcrTranscripts:
 
 class Document(FrozenModel):
     text: str
-    source_type: Literal["text", "markdown", "pdf", "docx", "pptx", "image"]
+    # ``html``: a web page fetched by address (``url`` set, F-6), or HTML pasted as text and
+    # converted (``url`` None, warning ``html_converted``).
+    source_type: Literal["text", "markdown", "pdf", "docx", "pptx", "image", "html"]
     pages: list[Page]
     sections: list[Section]
     passages: list[Passage]
     language: Language
     fingerprint: str
     stats: DocumentStats
+    # The address the page was read at, after redirects; the citations carry it (F-6).
+    url: str | None = None
 
     def passage(self, passage_id: str) -> Passage:
         for passage in self.passages:

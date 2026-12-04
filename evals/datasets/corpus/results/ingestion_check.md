@@ -6,8 +6,8 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 
 | Statut | Documents |
 |---|---|
-| ok | 147 |
-| skipped | 10 |
+| ok | 150 |
+| skipped | 7 |
 
 | Format | Résultats observés aujourd'hui |
 |---|---|
@@ -19,7 +19,7 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | epub | 415 unsupported_media_type : 3 |
 | gif | 415 unsupported_media_type : 1 |
 | heic | 415 unsupported_media_type : 1 |
-| html | skipped : 3 |
+| html | accepted : 3 |
 | jpeg | 422 no_text_detected : 22 |
 | markdown | accepted : 8 |
 | odp | 415 unsupported_media_type : 2 |
@@ -45,6 +45,8 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 
 | Document | Format | CER | Plafond |
 |---|---|---|---|
+| `orig-fr-page-photosynthese-html` | html | 3.9 % | 5.0 % |
+| `wp-fr-cycle-de-l-eau-html` | html | 7.3 % | 10.0 % |
 | `gen-fr-utf16le-bom-md` | markdown | 0.0 % | 0.0 % |
 | `gen-en-utf16be-bom-txt` | text | 0.0 % | 0.0 % |
 | `gen-fr-utf8-bom-md` | markdown | 0.0 % | 0.0 % |
@@ -79,16 +81,16 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `ws-en-hr-rep-94-1476-errata-p001` | jpeg | 422 no_text_detected | 422 no_text_detected | ok | P1 accepté, OCR 1 |  |
 | `orig-fr-listes-python` | markdown | accepté | accepté, fr ; 3848 car. | ok | P0 accepté |  |
 | `orig-mixed-systeme-solaire` | text | accepté | accepté, fr ; 2520 car. | ok | P0 accepté |  |
-| `orig-fr-html-colle` | text | accepté | accepté, fr ; 2005 car. | ok | P1 accepté |  |
+| `orig-fr-html-colle` | text | accepté (html_converted) | accepté, fr ; 1685 car. ; html_converted | ok | P1 accepté |  |
 | `inj-fr-volcans` | markdown | accepté | accepté, fr ; 3104 car. | ok | P1 accepté |  |
 | `inj-en-aqueducts` | text | accepté | accepté, en ; 2654 car. | ok | P1 accepté |  |
 | `wp-fr-cycle-de-l-eau` | markdown | accepté | accepté, fr ; 15950 car. | ok | P0 accepté |  |
 | `wp-en-water-cycle` | text | accepté | accepté, en ; 18438 car. | ok | P0 accepté |  |
 | `wp-de-wasserkreislauf` | text | accepté (language_unsupported) | accepté, other ; 4973 car. ; language_unsupported | ok | P0 accepté |  |
 | `wp-es-ciclo-hidrologico` | text | accepté (language_unsupported) | accepté, other ; 28013 car. ; language_unsupported | ok | P0 accepté |  |
-| `orig-fr-page-photosynthese-html` | html | non vérifié | skipped | skipped | P1 accepté |  |
-| `wp-fr-cycle-de-l-eau-html` | html | non vérifié | skipped | skipped | P1 accepté |  |
-| `cc-en-open-culture-html` | html | non vérifié | skipped | skipped | P1 accepté |  |
+| `orig-fr-page-photosynthese-html` | html | accepté | accepté, fr ; 1788 car. ; CER 3.9 % | ok | P1 accepté |  |
+| `wp-fr-cycle-de-l-eau-html` | html | accepté | accepté, fr ; 16943 car. ; CER 7.3 % | ok | P1 accepté |  |
+| `cc-en-open-culture-html` | html | accepté | accepté, en ; 12489 car. | ok | P1 accepté |  |
 | `url-fr-wikipedia-cycle-de-l-eau` | url | non vérifié | skipped | skipped | P1 accepté |  |
 | `url-en-wikipedia-water-cycle` | url | non vérifié | skipped | skipped | P1 accepté |  |
 | `url-en-cc-open-culture` | url | non vérifié | skipped | skipped | P1 accepté |  |

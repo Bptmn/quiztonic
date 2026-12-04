@@ -326,3 +326,12 @@ async def test_generate_reports_slot_results_to_on_slots(settings: Settings) -> 
     )
     assert len(reported) == 1 and len(reported[0]) == 2
     assert result.quiz == plain.quiz and result.report.delivered == plain.report.delivered
+
+
+def test_trace_inputs_of_a_web_page_name_its_host_never_its_path_or_query() -> None:
+    from quiztonic.domain.sources import UrlSource
+
+    url = "https://cours.example.org/prive/chapitre-3?jeton=abc123"
+    summary = service_module._summarize_inputs({"source": UrlSource(url=url), "options": None})
+    assert summary["source"] == {"type": "url", "host": "cours.example.org"}
+    assert "abc123" not in str(summary)

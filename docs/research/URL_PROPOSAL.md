@@ -1,6 +1,6 @@
 # Proposition : quiz depuis une page web (F-6)
 
-> **État au 2026-12-04** : proposition, rien n'est implémenté. Quatre décisions attendues de Baptiste (fin du document) avant de commencer.
+> **État au 2026-12-04** : décisions prises par Baptiste (toutes les propositions acceptées) et implémentation livrée en DESIGN 0.35 (§4.8, C-42), PRD 0.26. Écarts avec ce document : la liste du corpus compte 33 URL à refuser, pas 43 ; un nettoyage lxml retire aussi l'appareil de Wikipédia (notes, liens « modifier ») ; l'exigence d'un pare-feu de sortie avant l'ouverture publique est écrite dans DESIGN §4.8 et `docs/EXPLOITATION.md`.
 
 | | |
 |---|---|
@@ -29,7 +29,7 @@
 - **Corpus** :
   - 3 pages HTML enregistrées (dont une page piégée avec un bloc caché) ;
   - 6 URL réelles ;
-  - 43 URL à refuser dans `files/web/ssrf_urls.txt`, qui ne doivent jamais être visitées.
+  - 33 URL à refuser dans `files/web/ssrf_urls.txt`, qui ne doivent jamais être visitées.
 
 ## 2. Protection contre les requêtes internes (SSRF)
 
@@ -77,7 +77,7 @@
 
 ### 2.4 Tests, hors ligne
 
-- **Les 43 URL de `ssrf_urls.txt`.** Chacune doit être refusée par un résolveur factice injecté. Un test garde-fou rend tout accès réseau fatal (socket remplacée), comme pour les relations externes des DOCX.
+- **Les 33 URL de `ssrf_urls.txt`.** Chacune doit être refusée par un résolveur factice injecté. Un test garde-fou rend tout accès réseau fatal (socket remplacée), comme pour les relations externes des DOCX.
 - **Le backend.** Il est testé avec `httpcore.AsyncMockBackend` :
   - la connexion vise l'IP validée, pas le nom ;
   - une seconde résolution différente (rebinding) n'est jamais utilisée ;
