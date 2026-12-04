@@ -105,6 +105,12 @@ class GenerationSettings(BaseModel):
     min_attempt_s: float = Field(default=15, ge=0)
     llm_timeout_s: float = Field(default=60, gt=0)
     blind_timeout_s: float = Field(default=60, gt=0)
+    # DESIGN C-38: cost levers. ``prompt_cache`` marks the generation system prompt, identical
+    # for every slot of a document, as a provider cache breakpoint (Anthropic: reads at 0.1x).
+    # ``batch_size`` > 1 writes the first attempt of the initial wave in one call per group of
+    # that many slots; regenerations and replacements stay one call per slot.
+    prompt_cache: bool = True
+    batch_size: int = Field(default=1, ge=1, le=10)
 
 
 class OcrSettings(BaseModel):

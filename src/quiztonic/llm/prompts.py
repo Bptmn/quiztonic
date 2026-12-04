@@ -20,7 +20,16 @@ def prompt_version(name: str) -> str:
 
 
 def render(
-    name: Literal["generation", "verification", "judge", "answer", "blind", "annotation", "ocr"],
+    name: Literal[
+        "generation",
+        "generation_batch",
+        "verification",
+        "judge",
+        "answer",
+        "blind",
+        "annotation",
+        "ocr",
+    ],
     **variables: str,
 ) -> list[BaseMessage]:
     """Render a prompt into a system and a user message.
@@ -40,3 +49,16 @@ def render_text(text: str, *, name: str = "prompt", **variables: str) -> list[Ba
         SystemMessage(Template(system.strip()).substitute(variables)),
         HumanMessage(Template(user.strip()).substitute(variables)),
     ]
+
+
+def with_cache_breakpoint(messages: list[BaseMessage]) -> list[BaseMessage]:
+    """Mark the system message as a prompt-cache breakpoint (DESIGN C-38).
+
+    The system text becomes one content block carrying ``cache_control``, which OpenRouter passes
+    to providers that need it (Anthropic) and others ignore. The text itself is unchanged.
+    """
+    system, *rest = messages
+    if not isinstance(system, SystemMessage) or not isinstance(system.content, str):
+        return messages
+    block = {"type": "text", "text": system.content, "cache_control": {"type": "ephemeral"}}
+    return [SystemMessage([block]), *rest]

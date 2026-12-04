@@ -8,7 +8,7 @@ from quiztonic.generation.generator import (
     rubric_version,
     target_definition,
 )
-from quiztonic.llm.prompts import prompt_version, render
+from quiztonic.llm.prompts import prompt_version, render, with_cache_breakpoint
 
 GENERATION_VARS = {
     "language": "fr",
@@ -212,3 +212,48 @@ def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
     # Integrators render options in their own order and format (letters, shuffled lists).
     template = (resources.files("quiztonic.llm") / "prompts" / "generation.md").read_text("utf-8")
     assert "never by a number, index or letter" in template
+
+
+def test_generation_system_part_is_the_same_for_every_slot() -> None:
+    # DESIGN C-38: the slot's type and difficulty go to the user part, so the system part can
+    # be cached once per document language.
+    other = {
+        **GENERATION_VARS,
+        "question_type": "multiple",
+        "difficulty": "hard",
+        "difficulty_definition": "inference across passages",
+    }
+    first = render("generation", **GENERATION_VARS)
+    second = render("generation", **other)
+    assert first[0].content == second[0].content
+    assert "Question type: multiple" in str(second[1].content)
+
+
+def _rules(name: str) -> str:
+    text = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    return text.split("## Rules\n", 1)[1].split("\nReturn only the structured object", 1)[0]
+
+
+def test_batch_prompt_keeps_the_generation_rules_word_for_word() -> None:
+    assert _rules("generation_batch") == _rules("generation")
+    msgs = render(
+        "generation_batch",
+        language="fr",
+        difficulty_rubric="- easy: x",
+        slots="## Slot 1",
+        count="1",
+    )
+    assert "## Slot 1" in str(msgs[1].content)
+
+
+def test_cache_breakpoint_wraps_the_system_text_unchanged() -> None:
+    msgs = render("generation", **GENERATION_VARS)
+    marked = with_cache_breakpoint(msgs)
+    block = marked[0].content[0]
+    assert isinstance(block, dict)
+    assert block == {
+        "type": "text",
+        "text": msgs[0].content,
+        "cache_control": {"type": "ephemeral"},
+    }
+    assert marked[1] is msgs[1]

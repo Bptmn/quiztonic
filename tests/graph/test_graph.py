@@ -472,7 +472,7 @@ async def test_generator_gets_the_rubric_and_verifier_the_target_definition(
         number = int(result.slot.id.removeprefix("s-"))
         definition = target_definition(result.slot.difficulty, result.slot.type)
         generation, verification = generated[number][0], verified[number][0]
-        assert DIFFICULTY_RUBRIC in str(generation[0].content)
+        assert DIFFICULTY_RUBRIC in generation[0].text
         assert DIFFICULTY_RUBRIC not in str(verification[0].content)
         for messages in (generation, verification):
             text = "".join(str(message.content) for message in messages)

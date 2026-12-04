@@ -5,13 +5,15 @@ import json
 import random
 from collections.abc import Sequence
 
+from langchain_core.messages import BaseMessage
+
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
 from quiztonic.generation.planner import Slot, zone_context
 from quiztonic.generation.runtime import GenerationContext
-from quiztonic.generation.schemas import CandidateQuestion
-from quiztonic.llm.prompts import render
+from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion
+from quiztonic.llm.prompts import render, with_cache_breakpoint
 
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
@@ -76,18 +78,8 @@ def _format_failures(failures: Sequence[Failure]) -> str:
     return "\n".join(f"- {failure.code}: {failure.detail}" for failure in failures)
 
 
-async def generate_candidate(
-    ctx: GenerationContext,
-    slot: Slot,
-    *,
-    previous: CandidateQuestion | None,
-    failures: Sequence[Failure],
-) -> CandidateQuestion:
-    """Ask the generation model for one candidate question for ``slot``.
-
-    Raises whatever the model raises (``ModelOutputError``, ``TimeoutError``, domain upstream
-    errors): the graph turns them into failed attempts.
-    """
+def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
+    """Main passages (the zone window) and related passages (hard slots) of ``slot``."""
     zone = next(z for z in ctx.zones if z.id == slot.zone_id)
     # Per-slot RNG derived from the seed: the window does not depend on the order of the calls.
     window_rng = random.Random(f"{ctx.options.seed}:{slot.id}")  # noqa: S311 - not crypto
@@ -101,6 +93,29 @@ async def generate_candidate(
             exclude=set(zone.passage_ids),
         )
         related_ids = [passage_id for passage_id, _ in hits]
+    return (
+        "\n\n".join(format_passage(ctx.document, p.id) for p in passages),
+        "\n\n".join(format_passage(ctx.document, pid) for pid in related_ids),
+    )
+
+
+def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[BaseMessage]:
+    return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
+
+
+async def generate_candidate(
+    ctx: GenerationContext,
+    slot: Slot,
+    *,
+    previous: CandidateQuestion | None,
+    failures: Sequence[Failure],
+) -> CandidateQuestion:
+    """Ask the generation model for one candidate question for ``slot``.
+
+    Raises whatever the model raises (``ModelOutputError``, ``TimeoutError``, domain upstream
+    errors): the graph turns them into failed attempts.
+    """
+    passages, related = _slot_passages(ctx, slot)
     messages = render(
         "generation",
         language=ctx.language,
@@ -108,14 +123,64 @@ async def generate_candidate(
         difficulty=slot.difficulty,
         difficulty_definition=target_definition(slot.difficulty, slot.type),
         difficulty_rubric=DIFFICULTY_RUBRIC,
-        passages="\n\n".join(format_passage(ctx.document, p.id) for p in passages),
-        related_passages="\n\n".join(format_passage(ctx.document, pid) for pid in related_ids),
+        passages=passages,
+        related_passages=related,
         previous_attempt=previous.model_dump_json(indent=2) if previous is not None else "",
         failures=_format_failures(failures),
     )
     return await ctx.models.generation.ainvoke(
-        messages,
+        _cacheable(ctx, messages),
         CandidateQuestion,
         timeout_s=min(ctx.settings.llm_timeout_s, ctx.deadline.remaining()),
         tags=["task:generation", f"slot:{slot.id}"],
     )
+
+
+def batch_groups(slots: Sequence[Slot], size: int) -> list[list[Slot]]:
+    """Groups of at most ``size`` slots, neighbouring zones together (DESIGN C-38).
+
+    Slots are taken in zone order, so one call reads a contiguous stretch of the document.
+    """
+    ordered = sorted(slots, key=lambda slot: (slot.zone_id, slot.id))
+    return [ordered[i : i + size] for i in range(0, len(ordered), size)]
+
+
+def _format_slot(number: int, ctx: GenerationContext, slot: Slot) -> str:
+    passages, related = _slot_passages(ctx, slot)
+    definition = target_definition(slot.difficulty, slot.type)
+    return (
+        f"## Slot {number}\n\n"
+        f"Question type: {slot.type}.\n"
+        f"Target difficulty: {slot.difficulty} ({definition}).\n\n"
+        f"Main passages:\n\n{passages}\n\n"
+        f"Related passages (context):\n\n{related}"
+    )
+
+
+async def generate_batch(
+    ctx: GenerationContext, slots: Sequence[Slot]
+) -> dict[str, CandidateQuestion]:
+    """First candidates of ``slots`` in one call: slot id -> candidate (DESIGN C-38).
+
+    A question whose type does not match its slot, and every slot past the end of a short
+    answer, is left out: that slot falls back to a call of its own. Raises like
+    ``generate_candidate``.
+    """
+    messages = render(
+        "generation_batch",
+        language=ctx.language,
+        difficulty_rubric=DIFFICULTY_RUBRIC,
+        slots="\n\n".join(_format_slot(n, ctx, slot) for n, slot in enumerate(slots, start=1)),
+        count=str(len(slots)),
+    )
+    batch = await ctx.models.generation.ainvoke(
+        _cacheable(ctx, messages),
+        CandidateBatch,
+        timeout_s=min(ctx.settings.llm_timeout_s, ctx.deadline.remaining()),
+        tags=["task:generation", "batch", *(f"slot:{slot.id}" for slot in slots)],
+    )
+    return {
+        slot.id: question
+        for slot, question in zip(slots, batch.questions, strict=False)
+        if question.type == slot.type
+    }
