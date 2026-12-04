@@ -3,13 +3,16 @@
     uv run python -I evals/corpus/check.py [--only ID ...] [--no-audit] [--no-report]
 
 Each document submitted as JSON text or Markdown, or as an upload, is turned into the source
-the API would build (``TextSource`` for the JSON route; ``PdfSource`` for every upload, since
-the only upload route of today reads PDFs), then goes through ``ingest()`` with the default
+the API would build (``TextSource`` for the JSON route, ``FileSource`` for an upload, whose
+format the ingestion reads from its content), then goes through ``ingest()`` with the default
 limits. The warnings come from the service's own ``report_warnings``. The outcome (accepted
 or the HTTP problem, warnings, skipped and damaged pages, language, page count) is compared
 with ``expected.today``; an entry marked ``not_checked`` is run and reported without being
-compared. PDFs that open are also audited page by page with
-``docs/research/scripts/pdf_page_audit.py``, which proposes the pages to OCR (F-35).
+compared. When an accepted document has a ground truth (a ``*.truth.txt`` or a source text:
+the whole text; a ``*.truth.json``: one text per page), the character error rate of the text
+read against it is reported, and checked against ``expected.today.max_cer`` when set. PDFs
+that open are also audited page by page with ``docs/research/scripts/pdf_page_audit.py``,
+which proposes the pages to OCR (F-35).
 
 The run is local and offline: no network, no LLM, no OpenRouter call. It writes
 ``results/ingestion_check.md`` (deterministic, committed) and exits with 1 on a mismatch or a
@@ -18,6 +21,7 @@ missing file (run ``make reading-fetch`` first).
 
 import argparse
 import importlib.util
+import json
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
@@ -29,10 +33,11 @@ if __package__ in (None, ""):  # run by path under ``python -I``: import this re
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from evals.corpus.manifest import CORPUS_DIR, REPO_ROOT, Entry, load_manifest
+from evals.ocr import cer
 from quiztonic.config import Limits
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
-from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
+from quiztonic.ingestion.sources import FileSource, Source, TextSource, ingest
 from quiztonic.service import report_warnings
 
 REPORT_PATH = CORPUS_DIR / "results" / "ingestion_check.md"
@@ -49,6 +54,8 @@ class Observed:
     language: str | None = None
     pages: int | None = None
     chars: int | None = None
+    # Character error rate of the text read against the entry's ground truth, when it has one.
+    cer: float | None = None
 
     def summary(self) -> str:
         if self.result == "rejected":
@@ -66,6 +73,8 @@ class Observed:
             parts.append(f"ignorées {_pages(self.skipped_pages)}")
         if self.damaged_pages:
             parts.append(f"abîmées {_pages(self.damaged_pages)}")
+        if self.cer is not None:
+            parts.append(f"CER {_percent(self.cer)}")
         return " ; ".join(parts)
 
 
@@ -76,6 +85,10 @@ class Row:
     status: str  # ok, MISMATCH, observed, missing, skipped
     differences: list[str]
     audit: str = ""
+
+
+def _percent(value: float) -> str:
+    return f"{value * 100:.1f} %"
 
 
 def _pages(numbers: list[int]) -> str:
@@ -94,8 +107,22 @@ def source_for(entry: Entry) -> Source | None:
             text=text, format="markdown" if entry.submit == "json_markdown" else "plain"
         )
     if entry.submit == "upload":
-        return PdfSource(data=path.read_bytes(), filename=path.name)
+        return FileSource(data=path.read_bytes(), filename=path.name)
     return None
+
+
+def truth_text(entry: Entry) -> str | None:
+    """The whole expected text of an entry: its ``*.truth.txt`` or source text, or the pages of
+    its ``*.truth.json`` in order; None without a ground truth in one of these forms."""
+    if entry.ground_truth is None:
+        return None
+    path = (CORPUS_DIR / entry.ground_truth).resolve()
+    if path.name.endswith(".truth.json"):
+        pages = json.loads(path.read_text(encoding="utf-8"))
+        return "\n\n".join(pages[number] for number in sorted(pages, key=int))
+    if path.suffix in (".txt", ".md"):
+        return path.read_text(encoding="utf-8")
+    return None  # another layout, such as the study fixtures' lines per page
 
 
 def observe(entry: Entry) -> Observed:
@@ -112,6 +139,7 @@ def observe(entry: Entry) -> Observed:
         return Observed("rejected", http=exc.status, code=exc.code)
     warnings = report_warnings(QuizOptions(), document)
     stats = document.stats
+    truth = truth_text(entry)
     return Observed(
         "accepted",
         warnings=sorted(warnings),
@@ -120,6 +148,7 @@ def observe(entry: Entry) -> Observed:
         language=document.language,
         pages=stats.pages or None,
         chars=stats.chars,
+        cer=None if truth is None else cer(truth, document.text)[0],
     )
 
 
@@ -146,6 +175,9 @@ def compare(entry: Entry, observed: Observed) -> list[str]:
     for label, value, expected in checks:
         if expected is not None and value != expected:
             differences.append(f"{label} {value}, attendu {expected}")
+    if today.max_cer is not None and (observed.cer is None or observed.cer > today.max_cer):
+        found = "pas de vérité" if observed.cer is None else _percent(observed.cer)
+        differences.append(f"CER {found}, attendu au plus {_percent(today.max_cer)}")
     return differences
 
 
@@ -202,6 +234,11 @@ def _expected_today(entry: Entry) -> str:
     return "non vérifié"
 
 
+def _max_cer(entry: Entry) -> str:
+    limit = entry.expected.today.max_cer
+    return "—" if limit is None else _percent(limit)
+
+
 def _target(entry: Entry) -> str:
     target = entry.expected.target
     if target.result == "rejected":
@@ -246,6 +283,21 @@ def report(rows: list[Row]) -> str:
             for fmt, c in sorted(by_format.items())
         ],
         "",
+        "## Texte lu contre la vérité terrain",
+        "",
+        "Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à part "
+        "(`evals/ocr.py`, `comparable`), pour chaque document accepté qui a une vérité terrain "
+        "(texte entier ou une page par page).",
+        "",
+        "| Document | Format | CER | Plafond |",
+        "|---|---|---|---|",
+        *[
+            f"| `{row.entry.id}` | {row.entry.format} | {_percent(row.observed.cer)} | "
+            f"{_max_cer(row.entry)} |"
+            for row in rows
+            if row.observed.cer is not None
+        ],
+        "",
         "## Détail",
         "",
         "| Document | Format | Attendu aujourd'hui | Observé | Statut | Cible | Audit PDF |",
@@ -275,7 +327,9 @@ def main() -> int:
             detail = "; ".join(row.differences) or row.observed.summary()
             print(f"{row.status:<9} {row.entry.id}: {detail}")
     counts = Counter(row.status for row in rows)
+    compared = sum(row.observed.cer is not None for row in rows)
     print(", ".join(f"{status} {n}" for status, n in sorted(counts.items())))
+    print(f"texts compared with their ground truth: {compared}")
     if not args.no_report and not args.only:
         REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
         REPORT_PATH.write_text(report(rows), encoding="utf-8")

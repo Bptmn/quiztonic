@@ -176,3 +176,25 @@ def test_committed_texts_match_today_expectations() -> None:
     rows = check.check(entries, with_audit=False)
     assert rows
     assert [(r.entry.id, r.differences) for r in rows if r.status != "ok"] == []
+
+
+def test_a_cer_limit_needs_a_ground_truth_in_a_compared_form() -> None:
+    for entry in ENTRIES:
+        if entry.expected.today.max_cer is not None:
+            assert check.truth_text(entry), entry.id
+
+
+def test_truth_pages_are_joined_in_page_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "doc.truth.json").write_text(json.dumps({"10": "dix", "2": "deux", "1": "un"}))
+    monkeypatch.setattr(check, "CORPUS_DIR", tmp_path)
+    entry = _entry("gen-fr-pptx-notes-tables").model_copy(update={"ground_truth": "doc.truth.json"})
+    assert check.truth_text(entry) == "un\n\ndeux\n\ndix"
+
+
+def test_cer_above_its_limit_is_a_difference() -> None:
+    entry = _entry("gen-fr-utf8-bom-md")
+    observed = check.Observed("accepted", language="fr", cer=0.02)
+    assert check.compare(entry, observed) == ["CER 2.0 %, attendu au plus 0.0 %"]
+    assert check.compare(entry, check.Observed("accepted", language="fr", cer=0.0)) == []

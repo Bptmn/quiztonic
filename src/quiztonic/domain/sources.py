@@ -1,4 +1,4 @@
-"""What a client sends to be quizzed: plain text or Markdown, or the bytes of a PDF."""
+"""What a client sends to be quizzed: plain text or Markdown, or an uploaded file."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -11,9 +11,12 @@ class TextSource:
 
 
 @dataclass(frozen=True)
-class PdfSource:
+class FileSource:
+    """An uploaded file. Its format comes from its content, never from its declared type; the
+    name only tells Markdown from plain text (DESIGN section 4.7)."""
+
     data: bytes
     filename: str | None = None
 
 
-Source = TextSource | PdfSource
+Source = TextSource | FileSource

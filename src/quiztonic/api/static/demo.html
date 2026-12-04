@@ -196,7 +196,7 @@ details pre {
     <div class="field" id="file-field">
       <label for="file">Fichier PDF (les pages scannées passent par l'OCR), Markdown ou texte</label>
       <input id="file" name="file" type="file" accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt">
-      <p class="muted">Un fichier <code>.md</code> ou <code>.txt</code> est lu par le navigateur et envoyé en JSON à <code>/v1/quizzes</code>.</p>
+      <p class="muted">Le fichier est envoyé tel quel à <code>/v1/quizzes/from-file</code>, qui reconnaît son format à son contenu. Texte en UTF-8, ou en UTF-16 avec marque d'ordre des octets.</p>
     </div>
 
     <div class="field" id="text-field" hidden>
@@ -313,14 +313,6 @@ details pre {
     return options;
   }
 
-  // Text files go to the JSON endpoint; everything else is uploaded and checked by the server.
-  function textFileType(file) {
-    const name = file.name.toLowerCase();
-    if (name.endsWith(".md") || name.endsWith(".markdown")) return "markdown";
-    if (name.endsWith(".txt")) return "text";
-    return null;
-  }
-
   function postText(headers, type, text, options) {
     headers["Content-Type"] = "application/json";
     const body = JSON.stringify({ source: { type, text }, options });
@@ -332,12 +324,7 @@ details pre {
     if (mode() === "file") {
       const file = $("file").files[0];
       if (!file) throw new Error("Choisis un fichier PDF, Markdown ou texte.");
-      const type = textFileType(file);
-      if (type) {
-        const text = (await file.text()).trim();
-        if (!text) throw new Error("Le fichier est vide.");
-        return postText(headers, type, text, options);
-      }
+      // Every file is uploaded: the server reads its format from its content (F-40).
       const form = new FormData();
       form.append("file", file);
       form.append("options", JSON.stringify(options));

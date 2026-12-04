@@ -252,6 +252,8 @@ Les 5 PDF dégradés synthétiques (copieur, penché, basse résolution, couché
 
 `make reading-check` : **147 entrées conformes au manifeste, aucun écart**, 10 non vérifiables aujourd'hui (6 URL, 3 instantanés HTML, la liste SSRF : aucune route ne les lit encore). Le détail par document est dans [results/ingestion_check.md](results/ingestion_check.md).
 
+Depuis F-40 (DESIGN 0.31, 2026-12-04), les uploads passent par la détection du format : les trois fichiers texte en UTF-16 ou avec BOM sont acceptés et lus avec exactement le texte de leur source (CER 0 %, plafond `max_cer: 0.0`), le fichier vide reçoit une 422 `document_too_short`, et les autres refus gardent leur 415, avec un message qui nomme le format. Le contrôle donne aussi le CER du texte lu contre la vérité terrain de chaque document accepté qui en a une.
+
 Constats utiles pour la suite :
 
 1. **De vrais scans dépassent le plafond de 30 pages à OCRiser.** L'audit enverrait 37 pages de Pelis (77 p.) et 26 de Nicolet (55 p.) à l'OCR. Les deux portent une couche OCR d'Internet Archive : la garder page par page quand elle est bonne décide si Pelis passe ou reçoit un 413.

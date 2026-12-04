@@ -137,6 +137,42 @@ async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
     assert "POST /v1/quizzes" in r.json()["detail"]  # where plain text and Markdown go
 
 
+@pytest.mark.parametrize(
+    ("name", "data"),
+    [
+        ("cours.md", MD.encode()),
+        ("cours.txt", b"\xff\xfe" + MD.encode("utf-16-le")),
+    ],
+    ids=["markdown-utf8", "text-utf16-bom"],
+)
+async def test_quiz_from_text_file_upload(
+    api_client: httpx.AsyncClient, name: str, data: bytes
+) -> None:
+    # The declared Content-Type is ignored: the format comes from the content and the name.
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": (name, data, "application/octet-stream")},
+        data={"options": json.dumps({"count": 2, "seed": 5})},
+        headers=AUTH,
+    )
+    assert r.status_code == 200, r.text
+    citations = [c for q in r.json()["quiz"]["questions"] for c in q["citations"]]
+    assert citations and all(c["page"] is None for c in citations)
+
+
+async def test_known_but_unread_format_is_415_listing_accepted_formats(
+    api_client: httpx.AsyncClient,
+) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("notes.txt", b"{\\rtf1\\ansi Bonjour}", "text/plain")},
+        headers=AUTH,
+    )
+    assert r.status_code == 415 and r.json()["code"] == "unsupported_media_type"
+    detail = r.json()["detail"]
+    assert "RTF" in detail and "Markdown (.md)" in detail and "plain text (.txt)" in detail
+
+
 async def test_unparsable_options_json_is_400(api_client: httpx.AsyncClient) -> None:
     leaked = "SECRET-OPTIONS-TEXT"
     r = await api_client.post(
