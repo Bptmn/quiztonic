@@ -156,7 +156,7 @@ class GenerationContext:
     rng: random.Random  # seeded: drives the initial slot plan only
     # First credit-limit error of the run: no attempt starts after it (it cannot be retried).
     credit_limit_error: CreditLimitReached | None = None
-    # Batch generation (DESIGN C-36): slot id -> the task writing the first candidates of its
+    # Batch generation (DESIGN C-37): slot id -> the task writing the first candidates of its
     # group. Filled by ``plan`` for the initial wave only; empty when ``batch_size`` is 1.
     first_candidates: dict[str, asyncio.Task[dict[str, CandidateQuestion]]] = field(
         default_factory=dict, repr=False, compare=False

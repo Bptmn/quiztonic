@@ -162,7 +162,7 @@ def _citations(state: SlotState) -> list[Citation]:
 
 
 async def _batched_candidate(state: SlotState, ctx: GenerationContext) -> CandidateQuestion | None:
-    """The slot's first candidate from its group's batch call, or None (C-36).
+    """The slot's first candidate from its group's batch call, or None (C-37).
 
     Any failure of the batch call leaves the slot to a call of its own: the batch is an
     optimisation, never a new way to fail. ``shield`` keeps one slot's node timeout from

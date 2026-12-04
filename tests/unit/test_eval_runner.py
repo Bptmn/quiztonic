@@ -294,6 +294,7 @@ def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
     legacy_hash = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()[:8]
     unset = settings.model_copy(deep=True)
     unset.reasoning.blind = None  # the only effort set by default (blind check, ``low``)
+    unset.generation.prompt_cache = False  # cost lever on by default since DESIGN 0.28 (C-37)
     assert config_hash(unset) == legacy_hash
     tuned = unset.model_copy(deep=True)
     tuned.reasoning.verification = "low"
@@ -663,12 +664,12 @@ def test_markdown_shows_correct_answer_position_distribution() -> None:
     assert "Bonne réponse la plus longue : 2 / 3 (66.7 %)" in markdown
 
 
-def test_config_hash_carries_the_cost_levers_only_when_on(settings: Settings) -> None:
+def test_config_hash_follows_the_cost_levers(settings: Settings) -> None:
     from evals.runner import config_hash
 
     base = config_hash(settings)
     cached = settings.model_copy(deep=True)
-    cached.generation.prompt_cache = True
+    cached.generation.prompt_cache = not settings.generation.prompt_cache
     batched = settings.model_copy(deep=True)
     batched.generation.batch_size = 4
     assert len({base, config_hash(cached), config_hash(batched)}) == 3

@@ -45,7 +45,7 @@ def render_text(text: str, *, name: str = "prompt", **variables: str) -> list[Ba
 
 
 def with_cache_breakpoint(messages: list[BaseMessage]) -> list[BaseMessage]:
-    """Mark the system message as a prompt-cache breakpoint (DESIGN C-36).
+    """Mark the system message as a prompt-cache breakpoint (DESIGN C-37).
 
     The system text becomes one content block carrying ``cache_control``, which OpenRouter passes
     to providers that need it (Anthropic) and others ignore. The text itself is unchanged.

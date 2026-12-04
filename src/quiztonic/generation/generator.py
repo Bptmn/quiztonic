@@ -137,7 +137,7 @@ async def generate_candidate(
 
 
 def batch_groups(slots: Sequence[Slot], size: int) -> list[list[Slot]]:
-    """Groups of at most ``size`` slots, neighbouring zones together (DESIGN C-36).
+    """Groups of at most ``size`` slots, neighbouring zones together (DESIGN C-37).
 
     Slots are taken in zone order, so one call reads a contiguous stretch of the document.
     """
@@ -160,7 +160,7 @@ def _format_slot(number: int, ctx: GenerationContext, slot: Slot) -> str:
 async def generate_batch(
     ctx: GenerationContext, slots: Sequence[Slot]
 ) -> dict[str, CandidateQuestion]:
-    """First candidates of ``slots`` in one call: slot id -> candidate (DESIGN C-36).
+    """First candidates of ``slots`` in one call: slot id -> candidate (DESIGN C-37).
 
     A question whose type does not match its slot, and every slot past the end of a short
     answer, is left out: that slot falls back to a call of its own. Raises like
