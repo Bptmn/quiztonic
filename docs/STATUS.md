@@ -5,7 +5,7 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.22 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.30 (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.23 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.31 (comment).
 - **Aucune mesure de référence n'est valide pour le code actuel.** L'OCR (DESIGN 0.27) a changé le texte lu de trois documents du banc qualité. La prochaine mesure `dev` doit être marquée comme référence.
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
 - **Le travail en cours n'est pas écrit ici**, il serait périmé en une heure. Il est dans les pull requests ouvertes (`gh pr list`), les branches `claude/*` et le tableau de suivi de la session de coordination.
@@ -14,8 +14,8 @@
 
 | Document | Version | Dernier changement |
 |---|---|---|
-| [PRD.md](../PRD.md) | 0.22 | Questions tranchées séparées des questions ouvertes |
-| [DESIGN.md](../DESIGN.md) | 0.30 | Revue complète du projet (0.30), après les leviers de coût (0.29) |
+| [PRD.md](../PRD.md) | 0.23 | Fichiers Markdown et texte en upload (F-40) |
+| [DESIGN.md](../DESIGN.md) | 0.31 | Fichiers Markdown et texte en upload, format lu dans le contenu (0.31) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.0.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` |
 
 L'historique détaillé est en fin de chaque document.
@@ -29,7 +29,8 @@ L'historique détaillé est en fin de chaque document.
   - OCR des pages PDF sans texte exploitable (F-35, DESIGN 0.27) ;
   - banc qualité figé et banc lecture (F-38, DESIGN 0.28) ;
   - rapport de coût qui signale un coût incomplet ou estimé (F-26, revue du 2026-12-04) ;
-  - cache des consignes de génération, actif par défaut, et génération groupée des premières questions en option (DESIGN 0.29, C-38).
+  - cache des consignes de génération, actif par défaut, et génération groupée des premières questions en option (DESIGN 0.29, C-38) ;
+  - fichiers Markdown et texte envoyés en upload, format reconnu à son contenu ; un format reconnu mais pas lu reçoit un refus qui le nomme et liste les formats acceptés (F-40, DESIGN 0.31).
 - **Pas encore** :
   - images de texte (F-36), Word et PowerPoint (F-39) ;
   - flashcards (F-29) ;

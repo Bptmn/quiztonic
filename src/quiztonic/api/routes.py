@@ -13,7 +13,7 @@ from quiztonic.api.schemas import Problem, QuizFromTextRequest
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
-from quiztonic.domain.sources import PdfSource, TextSource
+from quiztonic.domain.sources import FileSource, TextSource
 
 router = APIRouter()
 
@@ -40,7 +40,8 @@ _FILE_PROBLEMS = _problems(
     {
         400: "The options field is not valid JSON, or the multipart form is malformed.",
         413: "File size, page count, pages to read by OCR or document length above the limits.",
-        415: "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes).",
+        415: "The file format is not accepted; the message names it and lists the accepted "
+        "formats (PDF, Markdown, plain text).",
         **_COMMON_PROBLEMS,
     }
 )
@@ -88,20 +89,26 @@ async def create_quiz_from_file(
     service: ServiceDep,
     settings: SettingsDep,
     api_key_id: ApiKeyId,
-    file: Annotated[UploadFile, File(description="The PDF document.")],
+    file: Annotated[
+        UploadFile,
+        File(
+            description="The document: a PDF, or a Markdown (.md) or plain-text (.txt) file in "
+            "UTF-8 or in UTF-16 with a byte order mark. The format is read from the content."
+        ),
+    ],
     options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",
 ) -> QuizResult:
-    """Generate a quiz from a PDF upload."""
+    """Generate a quiz from an uploaded file: PDF, Markdown or plain text."""
     parsed = _parse_options(options)
     data = await _read_limited(file, settings.limits.max_file_mb)
     return await _generate(
-        service, PdfSource(data=data, filename=file.filename), parsed, request, api_key_id
+        service, FileSource(data=data, filename=file.filename), parsed, request, api_key_id
     )
 
 
 async def _generate(
     service: ServiceDep,
-    source: TextSource | PdfSource,
+    source: TextSource | FileSource,
     options: QuizOptions,
     request: Request,
     api_key_id: str,

@@ -5,9 +5,10 @@ import hashlib
 from quiztonic.config import Limits
 from quiztonic.domain.document import Document, DocumentStats, OcrTranscripts, Page, TextOrigin
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer
-from quiztonic.domain.sources import PdfSource as PdfSource
+from quiztonic.domain.sources import FileSource as FileSource
 from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
+from quiztonic.ingestion.detect import detect_file
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
@@ -177,21 +178,32 @@ def build_pdf_document(
     )
 
 
-def pdf_fingerprint(source: PdfSource) -> str:
+def file_fingerprint(source: FileSource) -> str:
     return hashlib.sha256(source.data).hexdigest()
 
 
-def _ingest_pdf(source: PdfSource, limits: Limits) -> Document:
+def _ingest_pdf(source: FileSource, limits: Limits) -> Document:
     """The PDF's text layer alone, without OCR (pages without usable text are skipped)."""
     pages = extract_pdf_pages(source.data, limits)
-    return build_pdf_document(pages, pdf_fingerprint(source), limits)
+    return build_pdf_document(pages, file_fingerprint(source), limits)
 
 
 def ingest(source: Source, limits: Limits) -> Document:
-    """Ingest without OCR: offline, free and deterministic (the service adds OCR, F-35)."""
-    if isinstance(source, PdfSource):
-        return _ingest_pdf(source, limits)
+    """Ingest without OCR: offline, free and deterministic (the service adds OCR, F-35).
 
+    An upload's format comes from its content (``detect_file``): a Markdown or plain-text file
+    is read exactly as the same text sent as JSON (F-40).
+    """
+    if isinstance(source, FileSource):
+        detected = detect_file(source.data, source.filename)
+        text_source = detected.text_source()
+        if text_source is None:
+            return _ingest_pdf(source, limits)
+        source = text_source
+    return _ingest_text(source, limits)
+
+
+def _ingest_text(source: TextSource, limits: Limits) -> Document:
     markdown = source.format == "markdown"
     if markdown:
         text = normalize_text(source.text, keep_line_breaks=True)

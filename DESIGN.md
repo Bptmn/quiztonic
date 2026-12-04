@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Version** | 0.30 (historique des versions en fin de document ; état du projet : [docs/STATUS.md](docs/STATUS.md)) |
+| **Version** | 0.31 (historique des versions en fin de document ; état du projet : [docs/STATUS.md](docs/STATUS.md)) |
 | **Date** | 2026-12-04 |
-| **Référence** | [PRD.md](PRD.md) v0.22 |
+| **Référence** | [PRD.md](PRD.md) v0.23 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
 | **Statut** | Document vivant, révisé avec le PRD |
 
@@ -71,7 +71,7 @@ quiztonic/
 │   ├── png.py                    # PNG en niveaux de gris (numpy et zlib) pour l'OCR
 │   ├── domain/                   # modèles Pydantic purs, sans dépendance externe
 │   │   ├── base.py               # FrozenModel, base des valeurs immuables
-│   │   ├── sources.py            # TextSource, PdfSource : ce que le client envoie
+│   │   ├── sources.py            # TextSource, FileSource : ce que le client envoie
 │   │   ├── api_keys.py           # clés client : génération, empreinte, vérification
 │   │   ├── document.py           # Document, Page, Section, Passage
 │   │   ├── options.py            # QuizOptions, distributions, focus
@@ -79,7 +79,8 @@ quiztonic/
 │   │   ├── report.py             # GenerationReport, CostBreakdown
 │   │   └── errors.py             # exceptions métier avec code machine stable
 │   ├── ingestion/
-│   │   ├── sources.py            # ingest() : source → Document (P1 : ImageSource, UrlSource)
+│   │   ├── sources.py            # ingest() : source → Document (P1 : UrlSource)
+│   │   ├── detect.py             # format d'un upload lu dans son contenu (§4.7)
 │   │   ├── pdf.py                # extraction pypdfium2, page par page ; pages à lire par OCR
 │   │   ├── render.py             # image d'une page PDF pour l'OCR (§4.2)
 │   │   ├── layout.py, lines.py   # structure des lignes d'une page PDF et du texte brut (§4.3)
@@ -163,7 +164,7 @@ sequenceDiagram
     participant X as Index
     participant G as Graphe
     participant O as OpenRouter
-    C->>A: POST /v1/quizzes/from-file (PDF + options)
+    C->>A: POST /v1/quizzes/from-file (fichier + options)
     A->>A: auth, validation, request_id, trace_id
     A->>S: generate(source, options, deadline)
     S->>I: extraction (thread) : texte des pages, images des pages à lire
@@ -193,7 +194,7 @@ L'échéance part de la réception de la requête : l'ingestion (OCR compris) et
 
 ### 4.1 Sources
 
-Une source est un type somme : `TextSource | PdfSource` au MVP. En P1, `PdfSource` devient un `FileSource` (octets et nom de fichier) dont le format est détecté par signature (§4.7) puis confié à l'adaptateur du format, et `UrlSource` s'ajoute. `source_type` gagne `docx`, `pptx`, `image` et `url`. L'ingestion produit un `Document` immuable :
+Une source est un type somme : `TextSource | FileSource`. Le `FileSource` (octets et nom de fichier, v0.31, F-40) remplace le `PdfSource` du MVP : son format est lu dans son contenu (§4.7, `ingestion/detect.py`) puis confié à l'adaptateur du format ; un fichier Markdown ou texte devient le même `TextSource` que le texte envoyé en JSON. En P1, `UrlSource` s'ajoute. `source_type` gagne `docx`, `pptx`, `image` et `url`. L'ingestion produit un `Document` immuable :
 
 - `text` : le texte normalisé complet, unique référence pour toutes les positions (offsets) ;
 - `pages` : liste de `(numéro, start, end, origin)` où `origin ∈ {text_layer, ocr}`. En P1, une « page » est l'unité de localisation du format : page d'un PDF, slide d'une présentation, image ; `text_layer` désigne aussi la structure native d'un DOCX ou d'un PPTX ;
@@ -223,7 +224,7 @@ Bibliothèque : **pypdfium2** (BSD-3 / Apache-2.0, bindings de PDFium) *(C-1)*. 
   - *hors produit* : `ingest()` reste sans OCR, gratuit et déterministe (bancs qualité et lecture, `make reading-check`).
 - Formulaires (P1, reste à faire) : aplatis avant l'extraction (`init_forms()` puis `page.flatten()`), sans quoi les valeurs des champs AcroForm manquent.
 - PDF chiffré ou illisible → `pdf_unreadable` (422).
-- Type réel contrôlé par la signature du fichier (`%PDF-`), pas par l'extension ni par le `Content-Type` déclaré → sinon 415, dont le message renvoie le texte et le Markdown vers `POST /v1/quizzes`.
+- Type réel contrôlé par la signature du fichier (`%PDF-`), pas par l'extension ni par le `Content-Type` déclaré ; un autre contenu suit les règles du §4.7 (texte, ou 415 qui nomme le format reconnu et liste les formats acceptés).
 - Plafonds vérifiés **avant** l'extraction complète : taille de l'upload (en-tête `Content-Length`, puis lecture bornée en flux), nombre de pages (lu à l'ouverture du document).
 
 ### 4.3 Normalisation
@@ -291,7 +292,7 @@ La suppression des en-têtes et pieds de page répétés est une amélioration P
 
 ### 4.7 Formats d'upload (P1 : F-36, F-39, F-40)
 
-Le format vient du contenu, jamais du `Content-Type` déclaré ; l'extension ne sert qu'à distinguer Markdown et texte brut. Un détecteur maison d'une vingtaine de règles suffit pour une liste blanche *(C-22)* :
+Le format vient du contenu, jamais du `Content-Type` déclaré ; l'extension ne sert qu'à distinguer Markdown et texte brut, et à laisser entrer un fichier texte. Un détecteur maison d'une vingtaine de règles suffit pour une liste blanche *(C-22)*. Livré pour le PDF et le texte en v0.31 (F-40, `ingestion/detect.py`, `detect_file`) ; les lignes DOCX, PPTX et images viendront avec leurs adaptateurs, et d'ici là ces fichiers reçoivent une 415 qui les nomme :
 
 | Signature | Format |
 |---|---|
@@ -300,9 +301,10 @@ Le format vient du contenu, jamais du `Content-Type` déclaré ; l'extension ne 
 | `\x89PNG`, `\xFF\xD8\xFF`, `RIFF....WEBP` | image PNG, JPEG ou WebP (une image vaut une page) |
 | `ftypheic` | HEIC : 415 qui demande un JPEG |
 | `{\rtf`, `<?xml` ou `<svg`, `<!DOCTYPE html` ou `<html`, `WEBVTT`, bloc SRT (numéro puis `00:00:00,000 -->`), après BOM et espaces éventuels | format reconnu mais non accepté : 415 qui liste les formats ; le HTML va à l'adaptateur de F-6 et les sous-titres à celui de F-41 quand ils existent |
-| UTF-8 (ou UTF-16 avec BOM) sans octet nul, extension `.txt` ou `.md` | Markdown si l'extension est `.md` ou s'il y a des titres ATX, texte brut sinon |
+| UTF-8 (ou UTF-16 avec BOM) sans octet nul, extension `.txt`, `.md` ou `.markdown` | Markdown si l'extension est `.md` ou `.markdown`, ou s'il y a des titres ATX hors des blocs de code, texte brut sinon |
 | tout le reste | 415, dont le message liste les formats acceptés |
 
+- **Texte (F-40, v0.31)** : un fichier Markdown ou texte suit exactement le chemin du texte envoyé en JSON (F-1) : même normalisation, mêmes sections tirées des titres ATX, même empreinte (SHA-256 du texte décodé), sans localisation de page. Le BOM UTF-8 est retiré ; UTF-16 avec BOM, petit ou grand boutiste, est décodé. Les refus ont chacun leur message, suivi de la liste des formats acceptés : octet nul (fichier binaire, ou texte dans un autre encodage), texte qui n'est ni UTF-8 ni UTF-16 avec BOM (conseil : enregistrer en UTF-8, cas typique de Windows-1252), texte dont le nom ne finit pas par `.md`, `.markdown` ou `.txt`, format non reconnu. Un fichier `.txt` vide est un texte valide mais vide : 422 `document_too_short`, pas 415. Le contrôle des signatures connues porte sur le début du fichier (4 Kio) après le BOM et les blancs. Les formats binaires reconnus mais non lus (archive ZIP, ancien format Office `.doc`, `.ppt` et `.xls`, images PNG, JPEG, WebP, GIF, TIFF, BMP, photos HEIC ou AVIF) ont aussi une 415 qui les nomme ; un BMP ne se reconnaît qu'à ses 4 octets réservés nuls, pour qu'un texte commençant par « BM » reste du texte. Le détecteur tourne dans un thread, puisqu'il décode le texte (jusqu'à 20 Mo).
 - **DOCX** : python-docx *(C-23)*. Titres reconnus par le nom interne du style (`heading 1`…) ou le niveau de plan (`outlineLvl`), car l'identifiant de style est traduit par Word (`Titre1`). Tableaux rendus en Markdown (un DOCX réel de l'étude y portait 18 % de son texte), zones de texte incluses. Une seule « page » : les sections portent la localisation.
 - **PPTX** : python-pptx *(C-23)*. Une slide vaut une page : titre, zones de texte, tableaux, puis notes du présentateur. Le plafond de 100 pages s'applique aux slides, et une slide sans texte exploitable compte dans le plafond de pages à OCRiser (§4.6).
 - **HTML collé** (P1, F-6) : un texte envoyé en JSON qui commence par `<!DOCTYPE` ou `<html`, ou dont la densité de balises dépasse un seuil *(choix par défaut, à mesurer sur le corpus)*, passe par l'extracteur HTML de F-6 et le rapport porte l'avertissement `html_converted`. Avant F-6, il est accepté tel quel, balises comprises.
@@ -612,7 +614,7 @@ Un aller-retour génération plus vérification prend 10 à 20 s sur un modèle 
 | Méthode et chemin | Corps | Rôle |
 |---|---|---|
 | `POST /v1/quizzes` | `application/json` : `{source, options}` | Génération depuis du texte ou du Markdown (P1 : URL) |
-| `POST /v1/quizzes/from-file` | `multipart/form-data` : `file`, `options` (JSON) | Génération depuis un PDF (P1 : image) |
+| `POST /v1/quizzes/from-file` | `multipart/form-data` : `file`, `options` (JSON) | Génération depuis un fichier : PDF, Markdown ou texte (§4.7 ; P1 : DOCX, PPTX, image) |
 | `GET /v1/health` | — | Vivacité |
 | `GET /v1/ready` | — | Configuration validée, catalogue OpenRouter chargé |
 | `GET /docs`, `GET /openapi.json` | — | Documentation |
@@ -704,7 +706,7 @@ Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`)
 | 404 | `not_found` (aucun endpoint à ce chemin) |
 | 405 | `method_not_allowed` (avec l'en-tête `Allow`) |
 | 413 | `payload_too_large`, `too_many_pages` (pages du PDF, ou pages à lire par OCR au-delà de leur plafond), `document_too_long` |
-| 415 | `unsupported_media_type` (le fichier n'est pas un PDF ; le message renvoie le texte et le Markdown vers `POST /v1/quizzes`) |
+| 415 | `unsupported_media_type` (format non accepté : le message nomme le format reconnu, ou dit pourquoi le texte est refusé, puis liste les formats acceptés et renvoie aussi le texte et le Markdown vers `POST /v1/quizzes`, §4.7) |
 | 422 | `validation_error`, `document_too_short`, `pdf_no_text_layer` (aucune page lisible, ou trop peu de texte parce que des pages ont leur contenu hors de la couche texte et que l'OCR est désactivé, n'a rien lu ou a échoué, ou plus de la moitié des pages qui portent du texte perdues par l'OCR ; le message nomme les pages et leur cause, §4.2), `pdf_unreadable`, `focus_empty`, `no_valid_question`, puis `no_text_detected` (P1, F-36 : image sans texte lisible) |
 | 429 | `rate_limited` (P1, avec `Retry-After`) |
 | 503 | `upstream_unavailable` (OpenRouter injoignable, ou aucune question validée à cause d'erreurs fournisseur), `credit_limit_reached` (HTTP 402, ou 403 dont le message parle d'une limite de clé ou de crédit) |
@@ -812,7 +814,7 @@ La référence de qualité est un jeu de documents figé, et non plus les suites
 
 Le **banc lecture** mesure comment les fichiers sont lus, sans modèle ni réseau ni dépense : il appelle `ingest()` en local et compare le résultat à une attente enregistrée.
 
-- **Corpus multi-format** (`evals/datasets/corpus/`, sa fiche dans son `README.md`) : `make reading-fetch` télécharge les fichiers listés, vérifie leur SHA-256 et génère les fichiers synthétiques ; `make reading-check` fait passer chaque document par l'ingestion actuelle et compare à `expected.today` du manifeste (rapport `results/ingestion_check.md`). Les scripts tournent sous `python -I`, les fichiers sont traités comme des données. Les fichiers générés depuis les textes de l'ex-suite `mini` lisent leurs copies dans bench-v1.
+- **Corpus multi-format** (`evals/datasets/corpus/`, sa fiche dans son `README.md`) : `make reading-fetch` télécharge les fichiers listés, vérifie leur SHA-256 et génère les fichiers synthétiques ; `make reading-check` fait passer chaque document par l'ingestion actuelle et compare à `expected.today` du manifeste (rapport `results/ingestion_check.md`). Un upload y devient le `FileSource` que l'API construirait. Depuis la v0.31, un document accepté qui a une vérité terrain (`*.truth.txt` ou texte source : le texte entier ; `*.truth.json` : une page par page) a aussi le taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à part (la fonction du benchmark OCR), vérifié contre `expected.today.max_cer` quand il est fixé. Les scripts tournent sous `python -I`, les fichiers sont traités comme des données. Les fichiers générés depuis les textes de l'ex-suite `mini` lisent leurs copies dans bench-v1.
 - **Texte des fichiers du banc qualité** : `quiztonic reading check` (`make reading-bench-check`) compare l'empreinte du texte extrait de chaque fichier lisible de bench-v1 à `evals/results/bench-v1/ingestion.json` (§15.1) ; `--update` enregistre les nouvelles empreintes après un changement d'ingestion voulu.
 - **Noms** : jusqu'à la v0.27, `make corpus`, `make corpus-check` et `make bench-check` (alias dépréciés pendant une version).
 
@@ -1004,3 +1006,4 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.28 | 2026-12-04 | Suites d'évaluation retirées, deux bancs de mesure nommés (PRD 0.21, F-38). §15 : `quiztonic eval`, `quiztonic benchmark` et les suites `mini`, `fiction` et `long` retirés, l'évaluateur par document gardé pour le banc qualité, `--suite bench-v1` par défaut pour les rejeux. §15.1 : « banc qualité », commandes `quiztonic quality` et `make quality-*`. Nouveau §15.2 : « banc lecture » (`make reading-fetch`, `make reading-check`, `make reading-bench-check`, `quiztonic reading check`). Anciens noms en alias dépréciés pour une version. §22 : C-37. |
 | 0.29 | 2026-12-04 | Leviers de coût (C-38). §8.1 : type et difficulté du slot dans le message utilisateur, consignes système marquées point de cache (activé par défaut), génération groupée des premières tentatives en option (`generation_batch.md`, `CandidateBatch`). §13 : `QUIZTONIC_GENERATION__PROMPT_CACHE`, `QUIZTONIC_GENERATION__BATCH_SIZE`. §22 : C-38. Mesures : `docs/research/COST_LEVERS.md`. |
 | 0.30 | 2026-12-04 | Revue complète du projet (`docs/review/2026-12-REVIEW.md`), sans changement des réponses de l'API. §2 : règle de couches réécrite et vérifiée par `tests/unit/test_layers.py` (descriptions de source et clés client dans `domain`, `CatalogMonitor` dans `llm`, diagnostic `quiztonic.smoke`, outils PNG dans `png`) ; la CLI du produit n'a que `hash-key`, les commandes de mesure (`cli/measure/`) n'apparaissent que dans un checkout qui contient `evals/`. §5.1, §11.1, §12.3, §12.4 : un appel coupé par un délai compte dans le rapport de coût, marqué incomplet avec l'avertissement `cost_incomplete`, et une tâche au coût estimé est signalée ; le contrat OpenAPI décrit les erreurs en `application/problem+json`. §15 : chaque run garde la lecture de chaque document (empreinte du texte, transcriptions OCR) et les rejeux relisent le même texte ou refusent ; les métriques et le juge de `quality run` portent sur le document lu par le service. §2.1, §13, §17, §18 : arborescence, deux réglages, ligne de CI et quatre dépendances mis à jour ; en-tête réduit à la version. |
+| 0.31 | 2026-12-04 | Fichiers Markdown et texte en upload (PRD 0.23, F-40). §4.1 : `FileSource` remplace `PdfSource`, son format est lu dans son contenu. §4.7 : détecteur `ingestion/detect.py` livré pour le PDF et le texte ; signatures connues refusées en 415 qui nomme le format (RTF, XML et SVG, HTML, WebVTT, SRT, archives, ancien Office, images) avant le repli sur le texte ; texte UTF-8 ou UTF-16 avec BOM, sans octet nul, pour les extensions `.md`, `.markdown` et `.txt` ; un fichier texte suit le chemin du texte JSON ; fichier `.txt` vide : 422 `document_too_short`. §4.2, §12.1, §12.4 : messages de la 415. §15.2 : CER du texte lu contre la vérité terrain dans le banc lecture (`max_cer`). Page `/demo` : les fichiers `.md` et `.txt` partent à l'upload, plus en JSON. |

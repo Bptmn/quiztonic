@@ -80,6 +80,9 @@ class Today(_Model):
     damaged_pages: list[int] | None = None
     language: Literal["fr", "en", "other"] | None = None
     pages: int | None = None
+    # Highest character error rate of the text read against the ground truth (0.0: the same
+    # text, layout and case aside); unset, the rate is only reported.
+    max_cer: float | None = Field(default=None, ge=0)
 
     @model_validator(mode="after")
     def _rejection_has_code(self) -> Self:

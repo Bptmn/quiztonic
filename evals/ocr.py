@@ -57,7 +57,7 @@ from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.normalize import normalize_text
 from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
-from quiztonic.ingestion.sources import PdfSource, normalize_ocr_text
+from quiztonic.ingestion.sources import FileSource, normalize_ocr_text
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import transcribe_pages
 from quiztonic.llm.port import VisionModel
@@ -768,7 +768,7 @@ async def run_quiz_check(
         started = time.monotonic()
         try:
             quiz = await service.generate(
-                PdfSource(data=case.pdf, filename=f"{case.id}.pdf"),
+                FileSource(data=case.pdf, filename=f"{case.id}.pdf"),
                 QuizOptions(count=count, seed=seed),
                 request_id=f"ocr-check-{case.id}",
                 trace_id=uuid.uuid7(),

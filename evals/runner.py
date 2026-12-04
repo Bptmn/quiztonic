@@ -32,7 +32,7 @@ from quiztonic.domain.quiz import Question
 from quiztonic.generation.generator import rubric_version
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
-from quiztonic.ingestion.sources import PdfSource, Source, TextSource
+from quiztonic.ingestion.sources import FileSource, Source, TextSource
 from quiztonic.llm.cache import CacheStats, ResponseCache
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
@@ -98,7 +98,7 @@ def load_manifest(suite: str, datasets_dir: Path = DATASETS_DIR) -> list[Manifes
 def source_for(entry: ManifestEntry, suite_dir: Path) -> Source:
     path = suite_dir / entry.path
     if entry.format == "pdf":
-        return PdfSource(data=path.read_bytes(), filename=path.name)
+        return FileSource(data=path.read_bytes(), filename=path.name)
     text = path.read_text(encoding="utf-8")
     return TextSource(text=text, format="markdown" if entry.format == "markdown" else "plain")
 

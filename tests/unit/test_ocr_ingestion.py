@@ -18,7 +18,7 @@ from quiztonic.ingestion.pdf import (
     extract_pdf_pages,
     select_ocr_pages,
 )
-from quiztonic.ingestion.sources import PdfSource, build_pdf_document, ingest
+from quiztonic.ingestion.sources import FileSource, build_pdf_document, ingest
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
 RESEARCH = Path(__file__).parents[2] / "docs" / "research" / "fixtures"
@@ -243,7 +243,7 @@ def test_no_text_anywhere_after_ocr_says_so():
 
 def test_ingest_without_ocr_is_unchanged():
     # The offline ingestion (benchmark, corpus check) never reads pages by OCR.
-    doc = ingest(PdfSource(data=read("mixed.pdf")), Limits(min_chars=100))
+    doc = ingest(FileSource(data=read("mixed.pdf")), Limits(min_chars=100))
     assert doc.stats.skipped_pages == [2]
     assert doc.stats.ocr_pages == [] and doc.stats.ocr_failed_pages == []
     assert all(p.origin == "text_layer" for p in doc.passages)

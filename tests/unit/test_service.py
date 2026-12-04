@@ -14,7 +14,7 @@ from quiztonic.domain.errors import FocusEmpty, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
 from quiztonic.generation.runtime import SlotResult
-from quiztonic.ingestion.sources import PdfSource, TextSource, ingest
+from quiztonic.ingestion.sources import FileSource, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.observability.tracing import graph_config, trace_metadata
@@ -170,7 +170,7 @@ async def test_explicit_language_on_unsupported_document_has_no_warning(
 
 
 async def test_service_warns_when_pdf_pages_are_skipped(settings: Settings) -> None:
-    source = PdfSource(data=(PDF_DIR / "mixed.pdf").read_bytes(), filename="mixed.pdf")
+    source = FileSource(data=(PDF_DIR / "mixed.pdf").read_bytes(), filename="mixed.pdf")
     result = await generate(build_service(settings), source, QuizOptions(count=1))
     assert "pages_skipped" in result.report.warnings
     assert result.report.skipped_pages == [2]
@@ -180,7 +180,7 @@ async def test_service_warns_when_pdf_pages_are_skipped(settings: Settings) -> N
 
 async def test_service_warns_when_the_text_layer_is_damaged(settings: Settings) -> None:
     data = (PDF_DIR / "no_tounicode.pdf").read_bytes()
-    result = await generate(build_service(settings), PdfSource(data=data), QuizOptions(count=1))
+    result = await generate(build_service(settings), FileSource(data=data), QuizOptions(count=1))
     assert "text_layer_damaged" in result.report.warnings
     assert result.report.damaged_pages == [1, 2]
     assert "pages_skipped" not in result.report.warnings

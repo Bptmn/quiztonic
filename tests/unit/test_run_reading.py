@@ -18,7 +18,7 @@ from evals.runner import _Evaluator, load_manifest
 from quiztonic.config import Limits, Settings
 from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.domain.options import QuizOptions
-from quiztonic.ingestion.sources import PdfSource, ingest
+from quiztonic.ingestion.sources import FileSource, ingest
 from quiztonic.service import QuizService
 from tests.support.fakes import ScriptedVisionModel, transcribe
 from tests.support.service import build_service
@@ -64,7 +64,7 @@ def _service(settings: Settings) -> QuizService:
 async def _read_by_service(settings: Settings) -> tuple[Document, OcrTranscripts | None]:
     read: list[tuple[Document, OcrTranscripts | None]] = []
     await _service(settings).generate(
-        PdfSource(data=(PDF_DIR / "drawn.pdf").read_bytes(), filename="drawn.pdf"),
+        FileSource(data=(PDF_DIR / "drawn.pdf").read_bytes(), filename="drawn.pdf"),
         QuizOptions(count=2, seed=5),
         request_id="req_test",
         trace_id=uuid.uuid7(),
@@ -150,7 +150,7 @@ async def test_a_replay_reads_the_ocr_pages_as_the_run_did(
     replayed = recorded_documents([run], [DOC], "scans", settings, drawn_suite)[DOC]
     assert replayed == document
     # Without the record, the file read today has no OCR pages: other text, other passages.
-    assert ingest(PdfSource(data=(PDF_DIR / "drawn.pdf").read_bytes()), settings.limits).text != (
+    assert ingest(FileSource(data=(PDF_DIR / "drawn.pdf").read_bytes()), settings.limits).text != (
         document.text
     )
 
@@ -176,7 +176,7 @@ async def test_a_replay_refuses_runs_that_read_two_texts(
 ) -> None:
     document, ocr = await _read_by_service(settings)
     with_ocr = _run(_document(reading=DocumentReading.of(document, ocr)))
-    text_layer = ingest(PdfSource(data=(PDF_DIR / "drawn.pdf").read_bytes()), settings.limits)
+    text_layer = ingest(FileSource(data=(PDF_DIR / "drawn.pdf").read_bytes()), settings.limits)
     without = _run(_document(reading=DocumentReading.of(text_layer, None)))
     with pytest.raises(ValueError, match="different texts"):
         recorded_documents([with_ocr, without], [DOC], "scans", settings, drawn_suite)
@@ -186,5 +186,5 @@ def test_an_older_run_without_ocr_is_read_with_todays_ingestion(
     settings: Settings, drawn_suite: Path
 ) -> None:
     replayed = recorded_documents([_run(_document())], [DOC], "scans", settings, drawn_suite)
-    expected = ingest(PdfSource(data=(PDF_DIR / "drawn.pdf").read_bytes()), settings.limits)
+    expected = ingest(FileSource(data=(PDF_DIR / "drawn.pdf").read_bytes()), settings.limits)
     assert replayed[DOC] == expected
