@@ -1,6 +1,7 @@
 """OCR measurement (``evals/ocr.py``): scoring, cases and the product path, offline."""
 
 import random
+import re
 from pathlib import Path
 
 import pypdfium2 as pdfium
@@ -177,17 +178,34 @@ async def test_quiz_check_reports_the_share_of_ocr(settings: Settings):
     assert result.error is None and report.spent_usd == pytest.approx(result.cost_usd)
 
 
+def _plain(output: str) -> str:
+    """CLI output without ANSI styles, rich box borders or whitespace.
+
+    Typer forces a styled terminal on CI (``GITHUB_ACTIONS``) and wraps its error box at the
+    terminal width, which can cut a long path anywhere: compare on what is left.
+    """
+    return re.sub(r"[\s│╭╮╰╯─]", "", re.sub(r"\x1b\[[0-9;]*m", "", output))
+
+
 def test_ocr_check_command_refuses_bad_input_before_any_call(tmp_path: Path):
     from typer.testing import CliRunner
 
     from quiztonic.cli import app
 
     result = CliRunner().invoke(app, ["ocr-check", "--budget-usd", "0"])
-    assert result.exit_code == 2 and "must be greater than 0" in result.output
+    assert result.exit_code == 2 and "mustbegreaterthan0" in _plain(result.output)
     result = CliRunner().invoke(
         app, ["ocr-check", "--budget-usd", "0.1", "--corpus-dir", str(tmp_path)]
     )
-    assert result.exit_code == 2 and "manifest.yaml" in result.output
+    assert result.exit_code == 2 and "manifest.yaml" in _plain(result.output)
+
+
+def test_plain_output_survives_a_box_that_cuts_a_path():
+    boxed = (
+        "\x1b[31m│\x1b[0m '/home/runner/test_ocr0/manif \x1b[31m│\x1b[0m\n"
+        "\x1b[31m│\x1b[0m est.yaml'                            \x1b[31m│\x1b[0m\n"
+    )
+    assert "/home/runner/test_ocr0/manifest.yaml" in _plain(boxed)
 
 
 async def test_a_repeated_measurement_never_overwrites_the_last(settings: Settings, tmp_path: Path):
