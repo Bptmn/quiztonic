@@ -14,6 +14,10 @@ Verdict for each rule of ``gates.regressions`` in the manifest:
 * ``amélioration``: the same, the right way; ``stable`` otherwise.
 
 The hard gates (citations, delivery floor, document errors) apply to the candidate alone.
+
+Runs are comparable only with the same core, the same tier and the same extracted text: two runs
+whose ingestion pins differ read different documents, whatever their configuration. Runs recorded
+before the pin existed cannot be checked, and the report says so.
 """
 
 import math
@@ -28,7 +32,7 @@ Verdict = Literal["régression", "à confirmer", "amélioration", "stable", "non
 
 
 class IncomparableRuns(Exception):
-    """The runs do not measure the same thing (another benchmark core or tier)."""
+    """The runs do not measure the same thing (another benchmark core, tier or extracted text)."""
 
 
 @dataclass(frozen=True)
@@ -62,6 +66,9 @@ class Comparison:
     same_configuration: bool
     metrics: list[MetricComparison]
     gates: list[GateResult]
+    # The text every run read, when all of them pinned it; else how many runs did not.
+    ingestion_sha256: str | None = None
+    unpinned_ingestion: int = 0
 
     @property
     def blocking_failures(self) -> list[str]:
@@ -160,6 +167,27 @@ def hard_gates(manifest: BenchManifest, candidate: list[BenchRun]) -> list[GateR
     ]
 
 
+def check_ingestion(runs: list[BenchRun]) -> tuple[str | None, int]:
+    """The text digest shared by every run (or ``None``) and the count of runs without a pin.
+
+    Raises :class:`IncomparableRuns` when two pinned runs read different text.
+    """
+    pins = [r.pins.ingestion for r in runs if r.pins.ingestion is not None]
+    digests = {pin.sha256 for pin in pins}
+    if len(digests) > 1:
+        documents = sorted({doc for pin in pins for doc in pin.texts})
+        changed = [d for d in documents if len({pin.texts.get(d) for pin in pins}) > 1]
+        more = f" and {len(changed) - 5} more" if len(changed) > 5 else ""
+        raise IncomparableRuns(
+            f"the runs read different text: the ingestion changed between them for "
+            f"{len(changed)} document(s) ({', '.join(changed[:5])}{more}). Compare runs on the "
+            "same side of an ingestion change: a baseline recorded before it needs a new run "
+            "on the current code (make bench-check shows what moved)"
+        )
+    unpinned = len(runs) - len(pins)
+    return (digests.pop() if digests and not unpinned else None), unpinned
+
+
 def compare(
     manifest: BenchManifest, baseline: list[BenchRun], candidate: list[BenchRun]
 ) -> Comparison:
@@ -173,6 +201,7 @@ def compare(
     tiers = {r.pins.tier for r in runs}
     if len(tiers) != 1:
         raise IncomparableRuns(f"the runs cover different tiers: {sorted(tiers)}")
+    ingestion_sha256, unpinned = check_ingestion(runs)
     configs = {r.pins.config_hash for r in baseline}, {r.pins.config_hash for r in candidate}
     metrics = [
         compare_metric(name, rule, baseline, candidate)
@@ -184,6 +213,8 @@ def compare(
         same_configuration=configs[0] == configs[1],
         metrics=metrics,
         gates=hard_gates(manifest, candidate),
+        ingestion_sha256=ingestion_sha256,
+        unpinned_ingestion=unpinned,
     )
 
 
@@ -216,6 +247,18 @@ def to_markdown(
         f"- Référence : {', '.join(f'`{n}`' for n in baseline_names)}",
         f"- Candidat : {', '.join(f'`{n}`' for n in candidate_names)}",
     ]
+    if comparison.unpinned_ingestion:
+        total = len(comparison.baseline_runs) + len(comparison.candidate_runs)
+        lines.append(
+            f"- **Texte lu non vérifié** : {comparison.unpinned_ingestion} run(s) sur {total} "
+            "n'épinglent pas le texte extrait par l'ingestion (runs antérieurs à cet "
+            "épinglage). Vérifier qu'aucun changement d'ingestion ne les sépare (historique "
+            "git d'`ingestion.json`, à côté du dossier `runs/`)."
+        )
+    elif comparison.ingestion_sha256 is not None:
+        lines.append(
+            f"- Texte lu : identique des deux côtés (`{comparison.ingestion_sha256[:16]}`)."
+        )
     if comparison.same_configuration:
         lines.append(
             "- Même configuration des deux côtés : les écarts mesurent le bruit d'un run à "

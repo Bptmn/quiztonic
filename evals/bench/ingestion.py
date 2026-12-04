@@ -6,14 +6,26 @@ pages read and skipped, and the SHA-256 of the extracted text. The recorded fing
 with the results (``evals/results/<bench>/ingestion.json``), not in the frozen folder: it
 belongs to the code. A difference means the ingestion changed, so two runs on either side
 are not measuring the same text; ``--update`` records the new state once it is understood.
+
+Each run also pins the text it read (:class:`IngestionPin`): ``compare`` refuses two runs whose
+texts differ, so runs on either side of an ingestion change cannot be compared by mistake.
 """
 
 import hashlib
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from evals.bench.manifest import RESULTS_DIR, RUNNABLE_FORMATS, BenchFile, Benchmark
+from pydantic import BaseModel
+
+from evals.bench.manifest import (
+    RESULTS_DIR,
+    RUNNABLE_FORMATS,
+    BenchDocument,
+    BenchFile,
+    Benchmark,
+)
 from quiztonic.config import Settings
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
@@ -43,6 +55,36 @@ def fingerprint(bench: Benchmark, file: BenchFile, settings: Settings) -> dict[s
         "damaged_pages": list(stats.damaged_pages),
         "text_sha256": hashlib.sha256(document.text.encode("utf-8")).hexdigest(),
     }
+
+
+class IngestionPin(BaseModel):
+    """The text a run read: per document, the SHA-256 of what the ingestion extracted.
+
+    Only the text counts, not the passages or sections cut from it: segmentation settings are
+    configuration a comparison may study, while the extracted text is the benchmark's input.
+    ``texts`` maps each document id to the ``text_sha256`` of its main file (the one a run
+    reads, also in ``ingestion.json``), or to ``error:<code>`` when the ingestion refuses it.
+    """
+
+    sha256: str
+    texts: dict[str, str]
+
+
+def texts_digest(texts: dict[str, str]) -> str:
+    """One SHA-256 over the per-document text fingerprints, whatever their order."""
+    payload = "".join(f"{doc_id}\t{value}\n" for doc_id, value in sorted(texts.items()))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def run_pin(
+    bench: Benchmark, documents: Iterable[BenchDocument], settings: Settings
+) -> IngestionPin:
+    """What today's ingestion extracts from the main file of each document a run reads."""
+    texts = {}
+    for document in documents:
+        result = fingerprint(bench, document.main, settings)
+        texts[document.id] = result.get("text_sha256") or f"error:{result['error']}"
+    return IngestionPin(sha256=texts_digest(texts), texts=texts)
 
 
 def current(bench: Benchmark, settings: Settings) -> dict[str, dict[str, Any]]:

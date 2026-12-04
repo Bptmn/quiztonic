@@ -4,8 +4,9 @@ A run evaluates the documents of a tier (``smoke``, ``dev``, ``test`` or ``full`
 real models, exactly like ``quiztonic eval``, and writes
 ``evals/results/<bench>/runs/<date>_<tier>_<config>[_nojudge][_rK].{json,md}``. The JSON holds
 the suite report and the pins that make the run comparable: benchmark version, manifest SHA-256,
-core digest, git commit, models, reasoning, prompt versions, seed. One line per run goes to
-``history.jsonl``; ``HISTORY.md`` is rebuilt from it.
+core digest, the text the ingestion extracted from each document, git commit, models,
+reasoning, prompt versions, seed. One line per run goes to ``history.jsonl``; ``HISTORY.md`` is
+rebuilt from it.
 
 Guards: the estimated cost must fit ``budget_usd`` before anything is spent, and the run stops
 launching documents once the actual spend reaches it. The test split runs only with a reason
@@ -25,6 +26,7 @@ import structlog
 from pydantic import BaseModel
 
 from evals.bench import stats
+from evals.bench.ingestion import IngestionPin, run_pin
 from evals.bench.integrity import core_digest, sums_digest
 from evals.bench.manifest import REPO_ROOT, RESULTS_DIR, BenchDocument, Benchmark
 from evals.report import DocumentReport, SuiteReport, build_report, to_markdown
@@ -68,6 +70,8 @@ class Pins(BaseModel):
     judge: bool
     started_at: str
     reason: str | None = None
+    # Absent from the runs recorded before DESIGN 0.25 (C-34): compare warns instead of checking.
+    ingestion: IngestionPin | None = None
 
 
 class BenchRun(BaseModel):
@@ -259,6 +263,17 @@ def _cache_line(run: BenchRun) -> str:
     )
 
 
+def _ingestion_line(pin: IngestionPin | None) -> str:
+    if pin is None:
+        return "- Ingestion : texte lu non épinglé (run antérieur à cet épinglage)"
+    errors = sorted(doc for doc, value in pin.texts.items() if value.startswith("error:"))
+    refused = f" ; refusés par l'ingestion : {', '.join(errors)}" if errors else ""
+    return (
+        f"- Ingestion : texte lu `{pin.sha256[:16]}` ({len(pin.texts)} documents{refused}) ; "
+        "`compare` refuse deux runs dont le texte lu diffère"
+    )
+
+
 def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
     """French Markdown: the pins, results by stratum with intervals, then the suite report."""
     pins, report = run.pins, run.report
@@ -282,6 +297,7 @@ def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
         f"{run.budget_usd:.2f} $" + (" (**arrêt sur budget**)" if run.stopped_for_budget else ""),
         _cache_line(run),
     ]
+    lines.append(_ingestion_line(pins.ingestion))
     if pins.reason:
         lines.append(f"- Raison (lecture du test) : {pins.reason}")
     totals = report.totals
@@ -318,6 +334,7 @@ def history_row(run: BenchRun, stem: str, reference: bool = False) -> dict[str, 
         "version": run.pins.version,
         "manifest": run.pins.manifest_sha256[:12],
         "core": run.pins.core_sha256[:12],
+        "ingestion": run.pins.ingestion.sha256[:12] if run.pins.ingestion is not None else None,
         "tier": run.pins.tier,
         "commit": run.pins.commit[:12],
         "dirty": run.pins.dirty,
@@ -465,6 +482,7 @@ async def run_tier(
         )
     documents = bench.manifest.documents_for(tier)
     entries = [entry_for(bench, d) for d in documents]
+    read = run_pin(bench, documents, settings)  # offline; a missing file fails before any spend
     commit, dirty = git_state()
     sealed = (bench.folder / "SHA256SUMS").exists()
     written: list[Path] = []
@@ -502,6 +520,7 @@ async def run_tier(
                 judge=use_judge,
                 started_at=datetime.now(UTC).isoformat(timespec="seconds"),
                 reason=reason,
+                ingestion=read,
             )
             reports: list[DocumentReport] = []
             stopped = False
