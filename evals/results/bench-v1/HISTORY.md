@@ -1,25 +1,29 @@
 # Historique du benchmark bench-v1
 
-Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` par `quiztonic bench run` (ne pas éditer à la main). « Réf. » marque les runs de référence. Comparer deux runs : `quiztonic bench compare`.
+Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` par `quiztonic quality run` (ne pas éditer à la main). « Réf. » marque les runs de référence. Comparer deux runs : `quiztonic quality compare`.
 
-| Date | Run | Version | Niveau | Config | Commit | Livraison | Rejet 1er essai | Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-03 | `2026-12-03_full_4627ea8a_nojudge` | 1.0.0 | full | `4627ea8a` | `d615b82d` | 98.6% | 30.2% | 91.7% | - | 0.0029 | 114 | - | oui |
-| 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r1` | 1.0.0 | dev | `4627ea8a` | `1127b8ba` | 98.9% | 33.8% | 88.6% | - | 0.0028 | 111 | - |  |
-| 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r2` | 1.0.0 | dev | `4627ea8a` | `1127b8ba` | 95.6% | 34.7% | 88.5% | - | 0.0029 | 115 | - |  |
-| 2026-12-04 | `2026-12-04_dev_6d19ee12_nojudge` | 1.2.0 | dev | `6d19ee12` | `679515f4`* | 100.0% | 20.8% | 92.7% | - | 0.0023 | 90 | - |  |
-| 2026-12-04 | `2026-12-04_dev_73ad1c02_nojudge` | 1.2.0 | dev | `73ad1c02` | `679515f4` | 97.3% | 36.3% | 90.9% | - | 0.0029 | 109 | - |  |
-| 2026-12-04 | `2026-12-04_dev_243cce92_nojudge` | 1.2.0 | dev | `243cce92` | `fa73a891` | 100.0% | 22.0% | 92.4% | - | 0.0024 | 104 | - |  |
-| 2026-12-04 | `2026-12-04_dev_243cce92_nojudge-2` | 1.2.0 | dev | `243cce92` | `fa73a891`* | 100.0% | 24.9% | 88.1% | - | 0.0026 | 103 | - |  |
-| 2026-12-04 | `2026-12-04_dev_243cce92_nojudge-3` | 1.2.0 | dev | `243cce92` | `a57119e1` | 98.9% | 22.2% | 88.2% | - | 0.0025 | 116 | - |  |
-| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge` | 1.2.0 | dev | `f6d0da0a` | `97151110` | 100.0% | 29.1% | 92.9% | - | 0.0021 | 87 | 0% |  |
-| 2026-12-04 | `2026-12-04_smoke_bfed9ed6_nojudge` | 1.2.0 | smoke | `bfed9ed6` | `9dccb956`* | 96.4% | 11.7% | 96.7% | - | 0.0017 | 118 | 4% |  |
-| 2026-12-04 | `2026-12-04_smoke_5a5c6f66_nojudge` | 1.2.0 | smoke | `5a5c6f66` | `9dccb956`* | 100.0% | 7.5% | 96.7% | - | 0.0013 | 36 | 16% |  |
-| 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge` | 1.2.0 | dev | `5a5c6f66` | `9dccb956`* | 98.9% | 18.8% | 90.3% | - | 0.0019 | 98 | 13% |  |
-| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-2` | 1.2.0 | dev | `f6d0da0a` | `8f838587` | 100.0% | 19.6% | 92.8% | - | 0.0020 | 106 | - |  |
-| 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge-2` | 1.2.0 | dev | `5a5c6f66` | `8f838587`* | 100.0% | 23.8% | 88.6% | - | 0.0020 | 112 | - |  |
+| Date | Run | Version | Niveau | Profil | Config | Commit | Livraison | Rejet 1er essai | Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | `2026-12-03_full_4627ea8a_nojudge` | 1.0.0 | full | mixed | `4627ea8a` | `d615b82d` | 98.6% | 30.2% | 91.7% | - | 0.0029 | 114 | - | oui |
+| 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r1` | 1.0.0 | dev | mixed | `4627ea8a` | `1127b8ba` | 98.9% | 33.8% | 88.6% | - | 0.0028 | 111 | - |  |
+| 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r2` | 1.0.0 | dev | mixed | `4627ea8a` | `1127b8ba` | 95.6% | 34.7% | 88.5% | - | 0.0029 | 115 | - |  |
+| 2026-12-04 | `2026-12-04_dev_6d19ee12_nojudge` | 1.2.0 | dev | mixed | `6d19ee12` | `679515f4`* | 100.0% | 20.8% | 92.7% | - | 0.0023 | 90 | - |  |
+| 2026-12-04 | `2026-12-04_dev_73ad1c02_nojudge` | 1.2.0 | dev | mixed | `73ad1c02` | `679515f4` | 97.3% | 36.3% | 90.9% | - | 0.0029 | 109 | - |  |
+| 2026-12-04 | `2026-12-04_dev_243cce92_nojudge` | 1.2.0 | dev | mixed | `243cce92` | `fa73a891` | 100.0% | 22.0% | 92.4% | - | 0.0024 | 104 | - |  |
+| 2026-12-04 | `2026-12-04_dev_243cce92_nojudge-2` | 1.2.0 | dev | mixed | `243cce92` | `fa73a891`* | 100.0% | 24.9% | 88.1% | - | 0.0026 | 103 | - |  |
+| 2026-12-04 | `2026-12-04_dev_243cce92_nojudge-3` | 1.2.0 | dev | mixed | `243cce92` | `a57119e1` | 98.9% | 22.2% | 88.2% | - | 0.0025 | 116 | - |  |
+| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge` | 1.2.0 | dev | mixed | `f6d0da0a` | `97151110` | 100.0% | 29.1% | 92.9% | - | 0.0021 | 87 | 0% |  |
+| 2026-12-04 | `2026-12-04_smoke_bfed9ed6_nojudge` | 1.2.0 | smoke | mixed | `bfed9ed6` | `9dccb956`* | 96.4% | 11.7% | 96.7% | - | 0.0017 | 118 | 4% |  |
+| 2026-12-04 | `2026-12-04_smoke_5a5c6f66_nojudge` | 1.2.0 | smoke | mixed | `5a5c6f66` | `9dccb956`* | 100.0% | 7.5% | 96.7% | - | 0.0013 | 36 | 16% |  |
+| 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge` | 1.2.0 | dev | mixed | `5a5c6f66` | `9dccb956`* | 98.9% | 18.8% | 90.3% | - | 0.0019 | 98 | 13% |  |
+| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-2` | 1.2.0 | dev | mixed | `f6d0da0a` | `8f838587` | 100.0% | 19.6% | 92.8% | - | 0.0020 | 106 | - |  |
+| 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge-2` | 1.2.0 | dev | mixed | `5a5c6f66` | `8f838587`* | 100.0% | 23.8% | 88.6% | - | 0.0020 | 112 | - |  |
+| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-3` | 1.2.0 | dev | mixed | `f6d0da0a` | `223b2af6` | 97.8% | 23.5% | 92.5% | - | 0.0021 | 120 | - | oui |
+| 2026-12-04 | `2026-12-04_smoke-easy-single_f6d0da0a_nojudge` | 1.2.0 | smoke | easy-single | `f6d0da0a` | `63d50cde` | 100.0% | 17.5% | 82.5% | - | 0.0012 | 23 | 17% |  |
 
 \* modifications non commitées au moment du run.
+
+« Profil » : profil de requête du run (`--profile`). `mixed` lance les options du manifeste telles quelles ; `easy-single` ne demande que des questions faciles à réponse unique. Deux runs de profils différents ne se comparent pas.
 
 « Cache » : part des appels de modèle rejoués depuis le cache des réponses (DESIGN C-30), au coût et à la durée enregistrés ; 100 % veut dire que le run copie un run déjà fait, ce n'est pas un nouvel échantillon. « - » : cache non utilisé.
 

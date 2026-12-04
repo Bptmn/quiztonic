@@ -2,11 +2,14 @@
 
 A run evaluates the documents of a tier (``smoke``, ``dev``, ``test`` or ``full``) with the
 real models, through the per-document evaluator of ``evals.runner``, and writes
-``evals/results/<bench>/runs/<date>_<tier>_<config>[_nojudge][_rK].{json,md}``. The JSON holds
-the suite report and the pins that make the run comparable: benchmark version, manifest SHA-256,
-core digest, the text the ingestion extracted from each document, git commit, models,
-reasoning, prompt versions, seed. One line per run goes to ``history.jsonl``; ``HISTORY.md`` is
-rebuilt from it.
+``evals/results/<bench>/runs/<date>_<tier>[-<profile>]_<config>[_nojudge][_rK].{json,md}``. The
+JSON holds the suite report and the pins that make the run comparable: benchmark version,
+manifest SHA-256, core digest, request profile, the text the ingestion extracted from each
+document, git commit, models, reasoning, prompt versions, seed. One line per run goes to
+``history.jsonl``; ``HISTORY.md`` is rebuilt from it.
+
+A request profile (``evals.bench.profiles``) overrides the difficulty and type mix of every
+document for the whole run; the default, ``mixed``, runs the manifest's options as they are.
 
 Guards: the estimated cost must fit ``budget_usd`` before anything is spent, and the run stops
 launching documents once the actual spend reaches it. The test split runs only with a reason
@@ -29,6 +32,7 @@ from evals.bench import stats
 from evals.bench.ingestion import IngestionPin, run_pin
 from evals.bench.integrity import core_digest, sums_digest
 from evals.bench.manifest import REPO_ROOT, RESULTS_DIR, BenchDocument, Benchmark
+from evals.bench.profiles import MIXED, describe, get_profile
 from evals.report import DocumentReport, SuiteReport, build_report, to_markdown
 from evals.runner import ManifestEntry, config_hash, prompt_versions
 from quiztonic.config import Settings
@@ -72,6 +76,8 @@ class Pins(BaseModel):
     reason: str | None = None
     # Absent from the runs recorded before DESIGN 0.25 (C-34): compare warns instead of checking.
     ingestion: IngestionPin | None = None
+    # Request profile (evals.bench.profiles); runs recorded before profiles ran the manifest.
+    profile: str = MIXED
 
 
 class BenchRun(BaseModel):
@@ -137,8 +143,8 @@ def git_state(repo: Path = REPO_ROOT) -> tuple[str, bool]:
     return commit, bool(status.strip())
 
 
-def entry_for(bench: Benchmark, document: BenchDocument) -> ManifestEntry:
-    """The runner's view of a benchmark document (its main file only)."""
+def entry_for(bench: Benchmark, document: BenchDocument, profile: str = MIXED) -> ManifestEntry:
+    """The runner's view of a benchmark document (its main file only), under ``profile``."""
     return ManifestEntry(
         id=document.id,
         path=document.main.path,
@@ -146,7 +152,7 @@ def entry_for(bench: Benchmark, document: BenchDocument) -> ManifestEntry:
         language=document.language,
         license=document.license,
         source_url=document.source_url,
-        options=document.options,
+        options=get_profile(profile).apply(document.options),
     )
 
 
@@ -157,20 +163,30 @@ def estimate(
     judge: bool,
     settings: Settings,
     results_dir: Path = RESULTS_DIR,
+    profile: str = MIXED,
 ) -> Estimate:
-    """Expected spend of one run, from the latest run of the same configuration when any."""
+    """Expected spend of one run, from the latest run of the same configuration when any.
+
+    A profile keeps each document's count, so it changes the price per question only: the
+    latest run of the same configuration and profile sets it; without one, the latest run of
+    the same configuration under another profile does, and the basis says so.
+    """
+    get_profile(profile)  # an unknown name fails before anything is priced
     documents = bench.manifest.documents_for(tier)
     questions = sum(d.options.count for d in documents)
     digest = config_hash(settings)
-    same = [
+    measured = [
         row
         for row in read_history(bench, results_dir)
         if row["config_hash"] == digest and row.get("delivered")
     ]
-    if same:
-        last = same[-1]
+    same = [row for row in measured if row.get("profile", MIXED) == profile]
+    if same or measured:
+        last = (same or measured)[-1]
         per_question = last["generation_cost_usd"] / last["delivered"]
         basis = f"run {last['run']} ({per_question:.4f} $/question)"
+        if not same:
+            basis += f", profile {last.get('profile', MIXED)}: no run of {digest} as {profile} yet"
     else:
         per_question = DEFAULT_GENERATION_USD
         basis = f"default {DEFAULT_GENERATION_USD} $/question (no earlier run of {digest})"
@@ -209,7 +225,8 @@ def check_test_read(
 
 
 def run_stem(pins: Pins, day: date, run: int | None) -> str:
-    stem = f"{day.isoformat()}_{pins.tier}_{pins.config_hash}"
+    tier = pins.tier if pins.profile == MIXED else f"{pins.tier}-{pins.profile}"
+    stem = f"{day.isoformat()}_{tier}_{pins.config_hash}"
     if not pins.judge:
         stem += "_nojudge"
     if run is not None:
@@ -280,10 +297,13 @@ def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
     manifest = bench.manifest
     known = {d.id: d for d in manifest.documents}
     lines = [
-        f"# Benchmark {pins.bench} {pins.version} : niveau {pins.tier}",
+        f"# Benchmark {pins.bench} {pins.version} : niveau {pins.tier}"
+        + ("" if pins.profile == MIXED else f", profil {pins.profile}"),
         "",
         "## Épinglage",
         "",
+        f"- Profil de requête : {describe(pins.profile)} ; `compare` et les rejeux refusent de "
+        "mêler deux profils",
         f"- Manifeste : `{pins.manifest_sha256[:16]}`, cœur `{pins.core_sha256[:16]}`, "
         f"SHA256SUMS `{(pins.sums_sha256 or 'non scellé')[:16]}`",
         f"- Commit : `{pins.commit[:12]}`"
@@ -336,6 +356,7 @@ def history_row(run: BenchRun, stem: str, reference: bool = False) -> dict[str, 
         "core": run.pins.core_sha256[:12],
         "ingestion": run.pins.ingestion.sha256[:12] if run.pins.ingestion is not None else None,
         "tier": run.pins.tier,
+        "profile": run.pins.profile,
         "commit": run.pins.commit[:12],
         "dirty": run.pins.dirty,
         "config_hash": run.pins.config_hash,
@@ -375,9 +396,9 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
         "`quiztonic quality run` (ne pas éditer à la main). « Réf. » marque les runs de "
         "référence. Comparer deux runs : `quiztonic quality compare`.",
         "",
-        "| Date | Run | Version | Niveau | Config | Commit | Livraison | Rejet 1er essai | "
-        "Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Date | Run | Version | Niveau | Profil | Config | Commit | Livraison | "
+        "Rejet 1er essai | Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         key = (row.get("judge_averages") or {}).get("key_exact")
@@ -386,7 +407,8 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
         cache = f"{hits / calls:.0%}" if hits is not None and calls else "-"
         lines.append(
             f"| {row['date']} | `{row['run']}` | {row['version']} | {row['tier']} | "
-            f"`{row['config_hash']}` | `{row['commit'][:8]}`{'*' if row['dirty'] else ''} | "
+            f"{row.get('profile', MIXED)} | `{row['config_hash']}` | "
+            f"`{row['commit'][:8]}`{'*' if row['dirty'] else ''} | "
             f"{_percent(row['delivery_rate'])} | {_percent(row['first_pass_rejection_rate'])} | "
             f"{_percent(row['coverage'])} | {_percent(key)} | "
             + ("-" if cost is None else f"{cost:.4f}")
@@ -395,6 +417,10 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
     lines += [
         "",
         "\\* modifications non commitées au moment du run.",
+        "",
+        "« Profil » : profil de requête du run (`--profile`). `mixed` lance les options du "
+        "manifeste telles quelles ; `easy-single` ne demande que des questions faciles à réponse "
+        "unique. Deux runs de profils différents ne se comparent pas.",
         "",
         "« Cache » : part des appels de modèle rejoués depuis le cache des réponses (DESIGN "
         "C-30), au coût et à la durée enregistrés ; 100 % veut dire que le run copie un run déjà "
@@ -464,24 +490,28 @@ async def run_tier(
     reason: str | None = None,
     results_dir: Path = RESULTS_DIR,
     cache: ResponseCache | None = None,
+    profile: str = MIXED,
 ) -> list[Path]:
     """Run ``tier`` ``repeat`` times with the real services; returns the Markdown reports.
 
     With ``cache``, run ``k`` replays the recorded answers of run ``k`` (DESIGN C-30) and the
-    budget counts only the money actually spent.
+    budget counts only the money actually spent. ``profile`` overrides every document's
+    difficulty and type mix (``evals.bench.profiles``) and is recorded in the pins.
     """
     from evals.runner import CatalogCheckFailed, _Evaluator
     from quiztonic.wiring import open_wiring
 
     check_test_read(bench, tier, reason, results_dir)
-    planned = estimate(bench, tier, judge=use_judge, settings=settings, results_dir=results_dir)
+    planned = estimate(
+        bench, tier, judge=use_judge, settings=settings, results_dir=results_dir, profile=profile
+    )
     if planned.total_usd * repeat > budget_usd:
         raise BudgetExceeded(
             f"estimate {planned.total_usd * repeat:.2f} $ ({planned.basis}) above the budget "
             f"{budget_usd:.2f} $"
         )
     documents = bench.manifest.documents_for(tier)
-    entries = [entry_for(bench, d) for d in documents]
+    entries = [entry_for(bench, d, profile) for d in documents]
     read = run_pin(bench, documents, settings)  # offline; a missing file fails before any spend
     commit, dirty = git_state()
     sealed = (bench.folder / "SHA256SUMS").exists()
@@ -521,6 +551,7 @@ async def run_tier(
                 started_at=datetime.now(UTC).isoformat(timespec="seconds"),
                 reason=reason,
                 ingestion=read,
+                profile=profile,
             )
             reports: list[DocumentReport] = []
             stopped = False

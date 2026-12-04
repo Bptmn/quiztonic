@@ -202,7 +202,13 @@ def baseline_compare_command(
     import_evals()
     from evals.bench import baseline as bl
     from evals.bench.run import load_run
+    from evals.replay import check_one_profile, run_profiles
 
+    try:  # the baselines use the manifest's options: they read as the mixed profile
+        check_one_profile(run_profiles(runs))
+    except ValueError as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(code=2) from None
     summaries = []
     for path in runs:
         raw = json.loads(path.read_text(encoding="utf-8"))
