@@ -836,7 +836,9 @@ async def test_zone_windows_replay_from_the_seed_whatever_the_completion_order(
     monkeypatch.setattr(generator_module, "ZONE_CONTEXT_MAX_CHARS", 700)
     windows: list[dict[int, list[list[str]]]] = []
     orders: list[list[str]] = []
-    for delay, concurrency in ((lambda n: 0.0, 1), (lambda n: 0.01 * (5 - n), 8)):
+    # Later slots answer sooner in the second run. Steps of 50 ms stay far above the scheduling
+    # jitter of a busy CI runner (10 ms steps once swapped two slots there).
+    for delay, concurrency in ((lambda n: 0.0, 1), (lambda n: 0.05 * (5 - n), 8)):
         generator = DelayedGenerator(delay)
         # Every slot is regenerated once, so draws interleave differently in the two runs.
         await run(
@@ -847,7 +849,10 @@ async def test_zone_windows_replay_from_the_seed_whatever_the_completion_order(
         windows.append(
             {n: [main_passage_ids(m) for m in calls] for n, calls in generator.prompts.items()}
         )
-    assert orders == [["s-01", "s-02", "s-03", "s-04"], ["s-04", "s-03", "s-02", "s-01"]]
+    # The property under test is that the windows do not depend on the completion order; the
+    # second run only has to complete in another order than the first.
+    assert orders[0] == ["s-01", "s-02", "s-03", "s-04"]
+    assert orders[1] != orders[0]
     assert windows[0] == windows[1]
     assert run.ctx is not None
     zone_sizes = {len(zone.passage_ids) for zone in run.ctx.zones}
