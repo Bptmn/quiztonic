@@ -19,21 +19,32 @@ Cues are then joined into paragraphs (``paragraphs``): a new paragraph starts wh
 changes, or after a cue that ends a sentence once the paragraph is long enough or a pause
 follows; a paragraph without any sentence end is cut at three times that length. Text in a
 block without a timing line, after a cue, continues that cue (a blank line typed inside it).
+
+The file is untrusted: it is read line by line in one pass, every pattern runs in linear time
+(no ``[^>]*`` that a missing ``>`` would make retry from each ``<``), and with ``max_chars`` the
+reading stops with a 413 ``document_too_long`` once the cues' text, or their raw lines (markup
+and repeated rolling captions included), pass a multiple of it.
 """
 
 import html
+import io
 import re
 from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass
+
+from quiztonic.domain.errors import DocumentTooLong
 
 _TIME = r"(?:(\d{1,5}):)?(\d{1,2}):(\d{2})(?:[.,](\d{1,3}))?"
 _TIMING = re.compile(rf"^\s*{_TIME}\s*-->\s*{_TIME}(?:\s.*)?$")
 _HEADER = re.compile(r"^WEBVTT(?:[ \t].*)?$")
 _SKIPPED_BLOCKS = ("NOTE", "STYLE", "REGION")
-_VOICE = re.compile(r"<v(?:\.[^\s>]*)?(?:\s+([^>]*))?>", re.IGNORECASE)
-_RUBY_TEXT = re.compile(r"<rt\b[^>]*>.*?</rt\s*>", re.IGNORECASE | re.DOTALL)
+# A tag's body stops at the next "<" as well as at ">": without it, a line of "<v " or "<b "
+# never closed makes each match retry to the end of the line (quadratic).
+_VOICE = re.compile(r"<v(?:\.[^\s<>]*)?(?:\s([^<>]*))?>", re.IGNORECASE)
+_RUBY_TEXT = re.compile(r"<rt\b[^<>]*>[^<]*(?:<(?!/?rt\b)[^<]*)*</rt\s*>", re.IGNORECASE)
 _TAG = re.compile(
-    r"</?(?:b|i|u|s|c|v|lang|ruby|rt|font|span)(?:[.\s][^>]*)?>"
+    r"</?(?:b|i|u|s|c|v|lang|ruby|rt|font|span)(?:[.\s][^<>]*)?>"
     r"|<\d{1,5}:\d{2}(?::\d{2})?[.,]\d{1,3}>",
     re.IGNORECASE,
 )
@@ -50,6 +61,10 @@ _SENTENCE_END = re.compile(r"[.!?…][\"'»”)\]]*$")
 PARAGRAPH_CHARS = 500
 PAUSE_MS = 2_000
 _HARD_PARAGRAPH_CHARS = 3 * PARAGRAPH_CHARS
+# With ``max_chars``: the cues' text may reach twice it, their raw lines sixteen times it (an
+# automatic transcript writes each word with its own time and tags, and each line twice).
+_TEXT_FACTOR = 2
+_RAW_FACTOR = 16
 
 
 @dataclass(frozen=True)
@@ -75,18 +90,25 @@ def _timing(line: str) -> tuple[int, int] | None:
     return _milliseconds(*groups[:4]), _milliseconds(*groups[4:])
 
 
+def _unescape(text: str) -> str:
+    try:
+        return html.unescape(text)
+    except ValueError:  # a character reference of thousands of digits: left as written
+        return text
+
+
 def _clean(line: str) -> str:
     line = _RUBY_TEXT.sub("", line)
     line = _TAG.sub("", line)
     line = _SSA_OVERRIDE.sub("", line)
-    line = html.unescape(line).translate(_BIDI_MARKS)
+    line = _unescape(line).translate(_BIDI_MARKS)
     return _SPACES.sub(" ", line).strip()
 
 
 def _voice(lines: list[str]) -> str | None:
     for line in lines:
         if match := _VOICE.search(line):
-            name = _SPACES.sub(" ", html.unescape(match.group(1) or "")).strip()
+            name = _SPACES.sub(" ", _unescape(match.group(1) or "")).strip()
             return name or None
     return None
 
@@ -98,30 +120,51 @@ class _Raw:
     lines: list[str]
 
 
-def _blocks(text: str) -> list[list[str]]:
-    """The file's blocks: runs of non-blank lines, after the byte order mark."""
-    blocks: list[list[str]] = []
+def _blocks(text: str) -> Iterator[list[str]]:
+    """The file's blocks: runs of non-blank lines, after the byte order mark, one at a time."""
     current: list[str] = []
-    for line in text.lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+    lines = io.StringIO(text.lstrip("﻿").replace("\r\n", "\n").replace("\r", "\n"))
+    for line in lines:
+        line = line.removesuffix("\n")
         if line.strip():
             current.append(line)
         elif current:
-            blocks.append(current)
+            yield current
             current = []
     if current:
-        blocks.append(current)
-    return blocks
+        yield current
 
 
-def _raw_cues(text: str) -> list[_Raw]:
-    raws: list[_Raw] = []
+def _header_end(block: list[str]) -> int:
+    """Where the cues start in the header's own block: after the signature and the metadata
+    lines (Kind:, Language:); a cue written right under them, without a blank line, is read."""
+    at = 1
+    while at < len(block) and _timing(block[at]) is None:
+        if at + 1 < len(block) and _timing(block[at + 1]) is not None:
+            break  # a cue identifier, then its timing line
+        at += 1
+    return at
+
+
+def _too_long(what: str, max_chars: int) -> DocumentTooLong:
+    return DocumentTooLong(
+        f"The subtitles hold {what}, above the maximum of {max_chars} characters of text. "
+        "Send a part of them, or a shorter file."
+    )
+
+
+def _raw_cues(text: str, max_chars: int | None) -> Iterator[_Raw]:
+    """The cues in file order, a cue's lines once its block ends (a later block without a
+    timing line continues it)."""
+    pending: _Raw | None = None
+    raw_chars = 0
     for index, block in enumerate(_blocks(text)):
+        if max_chars is not None:
+            raw_chars += sum(len(line) for line in block)
+            if raw_chars > _RAW_FACTOR * max_chars:
+                raise _too_long(f"more than {_RAW_FACTOR * max_chars} characters", max_chars)
         if index == 0 and _HEADER.match(block[0]):
-            # The header's own block: the signature and metadata lines (Kind:, Language:).
-            # A cue written right under it, without the blank line, is still read.
-            block = block[1:]
-            while block and _timing(block[0]) is None and (len(block) < 2 or not _timing(block[1])):
-                block = block[1:]
+            block = block[_header_end(block) :]
             if not block:
                 continue
         first = block[0].strip()
@@ -132,20 +175,25 @@ def _raw_cues(text: str) -> list[_Raw]:
             (at, timing) for at in range(min(2, len(block))) if (timing := _timing(block[at]))
         ]
         if not timings:
-            if raws and not (len(block) == 1 and first.isdigit()):
-                raws[-1].lines.extend(block)  # a blank line typed inside the previous cue
+            if pending is not None and not (len(block) == 1 and first.isdigit()):
+                pending.lines.extend(block)  # a blank line typed inside the previous cue
             continue
+        if pending is not None:
+            yield pending
         at, (start_ms, end_ms) = timings[0]
-        raws.append(_Raw(start_ms, end_ms, block[at + 1 :]))
-    return raws
+        pending = _Raw(start_ms, end_ms, block[at + 1 :])
+    if pending is not None:
+        yield pending
 
 
-def read_subtitles(text: str) -> list[Cue]:
+def read_subtitles(text: str, max_chars: int | None = None) -> list[Cue]:
     """The cues of an SRT or WebVTT file, cleaned, in file order, without empty or repeated
-    ones (see the module docstring)."""
+    ones (see the module docstring). With ``max_chars``, a 413 ``document_too_long`` as soon
+    as the cues' text passes twice it, or their raw lines sixteen times it."""
     kept: list[tuple[_Raw, str, str | None]] = []  # (raw cue, text, voice)
     previous_lines: list[str] = []
-    for raw in _raw_cues(text):
+    kept_chars = 0
+    for raw in _raw_cues(text, max_chars):
         voice = _voice(raw.lines)
         lines = [cleaned for line in raw.lines if (cleaned := _clean(line))]
         if previous_lines and lines and lines == previous_lines:
@@ -155,6 +203,9 @@ def read_subtitles(text: str) -> list[Cue]:
         previous_lines = lines
         if new_lines:
             kept.append((raw, " ".join(new_lines), voice))
+            kept_chars += len(kept[-1][1]) + 1
+            if max_chars is not None and kept_chars > _TEXT_FACTOR * max_chars:
+                raise _too_long(f"more than {_TEXT_FACTOR * max_chars} characters", max_chars)
     # A leading "Name: " is a speaker's name when several cues start with it.
     prefixes = Counter(
         match.group(1)

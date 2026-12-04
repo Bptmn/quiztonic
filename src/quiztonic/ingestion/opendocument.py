@@ -30,10 +30,14 @@ slide number frames left out) and its notes; more slides than ``limits.max_pages
 before any slide is read. A slide without text that shows a picture is skipped with the cause
 ``image``: OCR does not read the pictures of an ODP (export it as PDF to have them read).
 
-The repeat counts of a table (``number-columns-repeated``, ``number-rows-repeated``) are
-untrusted: a repeated row or cell is written at most ``_MAX_REPEAT`` times, empty ones are
-dropped, and the text written is counted, so that a small file cannot expand into a huge one
-(413 ``document_too_long`` past twice ``limits.max_chars``).
+Every number the file gives is untrusted. A repeated row or cell (``number-columns-repeated``,
+``number-rows-repeated``) is written at most ``_MAX_REPEAT`` times, empty cells at the end of a
+row are dropped, list levels and start values are capped, and everything written is counted
+(text, list markers and indentation, table separators and padding), so that a small file cannot
+expand into a huge one (413 ``document_too_long`` past twice ``limits.max_chars``). Style
+inheritance is resolved once per style, whatever the length of its chain. ``content.xml`` and
+``styles.xml`` may hold ``ooxml.MARKUP_MAX_BYTES`` each and ``ooxml.MARKUP_MAX_ELEMENTS``
+together (413 ``payload_too_large``).
 """
 
 from collections.abc import Iterable, Iterator
@@ -49,8 +53,10 @@ from quiztonic.domain.errors import (
     TooManyPages,
 )
 from quiztonic.ingestion.ooxml import (
+    MARKUP_MAX_BYTES,
     OPEN_DOCUMENT_RULES,
     check_archive,
+    count_elements,
     markdown_table,
     open_archive,
     parse_xml,
@@ -71,6 +77,11 @@ _MANIFEST = "{urn:oasis:names:tc:opendocument:xmlns:manifest:1.0}"
 _MAX_HEADING_LEVEL = 6
 _MAX_REPEAT = 64
 _MAX_SPACES = 64
+# Lists deeper than this are indented as this level; a start value above the cap is ignored.
+_MAX_LIST_INDENT = 10
+_MAX_START_VALUE = 1_000_000
+# What a cell costs in a Markdown table besides its text: its " | " separator.
+_CELL_COST = 3
 
 # Inline elements whose content is never text of the document.
 _SKIPPED_INLINE = frozenset(
@@ -147,12 +158,25 @@ class _Style:
     outline_level: int | None = None
 
 
+@dataclass(frozen=True)
+class _Resolved:
+    """What a style gives once its parents are folded in."""
+
+    hidden: bool = False
+    outline_level: int | None = None
+    title: bool = False  # the style is, or inherits from, ``Title``
+
+
+_PLAIN = _Resolved()
+
+
 class _Styles:
     """Paragraph and text styles by name (named styles, then automatic ones), and the kind of
     marker of each level of each list style."""
 
     def __init__(self, roots: list[etree._Element]) -> None:
         self._styles: dict[tuple[str, str], _Style] = {}
+        self._resolved: dict[tuple[str, str], _Resolved] = {}
         self._lists: dict[str, dict[int, str]] = {}
         for root in roots:
             for style in root.iter(f"{_STYLE}style"):
@@ -182,27 +206,59 @@ class _Styles:
                         levels[number] = "bullet"
                 self._lists[name] = levels
 
-    def _chain(self, family: str, name: str | None) -> Iterator[tuple[str, _Style]]:
+    def _resolve(self, family: str, name: str | None) -> _Resolved:
+        """The style folded with its parents, each style of the chain resolved once and kept:
+        a chain of thousands of styles costs its length once, not at every use."""
+        if name is None:
+            return _PLAIN
+        chain: list[str] = []
         seen: set[str] = set()
-        while name is not None and name not in seen and (family, name) in self._styles:
-            seen.add(name)
-            style = self._styles[(family, name)]
-            yield name, style
-            name = style.parent
+        current: str | None = name
+        while (
+            current is not None
+            and current not in seen
+            and (family, current) not in self._resolved
+            and (family, current) in self._styles
+        ):
+            seen.add(current)
+            chain.append(current)
+            current = self._styles[(family, current)].parent
+        base = _PLAIN
+        if current is not None and current in seen:
+            # A cycle (a damaged or hostile file): each of its styles gets what any of them
+            # gives, so that text hidden through the cycle stays hidden.
+            start = chain.index(current)
+            cycle = [self._styles[(family, n)] for n in chain[start:]]
+            hidden = any(style.hidden for style in cycle)
+            level = next((style.outline_level for style in cycle if style.outline_level), None)
+            title = "Title" in chain[start:]
+            for style_name, style in zip(chain[start:], cycle, strict=True):
+                self._resolved[(family, style_name)] = _Resolved(
+                    hidden, style.outline_level or level, title
+                )
+            chain = chain[:start]
+        if current is not None:
+            base = self._resolved.get((family, current), _PLAIN)
+        for style_name in reversed(chain):
+            style = self._styles[(family, style_name)]
+            base = _Resolved(
+                hidden=style.hidden or base.hidden,
+                outline_level=style.outline_level or base.outline_level,
+                title=style_name == "Title" or base.title,
+            )
+            self._resolved[(family, style_name)] = base
+        return self._resolved.get((family, name), _PLAIN)
 
     def hidden(self, family: str, name: str | None) -> bool:
-        return any(style.hidden for _, style in self._chain(family, name))
+        return self._resolve(family, name).hidden
 
     def outline_level(self, name: str | None) -> int | None:
         """The outline level a paragraph style gives (a heading style), or None."""
-        return next(
-            (s.outline_level for _, s in self._chain("paragraph", name) if s.outline_level),
-            None,
-        )
+        return self._resolve("paragraph", name).outline_level
 
-    def named(self, name: str | None, wanted: str) -> bool:
-        """The paragraph style ``name`` is, or inherits from, the style ``wanted``."""
-        return any(style_name == wanted for style_name, _ in self._chain("paragraph", name))
+    def is_title(self, name: str | None) -> bool:
+        """The paragraph style ``name`` is, or inherits from, the style ``Title``."""
+        return self._resolve("paragraph", name).title
 
     def marker_kind(self, list_style: str | None, level: int) -> str:
         """``bullet``, ``number`` or ``none`` for a level (1-based) of a list style."""
@@ -220,6 +276,15 @@ def _int(value: str | None) -> int | None:
 def _repeat(element: etree._Element, attribute: str) -> int:
     count = _int(element.get(f"{_TABLE}{attribute}")) or 1
     return min(max(count, 1), _MAX_REPEAT)
+
+
+def _indent(level: int) -> str:
+    return "  " * min(level, _MAX_LIST_INDENT)
+
+
+def _start_value(item: etree._Element) -> int | None:
+    value = _int(item.get(f"{_TEXT}start-value"))
+    return value if value is not None and 0 <= value <= _MAX_START_VALUE else None
 
 
 @dataclass
@@ -333,7 +398,7 @@ class _Reader:
                     if paragraph.tag in (f"{_TEXT}p", f"{_TEXT}h"):
                         text, boxes = self.paragraph_text(paragraph)
                         if text:
-                            yield _Block("item", "  " * level + "- " + _one_line(text))
+                            yield self._item_line(_indent(level) + "- ", text)
                         yield from self._boxes(boxes)
             elif tag == f"{_TABLE}table":
                 yield from self._table(child)
@@ -355,7 +420,7 @@ class _Reader:
         text, boxes = self.paragraph_text(paragraph)
         style = paragraph.get(f"{_TEXT}style-name")
         if text:
-            if self.styles.named(style, "Title"):
+            if self.styles.is_title(style):
                 yield _Block("paragraph", "# " + _one_line(text))
             elif (level := self.styles.outline_level(style)) is not None:
                 yield _Block("paragraph", _heading_line(level, text))
@@ -381,12 +446,17 @@ class _Reader:
                 continue
             marker = ""
             if item.tag == f"{_TEXT}list-item":
-                number = _int(item.get(f"{_TEXT}start-value")) or number + 1
+                number = _start_value(item) or number + 1
                 kind = self.styles.marker_kind(style, level + 1)
                 marker = {"bullet": "- ", "number": f"{number}. "}.get(kind, "")
             yield from self._item(item, level, style, marker)
         if level == 0:
             self._counts[style] = number
+
+    def _item_line(self, prefix: str, text: str) -> _Block:
+        """A list item's line; its marker and indentation count as written text."""
+        self._spend(len(prefix))
+        return _Block("item", prefix + _one_line(text))
 
     def _item(
         self, item: etree._Element, level: int, style: str | None, marker: str
@@ -400,7 +470,7 @@ class _Reader:
                 text, boxes = self.paragraph_text(child)
                 if text:
                     prefix = marker if first else " " * len(marker)
-                    yield _Block("item", "  " * level + prefix + _one_line(text))
+                    yield self._item_line(_indent(level) + prefix, text)
                     first = False
                 yield from self._boxes(boxes)
             elif tag == f"{_TEXT}h":
@@ -415,23 +485,38 @@ class _Reader:
         return " ".join(part for part in parts if part)
 
     def table_rows(self, table: etree._Element) -> list[list[str]]:
+        """The rows with text, each cell as many times as it is repeated (capped). Every cell
+        written counts with its separator; empty cells are only written when a cell with text
+        follows them in the row, so that the empty end of a wide row costs nothing."""
         rows: list[list[str]] = []
         for row in _rows(table):
             cells: list[str] = []
+            empty = 0  # empty cells waiting for a cell with text
             for cell in row:
                 if cell.tag not in (f"{_TABLE}table-cell", f"{_TABLE}covered-table-cell"):
                     continue
                 text = self.cell_text(cell) if cell.tag == f"{_TABLE}table-cell" else ""
                 count = _repeat(cell, "number-columns-repeated")
-                self._spend(len(text) * (count - 1))
+                if not text:
+                    empty += count
+                    continue
+                if empty:
+                    self._spend(_CELL_COST * empty)
+                    cells.extend([""] * empty)
+                    empty = 0
+                self._spend(len(text) * (count - 1) + _CELL_COST * count)
                 cells.extend([text] * count)
-            while cells and not cells[-1]:
-                cells.pop()
-            if any(cells):
+            if cells:
                 count = _repeat(row, "number-rows-repeated")
-                self._spend(sum(len(cell) for cell in cells) * (count - 1))
+                self._spend(sum(len(cell) + _CELL_COST for cell in cells) * (count - 1))
                 rows.extend([cells] * count)
         return rows
+
+    def table_lines(self, rows: list[list[str]]) -> list[str]:
+        """A table's Markdown lines; the empty cells that pad its rows count as written."""
+        width = max(len(row) for row in rows)
+        self._spend(_CELL_COST * sum(width - len(row) for row in rows))
+        return markdown_table(rows)
 
     def _table(self, table: etree._Element) -> Iterator[_Block]:
         rows = self.table_rows(table)
@@ -441,7 +526,7 @@ class _Reader:
             for row in rows:
                 yield _Block("paragraph", row[0])
             return
-        yield _Block("table", "\n".join(markdown_table(rows)))
+        yield _Block("table", "\n".join(self.table_lines(rows)))
 
     def note_definitions(self) -> Iterator[_Block]:
         """``[^n]: text`` for each note called, in call order."""
@@ -472,7 +557,7 @@ class _Reader:
             elif tag == f"{_TABLE}table":
                 rows = self.table_rows(child)
                 if rows:
-                    found.extend(markdown_table(rows))
+                    found.extend(self.table_lines(rows))
         return found
 
 
@@ -526,7 +611,7 @@ def _parts(data: bytes, limits: Limits) -> tuple[etree._Element, _Styles]:
     """``content.xml``'s root and the styles, after the archive checks and the encryption
     check."""
     check_archive(data, limits, OPEN_DOCUMENT_RULES)
-    max_bytes = limits.max_archive_mb * 1024 * 1024
+    max_bytes = min(limits.max_archive_mb * 1024 * 1024, MARKUP_MAX_BYTES)
     with open_archive(data, limits, _ADVICE) as archive:
         names = set(archive.namelist())
         if "META-INF/manifest.xml" in names:
@@ -547,6 +632,9 @@ def _parts(data: bytes, limits: Limits) -> tuple[etree._Element, _Styles]:
         if "styles.xml" in names:
             styles = read_entry(archive, "styles.xml", max_bytes, _ADVICE)
             roots.insert(0, parse_xml(styles, _ADVICE))
+    counted = 0
+    for root in roots:
+        counted = count_elements(root, counted)
     return content, _Styles(roots)
 
 
@@ -609,7 +697,7 @@ def _slide(reader: _Reader, page: etree._Element) -> _SlideContent:
             if container.tag == f"{_TABLE}table":
                 rows = reader.table_rows(container)
                 if rows:
-                    lines.extend(markdown_table(rows))
+                    lines.extend(reader.table_lines(rows))
             else:
                 lines.extend(reader.lines(container))
     notes: list[str] = []

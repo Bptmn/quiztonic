@@ -1,5 +1,8 @@
 """OpenDocument text and presentations (F-41, DESIGN section 4.7)."""
 
+import io
+import zipfile
+
 import pytest
 
 from evals.corpus.ooxml import write_zip
@@ -307,3 +310,91 @@ def test_a_presentation_of_pictures_only_has_no_text() -> None:
 def test_encrypted_presentations_are_unreadable() -> None:
     with pytest.raises(DocumentUnreadable, match="protected by a password"):
         read_odp(odp(slide(frame(p(SENTENCE))), encrypted=True), Limits())
+
+
+# --- numbers and sizes the file gives (security review of 2026-12-04) ------------------------
+
+HUGE = "9" * 4_299  # the longest number Python converts by default
+
+
+def test_list_levels_and_start_values_from_the_file_are_capped() -> None:
+    deep = (
+        '<text:numbered-paragraph text:level="1000000000">'
+        + p("Profond")
+        + ("</text:numbered-paragraph>")
+    )
+    assert text_of(deep) == " " * 20 + "- Profond"  # indented as level 10, not 10^9
+    numbered = (
+        '<text:list text:style-name="Numbers">'
+        f'<text:list-item text:start-value="{HUGE}">' + p("Un") + "</text:list-item>"
+        "<text:list-item>" + p("Deux") + "</text:list-item></text:list>"
+    )
+    assert text_of(numbered, automatic_styles=LIST_STYLES) == "1. Un\n2. Deux"
+
+
+def test_markers_indentation_and_table_padding_count_against_the_budget() -> None:
+    items = "<text:list-item>" + p("x") + "</text:list-item>"
+    inner = f"<text:list>{items * 2_000}</text:list>"
+    nested = "<text:list><text:list-item>" * 12 + inner + "</text:list-item></text:list>" * 12
+    with pytest.raises(DocumentTooLong):
+        read_odt(odt(nested), Limits(max_chars=10_000, min_chars=10))
+    # One wide row ending with text, then narrow rows: the padding is what would be written.
+    wide = "<table:table-row>" + '<table:table-cell table:number-columns-repeated="64"/>' * 200
+    wide += "<table:table-cell>" + p("x") + "</table:table-cell></table:table-row>"
+    narrow = (
+        '<table:table-row table:number-rows-repeated="64"><table:table-cell>'
+        + p("y")
+        + "</table:table-cell></table:table-row>"
+    )
+    table = f"<table:table>{wide}{narrow * 10}</table:table>"
+    with pytest.raises(DocumentTooLong):
+        read_odt(odt(table), Limits(max_chars=100_000, min_chars=10))
+    # Empty cells at the end of a row cost nothing: they are never written.
+    trailing = (
+        "<table:table><table:table-row><table:table-cell>" + p("A") + "</table:table-cell>"
+        "<table:table-cell>"
+        + p("B")
+        + "</table:table-cell>"
+        + '<table:table-cell table:number-columns-repeated="64"/>' * 1_000
+        + "</table:table-row></table:table>"
+    )
+    assert read_odt(odt(trailing), Limits(max_chars=1_000, min_chars=1)) == ("| A | B |\n|---|---|")
+
+
+def test_long_and_cyclic_style_chains_are_resolved_once() -> None:
+    chain = "".join(
+        f'<style:style style:family="text" style:name="s{i}"'
+        + (f' style:parent-style-name="s{i - 1}"' if i else "")
+        + ">"
+        + ('<style:text-properties text:display="none"/>' if i == 0 else "")
+        + "</style:style>"
+        for i in range(4_000)
+    )
+    spans = '<text:span text:style-name="s3999">caché</text:span>' * 10_000
+    assert text_of(p("Visible." + spans), styles=chain) == "Visible."
+    cycle = (
+        '<style:style style:family="text" style:name="A" style:parent-style-name="B">'
+        '<style:text-properties text:display="none"/></style:style>'
+        '<style:style style:family="text" style:name="B" style:parent-style-name="A"/>'
+    )
+    body = p('Vu.<text:span text:style-name="B"> Caché par le cycle.</text:span>')
+    assert text_of(body, styles=cycle) == "Vu."
+
+
+def _stored(package: bytes) -> bytes:
+    """The same package with its entries stored, so no compression ratio refuses it."""
+    source = zipfile.ZipFile(io.BytesIO(package))
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
+        for info in source.infolist():
+            archive.writestr(info.filename, source.read(info))
+    return buffer.getvalue()
+
+
+def test_content_parts_above_the_markup_caps_are_413() -> None:
+    many = _stored(odt(p(SENTENCE) + "<text:p/>" * 200_001))
+    with pytest.raises(PayloadTooLarge, match="200000 XML or HTML elements"):
+        read_odt(many, Limits())
+    huge = _stored(odt(p(SENTENCE * 230_000)))  # 18 MB of one paragraph, past 16 MiB
+    with pytest.raises(PayloadTooLarge, match=r"content\.xml is above 16777216 bytes"):
+        read_odt(huge, Limits(max_chars=10_000_000))

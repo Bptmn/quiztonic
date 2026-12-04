@@ -285,7 +285,7 @@ def build_subtitle_document(text: str, fingerprint: str, limits: Limits) -> Docu
     parts: list[str] = []
     cues: list[CueSpan] = []
     offset = 0
-    for paragraph in paragraphs(read_subtitles(text)):
+    for paragraph in paragraphs(read_subtitles(text, limits.max_chars)):
         pieces: list[str] = []
         for index, cue in enumerate(paragraph.cues):
             speaker = f"{paragraph.speaker}: " if index == 0 and paragraph.speaker else ""

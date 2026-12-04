@@ -236,6 +236,26 @@ def open_archive(data: bytes, limits: Limits, advice: str = _SAVE_AGAIN) -> zipf
     return archive
 
 
+# choix par défaut (F-41): the markup an OpenDocument file or an EPUB book may hold (each
+# content part, or its whole reading order), and the elements parsed from it. The corpus'
+# largest real files hold about 1 MB and 20 000 elements; a file of empty elements at these
+# caps is walked in about a second, where 100 MB of them would take a minute and GBs.
+MARKUP_MAX_BYTES = 16 * 1024 * 1024
+MARKUP_MAX_ELEMENTS = 200_000
+
+
+def count_elements(root: etree._Element, counted: int = 0) -> int:
+    """``counted`` plus the elements under ``root``; above ``MARKUP_MAX_ELEMENTS``, 413."""
+    for _ in root.iter():
+        counted += 1
+        if counted > MARKUP_MAX_ELEMENTS:
+            raise PayloadTooLarge(
+                f"The file holds more than {MARKUP_MAX_ELEMENTS} XML or HTML elements, the "
+                "maximum. Send a shorter file, or its text as plain text or Markdown."
+            )
+    return counted
+
+
 def read_entry(
     archive: zipfile.ZipFile, name: str, max_bytes: int, advice: str = _SAVE_AGAIN
 ) -> bytes:

@@ -13,7 +13,14 @@ is not, since XHTML declares one), the reader:
   neither XHTML nor HTML, and any reference outside the package (an address, or a path that
   climbs out of it): nothing is fetched, no style sheet, font or script is loaded;
 - turns each document into Markdown (``book_markdown``), so that the chapter headings make the
-  sections of the document; the book's chapters are its headings of one level (sources.py).
+  sections of the document; each titled section is a chapter that citations name (sources.py).
+
+Everything written counts against twice ``limits.max_chars`` as it is written (list markers,
+indentation and the cells that pad a table included), list starts and indentation are capped,
+and the walks over a document are linear in its size (libxml2 also stops nesting at 255
+levels): a small book cannot expand into a huge text. The documents of the reading order may
+hold ``ooxml.MARKUP_MAX_BYTES`` of markup and ``ooxml.MARKUP_MAX_ELEMENTS`` elements in all,
+counted before each document is walked (413 ``payload_too_large``).
 
 The documents are parsed by libxml2's HTML parser (``html.parse_html``: no network, no external
 entity) and cleaned as web pages are (``html.clean``: scripts, hidden elements), but not
@@ -42,7 +49,9 @@ from quiztonic.domain.errors import (
 from quiztonic.ingestion.html import clean, decode_html, parse_html
 from quiztonic.ingestion.ooxml import (
     EPUB_RULES,
+    MARKUP_MAX_BYTES,
     check_archive,
+    count_elements,
     markdown_table,
     open_archive,
     parse_xml,
@@ -93,7 +102,11 @@ _BLOCKS = frozenset(
 # Never text of the book: pictures, the navigation, ruby annotations, page-break markers.
 _SKIPPED = frozenset({"img", "image", "nav", "rt", "rp", "map", "audio", "video", "head"})
 _SPACES = re.compile(r"[ \t\f\v\u00a0]+")
+_NOT_SPACE = re.compile(r"\S")
 _MAX_SPAN = 64
+_MAX_LIST_INDENT = 10
+_MAX_START = 1_000_000
+_CELL_COST = 3  # a table cell's " | " separator
 # choix par défaut (F-41): a document holding at least this many links to other documents of
 # the book, which make up this share of its visible characters, is a table of contents.
 _TOC_MIN_LINKS = 5
@@ -122,10 +135,26 @@ def _one_line(text: str) -> str:
 
 
 class _Writer:
-    """Blocks of a document's body, in order (``book_markdown``)."""
+    """Blocks of a document's body, in order (``book_markdown``), within a budget of
+    characters (None: unbounded)."""
 
-    def __init__(self) -> None:
+    def __init__(self, budget: int | None = None) -> None:
         self.blocks: list[_Block] = []
+        self._budget = budget
+
+    def _spend(self, count: int) -> None:
+        if self._budget is None:
+            return
+        self._budget -= count
+        if self._budget < 0:
+            raise DocumentTooLong(
+                "The book expands to more than twice the maximum number of characters. Send a "
+                "part of it: a chapter as plain text or Markdown, or a shorter file."
+            )
+
+    def _add(self, kind: str, text: str) -> None:
+        self._spend(len(text) + 2)
+        self.blocks.append(_Block(kind, text))
 
     def _inline(self, element: lxml.html.HtmlElement, out: list[str]) -> None:
         """The text of an element read inline: its text, its children's, their tails."""
@@ -152,7 +181,7 @@ class _Writer:
         lines = (_SPACES.sub(" ", line).strip() for line in "".join(parts).split("\n"))
         text = "\n".join(line for line in lines if line)
         if text:
-            self.blocks.append(_Block("paragraph", text))
+            self._add("paragraph", text)
         parts.clear()
 
     def container(self, element: lxml.html.HtmlElement) -> None:
@@ -176,7 +205,7 @@ class _Writer:
                 self._paragraph(parts)
                 text = child.text_content().strip("\n")
                 if text.strip():
-                    self.blocks.append(_Block("paragraph", text))
+                    self._add("paragraph", text)
             elif tag == "hr":
                 self._paragraph(parts)
             elif tag in _BLOCKS:
@@ -193,13 +222,15 @@ class _Writer:
     def heading(self, element: lxml.html.HtmlElement, level: int) -> None:
         text = _one_line(self.inline_text(element))
         if text:
-            self.blocks.append(_Block("paragraph", "#" * level + " " + text))
+            self._add("paragraph", "#" * level + " " + text)
 
     def list(self, element: lxml.html.HtmlElement, level: int) -> None:
         ordered = _local(element.tag) == "ol"
         try:
             number = int(element.get("start") or 1)
-        except ValueError:
+        except ValueError:  # not a number, or one of thousands of digits
+            number = 1
+        if not -_MAX_START <= number <= _MAX_START:
             number = 1
         for item in element:
             tag = _local(item.tag)
@@ -224,8 +255,8 @@ class _Writer:
             nonlocal marker
             text = _one_line("".join(parts))
             if text:
-                self.blocks.append(_Block("item", "  " * level + marker + text))
-                marker = "  " * len(marker)  # a later paragraph of the item: no new marker
+                self._add("item", "  " * min(level, _MAX_LIST_INDENT) + marker + text)
+                marker = " " * len(marker)  # a later paragraph of the item: no new marker
             parts.clear()
 
         for child in item:
@@ -263,20 +294,26 @@ class _Writer:
             for cell in row:
                 if _local(cell.tag) not in ("td", "th"):
                     continue
-                cells.append(_one_line(self.inline_text(cell)))
+                text = _one_line(self.inline_text(cell))
                 try:
                     span = int(cell.get("colspan") or 1)
                 except ValueError:
                     span = 1
-                cells.extend([""] * (min(max(span, 1), _MAX_SPAN) - 1))
+                span = min(max(span, 1), _MAX_SPAN)
+                self._spend(len(text) + _CELL_COST * span)
+                cells.append(text)
+                cells.extend([""] * (span - 1))
             if any(cells):
                 rows.append(cells)
         if not rows:
             return
-        if max(len(row) for row in rows) == 1:  # a frame around text, not a table
-            self.blocks.extend(_Block("paragraph", row[0]) for row in rows)
+        width = max(len(row) for row in rows)
+        if width == 1:  # a frame around text, not a table
+            for row in rows:
+                self._add("paragraph", row[0])
             return
-        self.blocks.append(_Block("table", "\n".join(markdown_table(rows))))
+        self._spend(_CELL_COST * sum(width - len(row) for row in rows))  # the padding cells
+        self._add("table", "\n".join(markdown_table(rows)))
 
 
 def join_blocks(blocks: list[_Block]) -> str:
@@ -291,41 +328,61 @@ def join_blocks(blocks: list[_Block]) -> str:
     return "".join(parts)
 
 
-def _visible(text: str) -> int:
-    return sum(1 for char in text if not char.isspace())
+def _visible(text: str | None) -> int:
+    return len(_NOT_SPACE.findall(text)) if text else 0
+
+
+def _book_link(element: lxml.html.HtmlElement) -> bool:
+    """A link to another document of the book (not an anchor of the page, not an address)."""
+    href = (element.get("href") or "").strip() if _local(element.tag) == "a" else ""
+    return bool(href) and not href.startswith("#") and not _SCHEME.match(href)
 
 
 def _table_of_contents(body: lxml.html.HtmlElement) -> bool:
     """A page that is a list of links to the book's other documents: a table of contents left
-    in the reading order without the ``nav`` mark (it would repeat the headings)."""
-    links = [
-        link
-        for link in body.iter("a")
-        if (href := (link.get("href") or "").strip())
-        and not href.startswith("#")
-        and not _SCHEME.match(href)
-    ]
-    if len(links) < _TOC_MIN_LINKS:
-        return False
-    linked = sum(_visible(link.text_content()) for link in links)
-    return linked >= _TOC_LINKED_SHARE * _visible(body.text_content())
+    in the reading order without the ``nav`` mark (it would repeat the headings). One walk over
+    the page, each text counted once, inside a link or not."""
+    links = linked = total = 0
+    stack: list[tuple[lxml.html.HtmlElement, bool]] = [(body, False)]
+    while stack:
+        element, inside = stack.pop()
+        if isinstance(element.tag, str) and _book_link(element):
+            links += not inside  # a link inside a link is the same link
+            inside = True
+        count = _visible(element.text)
+        total += count
+        linked += count if inside else 0
+        for child in element:
+            stack.append((child, inside))
+            tail = _visible(child.tail)  # the text after a child is its parent's
+            total += tail
+            linked += tail if inside else 0
+    return links >= _TOC_MIN_LINKS and linked >= _TOC_LINKED_SHARE * total
 
 
-def book_markdown(html: str) -> str:
+def book_markdown(html: str, max_chars: int | None = None) -> str:
     """The Markdown of one content document of a book: headings, paragraphs, lists (``- ``,
     ``1. ``), tables; pictures, the navigation and ruby annotations left out. A table of
-    contents (``_table_of_contents``) gives nothing."""
+    contents (``_table_of_contents``) gives nothing. With ``max_chars``, a 413
+    ``document_too_long`` as soon as more is written."""
+    return _counted_markdown(html, max_chars, 0)[0]
+
+
+def _counted_markdown(html: str, max_chars: int | None, counted: int) -> tuple[str, int]:
+    """``book_markdown``, and ``counted`` plus the document's elements, counted before any walk
+    (``ooxml.count_elements``: 413 past the maximum for the book)."""
     root = parse_html(html)
     if root is None:
-        return ""
+        return "", counted
+    counted = count_elements(root, counted)
     clean(root)
     body = root.find("body")
     container = body if body is not None else root
     if _table_of_contents(container):
-        return ""
-    writer = _Writer()
+        return "", counted
+    writer = _Writer(max_chars)
     writer.container(container)
-    return join_blocks(writer.blocks)
+    return join_blocks(writer.blocks), counted
 
 
 # --- the package ----------------------------------------------------------------------------
@@ -461,20 +518,22 @@ def read_epub(data: bytes, limits: Limits) -> str:
                     "or Markdown to POST /v1/quizzes."
                 )
             chapters: list[str] = []
-            size = 0
-            max_bytes = limits.max_archive_mb * 1024 * 1024
+            size = markup = elements = 0
             for path in _spine(archive, names, limits):
-                markdown = book_markdown(decode_html(read_entry(archive, path, max_bytes, _ADVICE)))
+                blob = read_entry(archive, path, MARKUP_MAX_BYTES, _ADVICE)
+                markup += len(blob)
+                if markup > MARKUP_MAX_BYTES:
+                    raise PayloadTooLarge(
+                        f"The book's documents hold more than {MARKUP_MAX_BYTES} bytes of "
+                        "markup, the maximum. Send a part of it: a chapter as plain text or "
+                        "Markdown, or a shorter file."
+                    )
+                html = decode_html(blob)
+                markdown, elements = _counted_markdown(html, budget - size, elements)
                 if not markdown:
                     continue
                 chapters.append(markdown)
-                size += len(markdown)
-                if size > budget:
-                    raise DocumentTooLong(
-                        f"The book has more than {budget} characters, above the maximum of "
-                        f"{limits.max_chars}. Send a part of it: a chapter as plain text or "
-                        "Markdown, or a shorter file."
-                    )
+                size += len(markdown) + 2
     except QuizTonicError:
         raise
     except Exception as error:  # an untrusted file: any parser failure is a damaged file

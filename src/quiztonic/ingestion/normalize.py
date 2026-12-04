@@ -5,7 +5,6 @@ import unicodedata
 
 _QUOTE_TABLE = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"'})
 _DEHYPHENATE = re.compile(r"(?<=[^\W\d_])-\n(?=[^\W\d_])")
-_SPACES_AROUND_NEWLINE = re.compile(r"[ ]*\n[ ]*")
 _BLANK_LINES = re.compile(r"\n{3,}")
 _SINGLE_NEWLINE = re.compile(r"(?<!\n)\n(?!\n)")
 _SPACES = re.compile(r" {2,}")
@@ -17,6 +16,20 @@ _LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 LINE_BREAK = "\u2028"
 PARAGRAPH_BREAK = "\u2029"
 _SEPARATORS = str.maketrans({LINE_BREAK: "\n", PARAGRAPH_BREAK: "\n\n"})
+
+
+def _strip_around_newlines(text: str) -> str:
+    """Remove the spaces next to every newline, in linear time.
+
+    The regular expression ``[ ]*\\n[ ]*`` does the same, but it retries from each space of a
+    run of spaces that no newline ends: quadratic, minutes for a few hundred thousand spaces.
+    """
+    lines = text.split("\n")
+    if len(lines) == 1:
+        return text
+    first, *middle, last = lines
+    stripped = [first.rstrip(" "), *(line.strip(" ") for line in middle), last.lstrip(" ")]
+    return "\n".join(stripped)
 
 
 def _is_control(char: str) -> bool:
@@ -38,12 +51,12 @@ def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
     # Join "word-\nword" only for lowercase letters on both sides, so that
     # "Jean-\nPaul" and real hyphens are left alone.
     text = _DEHYPHENATE.sub(_join_if_lowercase, text)
-    text = _SPACES_AROUND_NEWLINE.sub("\n", text)
+    text = _strip_around_newlines(text)
     text = _BLANK_LINES.sub("\n\n", text)
     if not keep_line_breaks:
         text = _SINGLE_NEWLINE.sub(" ", text)
     text = text.translate(_SEPARATORS)
-    text = _SPACES_AROUND_NEWLINE.sub("\n", text)
+    text = _strip_around_newlines(text)
     text = _BLANK_LINES.sub("\n\n", text)
     return _SPACES.sub(" ", text)
 

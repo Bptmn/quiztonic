@@ -70,3 +70,11 @@ def test_separators_are_folded_with_the_surrounding_whitespace():
 def test_dehyphenation_does_not_cross_a_kept_line_break():
     assert normalize_text("exem-\nple") == "exemple"
     assert normalize_text(f"Mill (1806-{LB}1873)") == "Mill (1806-\n1873)"
+
+
+def test_spaces_next_to_newlines_are_removed_in_linear_time() -> None:
+    # The former "[ ]*\n[ ]*" retried from each space of a run that no newline ends: a few
+    # hundred thousand spaces took minutes (security review of 2026-12-04).
+    assert normalize_text("a" + " " * 400_000 + "b") == "a b"
+    assert normalize_text("a \n  \n b\n  c  ", keep_line_breaks=True) == "a\n\nb\nc "
+    assert normalize_text("  \nx\n  ", keep_line_breaks=True) == "\nx\n"

@@ -192,15 +192,20 @@ def clean(root: lxml.html.HtmlElement) -> lxml.html.HtmlElement:
         if element.tag == "sup" and _exponent(element):
             element.text = "^" + (element.text or "")
         element.drop_tag()
-    for element in root.iter():
-        if not isinstance(element.tag, str) or element.tag in _RAW_TEXT_TAGS:
+    # One walk that carries "inside pre or code" down the tree: looking up each element's
+    # ancestors would cost elements x depth (a book nests markup 255 levels deep).
+    stack: list[tuple[lxml.html.HtmlElement, bool]] = [(root, False)]
+    while stack:
+        element, raw = stack.pop()
+        if not isinstance(element.tag, str):
             continue
-        if any(parent.tag in _RAW_TEXT_TAGS for parent in element.iterancestors()):
-            continue
-        if element.text:
-            element.text = _SPACES.sub(" ", element.text)
-        if element.tail:
-            element.tail = _SPACES.sub(" ", element.tail)
+        raw = raw or element.tag in _RAW_TEXT_TAGS
+        if not raw:
+            if element.text:
+                element.text = _SPACES.sub(" ", element.text)
+            if element.tail:
+                element.tail = _SPACES.sub(" ", element.tail)
+        stack.extend((child, raw) for child in element)
     return root
 
 

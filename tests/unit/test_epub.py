@@ -242,3 +242,34 @@ def test_a_document_that_is_not_xhtml_is_still_read_by_the_html_parser() -> None
     raw = f"<html><body><h1>Sans déclaration</h1><p>{TEXT}<p>Paragraphe non fermé</body></html>"
     data = epub({"ch1.xhtml": "<?xml version='1.0'?>" + raw})
     assert read(data) == f"# Sans déclaration\n\n{TEXT.strip()}\n\nParagraphe non fermé"
+
+
+# --- numbers and sizes the book gives (security review of 2026-12-04) ------------------------
+
+
+def test_list_starts_indentation_and_table_padding_are_bounded() -> None:
+    huge = "9" * 4_299
+    assert book_markdown(xhtml(f'<ol start="{huge}"><li>Un</li><li>Deux</li></ol>')) == (
+        "1. Un\n2. Deux"
+    )
+    deep = "<ul><li>" * 30 + "fond" + "</li></ul>" * 30
+    assert book_markdown(xhtml(deep)) == " " * 20 + "- fond"  # indented as level 10
+    rows = "<tr>" + "<td>x</td>" * 2_000 + "</tr>" + "<tr><td>y</td></tr>" * 2_000
+    with pytest.raises(DocumentTooLong):
+        book_markdown(xhtml(f"<table>{rows}</table>"), max_chars=100_000)
+
+
+def test_a_contents_page_of_nested_links_is_counted_in_one_walk() -> None:
+    nested = "<a href='ch2.xhtml'>" + "<span>" * 200 + "Chapitre" + "</span>" * 200 + "</a>"
+    assert book_markdown(xhtml("<p>" + "</p><p>".join([nested] * 6) + "</p>")) == ""
+
+
+def test_books_above_the_markup_caps_are_413() -> None:
+    empty = "<i></i>" * 100_000
+    data = epub({f"ch{i}.xhtml": empty for i in range(3)} | {"z.xhtml": f"<p>{TEXT}</p>"})
+    with pytest.raises(PayloadTooLarge, match="200000 XML or HTML elements"):
+        read(data)
+    filler = "<p>" + "x" * 1_000_000 + "</p>"  # 1 MB a document, under the ratio's 1 MiB
+    big = epub({f"ch{i}.xhtml": filler for i in range(17)})
+    with pytest.raises(PayloadTooLarge, match="bytes of markup"):
+        read(big, max_chars=10_000_000)

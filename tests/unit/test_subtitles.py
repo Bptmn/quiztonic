@@ -4,7 +4,7 @@ import pytest
 
 from quiztonic.config import Limits
 from quiztonic.domain.document import format_timestamp
-from quiztonic.domain.errors import DocumentTooShort
+from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort
 from quiztonic.ingestion.sources import FileSource, build_subtitle_document, ingest
 from quiztonic.ingestion.subtitles import Cue, paragraphs, read_subtitles
 
@@ -208,3 +208,40 @@ def test_a_huge_file_of_tiny_cues_reads_in_linear_time() -> None:
     cue = "00:00:01.000 --> 00:00:01.500\nmot.\n\n"
     cues = read_subtitles("WEBVTT\n\n" + cue * 50_000)
     assert len(cues) == 1  # identical cues are one, extended
+
+
+CUE_LINE = "00:00:01.000 --> 00:00:02.000\n"
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["<v " * 20_000, "<b " * 20_000, "<rt>" * 20_000, "<rt " * 20_000, "{\\" * 20_000],
+    ids=["voice", "tag", "ruby", "ruby-open", "ssa"],
+)
+def test_unclosed_tags_are_read_in_linear_time(line: str) -> None:
+    # Each pattern stops at the next "<": these lines took seconds each before the security
+    # review of 2026-12-04, and grew with the square of their length.
+    cues = read_subtitles(f"WEBVTT\n\n{CUE_LINE}{line}x\n\n{CUE_LINE}Suite.\n")
+    assert cues[-1].text == "Suite."
+
+
+def test_a_header_of_many_metadata_lines_and_a_huge_character_reference_are_read() -> None:
+    header = "WEBVTT\n" + "Kind: captions\n" * 50_000
+    assert [c.text for c in read_subtitles(header + CUE_LINE + "Bonjour.\n")] == ["Bonjour."]
+    huge = "&#" + "9" * 5_000 + ";"
+    assert read_subtitles(f"{CUE_LINE}{huge} fin\n")[0].text == f"{huge} fin"
+
+
+def test_reading_stops_once_the_text_or_the_raw_lines_pass_a_multiple_of_the_maximum() -> None:
+    distinct = "".join(f"{CUE_LINE}Phrase {i}.\n\n" for i in range(2_000))
+    with pytest.raises(DocumentTooLong, match="subtitles hold more than 2000"):
+        read_subtitles(distinct, max_chars=1_000)
+    repeated = f"{CUE_LINE}Toujours la même.\n\n" * 2_000  # one cue once deduplicated
+    with pytest.raises(DocumentTooLong, match="subtitles hold more than 16000"):
+        read_subtitles(repeated, max_chars=1_000)
+    assert len(read_subtitles(repeated)) == 1
+    with pytest.raises(DocumentTooLong):
+        ingest(
+            FileSource(data=b"WEBVTT\n\n" + distinct.encode() * 30, filename="long.vtt"),
+            Limits(max_chars=10_000),
+        )
