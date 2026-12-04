@@ -7,9 +7,9 @@ from typing import Annotated, cast
 import typer
 from pydantic import ValidationError
 
-from quiztonic.api.auth import generate_api_key, hash_api_key
 from quiztonic.cli_tracing import LangSmithFlag, command_tracing, tracing_off_by_default
 from quiztonic.config import ReasoningEffort, Settings
+from quiztonic.domain.api_keys import generate_api_key, hash_api_key
 from quiztonic.observability.logging import configure_logging
 
 

@@ -18,9 +18,9 @@ from quiztonic.llm.openrouter import (
     build_model_set,
     classify_upstream_error,
     provider_preferences,
-    smoke_model,
 )
 from quiztonic.llm.port import ModelOutputError
+from quiztonic.smoke import smoke_model
 from tests.support.fakes import ScriptedStructuredModel
 
 
@@ -272,7 +272,7 @@ async def test_smoke_reports_success_with_parsed_type_and_forwards_callbacks() -
 
 def test_smoke_messages_render_with_the_shared_definitions() -> None:
     from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
-    from quiztonic.llm.openrouter import _smoke_messages
+    from quiztonic.smoke import _smoke_messages
 
     cases = _smoke_messages()
     assert set(cases) == {"generation", "verification", "judge", "blind", "ocr"}

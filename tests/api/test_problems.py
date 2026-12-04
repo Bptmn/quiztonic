@@ -9,10 +9,11 @@ from pydantic import BaseModel
 from typer.testing import CliRunner
 
 from quiztonic.api.app import create_app
-from quiztonic.api.auth import generate_api_key, hash_api_key, require_api_key
+from quiztonic.api.auth import require_api_key
 from quiztonic.cli import app as cli_app
 from quiztonic.config import Settings
 from quiztonic.domain import errors
+from quiztonic.domain.api_keys import generate_api_key, hash_api_key
 from quiztonic.domain.errors import PdfNoTextLayer, QuizTonicError
 
 KEY = generate_api_key()

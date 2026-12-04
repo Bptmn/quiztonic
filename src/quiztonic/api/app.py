@@ -10,12 +10,11 @@ from quiztonic.api.demo import router as demo_router
 from quiztonic.api.limits import BodyLimitMiddleware
 from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
-from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.api.routes import router
 from quiztonic.config import Settings
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
-from quiztonic.wiring import open_wiring
+from quiztonic.wiring import CatalogMonitor, open_wiring
 
 
 def create_app(

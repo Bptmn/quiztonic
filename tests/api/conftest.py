@@ -5,9 +5,9 @@ import httpx
 import pytest
 
 from quiztonic.api.app import create_app
-from quiztonic.api.auth import hash_api_key
-from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.config import Settings
+from quiztonic.domain.api_keys import hash_api_key
+from quiztonic.llm.catalog import CatalogMonitor
 from quiztonic.service import QuizService
 from tests.support.service import build_service
 

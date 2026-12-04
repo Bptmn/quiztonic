@@ -6,8 +6,9 @@ import numpy as np
 import pypdfium2 as pdfium
 import pytest
 
-from quiztonic.ingestion import render
-from quiztonic.ingestion.render import encode_png, render_page_png, rotate_png
+from quiztonic import png
+from quiztonic.ingestion.render import render_page_png
+from quiztonic.png import encode_png, rotate_png
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
 
@@ -97,6 +98,6 @@ def test_rotate_png_turns_the_page_clockwise():
 def test_decode_png_reads_back_what_encode_png_writes():
     rng = np.random.default_rng(3)
     image = rng.integers(0, 256, size=(19, 23), dtype=np.uint8)
-    assert np.array_equal(render.decode_png(encode_png(image)), image)
+    assert np.array_equal(png.decode_png(encode_png(image)), image)
     with pytest.raises(ValueError, match="not a PNG"):
-        render.decode_png(b"GIF89a")
+        png.decode_png(b"GIF89a")
