@@ -668,7 +668,7 @@ Les avertissements sont des codes stables : `pages_skipped`, `text_layer_damaged
 
 ### 12.4 Erreurs (F-19, RFC 9457)
 
-Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`), `title`, `status`, `detail`, `instance` (`request_id`) et une extension `code`.
+Réponse `application/problem+json` avec `type` (`urn:quiztonic:problem:<code>`), `title`, `status`, `detail`, `instance` (`request_id`) et une extension `code`. Le schéma OpenAPI déclare chaque réponse 4xx et 5xx avec ce type de média (`problems.py` corrige ce que FastAPI range sous `application/json`), et chaque route ne déclare que les erreurs qu'elle peut renvoyer : la 415 n'existe que pour l'upload.
 
 | HTTP | `code` |
 |---|---|
