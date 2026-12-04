@@ -1,5 +1,7 @@
 # Étude des formats d'entrée de QuizTonic
 
+> **État au 2026-12-04** : historique — les gains rapides et les décisions D-A à D-E sont appliqués, et l'OCR est livré (DESIGN C-36) pour un coût par page trois fois plus haut que l'estimation d'ici, mesuré sur de vraies pages ([`OCR.md`](../../evals/results/OCR.md)). DOCX et PPTX restent à faire (DESIGN §4.7) ; les sections 1 et 2 décrivent le produit du 2026-12-02.
+
 | | |
 |---|---|
 | **Date** | 2026-12-02 |

@@ -77,7 +77,7 @@ quality-estimate:
 	uv run quiztonic quality estimate --tier $(or $(TIER),smoke) $(ARGS)
 
 # Paid (OpenRouter): each run checks its estimate against BUDGET (dollars) before any call.
-# smoke ~0.10 $, dev ~0.55 $, test ~0.57 $ without judge. The test split also needs REASON.
+# smoke ~0.08 $, dev ~0.55 $, test ~0.55 $ without judge. The test split also needs REASON.
 # ARGS: --judge, --repeat N, --no-cache, --langsmith.
 quality-smoke:
 	uv run $(ENV_FILE) quiztonic quality run --tier smoke --budget-usd $(or $(BUDGET),0.2) $(ARGS)

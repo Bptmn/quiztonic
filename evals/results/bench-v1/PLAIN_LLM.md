@@ -1,5 +1,7 @@
 # QuizTonic face à un modèle seul (benchmark bench-v1, jeu d'entraînement)
 
+> **État au 2026-12-04** : à jour — seule comparaison avec un modèle seul (DESIGN C-35), faite avant l'OCR sur le run `243cce92_nojudge-3`. À refaire seulement si les règles ou les modèles de génération changent.
+
 *Mesure du 2026-12-04 : 16 documents, 182 questions, un passage par système, juge sur 20 questions par système.*
 
 ## En bref
@@ -10,7 +12,7 @@ On a donné à trois modèles, seuls, chaque document du jeu d'entraînement en 
 - **Les citations tiennent, sauf avec Gemini Flash.** Haiku seul et GPT-6 Luna retrouvent 99 % de leurs citations mot pour mot, et le juge les trouve fidèles. Gemini Flash en invente davantage : 94 % retrouvées, 85 % jugées fidèles. Seules 85 % de ses questions passent les contrôles automatiques du produit, et un document sur 16 est revenu illisible.
 - **Seul, un modèle laisse des indices.** GPT-6 Luna met la bonne réponse en première position 87 fois sur 100, Haiku 39 fois (hasard : 25 ; QuizTonic : 14, parce qu'il mélange les options). Avec Haiku seul, la bonne réponse est la plus longue 62 fois sur 100, contre 42 avec QuizTonic. Le mélange s'ajouterait sans frais à un modèle seul ; la longueur, non. Pourtant, un modèle qui devine en voyant seulement les options (mélangées) réussit à peu près autant partout : 78 % pour QuizTonic, de 81 à 85 % pour les modèles seuls, un écart dans le bruit.
 - **QuizTonic couvre mieux le document** : 88 % des parties du document ont une question, contre 72 à 84 % pour les modèles seuls. Seul, un modèle s'attarde sur certaines parties et en oublie d'autres.
-- **Prix** : Haiku seul (0,07 centime par question) et GPT-6 Luna (0,03) coûtent 3 à 8 fois moins que QuizTonic (0,25). Gemini Flash coûte deux fois plus (0,48) pour un résultat moins bon. Les temps d'attente sont comparables : 39 à 71 s en moyenne par quiz, 57 s pour QuizTonic.
+- **Prix par question livrée** : Haiku seul (0,0007 $, moins d'un millième d'euro) et GPT-6 Luna (0,0003 $) coûtent 3 à 8 fois moins que QuizTonic (0,0025 $). Gemini Flash coûte deux fois plus (0,0048 $) pour un résultat moins bon. Les temps d'attente sont comparables : 39 à 71 s en moyenne par quiz, 57 s pour QuizTonic.
 
 **Ce que ça veut dire pour QuizTonic.** On ne peut pas vendre QuizTonic avec l'idée qu'« un LLM seul se trompe souvent » : avec de bonnes consignes, un bon petit modèle produit des questions justes et bien citées, pour bien moins cher. Ce qui est mesuré en faveur de QuizTonic :
 - la couverture de tout le document ;

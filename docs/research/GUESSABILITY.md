@@ -1,5 +1,7 @@
 # Pourquoi les questions de QuizTonic se devinent sans lire le document
 
+> **État au 2026-12-04** : à jour — le constat tient (4 questions sur 5 se devinent sans le document) ; la piste A est en production (DESIGN C-31, mesure dans [`PROMPT_A.md`](../../evals/results/bench-v1/PROMPT_A.md)) et la piste B est écartée. Les deux décisions produit (questions sur ce que seul le document dit, part de questions à réponses multiples) restent à trancher.
+
 | | |
 |---|---|
 | **Date** | 2026-12-03 et 2026-12-04 |

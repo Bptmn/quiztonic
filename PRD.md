@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Version** | 0.21 (voir l'historique en fin de document) |
-| **Date** | 2026-11-27 |
+| **Version** | 0.22 (voir l'historique en fin de document) |
+| **Date** | 2026-12-04 |
 | **Auteur** | Baptiste Veyrard |
 | **Statut** | Document vivant : il évolue au fil du développement |
 | **Portée** | MVP, puis v1 par itérations (4 à 6 semaines à temps partiel au total) |
@@ -233,7 +233,7 @@ Priorités : **P0** = MVP ; **P1** = v1, livrée par les itérations qui suivent
 | N-3 | P1 | **Juge d'évaluation indépendant** : différent du vérifieur du pipeline (autre modèle, ou au minimum autre famille et autre prompt), et calibré sur la référence d'annotation (N-2). | Pour le juge comme pour le vérifieur, mesurés contre la référence : **sensibilité ≥ 0,80** (il arrête au moins 8 questions défectueuses sur 10) et **spécificité ≥ 0,90** (il garde au moins 9 questions saines sur 10), publiées avec leur intervalle de confiance. La référence ne compte que 12 questions défectueuses : la sensibilité y reste grossière (un intervalle d'environ 40 points), et les défauts plantés (`replay-verifier --plant`) la complètent. **État du juge au 2026-12-04 (v0.18)** : mesuré (`evals/results/bench-v1/JUDGE_CALIBRATION.md`). Seuil atteint pour la **clé exacte** (définition du §10.1 ; sur le jeu d'examen, 8 défauts sur 8 et 22 questions saines sur 22) et pour la **fidélité** (5 sur 5 et 23 sur 24), sur des échantillons petits. Distracteurs plausibles, justesse de difficulté et autonomie de l'énoncé ne sont pas couverts par la référence : leurs taux restent indicatifs. |
 | N-4 | P1 | **Évaluation rejouable en une commande**, qui produit un rapport (JSON et Markdown) versionné dans le repo. | Deux exécutions sur la même configuration donnent des métriques comparables (écart documenté). Le rapport indique la configuration, les modèles, les versions et la date. |
 | N-5 | P1 | **Références de comparaison** : (a) génération RAG naïve top-k sans vérification ; (b) pipeline sans boucle de vérification (ablation). | Le rapport chiffre le gain de couverture et de fidélité par rapport à (a) et (b). |
-| N-6 | P1 | **Smoke eval en CI** sur chaque PR : 2 à 3 documents (niveau `smoke` du benchmark, environ 0,10 $), coût plafonné à moins de 0,50 $ par exécution, la PR échoue si un seuil n'est pas atteint. Évaluation complète à la demande et sur tag de release. | Les seuils sont définis dans le repo (manifeste du benchmark). Les secrets ne sont pas exposés aux PR de forks (smoke eval sautée, signalée). |
+| N-6 | P1 | **Smoke eval en CI** sur chaque PR : 2 à 3 documents (niveau `smoke` du banc qualité, environ 0,08 $), coût plafonné à moins de 0,50 $ par exécution, la PR échoue si un seuil n'est pas atteint. Évaluation complète à la demande et sur tag de release. | Les seuils sont définis dans le repo (manifeste du benchmark). Les secrets ne sont pas exposés aux PR de forks (smoke eval sautée, signalée). |
 
 ### 8.2 Performance
 
@@ -333,7 +333,7 @@ Priorités : **P0** = MVP ; **P1** = v1, livrée par les itérations qui suivent
 
 ### 10.2 Critères de sortie du MVP
 
-*L'état de chaque critère et les mesures qui le justifient figurent dans le [README](README.md#état-du-mvp), pas dans ce document.*
+*L'état de chaque critère et les mesures qui le justifient figurent dans le [bilan du MVP](docs/MVP.md) et dans [l'état du projet](docs/STATUS.md), pas dans ce document.*
 
 - Un PDF avec couche texte ou un texte envoyé à l'API, lancée dans Docker, renvoie un quiz vérifié avec citations, mélangeant questions `single` et `multiple` si demandé.
 - 100 % des citations sont valides (F-9) et aucune erreur 500 ne survient sur l'évaluation minimale (N-27).
@@ -407,19 +407,26 @@ Ces questions seront tranchées pendant le développement, au plus tard à l'ét
 | # | Question | Impact | Proposition | Échéance |
 |---|---|---|---|---|
 | Q-1 | **Plateforme d'hébergement** de l'instance publique : timeout HTTP ≥ échéance serveur + marge, ≤ 20 $/mois, région UE souhaitable. | Échéance F-16, budget N-25 | À comparer à la conception (conteneurs serverless ou petite VM) | Itération 3 |
-| Q-2 | **Modèles du MVP** avant benchmark, et **liste des candidats** du benchmark. | Coût, qualité | **Tranchée par le benchmark du 2026-12-02** (`evals/results/BENCHMARK.md`, DESIGN §10.2) : `anthropic/claude-haiku-5.5` en génération, `openai/gpt-oss-120b` en vérification (au lieu de `openai/gpt-6-luna` au MVP), `openai/text-embedding-3-small`. 8 générateurs et 5 vérifieurs de familles différentes ont été mesurés | Itération 1 |
-| Q-3 | **Licence** du repo. | Réutilisation, compatibilité du corpus | **Tranchée : MIT** (toutes les dépendances retenues sont compatibles) | — |
-| Q-4 | **Composition exacte du corpus** et droit de le redistribuer dans le repo. | N-1 | Résolue en 0.14 : benchmark `evals/datasets/bench-v1/` (33 documents, licences et attributions dans son `LICENSE.md`), choisi par l'audit de `docs/research/AUDIT_BENCHMARK_V1.md`. Politique de licences décidée en 0.15 : CC0, CC BY, domaine public, Licence Ouverte 1.0 et 2.0, et CC BY-SA pour des fichiers de données seulement | Itération 1 |
-| Q-5 | **Code HTTP quand aucune question n'est validée** (budget ou échéance épuisés). | Contrat d'API | **Tranchée** (DESIGN §12.4) : 422 `no_valid_question` si les tentatives ont abouti mais ont toutes été rejetées, 503 `upstream_unavailable` si la majorité ont échoué sur des erreurs d'OpenRouter ou sur des dépassements de délai des appels aux modèles (v0.4) ; 503 `credit_limit_reached` si la limite de crédit a été atteinte | — |
 | Q-6 | **Distribution des clés de démo** de l'instance publique : publiées avec un quota très faible, ou données sur demande ? | Budget, exposition | Sur demande, avec un quota faible | Itération 3 |
 | Q-7 | **Valeurs par défaut** des limites (débit, simultanéité, échéance, budget de tentatives, pages OCR). | Expérience et coût | Celles du document, à ajuster après les mesures | Itération 1 |
 | Q-8 | **Focus par sections dans un PDF** : la détection des titres dans un PDF n'est pas fiable. | F-11 | MVP : plages de pages pour un PDF, titres pour du texte ou du Markdown ; sections PDF si une détection fiable se révèle simple | Itération 2 |
 | Q-9 | **Passage à Python 3.15** une fois l'écosystème prêt. | Maintenance | Revoir à la release de la v1 | v1 |
-| Q-10 | **Définition de la couverture** : zones de taille égale (proposée) ou sections structurelles pondérées ? | O2, cible §10 | **Tranchée : zones de taille égale**, aussi utilisées par le planificateur (DESIGN §6) | — |
 | Q-11 | **Pertinence pédagogique** (questions sur les notions importantes plutôt que sur des détails) : faut-il une métrique dédiée ? | Qualité perçue | Critère du juge, sans cible chiffrée en v1 | Itération 1 |
 | Q-12 | **Explication par option** pour les questions à réponses multiples (pourquoi chaque option est vraie ou fausse). | Valeur pédagogique, coût | Explication globale au MVP ; explication par option si le surcoût mesuré est faible | Itération 1 |
 | Q-13 | **Frontière entre facile et moyen (F-10)** : les définitions se chevauchent sur le rappel reformulé (une question qui reformule un seul fait explicite est à la fois du « rappel d'un fait explicite » et de la « reformulation »). Le vérifieur et le juge classent donc différemment, et le réglage de la tâche 12b a buté dessus (voir `evals/results/TUNING.md`). Constat du 2026-12-01 (`evals/results/COST.md`, 3 runs) : les rejets de difficulté viennent d'abord des questions difficiles (25 sur 37), puis des moyennes (12 sur 37). Une définition opérationnelle de « moyen » a été reportée, car son gain attendu reste sous le bruit de mesure. | Justesse de difficulté, rejet au premier passage, justesse du juge | Préciser la frontière après annotation humaine (N-2) : par exemple, « moyen » exige de reformuler avec d'autres mots ou de relier cause et conséquence, « facile » accepte la reprise quasi littérale | Itération 1 |
 | Q-14 | **Jobs asynchrones** (`POST /v1/jobs`, puis polling ou webhook) pour les PDF de plus de 30 pages à OCRiser et pour l'audio. | Mode synchrone (D1), exploitation (stockage temporaire, nettoyage) | À trancher selon la demande des intégrateurs ; d'ici là, le plafond de pages OCRisées (F-35) borne le temps de traitement. | Après la v1 |
+
+### Questions tranchées
+
+Gardées pour leurs numéros, que d'autres documents citent.
+
+| # | Question | Réponse |
+|---|---|---|
+| Q-2 | **Modèles du MVP** avant benchmark, et **liste des candidats** du benchmark. | **Tranchée par le benchmark du 2026-12-02** (`evals/results/BENCHMARK.md`, DESIGN §10.2) : `anthropic/claude-haiku-5.5` en génération, `openai/gpt-oss-120b` en vérification (au lieu de `openai/gpt-6-luna` au MVP), `openai/text-embedding-3-small`. 8 générateurs et 5 vérifieurs de familles différentes ont été mesurés |
+| Q-3 | **Licence** du repo. | **Tranchée : MIT** (toutes les dépendances retenues sont compatibles) |
+| Q-4 | **Composition exacte du corpus** et droit de le redistribuer dans le repo. | Résolue en 0.14 : benchmark `evals/datasets/bench-v1/` (33 documents, licences et attributions dans son `LICENSE.md`), choisi par l'audit de `docs/research/AUDIT_BENCHMARK_V1.md`. Politique de licences décidée en 0.15 : CC0, CC BY, domaine public, Licence Ouverte 1.0 et 2.0, et CC BY-SA pour des fichiers de données seulement |
+| Q-5 | **Code HTTP quand aucune question n'est validée** (budget ou échéance épuisés). | **Tranchée** (DESIGN §12.4) : 422 `no_valid_question` si les tentatives ont abouti mais ont toutes été rejetées, 503 `upstream_unavailable` si la majorité ont échoué sur des erreurs d'OpenRouter ou sur des dépassements de délai des appels aux modèles (v0.4) ; 503 `credit_limit_reached` si la limite de crédit a été atteinte |
+| Q-10 | **Définition de la couverture** : zones de taille égale (proposée) ou sections structurelles pondérées ? | **Tranchée : zones de taille égale**, aussi utilisées par le planificateur (DESIGN §6) |
 
 ---
 
@@ -511,3 +518,4 @@ Calendrier indicatif pour 4 à 6 semaines à temps partiel. Chaque phase se term
 | 0.19 | 2026-12-04 | N-17 : exactement une trace par génération, et rien d'autre par défaut. Les outils de mesure en ligne de commande (évaluations, benchmark, rejeux) ne tracent plus que sur demande, `--langsmith` : en novembre, leurs appels isolés faisaient 98 % des traces et ont épuisé le quota gratuit le 2 décembre, si bien que plus aucun quiz n'était tracé. N-4 : plus d'expérience LangSmith, le rapport versionné dans le repo suffit (décision de l'auteur). |
 | 0.20 | 2026-12-04 | F-35 livrée : les pages PDF sans texte exploitable sont lues par un modèle de vision. F-2 : la 422 `pdf_no_text_layer` ne vient plus que si l'OCR est désactivé, ne lit rien ou échoue, et son message le dit. F-4 : plafond de 30 pages à OCRiser, 413 avant tout appel de modèle. F-35 : erreurs de caractères, coût et latence mesurés sur des pages réelles ; transcription douteuse rejetée et retentée une fois ; 422 quand l'OCR perd plus de la moitié des pages qui portent du texte. | Implémentation de F-35 et mesure du 2026-12-04 (`evals/results/OCR.md`) : sur des pages de livres, le coût par page vaut environ trois fois l'estimation faite sur des pages synthétiques peu denses ; étude des projets open source (`docs/research/INGESTION_OSS.md`, R1) |
 | 0.21 | 2026-12-04 | F-38 : la comparaison de modèles passe par le banc qualité, un run par configuration candidate comparé à la référence avec son intervalle ; la commande dédiée et les suites d'évaluation `mini`, `fiction` et `long`, dont les documents sont dans le banc, sont retirées. Les deux outils de mesure s'appellent désormais « banc qualité » (les quiz) et « banc lecture » (les fichiers). | Décision du 2026-12-04 : trois noms (« suites figées », « benchmark », « corpus de test ») brouillaient ce que chaque outil mesure (DESIGN 0.28, C-37). |
+| 0.22 | 2026-12-04 | F-26 précise ce que le rapport dit d'un coût incomplet (appel coupé par un délai) ou estimé (revue du projet, #23). §12 : les questions tranchées (Q-2, Q-3, Q-4, Q-5, Q-10) sortent du tableau des questions ouvertes, avec leur réponse. |

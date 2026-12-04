@@ -4,12 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 QuizTonic is a FastAPI + LangGraph API that turns text, Markdown or PDF into verified multiple-choice quizzes. Each question cites the passage that justifies it, and a second model, from another family, re-checks the answers before delivery. `PRD.md` covers what and why, and `DESIGN.md` covers how. They are in French, like `README.md` and the reports in `evals/results/` and `docs/research/`. Code, comments, tests and commit messages are in English.
 
+**Start here:** `docs/STATUS.md` says where the project stands (versions, defaults, valid bench references, pending decisions); `docs/README.md` indexes every document. Work in progress is in `gh pr list` and the `claude/*` branches, never in a file.
+
 ## Writing for people and for other sessions
 
 - **For Baptiste** (chat replies, final reports, PR descriptions, artifacts, and the summary at the top of reports in `evals/results/` and `docs/research/`), write in plain, popularized French:
   - start with what changed and what it means for the product, then what he must decide;
   - explain or drop the jargon;
   - use round numbers and few identifiers;
+  - give amounts in euros as decimals (0,05 €), never in cents or bare dollars (measurement reports keep their dollars);
   - leave the full detail to the body of the report or a linked file.
 - **For another Claude session** (briefs, cross-session messages, handoff notes), be as dense and precise as is useful.
 
@@ -18,7 +21,7 @@ QuizTonic is a FastAPI + LangGraph API that turns text, Markdown or PDF into ver
 Python 3.14 with uv.
 
 ```bash
-make install     # uv sync
+make install     # uv sync --locked, then installs the pre-commit hooks (ruff, gitleaks)
 make lint        # ruff check, ruff format --check, shellcheck start_demo.sh
 make format      # ruff fix and format
 make typecheck   # mypy --strict on src and evals
@@ -82,19 +85,19 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 
 **Request flow** (DESIGN §3): `api/routes.py` → `QuizService.generate` (`service.py`) → ingestion → passage index → LangGraph graph → assembled quiz with a `GenerationReport` (cost, coverage, warnings).
 
-**Layering** (DESIGN §2)
+**Layering** (DESIGN §2, enforced by `tests/unit/test_layers.py`: a new top-level module needs a layer there)
 - `domain` depends on nothing. `ingestion`, `retrieval` and `llm` depend on `domain`, and `generation` on those three.
-- `service` orchestrates.
-- `api` and `cli` use only `service` and `domain`.
-- The API DTOs (`api/schemas.py`) are separate from the domain models.
+- `service` orchestrates; `wiring` builds the real dependencies; `api` uses `service`, `domain` and `wiring`.
+- `cli` (the product CLI) has `hash-key` only. The measurement commands live in `cli/measure/` and are added only when the checkout holds `evals/`, so the Docker image has none of them (`tests/unit/test_cli_package.py`).
+- The API request DTOs (`api/schemas.py`) are separate from the domain models; the success response reuses the domain `QuizResult`, and the OpenAPI snapshot test guards that contract.
 
-**Wiring:** `wiring.py` builds the real dependencies once (httpx clients, model catalog, models per task, embeddings). The API lifespan and the eval CLI share them. `create_app(settings=None, *, service=None, catalog=None)` takes fakes in tests.
+**Wiring:** `wiring.py` builds the real dependencies once (httpx clients, model catalog, models per task, embeddings). The API lifespan and the measurement commands share them. `create_app(settings=None, *, service=None, catalog=None)` takes fakes in tests.
 
 **Ingestion:** `ingestion/sources.py` → `normalize.py` (NFKC) → `segment.py` → `language.py` (FR/EN).
 - Markdown headings delimit sections.
 - Passages are 1,200 characters with 150 of overlap, and never cross a section boundary.
 - Offsets are absolute in `Document.text`, and citations resolve against them.
-- PDFs are read page by page with pypdfium2 (`pdf.py`). A page without usable text is skipped with a reason, and the report names it.
+- PDFs are read page by page with pypdfium2 (`pdf.py`). A page without a usable text layer (scan, vector text, figure) goes to OCR by a vision model (F-35, DESIGN §4.2); a page OCR cannot read is skipped, and the report names it.
 
 **Index:** `retrieval/index.py` `PassageIndex` is a numpy matrix with cosine similarity, built per request and never persisted. It has three uses:
 - related passages for hard questions;
@@ -103,16 +106,17 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 
 **Graph** (`generation/graph.py`)
 - The parent graph runs `plan`, then one `Send("solve_slot")` per slot, then `replan` (replacement waves), then finalize.
-- `solve_slot` is a subgraph: generate → deterministic prechecks (`checks.py`) → LLM verification (`verifier.py`) → regeneration on failure.
+- `solve_slot` is a subgraph: generate → deterministic prechecks (`checks.py`) → LLM verification (`verifier.py`) → blind check of undetermined options (`blind_check`, C-26) → accept, or regeneration on failure.
 - The plan (`planner.py`) is deterministic and seeded: N equal-size zones for N questions. This is what guarantees coverage, and it does not use retrieval.
 - Objects that cannot be serialized (document, index, models, budget, deadline, collector) live in the LangGraph runtime context (`GenerationContext`, passed through `context_schema`), not in the state.
 - The collector records each question as soon as it is accepted, so a deadline yields a partial quiz without losing accepted questions.
 
 **Models** (`llm/`)
-- Models are routed per task: `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS` and `__JUDGE`.
+- Models are routed per task: `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__BLIND`, `__OCR`, `__EMBEDDINGS` and `__JUDGE` (the judge serves the measurements only).
 - Generation and verification must come from different model families, unless `QUIZTONIC_ALLOW_SAME_FAMILY` is set.
 - `CostTracker` is a LangChain callback, one per request, that adds up the cost per `task:*` tag. A cost is never a silent zero: when the provider omits it, it is estimated and flagged as estimated.
 - Prompts are versioned Markdown files in `llm/prompts/`.
+- `uv run python -m quiztonic.smoke` checks the configured models live (paid, a few cents).
 
 **Errors:** domain exceptions carry a stable machine code (`domain/errors.py`) and become RFC 9457 problems (`api/problems.py`). Any exception from a model call is turned into a domain error.
 
@@ -129,6 +133,7 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
   - `tests/api/` goes through `httpx.ASGITransport`, with no server and no port.
 - **OpenRouter HTTP:** mocked with `respx`.
 - **PDF fixtures:** generated by `tests/fixtures/make_pdfs.py`.
+- **CLI tests:** read the command tree with `tests/support/cli.py` (`command_names`, `option_names`) or compare `plain(result.output)`; never parse Typer's rich `--help`, whose boxes and wrapping follow the terminal (CI forces a styled one). Patch a measurement command's settings with `patch_measure_settings`.
 
 ## Benchmark
 
@@ -137,6 +142,7 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the q
 - **Never edit a frozen folder**, and never update a pin in `tests/unit/test_bench_freeze.py` to make a test pass. A change to the data is a new version: MINOR or PATCH for additions and docs, a new `bench-v<N>` folder for anything a run measures.
 - **The `test` split is for milestones:** at most 3 reads per version, each with `--reason`. Tune on `dev`.
 - **Compare with `quiztonic quality compare`:** only runs with the same core and tier. Report the interval and the number of runs. Never conclude on a gap of a few points from a single run.
+- **Replays read what the run read:** each run keeps, per document, the fingerprint of its text and the OCR transcripts (`DocumentReport.reading`); replays rebuild the same document and refuse a different one. A refusal means the ingestion changed since the run, or the run predates recorded readings and used OCR: replay a newer run, never work around it.
 - **When the ingestion changes,** `make reading-bench-check` shows what moved in bench-v1 and `make reading-check` what moved in the corpus. Record the bench-v1 fingerprints with `uv run quiztonic reading check --update` and mention it in the PR.
 - **New benchmark documents:** licences as in "Eval and test documents" above, recorded in the version's `LICENSE.md`. The CC BY-SA (data files only) and Licence Ouverte files that bench-v1 inherits from the corpus fit that policy.
 
@@ -146,5 +152,15 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the q
   - `F-n` for functional and `N-n` for non-functional requirements, and `D-n` for product decisions, all in the PRD;
   - `C-n` for design choices, in DESIGN §22;
   - `Q-n` for open questions.
-- **Behavior changes:** update `DESIGN.md`, and `PRD.md` if a requirement moves. Bump the version in the header and add a row to the version history at the end of the file.
-- **Measurements and their conclusions:** in `evals/results/*.md` (`COST.md`, `BENCHMARK.md`, `TUNING.md`), `evals/results/bench-v1/` (runs, `HISTORY.md`) and `docs/research/`.
+- **Behavior changes:** update `DESIGN.md`, and `PRD.md` if a requirement moves. Bump the version in the header and add a row to the version history at the end of the file. Update `docs/STATUS.md` when the versions, the defaults, a bench reference or a pending decision change.
+- **Measurements and their conclusions:** in `evals/results/*.md` (`COST.md`, `BENCHMARK.md`, `TUNING.md`), `evals/results/bench-v1/` (runs, `HISTORY.md`) and `docs/research/`; `evals/results/README.md` lists them. Each conclusion document opens with a status line (`> **État au …**`): keep it true.
+
+## Recurring mistakes
+
+Each happened at least twice; the rule is what prevents it.
+
+- **DESIGN versions and `C-n` collide between parallel sessions.** On a branch, write `0.next` and `C-new`; give the real numbers in the last commit, after merging `origin/feat/mvp`, then search for leftover markers.
+- **Pushing again while CI is red.** After each push, wait for the checks (`gh pr checks --watch`) and fix them before the next push.
+- **gitleaks false positives** on measurement reports: never name a field `key`, `token` or `secret` unless it is one. The pre-commit hook (installed by `make install`) and CI run gitleaks; check a new report type before pushing it.
+- **LangSmith left on by accident** (about 4 800 traces, quota gone): every new entry point that calls a model runs untraced unless `--langsmith`, with a test (`tests/unit/test_cli_tracing.py`).
+- **PR titles:** English, in the commit format `type(scope): summary` (the title becomes the merge commit); the description is in French, for Baptiste.
