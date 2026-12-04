@@ -115,10 +115,14 @@ quiztonic/
 │   ├── observability/
 │   │   ├── logging.py            # structlog JSON (lisible dans un terminal)
 │   │   └── tracing.py            # métadonnées LangSmith, run_id
-│   ├── cli.py                    # Typer : hash-key, rejeux, quality et reading (C-37)
-│   ├── cli_bench.py              # quiztonic quality (banc qualité) et reading (banc lecture)
-│   ├── cli_tracing.py            # traçage LangSmith des commandes : coupé par défaut, --langsmith
-│   └── cli_costs.py              # dépense des mesures : --judge, cache des réponses (C-30)
+│   └── cli/
+│       ├── __init__.py           # Typer : hash-key ; ajoute les commandes de mesure dans un checkout
+│       ├── tracing.py            # traçage LangSmith des commandes : coupé par défaut, --langsmith
+│       └── measure/              # commandes de mesure, hors de l'image Docker (C-25, C-37)
+│           ├── quality.py, reading.py   # banc qualité (quiztonic quality), banc lecture (reading)
+│           ├── replays.py, ocr.py       # rejeux des questions enregistrées, ocr-check
+│           ├── baseline.py, judge.py, annotate.py, belebele.py   # outillage du banc qualité
+│           └── costs.py          # dépense des mesures : --judge, cache des réponses (C-30)
 ├── evals/
 │   ├── datasets/bench-v1/        # banc qualité figé (C-25) ; corpus/ : banc lecture (C-37)
 │   ├── bench/                    # outillage du banc qualité
@@ -129,13 +133,14 @@ quiztonic/
     └── fixtures/                 # petits PDF et textes libres de droits
 ```
 
-Règle de dépendance : `domain` ne dépend de rien ; `ingestion`, `retrieval`, `llm` dépendent de `domain` ; `generation` dépend des trois ; `service` orchestre ; `api` et `cli` ne dépendent que de `service`, `domain` et `wiring`, la racine de composition qui construit les vraies dépendances. Tout le monde peut utiliser `config`, `observability.logging` et `png`. Trois précisions :
+Règle de dépendance : `domain` ne dépend de rien ; `ingestion`, `retrieval`, `llm` dépendent de `domain` ; `generation` dépend des trois ; `service` orchestre ; `api` ne dépend que de `service`, `domain` et `wiring`, la racine de composition qui construit les vraies dépendances. Tout le monde peut utiliser `config`, `observability.logging` et `png`. Trois précisions :
 
 - `retrieval` peut utiliser `llm` : l'adaptateur d'embeddings est un appel de modèle, il partage le suivi des coûts, le cache des réponses et la classification des erreurs ;
 - `observability.tracing` se place au niveau de `service` : les métadonnées d'une trace nomment les versions des consignes et les coûts ;
-- `smoke` (diagnostic) rend les vraies consignes : il se place au-dessus de `generation`.
+- `smoke` (diagnostic) rend les vraies consignes : il se place au-dessus de `generation` ;
+- la ligne de commande du produit (`cli`) n'a que `hash-key`. Les commandes de mesure (`cli.measure` : bancs, rejeux, contrôles) mesurent les paquets internes et peuvent donc les utiliser (`generation`, `ingestion`, `llm`, `wiring`), mais rien du produit ne les importe. Elles exécutent le code du dossier `evals/`, que le paquet installé n'embarque pas : `cli` ne les ajoute que si le checkout d'où le paquet est installé (installation éditable, `uv sync`) contient `evals/`, jamais depuis le dossier courant. L'image Docker n'a donc que `hash-key`.
 
-La règle est vérifiée en CI par `tests/unit/test_layers.py`, qui lit les imports avec `ast`, sans dépendance. Les commandes de mesure (`cli`, `cli_bench`, `cli_costs`) y ont encore quatre exceptions nommées, qui partiront avec elles du paquet livré.
+La règle est vérifiée en CI par `tests/unit/test_layers.py`, qui lit les imports avec `ast`, sans dépendance, et `tests/unit/test_cli_package.py` vérifie qu'une copie du paquet sans `evals/` n'a que `hash-key`.
 
 ---
 
@@ -743,7 +748,7 @@ Les réglages sont bornés au démarrage : durées et facteur de budget > 0, con
 - **Structure** visible dans LangSmith : ingestion (avec un run enfant `ocr` quand des pages passent par la vision, qui contient leurs appels de modèle et ne résume que les numéros de pages lues, vides et en échec) et indexation (fonctions `@traceable`), puis `plan`, et un sous-arbre par slot (`generate` → `precheck` → `verify`…) avec les appels de modèles. Les runs d'ingestion et d'indexation masquent leurs entrées et résument leurs sorties (`process_outputs` : type de source, tailles, langue et empreinte ; nombre de passages et dimension des vecteurs) : le texte complet du document n'y figure jamais.
 - **Une trace par quiz, et rien d'autre (v0.20, C-29)** :
   - *API* (`make run`, `make demo`, Docker) : le traçage suit `LANGSMITH_TRACING`, comme avant. Une génération donne exactement un run racine, `quiz_generation`, dont le `run_id` est le `trace_id`. Tout le reste est dedans : ingestion, indexation, graphe, et chaque appel de modèle (génération, vérification, contrôle à l'aveugle, régénérations, vagues de remplacement), y compris quand la génération échoue. Le contrôle du catalogue au démarrage, `/v1/ready` et les embeddings sont de simples requêtes HTTP : ils n'envoient aucun run. Les tests le vérifient hors ligne, avec un client LangSmith en mémoire et des modèles de test appelés par un runnable LangChain comme l'adaptateur OpenRouter (`tests/unit/test_tracing.py`, `tests/api/test_tracing.py`).
-  - *CLI* : aucune commande ne trace par défaut, même avec `LANGSMITH_TRACING=true`, que les cibles `make` chargent depuis `.env`. Le callback racine de Typer ouvre `tracing_context(enabled=False)` pour toute la commande (`quiztonic/cli_tracing.py`) : le traceur automatique de LangChain lit ce contexte avant l'environnement, et le cache du SDK rendrait une variable d'environnement posée au démarrage peu fiable. `--langsmith` réactive le traçage pour la commande et exige `LANGSMITH_API_KEY` (sinon erreur d'usage) ; `--no-langsmith` reste accepté et ne fait rien. Commandes concernées : `eval`, `benchmark`, `bench run`, `replay-verifier`, `answer-check`, `ocr-check`, `blind-solve`, `bench judge-calibrate`, `bench annotate-llm` et `bench belebele` ; `retrieval-check` n'appelle que les embeddings, qui ne produisent pas de run. Le diagnostic `python -m quiztonic.smoke` ne trace jamais.
+  - *CLI* : aucune commande ne trace par défaut, même avec `LANGSMITH_TRACING=true`, que les cibles `make` chargent depuis `.env`. Le callback racine de Typer ouvre `tracing_context(enabled=False)` pour toute la commande (`quiztonic/cli/tracing.py`) : le traceur automatique de LangChain lit ce contexte avant l'environnement, et le cache du SDK rendrait une variable d'environnement posée au démarrage peu fiable. `--langsmith` réactive le traçage pour la commande et exige `LANGSMITH_API_KEY` (sinon erreur d'usage) ; `--no-langsmith` reste accepté et ne fait rien. Commandes concernées : `eval`, `benchmark`, `bench run`, `replay-verifier`, `answer-check`, `ocr-check`, `blind-solve`, `bench judge-calibrate`, `bench annotate-llm` et `bench belebele` ; `retrieval-check` n'appelle que les embeddings, qui ne produisent pas de run. Le diagnostic `python -m quiztonic.smoke` ne trace jamais.
   - *Avec `--langsmith`* : une trace par document pour les évaluations et le benchmark (`eval_document`, qui contient `quiz_generation` et un run `judge` avec les appels du juge) ; une trace par commande pour les rejeux et les annotations (racine au nom de la commande, entrées réduites au modèle et aux noms de fichiers). Une trace de commande peut compter des milliers d'appels : `--langsmith` sert à examiner un petit run.
   - *Pourquoi* : en novembre, 4 901 traces racines, dont 92 quiz ; le reste était des appels de modèle isolés des outils de rejeu (3 740 pour `replay-verifier`, 589 pour `answer-check`, 372 pour `blind-solve`, 107 pour le juge). Le quota mensuel de l'offre gratuite (environ 5 000 traces) a été épuisé le 2026-12-02, et plus aucun quiz n'était tracé.
 - **Logs** : structlog en JSON sur stdout (Docker, fichiers, collecteurs), ou en lignes alignées et colorées quand stdout est un terminal, comme le recommande la documentation de structlog ; `QUIZTONIC_LOG_FORMAT` force l'un ou l'autre (`start_demo.sh` force `console` pour un journal relu dans le terminal) et `NO_COLOR` retire les couleurs. Chaque ligne porte `request_id` (lié par le middleware) et `trace_id` (lié par la route de quiz dès qu'il est généré) via `contextvars` : toutes les lignes suivantes de la requête, journal d'accès compris, portent les deux. Un événement par requête (`quiz_generated` : statut, latence, coût, livrées/demandées), un par phase d'OCR (`ocr_finished` : pages envoyées, lues, vides, en échec, budget, durée, coût ; `ocr_page_failed` par page en échec avec son code, `ocr_budget_exhausted`) et un par slot terminé (`slot_finished` : identifiant, zone, difficulté, type, remplaçant de, statut, tentatives, codes d'échec, erreurs fournisseur), pour diagnostiquer un quiz partiel sans trace. Uvicorn tourne avec `--no-access-log` : le journal d'accès JSON est celui de l'application ; `/v1/health`, interrogé par le healthcheck toutes les 30 s, n'y figure pas. Jamais de contenu de document ni de clé (testé, N-19).

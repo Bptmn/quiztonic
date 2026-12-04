@@ -1,20 +1,29 @@
+"""Replays and checks on stored runs: replay-verifier, retrieval-check, answer-check, key-rules,
+blind-solve, plus the hidden stubs of the retired ``eval`` and ``benchmark`` (DESIGN C-37).
+"""
+
 import asyncio
-import sys
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, cast
 
 import typer
-from pydantic import ValidationError
 
-from quiztonic.cli_tracing import LangSmithFlag, command_tracing, tracing_off_by_default
-from quiztonic.config import ReasoningEffort, Settings
-from quiztonic.domain.api_keys import generate_api_key, hash_api_key
+from quiztonic.cli.measure import import_evals
+from quiztonic.cli.measure.common import (
+    SUITE_HELP,
+    eval_settings,
+    offline_settings,
+)
+from quiztonic.cli.tracing import LangSmithFlag, command_tracing
+from quiztonic.config import ReasoningEffort
 from quiztonic.observability.logging import configure_logging
+
+replay_app = typer.Typer()
 
 
 class DefectKind(StrEnum):
-    """Mirrors ``evals.replay.DefectKind`` (``evals`` is importable only from the repo root)."""
+    """Mirrors ``evals.replay.DefectKind`` (``evals`` is imported only when a command runs)."""
 
     wrong_key = "wrong_key"
     true_distractor = "true_distractor"
@@ -22,69 +31,13 @@ class DefectKind(StrEnum):
     uncited_true_distractor = "uncited_true_distractor"
 
 
-app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
-
-SUITE_HELP = "Dataset folder of the recorded runs in evals/datasets (the quality bench by default)."
-
-
-@app.callback()
-def main(ctx: typer.Context) -> None:
-    """QuizTonic command line."""
-    # No command traces to LangSmith unless given --langsmith, even with LANGSMITH_TRACING=true.
-    tracing_off_by_default(ctx)
-
-
-@app.command("hash-key")
-def hash_key(
-    plain: Annotated[
-        bool,
-        typer.Option("--plain", help="Print only the key, then its hash, one per line (scripts)."),
-    ] = False,
-) -> None:
-    """Generate an API key and its SHA-256 hash."""
-    key = generate_api_key()
-    if plain:
-        typer.echo(key)
-        typer.echo(hash_api_key(key))
-        return
-    typer.echo(f"API key (give it to the client, shown only once): {key}")
-    typer.echo(f"Hash: {hash_api_key(key)}")
-    typer.echo("Store only the hash, in QUIZTONIC_API_KEY_HASHES (comma-separated); never the key.")
-
-
-def _eval_settings() -> Settings:
-    """Load settings; the evaluation does not serve HTTP, so API key hashes are optional."""
-    try:
-        return Settings()
-    except ValidationError as exc:
-        only_hashes_missing = all(
-            error["loc"] == ("api_key_hashes",) and error["type"] == "missing"
-            for error in exc.errors()
-        )
-        if not only_hashes_missing:
-            raise
-    return Settings(api_key_hashes=[])
-
-
-def _offline_settings() -> Settings:
-    """Settings for commands that call no model: the OpenRouter key may be absent."""
-    try:
-        return _eval_settings()
-    except ValidationError as exc:
-        allowed = {"OPENROUTER_API_KEY", "openrouter_api_key", "api_key_hashes"}
-        if any(
-            error["type"] != "missing" or str(error["loc"][0]) not in allowed
-            for error in exc.errors()
-        ):
-            raise
-    return Settings(openrouter_api_key="unused-offline", api_key_hashes=[])
-
-
 RETIRED_EVAL = (
     "`quiztonic eval` is retired: the eval suites mini, fiction and long now live in the quality "
     "bench (bench-v1, DESIGN C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
     "(or `make quality-smoke`); `--judge`, `--repeat`, `--no-cache` and `--langsmith` work there."
 )
+
+
 RETIRED_BENCHMARK = (
     "`quiztonic benchmark` is retired with the eval suites (DESIGN C-37). To compare models, run "
     "the quality bench once per configuration (QUIZTONIC_MODELS__GENERATION=... quiztonic quality "
@@ -93,7 +46,7 @@ RETIRED_BENCHMARK = (
 
 
 # Hidden stubs for one version: they say where the command went instead of "No such command".
-@app.command(
+@replay_app.command(
     "eval",
     hidden=True,
     context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
@@ -104,7 +57,7 @@ def eval_command() -> None:
     raise typer.Exit(code=2)
 
 
-@app.command(
+@replay_app.command(
     "benchmark",
     hidden=True,
     context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
@@ -115,7 +68,7 @@ def benchmark_command() -> None:
     raise typer.Exit(code=2)
 
 
-@app.command("replay-verifier")
+@replay_app.command("replay-verifier")
 def replay_verifier_command(
     sources: Annotated[
         list[Path],
@@ -159,8 +112,7 @@ def replay_verifier_command(
         raise typer.BadParameter(
             "--full-document replaces retrieved evidence", param_hint="--evidence-k"
         )
-    # The ``evals`` package lives at the repository root, outside the installed package.
-    sys.path.insert(0, str(Path.cwd()))
+    import_evals()
     from evals.candidates import Candidate, apply_candidate
     from evals.replay import report_stem, run_replay
     from evals.runner import load_manifest
@@ -175,7 +127,7 @@ def replay_verifier_command(
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
     configure_logging()
     settings = apply_candidate(
-        _eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
+        eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
     )
 
     async def _run() -> object:
@@ -226,7 +178,7 @@ def replay_verifier_command(
     )
 
 
-@app.command("retrieval-check")
+@replay_app.command("retrieval-check")
 def retrieval_check_command(
     sources: Annotated[
         list[Path],
@@ -246,7 +198,7 @@ def retrieval_check_command(
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
 ) -> None:
     """Measure the evidence recall of recorded questions (embeddings only, a fraction of a cent)."""
-    sys.path.insert(0, str(Path.cwd()))
+    import_evals()
     from evals.retrieval import retrieval_stem, run_retrieval_check
     from evals.runner import load_manifest
 
@@ -258,7 +210,7 @@ def retrieval_check_command(
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from/--oracle")
     configure_logging()
-    settings = _eval_settings()
+    settings = eval_settings()
 
     async def _run() -> object:
         from quiztonic.wiring import open_wiring
@@ -291,7 +243,7 @@ def retrieval_check_command(
     typer.echo(f"{report.questions} questions, embeddings cost {report.spent_usd:.6f} USD")
 
 
-@app.command("answer-check")
+@replay_app.command("answer-check")
 def answer_check_command(
     sources: Annotated[
         list[Path],
@@ -311,7 +263,7 @@ def answer_check_command(
     """Measure whether delivered questions can be guessed (costs real money)."""
     if budget_usd <= 0:
         raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
-    sys.path.insert(0, str(Path.cwd()))
+    import_evals()
     from evals.answer import report_stem, run_answer_check
     from evals.candidates import Candidate, apply_candidate
     from evals.runner import load_manifest
@@ -327,7 +279,7 @@ def answer_check_command(
     # The answering model is the verification-task model of these settings, so the catalog
     # check below covers the model id given on the command line.
     settings = apply_candidate(
-        _eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
+        eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
     )
 
     async def _run() -> object:
@@ -371,121 +323,7 @@ def answer_check_command(
     )
 
 
-class OcrCaseSet(StrEnum):
-    """Mirrors ``evals.ocr.CaseSet``."""
-
-    wikisource = "wikisource"
-    synthetic = "synthetic"
-    latency = "latency"
-
-
-@app.command("ocr-check")
-def ocr_check_command(
-    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap in USD.")],
-    model: Annotated[
-        str | None, typer.Option(help="Vision model to measure (default: the OCR task's).")
-    ] = None,
-    reasoning: Annotated[
-        ReasoningEffort | None, typer.Option(help="Reasoning effort of the vision model.")
-    ] = None,
-    sets: Annotated[
-        list[OcrCaseSet] | None,
-        typer.Option("--set", help="Case set (repeat; default: wikisource and synthetic)."),
-    ] = None,
-    corpus_dir: Annotated[
-        Path | None,
-        typer.Option(help="Corpus folder holding the files of `make reading-fetch` (git-ignored)."),
-    ] = None,
-    case_ids: Annotated[
-        list[str] | None, typer.Option("--case", help="Only this case id (repeat for several).")
-    ] = None,
-    side_px: Annotated[
-        int | None,
-        typer.Option(min=512, max=3000, help="Longest side of a rendered page, in pixels."),
-    ] = None,
-    quiz: Annotated[
-        bool, typer.Option(help="Generate a whole quiz per case instead of the OCR alone.")
-    ] = False,
-    count: Annotated[int, typer.Option(min=1, help="Questions per quiz with --quiz.")] = 10,
-    out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path(
-        "evals/results/ocr"
-    ),
-    langsmith: LangSmithFlag = False,
-) -> None:
-    """Measure the OCR of PDF pages: error rate, cost and latency (costs real money)."""
-    if budget_usd <= 0:
-        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
-    sys.path.insert(0, str(Path.cwd()))
-    from evals.corpus.manifest import CORPUS_DIR
-    from evals.ocr import (
-        load_cases,
-        parse_sets,
-        run_ocr_check,
-        run_quiz_check,
-        write_quiz_report,
-        write_report,
-    )
-
-    chosen = parse_sets([s.value for s in sets or (OcrCaseSet.wikisource, OcrCaseSet.synthetic)])
-    try:
-        cases = load_cases(chosen, corpus_dir or CORPUS_DIR)
-    except FileNotFoundError as exc:
-        raise typer.BadParameter(str(exc), param_hint="--corpus-dir") from None
-    if case_ids:
-        unknown = sorted(set(case_ids) - {case.id for case in cases})
-        if unknown:
-            raise typer.BadParameter(f"no case {unknown[0]!r} in these sets", param_hint="--case")
-        cases = [case for case in cases if case.id in case_ids]
-    configure_logging()
-    settings = _eval_settings()
-    settings.ocr.enabled = True
-    if model is not None:
-        settings.models.ocr = model
-    settings.reasoning.ocr = reasoning
-    if side_px is not None:
-        settings.ocr.side_px = side_px
-
-    async def _run() -> Path:
-        from quiztonic.wiring import open_wiring
-
-        async with open_wiring(settings) as wiring:  # no response cache: latency is measured
-            check = await wiring.catalog.current()
-            if not check.ok:
-                typer.echo("Catalog check failed, OCR check aborted:", err=True)
-                for error in check.errors:
-                    typer.echo(f"  - {error}", err=True)
-                raise typer.Exit(code=1)
-            if quiz:
-                quiz_report = await run_quiz_check(
-                    cases,
-                    settings=settings,
-                    service=wiring.service,
-                    count=count,
-                    budget_usd=budget_usd,
-                )
-                typer.echo(
-                    f"Spent {quiz_report.spent_usd:.4f} USD on {len(quiz_report.cases)} quizzes"
-                )
-                return write_quiz_report(quiz_report, out)
-            if wiring.models.ocr is None:
-                raise typer.Exit(code=1)
-            report = await run_ocr_check(
-                cases,
-                settings=settings,
-                model=wiring.models.ocr,
-                budget_usd=budget_usd,
-                sets=chosen,
-            )
-            typer.echo(f"Spent {report.spent_usd:.4f} USD on {len(report.pages)} pages")
-            return write_report(report, out)
-
-    inputs = {"model": settings.models.ocr, "sets": chosen, "quiz": quiz}
-    with command_tracing(langsmith, root="ocr-check", inputs=inputs):
-        written = asyncio.run(_run())
-    typer.echo(f"OCR check written: {written} (and the .json)")
-
-
-@app.command("key-rules")
+@replay_app.command("key-rules")
 def key_rules_command(
     runs: Annotated[
         list[Path],
@@ -536,14 +374,14 @@ def key_rules_command(
     missing = [path for path in [*runs, *replays, *blind, *whole, *paired] if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--runs/--replay/--blind")
-    sys.path.insert(0, str(Path.cwd()))
+    import_evals()
     from datetime import date
 
     from evals.blind import BlindReport, blind_verdicts
     from evals.key_rules import build_key_rules_report, group_runs, load_replays, write_key_rules
     from evals.runner import DATASETS_DIR
 
-    settings = _offline_settings()
+    settings = offline_settings()
     blind_reports = [BlindReport.model_validate_json(p.read_text(encoding="utf-8")) for p in blind]
     costs = [r.cost_per_call_usd for r in blind_reports if r.cost_per_call_usd is not None]
     loaded = {
@@ -569,7 +407,7 @@ def key_rules_command(
     typer.echo(f"Key rules written: {path} (and the .json next to it)")
 
 
-@app.command("blind-solve")
+@replay_app.command("blind-solve")
 def blind_solve_command(
     model: Annotated[str, typer.Option(help="Blind solver model (another family).")],
     budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap in USD.")],
@@ -611,7 +449,7 @@ def blind_solve_command(
     missing = [path for path in [*runs, *replays] if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--runs/--replay")
-    sys.path.insert(0, str(Path.cwd()))
+    import_evals()
     from collections import Counter
 
     from evals.blind import items_from_replay, items_from_runs, run_blind, unique_items
@@ -621,7 +459,7 @@ def blind_solve_command(
     from quiztonic.config import model_family
 
     configure_logging()
-    base = _offline_settings() if dry_run else _eval_settings()
+    base = offline_settings() if dry_run else eval_settings()
     family = model_family(model)
     taken = {model_family(base.models.generation), model_family(base.models.verification)}
     if family in taken:
@@ -688,15 +526,3 @@ def blind_solve_command(
         f"{sum(bool(o.accepted) for o in judged)}, spent {solved.spent_usd:.4f} USD, "
         f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )
-
-
-def _register_benches() -> None:
-    from quiztonic.cli_bench import quality_app, reading_app
-
-    app.add_typer(quality_app, name="quality")
-    app.add_typer(reading_app, name="reading")
-    # Former name of `quality` (DESIGN C-37), kept hidden for one version.
-    app.add_typer(quality_app, name="bench", hidden=True, deprecated=True)
-
-
-_register_benches()

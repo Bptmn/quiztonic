@@ -25,6 +25,7 @@ from evals.answer import (
 from evals.report import DocumentReport, SuiteReport, build_report
 from quiztonic.config import Settings
 from quiztonic.llm.port import ModelOutputError
+from tests.support.cli import patch_measure_settings
 from tests.support.service import CostedModel
 
 TODAY = date(2026, 12, 2)
@@ -477,8 +478,7 @@ def _patched_cli(monkeypatch: pytest.MonkeyPatch, *, ok: bool, calls: dict[str, 
 
     monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
     monkeypatch.setattr(answer_module, "run_answer_check", fake_run)
-    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
-    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    patch_measure_settings(monkeypatch, _settings)
     return cli_module.app
 
 

@@ -383,7 +383,7 @@ def test_baseline_command_refuses_the_test_split_and_runs_dry(
         return [{**_row(1e-7, 5e-7, 10**6, False), "id": "m/x"}]
 
     monkeypatch.setattr(bl, "fetch_catalog", catalog)
-    monkeypatch.setattr("quiztonic.cli_bench._bench", lambda name: bench)
+    monkeypatch.setattr("quiztonic.cli.measure.baseline.load_bench", lambda name: bench)
     dry = CliRunner().invoke(
         cli_module.app, ["bench", "baseline", "--tier", "dev", "--dry-run", "--model", "m/x"]
     )

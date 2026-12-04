@@ -20,6 +20,7 @@ from evals.bench.annotate_llm import (
 from quiztonic.config import Settings
 from quiztonic.domain.errors import UpstreamUnavailable
 from quiztonic.llm.port import ModelOutputError
+from tests.support.cli import patch_measure_settings
 from tests.support.service import CostedModel
 
 
@@ -152,7 +153,7 @@ async def test_run_annotation_retries_a_busy_provider_only() -> None:
 def test_annotate_llm_refuses_the_family_of_the_generator_or_verifier(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
+    patch_measure_settings(monkeypatch, _settings)
     items = tmp_path / "items.jsonl"
     items.write_text(items_to_jsonl(ITEMS), encoding="utf-8")
     base = ["bench", "annotate-llm", "--items", str(items), "--out", str(tmp_path / "l.json")]
