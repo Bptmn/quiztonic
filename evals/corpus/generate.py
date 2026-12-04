@@ -3,9 +3,10 @@
     uv run python -I evals/corpus/generate.py [--only ID ...]
 
 Each entry names a generator and its parameters. The inputs are the committed texts, the CC0
-texts of the ``mini`` suite and, for real scans, the Wikisource pages that ``fetch.py``
-downloads first. The output is deterministic (fixed seeds, reportlab in invariant mode, fixed
-ZIP timestamps), so a file can be regenerated instead of committed. When the entry has a
+texts of the former ``mini`` suite (read from their copies in ``bench-v1``) and, for real
+scans, the Wikisource pages that ``fetch.py`` downloads first. The output is deterministic
+(fixed seeds, reportlab in invariant mode, fixed ZIP timestamps), so a file can be regenerated
+instead of committed. When the entry has a
 ``ground_truth`` under ``generated/``, the generator writes the expected text there too: plain
 text for one page, a JSON object ``{"1": text, ...}`` for several.
 

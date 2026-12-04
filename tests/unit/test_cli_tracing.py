@@ -8,7 +8,6 @@ a root trace when nothing stops it.
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -21,11 +20,10 @@ from typer.testing import CliRunner
 
 import evals.bench.run as bench_run_module
 import evals.replay as replay_module
-import evals.runner as runner_module
 import quiztonic.cli as cli_module
 import quiztonic.observability.logging as logging_module
 import quiztonic.wiring as wiring_module
-from evals.runner import run_suite
+from evals.runner import _Evaluator, load_manifest
 from quiztonic.config import Settings
 from tests.graph.test_graph import always_pass
 from tests.support.service import CostedEmbeddings, TracedModel, build_service
@@ -49,16 +47,20 @@ def quiet(monkeypatch: pytest.MonkeyPatch, settings: Settings) -> None:
     monkeypatch.setattr(cli_module, "_eval_settings", lambda: settings)
 
 
+QUALITY_RUN = ["quality", "run", "--tier", "smoke", "--budget-usd", "0.2"]
+
+
 @pytest.fixture
-def fake_eval(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+def fake_run(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """``quiztonic quality run`` with its paid work replaced by a few model calls."""
     captured: dict[str, Any] = {}
 
-    async def run_eval(suite: str, out: Path, settings: Settings, **kwargs: Any) -> Path:
+    async def run_tier(*args: Any, **kwargs: Any) -> list[Path]:
         captured.update(kwargs)
         await model_calls()
-        return out / "report.md"
+        return []
 
-    monkeypatch.setattr(runner_module, "run_eval", run_eval)
+    monkeypatch.setattr(bench_run_module, "run_tier", run_tier)
     return captured
 
 
@@ -70,42 +72,37 @@ async def test_model_calls_trace_by_default_with_the_env_on() -> None:
 
 
 @pytest.mark.parametrize("flag", [[], ["--no-langsmith"]])
-def test_eval_sends_no_run_without_langsmith(fake_eval: dict[str, Any], flag: list[str]) -> None:
+def test_quality_run_sends_no_run_without_langsmith(
+    fake_run: dict[str, Any], flag: list[str]
+) -> None:
     with capture_runs(from_env=True) as client:
-        result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", *flag])
+        result = CliRunner().invoke(cli_module.app, [*QUALITY_RUN, *flag])
     assert result.exit_code == 0, result.output
     assert client.created == []
-    assert fake_eval.keys() == {"use_judge", "repeat", "cache"}
-    assert fake_eval["use_judge"] is False and fake_eval["repeat"] == 1
+    assert fake_run["use_judge"] is False and fake_run["repeat"] == 1
 
 
-def test_eval_with_langsmith_traces(fake_eval: dict[str, Any]) -> None:
+def test_quality_run_with_langsmith_traces(fake_run: dict[str, Any]) -> None:
     with capture_runs(from_env=True) as client:
-        result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--langsmith"])
+        result = CliRunner().invoke(cli_module.app, [*QUALITY_RUN, "--langsmith"])
     assert result.exit_code == 0, result.output
     assert len(client.created) == CALLS
 
 
-def test_langsmith_without_a_key_is_refused(fake_eval: dict[str, Any]) -> None:
+def test_langsmith_without_a_key_is_refused(fake_run: dict[str, Any]) -> None:
     with capture_runs() as client:  # tests/conftest.py removed LANGSMITH_API_KEY
-        result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--langsmith"])
+        result = CliRunner().invoke(cli_module.app, [*QUALITY_RUN, "--langsmith"])
     assert result.exit_code == 2
     assert "LANGSMITH_API_KEY" in result.output
-    assert fake_eval == {} and client.created == []
+    assert fake_run == {} and client.created == []
 
 
-def test_bench_subcommands_send_no_run_without_langsmith(monkeypatch: pytest.MonkeyPatch) -> None:
-    async def run_tier(*args: Any, **kwargs: Any) -> list[Path]:
-        await model_calls()
-        return []
-
-    monkeypatch.setattr(bench_run_module, "run_tier", run_tier)
+def test_deprecated_bench_alias_sends_no_run_without_langsmith(fake_run: dict[str, Any]) -> None:
     with capture_runs(from_env=True) as client:
-        result = CliRunner().invoke(
-            cli_module.app, ["bench", "run", "--tier", "smoke", "--budget-usd", "0.2"]
-        )
+        result = CliRunner().invoke(cli_module.app, ["bench", *QUALITY_RUN[1:]])
     assert result.exit_code == 0, result.output
     assert client.created == []
+    assert fake_run["use_judge"] is False
 
 
 @pytest.fixture
@@ -147,33 +144,32 @@ def test_replay_with_langsmith_is_one_trace_per_command(fake_replay: list[str]) 
     assert result.exit_code == 0, result.output
     roots = client.roots()
     assert [run["name"] for run in roots] == ["replay-verifier"]
-    assert roots[0]["inputs"] == {"model": "x/y", "suite": "mini", "sources": ["run.json"]}
+    assert roots[0]["inputs"] == {"model": "x/y", "suite": "bench-v1", "sources": ["run.json"]}
     assert client.trace_ids() == {str(roots[0]["id"])}
     assert len(client.created) == CALLS + 1
 
 
-async def test_eval_trace_is_one_per_document_with_its_quiz_and_judge(
-    settings: Settings, datasets: Path, tmp_path: Path
+async def test_quality_run_trace_is_one_per_document_with_its_quiz_and_judge(
+    settings: Settings, datasets: Path
 ) -> None:
-    """What ``--langsmith`` gives on eval and bench runs: one trace per document."""
+    """What ``--langsmith`` gives on quality bench runs: one trace per document."""
     manifest = datasets / "mini" / "manifest.yaml"
     entries = yaml.safe_load(manifest.read_text(encoding="utf-8"))
     manifest.write_text(yaml.safe_dump([*entries, {**entries[0], "id": "course-bis"}]))
     judge = TracedModel("test/judge", always_pass, "judge")
 
-    with capture_runs() as client:
-        report = await run_suite(
-            "mini",
-            build_service(settings, traced=True),
-            judge,
-            tmp_path,
-            settings=settings,
-            embeddings=CostedEmbeddings(),
-            datasets_dir=datasets,
-            today=date(2026, 12, 4),
-        )
+    evaluate = _Evaluator(
+        service=build_service(settings, traced=True),
+        judge=judge,
+        settings=settings,
+        embeddings=CostedEmbeddings(),
+        suite_dir=datasets / "mini",
+    )
 
-    assert [d.delivered for d in report.documents] == [2, 2]
+    with capture_runs() as client:
+        documents = [await evaluate(entry) for entry in load_manifest("mini", datasets)]
+
+    assert [d.delivered for d in documents] == [2, 2]
     roots = client.roots()
     assert [run["name"] for run in roots] == ["eval_document", "eval_document"]
     assert [run["inputs"]["document_id"] for run in roots] == ["course-fr", "course-bis"]

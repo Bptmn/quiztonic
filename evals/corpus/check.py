@@ -13,7 +13,7 @@ compared. PDFs that open are also audited page by page with
 
 The run is local and offline: no network, no LLM, no OpenRouter call. It writes
 ``results/ingestion_check.md`` (deterministic, committed) and exits with 1 on a mismatch or a
-missing file (run ``make corpus`` first).
+missing file (run ``make reading-fetch`` first).
 """
 
 import argparse
@@ -226,10 +226,11 @@ def report(rows: list[Row]) -> str:
     lines = [
         "# Contrôle d'ingestion du corpus",
         "",
-        "Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document passe par "
-        "l'ingestion actuelle (`ingest()`, plafonds par défaut), sans modèle ni réseau, et le "
-        "résultat est comparé à `expected.today` du manifeste. Colonne « audit » : "
-        "`docs/research/scripts/pdf_page_audit.py`, types de pages et pages qu'il enverrait "
+        "Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaque "
+        "document passe par l'ingestion actuelle (`ingest()`, plafonds par défaut), sans modèle "
+        "ni réseau, et le résultat est comparé à `expected.today` du manifeste. Colonne "
+        "« audit » : `docs/research/scripts/pdf_page_audit.py`, types de pages et pages qu'il "
+        "enverrait "
         "à l'OCR.",
         "",
         "## Bilan",

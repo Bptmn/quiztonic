@@ -9,7 +9,7 @@ Two pins per version:
   SHA-256 of the files that run, tiers, gates). It never changes inside a MAJOR: a change there
   is a new folder ``bench-v<MAJOR+1>``.
 
-Downloads are not in the repository; ``make bench-verify`` checks them where they are present.
+Downloads are not in the repository; ``make quality-verify`` checks them where they are present.
 """
 
 import json
@@ -167,8 +167,8 @@ def test_recorded_ingestion_matches_today_for_committed_files(bench: Benchmark) 
     """The ingestion still extracts the same text from every committed runnable file.
 
     A failure means the ingestion code changed: runs before and after no longer read the same
-    text. Check the difference with ``make bench-check``, then record it with
-    ``uv run quiztonic bench check --update`` and say so in the PR.
+    text. Check the difference with ``make reading-bench-check``, then record it with
+    ``uv run quiztonic reading check --update`` and say so in the PR.
     """
     recorded = json.loads(recorded_path(bench).read_text(encoding="utf-8"))
     settings = Settings(openrouter_api_key="unused-offline", api_key_hashes=[])

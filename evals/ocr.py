@@ -8,7 +8,7 @@ renders the pages to read, ``transcribe_pages`` reads them in parallel under the
 product does not send to OCR is scored on its text layer, so the error rate is the one of the
 text the quiz would be built from.
 
-Sets of cases (the files are those of ``make corpus``, git-ignored, hence ``--corpus-dir``):
+Sets of cases (the files are those of ``make reading-fetch``, git-ignored, hence ``--corpus-dir``):
 
 * ``wikisource``: the 19 proofread Wikisource pages (``ocr_truth/``), each JPEG scan wrapped
   as is in a one-page PDF at 150 dpi, like ``pdf_from_images`` of the corpus generator;
@@ -211,7 +211,7 @@ def _file(corpus_dir: Path, entry: Entry) -> Path:
         raise FileNotFoundError(f"{entry.id} has no file")
     path = corpus_dir / entry.path
     if not path.is_file():
-        raise FileNotFoundError(f"{path} is missing: run `make corpus` in that checkout")
+        raise FileNotFoundError(f"{path} is missing: run `make reading-fetch` in that checkout")
     return path
 
 

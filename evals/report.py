@@ -1,6 +1,5 @@
-"""Suite report: per-document results, aggregation, JSON and Markdown rendering."""
+"""Run report: per-document results, aggregation and Markdown rendering (DESIGN C-25)."""
 
-import json
 from collections import Counter
 from collections.abc import Sequence
 from datetime import date
@@ -242,27 +241,6 @@ def build_report(
         judge_cost_usd=judge_cost,
         total_cost_usd=generation_cost + judge_cost,
         cache=sum(cached, start=CacheStats()) if cached else None,
-    )
-
-
-def _base_stem(date_: str, config_hash: str, judge_skipped: bool) -> str:
-    return f"{date_}_{config_hash}{'_nojudge' if judge_skipped else ''}"
-
-
-def report_stem(report: SuiteReport, run: int | None = None) -> str:
-    """``<date>_<config hash>``, with ``_nojudge`` when the judge was skipped.
-
-    A tuning run without judge never overwrites the judged report of the same configuration.
-    ``run`` (1-based, for repeated runs) appends ``_r{run}``.
-    """
-    stem = _base_stem(report.date, report.config_hash, report.judge_skipped)
-    return stem if run is None else f"{stem}_r{run}"
-
-
-def to_json(report: SuiteReport) -> str:
-    return (
-        json.dumps(report.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)
-        + "\n"
     )
 
 
@@ -529,97 +507,6 @@ def to_markdown(report: SuiteReport) -> str:
                 f"{u.get('cost_usd', 0.0):.4f} $",
             ]
             for task, u in totals.tokens_by_task.items()
-        ],
-    )
-    return "\n".join(lines)
-
-
-class MetricSpread(BaseModel):
-    mean: float
-    min: float
-    max: float
-
-
-class RepeatSummary(BaseModel):
-    suite: str
-    date: str
-    config_hash: str
-    judge_skipped: bool
-    runs: int
-    report_stems: list[str]
-    metrics: dict[str, MetricSpread]
-
-
-def _run_metrics(report: SuiteReport) -> dict[str, float]:
-    """The comparable metrics of one run; a metric the run cannot compute is left out."""
-    totals = report.totals
-    metrics = {
-        "delivery_rate": totals.delivery_rate,
-        "generation_cost_usd": report.generation_cost_usd,
-        "latency_p50_s": report.latency_p50_s,
-        "latency_p95_s": report.latency_p95_s,
-    }
-    if "first_pass_rejection_rate" in report.averages:
-        metrics["first_pass_rejection_rate"] = report.averages["first_pass_rejection_rate"]
-    if totals.requested:
-        metrics["first_pass_rejection_rate_global"] = (
-            totals.first_pass_rejections / totals.requested
-        )
-    if totals.cost_per_delivered_usd is not None:
-        metrics["cost_per_delivered_usd"] = totals.cost_per_delivered_usd
-    if totals.delivered:
-        metrics["attempts_per_delivered"] = totals.attempts / totals.delivered
-    metrics.update(report.judge_averages)
-    return metrics
-
-
-def summarize_runs(reports: Sequence[SuiteReport]) -> RepeatSummary:
-    """Mean, min and max of the key metrics over repeated runs of the same configuration."""
-    first = reports[0]
-    per_run = [_run_metrics(r) for r in reports]
-    keys = sorted({key for metrics in per_run for key in metrics})
-    spreads = {}
-    for key in keys:
-        values = [metrics[key] for metrics in per_run if key in metrics]
-        spreads[key] = MetricSpread(mean=_mean(values), min=min(values), max=max(values))
-    return RepeatSummary(
-        suite=first.suite,
-        date=first.date,
-        config_hash=first.config_hash,
-        judge_skipped=first.judge_skipped,
-        runs=len(reports),
-        report_stems=[report_stem(r, k) for k, r in enumerate(reports, start=1)],
-        metrics=spreads,
-    )
-
-
-def summary_stem(summary: RepeatSummary) -> str:
-    return f"{_base_stem(summary.date, summary.config_hash, summary.judge_skipped)}_x{summary.runs}"
-
-
-def summary_to_json(summary: RepeatSummary) -> str:
-    return (
-        json.dumps(summary.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)
-        + "\n"
-    )
-
-
-def summary_to_markdown(summary: RepeatSummary) -> str:
-    lines = [
-        f"# Évaluation QuizTonic, suite `{summary.suite}`, synthèse de {summary.runs} répétitions",
-        "",
-        f"- Date : {summary.date}",
-        f"- Configuration : `{summary.config_hash}`",
-        "- Rapports : " + ", ".join(f"`{s}`" for s in summary.report_stems),
-        "",
-        "## Métriques",
-        "",
-    ]
-    lines += _table(
-        ["Métrique", "Moyenne", "Min", "Max"],
-        [
-            [name, f"{m.mean:.4f}", f"{m.min:.4f}", f"{m.max:.4f}"]
-            for name, m in summary.metrics.items()
         ],
     )
     return "\n".join(lines)
