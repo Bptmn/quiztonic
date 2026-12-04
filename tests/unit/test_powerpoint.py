@@ -221,3 +221,155 @@ def test_more_picture_slides_than_the_ocr_cap_is_413_before_any_picture_is_decod
         _ocr_pages(prs, max_ocr_pages=2)
     with pytest.raises(PayloadTooLarge, match="A picture of slide 1 is above the maximum"):
         _ocr_pages(prs)
+
+
+# --- sizes the file states are bounded before any pixel is decoded (N-14) -------------------
+
+PAGE = (1754, 1316)  # the page of a 10 x 7.5 in slide
+
+
+def _element(shape: object, *path: str) -> object:
+    from pptx.oxml.ns import qn
+
+    node = shape.element  # type: ignore[attr-defined]
+    for tag in path:
+        node = node.find(qn(tag))
+    return node
+
+
+def _repeat(shape: object, times: int) -> None:
+    """``times`` more copies of a picture shape on its slide, all showing the same image part."""
+    import copy
+
+    element = shape.element  # type: ignore[attr-defined]
+    for i in range(times):
+        clone = copy.deepcopy(element)
+        clone.find(".//{*}cNvPr").set("id", str(1000 + i))
+        element.getparent().append(clone)
+
+
+@pytest.fixture
+def resizes(monkeypatch: pytest.MonkeyPatch) -> list[tuple[int, int]]:
+    """Every size a picture is resized to while the pages are drawn."""
+    from PIL import Image
+
+    sizes: list[tuple[int, int]] = []
+    resize = Image.Image.resize
+
+    def spy(self: Image.Image, size: tuple[int, int], *args: object, **kwargs: object) -> object:
+        sizes.append(tuple(size))  # type: ignore[arg-type]
+        return resize(self, size, *args, **kwargs)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(Image.Image, "resize", spy)
+    return sizes
+
+
+@pytest.fixture
+def decodes(monkeypatch: pytest.MonkeyPatch) -> list[object]:
+    """Every picture decoded while the pages are drawn."""
+    from quiztonic.ingestion import powerpoint
+
+    calls: list[object] = []
+    load = powerpoint.load_picture
+
+    def spy(image: object, *, what: str) -> object:
+        calls.append(image)
+        return load(image, what=what)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(powerpoint, "load_picture", spy)
+    return calls
+
+
+def test_one_large_picture_shown_many_times_is_413_before_any_decoding(
+    decodes: list[object],
+) -> None:
+    prs = presentation()
+    big = _picture(size=(7000, 7000))  # 49 million pixels in a few dozen kilobytes
+    shape = slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(big), Inches(1), Inches(1), Inches(1), Inches(1)
+    )
+    _repeat(shape, 9)
+    with pytest.raises(PayloadTooLarge, match=r"slides to read by OCR \(1\) add up to 490 million"):
+        _ocr_pages(prs)
+    assert decodes == []
+
+
+def test_a_picture_shown_several_times_in_a_row_is_decoded_once(decodes: list[object]) -> None:
+    prs = presentation()
+    shape = slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(_picture()), Inches(1), Inches(1), Inches(1), Inches(1)
+    )
+    _repeat(shape, 3)
+    (page,) = _ocr_pages(prs)
+    assert page.image is not None and len(decodes) == 1
+
+
+def test_many_tiny_pictures_fill_the_budget_too(monkeypatch: pytest.MonkeyPatch) -> None:
+    from quiztonic.ingestion import powerpoint
+
+    monkeypatch.setattr(powerpoint, "MAX_PICTURE_PIXELS", 100_000)
+    prs = presentation()
+    shape = slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(_picture(size=(2, 2))), Inches(1), Inches(1), Inches(1), Inches(1)
+    )
+    _repeat(shape, 9)  # 10 placements of 4 pixels count 10 x 10,000
+    _ocr_pages(prs)
+    _repeat(shape, 1)
+    with pytest.raises(PayloadTooLarge, match="above the maximum of 0 million"):
+        _ocr_pages(prs)
+
+
+def test_a_huge_box_is_cut_to_the_page(resizes: list[tuple[int, int]]) -> None:
+    prs = presentation()
+    shape = slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(_picture()), Inches(0), Inches(0), Inches(1), Inches(1)
+    )
+    ext = _element(shape, "p:spPr", "a:xfrm", "a:ext")
+    ext.set("cx", str(10**12))  # type: ignore[attr-defined]
+    ext.set("cy", str(10**12))  # type: ignore[attr-defined]
+    (page,) = _ocr_pages(prs)
+    assert resizes and all(w <= PAGE[0] and h <= PAGE[1] for w, h in resizes)
+    assert _page(page.image).max() == 0  # the black left part of the picture covers the page
+
+
+def test_a_group_child_space_of_one_unit_is_cut_to_the_page(
+    resizes: list[tuple[int, int]],
+) -> None:
+    prs = presentation()
+    group = slide_with(prs, layout=6).shapes.add_group_shape()
+    group.shapes.add_picture(io.BytesIO(_picture()), Inches(1), Inches(1), Inches(1), Inches(1))
+    child_ext = _element(group, "p:grpSpPr", "a:xfrm", "a:chExt")
+    child_ext.set("cx", "1")  # type: ignore[attr-defined]
+    child_ext.set("cy", "1")  # type: ignore[attr-defined]
+    _ocr_pages(prs)
+    assert all(w <= PAGE[0] and h <= PAGE[1] for w, h in resizes)
+
+
+def test_a_picture_off_the_page_is_never_decoded(decodes: list[object]) -> None:
+    prs = presentation()
+    text_box(slide_with(prs, "Introduction"), SENTENCE * 3)
+    slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(_picture()), Inches(20), Inches(1), Inches(1), Inches(1)
+    )
+    pages = _ocr_pages(prs)
+    assert pages[1].skip_reason == "image" and pages[1].image is None
+    assert decodes == []
+
+
+def test_a_linked_picture_is_left_out_and_the_others_are_read() -> None:
+    prs = presentation()
+    text_box(slide_with(prs, "Introduction"), SENTENCE * 3)
+    linked = slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(_picture()), Inches(1), Inches(1), Inches(1), Inches(1)
+    )
+    blip = _element(linked, "p:blipFill", "a:blip")
+    embed = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"
+    link = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}link"
+    del blip.attrib[embed]  # type: ignore[attr-defined]
+    blip.set(link, "rId99")  # type: ignore[attr-defined]
+    slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(_picture()), Inches(1), Inches(1), Inches(1), Inches(1)
+    )
+    pages = _ocr_pages(prs, min_chars=10)
+    assert pages[1].skip_reason == "image" and pages[1].image is None
+    assert pages[2].image is not None
