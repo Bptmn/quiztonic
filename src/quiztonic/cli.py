@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from quiztonic.api.auth import generate_api_key, hash_api_key
 from quiztonic.cli_costs import CacheFlag, JudgeFlag, cache_summary, response_cache
+from quiztonic.cli_tracing import LangSmithFlag, command_tracing, tracing_off_by_default
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.observability.logging import configure_logging
 
@@ -26,8 +27,10 @@ app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
 
 
 @app.callback()
-def main() -> None:
+def main(ctx: typer.Context) -> None:
     """QuizTonic command line."""
+    # No command traces to LangSmith unless given --langsmith, even with LANGSMITH_TRACING=true.
+    tracing_off_by_default(ctx)
 
 
 @app.command("hash-key")
@@ -82,9 +85,7 @@ def eval_command(
     out: Annotated[Path, typer.Option(help="Directory of the JSON and Markdown reports.")] = Path(
         "evals/results"
     ),
-    no_langsmith: Annotated[
-        bool, typer.Option("--no-langsmith", help="Do not send a LangSmith experiment.")
-    ] = False,
+    langsmith: LangSmithFlag = False,
     judge: JudgeFlag = False,
     repeat: Annotated[
         int,
@@ -110,17 +111,17 @@ def eval_command(
     configure_logging()
     cache = response_cache(use_cache)
     try:
-        report_path = asyncio.run(
-            run_eval(
-                suite,
-                out,
-                _eval_settings(),
-                use_langsmith=not no_langsmith,
-                use_judge=judge,
-                repeat=repeat,
-                cache=cache,
+        with command_tracing(langsmith):  # one trace per document when on
+            report_path = asyncio.run(
+                run_eval(
+                    suite,
+                    out,
+                    _eval_settings(),
+                    use_judge=judge,
+                    repeat=repeat,
+                    cache=cache,
+                )
             )
-        )
     except CatalogCheckFailed as exc:
         typer.echo("Catalog check failed, evaluation aborted:", err=True)
         for error in exc.errors:
@@ -147,9 +148,7 @@ def benchmark_command(
         ),
     ] = 1,
     judge: JudgeFlag = False,
-    no_langsmith: Annotated[
-        bool, typer.Option("--no-langsmith", help="Do not send LangSmith experiments.")
-    ] = False,
+    langsmith: LangSmithFlag = False,
     reference: Annotated[
         list[Path],
         typer.Option(help="Report JSON of the current configuration (repeat for several runs)."),
@@ -187,23 +186,23 @@ def benchmark_command(
         raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
     configure_logging()
     cache = response_cache(use_cache)
-    report = asyncio.run(
-        benchmark_module.run_benchmark(
-            suite=suite,
-            task=task,
-            candidates_path=candidates,
-            settings=_eval_settings(),
-            repeat=repeat,
-            budget_usd=budget_usd,
-            use_judge=judge,
-            use_langsmith=not no_langsmith,
-            reference_paths=reference,
-            prior_paths=prior,
-            results_dir=Path("evals/results"),
-            out_dir=out,
-            cache=cache,
+    with command_tracing(langsmith):  # one trace per document when on
+        report = asyncio.run(
+            benchmark_module.run_benchmark(
+                suite=suite,
+                task=task,
+                candidates_path=candidates,
+                settings=_eval_settings(),
+                repeat=repeat,
+                budget_usd=budget_usd,
+                use_judge=judge,
+                reference_paths=reference,
+                prior_paths=prior,
+                results_dir=Path("evals/results"),
+                out_dir=out,
+                cache=cache,
+            )
         )
-    )
     stem = benchmark_module.benchmark_stem(report)
     decision = report.decision
     typer.echo(f"Benchmark written: {out / f'{stem}.md'} (and the .json next to it)")
@@ -249,6 +248,7 @@ def replay_verifier_command(
             "--full-document", help="Give the verifier every passage instead of retrieved evidence."
         ),
     ] = False,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Replay recorded candidates through another verifier model (costs real money)."""
     if budget_usd <= 0:
@@ -302,7 +302,9 @@ def replay_verifier_command(
                 evidence_k=None if full_document else (evidence_k or EVIDENCE_K),
             )
 
-    report = asyncio.run(_run())
+    inputs = {"model": model, "suite": suite, "sources": [path.name for path in sources]}
+    with command_tracing(langsmith, root="replay-verifier", inputs=inputs):
+        report = asyncio.run(_run())
     from evals.replay import ReplayReport
 
     report = cast("ReplayReport", report)
@@ -402,6 +404,7 @@ def answer_check_command(
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
     concurrency: Annotated[int, typer.Option(min=1, help="Parallel calls.")] = 10,
     seed: Annotated[int, typer.Option(help="Seed of the option shuffle.")] = 0,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Measure whether delivered questions can be guessed (costs real money)."""
     if budget_usd <= 0:
@@ -447,7 +450,9 @@ def answer_check_command(
                 seed=seed,
             )
 
-    report = asyncio.run(_run())
+    inputs = {"model": model, "suite": suite, "sources": [path.name for path in sources]}
+    with command_tracing(langsmith, root="answer-check", inputs=inputs):
+        report = asyncio.run(_run())
     from evals.answer import AnswerReport
 
     report = cast("AnswerReport", report)
@@ -580,6 +585,7 @@ def blind_solve_command(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Count the candidates to solve and spend nothing.")
     ] = False,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Ask a blind solver about candidates rejected only for undetermined options (paid)."""
     if not runs and not replays:
@@ -656,7 +662,8 @@ def blind_solve_command(
 
     from evals.blind import BlindReport, blind_stem
 
-    solved = cast("BlindReport", asyncio.run(_run()))
+    with command_tracing(langsmith, root="blind-solve", inputs={"model": model}):
+        solved = cast("BlindReport", asyncio.run(_run()))
     judged = [o for o in solved.outcomes if o.accepted is not None]
     cost = solved.cost_per_call_usd
     typer.echo(f"Blind solve written: {out / f'{blind_stem(solved)}.md'} (and the .json)")

@@ -614,7 +614,6 @@ async def run_benchmark(
     repeat: int,
     budget_usd: float,
     use_judge: bool,
-    use_langsmith: bool,
     reference_paths: Sequence[Path],
     results_dir: Path,
     out_dir: Path,
@@ -671,7 +670,7 @@ async def run_benchmark(
                     run, suite, settings, task, candidate, results_dir, reference,
                     priors=[(stem, r) for stem, r in priors if r.config_hash == digest],
                     estimate=last_spend,
-                    use_langsmith=use_langsmith, use_judge=use_judge, repeat=repeat, cache=cache,
+                    use_judge=use_judge, repeat=repeat, cache=cache,
                 )  # fmt: skip
                 spent += row.spent_usd
                 estimated = estimated or estimate_used
@@ -718,7 +717,6 @@ async def _measure(
     *,
     priors: Sequence[tuple[str, SuiteReport]],
     estimate: float | None,
-    use_langsmith: bool,
     use_judge: bool,
     repeat: int,
     cache: ResponseCache | None = None,
@@ -734,7 +732,6 @@ async def _measure(
                 suite,
                 results_dir,
                 apply_candidate(settings, task, candidate),
-                use_langsmith=use_langsmith,
                 use_judge=use_judge,
                 repeat=repeat,
                 cache=cache,

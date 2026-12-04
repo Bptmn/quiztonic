@@ -473,7 +473,6 @@ async def _run(
         "repeat": 1,
         "budget_usd": 10.0,
         "use_judge": True,
-        "use_langsmith": False,
         "reference_paths": [],
         "results_dir": tmp_path / "results",
         "out_dir": tmp_path / "out",
@@ -641,7 +640,7 @@ def test_benchmark_cli_passes_options(tmp_path: Path, monkeypatch: pytest.Monkey
     assert captured["budget_usd"] == 2.5
     assert captured["repeat"] == 2
     assert captured["use_judge"] is False
-    assert captured["use_langsmith"] is False
+    assert "use_langsmith" not in captured
     assert captured["reference_paths"] == [ref]
     assert captured["out_dir"] == out
     assert captured["suite"] == "mini"

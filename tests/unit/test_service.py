@@ -4,10 +4,8 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-import langsmith
 import pytest
 from langchain_core.messages import BaseMessage
-from langsmith.run_helpers import tracing_context
 
 import quiztonic.service as service_module
 from quiztonic.config import ReasoningSettings, Settings
@@ -24,6 +22,7 @@ from tests.graph.conftest import SECTIONS, markdown_course
 from tests.graph.test_graph import always_pass, always_valid, slot_number
 from tests.support.fakes import FakeEmbeddings
 from tests.support.service import CostedModel, build_service
+from tests.support.tracing import capture_runs
 
 MD = TextSource(text=markdown_course(SECTIONS), format="markdown")
 GERMAN = TextSource(
@@ -150,29 +149,13 @@ async def test_domain_errors_propagate(settings: Settings) -> None:
         await generate(build_service(settings), options=options)
 
 
-class _RecordingClient(langsmith.Client):
-    """LangSmith client that keeps runs in memory instead of sending them."""
-
-    def __init__(self) -> None:
-        super().__init__(api_key="test", auto_batch_tracing=False)
-        self.created: list[dict[str, Any]] = []
-        self.updated: list[dict[str, Any]] = []
-
-    def create_run(self, **kwargs: Any) -> None:  # type: ignore[override]
-        self.created.append(kwargs)
-
-    def update_run(self, run_id: Any, **kwargs: Any) -> None:  # type: ignore[override]
-        self.updated.append({"run_id": run_id, **kwargs})
-
-
 async def test_root_run_carries_trace_id_and_real_cost_metadata(settings: Settings) -> None:
-    client = _RecordingClient()
     trace_id = uuid.uuid7()
     marker = "Zorglub quantique unique 7f3a9c"
     source = TextSource(
         text=markdown_course(SECTIONS) + f"\n\n## M\n\n{marker}.", format="markdown"
     )
-    with tracing_context(enabled=True, client=client):
+    with capture_runs() as client:
         await build_service(settings).generate(
             source,
             QuizOptions(count=2, seed=3),
@@ -241,12 +224,11 @@ def test_trace_metadata_has_no_document_text(settings: Settings) -> None:
 
 
 async def test_ingestion_and_indexing_runs_summarize_their_outputs(settings: Settings) -> None:
-    client = _RecordingClient()
     marker = "Zorglub quantique unique 7f3a9c"
     source = TextSource(
         text=markdown_course(SECTIONS) + f"\n\n## M\n\n{marker}.", format="markdown"
     )
-    with tracing_context(enabled=True, client=client):
+    with capture_runs() as client:
         result = await build_service(settings).generate(
             source,
             QuizOptions(count=2, seed=3),
