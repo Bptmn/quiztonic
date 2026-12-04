@@ -216,3 +216,39 @@ def test_extracted_text_too_long_after_pdf_extraction():
 
     with pytest.raises(DocumentTooLong):
         ingest(PdfSource(data=read("text_3_pages.pdf")), Limits(max_chars=600, min_chars=100))
+
+
+def test_concurrent_extractions_never_call_pdfium_together(monkeypatch: pytest.MonkeyPatch):
+    # PDFium is not thread-safe: API uploads are ingested in worker threads, one at a time.
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from quiztonic.ingestion import pdf as pdf_module
+
+    real_document = pdf_module.pdfium.PdfDocument
+    open_documents = 0
+    most_open = 0
+    counter = threading.Lock()
+
+    class _Tracked(real_document):
+        def __init__(self, data: bytes) -> None:
+            nonlocal open_documents, most_open
+            with counter:
+                open_documents += 1
+                most_open = max(most_open, open_documents)
+            time.sleep(0.02)  # widen the window in which a second thread could enter
+            super().__init__(data)
+
+        def close(self) -> None:
+            nonlocal open_documents
+            super().close()
+            with counter:
+                open_documents -= 1
+
+    monkeypatch.setattr(pdf_module.pdfium, "PdfDocument", _Tracked)
+    data = read("text_3_pages.pdf")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: extract_pdf_pages(data, Limits()), range(4)))
+    assert all(len(pages) == 3 for pages in results)
+    assert most_open == 1
