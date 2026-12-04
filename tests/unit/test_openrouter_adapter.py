@@ -12,6 +12,7 @@ from pydantic import BaseModel, SecretStr
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached, UpstreamUnavailable
 from quiztonic.generation.schemas import CandidateQuestion
+from quiztonic.llm.ocr import PageTranscription
 from quiztonic.llm.openrouter import (
     OpenRouterStructuredModel,
     build_model_set,
@@ -274,11 +275,13 @@ def test_smoke_messages_render_with_the_shared_definitions() -> None:
     from quiztonic.llm.openrouter import _smoke_messages
 
     cases = _smoke_messages()
-    assert set(cases) == {"generation", "verification", "judge", "blind"}
+    assert set(cases) == {"generation", "verification", "judge", "blind", "ocr"}
+    image = cases["ocr"][1][-1].content[1]
+    assert image["image_url"]["url"].startswith("data:image/png;base64,")
     assert DIFFICULTY_RUBRIC in str(cases["generation"][1][0].content)
     assert "Correct indices" not in str(cases["blind"][1][-1].content)  # never the key
     for task, (_, messages) in cases.items():
-        if task == "blind":
+        if task in ("blind", "ocr"):
             continue
         assert f"easy ({DIFFICULTY_DEFINITIONS['easy']})" in str(messages[-1].content) + str(
             messages[0].content
@@ -328,3 +331,80 @@ def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPat
     for model in (models.generation, models.verification, models.judge):
         model._runnable_for(CandidateQuestion)  # type: ignore[attr-defined]
     assert [c.get("reasoning") for c in _RecordingChat.calls] == [None, {"effort": "low"}, None]
+
+
+def test_only_the_ocr_model_caps_its_output(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A vision model caught in a repetition loop would write, and bill, up to its own maximum.
+    _RecordingChat.calls = []
+    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    settings = Settings(
+        _env_file=None,
+        openrouter_api_key="sk-or-test",
+        api_key_hashes=["0" * 64],
+        ocr={"max_output_tokens": 4000},
+    )
+    models = build_model_set(settings)
+    assert models.ocr is not None
+    for model in (models.generation, models.verification, models.ocr):
+        model._runnable_for(PageTranscription)  # type: ignore[attr-defined]
+    assert [c.get("max_tokens") for c in _RecordingChat.calls] == [None, None, 4000]
+
+
+def _transcription_result(finish_reason: str | None) -> dict[str, Any]:
+    metadata = {} if finish_reason is None else {"finish_reason": finish_reason}
+    page = PageTranscription(has_text=True, rotation=0, text="Texte")
+    return {"raw": AIMessage("", response_metadata=metadata), "parsed": page, "parsing_error": None}
+
+
+@pytest.mark.parametrize(
+    ("finish_reason", "accepted"),
+    [("stop", True), ("tool_calls", True), (None, True), ("length", False), ("error", False)],
+)
+async def test_a_required_complete_answer_must_finish_normally(
+    finish_reason: str | None, accepted: bool
+) -> None:
+    model = OpenRouterStructuredModel(
+        model_id="vendor/vision",
+        api_key=SecretStr("sk-test"),
+        temperature=0.0,
+        provider={},
+        require_complete=True,
+    )
+    model._runnables[PageTranscription] = FakeRunnable(_transcription_result(finish_reason))  # type: ignore[assignment]
+    call = model.ainvoke(MESSAGES, PageTranscription, timeout_s=5, tags=["task:ocr"])
+    if accepted:
+        assert (await call).text == "Texte"
+    else:
+        with pytest.raises(ModelOutputError, match="stopped its answer early"):
+            await call
+
+
+async def test_other_tasks_ignore_the_finish_reason() -> None:
+    model = make_model(FakeRunnable(_transcription_result("length")))
+    model._runnables[PageTranscription] = model._runnables[CandidateQuestion]
+    assert (await model.ainvoke(MESSAGES, PageTranscription, timeout_s=5, tags=[])).text == "Texte"
+
+
+def test_a_call_can_override_the_temperature(monkeypatch: pytest.MonkeyPatch) -> None:
+    _RecordingChat.calls = []
+    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    model = OpenRouterStructuredModel(
+        model_id="vendor/vision", api_key=SecretStr("sk-test"), temperature=0.0, provider={}
+    )
+    default = model._runnable_for(PageTranscription)
+    assert model._runnable_for(PageTranscription, 0.0) is default
+    warmer = model._runnable_for(PageTranscription, 0.3)
+    assert warmer is not default and model._runnable_for(PageTranscription, 0.3) is warmer
+    assert [c["temperature"] for c in _RecordingChat.calls] == [0.0, 0.3]
+
+
+def test_only_the_ocr_model_requires_a_complete_answer() -> None:
+    models = build_model_set(_settings())
+    assert models.ocr is not None and models.ocr._require_complete  # type: ignore[attr-defined]
+    assert not models.generation._require_complete  # type: ignore[attr-defined]
+
+
+def test_a_provider_failure_says_whether_another_try_may_work() -> None:
+    assert classify_upstream_error(make_or_error(429)).transient  # type: ignore[union-attr]
+    assert classify_upstream_error(make_or_error(502)).transient  # type: ignore[union-attr]
+    assert not classify_upstream_error(make_or_error(400)).transient  # type: ignore[union-attr]

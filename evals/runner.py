@@ -120,16 +120,22 @@ def prompt_versions() -> dict[str, str]:
     }
 
 
+# The OCR route (model, effort) changes the text read, not the quiz pipeline: the ingestion pin
+# of a benchmark run carries it (``evals.bench.ingestion.run_pin``), so earlier hashes stay valid.
+_NOT_HASHED = {"ocr"}
+
+
 def config_hash(settings: Settings) -> str:
     """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
 
     The reasoning settings join the payload only when at least one is set.
     """
+    models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
-        "models": sorted(settings.models.model_dump().values()),
+        "models": sorted(models.values()),
         "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
     }
-    reasoning = settings.reasoning.model_dump()
+    reasoning = settings.reasoning.model_dump(exclude=_NOT_HASHED)
     if any(value is not None for value in reasoning.values()):
         payload["reasoning"] = reasoning  # absent when unset, so earlier hashes stay valid
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]

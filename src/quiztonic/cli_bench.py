@@ -846,7 +846,6 @@ def baseline_command(
         )
     bench = _bench(dataset)
     from evals.bench import baseline as bl
-    from evals.bench.ingestion import run_pin
     from quiztonic.cli import _eval_settings, _offline_settings
     from quiztonic.observability.logging import configure_logging
 
@@ -876,7 +875,7 @@ def baseline_command(
         raise typer.Exit(code=2)
     configure_logging()
     cache = response_cache(use_cache)
-    ingestion = run_pin(bench, [p.document for p in prepared], settings)
+    ingestion = bl.read_pin(bench, prepared, settings)
 
     async def _run() -> list[Path]:
         written: list[Path] = []

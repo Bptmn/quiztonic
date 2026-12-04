@@ -11,7 +11,12 @@ from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.service import QuizService
 from tests.graph.test_graph import always_pass, always_valid, blind_none_defensible
-from tests.support.fakes import FakeEmbeddings, Script, ScriptedStructuredModel
+from tests.support.fakes import (
+    FakeEmbeddings,
+    Script,
+    ScriptedStructuredModel,
+    ScriptedVisionModel,
+)
 
 
 def _request_tracker() -> CostTracker | None:
@@ -77,8 +82,12 @@ def build_service(
     ver: Script = always_pass,
     blind: Script = blind_none_defensible,
     traced: bool = False,
+    ocr: ScriptedVisionModel | None = None,
 ) -> QuizService:
-    """``traced=True`` routes each model call through a LangChain runnable (``TracedModel``)."""
+    """``traced=True`` routes each model call through a LangChain runnable (``TracedModel``).
+
+    Without ``ocr``, the service has no vision model and reads PDFs without OCR.
+    """
     model = TracedModel if traced else CostedModel
     verifier = model("test/verifier", ver, "verification")
     return QuizService(
@@ -88,6 +97,7 @@ def build_service(
             verification=verifier,
             judge=verifier,
             blind=model("test/blind", blind, "blind"),
+            ocr=ocr,
         ),
         embeddings=CostedEmbeddings(),
     )

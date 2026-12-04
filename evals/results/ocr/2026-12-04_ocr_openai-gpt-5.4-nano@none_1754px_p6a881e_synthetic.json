@@ -1,0 +1,116 @@
+{
+  "day": "2026-12-04",
+  "model": "openai/gpt-5.4-nano",
+  "reasoning": "none",
+  "prompt": "6a881ea02aa2",
+  "max_output_tokens": 8000,
+  "dpi": null,
+  "side_px": 1754,
+  "budget_s": 25.0,
+  "max_concurrency": 10,
+  "sets": [
+    "synthetic"
+  ],
+  "budget_usd": 0.02,
+  "spent_usd": 0.01012125,
+  "stopped_by_budget": false,
+  "cases": [
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "pages": 4,
+      "ocr_pages": 4,
+      "failed": 0,
+      "render_s": 0.21570716600399464,
+      "ocr_s": 11.192779417033307,
+      "cost_usd": 0.01012125,
+      "error": null
+    }
+  ],
+  "pages": [
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.0007434944237918215,
+      "distance": 2,
+      "truth_chars": 2690,
+      "duration_s": 11.119169790996239,
+      "cost_usd": 0.0031450000000000002,
+      "text": "Plate Tectonics: How the Earth's Surface Moves\n\nOriginal text written for QuizTonic and released under CCO.\n\nFrom continental drift to a global theory\n\nIn 1912 the German meteorologist Alfred Wegener proposed the hypothesis of continental drift. The observed that the coastlines of South America and Africa fit together like pieces of a puzzle, and that identical fossils, such as those of the freshwater reptile Mesosaurus and the plant Glossopteris, were found on continents now separated by wide oceans. He suggested that all the continents had once formed a single supercontinent, which he called Pangaea, meaning \"all lands\". Most geologists rejected his idea because Wegener could not explain what force was strong enough to move continents through the solid rock of the ocean floor.\n\nThe missing evidence came after the Second World War. During the 1950s and 1960s, ships equipped with sonar and magnetometers mapped the seafloor and discovered a continuous chain of underwater mountains, the mid-ocean ridge, which circles the globe for about 65,000 kilometres. In 1960 the American geologist Harry Hess proposed the hypothesis of seafloor spreading: new oceanic crust forms at the ridges and then moves away on both sides. Supporting evidence came from magnetic stripes in the seafloor rocks. As lava cools, iron-rich minerals lock in the direction of the Earth's magnetic field, and because the field reverses its polarity from time to time, the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism. By the late 1960s these ideas had been combined into the theory of plate tectonics, which is now the unifying framework of the Earth sciences.\n\nThe structure of the Earth\n\nTo understand plate tectonics, it helps to distinguish layers by their composition and by their mechanical behaviour. Chemically, the Earth consists of the crust, the mantle and the core. The crust is thin: oceanic crust is about 7 kilometres thick on average and is made mostly of dense basalt, whereas continental crust is much thicker, between 30 and 70 kilometres, and is made of lighter rocks such as granite. The mantle lies below the crust and extends to a depth of about 2,900 kilometres. The core is divided into a liquid outer core and a solid inner core, both composed mainly of iron and nickel.\n\nMechanically, the most important layers are the lithosphere and the asthenosphere. The lithosphere is the rigid outer shell made of the crust and the uppermost part of the mantle, and it is roughly 100 kilometres thick. It is broken into large pieces called tectonic plates. Beneath it lies the asthenosphere, a layer of the upper mantle that is hot and weak enough to flow",
+      "calls": 2
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 2,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2644,
+      "duration_s": 7.082537000067532,
+      "cost_usd": 0.0021850000000000003,
+      "text": "very slowly over geological time, although it is not liquid. The plates move on this ductile layer.\n\nWhat drives the plates\n\nThe plates move at speeds of a few centimetres per year, roughly the rate at which fingernails grow. The Atlantic Ocean, for instance, widens by about 2.5 centimetres each year, while the Pacific plate moves faster, at around 7 to 10 centimetres per year. The motion is ultimately powered by heat escaping from the Earth's interior, which comes from the decay of radioactive elements and from the heat left over from the planet's formation.\n\nScientists once attributed the motion mainly to convection currents in the mantle, in which hot material rises and cooler material sinks, dragging the plates along like a conveyor belt. Today most researchers think that gravity acting on the plates themselves plays the dominant role. The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it. The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight. Slab pull is generally considered the stronger of the two forces, which explains why plates attached to large subducting slabs, such as the Pacific plate, move the fastest.\n\nThe three types of plate boundary\n\nMost geological activity occurs at the boundaries between plates, which are classified according to the relative motion of the plates.\n\nAt a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust. This happens along mid-ocean ridges, such as the Mid-Atlantic Ridge, and on land in continental rifts, such as the East African Rift, where the continent is slowly splitting. Iceland sits on the Mid-Atlantic Ridge, which is why it has so many volcanoes and geysers.\n\nAt a convergent boundary, two plates move toward each other. What happens depends on the types of crust involved. When an oceanic plate meets a continental plate, the denser oceanic plate is forced beneath the other in a process called subduction. This creates a deep ocean trench and a chain of volcanoes on the overriding plate, as in the Andes, where the Nazca plate dives under South America. When two oceanic plates converge, one subducts and forms a volcanic island arc, as in Japan or the Aleutian Islands. When two continental plates collide, neither one subducts easily because both are light, so the crust is crumpled and uplifted into a mountain range. The Himalayas formed this way, and they are still rising, because the Indian plate has been",
+      "calls": 2
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 3,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.6938234179613489,
+      "distance": 1831,
+      "truth_chars": 2639,
+      "duration_s": 8.322177416062914,
+      "cost_usd": 0.00257875,
+      "text": "At the Eurasian plate for about 50 million years.\n\nThe lifting and driving of the lower and upper plate have involved hot, under-crustal material into the lower crust where it breaks and elevates.\n\nThe lithosphere is divided into the separate plates. The plates consist of the asthenosphere.\n\nThe uplifting and driving of the lower and upper plate have involved a mantle convection.\n\nThe lithosphere is thick and thickens as it spreads. The crust is thick.\n\nThe Pacific plate moved northward and became the new subduction zone.\n\nThe Pacific plate moved northward and the ocean ridge formed.\n\nAt the Eurasian plate for about 50 million years.\n\nThe lifting and driving of the lower and upper plate have involved hot, under-crustal material into the lower crust where it breaks and elevates.\n\nThe lithosphere is divided into the separate plates. The plates consist of the asthenosphere.\n\nA long period of volcanism and deformation began about 50 million years ago.\n\nFurther deformation and volcanism occurred during the Miocene.\n\nThe Eurasian plate moved northward and the Pacific plate moved westward.\n\nThis process is called subduction. Subduction involves the downward movement of oceanic lithosphere.\n\nSubduction occurs when the oceanic plate is forced beneath a continental plate.\n\nThe downward movement of the oceanic plate causes melting in the mantle.\n\nThe melting forms magma that rises to the surface, producing volcanic eruptions.\n\nThe volcanic eruptions form volcanic arcs along the subduction zone.\n\nThe arc is the result of magma rising and cooling.\n\nThe arc may eventually collide with a continent.\n\nIn the collision process, sediments and rocks are scraped off the oceanic plate.\n\nThis process forms accretionary wedges.\n\nAccretionary wedges and volcanic arcs can create mountain belts.\n\nMountain building continues as plate convergence continues.\n\nOver time, the mountain belts are eroded and transformed.\n\nThese processes shape the landscape over millions of years.\n\nThere is increasing evidence that plate tectonics played a major role in shaping the crust.\n\nThe plate tectonic theory explains earthquakes, volcanism, and mountain building.\n\nAs plate tectonics continues, the configuration of continents and oceans changes.",
+      "calls": 2
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 4,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 1443,
+      "duration_s": 6.7030149169731885,
+      "cost_usd": 0.0022125,
+      "text": "that become older with distance from the active hotspot. The Big Island of Hawaii is the youngest and is still volcanically active.\n\nEvidence supporting the theory today\n\nModern technology has made it possible to measure plate motion directly. Networks of Global Positioning System receivers record the position of stations on different plates with millimetre precision and show, for example, that North America and Europe are moving apart. Other lines of evidence confirm the theory: the age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge, while the continents contain rocks that are billions of years old. Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.\n\nWhy it matters\n\nPlate tectonics explains the distribution of mountains, oceans, earthquakes and volcanoes, and it also shapes life on Earth. It recycles carbon between the surface and the interior over millions of years, which helps regulate the climate. It also concentrates valuable mineral resources, such as copper and gold, along ancient boundaries. Understanding plate boundaries allows scientists to map earthquake hazards and to design buildings that can resist shaking, although it still does not make it possible to predict the exact time of an earthquake.",
+      "calls": 2
+    }
+  ]
+}

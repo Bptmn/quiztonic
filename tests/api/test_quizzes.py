@@ -15,6 +15,7 @@ from quiztonic.domain.errors import CreditLimitReached
 from quiztonic.observability.logging import configure_logging
 from tests.api.conftest import API_KEY, AUTH
 from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.fakes import ScriptedVisionModel, transcribe
 from tests.support.service import build_service
 
 MD = markdown_course(SECTIONS)
@@ -80,6 +81,49 @@ async def test_pdf_with_too_little_text_layer_names_pages_in_422(
     )
     assert r.status_code == 422 and r.json()["code"] == "pdf_no_text_layer"
     assert "Only page 1 of 4" in r.json()["detail"]
+
+
+async def test_pdf_pages_without_text_are_read_by_ocr(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    texts = {
+        2: "Les stomates sont de petites ouvertures sur la face inférieure des feuilles. " * 3,
+        3: "Le cycle de Calvin fixe le carbone dans le stroma du chloroplaste. " * 3,
+        4: "Schéma : la lumière est captée par la chlorophylle puis convertie en glucose.",
+    }
+    model = ScriptedVisionModel("vendor/vision", transcribe(texts))
+    async with make_client(api_settings, build_service(api_settings, ocr=model)) as client:
+        r = await client.post(
+            "/v1/quizzes/from-file",
+            files={
+                "file": ("cours.pdf", (PDF.parent / "drawn.pdf").read_bytes(), "application/pdf")
+            },
+            data={"options": json.dumps({"count": 2, "seed": 5})},
+            headers=AUTH,
+        )
+    assert r.status_code == 200, r.text
+    report = r.json()["report"]
+    assert report["ocr_pages"] == [2, 3, 4] and report["ocr_failed_pages"] == []
+    assert report["models"]["ocr"] == "vendor/vision"
+    assert report["cost"]["by_task"]["ocr"]["calls"] == 3
+
+
+async def test_pdf_with_too_many_pages_for_ocr_is_413(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    api_settings.limits.max_ocr_pages = 2
+    model = ScriptedVisionModel("vendor/vision", transcribe({}))
+    async with make_client(api_settings, build_service(api_settings, ocr=model)) as client:
+        r = await client.post(
+            "/v1/quizzes/from-file",
+            files={
+                "file": ("cours.pdf", (PDF.parent / "drawn.pdf").read_bytes(), "application/pdf")
+            },
+            headers=AUTH,
+        )
+    assert r.status_code == 413 and r.json()["code"] == "too_many_pages"
+    assert "need OCR" in r.json()["detail"]
+    assert model.calls == []
 
 
 async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:

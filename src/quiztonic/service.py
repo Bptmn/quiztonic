@@ -9,7 +9,8 @@ import math
 import random
 import secrets
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
+from functools import partial
 from typing import Any, Literal, cast
 from uuid import UUID
 
@@ -34,9 +35,17 @@ from quiztonic.generation.runtime import (
     ResultCollector,
     SlotResult,
 )
-from quiztonic.ingestion.sources import PdfSource, Source, ingest
+from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
+from quiztonic.ingestion.sources import (
+    PdfSource,
+    Source,
+    build_pdf_document,
+    ingest,
+    pdf_fingerprint,
+)
 from quiztonic.llm.costs import CostTracker
-from quiztonic.llm.port import ModelSet
+from quiztonic.llm.ocr import OcrRun, transcribe_pages
+from quiztonic.llm.port import ModelSet, VisionModel
 from quiztonic.observability.tracing import TAGS, graph_config, trace_metadata
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
 from quiztonic.retrieval.index import PassageIndex
@@ -75,6 +84,8 @@ def _summarize_document(document: Document | None) -> dict[str, Any]:
         "pages": document.stats.pages,
         "skipped_pages": document.stats.skipped_pages,
         "damaged_pages": document.stats.damaged_pages,
+        "ocr_pages": document.stats.ocr_pages,
+        "ocr_failed_pages": document.stats.ocr_failed_pages,
         "sections": len(document.sections),
         "passages": len(document.passages),
         "language": document.language,
@@ -89,14 +100,99 @@ def _summarize_index(index: PassageIndex | None) -> dict[str, Any]:
     return {"passages": index.size, "dimensions": index.dimensions}
 
 
+def _summarize_ocr(run: OcrRun | None) -> dict[str, Any]:
+    """OCR-run output shown in LangSmith: page numbers and duration, never the transcripts."""
+    if run is None:  # the run failed
+        return {}
+    transcripts = run.transcripts
+    return {
+        "read": sorted(transcripts.texts),
+        "empty": sorted(transcripts.empty),
+        "failed": sorted(transcripts.failed),
+        "elapsed_s": round(run.elapsed_s, 2),
+    }
+
+
+@traceable(
+    run_type="chain", name="ocr", process_inputs=_hide_inputs, process_outputs=_summarize_ocr
+)
+async def _ocr(
+    model: VisionModel,
+    images: Mapping[int, bytes],
+    *,
+    budget_s: float,
+    max_concurrency: int,
+    tracker: CostTracker,
+    expect_text: frozenset[int],
+) -> OcrRun:
+    run = await transcribe_pages(
+        model,
+        images,
+        budget_s=budget_s,
+        max_concurrency=max_concurrency,
+        callbacks=[tracker],
+        expect_text=expect_text,
+    )
+    usage = tracker.breakdown().by_task.get("ocr")
+    logger.info(
+        "ocr_finished",
+        pages=len(images),
+        read=len(run.transcripts.texts),
+        empty=len(run.transcripts.empty),
+        failed=len(run.transcripts.failed),
+        budget_s=round(budget_s, 1),
+        elapsed_ms=round(run.elapsed_s * 1000),
+        cost_usd=usage.cost_usd if usage else 0.0,
+    )
+    return run
+
+
+def _ocr_budget(settings: Settings, deadline: Deadline) -> float:
+    """The OCR phase's own time budget, which leaves the generation its minimum attempt time."""
+    left = deadline.remaining() - settings.generation.min_attempt_s
+    return max(min(settings.ocr.budget_s, left), 1.0)
+
+
 @traceable(
     run_type="chain",
     name="ingestion",
     process_inputs=_hide_inputs,
     process_outputs=_summarize_document,
 )
-async def _ingest(source: Source, settings: Settings) -> Document:
-    return await anyio.to_thread.run_sync(ingest, source, settings.limits)
+async def _ingest(
+    source: Source,
+    settings: Settings,
+    *,
+    ocr_model: VisionModel | None = None,
+    tracker: CostTracker | None = None,
+    deadline: Deadline | None = None,
+) -> Document:
+    """Ingest ``source``; a PDF's pages without a usable text layer go through OCR (F-35).
+
+    OCR runs when it is enabled and a vision model is wired: the pages to read are chosen and
+    rendered in a thread, transcribed in parallel, then joined with the text layer.
+    """
+    limits = settings.limits
+    if not (isinstance(source, PdfSource) and settings.ocr.enabled and ocr_model is not None):
+        return await anyio.to_thread.run_sync(ingest, source, limits)
+    pages = await anyio.to_thread.run_sync(
+        partial(extract_pdf_pages, source.data, limits, ocr_side_px=settings.ocr.side_px)
+    )
+    images = {n: page.image for n, page in enumerate(pages, start=1) if page.image is not None}
+    transcripts = None
+    if images:
+        run = await _ocr(
+            ocr_model,
+            images,
+            budget_s=_ocr_budget(settings, deadline or Deadline(settings.generation.deadline_s)),
+            max_concurrency=settings.ocr.max_concurrency,
+            tracker=tracker or CostTracker(),
+            expect_text=expected_text_pages(pages),
+        )
+        transcripts = run.transcripts
+    return await anyio.to_thread.run_sync(
+        build_pdf_document, pages, pdf_fingerprint(source), limits, transcripts
+    )
 
 
 @traceable(
@@ -118,6 +214,8 @@ def _target_language(
         warnings.append("pages_skipped")
     if document.stats.damaged_pages:
         warnings.append("text_layer_damaged")
+    if document.stats.ocr_failed_pages:
+        warnings.append("pages_ocr_failed")
     doc_language = document.language
     if options.language is not None:
         language = options.language
@@ -212,7 +310,9 @@ class QuizService:
     ) -> QuizResult:
         settings = self._settings
         seed = cast("int", options.seed)
-        document = await _ingest(source, settings)
+        document = await _ingest(
+            source, settings, ocr_model=self._models.ocr, tracker=tracker, deadline=deadline
+        )
         run = get_current_run_tree()  # None when tracing is off
         if run is not None:
             run.add_metadata(

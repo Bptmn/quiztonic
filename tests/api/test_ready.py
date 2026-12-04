@@ -78,6 +78,11 @@ async def test_embeddings_price_is_read_after_the_catalog_recovers(
                 "supported_parameters": ["structured_outputs", "reasoning"],
                 "reasoning": {"supported_efforts": ["low"], "mandatory": False},
             },
+            {
+                "id": models.ocr,
+                "supported_parameters": ["structured_outputs"],
+                "architecture": {"input_modalities": ["text", "image"]},
+            },
         ]
     }
     embeddings = {"data": [{"id": models.embeddings, "pricing": {"prompt": "0.00000002"}}]}

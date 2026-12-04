@@ -34,7 +34,7 @@ from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
 from evals.bench import stats
-from evals.bench.ingestion import IngestionPin, source_of
+from evals.bench.ingestion import IngestionPin, run_pin, source_of
 from evals.bench.manifest import REPO_ROOT, RESULTS_DIR, BenchDocument, Benchmark
 from evals.judge import CRITERIA, judge_question
 from evals.replay import read_report, run_budgeted
@@ -456,6 +456,14 @@ def prepare(bench: Benchmark, tier: str, settings: Settings) -> list[Prepared]:
         Prepared(d, ingest(source_of(bench, d.main), settings.limits))
         for d in bench.manifest.documents_for(tier)
     ]
+
+
+def read_pin(bench: Benchmark, prepared: Sequence[Prepared], settings: Settings) -> IngestionPin:
+    """What the baseline read: ``ingest`` runs no OCR, so the pin never names OCR pages (C-36)."""
+    text_layer = settings.model_copy(
+        update={"ocr": settings.ocr.model_copy(update={"enabled": False})}
+    )
+    return run_pin(bench, [p.document for p in prepared], text_layer)
 
 
 async def run_baseline(

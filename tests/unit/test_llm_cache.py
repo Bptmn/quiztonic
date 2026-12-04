@@ -515,3 +515,46 @@ async def test_run_suite_records_cache_usage_per_document_and_run(
         assert report.documents[0].cache == CacheStats()
         assert report.cache == CacheStats()
     assert runs == [1, 2]
+
+
+async def test_an_ocr_answer_is_replayed_only_for_the_same_image_and_prompt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The key holds the whole multimodal message: the page image (as its base64 data URL), the
+    # prompt text (so its version), the model and the temperature of the call.
+    import numpy as np
+
+    from quiztonic.ingestion.render import encode_png
+    from quiztonic.llm import ocr
+
+    page = '{"has_text": true, "rotation": 0, "text": "Texte"}'
+    one = encode_png(np.zeros((8, 6), dtype=np.uint8))
+    other = encode_png(np.full((8, 6), 255, dtype=np.uint8))
+    cache = ResponseCache(tmp_path / "llm.sqlite", sleep=Sleeps())
+    vision = model(cache, model_id="vendor/vision", temperature=0.0)
+
+    async def read(image: bytes, temperature: float | None = None) -> None:
+        await vision.ainvoke(
+            ocr.ocr_messages(image),
+            ocr.PageTranscription,
+            timeout_s=5,
+            tags=["task:ocr", "page:1"],
+            temperature=temperature,
+        )
+
+    with respx.mock() as mock:
+        route = mock.post(url__regex=COMPLETIONS).mock(return_value=completion(page, cost=0.001))
+        await read(one)
+        cache.start_run(1)
+        await read(one)  # same page, same prompt: replayed
+        assert (route.call_count, cache.stats.hits) == (1, 1)
+        cache.start_run(2)
+        await read(other)  # another page
+        cache.start_run(3)
+        await read(one, temperature=0.3)  # the retry of a rejected page
+        cache.start_run(4)
+        system, user = ocr.render("ocr")
+        changed = system.model_copy(update={"content": f"{system.content} One more rule."})
+        monkeypatch.setattr(ocr, "render", lambda name: (changed, user))
+        await read(one)  # a new version of the prompt
+    assert route.call_count == 4 and cache.stats.hits == 1

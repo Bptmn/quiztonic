@@ -194,7 +194,7 @@ details pre {
     </div>
 
     <div class="field" id="file-field">
-      <label for="file">Fichier PDF (avec couche texte), Markdown ou texte</label>
+      <label for="file">Fichier PDF (les pages scannées passent par l'OCR), Markdown ou texte</label>
       <input id="file" name="file" type="file" accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt">
       <p class="muted">Un fichier <code>.md</code> ou <code>.txt</code> est lu par le navigateur et envoyé en JSON à <code>/v1/quizzes</code>.</p>
     </div>
@@ -360,7 +360,13 @@ details pre {
       chip(`${report.attempts} tentatives · ${report.regenerations} régénérations · ${report.replacements} remplacements`),
     ];
     if (report.partial_reason) items.push(chip(`quiz partiel : ${report.partial_reason}`, true));
-    const pagesOf = { pages_skipped: report.skipped_pages, text_layer_damaged: report.damaged_pages };
+    const ocrPages = report.ocr_pages || [];
+    if (ocrPages.length) items.push(chip(`OCR : ${ocrPages.length === 1 ? "page" : "pages"} ${ocrPages.join(", ")}`));
+    const pagesOf = {
+      pages_skipped: report.skipped_pages,
+      text_layer_damaged: report.damaged_pages,
+      pages_ocr_failed: report.ocr_failed_pages,
+    };
     for (const warning of report.warnings || []) {
       const pages = pagesOf[warning] || [];
       const where = pages.length ? ` (${pages.length === 1 ? "page" : "pages"} ${pages.join(", ")})` : "";
@@ -383,7 +389,7 @@ details pre {
       "div", {},
       el("p", { class: "cite-meta" },
         citation.page ? `Page ${citation.page}` : "Extrait",
-        ` · passage ${citation.passage_id} · justifie ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`),
+        `${citation.origin === "ocr" ? " (OCR)" : ""} · passage ${citation.passage_id} · justifie ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`),
       el("blockquote", {}, citation.quote),
     ));
     const answer = el("div", { class: "answer", hidden: "" },
