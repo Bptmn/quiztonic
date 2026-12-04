@@ -1,6 +1,6 @@
 """The test corpus (evals/datasets/corpus): manifest consistency, committed files, generators.
 
-Downloads and generated files are not in the repository; ``make corpus-check`` covers them.
+Downloads and generated files are not in the repository; ``make reading-check`` covers them.
 """
 
 import io

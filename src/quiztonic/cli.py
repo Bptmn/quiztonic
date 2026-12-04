@@ -2,13 +2,12 @@ import asyncio
 import sys
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, Literal, cast
+from typing import Annotated, cast
 
 import typer
 from pydantic import ValidationError
 
 from quiztonic.api.auth import generate_api_key, hash_api_key
-from quiztonic.cli_costs import CacheFlag, JudgeFlag, cache_summary, response_cache
 from quiztonic.cli_tracing import LangSmithFlag, command_tracing, tracing_off_by_default
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.observability.logging import configure_logging
@@ -24,6 +23,8 @@ class DefectKind(StrEnum):
 
 
 app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
+
+SUITE_HELP = "Dataset folder of the recorded runs in evals/datasets (the quality bench by default)."
 
 
 @app.callback()
@@ -79,138 +80,39 @@ def _offline_settings() -> Settings:
     return Settings(openrouter_api_key="unused-offline", api_key_hashes=[])
 
 
-@app.command("eval")
-def eval_command(
-    suite: Annotated[str, typer.Option(help="Evaluation suite to run ('mini' or 'fiction').")],
-    out: Annotated[Path, typer.Option(help="Directory of the JSON and Markdown reports.")] = Path(
-        "evals/results"
-    ),
-    langsmith: LangSmithFlag = False,
-    judge: JudgeFlag = False,
-    repeat: Annotated[
-        int,
-        typer.Option(
-            min=1, help="Run the suite N times and add a mean/min/max summary (measures noise)."
-        ),
-    ] = 1,
-    use_cache: CacheFlag = True,
-) -> None:
-    """Run an evaluation suite against the real models (costs a few cents)."""
-    # The ``evals`` package lives at the repository root, outside the installed package.
-    sys.path.insert(0, str(Path.cwd()))
-    from evals.runner import CatalogCheckFailed, is_benchmark, load_manifest, run_eval
-
-    if is_benchmark(suite):
-        raise typer.BadParameter(
-            "a frozen benchmark runs with `quiztonic bench run`", param_hint="--suite"
-        )
-    try:
-        load_manifest(suite)
-    except FileNotFoundError:
-        raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
-    configure_logging()
-    cache = response_cache(use_cache)
-    try:
-        with command_tracing(langsmith):  # one trace per document when on
-            report_path = asyncio.run(
-                run_eval(
-                    suite,
-                    out,
-                    _eval_settings(),
-                    use_judge=judge,
-                    repeat=repeat,
-                    cache=cache,
-                )
-            )
-    except CatalogCheckFailed as exc:
-        typer.echo("Catalog check failed, evaluation aborted:", err=True)
-        for error in exc.errors:
-            typer.echo(f"  - {error}", err=True)
-        raise typer.Exit(code=1) from None
-    typer.echo(f"Report written: {report_path} (and the .json next to it)")
-    typer.echo(cache_summary(cache))
+RETIRED_EVAL = (
+    "`quiztonic eval` is retired: the eval suites mini, fiction and long now live in the quality "
+    "bench (bench-v1, DESIGN C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
+    "(or `make quality-smoke`); `--judge`, `--repeat`, `--no-cache` and `--langsmith` work there."
+)
+RETIRED_BENCHMARK = (
+    "`quiztonic benchmark` is retired with the eval suites (DESIGN C-37). To compare models, run "
+    "the quality bench once per configuration (QUIZTONIC_MODELS__GENERATION=... quiztonic quality "
+    "run --tier dev --budget-usd 1) and compare the runs with `quiztonic quality compare`."
+)
 
 
-@app.command("benchmark")
-def benchmark_command(
-    task: Annotated[
-        Literal["generation", "verification"],
-        typer.Option(help="Pipeline task whose model is benchmarked."),
-    ],
-    candidates: Annotated[Path, typer.Option(help="TOML file listing the candidate models.")],
-    budget_usd: Annotated[
-        float, typer.Option(min=0.0, help="Spend cap in USD, checked before each candidate.")
-    ],
-    repeat: Annotated[
-        int,
-        typer.Option(
-            min=0, help="New runs per candidate (measures noise); 0 decides from --prior only."
-        ),
-    ] = 1,
-    judge: JudgeFlag = False,
-    langsmith: LangSmithFlag = False,
-    reference: Annotated[
-        list[Path],
-        typer.Option(help="Report JSON of the current configuration (repeat for several runs)."),
-    ] = [],  # noqa: B006
-    prior: Annotated[
-        list[Path],
-        typer.Option(
-            help="Report JSON of an earlier run, merged into the candidate whose configuration "
-            "hash it matches (repeat for several)."
-        ),
-    ] = [],  # noqa: B006
-    suite: Annotated[
-        str, typer.Option(help="Evaluation suite to run ('mini' or 'fiction').")
-    ] = "mini",
-    out: Annotated[Path, typer.Option(help="Directory of the benchmark reports.")] = Path(
-        "evals/benchmark"
-    ),
-    use_cache: CacheFlag = True,
-) -> None:
-    """Benchmark candidate models for one task under a spend cap (costs real money)."""
-    if budget_usd <= 0:
-        raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
-    # The ``evals`` package lives at the repository root, outside the installed package.
-    sys.path.insert(0, str(Path.cwd()))
-    import evals.benchmark as benchmark_module
-    from evals.runner import is_benchmark, load_manifest
+# Hidden stubs for one version: they say where the command went instead of "No such command".
+@app.command(
+    "eval",
+    hidden=True,
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def eval_command() -> None:
+    """Retired (DESIGN C-37): use ``quiztonic quality run --tier smoke``."""
+    typer.echo(RETIRED_EVAL, err=True)
+    raise typer.Exit(code=2)
 
-    if is_benchmark(suite):
-        raise typer.BadParameter(
-            "a frozen benchmark runs with `quiztonic bench run`", param_hint="--suite"
-        )
-    try:
-        load_manifest(suite)
-    except FileNotFoundError:
-        raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
-    configure_logging()
-    cache = response_cache(use_cache)
-    with command_tracing(langsmith):  # one trace per document when on
-        report = asyncio.run(
-            benchmark_module.run_benchmark(
-                suite=suite,
-                task=task,
-                candidates_path=candidates,
-                settings=_eval_settings(),
-                repeat=repeat,
-                budget_usd=budget_usd,
-                use_judge=judge,
-                reference_paths=reference,
-                prior_paths=prior,
-                results_dir=Path("evals/results"),
-                out_dir=out,
-                cache=cache,
-            )
-        )
-    stem = benchmark_module.benchmark_stem(report)
-    decision = report.decision
-    typer.echo(f"Benchmark written: {out / f'{stem}.md'} (and the .json next to it)")
-    typer.echo(
-        f"Decision: {decision.choice}, provisional={decision.provisional}, "
-        f"meets_cost_target={decision.meets_cost_target}"
-    )
-    typer.echo(cache_summary(cache))
+
+@app.command(
+    "benchmark",
+    hidden=True,
+    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
+)
+def benchmark_command() -> None:
+    """Retired (DESIGN C-37): run the quality bench per model, then ``quality compare``."""
+    typer.echo(RETIRED_BENCHMARK, err=True)
+    raise typer.Exit(code=2)
 
 
 @app.command("replay-verifier")
@@ -224,7 +126,7 @@ def replay_verifier_command(
     reasoning: Annotated[
         ReasoningEffort | None, typer.Option(help="Reasoning effort of the verifier.")
     ] = None,
-    suite: Annotated[str, typer.Option(help="Evaluation suite of the recorded runs.")] = "mini",
+    suite: Annotated[str, typer.Option(help=SUITE_HELP)] = "bench-v1",
     out: Annotated[Path, typer.Option(help="Directory of the replay reports.")] = Path(
         "evals/benchmark"
     ),
@@ -259,7 +161,7 @@ def replay_verifier_command(
         )
     # The ``evals`` package lives at the repository root, outside the installed package.
     sys.path.insert(0, str(Path.cwd()))
-    from evals.benchmark import Candidate, apply_candidate
+    from evals.candidates import Candidate, apply_candidate
     from evals.replay import report_stem, run_replay
     from evals.runner import load_manifest
     from quiztonic.generation.verifier import EVIDENCE_K
@@ -330,7 +232,7 @@ def retrieval_check_command(
         list[Path],
         typer.Option("--from", help="Report JSON of a recorded run (repeat for several)."),
     ],
-    suite: Annotated[str, typer.Option(help="Evaluation suite of the recorded runs.")] = "long",
+    suite: Annotated[str, typer.Option(help=SUITE_HELP)] = "bench-v1",
     oracle: Annotated[
         list[Path],
         typer.Option(
@@ -400,7 +302,7 @@ def answer_check_command(
     reasoning: Annotated[
         ReasoningEffort | None, typer.Option(help="Reasoning effort of the model.")
     ] = None,
-    suite: Annotated[str, typer.Option(help="Evaluation suite of the recorded runs.")] = "mini",
+    suite: Annotated[str, typer.Option(help=SUITE_HELP)] = "bench-v1",
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
     concurrency: Annotated[int, typer.Option(min=1, help="Parallel calls.")] = 10,
     seed: Annotated[int, typer.Option(help="Seed of the option shuffle.")] = 0,
@@ -411,7 +313,7 @@ def answer_check_command(
         raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
     sys.path.insert(0, str(Path.cwd()))
     from evals.answer import report_stem, run_answer_check
-    from evals.benchmark import Candidate, apply_candidate
+    from evals.candidates import Candidate, apply_candidate
     from evals.runner import load_manifest
 
     try:
@@ -492,7 +394,7 @@ def ocr_check_command(
     ] = None,
     corpus_dir: Annotated[
         Path | None,
-        typer.Option(help="Corpus folder holding the files of `make corpus` (git-ignored)."),
+        typer.Option(help="Corpus folder holding the files of `make reading-fetch` (git-ignored)."),
     ] = None,
     case_ids: Annotated[
         list[str] | None, typer.Option("--case", help="Only this case id (repeat for several).")
@@ -788,10 +690,13 @@ def blind_solve_command(
     )
 
 
-def _register_bench() -> None:
-    from quiztonic.cli_bench import bench_app
+def _register_benches() -> None:
+    from quiztonic.cli_bench import quality_app, reading_app
 
-    app.add_typer(bench_app, name="bench")
+    app.add_typer(quality_app, name="quality")
+    app.add_typer(reading_app, name="reading")
+    # Former name of `quality` (DESIGN C-37), kept hidden for one version.
+    app.add_typer(quality_app, name="bench", hidden=True, deprecated=True)
 
 
-_register_bench()
+_register_benches()

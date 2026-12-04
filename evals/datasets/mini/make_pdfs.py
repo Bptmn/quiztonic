@@ -1,11 +1,15 @@
-"""Build the two PDF documents of the ``mini`` suite from ``pdf_sources/*.txt``.
+"""Rebuild the two PDF documents of the former ``mini`` suite from their source texts.
 
-Usage (from the repository root): ``uv run python evals/datasets/mini/make_pdfs.py``.
-The output is deterministic (``invariant=1`` fixes dates and the document id), so the committed
-PDFs only change when the sources change. Lines starting with ``# `` become headings; the first
-line of a source is the title and the second the licence note.
+Usage (from the repository root): ``uv run python evals/datasets/mini/make_pdfs.py OUT_DIR``.
+The ``mini`` eval suite is retired (DESIGN C-37): its documents live on, byte for byte, in the
+quality bench ``evals/datasets/bench-v1/documents/mini-*``, whose manifest names this script as
+the maker of the PDFs. The script reads the source texts there and writes the PDFs to
+``OUT_DIR``, never into the frozen folder. The output is deterministic (``invariant=1`` fixes
+dates and the document id), so it matches the frozen PDFs. Lines starting with ``# `` become
+headings; the first line of a source is the title and the second the licence note.
 """
 
+import sys
 from pathlib import Path
 
 from reportlab.lib.pagesizes import A4
@@ -13,8 +17,11 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
-HERE = Path(__file__).parent
-DOCUMENTS = {"photosynthese.txt": "photosynthese.pdf", "vaccins.txt": "vaccins.pdf"}
+SOURCES = Path(__file__).resolve().parents[1] / "bench-v1" / "documents"
+DOCUMENTS = {
+    "mini-fr-photosynthese/photosynthese.txt": "photosynthese.pdf",
+    "mini-en-vaccines/vaccins.txt": "vaccins.pdf",
+}
 
 
 def _escape(text: str) -> str:
@@ -52,9 +59,15 @@ def build(source: Path, target: Path) -> None:
 
 
 def main() -> None:
+    if len(sys.argv) != 2:
+        sys.exit(f"usage: {sys.argv[0]} OUT_DIR")
+    out = Path(sys.argv[1]).resolve()
+    if out == SOURCES.parent or SOURCES.parent in out.parents:
+        sys.exit("refused: bench-v1 is frozen, write the PDFs elsewhere")
+    out.mkdir(parents=True, exist_ok=True)
     for source_name, target_name in DOCUMENTS.items():
-        build(HERE / "pdf_sources" / source_name, HERE / target_name)
-        print(f"wrote {target_name}")
+        build(SOURCES / source_name, out / target_name)
+        print(f"wrote {out / target_name}")
 
 
 if __name__ == "__main__":

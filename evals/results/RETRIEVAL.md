@@ -1,5 +1,7 @@
 # Preuves du vérifieur : top-k ou document entier ? (2026-12-02)
 
+> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+
 Le vérifieur reçoit la question, ses passages cités et, comme preuves, les k meilleurs passages du document entier pour chaque requête « énoncé + option », dédoublonnés (DESIGN §5.3, `EVIDENCE_K = 3`). Aucune éval n'avait mesuré cette recherche, et le risque nommé par DESIGN §5.3 (des preuves manquées sur des noms, des dates ou des nombres) n'était pas chiffré.
 
 Trois questions :

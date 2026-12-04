@@ -1,5 +1,9 @@
-.PHONY: install lint format typecheck test run demo eval corpus corpus-check \
-	bench-fetch bench-verify bench-check bench-estimate bench-smoke bench-dev bench-test bench-compare
+.PHONY: install lint format typecheck test run demo \
+	reading-fetch reading-check reading-bench-check \
+	quality-fetch quality-verify quality-estimate quality-smoke quality-dev quality-test \
+	quality-compare \
+	eval corpus corpus-check bench-fetch bench-verify bench-check bench-estimate bench-smoke \
+	bench-dev bench-test bench-compare
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
@@ -40,51 +44,73 @@ run:
 demo:
 	@./start_demo.sh $(ARGS)
 
-# make eval ARGS="--repeat 3" (judge off, cache on); add --judge, --no-cache or --langsmith as needed.
-eval:
-	uv run $(ENV_FILE) quiztonic eval --suite mini $(ARGS)
+# Two measurement benches (DESIGN C-25, C-37):
+# - reading bench (banc lecture): how files are read, no model, free and offline;
+# - quality bench (banc qualité): the frozen bench-v1 generates quizzes and measures them.
 
-# Test corpus (evals/datasets/corpus): download the listed files and check their SHA-256, then
-# generate the synthetic ones. Free, no model, no .env: python -I, untrusted files as data.
-corpus:
+# Reading bench, multi-format corpus (evals/datasets/corpus): download the listed files and check
+# their SHA-256, then generate the synthetic ones. No model, no .env: python -I, files as data.
+reading-fetch:
 	uv run python -I evals/corpus/fetch.py
 	uv run python -I evals/corpus/generate.py
 
 # Run every corpus document through today's ingestion, compare with the manifest and write
 # evals/datasets/corpus/results/ingestion_check.md (local, offline, free).
-corpus-check:
+reading-check:
 	uv run python -I evals/corpus/check.py
 
-# Frozen benchmark (evals/datasets/bench-v1, DESIGN C-25, skill .claude/skills/benchmark).
-# Free: bring the downloads (release archive with RELEASE=bench-v1, else corpus copies and
-# original URLs), check every file against SHA256SUMS and the manifest, check the ingestion.
-bench-fetch:
-	uv run quiztonic bench fetch $(if $(RELEASE),--release $(RELEASE))
-	uv run quiztonic bench verify --require-downloads
+# Reading bench, quality bench files: compare today's ingestion of every bench-v1 file with the
+# recorded fingerprints (evals/results/bench-v1/ingestion.json; ARGS=--update records them).
+reading-bench-check:
+	uv run quiztonic reading check $(ARGS)
 
-bench-verify:
-	uv run quiztonic bench verify
+# Quality bench (evals/datasets/bench-v1, skill .claude/skills/benchmark). Free: bring the
+# downloads (release archive with RELEASE=bench-v1, else corpus copies and original URLs),
+# check every file against SHA256SUMS and the manifest.
+quality-fetch:
+	uv run quiztonic quality fetch $(if $(RELEASE),--release $(RELEASE))
+	uv run quiztonic quality verify --require-downloads
 
-bench-check:
-	uv run quiztonic bench check
+quality-verify:
+	uv run quiztonic quality verify
 
-# Expected spend of a tier: make bench-estimate TIER=dev ARGS="--judge --repeat 2"
-bench-estimate:
-	uv run quiztonic bench estimate --tier $(or $(TIER),smoke) $(ARGS)
+# Expected spend of a tier: make quality-estimate TIER=dev ARGS="--judge --repeat 2"
+quality-estimate:
+	uv run quiztonic quality estimate --tier $(or $(TIER),smoke) $(ARGS)
 
 # Paid (OpenRouter): each run checks its estimate against BUDGET (dollars) before any call.
 # smoke ~0.10 $, dev ~0.55 $, test ~0.57 $ without judge. The test split also needs REASON.
-bench-smoke:
-	uv run $(ENV_FILE) quiztonic bench run --tier smoke --budget-usd $(or $(BUDGET),0.2) $(ARGS)
+# ARGS: --judge, --repeat N, --no-cache, --langsmith.
+quality-smoke:
+	uv run $(ENV_FILE) quiztonic quality run --tier smoke --budget-usd $(or $(BUDGET),0.2) $(ARGS)
 
-bench-dev:
-	uv run $(ENV_FILE) quiztonic bench run --tier dev --budget-usd $(or $(BUDGET),1.0) $(ARGS)
+quality-dev:
+	uv run $(ENV_FILE) quiztonic quality run --tier dev --budget-usd $(or $(BUDGET),1.0) $(ARGS)
 
-bench-test:
-	uv run $(ENV_FILE) quiztonic bench run --tier test --budget-usd $(or $(BUDGET),1.0) \
+quality-test:
+	uv run $(ENV_FILE) quiztonic quality run --tier test --budget-usd $(or $(BUDGET),1.0) \
 		--reason "$(REASON)" $(ARGS)
 
-# make bench-compare BASE=evals/results/bench-v1/runs/<a>.json CAND=evals/results/bench-v1/runs/<b>.json
-bench-compare:
-	uv run quiztonic bench compare $(foreach f,$(BASE),--baseline $(f)) \
+# make quality-compare BASE=evals/results/bench-v1/runs/<a>.json CAND=evals/results/bench-v1/runs/<b>.json
+quality-compare:
+	uv run quiztonic quality compare $(foreach f,$(BASE),--baseline $(f)) \
 		$(foreach f,$(CAND),--candidate $(f))
+
+# Former names, kept for one version (DESIGN C-37). `make eval` ran the retired mini suite; it
+# now runs the quality bench smoke tier, which holds the same kind of documents, under a budget.
+define deprecated
+	@echo "warning: 'make $@' is deprecated, use 'make $(1)'" >&2
+	@$(MAKE) --no-print-directory $(1)
+endef
+
+eval: ; $(call deprecated,quality-smoke)
+corpus: ; $(call deprecated,reading-fetch)
+corpus-check: ; $(call deprecated,reading-check)
+bench-check: ; $(call deprecated,reading-bench-check)
+bench-fetch: ; $(call deprecated,quality-fetch)
+bench-verify: ; $(call deprecated,quality-verify)
+bench-estimate: ; $(call deprecated,quality-estimate)
+bench-smoke: ; $(call deprecated,quality-smoke)
+bench-dev: ; $(call deprecated,quality-dev)
+bench-test: ; $(call deprecated,quality-test)
+bench-compare: ; $(call deprecated,quality-compare)

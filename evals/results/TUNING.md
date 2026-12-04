@@ -1,5 +1,7 @@
 # Journal de réglage de la qualité (tâche 12b)
 
+> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+
 Suite `mini` (4 documents, 36 questions demandées), modèles inchangés : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-6-luna`, juge `google/gemini-4-hydrogen`, embeddings `openai/text-embedding-3-small`. Les itérations intermédiaires sont mesurées sans juge (`--no-judge`) ; seules les mesures finales passent par le juge. Une seule exécution par configuration : à 36 questions, un écart de 2 à 3 questions est du bruit.
 
 Colonnes : livraison = livrées / demandées (global) ; rejet 1re passe = moyenne par document ; motifs = nombre de critères en échec (une tentative peut en cumuler plusieurs) ; coût = génération de toute la suite (4 quiz), hors juge.

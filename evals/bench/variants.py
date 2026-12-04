@@ -3,7 +3,7 @@
 The benchmark keeps, for a few documents, one file per format that QuizTonic reads now or will
 read in phase P1 (PRD §9), all made from one structured Markdown source. Measuring the same
 questions on each format then isolates the cost of the format itself. The files are generated
-once, reviewed and committed with their SHA-256 (``quiztonic bench build-variants``): the scan
+once, reviewed and committed with their SHA-256 (``quiztonic quality build-variants``): the scan
 noise of Pillow is not seeded and rendering libraries change, so regenerating is not a way to
 reproduce them, only to build the next version.
 

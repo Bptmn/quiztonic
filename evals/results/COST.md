@@ -1,5 +1,7 @@
 # Journal de réduction du coût par question (2026-12-01)
 
+> **Historique.** Ces mesures ont été faites sur les suites d'évaluation `mini`, `fiction` ou `long` et avec `quiztonic eval` ou `quiztonic benchmark`, retirés le 2026-12-04 (DESIGN C-37) : leurs documents sont dans le banc qualité (`evals/datasets/bench-v1/`), qui sert désormais à toute mesure.
+
 Suite `mini` (4 documents, 36 questions demandées). Modèles inchangés :
 - génération : `anthropic/claude-haiku-5.5` ;
 - vérification : `openai/gpt-6-luna` ;

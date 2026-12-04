@@ -1,6 +1,6 @@
 # Contrôle d'ingestion du corpus
 
-Produit par `make corpus-check` (`evals/corpus/check.py`) : chaque document passe par l'ingestion actuelle (`ingest()`, plafonds par défaut), sans modèle ni réseau, et le résultat est comparé à `expected.today` du manifeste. Colonne « audit » : `docs/research/scripts/pdf_page_audit.py`, types de pages et pages qu'il enverrait à l'OCR.
+Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaque document passe par l'ingestion actuelle (`ingest()`, plafonds par défaut), sans modèle ni réseau, et le résultat est comparé à `expected.today` du manifeste. Colonne « audit » : `docs/research/scripts/pdf_page_audit.py`, types de pages et pages qu'il enverrait à l'OCR.
 
 ## Bilan
 
