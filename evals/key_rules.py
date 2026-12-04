@@ -40,10 +40,12 @@ from evals.replay import (
     ReplayItem,
     ReplayOutcome,
     ReplayReport,
+    check_one_profile,
     extract_replay_items,
     plant_defects,
     read_reports,
     recorded_documents,
+    run_profiles,
 )
 from evals.report import AttemptRow, SlotRecord, SuiteReport, _pct, _table
 from quiztonic.config import Settings
@@ -482,6 +484,23 @@ def replay_sources(report: ReplayReport, results_dir: Path) -> list[Path]:
         scoped = results_dir / report.suite / f"{stem}.json"
         paths.append(scoped if scoped.is_file() else results_dir / f"{stem}.json")
     return paths
+
+
+def check_inputs_profile(runs: Sequence[Path], replays: Sequence[Path], results_dir: Path) -> None:
+    """Refuse runs and replays that do not share one request profile (``ValueError``).
+
+    A replay's profile is the profile of the runs it read (``replay_sources``); a source that
+    is no longer on disk is left to the loader, which names it.
+    """
+    sources = [
+        path
+        for replay in replays
+        for path in replay_sources(
+            ReplayReport.model_validate_json(replay.read_text(encoding="utf-8")), results_dir
+        )
+        if path.is_file()
+    ]
+    check_one_profile(run_profiles([*runs, *sources]))
 
 
 def replay_items(

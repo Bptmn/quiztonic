@@ -17,6 +17,7 @@ from typing import Any, Literal, cast, get_args
 from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
 
+from evals.bench.profiles import profile_of
 from evals.report import DocumentReport, SuiteReport, _pct, _table, text_sha256
 from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
 from quiztonic.config import Limits, Settings
@@ -614,18 +615,47 @@ async def run_budgeted(
     return stopped
 
 
-def read_report(path: Path) -> SuiteReport:
-    """A suite report, or the report inside a recorded benchmark run (pins and report)."""
-    raw = json.loads(path.read_text(encoding="utf-8"))
+def _suite_report(raw: object) -> SuiteReport:
     if isinstance(raw, dict) and {"pins", "report"} <= raw.keys():
         raw = raw["report"]
     return SuiteReport.model_validate(raw)
 
 
+def read_report(path: Path) -> SuiteReport:
+    """A suite report, or the report inside a recorded benchmark run (pins and report)."""
+    return _suite_report(json.loads(path.read_text(encoding="utf-8")))
+
+
+def check_one_profile(profiles: Sequence[tuple[str, str]]) -> None:
+    """Refuse runs of different request profiles (``(stem, profile)`` pairs) read together.
+
+    The profiles asked different questions (another difficulty and type mix): replaying them
+    together would average two workloads. ``ValueError`` naming the runs of each profile.
+    """
+    by_profile: dict[str, list[str]] = {}
+    for stem, profile in profiles:
+        by_profile.setdefault(profile, []).append(stem)
+    if len(by_profile) > 1:
+        detail = "; ".join(f"{p}: {', '.join(stems)}" for p, stems in sorted(by_profile.items()))
+        raise ValueError(
+            f"the runs were recorded under different request profiles ({detail}); "
+            "replay the runs of one profile at a time"
+        )
+
+
+def run_profiles(sources: Sequence[Path]) -> list[tuple[str, str]]:
+    """``(stem, request profile)`` of each run file (``mixed`` for runs before profiles)."""
+    return [
+        (path.stem, profile_of(json.loads(path.read_text(encoding="utf-8")))) for path in sources
+    ]
+
+
 def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, SuiteReport]]]:
+    """The reports of ``sources``, which must share one request profile (``ValueError``)."""
     stems = [path.stem for path in sources]
-    reports = [(stem, read_report(path)) for stem, path in zip(stems, sources, strict=True)]
-    return stems, reports
+    raws = [json.loads(path.read_text(encoding="utf-8")) for path in sources]
+    check_one_profile([(stem, profile_of(raw)) for stem, raw in zip(stems, raws, strict=True)])
+    return stems, [(stem, _suite_report(raw)) for stem, raw in zip(stems, raws, strict=True)]
 
 
 def recorded_documents(

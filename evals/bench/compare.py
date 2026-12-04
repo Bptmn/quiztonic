@@ -15,9 +15,11 @@ Verdict for each rule of ``gates.regressions`` in the manifest:
 
 The hard gates (citations, delivery floor, document errors) apply to the candidate alone.
 
-Runs are comparable only with the same core, the same tier and the same extracted text: two runs
-whose ingestion pins differ read different documents, whatever their configuration. Runs recorded
-before the pin existed cannot be checked, and the report says so.
+Runs are comparable only with the same core, the same tier, the same request profile and the
+same extracted text: two runs whose ingestion pins differ read different documents, and two runs
+of different profiles asked different questions, whatever their configuration. Runs recorded
+before the ingestion pin existed cannot be checked, and the report says so; runs recorded before
+profiles existed ran the manifest's options, the ``mixed`` profile.
 """
 
 import math
@@ -26,13 +28,14 @@ from typing import Literal
 
 from evals.bench import stats
 from evals.bench.manifest import BenchManifest, RegressionRule
+from evals.bench.profiles import MIXED, describe
 from evals.bench.run import BenchRun
 
 Verdict = Literal["régression", "à confirmer", "amélioration", "stable", "non mesuré"]
 
 
 class IncomparableRuns(Exception):
-    """The runs do not measure the same thing (another benchmark core, tier or extracted text)."""
+    """The runs do not measure the same thing (another core, tier, profile or extracted text)."""
 
 
 @dataclass(frozen=True)
@@ -69,6 +72,7 @@ class Comparison:
     # The text every run read, when all of them pinned it; else how many runs did not.
     ingestion_sha256: str | None = None
     unpinned_ingestion: int = 0
+    profile: str = MIXED
 
     @property
     def blocking_failures(self) -> list[str]:
@@ -201,6 +205,12 @@ def compare(
     tiers = {r.pins.tier for r in runs}
     if len(tiers) != 1:
         raise IncomparableRuns(f"the runs cover different tiers: {sorted(tiers)}")
+    profiles = {r.pins.profile for r in runs}
+    if len(profiles) != 1:
+        raise IncomparableRuns(
+            f"the runs ask different questions: request profiles {sorted(profiles)}. Compare "
+            "runs of one profile; a baseline for another profile needs its own run (--profile)"
+        )
     ingestion_sha256, unpinned = check_ingestion(runs)
     configs = {r.pins.config_hash for r in baseline}, {r.pins.config_hash for r in candidate}
     metrics = [
@@ -215,6 +225,7 @@ def compare(
         gates=hard_gates(manifest, candidate),
         ingestion_sha256=ingestion_sha256,
         unpinned_ingestion=unpinned,
+        profile=profiles.pop(),
     )
 
 
@@ -246,6 +257,7 @@ def to_markdown(
         "",
         f"- Référence : {', '.join(f'`{n}`' for n in baseline_names)}",
         f"- Candidat : {', '.join(f'`{n}`' for n in candidate_names)}",
+        f"- Profil de requête : {describe(comparison.profile)}, le même des deux côtés.",
     ]
     if comparison.unpinned_ingestion:
         total = len(comparison.baseline_runs) + len(comparison.candidate_runs)
