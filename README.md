@@ -98,7 +98,7 @@ Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://local
 ### Utiliser la page
 
 1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
-2. Choisissez un fichier : un **PDF** avec couche texte, ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`), que la page lit et envoie en JSON à `POST /v1/quizzes`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum).
+2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`), que la page lit et envoie en JSON à `POST /v1/quizzes`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum).
 3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
 
 Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, avertissements avec les pages PDF concernées, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.

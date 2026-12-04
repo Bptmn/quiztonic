@@ -5,6 +5,7 @@ from quiztonic.config import Settings
 from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, check_catalog, model_family
 
 _BLIND = "deepseek/blind"
+_OCR = "google/vision"
 
 
 def _settings(
@@ -21,6 +22,7 @@ def _settings(
             "embeddings": "openai/emb",
             "judge": "google/judge",
             "blind": _BLIND,
+            "ocr": _OCR,
             **models,
         },
         "reasoning": {"blind": None, **(reasoning or {})},
@@ -50,10 +52,18 @@ def _reasoning_chat(
     return row
 
 
+def _vision(model_id: str = _OCR, *, structured: bool = True) -> dict[str, object]:
+    row = _chat(model_id, structured=structured)
+    row["architecture"] = {"input_modalities": ["text", "image"]}
+    return row
+
+
 def _mock(chat: list[dict[str, object]], emb: list[dict[str, object]]) -> None:
-    """Mock the catalog; the blind model is listed unless ``chat`` already has a row for it."""
+    """Mock the catalog; the blind and OCR models are listed unless ``chat`` already has them."""
     if not any(row["id"] == _BLIND for row in chat):
         chat = [*chat, _chat(_BLIND)]
+    if not any(row["id"] == _OCR for row in chat):
+        chat = [*chat, _vision()]
     respx.get(MODELS_URL).mock(return_value=httpx.Response(200, json={"data": chat}))
     respx.get(EMBEDDING_MODELS_URL).mock(return_value=httpx.Response(200, json={"data": emb}))
 
@@ -220,7 +230,8 @@ async def test_catalog_accepts_supported_effort_and_skips_check_when_unset() -> 
 async def test_catalog_checks_the_blind_model_and_its_default_effort() -> None:
     chat = [_chat("anthropic/gen"), _chat("openai/ver"), _chat("google/judge")]
     _mock(chat, [{"id": "openai/emb", "pricing": {"prompt": "0.00000002"}}])
-    respx.get(MODELS_URL).mock(return_value=httpx.Response(200, json={"data": chat}))  # no row
+    no_blind = [*chat, _vision()]
+    respx.get(MODELS_URL).mock(return_value=httpx.Response(200, json={"data": no_blind}))
     async with httpx.AsyncClient() as client:
         result = await check_catalog(_settings(), client)
     assert result.errors == [f"blind model {_BLIND!r} not found in the OpenRouter catalog"]
@@ -243,3 +254,44 @@ async def test_catalog_rejects_a_blind_model_of_the_generator_or_verifier_family
         async with httpx.AsyncClient() as client:
             result = await check_catalog(settings, client)
         assert len(result.errors) == 1 and "blind-check model" in result.errors[0]
+
+
+_EMBEDDINGS = [{"id": "openai/emb", "pricing": {"prompt": "0.00000002"}}]
+_MAIN = [_chat("anthropic/gen"), _chat("openai/ver"), _chat("google/judge")]
+
+
+@respx.mock
+async def test_catalog_requires_an_ocr_model_that_reads_images() -> None:
+    # F-25: the OCR model exists, gives structured output and accepts image input.
+    _mock([*_MAIN, _chat(_OCR)], _EMBEDDINGS)  # listed, but text only
+    async with httpx.AsyncClient() as client:
+        result = await check_catalog(_settings(), client)
+    assert len(result.errors) == 1
+    assert f"ocr model {_OCR!r} does not accept image input" in result.errors[0]
+    assert "QUIZTONIC_OCR__ENABLED=false" in result.errors[0]
+
+    _mock([*_MAIN, _vision(structured=False)], _EMBEDDINGS)
+    async with httpx.AsyncClient() as client:
+        result = await check_catalog(_settings(), client)
+    assert result.errors == [f"ocr model {_OCR!r} does not support structured_outputs"]
+
+
+@respx.mock
+async def test_catalog_reports_a_missing_ocr_model_and_its_effort() -> None:
+    _mock([*_MAIN, _vision()], _EMBEDDINGS)
+    async with httpx.AsyncClient() as client:
+        result = await check_catalog(_settings(ocr="google/unknown"), client)
+    assert result.errors == ["ocr model 'google/unknown' not found in the OpenRouter catalog"]
+    assert await _check([*_MAIN, _vision()], ocr="low") == [
+        f"ocr model {_OCR!r} does not expose reasoning effort (QUIZTONIC_REASONING__OCR)"
+    ]
+
+
+@respx.mock
+async def test_catalog_skips_the_ocr_model_when_ocr_is_disabled() -> None:
+    _mock([*_MAIN, _chat(_OCR)], _EMBEDDINGS)  # not a vision model
+    settings = _settings()
+    settings.ocr.enabled = False
+    async with httpx.AsyncClient() as client:
+        result = await check_catalog(settings, client)
+    assert result.ok

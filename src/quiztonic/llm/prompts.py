@@ -21,7 +21,14 @@ def prompt_version(name: str) -> str:
 
 def render(
     name: Literal[
-        "generation", "generation_batch", "verification", "judge", "answer", "blind", "annotation"
+        "generation",
+        "generation_batch",
+        "verification",
+        "judge",
+        "answer",
+        "blind",
+        "annotation",
+        "ocr",
     ],
     **variables: str,
 ) -> list[BaseMessage]:

@@ -166,6 +166,21 @@ def _row(price_in: float, price_out: float, context: int, reasoning: bool) -> di
     }
 
 
+def test_the_baseline_pin_names_no_ocr_pages(
+    bench: Benchmark, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A file the product would send to OCR: the product's pin names the OCR pages, the
+    # baseline's does not, since it reads with ``ingest`` (text layer only).
+    monkeypatch.setattr(
+        "evals.bench.ingestion.fingerprint",
+        lambda bench, file, settings: {"text_sha256": "abc", "ocr_pages": [1]},
+    )
+    prepared = bl.prepare(bench, "dev", _settings())
+    product = run_pin(bench, [p.document for p in prepared], _settings())
+    assert all("+ocr:" in value for value in product.texts.values())
+    assert set(bl.read_pin(bench, prepared, _settings()).texts.values()) == {"abc"}
+
+
 def test_estimate_counts_tokens_prices_unfit_documents_and_reasoning(bench: Benchmark) -> None:
     prepared = bl.prepare(bench, "dev", _settings())
     arm = bl.Arm.parse("m/x")

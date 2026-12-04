@@ -63,6 +63,8 @@ def _result(questions: list[Question], *, requested: int, first_pass: int) -> Qu
         warnings=[],
         skipped_pages=[],
         damaged_pages=[],
+        ocr_pages=[],
+        ocr_failed_pages=[],
         request_id="r",
         trace_id="t",
     )

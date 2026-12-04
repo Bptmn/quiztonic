@@ -69,6 +69,7 @@ async def test_run_suite_writes_json_and_markdown(
         "verification": None,
         "judge": None,
         "blind": "low",
+        "ocr": None,
     }
     assert set(data["prompt_versions"]) == {
         "generation",
@@ -288,7 +289,8 @@ def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
     from evals.runner import config_hash, prompt_versions
 
     legacy = {
-        "models": sorted(settings.models.model_dump().values()),
+        # The OCR model changes the text read, recorded by the ingestion pin, not by this hash.
+        "models": sorted(settings.models.model_dump(exclude={"ocr"}).values()),
         "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
     }
     legacy_hash = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()[:8]

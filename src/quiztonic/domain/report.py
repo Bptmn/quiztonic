@@ -59,6 +59,9 @@ class GenerationReport(_Frozen):
     # PDF pages left out for lack of usable text, and kept pages with a damaged text layer.
     skipped_pages: list[int]
     damaged_pages: list[int]
+    # PDF pages read by OCR, and pages whose OCR failed or ran out of time (F-35, F-17).
+    ocr_pages: list[int]
+    ocr_failed_pages: list[int]
     request_id: str
     trace_id: str
 

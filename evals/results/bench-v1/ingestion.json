@@ -23,7 +23,11 @@
  },
  "documents/fiction-en-halvren-tide-clock/variants/scan.pdf": {
   "document": "fiction-en-halvren-tide-clock",
-  "error": "pdf_no_text_layer"
+  "error": "pdf_no_text_layer",
+  "ocr_pages": [
+   1,
+   2
+  ]
  },
  "documents/fiction-en-halvren-tide-clock/variants/structured.md": {
   "chars": 3838,
@@ -60,7 +64,12 @@
  },
  "documents/fiction-fr-archipel-kerstal/variants/scan.pdf": {
   "document": "fiction-fr-archipel-kerstal",
-  "error": "pdf_no_text_layer"
+  "error": "pdf_no_text_layer",
+  "ocr_pages": [
+   1,
+   2,
+   3
+  ]
  },
  "documents/fiction-fr-glaciers-valdessie/cours.md": {
   "chars": 7545,
@@ -86,7 +95,13 @@
  },
  "documents/fiction-fr-glaciers-valdessie/variants/scan.pdf": {
   "document": "fiction-fr-glaciers-valdessie",
-  "error": "pdf_no_text_layer"
+  "error": "pdf_no_text_layer",
+  "ocr_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
  },
  "documents/insee-fr-micro-entrepreneurs/micro_entrepreneurs.md": {
   "chars": 25708,
@@ -200,7 +215,13 @@
  },
  "documents/mini-fr-photosynthese/variants/scan.pdf": {
   "document": "mini-fr-photosynthese",
-  "error": "pdf_no_text_layer"
+  "error": "pdf_no_text_layer",
+  "ocr_pages": [
+   1,
+   2,
+   3,
+   4
+  ]
  },
  "documents/mini-fr-photosynthese/variants/structured.md": {
   "chars": 9800,
@@ -273,6 +294,9 @@
   "damaged_pages": [],
   "document": "dinum-fr-guide-ia-agents",
   "language": "fr",
+  "ocr_pages": [
+   1
+  ],
   "pages": 44,
   "passages": 87,
   "sections": 1,
@@ -352,6 +376,10 @@
   "damaged_pages": [],
   "document": "hal-fr-graphes-connaissances",
   "language": "fr",
+  "ocr_pages": [
+   16,
+   17
+  ],
   "pages": 37,
   "passages": 14,
   "sections": 1,
@@ -465,6 +493,9 @@
   "damaged_pages": [],
   "document": "zenodo-en-model-cards",
   "language": "en",
+  "ocr_pages": [
+   17
+  ],
   "pages": 23,
   "passages": 9,
   "sections": 1,
