@@ -7,7 +7,7 @@
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
 - **Documents de référence** : [PRD](../PRD.md) 0.23 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.32 (comment).
 - **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
-- **La phase qualité commence par les questions faciles à une seule bonne réponse.** Le banc qualité sait les mesurer seules (`--profile easy-single`, DESIGN 0.32) ; la proposition de définition, de seuils de sortie et d'ordre des chantiers est dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md), à valider.
+- **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Le seuil du vérifieur reste à trancher. Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
 - **Le travail en cours n'est pas écrit ici**, il serait périmé en une heure. Il est dans les pull requests ouvertes (`gh pr list`), les branches `claude/*` et le tableau de suivi de la session de coordination.
 
@@ -62,7 +62,8 @@ Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages)
 | Niveau du banc | Run de référence | Valide pour le code actuel ? |
 |---|---|---|
 | `smoke` | aucun | — ; premier test rapide `easy-single` : `2026-12-04_smoke-easy-single_f6d0da0a_nojudge` (plomberie vérifiée, pas une référence) |
-| `dev` | `2026-12-04_dev_f6d0da0a_nojudge-3` | **Oui** : configuration actuelle (`f6d0da0a`), texte lu avec l'OCR, profil `mixed` ; pas encore de référence `easy-single` |
+| `dev` | `2026-12-04_dev_f6d0da0a_nojudge-3` (profil `mixed`) | **Oui** : configuration actuelle (`f6d0da0a`), texte lu avec l'OCR |
+| `dev`, profil `easy-single` | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (second échantillon : `_r2`) | **Oui** : même configuration ; référence de la phase qualité, annotée par des modèles |
 | `test` | `2026-12-03_full_4627ea8a_nojudge` (run `full`, qui couvre `dev` et `test`) | **Non** : antérieur à l'OCR, qui a changé le texte lu de `hal-fr-graphes-connaissances` et `zenodo-en-model-cards` |
 
 La référence `dev` livre 178 questions sur 182 (98 %), refait 23,5 % des questions après un premier refus, couvre 92,5 % du document et coûte 0,0021 $ par question livrée ; son pire temps courant touche le délai de 2 minutes ce jour-là (résumé en tête du [rapport](../evals/results/bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md)). C'est le premier run du code actuel qui garde sa lecture de chaque document, OCR compris : les rejeux (vérifieur, contrôle à l'aveugle, test de réponse) peuvent s'en servir, alors qu'ils refusent `2026-12-04_dev_f6d0da0a_nojudge-2`. Ce dernier reste un second échantillon de la même configuration sur le même texte : `quality compare` accepte les deux ensemble comme base, ce qui réduit le bruit.
@@ -72,8 +73,9 @@ Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/result
 
 - **Phase qualité, questions faciles** ([QUALITY_PHASE.md](research/QUALITY_PHASE.md)) :
   - adopter la définition de « facile » (reconnaître un fait qu'une phrase du document énonce), qui tranche Q-13 côté facile ;
-  - valider les seuils de sortie, dont le vérifieur à 9 bonnes questions gardées sur 10, qu'il n'atteint pas aujourd'hui ;
-  - programmer la mesure de départ `easy-single` sur `dev` : environ 0,80 €, 1,10 € au plus.
+  - valider les seuils de sortie ; la mesure de départ les passe tous, sauf celui du vérifieur, encore à trancher (86 % sur Belebele, contre 90 % demandés) ;
+  - mesurer le vérifieur sur nos propres questions faciles refusées (32 questions, environ 0,02 €) avant d'y toucher ;
+  - lancer le premier chantier, les mauvaises réponses trop faciles à écarter (moins de 0,40 €).
 - **Ce qu'est une question « difficile »** : près de la moitié des questions refusées sont des questions difficiles jugées trop simples, soit 11 à 13 % du coût. Rien n'est réglé avant de l'avoir défini ([COST_LEVERS.md](research/COST_LEVERS.md), point 2).
 - **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :
