@@ -159,3 +159,29 @@ def test_page_without_main_text_says_what_to_do() -> None:
 )
 def test_page_encoding(body: bytes, charset: str | None, expected: str) -> None:
     assert decode_html(body, charset).endswith(expected)
+
+
+@pytest.mark.parametrize("codec", ["zlib", "base64", "hex", "rot13", "bz2", "uu"])
+def test_a_codec_that_is_not_a_text_encoding_is_ignored(codec: str) -> None:
+    body = "<html><body><article><p>Été</p></article></body></html>".encode()
+    assert "<p>Été</p>" in decode_html(body, codec)  # the header charset
+    meta = f'<meta charset="{codec}">'.encode() + body
+    assert "<p>Été</p>" in decode_html(meta)  # the <meta> charset
+    article = "<p>" + "La photosynthèse fabrique du glucose à partir de lumière. " * 12 + "</p>"
+    page = WebPage(url="https://exemple.org/", body=article.encode(), charset=codec)
+    assert "photosynthèse" in ingest_page(page, Limits()).text
+
+
+def test_html_the_extractor_cannot_read_is_422_never_500(monkeypatch: pytest.MonkeyPatch) -> None:
+    from quiztonic.domain.errors import DocumentUnreadable
+    from quiztonic.ingestion import sources
+
+    def broken(html: str) -> str:
+        raise RuntimeError("extractor failure")
+
+    monkeypatch.setattr(sources, "html_to_markdown", broken)
+    page = WebPage(url="https://exemple.org/", body=PHOTOSYNTHESE.read_bytes())
+    with pytest.raises(DocumentUnreadable, match="The web page could not be read as HTML"):
+        ingest_page(page, Limits())
+    with pytest.raises(DocumentUnreadable, match="The text could not be read as HTML"):
+        ingest(TextSource(text=PASTED.read_text(encoding="utf-8"), format="plain"), Limits())

@@ -95,6 +95,18 @@ def web() -> Iterator[respx.MockRouter]:
         ("http://exemple..org/", "invalid host name"),
         ("http://127.1/", "not a plain IPv4"),
         ("http://0x7f.1/", "not a plain IPv4"),
+        ("http://2130706433/", "not a plain IPv4"),  # 127.0.0.1 as one number
+        ("http://0x7f000001/", "not a plain IPv4"),
+        ("http://017700000001/", "not a plain IPv4"),  # octal
+        ("http://user@exemple.org/", "user name or a password"),
+        ("http://[::ffff:127.0.0.1]/", NOT_PUBLIC),
+        ("http://[64:ff9b::a00:1]/", NOT_PUBLIC),  # NAT64 of 10.0.0.1
+        ("http://[2002:a00:1::]/", NOT_PUBLIC),  # 6to4 of 10.0.0.1
+        ("http://[2001:0:4136:e378:8000:63bf:3fff:fdd2]/", NOT_PUBLIC),  # Teredo
+        ("http://100.64.0.1/", NOT_PUBLIC),
+        ("http://169.254.169.254/latest/meta-data/", NOT_PUBLIC),
+        ("http://[fd00:ec2::254]/latest/meta-data/", NOT_PUBLIC),
+        ("http://[fd00::1]/", NOT_PUBLIC),
         ("http://intranet/", NOT_PUBLIC),
         ("http://wiki.corp/", NOT_PUBLIC),
         ("http://[fe80::1%25en0]/", NOT_PUBLIC),
@@ -120,6 +132,17 @@ def test_a_long_valid_address_and_an_idn_host_pass_the_syntax_checks() -> None:
         ("64:ff9b::7f00:1", False),  # NAT64 of 127.0.0.1: is_global alone says public
         ("64:ff9b:1::a00:1", False),  # local-use NAT64
         ("::ffff:10.0.0.1", False),  # IPv4-mapped
+        ("::ffff:127.0.0.1", False),
+        ("::ffff:93.184.215.14", True),  # IPv4-mapped public address
+        ("64:ff9b::a00:1", False),  # NAT64 of 10.0.0.1
+        ("2002:a00:1::", False),  # 6to4 of 10.0.0.1
+        ("169.254.169.254", False),  # cloud metadata (link-local)
+        ("fd00:ec2::254", False),  # AWS metadata over IPv6
+        ("fd00::1", False),  # unique local
+        ("fe80::1", False),  # link-local
+        ("::1", False),
+        ("127.0.0.1", False),
+        ("10.0.0.1", False),
         ("2002:7f00:1::1", False),  # 6to4 of 127.0.0.1
         ("2001:0:4136:e378:8000:63bf:3fff:fdd2", False),  # Teredo
         ("::127.0.0.1", False),  # IPv4-compatible (deprecated)

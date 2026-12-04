@@ -1,11 +1,17 @@
 """Ingestion entry point: raw source to normalized, segmented ``Document``."""
 
 import hashlib
+from collections.abc import Callable
 from typing import Literal
 
 from quiztonic.config import Limits
 from quiztonic.domain.document import Document, DocumentStats, OcrTranscripts, Page, TextOrigin
-from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, QuizTonicError
+from quiztonic.domain.errors import (
+    DocumentTooLong,
+    DocumentTooShort,
+    DocumentUnreadable,
+    QuizTonicError,
+)
 from quiztonic.domain.sources import FileSource as FileSource
 from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
@@ -262,10 +268,24 @@ _JAVASCRIPT_ADVICE = (
 )
 
 
+def _html_markdown(read: Callable[[], str], what: str) -> str:
+    """The Markdown of untrusted HTML: any failure of the decoder or of the extractor is a 422
+    ``document_unreadable``, never a 500."""
+    try:
+        return read()
+    except Exception as error:  # untrusted HTML: lxml, trafilatura or a codec may fail
+        raise DocumentUnreadable(
+            f"{what} could not be read as HTML: copy its text and send it as plain text or "
+            "Markdown."
+        ) from error
+
+
 def ingest_page(page: WebPage, limits: Limits) -> Document:
     """A web page fetched by address (F-6): its main text as Markdown, whose headings make the
     sections, without pages; the fingerprint is the SHA-256 of the page as received."""
-    markdown = html_to_markdown(decode_html(page.body, page.charset))
+    markdown = _html_markdown(
+        lambda: html_to_markdown(decode_html(page.body, page.charset)), "The web page"
+    )
     try:
         return _text_document(
             markdown,
@@ -310,7 +330,7 @@ def _ingest_text(source: TextSource, limits: Limits) -> Document:
     fingerprint = hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest()
     if looks_like_html(source.text):
         return _text_document(
-            html_to_markdown(source.text),
+            _html_markdown(lambda: html_to_markdown(source.text), "The text"),
             markdown=True,
             source_type="html",
             fingerprint=fingerprint,

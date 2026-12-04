@@ -62,7 +62,8 @@ class PdfUnreadable(QuizTonicError):
 
 
 class DocumentUnreadable(QuizTonicError):
-    """A Word, PowerPoint or image file that is damaged, or built in a way refused for safety."""
+    """A Word, PowerPoint or image file that is damaged, or built in a way refused for safety;
+    or HTML (a web page, pasted HTML) that the decoder or the extractor cannot read."""
 
     code = "document_unreadable"
     status = 422

@@ -90,12 +90,18 @@ _AS_WINDOWS_1252 = frozenset({"latin-1", "iso8859-1", "ascii"})
 
 
 def _codec(label: str | None, *, from_meta: bool = False) -> str | None:
+    """The text encoding a declared label names; None for an unknown label, or one that names
+    a codec that is not a text encoding (``zlib``, ``base64``, ``hex``, ``rot13``...), which
+    ``bytes.decode`` would refuse: a hostile page must not turn into a 500."""
     if not label:
         return None
     try:
-        codec = codecs.lookup(label.strip()).name
+        info = codecs.lookup(label.strip())
     except LookupError:
         return None
+    if not getattr(info, "_is_text_encoding", True):
+        return None
+    codec = info.name
     if codec in _AS_WINDOWS_1252:
         return "cp1252"
     if from_meta and codec.startswith("utf-16"):
