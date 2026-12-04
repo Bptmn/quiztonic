@@ -9,7 +9,7 @@ Pour le détail : la méthode et ses sources sont dans [la note de stratégie](r
 > - **À quoi il sert** : dire si un changement de prompt, de modèle ou de réglage rend QuizTonic meilleur, pire, ou ne change rien, sur 33 documents qui ne bougent jamais.
 > - **Au quotidien** : les tests gratuits à chaque changement ; le test rapide (environ 0,08 $) pour vérifier que rien ne casse ; le jeu d'entraînement (environ 0,55 $) pour mesurer ; puis la comparaison, qui dit si l'écart dépasse le hasard.
 > - **Ce que dit la version 1** : 99 % des questions demandées sont livrées, et 2 % des questions livrées ont un défaut selon la référence. Mais 4 questions sur 5 se devinent sans lire le document, quand le hasard en donnerait 1 sur 4.
-> - **À quel point se fier à la référence** : elle est faite par des modèles (Claude, contrôlé par Mistral), pas par des personnes. Claude se trompe rarement sur la bonne réponse, mais il est sévère : une partie des défauts qu'il signale sont sans doute de fausses alertes.
+> - **À quel point se fier à la référence** : elle est faite par des modèles (Claude, contrôlé par Mistral), pas par des personnes. Claude se trompe rarement sur la bonne réponse, mais il est sévère : une partie des défauts qu'il signale sont sans doute de fausses alertes. Baptiste a vérifié 5 questions : d'accord sur 3 ; sur les 2 autres, il voit une question saine là où la référence voyait un défaut.
 > - **Pour aller plus loin** : les chiffres clés en [section 9](#9-résultats-de-référence-version-1), les décisions à prendre en [section 10](#10-ce-qui-reste-à-décider).
 
 ## 1. Pourquoi un benchmark
@@ -80,7 +80,7 @@ Le juge de qualité ajoute environ 0,024 $ par question : 4,4 $ pour le jeu d'en
 
 Pour savoir si le vérifieur fait bien son travail, il faut une référence : pour chaque question, un avis sûr sur chaque réponse proposée. 220 questions écrites par QuizTonic, acceptées ou refusées par le vérifieur, ont été annotées ainsi.
 
-**Pas de vérification humaine dans cette version.** Annoter 220 questions demandait des heures de lecture. La référence est donc faite par des modèles plus puissants que ceux du produit, avec des garde-fous :
+**Pas de vérification humaine systématique.** Annoter 220 questions demandait des heures de lecture. La référence est donc faite par des modèles plus puissants que ceux du produit, avec des garde-fous :
 
 1. **Claude, avec un raisonnement poussé**, lit chaque document en entier et juge chaque réponse : vraie, fausse ou impossible à trancher d'après le document. Il ne voit ni la bonne réponse prévue, ni l'avis du vérifieur.
 2. **Mistral Large**, d'une autre famille de modèles, fait le même travail de son côté. C'est un second avis indépendant : Claude et le générateur du produit sont tous deux des modèles d'Anthropic, et pourraient partager les mêmes angles morts.
@@ -99,7 +99,7 @@ D'où la **règle (b)**, adoptée le 2026-12-04 : dans ce cas, la question n'est
 
 - C'est une **référence de modèles**, pas une vérité humaine. Le score sur Belebele dit à quel point s'y fier, sur des textes courts.
 - **Biais de famille** : Claude juge des questions écrites par un autre modèle Claude. Mistral sert de contrepoids, mais une erreur partagée par les deux passerait. Et l'arbitre est lui aussi un Claude : le second avis désigne les cas discutables plus qu'il ne corrige Claude.
-- **Recommandation** : faire vérifier une dizaine de questions par une personne, plus tard, pour consolider. C'est facultatif ; la page d'annotation reste disponible.
+- **Vérifiée en partie par une personne (2026-12-04, version 1.3.0).** Baptiste a relu 5 questions, dont 4 en confiance basse. Même verdict que la référence sur 3 ; sur les 2 autres, des cas limites (un document qui se contredit, « dépasse » contre « s'élève à »), il voit une question saine là où la référence voyait un défaut, comme Mistral. La référence ne change pas : ces 2 questions sont marquées « contestées », et les mesures du vérifieur se donnent avec et sans sa correction. Pour la règle (b), les bonnes questions gardées passent de 83 % à 82 %, les défauts arrêtés de 75 % à 70 % : avec 10 à 12 défauts, chacun pèse 8 à 10 points, et cette mesure ne tranche pas le seuil du PRD. Détail : [`evals/results/bench-v1/HUMAN_SPOTCHECK.md`](../evals/results/bench-v1/HUMAN_SPOTCHECK.md).
 
 **Le juge, noté à son tour (2026-12-04).** Le juge est un modèle de Google qui note les questions livrées, pour l'évaluation seulement. On l'a comparé à cette référence, et à des erreurs glissées exprès dans de bonnes questions :
 
@@ -122,7 +122,7 @@ Le juge ne compte plus comme une erreur une mauvaise réponse seulement « impos
 ## 7. Faire évoluer le benchmark
 
 - **Une version figée ne change jamais.** Chaque fichier est identifié par son empreinte : modifier un seul caractère fait échouer les tests automatiques.
-- **Ajouter sans changer ce qu'on mesure** (des étiquettes, de la documentation, un composant) donne une version mineure : 1.0.0, puis 1.1.0, puis 1.2.0. Les mesures anciennes restent comparables.
+- **Ajouter sans changer ce qu'on mesure** (des étiquettes, de la documentation, un composant) donne une version mineure : 1.0.0, puis 1.1.0, 1.2.0 et 1.3.0. Les mesures anciennes restent comparables.
 - **Changer les documents, les questions demandées ou les seuils** donne un nouveau dossier, `bench-v2`, mesuré une fois avec l'ancienne référence pour faire le pont.
 - **Copie de sauvegarde** : les fichiers téléchargés (environ 40 Mo de PDF et de documents) sont aussi déposés dans la release GitHub `bench-v1`, car un lien peut mourir. Si le dépôt est recréé, il faut recopier cette release.
 
@@ -177,7 +177,8 @@ L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`
 |---|---|---|
 | **Le juge dans le benchmark** | Pas par défaut ; l'activer sur le jeu d'entraînement quand un changement touche la justesse des réponses, et sur la mesure complète de référence d'une version (section 5). | ≈ 4,4 $ par jeu d'entraînement, ≈ 8,7 $ en complet |
 | **Vérifier les critères pédagogiques du juge** (mauvaises réponses plausibles, difficulté) | Réutiliser les étiquettes de l'étude de devinabilité pour les mauvaises réponses, et étiqueter un petit échantillon pour la difficulté, une fois la frontière facile/moyen tranchée. | ≈ 1,5 à 2 $, puis ≈ 1 à 1,5 $ |
-| **Facultatif** : une dizaine de questions vérifiées par une personne | Les prendre parmi les 14 en confiance basse. | 0 $, environ une demi-heure |
+| **Mesurer la sensibilité du vérifieur sur les défauts plantés** | Les défauts naturels de la référence sont trop peu nombreux et trop fragiles pour trancher le seuil de 80 % (section 5) ; les défauts glissés exprès le permettent. | 0 $ à ≈ 0,10 $ |
+| **Garder les listes lisibles dans les PDF** | L'ingestion aplatit chaque page PDF en un paragraphe ; un plan ou une liste devient illisible pour une personne. Corriger, puis vérifier sur le jeu d'entraînement que la qualité ne bouge pas. | ≈ 0,5 $ |
 
 ## 11. Limites connues
 
@@ -185,7 +186,8 @@ L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`
 - **Le délai de 2 minutes par document** fait manquer quelques questions sur les longs documents.
 - **Le vérifieur refuse encore des bonnes questions** : avec la règle (b), il en garde 83 % sur l'échantillon de la référence, sous le seuil de 90 % du PRD. Les questions « Laquelle n'est pas… » ne sont plus produites : la génération les interdit et un contrôle automatique les refuse.
 - **Le juge n'est calibré que pour la bonne réponse et la citation** : ses notes sur les mauvaises réponses, la difficulté et l'énoncé ne sont pas publiées comme des mesures. Il est aussi cher : environ 8 fois le coût de la génération.
-- **La référence est faite par des modèles**, sans contrôle humain (section 5).
+- **La référence est faite par des modèles**, avec un contrôle humain sur 5 questions seulement (section 5).
+- **Le texte des PDF est aplati** : chaque page devient un seul paragraphe. Un cours en forme de plan à puces (`hal-fr-pensee-economique`) devient illisible pour une personne.
 - **Le fournisseur exact qui sert chaque modèle** n'est pas encore enregistré avec chaque mesure.
 
 ## 12. Petit glossaire

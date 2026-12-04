@@ -55,7 +55,7 @@ uv run quiztonic bench reference <run-stem>     # mark a reference in the histor
 - Component commands on the reference run write to `evals/results/bench-v1/components/` (`--out`).
 - Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
 
-## Verifier reference (version 1.2.0)
+## Verifier reference (version 1.2.0, spot check 1.3.0)
 
 Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md` (§10 for the plan since 1.2.0). The 220 items (`items-human.jsonl`, `items-llm.jsonl`, drawn from the reference run in 1.1.0 by `selection.yaml`) carry a **model reference**, no human check (Baptiste's decision, 2026-12-03):
 
@@ -64,7 +64,7 @@ Follow `evals/datasets/bench-v1/components/verifier/GUIDE.md` (§10 for the plan
 - **Arbitration**: items whose defect verdicts differ (`disputed_items`) go to a Claude pass at maximum effort that sees the blind item, the document and both rationales as anonymous A/B in a random order. `reference_labels` builds `labels-final.json` with the rule fixed beforehand: same options → `high`; same verdict, other options differ → `medium` (primary labels); verdicts differ → arbitration, `low`; no second label → `medium`.
 - **Reliability**: the primary annotator labels the Belebele sample blind (same guide, plus the answer index); `bench belebele-labels --labels ...` scores it against the human key (free) into `evals/results/bench-v1/components/`.
 - `bench agreement --items ... --labels a.json --labels b.json` gives the verifier's TPR/TNR against the first file and the agreement between the two. Report per subset, say "LLM reference (Claude, arbitrated)", never "human truth", and state the biases (Anthropic family with the Haiku generator, offset by Mistral; no human check; Belebele measures short passages only).
-- Optional later: about 10 items checked by a person (`bench annotate-page --annotator baptiste` shows the 40 `focus` items; local HTML, never commit it). New label files go into a MINOR version.
+- **Human spot check (1.3.0)**: `labels-human-spotcheck.json`, 5 items labelled by Baptiste (GUIDE §11). It never overrides `labels-final.json`: items whose defect verdict differs are listed in `contested` (a freeze test checks the list). Report the verifier under both labellings: `bench agreement --items items-human.jsonl --items items-llm.jsonl --labels labels-final.json --corrected-by labels-human-spotcheck.json --blind <blind reports>` (`--blind` adds rule (b) from recorded blind verdicts, free). More human labels: `bench annotate-page --annotator baptiste` (local HTML, never commit it); new label files go into a MINOR version.
 
 ## Belebele (verifier on public questions, since 1.1.0)
 
