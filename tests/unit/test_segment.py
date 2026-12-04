@@ -96,4 +96,5 @@ def test_passages_get_pages_and_origin():
     assert ps[0].page_start == 1 and ps[0].origin == "text_layer"
     last = ps[-1]
     assert last.page_end == 2 and last.origin == "ocr"
-    assert any(p.page_start == 1 and p.page_end == 2 for p in ps) or last.page_start == 2
+    # The two pages are separate paragraphs: no passage straddles them.
+    assert all(p.page_start == p.page_end for p in ps)

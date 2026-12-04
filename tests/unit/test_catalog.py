@@ -2,7 +2,7 @@ import httpx
 import respx
 
 from quiztonic.config import Settings
-from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, check_catalog, model_family
+from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, check_catalog
 
 _BLIND = "deepseek/blind"
 _OCR = "google/vision"
@@ -66,10 +66,6 @@ def _mock(chat: list[dict[str, object]], emb: list[dict[str, object]]) -> None:
         chat = [*chat, _vision()]
     respx.get(MODELS_URL).mock(return_value=httpx.Response(200, json={"data": chat}))
     respx.get(EMBEDDING_MODELS_URL).mock(return_value=httpx.Response(200, json={"data": emb}))
-
-
-def test_model_family_reexported() -> None:
-    assert model_family("openai/gpt") == "openai"
 
 
 @respx.mock

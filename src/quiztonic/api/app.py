@@ -1,6 +1,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import structlog
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -31,6 +32,11 @@ def create_app(
     """
     settings = settings or Settings()
     configure_logging(log_format=settings.log_format)
+    if not settings.api_key_hashes:
+        # Fail-closed but silent otherwise: every quiz request would get a 401.
+        structlog.get_logger("quiztonic.api").warning(
+            "no_client_keys", hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key)"
+        )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:

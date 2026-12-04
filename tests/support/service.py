@@ -83,6 +83,7 @@ def build_service(
     blind: Script = blind_none_defensible,
     traced: bool = False,
     ocr: ScriptedVisionModel | None = None,
+    embeddings: CostedEmbeddings | None = None,
 ) -> QuizService:
     """``traced=True`` routes each model call through a LangChain runnable (``TracedModel``).
 
@@ -99,5 +100,5 @@ def build_service(
             blind=model("test/blind", blind, "blind"),
             ocr=ocr,
         ),
-        embeddings=CostedEmbeddings(),
+        embeddings=embeddings or CostedEmbeddings(),
     )

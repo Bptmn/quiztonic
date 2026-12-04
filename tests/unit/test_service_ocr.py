@@ -102,7 +102,7 @@ async def test_slow_pages_are_cut_by_the_ocr_budget(settings: Settings) -> None:
     report = (await generate(build_service(settings, ocr=model))).report
     assert report.ocr_failed_pages == [3]
     assert report.ocr_pages == [2, 4]
-    assert report.latency_ms < 5000
+    assert model.interrupted == [3]  # cut at the budget, not awaited for 10 s
 
 
 async def test_too_many_pages_to_read_is_refused_before_any_call(settings: Settings) -> None:

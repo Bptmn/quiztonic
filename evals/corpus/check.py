@@ -5,7 +5,7 @@
 Each document submitted as JSON text or Markdown, or as an upload, is turned into the source
 the API would build (``TextSource`` for the JSON route; ``PdfSource`` for every upload, since
 the only upload route of today reads PDFs), then goes through ``ingest()`` with the default
-limits. The warnings come from the service's own ``_target_language``. The outcome (accepted
+limits. The warnings come from the service's own ``report_warnings``. The outcome (accepted
 or the HTTP problem, warnings, skipped and damaged pages, language, page count) is compared
 with ``expected.today``; an entry marked ``not_checked`` is run and reported without being
 compared. PDFs that open are also audited page by page with
@@ -33,7 +33,7 @@ from quiztonic.config import Limits
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
-from quiztonic.service import _target_language
+from quiztonic.service import report_warnings
 
 REPORT_PATH = CORPUS_DIR / "results" / "ingestion_check.md"
 
@@ -110,7 +110,7 @@ def observe(entry: Entry) -> Observed:
         document = ingest(source, Limits())
     except QuizTonicError as exc:
         return Observed("rejected", http=exc.status, code=exc.code)
-    _, _, warnings = _target_language(QuizOptions(), document)
+    warnings = report_warnings(QuizOptions(), document)
     stats = document.stats
     return Observed(
         "accepted",
