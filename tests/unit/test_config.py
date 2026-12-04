@@ -251,7 +251,7 @@ def test_unknown_nested_setting_in_the_env_file_fails(tmp_path: Path) -> None:
         f"OPENROUTER_API_KEY=sk-or-test\nQUIZTONIC_API_KEY_HASHES={HASH_A}\n"
         "QUIZTONIC_MODELS__GENERATON=mistralai/mistral-small-2603\n"
     )
-    with pytest.raises(ValidationError, match="extra_forbidden|Extra inputs"):
+    with pytest.raises(ValidationError, match=r"extra_forbidden|Extra inputs"):
         Settings(_env_file=env_file)
 
 
