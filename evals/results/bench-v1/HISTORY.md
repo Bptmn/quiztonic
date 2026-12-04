@@ -16,6 +16,8 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_smoke_bfed9ed6_nojudge` | 1.2.0 | smoke | `bfed9ed6` | `9dccb956`* | 96.4% | 11.7% | 96.7% | - | 0.0017 | 118 | 4% |  |
 | 2026-12-04 | `2026-12-04_smoke_5a5c6f66_nojudge` | 1.2.0 | smoke | `5a5c6f66` | `9dccb956`* | 100.0% | 7.5% | 96.7% | - | 0.0013 | 36 | 16% |  |
 | 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge` | 1.2.0 | dev | `5a5c6f66` | `9dccb956`* | 98.9% | 18.8% | 90.3% | - | 0.0019 | 98 | 13% |  |
+| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-2` | 1.2.0 | dev | `f6d0da0a` | `8f838587` | 100.0% | 19.6% | 92.8% | - | 0.0020 | 106 | - |  |
+| 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge-2` | 1.2.0 | dev | `5a5c6f66` | `8f838587`* | 100.0% | 23.8% | 88.6% | - | 0.0020 | 112 | - |  |
 
 \* modifications non commitées au moment du run.
 

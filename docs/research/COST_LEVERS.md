@@ -5,22 +5,22 @@
 | **Date** | 2026-12-04 |
 | **Base** | DESIGN 0.28 (C-37), benchmark `bench-v1` 1.2.0, niveau `dev` (16 documents, 182 questions), [QuizTonic face à un modèle seul](../../evals/results/bench-v1/PLAIN_LLM.md) |
 | **Référence** | les trois runs `2026-12-04_dev_243cce92_nojudge` (`-2`, `-3`), même code hors leviers |
-| **Dépense** | 0,82 $ (0,71 €) : deux runs `dev`, deux runs `smoke`, deux tests « devinable » ; juge éteint |
+| **Dépense** | 1,55 $ (1,33 €) : quatre runs `dev` (dont deux de confirmation), deux runs `smoke`, deux tests « devinable » ; juge éteint |
 | **Taux** | 1 $ = 0,86 € pour toutes les conversions de ce document |
 
 ## 1. En bref
 
-**Ce qui change pour le produit.** Une question coûte maintenant **0,0018 €** au lieu de 0,0022 € (un quiz de 10 questions : 0,018 € au lieu de 0,022 €), sans perte mesurée. C'est actif par défaut. Une option déjà codée, à activer sur ta décision, descend à **0,0016 €** par question (0,016 € le quiz), soit un quart de moins qu'avant.
+**Ce qui change pour le produit.** Une question coûte maintenant **0,0018 €** au lieu de 0,0022 € (un quiz de 10 questions : 0,018 € au lieu de 0,022 €), sans perte mesurée. C'est actif par défaut, et un second run l'a confirmé. Une option déjà codée descend à **0,0016 €** par question (0,016 € le quiz), mais son gain par rapport au cache seul n'est pas confirmé : elle reste une option.
 
 - **Où part l'argent.** La rédaction des questions (Haiku) fait les trois quarts du coût, la vérification (gpt-oss) un quart, le reste est négligeable. Un quart de la dépense part dans des questions ensuite refusées. Près de la moitié de ces refus touchent des questions « difficiles » jugées pas assez difficiles.
-- **Levier 1, actif : la mise en cache des consignes.** Les consignes de rédaction, longues, étaient renvoyées à Haiku à chaque question. Elles sont maintenant identiques pour toutes les questions d'un document, et Anthropic les facture dix fois moins cher quand il les a déjà vues. Gain mesuré : −16 % sur le coût par question, sans effet visible sur la qualité.
-- **Levier 2, en option : rédiger les questions deux par deux.** Le premier jet de deux questions voisines sort d'un seul appel, puis chaque question passe ses contrôles et sa vérification comme avant. Gain mesuré : −10 % de plus (−24 % au total), même délai, même qualité. Par groupes de 4, c'est trop lent : un quiz dépassait la limite de 120 secondes.
+- **Levier 1, actif : la mise en cache des consignes.** Les consignes de rédaction, longues, étaient renvoyées à Haiku à chaque question. Elles sont maintenant identiques pour toutes les questions d'un document, et Anthropic les facture dix fois moins cher quand il les a déjà vues. Gain mesuré sur deux runs : environ −15 % sur le coût par question, sans effet visible sur la qualité.
+- **Levier 2, en option : rédiger les questions deux par deux.** Le premier jet de deux questions voisines sort d'un seul appel, puis chaque question passe ses contrôles et sa vérification comme avant. Sur deux runs : environ −20 % contre l'ancien réglage, mais seulement −6 % de plus que le cache seul, un écart qui reste dans le bruit (le second run a coûté autant que le cache seul). Délai et qualité inchangés. Par groupes de 4, c'est trop lent : un quiz dépassait la limite de 120 secondes.
 - **Ce qui ne vaut pas la peine.** Les contrôles de style gratuits avant la vérification n'attraperaient presque rien. Baisser l'effort du vérifieur a déjà été mesuré comme nuisible. Un premier vérifieur bon marché ou moins de régénérations rapportent peu et retirent de la qualité.
 - **L'écart avec un modèle seul reste réel.** Haiku seul coûte 0,0006 € la question. Ce que paie l'écart restant, c'est surtout la vérification de chaque question par un second modèle, plus la couverture du document et l'absence d'indices (étude du modèle seul).
 
 **À décider (Baptiste).**
-1. **Activer la rédaction deux par deux par défaut ?** Mesurée sur un seul run, je recommande oui, après un second run de confirmation (~0,30 $, 0,26 €).
-2. **Que faire des questions difficiles refusées comme trop simples ?** Elles coûtent 11 à 13 % du total. On pourrait les garder en les classant « moyennes », mais un quiz aurait alors moins de vraies questions difficiles. C'est un choix de produit, pas un réglage.
+1. **Activer la rédaction deux par deux par défaut ?** Après le run de confirmation, je recommande de **la laisser en option** : le gain en plus du cache (environ 0,0001 € par question) n'est pas net, et la couverture du document baisse un peu (−3 points, à la limite du bruit). Elle reste utile si le volume rend chaque dixième de centime important.
+2. **Questions difficiles refusées comme trop simples (point ouvert).** Elles coûtent 11 à 13 % du total. Avant tout réglage, il faut définir ce qu'est une question « difficile » ; rien n'est changé ici.
 
 ## 2. Où part l'argent (gratuit, runs enregistrés)
 
@@ -84,6 +84,8 @@ Tous les runs : niveau `dev` sauf mention, juge éteint, sans trace LangSmith. L
 | Référence ×3 (`243cce92`) | avant | 182 / 182 / 180 | 0,0024-0,0026 $ | 88-92 % | 22-25 % | 49-55 s / 103-116 s | 235-247 |
 | `2026-12-04_dev_f6d0da0a_nojudge` | cache | 182 | **0,0021 $** | 93 % | 29 % | 62 s / 87 s | 252 |
 | `2026-12-04_dev_5a5c6f66_nojudge` | cache + groupes de 2 | 180 | **0,0019 $** | 90 % | 19 % | 47 s / 98 s | 134 |
+| `2026-12-04_dev_f6d0da0a_nojudge-2` (confirmation, avec OCR) | cache | 182 | 0,0020 $ | 93 % | 20 % | - / 106 s | - |
+| `2026-12-04_dev_5a5c6f66_nojudge-2` (confirmation, avec OCR) | cache + groupes de 2 | 182 | 0,0020 $ | 89 % | 24 % | - / 112 s | - |
 | `2026-12-04_smoke_bfed9ed6_nojudge` (`smoke`) | cache + groupes de 4 | 27 / 28 | 0,0017 $ | 97 % | 12 % | 102 s / 118 s | 12 |
 | `2026-12-04_smoke_5a5c6f66_nojudge` (`smoke`) | cache + groupes de 2 | 28 / 28 | 0,0013 $ | 97 % | 8 % | 32 s / 36 s | 16 |
 
@@ -94,6 +96,16 @@ Tous les runs : niveau `dev` sauf mention, juge éteint, sans trace LangSmith. L
 | Cache contre référence (1 run contre 3) | **−0,0004 $** (−0,0006 à −0,0001) : amélioration | stable | stable (+3 pts) | +6 pts (−3 à +15) : à confirmer, non bloquant | stable |
 | Cache + groupes de 2 contre référence | **−0,0005 $** (−0,0008 à −0,0003) : amélioration | stable (−1 pt) | stable | stable (−4 pts) | stable |
 | Cache + groupes de 2 contre cache seul | −0,0002 $ (−0,0005 à +0,0001) : stable | stable | stable | −10 pts : amélioration | stable |
+
+**Confirmation (2 runs par configuration, sans le guide DINUM)**. Les deux runs de confirmation ont tourné après l'arrivée de l'OCR (C-36), qui lit la page 1 du guide de la DINUM ; les autres runs l'écartaient. `compare` refuse donc de mélanger ces runs. J'ai comparé les 15 autres documents, avec des copies des runs sans ce document (`docs/research/scripts/drop_document.py`) :
+
+| Comparaison (15 documents) | Coût / question | Livraison | Couverture | Rejet 1er essai | Délai |
+|---|---|---|---|---|---|
+| Cache ×2 contre référence ×3 | **−0,0004 $** (−0,0006 à −0,0001) : amélioration | stable | stable (+4 pts) | stable (+3 pts, −3 à +8) | stable |
+| Cache + groupes de 2 ×2 contre référence ×3 | **−0,0005 $** (−0,0007 à −0,0004) : amélioration | stable | stable | stable (−2 pts) | stable |
+| Cache + groupes de 2 ×2 contre cache ×2 | −0,0001 $ (−0,0004 à +0,0001) : stable | stable (−1 pt) | stable (−3 pts, −7 à +1) | stable (−4 pts) | stable |
+
+Verdicts : le cache est **confirmé** (0,0024 $ → 0,0021 $ par question, −15 %), et la hausse du rejet au premier essai vue sur le premier run a disparu. La rédaction deux par deux bat nettement la référence (0,0019 $, −21 %), mais son gain sur le cache seul **n'est pas confirmé**.
 
 **Devinabilité** (`answer-check`, gpt-oss-120b avec les seules options, graine 0, marge ±6 pts) :
 - référence `-3` : 78 % ;
@@ -108,23 +120,23 @@ Aucun écart. La bonne réponse est l'option la plus longue un peu plus souvent 
 
 ## 5. Recommandation
 
-1. **Cache des consignes : fait, actif par défaut** (`QUIZTONIC_GENERATION__PROMPT_CACHE=true`). −16 %, sans perte mesurée. La hausse du rejet au premier essai (+6 pts) reste dans le bruit, et le run groupé, qui garde le même prompt pour les régénérations, montre au contraire une baisse.
-2. **Rédaction deux par deux : en option** (`QUIZTONIC_GENERATION__BATCH_SIZE=2`). −24 % au total contre la référence, délai et qualité inchangés sur un run. À activer par défaut après un second run `dev` (~0,30 $) : sur un seul run, l'écart avec le cache seul n'est pas encore net.
-3. **Questions difficiles** : décider du traitement de celles jugées trop simples (11 à 13 % du coût) avant tout réglage.
+1. **Cache des consignes : fait, actif par défaut** (`QUIZTONIC_GENERATION__PROMPT_CACHE=true`). −15 % confirmé sur deux runs, sans perte mesurée.
+2. **Rédaction deux par deux : laisser en option** (`QUIZTONIC_GENERATION__BATCH_SIZE=2`). −21 % contre la référence, mais le gain sur le cache seul (−0,0001 $ par question) est dans le bruit après deux runs, avec une couverture un peu plus basse (−3 pts). Ne pas l'activer par défaut sans nouvelle mesure.
+3. **Questions difficiles (point ouvert)** : celles jugées trop simples coûtent 11 à 13 % du total. Définir d'abord ce qu'est une question « difficile », puis seulement décider de leur traitement.
 4. **Ne pas toucher à la vérification pour l'instant.** Elle pèse un quart du coût, et c'est la garantie qui distingue QuizTonic d'un modèle seul. Toute réduction doit d'abord prouver qu'elle garde le rappel des défauts plantés (98/98) par un rejeu (`replay-verifier --plant`, quelques centimes).
 
 | Configuration | Coût / question | Quiz de 10 | Qualité |
 |---|---|---|---|
 | Avant | 0,0022 € | 0,022 € | référence |
 | Cache (défaut actuel) | 0,0018 € | 0,018 € | inchangée |
-| Cache + groupes de 2 (option) | 0,0016 € | 0,016 € | inchangée sur un run |
+| Cache + groupes de 2 (option) | 0,0016 € | 0,016 € | inchangée ; gain sur le cache non confirmé |
 | Haiku seul, sans vérification (pour mémoire) | 0,0006 € | 0,006 € | pas de vérification, couverture et indices moins bons |
 
 ## 6. Réserves
 
-- **Un run par configuration en `dev`.** Les écarts de quelques points sont dans le bruit (REFERENCE.md : ±4 pts sur la livraison, ±6 sur la couverture, ±10 sur le rejet au premier essai).
+- **Deux runs par configuration en `dev`** (trois pour la référence). Les écarts de quelques points sont dans le bruit (REFERENCE.md : ±4 pts sur la livraison, ±6 sur la couverture, ±10 sur le rejet au premier essai).
 - **Texte lu.** Les runs de référence datent d'avant l'épinglage du texte lu (C-34), et `compare` le signale. Pour les trois documents en texte brut, ils ont lu un texte aux retours à la ligne légèrement différents (C-33). `make bench-check` ne montre aucune différence entre l'ingestion actuelle et `ingestion.json`.
-- **OCR (C-36).** Mes runs `dev` ont tourné avec l'OCR, pas les runs de référence. En `dev`, l'OCR ne concerne qu'une page du guide de la DINUM, et cette page reste écartée après lecture (`ocr_pages: [1]`, `skipped_pages: [1]`). L'empreinte du texte lu est la même avant et après l'OCR (`38cfb0b2…`, dans `ingestion.json` avant et après a7e968f, et dans `pins.ingestion` de mes runs). La comparaison avec 243cce92 reste donc valable pour les 16 documents. Les deux documents du `test` touchés par l'OCR (HAL, Zenodo) ne sont pas lus ici.
+- **OCR (C-36).** Les premiers runs (`f6d0da0a`, `5a5c6f66`) ont tourné avant l'arrivée de l'OCR, comme la référence : ils lisent le même texte. Les runs de confirmation (`-2`) lisent en plus, par OCR, la page 1 du guide de la DINUM (`+ocr:…:1` dans `pins.ingestion`). Les comparaisons qui les incluent laissent donc ce document de côté (15 documents sur 16). Les deux documents du `test` touchés par l'OCR (HAL, Zenodo) ne sont pas lus ici.
 - **Le cache dépend du trafic.** Il ne sert que si deux appels du même document, ou du même texte de consignes, partent à moins de cinq minutes d'écart. Les appels partis en même temps au début d'un quiz peuvent tous écrire le cache (1,25 fois le prix d'entrée de leurs consignes) sans le lire. Sur le benchmark, 4 documents tournent en parallèle et le cache reste chaud ; un quiz isolé en profite moins, et le surcoût au pire est de +0,00002 $ par appel.
 - **Juge éteint.** La justesse des réponses n'est pas re-mesurée. Le cache ne change pas les réponses ; la rédaction groupée garde la vérification de chaque question. Un échantillon jugé (~0,5 $ pour 20 questions par système) le confirmerait si tu actives l'option.
 - **Contrôle de la clé et défauts plantés non rejoués.** Ils ne dépendent que du vérifieur, inchangé.
