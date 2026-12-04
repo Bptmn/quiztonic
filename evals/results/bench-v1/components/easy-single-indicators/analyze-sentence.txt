@@ -1,0 +1,62 @@
+== 2026-12-04_dev-easy-single_e8401df7_nojudge: 180 questions answered with their quotes only
+  [easy] answerable 178/180 (99%, 94%-100%)
+== 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1: 181 questions answered with their quotes only
+  [easy] answerable 181/181 (100%, 96%-100%)
+== 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2: 181 questions answered with their quotes only
+  [easy] answerable 180/181 (99%, 95%-100%)
+== 2026-12-04_dev_f6d0da0a_nojudge-3: 176 questions answered with their quotes only
+  [easy] answerable 46/50 (92%, 75%-98%)
+  [medium] answerable 86/87 (99%, 90%-100%)
+  [hard] answerable 38/39 (97%, 80%-100%)
+  easy vs medium: -7 points, Fisher p = 0.0593
+  easy questions, anchored x answerable: {(True, True): 538, (False, True): 47, (False, False): 5, (True, False): 2}
+  easy questions not guessed without the document: answerable 107/108 (99%, 92%-100%)
+  easy questions guessed without the document: answerable 425/427 (100%, 97%-100%)
+== answerable with the quotes against the model reference
+  [easy-single r1] defects among flagged 0/0, among the others 3/181 (2%, 0%-7%); ratio nan, Fisher p = 1
+  [lever sample] defects among flagged 0/1 (0%, 0%-88%), among the others 1/89 (1%, 0%-10%); ratio 0.0, Fisher p = 1
+  [verifier reference] defects among flagged 1/1 (100%, 12%-100%), among the others 11/219 (5%, 2%-11%); ratio 19.9, Fisher p = 0.0545
+  [pooled] defects among flagged 1/2 (50%, 5%-95%), among the others 15/489 (3%, 2%-6%); ratio 16.3, Fisher p = 0.0642
+  [pooled, easy only] defects among flagged 0/1 (0%, 0%-88%), among the others 6/335 (2%, 1%-5%); ratio 0.0, Fisher p = 1
+  verifier reference [easy] answerable 65/65 (100%, 89%-100%)
+  verifier reference [medium] answerable 111/112 (99%, 92%-100%)
+  verifier reference [hard] answerable 43/43 (100%, 85%-100%)
+    easy-single r1      es-0073     defect=True  unanswerable=False anchoring=1.00
+    easy-single r1      es-0074     defect=True  unanswerable=False anchoring=1.00
+    easy-single r1      es-0090     defect=True  unanswerable=False anchoring=1.00
+    lever sample        esl-0027    defect=True  unanswerable=False anchoring=1.00
+    lever sample        esl-0095    defect=False unanswerable=True  anchoring=0.00
+    verifier reference  v1-h-0002   defect=True  unanswerable=False anchoring=0.33
+    verifier reference  v1-h-0010   defect=True  unanswerable=True  anchoring=0.60
+    verifier reference  v1-h-0028   defect=True  unanswerable=False anchoring=0.44
+    verifier reference  v1-h-0031   defect=True  unanswerable=False anchoring=0.75
+    verifier reference  v1-h-0039   defect=True  unanswerable=False anchoring=0.69
+    verifier reference  v1-h-0071   defect=True  unanswerable=False anchoring=1.00
+    verifier reference  v1-h-0096   defect=True  unanswerable=False anchoring=0.35
+    verifier reference  v1-l-0002   defect=True  unanswerable=False anchoring=1.00
+    verifier reference  v1-l-0026   defect=True  unanswerable=False anchoring=0.75
+    verifier reference  v1-l-0053   defect=True  unanswerable=False anchoring=0.47
+    verifier reference  v1-l-0058   defect=True  unanswerable=False anchoring=0.75
+    verifier reference  v1-l-0082   defect=True  unanswerable=False anchoring=1.00
+== unanswerable easy questions
+  a_nojudge_r2 long-fr-thiers-revolution q-19: Qui a convaincu Louis XVI de se rendre à l'assemblée le matin même, après avoir été informé des événements de Paris ?
+      answer: Le duc de Liancourt, grand-maître de la garde-robe; anchoring 0.00
+      quotes: ["Instruit des évènemens de Paris, il se rendit en toute hâte auprès du monarque, l'éveilla malgré les ministres, et lui apprit ce qui s'était Passé.", "Le roi, éclairé par ses représentations, consentit à se rendre dès le matin à l'assemblée."]
+  0a_nojudge-3 fiction-fr-archipel-kerstal q-07: Quels faits sur l'archipel et l'histoire de Port-Hélice sont indiqués dans le texte ? (plusieurs réponses possibles)
+      answer: En 1650, dix-neuf fours à verre existent à Port-Hélice et à Calbe | Port-Hélice est fondée en 1612 par des colons conduits par Albane Corvisart; anchoring 0.38
+      quotes: ["Ils sont conduits par la navigatrice Albane Corvisart, qui obtient du conseil d'Orvade le droit d'exploiter les lagunes pendant cent ans.", 'En 1650, on compte déjà dix-neuf fours à verre à Port-Hélice et à Calbe.']
+  0a_nojudge-3 long-fr-maspero-egyptologie q-01: Quelles affirmations sur les origines de l'égyptologie et les savants cités dans les passages sont vraies ? (plusieurs réponses possibles)
+      answer: Champollion le Jeune en fut le fondateur | Paul Pierret fut longtemps conservateur du Musée égyptien du Louvre | Mariette a fondé le service des Antiquités en Égypte; anchoring 0.60
+      quotes: ['CHAMPOLLION le Jeune (1790-1832) en fut le fondateur', 'Pierret, longtemps conservateur du Musée égyptien du Louvre', 'où il avait fondé le service des Antiquités', "J. DE ROUGÉ, qui se voua à la publication des oeuvres laissées malheureusement inachevées par son père, renonça de bonne heure à l'étude"]
+  0a_nojudge-3 long-fr-thiers-revolution q-01: Quelles informations sont données sur l'ouverture des états-généraux en 1789 ? (plusieurs réponses possibles)
+      answer: Ils s'ouvrent le 5 mai 1789, le lendemain de la procession à Notre-Dame | Necker annonce à cette occasion un déficit de 56 millions; anchoring 0.50
+      quotes: ["L'ouverture des états-généraux eut lieu le lendemain, 5 mai 1789.", "fut suivi de Necker, qui lut un mémoire sur l'état du royaume, où il parla longuement de finances, accusa un déficit de 56 millions"]
+  0a_nojudge-3 zenodo-en-metadata-guide q-02: Which of the following kinds of information does metadata need to provide so that researchers can assess the usefulness, value and quality of a research data set? (select all that apply)
+      answer: Why the data were collected and the experimental design used | The licence terms and rights of use attached to the data; anchoring 0.33
+      quotes: ['To assess the usefulness, value and quality of a data set, researchers need to understand the context around the data. This is given in metadata that:', 'describes why the data were collected, the experimental design and data collection methods.', 'explicitly provides provenance, licensing, rights, and technical information.']
+  1df7_nojudge long-fr-maspero-egyptologie q-09: Quel égyptologue a publié les Contes populaires de l'Égypte ancienne, ouvrage dont quatre éditions se sont suivies en moins de trente ans ?
+      answer: M. Maspero; anchoring 0.00
+      quotes: ["littérature hiératique, par le même encore, _Contes populaires de l'Égypte ancienne_, dont quatre éditions se sont suivies en moins de trente ans"]
+  1df7_nojudge long-fr-thiers-revolution q-20: Quel officier fut proclamé commandant de la milice parisienne après qu'un buste envoyé par l'Amérique eut été désigné dans la salle de l'Hôtel de ville ?
+      answer: Le marquis de Lafayette; anchoring 0.00
+      quotes: ['Un cri général le proclama commandant.', 'Moreau de Saint-Méry le montra de la main,']

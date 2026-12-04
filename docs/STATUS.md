@@ -5,9 +5,9 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.26 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.37 (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.26 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.38 (comment).
 - **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
-- **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Sur nos propres questions, le vérifieur garde 99 % des bonnes questions quand on lit son verdict sur la bonne réponse, 92 % en comptant tous ses motifs. Un premier levier sur les mauvaises réponses n'a rien apporté : il reste éteint. Sur les faits inventés, la devinabilité vient surtout de documents qui suivent le monde réel, pas d'un écho entre l'énoncé et la réponse (0,40 € pour ces trois mesures). Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
+- **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Sur nos propres questions, le vérifieur garde 99 % des bonnes questions quand on lit son verdict sur la bonne réponse, 92 % en comptant tous ses motifs. Un premier levier sur les mauvaises réponses n'a rien apporté : il reste éteint. Sur les faits inventés, la devinabilité vient surtout de documents qui suivent le monde réel, pas d'un écho entre l'énoncé et la réponse ; ce chantier est en pause. Les deux indicateurs de la définition de « facile » sont mesurés : l'ancrage (les mots de la bonne réponse sont dans sa citation) sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule vérifie la citation, pas le niveau, et reste une mesure à la demande (0,48 € pour ces quatre mesures). Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
 - **Le travail en cours n'est pas écrit ici**, il serait périmé en une heure. Il est dans les pull requests ouvertes (`gh pr list`), les branches `claude/*` et le tableau de suivi de la session de coordination.
 
@@ -16,7 +16,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.26 | Quiz depuis une page web, par son adresse (F-6) |
-| [DESIGN.md](../DESIGN.md) | 0.37 | Robustesse : aucun appel de modèle après l'échéance, contrôle de doublons au mieux, réglage imbriqué inconnu refusé au démarrage (0.37, C-44) |
+| [DESIGN.md](../DESIGN.md) | 0.38 | Indicateurs de la définition de « facile » : l'ancrage des bonnes réponses dans le rapport de chaque run, la réponse avec la phrase citée seule dans `answer-check` (0.38, C-45) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -77,10 +77,10 @@ Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/result
 ## Décisions en attente
 
 - **Phase qualité, questions faciles** ([QUALITY_PHASE.md](research/QUALITY_PHASE.md)) :
-  - adopter la définition de « facile » (reconnaître un fait qu'une phrase du document énonce), qui tranche Q-13 côté facile ;
+  - adopter la définition de « facile » (reconnaître un fait qu'une phrase du document énonce), qui tranche Q-13 côté facile ; ses deux indicateurs, mesurés le 2026-12-04, ne demandent pas de la changer ;
   - valider les seuils de sortie ; la mesure de départ les passe tous, sauf celui du vérifieur, qui dépend de sa lecture ;
   - choisir la lecture du seuil du vérifieur : sur la bonne réponse seule, comme sur Belebele, il passe (99 % sur nos questions) ; en comptant tous ses motifs, il est à confirmer (92 %, fourchette de 87 à 96). Recommandation : la première ;
-  - la suite du chantier des mauvaises réponses : le premier levier est sans gain et reste éteint, et l'écho de sens mesuré ensuite n'explique pas la devinabilité. Recommandation : clore le chantier pour l'instant et passer aux deux indicateurs de la définition. Le seul levier qui viserait la devinabilité, un test sans le document pendant la génération, rejoint la décision produit reportée (environ 0,35 € à mesurer).
+  - la décision produit reportée (des questions sur ce que seul le document dit) : le chantier des mauvaises réponses est en pause depuis le 2026-12-04, et le seul levier qui viserait la devinabilité, un test sans le document pendant la génération, l'attend (environ 0,35 € à mesurer).
 - **Ce qu'est une question « difficile »** : près de la moitié des questions refusées sont des questions difficiles jugées trop simples, soit 11 à 13 % du coût. Rien n'est réglé avant de l'avoir défini ([COST_LEVERS.md](research/COST_LEVERS.md), point 2).
 - **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :

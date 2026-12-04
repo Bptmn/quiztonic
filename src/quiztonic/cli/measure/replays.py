@@ -31,6 +31,14 @@ class DefectKind(StrEnum):
     uncited_true_distractor = "uncited_true_distractor"
 
 
+class AnswerCondition(StrEnum):
+    """Mirrors ``evals.answer.Condition`` (``evals`` is imported only when a command runs)."""
+
+    options_only = "options_only"
+    single_passage = "single_passage"
+    cited_sentence = "cited_sentence"
+
+
 def refuse_mixed_profiles(
     runs: list[Path], replays: list[Path] | None = None, results_dir: Path = Path("evals/results")
 ) -> None:
@@ -274,13 +282,21 @@ def answer_check_command(
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
     concurrency: Annotated[int, typer.Option(min=1, help="Parallel calls.")] = 10,
     seed: Annotated[int, typer.Option(help="Seed of the option shuffle.")] = 0,
+    condition: Annotated[
+        list[AnswerCondition] | None,
+        typer.Option(
+            "--condition",
+            help="What the model sees (repeatable). Default: options_only and single_passage; "
+            "cited_sentence gives every question its quotes only.",
+        ),
+    ] = None,
     langsmith: LangSmithFlag = False,
 ) -> None:
     """Measure whether delivered questions can be guessed (costs real money)."""
     if budget_usd <= 0:
         raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
     import_evals()
-    from evals.answer import report_stem, run_answer_check
+    from evals.answer import DEFAULT_CONDITIONS, Condition, report_stem, run_answer_check
     from evals.candidates import Candidate, apply_candidate
     from evals.runner import load_manifest
 
@@ -319,8 +335,12 @@ def answer_check_command(
                 timeout_s=settings.generation.llm_timeout_s,
                 out_dir=out,
                 seed=seed,
+                conditions=conditions,
             )
 
+    conditions = cast(
+        "list[Condition]", [c.value for c in condition] if condition else list(DEFAULT_CONDITIONS)
+    )
     inputs = {"model": model, "suite": suite, "sources": [path.name for path in sources]}
     with command_tracing(langsmith, root="answer-check", inputs=inputs):
         report = asyncio.run(_run())
@@ -336,6 +356,7 @@ def answer_check_command(
         f"{metrics.options_only.total} calls, errors {metrics.errors}, "
         f"hard multi-passage solved with one passage {metrics.single_passage_solved}"
         f"/{metrics.single_passage_questions}, "
+        f"cited sentence only {metrics.cited_sentence.correct}/{metrics.cited_sentence.total}, "
         f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )
 
