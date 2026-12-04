@@ -1,10 +1,10 @@
 """``quiztonic bench``: the frozen benchmark (evals/bench, DESIGN C-25).
 
 Free commands: verify, fetch, check, estimate, compare, reference, annotate-items,
-annotate-page, agreement, belebele-sample, belebele-labels. Paid: run, belebele, annotate-llm,
-judge-calibrate. Building a new version only: build-variants, record, seal, pack. The ``evals``
-package lives at the repository root, outside the installed package, so every command imports
-it from the current directory.
+annotate-page, agreement, belebele-sample, belebele-labels, judge-report. Paid: run, belebele,
+annotate-llm, judge-calibrate. Building a new version only: build-variants, record, seal, pack.
+The ``evals`` package lives at the repository root, outside the installed package, so every
+command imports it from the current directory.
 """
 
 import asyncio
@@ -604,6 +604,10 @@ def judge_calibrate_command(
     true_distractor: Annotated[int, typer.Option(min=0, help="Planted true distractors.")] = 4,
     wrong_passage: Annotated[int, typer.Option(min=0, help="Planted shifted citations.")] = 6,
     seed: Annotated[int, typer.Option(help="Seed of the draw and of the plants.")] = 0,
+    limit: Annotated[
+        int | None,
+        typer.Option(min=1, help="Judge only the first N items of the seeded order (paired)."),
+    ] = None,
     model: Annotated[
         str | None, typer.Option(help="Judge model (default: the configured one).")
     ] = None,
@@ -698,7 +702,7 @@ def judge_calibrate_command(
         clean=clean,
         plant=plant,
         seed=seed,
-    )
+    )[:limit]
     kinds = Counter(c.kind for c in selected)
     default_judge = model is None and reasoning is None
     estimate = len(selected) * DEFAULT_CALL_USD
@@ -751,6 +755,7 @@ def judge_calibrate_command(
                 seed=seed,
                 clean=clean,
                 plant=plant,
+                limit=limit,
                 budget_usd=budget_usd or 0.0,
                 tracker=tracker,
                 stopped=stopped,
@@ -765,6 +770,22 @@ def judge_calibrate_command(
             return write_reports(report, folder)
 
     typer.echo(f"Report written: {asyncio.run(_run())} (and the .json next to it)")
+
+
+@bench_app.command("judge-report")
+def judge_report_command(
+    reports: Annotated[
+        list[Path], typer.Option("--report", help="JSON of judge-calibrate (repeatable).")
+    ],
+) -> None:
+    """Rewrite the Markdown of judge-calibrate reports from their JSON (free)."""
+    _evals()
+    from evals.bench.judge_calibration import read_report, to_markdown
+
+    for path in reports:
+        markdown = path.with_suffix(".md")
+        markdown.write_text(to_markdown(read_report(path)), encoding="utf-8")
+        typer.echo(f"Rewritten: {markdown}")
 
 
 @bench_app.command("build-variants")

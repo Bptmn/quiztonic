@@ -34,10 +34,12 @@ CRITERIA = (
 class JudgeVerdict:
     """The judge's grade: one pass flag per criterion, and its status for each option.
 
-    ``key_exact`` is recomputed from the option statuses with the strict rule: any option judged
-    not determinable fails it, like a key option not judged correct or a distractor judged
-    correct (the reference's defect rule, GUIDE §7). ``options`` holds ``correct``,
-    ``incorrect`` or ``not_determinable`` by option index.
+    ``key_exact`` is recomputed from the option statuses by the definition of PRD §10.1: the
+    options judged correct are exactly the key. A key option judged not determinable fails it; a
+    distractor judged not determinable does not (since 2026-12-04: the strict rule, where any
+    undetermined option failed it, disagreed with the reference on its least reliable labels,
+    evals/results/bench-v1/JUDGE_CALIBRATION.md). ``options`` holds ``correct``, ``incorrect``
+    or ``not_determinable`` by option index ("" when the judge skipped one).
     """
 
     criteria: dict[str, bool]
@@ -89,7 +91,7 @@ async def judge_candidate(
         prompt=prompt,
     )
     verification = await model.ainvoke(messages, Verification, timeout_s=timeout_s, tags=tags)
-    failed = {failure.code for failure in aggregate(candidate, verification, strict=True).failures}
+    failed = {failure.code for failure in aggregate(candidate, verification).failures}
     statuses = {verdict.index: verdict.status for verdict in verification.options}
     return JudgeVerdict(
         criteria={

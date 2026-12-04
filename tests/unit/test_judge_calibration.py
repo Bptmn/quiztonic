@@ -1,5 +1,7 @@
+import asyncio
 from collections.abc import Sequence
 from pathlib import Path
+from typing import cast
 
 import pytest
 from langchain_core.messages import BaseMessage
@@ -22,8 +24,8 @@ from evals.bench.judge_calibration import (
     to_markdown,
     write_reports,
 )
-from evals.judge import judge_messages
-from evals.replay import ReplayItem
+from evals.judge import judge_candidate, judge_messages
+from evals.replay import ReplayItem, run_budgeted
 from evals.replay import read_report as read_run
 from quiztonic.config import Limits
 from quiztonic.domain.document import Document
@@ -330,3 +332,73 @@ def test_select_items_keeps_every_lower_confidence_item_and_plants_in_sound_ones
         seed=0,
     )
     assert [c.id for c in again] == [c.id for c in selected]
+
+
+class _Spend:
+    """Stands in for a ``CostTracker``: every finished job adds one dollar."""
+
+    def __init__(self) -> None:
+        self.total_usd = 0.0
+
+    def breakdown(self) -> _Spend:
+        return self
+
+
+@pytest.mark.parametrize(("reserve", "over_cap"), [(False, True), (True, False)])
+async def test_run_budgeted_can_reserve_the_jobs_in_flight(reserve: bool, over_cap: bool) -> None:
+    spend = _Spend()
+
+    async def job(index: int) -> None:
+        await asyncio.sleep(0)
+        spend.total_usd += 1.0
+
+    stopped = await run_budgeted(
+        10,
+        job,
+        tracker=cast("CostTracker", spend),
+        budget_usd=4.0,
+        concurrency=3,
+        reserve_in_flight=reserve,
+    )
+    assert stopped
+    assert (spend.total_usd > 4.0) is over_cap
+
+
+async def test_judge_key_follows_the_prd_definition() -> None:
+    """An undetermined distractor no longer fails the key; an undetermined key option does."""
+    document = _document()
+    candidate = _item(SOUND).replay.candidate
+
+    def judged(statuses: Sequence[str]) -> ScriptedStructuredModel:
+        ok = CriterionVerdict(passed=True, rationale="ok")
+
+        def script(
+            schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+        ) -> BaseModel:
+            return Verification(
+                options=[
+                    OptionVerdict(index=i, status=s, evidence_passage_ids=[], rationale="r")  # type: ignore[arg-type]
+                    for i, s in enumerate(statuses)
+                ],
+                faithfulness=ok,
+                distractors_plausible=ok,
+                difficulty_matches=ok,
+                self_contained=ok,
+            )
+
+        return ScriptedStructuredModel("test/judge", script)
+
+    async def key_exact(statuses: Sequence[str]) -> bool:
+        verdict = await judge_candidate(
+            judged(statuses),
+            document,
+            candidate,
+            difficulty="easy",
+            question_type="single",
+            evidence=[],
+        )
+        return verdict.criteria["key_exact"]
+
+    assert await key_exact(["correct", "not_determinable", "incorrect", "incorrect"]) is True
+    assert await key_exact(["not_determinable", "incorrect", "incorrect", "incorrect"]) is False
+    assert await key_exact(["correct", "correct", "incorrect", "incorrect"]) is False

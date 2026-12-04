@@ -133,12 +133,21 @@ class JudgeOutcome(BaseModel):
     latency_s: float | None = None
 
     def flagged(self, criterion: Criterion, key: Sequence[int]) -> bool | None:
-        """Whether the judge failed the item on ``criterion``; ``None`` without a verdict."""
+        """Whether the judge failed the item on ``criterion``; ``None`` without a verdict.
+
+        Both readings of the key are computed from the option statuses: ``key_exact`` (strict)
+        also fails on any option not judged correct or incorrect.
+        """
         if self.criteria is None:
             return None
-        if criterion == "key_exact_lenient":
-            return {i for i, status in enumerate(self.options) if status == "correct"} != set(key)
-        return not self.criteria[criterion]
+        if criterion == "faithfulness":
+            return not self.criteria["faithfulness"]
+        correct = {i for i, status in enumerate(self.options) if status == "correct"}
+        if correct != set(key) or "" in self.options:
+            return True
+        return criterion == "key_exact" and any(
+            status != "incorrect" for i, status in enumerate(self.options) if i not in key
+        )
 
 
 class Rates(BaseModel):
@@ -175,6 +184,7 @@ class CalibrationReport(BaseModel):
     seed: int
     clean: int
     plant: dict[str, int]
+    limit: int | None = None  # only the first items of the seeded order were judged
     budget_usd: float
     spent_usd: float
     stopped_by_budget: bool
@@ -364,7 +374,12 @@ async def judge_items(
             )
 
         stopped = await run_budgeted(
-            len(items), run_one, tracker=tracker, budget_usd=budget_usd, concurrency=concurrency
+            len(items),
+            run_one,
+            tracker=tracker,
+            budget_usd=budget_usd,
+            concurrency=concurrency,
+            reserve_in_flight=True,
         )
     launched = sorted(outcomes)
     return [items[i] for i in launched], [outcomes[i] for i in launched], stopped
@@ -479,6 +494,7 @@ def build_report(
     plant: Mapping[PlantedKind, int],
     budget_usd: float,
     tracker: CostTracker,
+    limit: int | None = None,
     stopped: bool,
     items: Sequence[CalibrationItem],
     outcomes: Sequence[JudgeOutcome],
@@ -507,6 +523,7 @@ def build_report(
         seed=seed,
         clean=clean,
         plant=dict(plant),
+        limit=limit,
         budget_usd=budget_usd,
         spent_usd=breakdown.total_usd,
         stopped_by_budget=stopped,
@@ -570,7 +587,8 @@ def to_markdown(report: CalibrationReport) -> str:
         *([f"- Lecture du split `test` : {report.reason}"] if report.reason else []),
         f"- Items jugés : {len(items)} ({kinds['natural']} de la référence, "
         f"{planted or 'aucun planté'}) ; graine {report.seed}, {report.clean} items sains "
-        "de confiance haute demandés",
+        "de confiance haute demandés"
+        + (f", {report.limit} premiers items de l'ordre tiré" if report.limit else ""),
         f"- Appels sans verdict : {sum(errors.values())}"
         + (f" ({', '.join(f'{e} {n}' for e, n in sorted(errors.items()))})" if errors else ""),
         f"- Dépense : {report.spent_usd:.4f} $ (plafond {report.budget_usd:.2f} $"
@@ -636,7 +654,7 @@ def to_markdown(report: CalibrationReport) -> str:
         if item.kind == "natural"
         and outcome.criteria is not None
         and not item.truth("key_exact")
-        and not outcome.criteria["key_exact"]
+        and outcome.flagged("key_exact", item.replay.candidate.correct_indices)
     ]
     if disputed:
         lines += ["", "## Items sains dont le juge conteste la clé (règle stricte)", ""]
