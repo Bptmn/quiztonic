@@ -2,6 +2,15 @@
 
 Chaque version a une entrée ici, et l'empreinte de son `SHA256SUMS` dans `tests/unit/test_bench_freeze.py`. Règles de version : `README.md`, §9.
 
+## 1.3.0 (2026-12-04)
+
+Ajout, sans toucher aux documents, aux niveaux ni aux seuils : le cœur ne change pas, les runs de 1.0.0 à 1.2.0 restent comparables.
+
+- **Contrôle ponctuel de la référence du vérifieur par une personne** (guide, §11) : `components/verifier/labels-human-spotcheck.json`, les étiquettes de Baptiste exportées de la page à l'aveugle, sans retouche. 5 questions étiquetées (4 en confiance basse), 3 sans réponse. Même verdict de défaut que la référence sur 3, verdict contraire sur 2 (`v1-h-0002`, `v1-h-0028`, défauts pour la référence, saines pour Baptiste).
+- **La référence ne change pas** : `labels-final.json` reste tel quel. Les 2 désaccords sont marqués « contestés » dans le nouveau fichier, et un test vérifie que cette liste suit les étiquettes.
+- **Fiche technique** : deux limites connues de plus (§10) : la fragilité des défauts en confiance basse, et le texte aplati de `hal-fr-pensee-economique`, illisible pour une personne.
+- **`LICENSE.md`** : les étiquettes d'une personne rejoignent celles des modèles dans le composant vérifieur.
+
 ## 1.2.0 (2026-12-03)
 
 Ajouts, sans toucher aux documents, aux niveaux ni aux seuils : le cœur ne change pas, les runs de 1.0.0 et 1.1.0 restent comparables.

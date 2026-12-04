@@ -150,3 +150,37 @@ Décision du 2026-12-03 : Baptiste ne fera pas d'annotation à la main, même 40
 - **Belebele mesure des passages courts**, écrits par des personnes : le score de Claude y est un plafond, pas une garantie sur un document de 80 pages.
 - **Questions inversées** : même problème qu'au §9.
 - **Pour consolider plus tard (facultatif)** : une dizaine de questions vérifiées par une personne, prises parmi celles de confiance basse. La page d'annotation reste disponible (`--annotator baptiste`), sans être requise.
+
+## 11. Depuis la version 1.3.0 : un contrôle ponctuel par une personne
+
+Le contrôle facultatif prévu au §10 a eu lieu le 2026-12-04. Baptiste a reçu, sur la page à l'aveugle (`quiztonic bench annotate-page`), les 7 questions du lot humain en confiance basse ou moyenne, sauf `v1-h-0096`. Il en a étiqueté 4 ; l'export de la page y a joint `v1-h-0007`, étiquetée sur la page de 40 questions. Fichier `labels-human-spotcheck.json` : les étiquettes de l'export sans retouche, la liste des questions posées (`asked`), une note par question sans réponse (`notes`) et les désaccords (`contested`).
+
+| Question | Confiance de la référence | Verdict de la référence | Verdict de Baptiste |
+|---|---|---|---|
+| `v1-h-0007` | haute | saine | saine (mêmes étiquettes) |
+| `v1-h-0094` | basse | saine | saine (mêmes étiquettes) |
+| `v1-h-0071` | basse | défaut (une option indéterminable) | défaut (trois options indéterminables) |
+| `v1-h-0002` | basse | défaut (option C indéterminable) | **saine** (C fausse) |
+| `v1-h-0028` | basse | défaut (option A indéterminable) | **saine** (A vraie) |
+
+Sans réponse : `v1-h-0031`, `v1-h-0039`, et `v1-h-0010`, dont le texte extrait est illisible pour une personne (fiche technique, §10).
+
+**Règle, fixée avant le calcul : la référence ne change pas.** `labels-final.json` reste la référence. Une question où la personne et la référence donnent un verdict de défaut différent est **contestée** : elle est nommée dans `contested`, et `tests/unit/test_bench_freeze.py` vérifie que cette liste est exactement celle des désaccords. Les mesures du vérifieur se donnent sous les deux étiquetages, la référence telle quelle et la référence corrigée par la personne (ses étiquettes complètes remplacent celles de la référence, en mémoire) :
+
+```bash
+V=evals/datasets/bench-v1/components/verifier
+C=evals/results/bench-v1/components
+uv run quiztonic bench agreement --items $V/items-human.jsonl --items $V/items-llm.jsonl \
+  --labels $V/labels-final.json --corrected-by $V/labels-human-spotcheck.json \
+  --blind $C/2026-12-03_blind_deepseek-deepseek-v4-flash-0731@low_f0bd131e.json \
+  --blind $C/2026-12-04_blind_deepseek-deepseek-v4-flash-0731@low_01f76e69.json
+```
+
+`--blind` ajoute la règle (b) : une question refusée seulement pour une option indéterminable prend le verdict enregistré du solveur à l'aveugle (un appel en échec refuse, comme dans le produit). Résultats et lecture : `evals/results/bench-v1/HUMAN_SPOTCHECK.md`.
+
+À retenir :
+
+- **Accord sur 3 verdicts de défaut sur 5**, et sur 16 étiquettes d'options sur 20. C'est trop peu pour un taux d'accord fiable, mais les 2 désaccords vont dans le même sens : la référence voit un défaut là où la personne voit une question saine, et la personne rejoint chaque fois Mistral contre Claude et l'arbitrage.
+- **Les deux désaccords sont de vrais cas limites**, pas des erreurs grossières : un document qui se contredit (`v1-h-0002`), une nuance entre « s'élève à » et « dépasse » (`v1-h-0028`). Le guide (§4) demande de marquer indéterminable une nuance que le texte ne porte pas ; une lecture humaine plus souple les accepte.
+- **Sur 4 questions arbitrées et vérifiées, l'arbitrage a raison 2 fois sur 4** d'après la personne. Il avait penché du côté de Claude 14 fois sur 14 : le biais de famille signalé au §10 se voit ici.
+- **Rappel dans tout rapport** : la référence reste une référence de modèles ; ce contrôle porte sur 5 questions et ne la valide pas. Il dit seulement que les défauts en confiance basse sont fragiles.

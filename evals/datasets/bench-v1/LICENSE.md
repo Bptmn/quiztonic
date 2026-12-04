@@ -62,7 +62,7 @@ Les PDF de HAL et DUMAS portent la page de garde de l'archive, gardée telle que
 
 ## Composant vérifieur (depuis 1.1.0)
 
-`components/verifier/items-*.jsonl` contient des questions écrites par QuizTonic, et `components/verifier/labels-*.json` les étiquettes que des modèles leur ont données, avec leurs justifications. Les unes et les autres citent de courts passages des documents du benchmark. Chaque question porte l'identifiant de son document (`document`), dont la licence et l'attribution sont données plus haut : ces passages gardent la licence et l'attribution de leur source. Une question ou une étiquette tirée de `mdn-fr-redirections` reste sous CC BY-SA 2.5.
+`components/verifier/items-*.jsonl` contient des questions écrites par QuizTonic, et `components/verifier/labels-*.json` les étiquettes que des modèles leur ont données, avec leurs justifications, et, depuis 1.3.0, celles d'une personne (`labels-human-spotcheck.json`, Baptiste, avec ses commentaires). Les unes et les autres citent de courts passages des documents du benchmark. Chaque question porte l'identifiant de son document (`document`), dont la licence et l'attribution sont données plus haut : ces passages gardent la licence et l'attribution de leur source. Une question ou une étiquette tirée de `mdn-fr-redirections` reste sous CC BY-SA 2.5.
 
 ## Composant Belebele (CC BY-SA 4.0, depuis 1.1.0)
 

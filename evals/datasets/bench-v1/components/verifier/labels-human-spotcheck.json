@@ -1,0 +1,131 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "Baptiste",
+ "source": "human",
+ "date": "2026-12-04",
+ "method": "Contrôle ponctuel facultatif (GUIDE §11) : page d'annotation à l'aveugle de `quiztonic bench annotate-page`, sans la clé, le verdict du vérifieur ni les étiquettes des modèles. Les 7 questions posées sont celles du lot humain en confiance basse ou moyenne dans labels-final.json, sauf v1-h-0096. Les étiquettes ci-dessous sont celles de l'export de la page, sans retouche ; le navigateur y a joint 3 entrées de la page de 40 questions (v1-h-0001, v1-h-0006, v1-h-0007).",
+ "export_sha256": "e563c76f0ff6e95d54202080d621cefb13a770029f4c485ea841a2df36b83264",
+ "asked": [
+  "v1-h-0002",
+  "v1-h-0010",
+  "v1-h-0028",
+  "v1-h-0031",
+  "v1-h-0039",
+  "v1-h-0071",
+  "v1-h-0094"
+ ],
+ "labels": {
+  "v1-h-0001": {
+   "options": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "support": null,
+   "comment": ""
+  },
+  "v1-h-0002": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": ""
+  },
+  "v1-h-0006": {
+   "options": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "support": null,
+   "comment": ""
+  },
+  "v1-h-0007": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": ""
+  },
+  "v1-h-0039": {
+   "options": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "support": null,
+   "comment": ""
+  },
+  "v1-h-0031": {
+   "options": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "support": null,
+   "comment": ""
+  },
+  "v1-h-0071": {
+   "options": [
+    "true",
+    "undetermined",
+    "undetermined",
+    "undetermined"
+   ],
+   "support": null,
+   "comment": "Les autres réponses pourrait potentiellement être interprété comme vraies :\n- Past medical costs : \"For example, using (past) medical costs to predict the need for future health interventions leads to severe under-prediction of healthcare needs in groups that do not have sufficient access to health care, such as African Americans [14]. Protected attributes: A host of laws and regulations have been established to prohibit discrimination based on grounds such as race, sex, age, religious affiliation, national origin, and disability status, among others.\"\n- Social media samples : For example, sampling bias occurs when data is collected from responses to online questionnaires or is scraped from social media. The datasets which result are based on samples that are neither randomized nor representative of a population other than the users of a particular online platform. Such datasets are not generalizable, yet frequently are used to train ML applications which are deployed for use in broader socio-technical contexts, even though data representing certain societal groups may be excluded [116]\n- Même l'historique, sans avoir de passage de texte pour ça, pourrait logiquement être une réponse correcte."
+  },
+  "v1-h-0028": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Pour la D, il y a effectivement une stratégie \"Global Gateway\" à hauteur de 12 milliards d'euros, mais ce n'est pas lié dans le texte à \"La Corporation européenne\"."
+  },
+  "v1-h-0094": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "comment": ""
+  },
+  "v1-h-0010": {
+   "options": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "support": null,
+   "comment": ""
+  }
+ },
+ "notes": {
+  "v1-h-0001": "Entrée vide de la page de 40 questions : pas posée dans ce contrôle.",
+  "v1-h-0006": "Entrée vide de la page de 40 questions : pas posée dans ce contrôle.",
+  "v1-h-0007": "Étiquetée sur la page de 40 questions, exportée avec ce contrôle.",
+  "v1-h-0010": "Sans réponse : le texte extrait de hal-fr-pensee-economique est illisible pour une personne (chaque page devient un seul paragraphe, le plan à puces du cours est aplati ; README §10).",
+  "v1-h-0031": "Sans réponse.",
+  "v1-h-0039": "Sans réponse."
+ },
+ "contested": {
+  "v1-h-0002": "Option C (un fichier en cours de téléchargement qui affiche une page de progression) : indéterminable pour la référence, car le document se contredit (une phrase range les pages de progression parmi les redirections permanentes, une autre parmi les temporaires) ; fausse pour Baptiste. Défaut pour la référence, question saine pour Baptiste.",
+  "v1-h-0028": "Option A : indéterminable pour la référence, car le texte dit que le déficit commercial avec la Chine « s'élève aujourd'hui à 1 milliard d'euros par jour » et l'option dit qu'il le « dépasse » ; vraie pour Baptiste. Défaut pour la référence, question saine pour Baptiste."
+ }
+}

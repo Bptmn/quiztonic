@@ -3,7 +3,7 @@
 # pins SHA256SUMS per version and the core digest (what a run measures) per MAJOR.
 kind: quiztonic-bench
 name: bench-v1
-version: 1.2.0
+version: 1.3.0
 frozen: 2026-12-03
 description: "Documents d'étudiants en majorité francophones (cours, polycopiés, diaporamas, mémoires, articles), 2 à 86 pages, avec un jeu dev pour itérer et un jeu test réservé aux jalons."
 # C1 means a first public deposit after this date: the latest training cutoff among the models of
@@ -33,7 +33,7 @@ components:
   verifier:
     status: ready
     path: components/verifier
-    description: "Questions candidates annotées (référence du vérifieur, N-2). Guide figé en 1.0.0 ; en 1.1.0, les 220 questions et une première passe de Claude ; en 1.2.0, la référence faite par des modèles, sans contrôle humain : Claude avec un raisonnement poussé, Mistral Large, arbitrage des désaccords, confiance par étiquette (labels-final.json)."
+    description: "Questions candidates annotées (référence du vérifieur, N-2). Guide figé en 1.0.0 ; en 1.1.0, les 220 questions et une première passe de Claude ; en 1.2.0, la référence faite par des modèles, sans contrôle humain : Claude avec un raisonnement poussé, Mistral Large, arbitrage des désaccords, confiance par étiquette (labels-final.json) ; en 1.3.0, un contrôle ponctuel par une personne (5 questions, labels-human-spotcheck.json), qui ne remplace pas la référence et marque ses 2 désaccords comme contestés."
   belebele:
     status: ready
     path: components/belebele

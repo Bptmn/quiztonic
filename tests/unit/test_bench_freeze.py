@@ -19,7 +19,12 @@ from urllib.parse import urlsplit
 import pytest
 import yaml
 
-from evals.bench.annotate import SELECTION_FILE, load_selection
+from evals.bench.annotate import (
+    SELECTION_FILE,
+    changed_verdicts,
+    items_from_jsonl,
+    load_selection,
+)
 from evals.bench.fetch import ALLOWED_HOSTS, downloads
 from evals.bench.ingestion import current, recorded_path
 from evals.bench.integrity import committed_files, core_digest, parse_sums, sums_digest, verify
@@ -31,6 +36,7 @@ RELEASES: dict[str, dict[str, str]] = {
         "1.0.0": "0e1463ad6ad27342576c63702267cbb2ded521f261d6aa504ee2ccb59267550a",
         "1.1.0": "a690ab50714696c4b38ed8d228f5d820551c117050882fe7df3150af613291ef",
         "1.2.0": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
+        "1.3.0": "2b235d0a289a964f3cd785657b3f41ded57321e0e53580bc180966130ec92043",
     },
 }
 CORES: dict[str, str] = {
@@ -161,6 +167,35 @@ def test_annotation_selection_covers_every_document_once(bench: Benchmark) -> No
     assert {"baptiste", "claude"} <= set(human.annotators)
     assert all("claude" in s.annotators for s in subsets.values())
     assert {bench.manifest.document(d).split for d in human.documents} == {"dev", "test"}
+
+
+SPOTCHECK_FILE = "labels-human-spotcheck.json"
+
+
+def test_human_spotcheck_names_its_contested_items(bench: Benchmark) -> None:
+    """A person's spot check never overrides the model reference silently (bench-v1 1.3.0).
+
+    Its labels stay in their own file; ``contested`` must name exactly the items whose defect
+    verdict differs from ``labels-final.json``, and only items the person was asked or labelled.
+    """
+    component = bench.manifest.components.get("verifier")
+    folder = bench.folder / str(component.path) if component and component.path else None
+    if folder is None or not (folder / SPOTCHECK_FILE).exists():
+        pytest.skip("no human spot check")
+    spot = json.loads((folder / SPOTCHECK_FILE).read_text(encoding="utf-8"))
+    reference = json.loads((folder / "labels-final.json").read_text(encoding="utf-8"))
+    items = [
+        item
+        for name in ("items-human.jsonl", "items-llm.jsonl")
+        for item in items_from_jsonl((folder / name).read_text(encoding="utf-8"))
+    ]
+    assert spot["source"] == "human"
+    assert set(spot["labels"]) <= {i.item for i in items}
+    assert set(spot["asked"]) <= set(spot["labels"])
+    for label in spot["labels"].values():
+        assert all(v in (None, "true", "false", "undetermined") for v in label["options"])
+    changed = changed_verdicts(items, reference, spot)
+    assert sorted(spot["contested"]) == sorted(c.item for c in changed)
 
 
 def test_recorded_ingestion_matches_today_for_committed_files(bench: Benchmark) -> None:
