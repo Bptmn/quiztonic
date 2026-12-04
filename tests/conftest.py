@@ -4,6 +4,15 @@ import os
 os.environ["LANGSMITH_TRACING"] = "false"
 os.environ.pop("LANGSMITH_API_KEY", None)
 
+# CLI output must not depend on the terminal running the tests. Typer forces a styled terminal
+# when GITHUB_ACTIONS (or FORCE_COLOR) is set, and rich wraps its error boxes at the terminal
+# width, so a long path or message gets cut differently on CI and locally (two red CI runs on
+# 2026-12-04). Typer reads these when typer.rich_utils is imported: set them before any import.
+os.environ["_TYPER_FORCE_DISABLE_TERMINAL"] = "1"
+os.environ["TERMINAL_WIDTH"] = "200"
+os.environ["COLUMNS"] = "200"
+os.environ["NO_COLOR"] = "1"
+
 from collections.abc import AsyncIterator
 
 import httpx
