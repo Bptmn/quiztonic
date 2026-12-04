@@ -1,0 +1,61 @@
+from collections.abc import Callable
+from typing import Any
+
+import httpx
+
+from quiztonic.config import Settings
+from quiztonic.service import QuizService
+
+
+async def test_demo_page_is_served_as_html(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.get("/demo")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/html")
+    page = r.text
+    assert 'id="demo-form"' in page
+    assert 'name="file"' in page
+    assert "/v1/quizzes/from-file" in page
+    assert "/v1/quizzes" in page
+
+
+async def test_demo_file_field_accepts_markdown_and_text(api_client: httpx.AsyncClient) -> None:
+    # .md and .txt files are uploaded as they are: the server reads their format (F-40).
+    page = (await api_client.get("/demo")).text
+    assert 'accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt"' in page
+    assert "textFileType" not in page
+
+
+async def test_demo_page_is_self_contained(api_client: httpx.AsyncClient) -> None:
+    page = (await api_client.get("/demo")).text
+    # No third-party script or stylesheet: the page must work offline next to the API.
+    assert "<script src=" not in page
+    assert '<link rel="stylesheet"' not in page
+
+
+async def test_root_redirects_to_demo(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.get("/", follow_redirects=False)
+    assert r.status_code == 307
+    assert r.headers["location"] == "/demo"
+
+
+async def test_demo_can_be_disabled(
+    api_settings: Settings, service: QuizService, make_client: Callable[..., Any]
+) -> None:
+    settings = api_settings.model_copy(update={"demo_enabled": False})
+    async with make_client(settings, service) as client:
+        demo = await client.get("/demo")
+        root = await client.get("/", follow_redirects=False)
+    assert demo.status_code == 404
+    assert demo.json()["code"] == "not_found"
+    assert root.status_code == 404
+
+
+async def test_demo_routes_stay_out_of_the_openapi_contract(api_client: httpx.AsyncClient) -> None:
+    paths = (await api_client.get("/openapi.json")).json()["paths"]
+    assert "/demo" not in paths
+    assert "/" not in paths
+
+
+async def test_demo_page_declares_an_icon(api_client: httpx.AsyncClient) -> None:
+    # Without it, browsers request /favicon.ico and log a 404 on every visit.
+    assert 'rel="icon"' in (await api_client.get("/demo")).text

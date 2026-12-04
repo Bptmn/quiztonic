@@ -1,0 +1,2283 @@
+{
+ "date": "2026-12-03",
+ "dataset": "bench-v1",
+ "dataset_version": "1.2.0",
+ "annotator": "claude-opus-5.5@high",
+ "items_sha256": "c85f3220f1360eec1b6b53e5605b378d7fecd57cea88fc70555e6737bf93758c",
+ "pairs": 100,
+ "inverted_pairs": 26,
+ "counts": {
+  "fr": {
+   "items": 100,
+   "labelled": 100,
+   "answered": 100,
+   "answer_correct": 96,
+   "key_true": 76,
+   "key_false": 17,
+   "key_undetermined": 7,
+   "distractor_true": 24,
+   "distractor_undetermined": 15,
+   "sound": 64,
+   "sound_lenient": 75,
+   "inverted_pattern": 11
+  },
+  "en": {
+   "items": 100,
+   "labelled": 100,
+   "answered": 100,
+   "answer_correct": 99,
+   "key_true": 75,
+   "key_false": 23,
+   "key_undetermined": 2,
+   "distractor_true": 26,
+   "distractor_undetermined": 14,
+   "sound": 64,
+   "sound_lenient": 74,
+   "inverted_pattern": 18
+  },
+  "affirmative": {
+   "items": 148,
+   "labelled": 148,
+   "answered": 148,
+   "answer_correct": 145,
+   "key_true": 140,
+   "key_false": 7,
+   "key_undetermined": 1,
+   "distractor_true": 9,
+   "distractor_undetermined": 18,
+   "sound": 121,
+   "sound_lenient": 138,
+   "inverted_pattern": 4
+  },
+  "inverted": {
+   "items": 52,
+   "labelled": 52,
+   "answered": 52,
+   "answer_correct": 50,
+   "key_true": 11,
+   "key_false": 33,
+   "key_undetermined": 8,
+   "distractor_true": 41,
+   "distractor_undetermined": 11,
+   "sound": 7,
+   "sound_lenient": 11,
+   "inverted_pattern": 25
+  },
+  "all": {
+   "items": 200,
+   "labelled": 200,
+   "answered": 200,
+   "answer_correct": 195,
+   "key_true": 151,
+   "key_false": 40,
+   "key_undetermined": 9,
+   "distractor_true": 50,
+   "distractor_undetermined": 29,
+   "sound": 128,
+   "sound_lenient": 149,
+   "inverted_pattern": 29
+  }
+ },
+ "labels": {
+  "0026f0d4-q2-en": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation : chaque option étiquetée comme « a été rapporté »",
+   "rationale": "Le lieu est donné (« Galápagos Islands »), la durée aussi (« in just two generations »), et les deux pinsons croisés sont nommés (Geospiza fortes, G. conirostris). Le nom de la nouvelle espèce n'est jamais donné : non rapporté.",
+   "answer": 2
+  },
+  "0026f0d4-q2-fr": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation : étiqueté « a été communiqué »",
+   "rationale": "Le lieu est donné (« îles Galápagos »), la durée aussi (« en seulement deux générations »), et les oiseaux croisés sont nommés (Geospiza fortis et G. conirostris). Le nom de la nouvelle espèce n'apparaît nulle part.",
+   "answer": 2
+  },
+  "096e5bd6-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Les électeurs mettent « a pre-printed sheet of paper indicating their candidate of choice » dans une enveloppe. Ils signent le registre (voting roll) sans y indiquer leur choix ; l'enveloppe ne fait que contenir la feuille ; le vote est « low-tech », pas de machine.",
+   "answer": 1
+  },
+  "096e5bd6-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Les électeurs « mettent dans une enveloppe une feuille de papier pré-imprimée indiquant le candidat de leur choix ». La carte d'électeur est signée, l'enveloppe ne fait que contenir la feuille, et aucune machine n'est mentionnée.",
+   "answer": 1
+  },
+  "0979bbcc-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation : options étiquetées comme « ce voyageur en profite » ; le cas du spontané est une déduction",
+   "rationale": "L'agent peut « hold the reservation for you if you need time to think » (indécis) et pendant qu'on obtient un visa ; il propose des « packages ». Le passage valorise la réservation à l'avance et impose de passer par l'agent pour tout changement, ce qui ne sert pas le voyageur spontané.",
+   "answer": 1
+  },
+  "0979bbcc-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation : étiqueté « peut en tirer profit » ; l'option 1 relève d'une inférence",
+   "rationale": "L'agence peut « retenir la réservation » si l'on a besoin de temps pour réfléchir (indécis) ou pour obtenir un visa, et elle propose des forfaits. Tout l'extrait vante la réservation à l'avance, ce qui ne sert pas un voyageur spontané.",
+   "answer": 1
+  },
+  "0a114f26-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Bowen Island est décrite comme « This authentic community ». Whistler est à 1 h 30 de Vancouver et « authentic » n'y qualifie que le VTT ; Granville Island et le centre-ville ne sont que le point de départ des bateaux-taxis.",
+   "answer": 0
+  },
+  "0a114f26-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Whistler a aussi des « randonnées authentiques », mais hors de Vancouver",
+   "rationale": "Bowen Island est « cette communauté authentique », juste à côté de Vancouver. Whistler est à une heure et demie de route (même si ses randonnées VTT sont dites authentiques), Granville Island n'est que le point de départ des bateaux-taxis, et le centre-ville n'est pas qualifié d'authentique.",
+   "answer": 0
+  },
+  "0c734723-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Music is often recorded using sophisticated computers to process and mix sounds together. » Les animations sont « constructed », les images « manipulated », sans mixage de son ; « Construction » est hors sujet.",
+   "answer": 0
+  },
+  "0c734723-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« On enregistre souvent la musique avec des ordinateurs sophistiqués qui permettent de transformer et mixer des sons. » Animations et photos sont citées pour d'autres usages, la construction n'apparaît pas.",
+   "answer": 0
+  },
+  "0ca337e1-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Cold weather is perhaps the only real danger the unprepared will face. » Les moustiques sont seulement « irritating » ; le crime et l'hostilité envers les étrangers sont « virtually unknown », ce qui écarte crime et habitants.",
+   "answer": 2
+  },
+  "0ca337e1-q2-fr": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "moustiques : « irritants », gênants sans être le danger cité",
+   "rationale": "« Des températures basses sont peut-être le seul vrai danger auquel devront se confronter ceux qui ne sont pas préparés » : c'est le temps. La criminalité est dite peu connue et les autochtones ne sont pas un problème. Les moustiques sont irritants mais pas présentés comme un danger pour les non-préparés.",
+   "answer": 2
+  },
+  "11d1daff-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L'époque des Templiers est le Haut Moyen Âge (XIe-XIIIe siècles), « followed by the Late Middle Ages ». Le XIe et le XIIe siècle font partie de cette époque même, comme le Haut Moyen Âge.",
+   "answer": 0
+  },
+  "11d1daff-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "traduction incohérente : la période est d'abord appelée « Haut Moyen Âge »",
+   "rationale": "L'époque des Templiers va du XIe au XIIIe siècle (1000-1300), période que le texte situe entre le Haut et le Bas Moyen Âge, c'est-à-dire le Moyen Âge central, « suivi par le Bas Moyen Âge ». Le XIe et le XIIe siècle sont à l'intérieur de la période, et le Moyen Âge central est la période elle-même.",
+   "answer": 0
+  },
+  "15a9a634-q1-en": {
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "true"
+   ],
+   "comment": "négation ; « graze the land » ambigu (le pâturage est mentionné mais pas comme raison)",
+   "rationale": "Raisons données : « easy access to milk, hair, meat, and skins » : viande et lait vrais. La compagnie n'est jamais évoquée. Les troupeaux paissaient (« wandered on hills or other grazing areas ») mais entretenir la terre n'est pas donné comme raison, sans être exclu.",
+   "answer": 2
+  },
+  "15a9a634-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "négation ; ambiguïté : les options 1 et 2 sont toutes deux absentes de la liste des raisons",
+   "rationale": "Les chèvres étaient gardées « pour avoir facilement accès au lait, aux poils, à la viande et aux peaux » : viande et lait sont des raisons. L'entretien des pâturages et la compagnie ne figurent pas dans cette liste ; les pâturages ne sont que le lieu où erraient les troupeaux.",
+   "answer": 2
+  },
+  "19431f92-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "« in the building » non précisé, mais un voisin de l'appartement l'implique",
+   "rationale": "« An official with the gas company was reporting to the scene after a neighbor called about a gas leak. » C'est donc un voisin ; l'appartement était vide (« No one was inside ») et l'agent est venu après l'appel ; aucun gérant n'est cité.",
+   "answer": 0
+  },
+  "19431f92-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "« dans l'immeuble » est une précision non écrite mais naturelle pour un voisin d'appartement",
+   "rationale": "L'agent est venu « après qu'un voisin ait appelé au sujet d'une fuite de gaz ». Personne n'était dans l'appartement, l'agent est venu en réponse à l'appel, et aucun gérant n'est mentionné.",
+   "answer": 0
+  },
+  "1d6fcfcd-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Cinque Terre, which means Five Lands, comprises the five small coastal villages… » : cinq villages. Sentiers, falaises et mer sont mentionnés mais ne sont pas ce que désigne le nom.",
+   "answer": 0
+  },
+  "1d6fcfcd-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Cinque Terre « comprend les cinq petits villages côtiers » de Riomaggiore, Manarola, Corniglia, Vernazza et Monterosso. Ni voies, ni falaises, ni mers ne sont désignées par l'expression.",
+   "answer": 0
+  },
+  "22d6c1d8-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Beware: small-town bars here are not always good places for the out-of-state visitor », à cause de l'alcool au volant. Les pueblos manquent juste de vie nocturne, les casinos servent à boire et ont des spectacles ; les centres commerciaux ne sont pas mentionnés.",
+   "answer": 1
+  },
+  "22d6c1d8-q1-fr": {
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "comment": "bars : « pas toujours de bons endroits », mise en garde sur la sécurité plutôt que sur la vie nocturne",
+   "rationale": "Vu l'éloignement des pueblos, on ne trouve pas de vie nocturne importante sans aller à Albuquerque ou Santa Fe : il faut donc éviter les pueblos. Les casinos servent des boissons et offrent des distractions, les centres commerciaux ne sont pas mentionnés. Les bars des petites villes sont déconseillés, mais pour une raison de sécurité, pas de vie nocturne.",
+   "answer": 0
+  },
+  "24d883c2-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« Scientists hope to understand how planets form, especially how the Earth formed. » La collision est située « long ago » sans que la date soit l'objet de la recherche ; protéines et matière organique ne sont pas présentées comme objets d'étude.",
+   "answer": 3
+  },
+  "24d883c2-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« Les scientifiques espèrent comprendre comment les planètes se forment, et plus particulièrement comment la Terre s'est formée. » La date des collisions, la formation des protéines et la nature de la matière organique ne sont pas l'objet de leur recherche.",
+   "answer": 3
+  },
+  "25497de5-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "rivières et lacs non nommés explicitement ; Titan par déduction",
+   "rationale": "Le passage parle d'un liquide transparent comme l'eau, d'un rivage, puis nomme Titan comme corps planétaire très dynamique : déduction directe que c'est sur Titan. Jupiter, le Soleil et Saturne ne sont pas mentionnés.",
+   "answer": 1
+  },
+  "25497de5-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "déduction : Titan n'est nommé que dans la comparaison finale",
+   "rationale": "Stofan parle d'un liquide transparent comme l'eau près d'un rivage et compare Titan à la Terre : le corps décrit est Titan. Jupiter, le Soleil et Saturne ne sont pas mentionnés.",
+   "answer": 1
+  },
+  "2860985c-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "La rétrocompatibilité vaut « provided that the base station has dual radios ». La vitesse et les 600 Mbit/s sont des caractéristiques de 802.11n, pas des conditions ; rien ne dit que 802.11b doit fonctionner en 5 GHz.",
+   "answer": 3
+  },
+  "2860985c-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "La rétro-compatibilité avec 802.11a, b et g est possible « sous réserve que la station possède deux radios ». Les vitesses plus rapides et le débit de 600 Mbit/s sont des caractéristiques, pas des conditions, et rien ne dit que le 802.11b doive fonctionner sur 5 GHz.",
+   "answer": 3
+  },
+  "2a1a669a-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "« expected » vs « will assume » : nuance mineure",
+   "rationale": "« Norman Lamb MP is expected to take the Business Minister job Davey is vacating. » Davey remplace Huhne au Cabinet, Huhne démissionne, Starmer est le procureur.",
+   "answer": 0
+  },
+  "2a1a669a-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Le député Norman Lamb devrait prendre le poste de ministre des Affaires auquel Davey se désiste. » Huhne démissionne, Davey le remplace au cabinet, Starmer est le directeur des poursuites.",
+   "answer": 0
+  },
+  "2b4bdb4f-q2-en": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "négation : options étiquetées comme « doit figurer »",
+   "rationale": "Les copies doivent montrer « the insurer's e-mail address and international phone numbers for advice/authorizations and making claims » : options 0, 1, 2 vraies. L'adresse e-mail de l'assuré n'est pas demandée.",
+   "answer": 3
+  },
+  "2b4bdb4f-q2-fr": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "négation : étiqueté « doit figurer »",
+   "rationale": "Les copies « doivent présenter l'adresse e-mail et les numéros de téléphone internationaux de l'assureur pour obtenir des conseils/autorisations et effectuer les demandes d'indemnisation ». L'adresse e-mail de l'assuré n'est pas exigée ; l'e-mail adressé à soi-même n'est qu'un moyen de stocker une copie.",
+   "answer": 3
+  },
+  "2e566e88-q1-en": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation : options étiquetées comme « fait partie de la loi »",
+   "rationale": "La loi interdit la vente ou location aux mineurs, impose la vignette « 18 » sur les jeux vendus « in the state of California » et une amende de 1 000 $ par infraction. Une loi californienne ne s'applique pas hors de Californie.",
+   "answer": 2
+  },
+  "2e566e88-q1-fr": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation : étiqueté « est inclus dans la loi »",
+   "rationale": "La loi interdit la vente ou la location de jeux violents aux mineurs, impose un autocollant « 18 » sur les jeux vendus dans l'État et prévoit une amende de 1000 dollars par infraction. Elle ne vaut que pour la Californie, pas au-dehors.",
+   "answer": 2
+  },
+  "2e9a1c38-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« both the funding crunch and a shift in the philosophy… contributed to ending the series » : le manque de financement. L'émission a plus de deux douzaines d'Emmy ; l'avis de John Grant n'est pas une cause ; Mister Rogers n'est cité que pour la durée.",
+   "answer": 0
+  },
+  "2e9a1c38-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Certains, dont John Grant, pensent que le manque de financement et le changement de philosophie [...] ont contribué à la fin de la série. » L'émission a reçu plus de vingt Emmy Awards, John Grant ne fait qu'exprimer cette opinion, et Mister Rogers n'est cité que pour la durée.",
+   "answer": 0
+  },
+  "3179fd65-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Bachmann… decided to end her campaign. » Perry « would remain in the race » ; rien n'indique que Gingrich ou Romney aient abandonné, Gingrich commentant les résultats.",
+   "answer": 1
+  },
+  "3179fd65-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Bachmann [...] décida de mettre un terme à sa campagne. » Perry a dit qu'il resterait dans la course, Gingrich a félicité Santorum sans abandonner, et rien ne dit que Romney ait arrêté.",
+   "answer": 1
+  },
+  "32a0f4ec-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "porcs = réservoir, pas mode de transmission à l'humain",
+   "rationale": "« The disease is carried by pigs, which then migrates to humans through mosquitos. » Le passage vers l'humain se fait par les moustiques ; les porcs sont le réservoir ; pesticides et attrapeurs de porcs sont des mesures de lutte.",
+   "answer": 0
+  },
+  "32a0f4ec-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Les porcs sont porteurs de la maladie, qui est ensuite transmise à l'homme par les moustiques. » Les porcs sont le réservoir, pas le vecteur vers l'homme ; pesticides et collecteurs de porcs sont des mesures de lutte.",
+   "answer": 0
+  },
+  "36678f83-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« immigration check is usually absent or a formality when you arrive in your homeland, customs control can be a hassle. » La douane, les déclarations et les limites légales relèvent du contrôle douanier, présenté comme pénible.",
+   "answer": 0
+  },
+  "36678f83-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Le contrôle de l'immigration est généralement absent ou constitue une formalité à l'arrivée dans votre pays d'origine, [mais] le contrôle douanier peut être une source de tracas. » Déclaration et limites légales relèvent de la douane.",
+   "answer": 0
+  },
+  "3e457489-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "options étiquetées comme « attire le tourisme » ; statut de capitale non lié au tourisme",
+   "rationale": "Le tourisme vient « Due to the religious significance of the city » ; les sites historiques et culturels, cafés et restaurants sont cités comme attraits. Le statut de capitale est mentionné sans lien avec le tourisme, et contesté.",
+   "answer": 1
+  },
+  "3e457489-q1-fr": {
+   "options": [
+    "true",
+    "undetermined",
+    "true",
+    "true"
+   ],
+   "comment": "« la moins susceptible » : étiqueté « attire les touristes »",
+   "rationale": "L'importance religieuse fait de Jérusalem une destination touristique majeure, et la ville compte de nombreux sites historiques et culturels. Son statut de capitale n'est pas lié au tourisme, et il n'est d'ailleurs pas reconnu par la plupart des pays.",
+   "answer": 1
+  },
+  "412f7493-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "deux options vraies (sous-titres coupés et bords coupés)",
+   "rationale": "Lors du passage en DVD, « its borders will most likely be cut too » et les sous-titres trop bas « won't be fully shown » : deux problèmes énoncés. L'image remplit l'écran grâce à l'overscan : ce n'est pas un problème, et l'inverse est contredit.",
+   "answer": 1
+  },
+  "412f7493-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "undetermined",
+    "true"
+   ],
+   "comment": "deux options vraies (1 et 3) ; l'overscan (option 2) est aussi nommé « le problème »",
+   "rationale": "En réalisant un DVD, « ses bords seront probablement coupés aussi », et des sous-titres trop proches du bas « n'apparaîtront pas » : les options 1 et 3 sont toutes deux établies. L'image qui couvre tout l'écran est le but de l'overscan, présenté lui-même comme le problème courant, ce qui rend l'option 2 ambiguë ; l'option 0 est contraire.",
+   "answer": 1
+  },
+  "435b2703-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le tourisme récréatif consiste à aller dans un lieu « very different from their regular day-to-day life to relax and have fun ». Culture, monuments et histoire définissent le tourisme culturel.",
+   "answer": 1
+  },
+  "435b2703-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le touriste de loisirs se rend dans un endroit « complètement différent de ce qu'il voit au quotidien, pour se détendre » : rompre avec sa routine. La culture locale, l'histoire et la visite de sites relèvent du tourisme culturel.",
+   "answer": 1
+  },
+  "464e1a84-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« In the churchyard, there are interesting marble sculptures of doves. » La demi-heure est la durée de la promenade, Eysturoy l'île voisine vue du village ; le cimetière n'est pas l'intérieur de l'église.",
+   "answer": 1
+  },
+  "464e1a84-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Dans le cimetière, on trouve d'intéressantes sculptures en marbre représentant des colombes sur certaines tombes. » La demi-heure est la durée de la promenade, Eysturoy l'île voisine que l'on voit, et l'église n'abrite pas les sculptures d'après le texte.",
+   "answer": 1
+  },
+  "47525b04-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« a transport system based on private cars ». Les destinations de travail décrivent les trajets ; la biosphère stable et l'évolution humaine sont ce que l'économie carbone a perturbé.",
+   "answer": 1
+  },
+  "47525b04-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Chacun est relié « à un système de transport basé sur les voitures particulières ». Les lieux de travail sont la destination, la biosphère stable et l'évolution humaine sont ce que cette économie a perturbé.",
+   "answer": 1
+  },
+  "48b42b67-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "comment": "options étiquetées comme « connu avec certitude » ; double négation",
+   "rationale": "Le lieu est connu : « collided 491 miles above the Earth ». La taille (« still trying to determine just how large ») et l'effet sur la Terre sont incertains. Les débris sont suivis mais l'analyse n'est pas encore publiée : leur position n'est pas établie.",
+   "answer": 1
+  },
+  "48b42b67-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "comment": "négation : étiqueté « est déjà certain » ; deux réponses possibles (0 et 2), l'ampleur étant en partie connue (« explosion massive »)",
+   "rationale": "« On essaie encore de déterminer quelle a été l'ampleur de l'accident et comment la Terre sera affectée » : ampleur et impact sur la Terre sont incertains. L'emplacement est connu (790 km au-dessus de la Terre). Les débris sont suivis, mais le résultat de l'analyse du tracé n'est pas encore publié.",
+   "answer": 2
+  },
+  "4be8707f-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« He was greeted by Singapore's Deputy Prime Minister Wong Kan Seng » ; avec le Premier ministre Lee Hsien Loong il a seulement discuté. L'audience est celle d'un discours ultérieur.",
+   "answer": 3
+  },
+  "4be8707f-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Bush « a été accueilli par Wong Kan Seng, le vice-premier ministre de Singapour », puis a discuté avec Lee Hsien Loong, le Premier ministre. Le Premier ministre ne l'a pas accueilli, et aucun public n'est mentionné.",
+   "answer": 3
+  },
+  "4ddeb0a9-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Gibson « died shortly afterwards » ; le chauffeur « was not injured ». Donc un indemne, un mort ; ce sont les enfants témoins qui criaient et pleuraient.",
+   "answer": 1
+  },
+  "4ddeb0a9-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Gibson « a succombé immédiatement après », et le chauffeur du camion « n'a pas été blessé ». Ce sont des enfants témoins qui criaient et pleuraient, pas les personnes impliquées.",
+   "answer": 1
+  },
+  "4edd7b2d-q1-en": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation : options étiquetées comme « est une grande force du tigre »",
+   "rationale": "Le tigre peut grimper « though not well », sauter « great distances » et tirer « with five times the force of a strong human ». Son rugissement existe mais n'est pas celui, puissant, du lion ; le passage ne dit pas si c'est une force.",
+   "answer": 1
+  },
+  "4edd7b2d-q1-fr": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation : étiqueté « est un atout majeur »",
+   "rationale": "Le tigre peut grimper « mais parfois difficilement » : ce n'est pas un atout majeur. Il peut « sauter de grandes distances » et tracter avec cinq fois la force d'un humain puissant. Le rugissement est une capacité rare (quatre félins seulement), mais le texte ne le présente pas comme un atout.",
+   "answer": 1
+  },
+  "520a4a4f-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« A population is the collection of organisms of a particular species within a given geographic area. » Monomorphe et polymorphe qualifient la variation d'un trait ; l'espèce n'est pas définie par la zone.",
+   "answer": 1
+  },
+  "520a4a4f-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Une population est l'ensemble des organismes d'une espèce particulière dans une zone géographique donnée. » Monomorphes et polymorphes qualifient la variation d'un trait ; l'espèce n'est pas définie par la zone.",
+   "answer": 1
+  },
+  "525b5ca8-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "true"
+   ],
+   "comment": "placement des capteurs par le joueur non établi",
+   "rationale": "Les joueurs contrôlent les actions « by moving the device through the air ». Les capteurs sont près de la télévision, pas de la console, et c'est la manette qui triangule sa position. Qui place les capteurs n'est pas dit.",
+   "answer": 3
+  },
+  "525b5ca8-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Les joueurs contrôlent les actions « en déplaçant l'appareil dans l'air ». Les capteurs sont près du téléviseur, pas de la console, et c'est la commande qui triangule sa position, pas le joueur. Le texte ne dit pas que le joueur doit lui-même placer les capteurs.",
+   "answer": 3
+  },
+  "54a6fa68-q2-en": {
+   "options": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "site de la compagnie conseillé mais pas « first »",
+   "rationale": "On réserve rarement « without first searching and comparing prices », et « it pays to compare search results » entre agrégateurs. Le site de la compagnie est à regarder « also », sans qu'il soit la première étape ; réserver directement est l'inverse du conseil, l'agent de voyage absent.",
+   "answer": 1
+  },
+  "54a6fa68-q2-fr": {
+   "options": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "« en premier » : l'ordre entre comparer et consulter le site n'est pas strict",
+   "rationale": "Les gens réservent rarement auprès de la compagnie « sans avoir préalablement recherché et comparé les prix », car les tarifs varient entre agrégateurs : comparer vient d'abord. Consulter le site de la compagnie est conseillé aussi (« ainsi que »), sans être présenté comme la première étape. Réserver directement, auprès de la compagnie ou d'un agent, n'est pas conseillé.",
+   "answer": 1
+  },
+  "567d032e-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "origine de la flotte déduite de celle de son chef",
+   "rationale": "La flotte est menée par Olaf Trygvasson, « a Norwegian with ambitions to reclaim his country from Danish domination », qui rentre ensuite en Norvège. L'Angleterre est attaquée ; le Danemark domine la Norvège ; l'Allemagne est absente.",
+   "answer": 3
+  },
+  "567d032e-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "déduction depuis la nationalité du commandant",
+   "rationale": "La flotte viking « était commandée par Olaf Trygvasson, un Norvégien » qui voulait libérer son pays de la domination danoise. L'Angleterre est le pays attaqué, le Danemark le dominateur, l'Allemagne n'est pas citée.",
+   "answer": 3
+  },
+  "58c127e7-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Les visites « demand physical fitness » : une mobilité limitée peut l'empêcher. Elles sont coûteuses (un gros budget aide), possibles de novembre à février (décembre-janvier convient) et concentrées notamment sur la mer de Ross.",
+   "answer": 3
+  },
+  "58c127e7-q1-fr": {
+   "options": [
+    "undetermined",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "option 0 ambiguë : budget du voyageur ou coût du voyage",
+   "rationale": "Les visites « exigent une bonne condition physique » : une mobilité limitée dissuade. La mer de Ross fait partie des zones visitées, et décembre-janvier tombe dans la saison de visite (novembre à février). Les visites sont coûteuses, mais un budget élevé ne dissuade pas, sauf à lire l'option comme « un coût élevé ».",
+   "answer": 3
+  },
+  "5b7d1d81-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« In the PALM trial, ZMapp served as a control, meaning scientists used it as a baseline » : option 2. ZMapp était le contrôle, pas l'un des trois traitements ; il a montré « less benefit than sought » ; aucun médicament n'est démontré efficace sur l'infection.",
+   "answer": 2
+  },
+  "5b7d1d81-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Dans l'essai PALM, le ZMapp a servi de témoin [...] base de référence » à laquelle on a comparé trois autres traitements. Le ZMapp n'est donc pas l'un des trois, et les études formelles disent qu'il n'a pas répondu aux attentes ; aucun remède n'a été assez efficace.",
+   "answer": 2
+  },
+  "609a1f3f-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "« open » non repris dans l'option",
+   "rationale": "« The best indication of internal poisoning may be the presence of an open container of medication » : un flacon de médicament. Les symptômes comme les vomissements sont « sufficiently general » qu'ils ne permettent pas de diagnostic.",
+   "answer": 3
+  },
+  "609a1f3f-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "le texte précise « ouvert », l'option non",
+   "rationale": "« Le meilleur indice d'un empoisonnement interne est probablement la présence d'un récipient ouvert de médicaments » : un flacon de pilules. Les symptômes comme les vomissements sont « suffisamment généraux » pour ne pas permettre de diagnostic.",
+   "answer": 3
+  },
+  "63c160c3-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "comment": "négation : options étiquetées comme « diffère »",
+   "rationale": "Le système de numération a « some slight peculiarities » : différent. La prononciation diffère pour « some words », pas toutes ; tous apprennent le français standard à l'école. L'orthographe n'est pas abordée.",
+   "answer": 1
+  },
+  "63c160c3-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "comment": "",
+   "rationale": "Le système de numérotation belge et suisse présente « quelques petites particularités », et la prononciation de « certains mots » diffère, pas de tous. Le français standard est appris partout à l'école. L'orthographe n'est pas abordée, et la liste est introduite par « notamment ».",
+   "answer": 1
+  },
+  "668a7bab-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "true"
+   ],
+   "comment": "négation : options étiquetées comme « point de concurrence »",
+   "rationale": "Les B&B de luxe rivalisent sur « bedding and breakfast » : literie haut de gamme, petit-déjeuner avec « seasonal delights of the region » (saisonnier et local). Le décor évoqué est ancien (« antique furnishings »), pas contemporain.",
+   "answer": 0
+  },
+  "668a7bab-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "true"
+   ],
+   "comment": "négation : étiqueté « est un point de concurrence principal » ; option 3 : « boissons » non mentionnées",
+   "rationale": "Les chambres d'hôtes haut de gamme se concurrencent « principalement sur deux points : la literie et le petit déjeuner », qui peut comprendre « des délices de saison de la région ». Le cadre est plutôt un vieux bâtiment aux meubles anciens, et il n'est pas un point principal.",
+   "answer": 0
+  },
+  "6a3f74b0-q2-en": {
+   "options": [
+    "undetermined",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "pluriel de l'option 0",
+   "rationale": "La décision suit « a Utah Jazz player testing positive ». Un seul joueur, pas plusieurs « at the game » ; aucune contre-performance n'est mentionnée. Le pluriel « Members » ajoute une nuance non établie.",
+   "answer": 3
+  },
+  "6a3f74b0-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "La décision fait suite à « un joueur du Jazz de l'Utah ayant été testé positif ». Un seul joueur, pas plusieurs membres, et rien sur un match ni sur ses performances.",
+   "answer": 3
+  },
+  "6bfe617a-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "undetermined",
+    "undetermined"
+   ],
+   "comment": "négation : options étiquetées comme « Khan soutient »",
+   "rationale": "Khan : « Deep down I think women shouldn't fight » : il ne soutient pas les femmes combattantes. Il soutiendra « the British competitors ». Ni l'opinion des femmes ni le choix de Londres comme hôte ne sont commentés.",
+   "answer": 0
+  },
+  "6bfe617a-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "undetermined",
+    "undetermined"
+   ],
+   "comment": "négation : étiqueté « Khan soutient »",
+   "rationale": "Khan dit que « les femmes ne devraient pas se battre » : il ne soutient pas leur inclusion. Il soutiendra les concurrents britanniques aux Jeux de Londres. Les avis des femmes et l'accueil des Jeux par Londres ne sont pas abordés.",
+   "answer": 0
+  },
+  "6f3362f4-q1-en": {
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "true"
+   ],
+   "comment": "options étiquetées comme « emplacement probable » ; « city's center » ajoute une nuance",
+   "rationale": "Les observatoires pré-modernes sont « located in cities or at campuses, easier to reach » ; ce sont les télescopes modernes qui sont « in remote areas ». « Centre-ville » précise plus que « in cities ».",
+   "answer": 2
+  },
+  "6f3362f4-q1-fr": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "« le moins de chances » : étiqueté « a des chances de s'y trouver »",
+   "rationale": "Les observatoires prémodernes sont « généralement situés dans des villes ou sur des campus, plus faciles d'accès ». Ce sont les télescopes modernes qui sont dans des régions éloignées.",
+   "answer": 2
+  },
+  "6fa90bda-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Traditionally, the heir to the throne would go straight into the military after finishing school. » Le 2:2, l'histoire et l'université sont le parcours atypique de Charles.",
+   "answer": 1
+  },
+  "6fa90bda-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "« études » ne désigne pas l'université, vu le contraste « cependant »",
+   "rationale": "Traditionnellement, l'héritier faisait son service militaire après ses études ; « cependant, Charles est allé à l'université », et il fut le premier de la famille royale à obtenir une licence : la tradition excluait l'université. Le diplôme 2:2 et l'histoire sont propres à Charles.",
+   "answer": 1
+  },
+  "7036a130-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La ville (capitale roumaine, Bucarest) « will be the first in southeastern Europe to host CowParade ». Une seule ville, pas plusieurs ni toute la région.",
+   "answer": 1
+  },
+  "7036a130-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« La ville [Bucarest] sera la première en Europe du Sud-Est à accueillir [...] le CowParade. » Le texte ne parle ni d'autres villes roumaines, ni de toute la région, ni d'autres capitales.",
+   "answer": 1
+  },
+  "7107dd8e-q2-en": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "La vidéo « has led to important discoveries » ; on peut détecter le mensonge par une interprétation correcte, donc évaluer la sincérité. Les micro-expressions sont « facial movements » ; la parole n'en fait pas partie, Sacks parlant même de gens qui ne comprennent pas la parole.",
+   "answer": 2
+  },
+  "7107dd8e-q2-fr": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "L'enregistrement vidéo a mené « à de grandes découvertes », et une interprétation correcte permettrait de détecter un mensonge. Les personnes qui ne comprennent pas le discours évaluent quand même la sincérité : le discours n'est pas ce qui est interprété, et l'aide à juger la sincérité est établie.",
+   "answer": 2
+  },
+  "7721226e-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the geography molded individuals ». Coutumes et culture naissent ensuite de la géographie ; les lois « arbitrarily imposed » sont jugées moins bonnes.",
+   "answer": 1
+  },
+  "7721226e-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« La géographie aurait façonné les individus » ; coutumes et culture sont apparues ensuite, liées à cette géographie, et les lois sont présentées comme imposées arbitrairement.",
+   "answer": 1
+  },
+  "7951803c-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« SkyTeam covers none of the crossings. » Star Alliance couvre tout sauf un tronçon ; LATAM Oneworld en couvre au moins un ; le Pacifique Sud est une région, pas une alliance.",
+   "answer": 3
+  },
+  "7951803c-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« SkyTeam ne couvre aucune d'entre elles » ; Star Alliance couvre tout sauf le Pacifique Sud oriental, que couvre un vol LATAM Oneworld. Le Pacifique Sud est une région, pas une alliance.",
+   "answer": 3
+  },
+  "7a910b3d-q1-en": {
+   "options": [
+    "true",
+    "true",
+    "undetermined",
+    "true"
+   ],
+   "comment": "négation ; respect des limites non abordé",
+   "rationale": "Terrain « isolated backwoods » et « country roads » : vrai ; « narrow lanes » : vrai ; réseau mobile « much stronger here » : vrai. Le respect des limites est dit « even more important », sans rien sur leur respect réel.",
+   "answer": 2
+  },
+  "7a910b3d-q1-fr": {
+   "options": [
+    "true",
+    "true",
+    "undetermined",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Le tronçon passe « fréquemment par des terrains isolés » sur des routes de campagne, avec des voies étroites, et le service mobile y est « beaucoup plus fort » qu'ailleurs. Le texte dit que le respect des limitations est important, pas qu'il serait rare.",
+   "answer": 2
+  },
+  "7e5d0fc7-q2-en": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "options étiquetées comme « priorité probable des clients »",
+   "rationale": "Ces hôtels accueillaient « the rich and the famous », avec « fine dining and nightlife » et des « old fashioned fittings » : mobilier ancien, restaurant raffiné, divertissement nocturne vrais. Le voyageur visé a « piles of money » : les prix bas ne sont pas une priorité.",
+   "answer": 3
+  },
+  "7e5d0fc7-q2-fr": {
+   "options": [
+    "true",
+    "undetermined",
+    "undetermined",
+    "false"
+   ],
+   "comment": "« les moins enclins » : étiqueté « privilégieraient »",
+   "rationale": "Ces hôtels accueillaient « les nantis et les célébrités » ; un tour du monde entre eux demande « des sommes considérables » : les prix abordables ne sont pas la priorité. L'aménagement vieillot et le charme ancien font partie de leur caractère. Somptueux dîners et réceptions rendent plausibles un grand chef et des divertissements du soir, sans les établir.",
+   "answer": 3
+  },
+  "7ec31b46-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« There is a surcharge for having more than 2 passengers » : trois passagers. Résider ailleurs, aller à Uptown et être « family-friendly » sont cités ailleurs, sans lien avec le supplément.",
+   "answer": 1
+  },
+  "7ec31b46-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Il y a une surtaxe pour avoir plus de deux passagers » : trois passagers la déclenchent. Le quartier de résidence, le centre-ville et la convivialité familiale ne sont pas des conditions de surtaxe.",
+   "answer": 1
+  },
+  "7f8f5319-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation (atypique) : étiquettes = l'option fait-elle partie du séjour type",
+   "rationale": "Le séjour type : vol vers Orlando, bus vers un hôtel Disney « on-site », environ une semaine sans quitter le domaine. Les options 0, 2 et 3 décrivent donc le séjour type (vraies comme descriptions). Loger dans un hôtel hors du domaine contredit « on-site Disney hotel ».",
+   "answer": 1
+  },
+  "7f8f5319-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La visite typique : avion pour Orlando, bus jusqu'à « un hôtel Disney situé sur le site », environ une semaine « sans quitter les installations Disney ». Passer une semaine, rester dans les installations et prendre le bus sont donc typiques. Dormir dans un hôtel hors site s'écarte du modèle décrit.",
+   "answer": 1
+  },
+  "8489d2ed-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« The colony begins a nomadic phase when available food has decreased » rend 1 vraie. Elles marchent la nuit et campent le jour, donc 0 et 3 sont fausses. Les nids sont changés « everyday », 17 jours est la durée des marches : 2 fausse.",
+   "answer": 1
+  },
+  "8489d2ed-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La colonie entre en phase nomade « lorsque la nourriture disponible a diminué » : option 1 vraie. Elles marchent la nuit et campent le jour : options 0 et 3 contredites. Les nids sont « changés tous les jours », 17 jours est la durée des raids : option 2 fausse.",
+   "answer": 1
+  },
+  "86abc5f5-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Carolyn Wilson of the OHA » : 2 vraie. Le centre juridique accueille la réunion, la police de l'OHA enquête, Lockwood Gardens est un lieu de locataires : aucun n'est son employeur.",
+   "answer": 2
+  },
+  "86abc5f5-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le texte dit « Carolyn Wilson de l'OHA » : option 2 vraie. Le centre juridique d'East Bay est le lieu de la réunion, Lockwood Gardens le logement des locataires, et la police d'OHA enquête : aucune n'est son employeur.",
+   "answer": 2
+  },
+  "877b32e0-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« arrived via boat » : 2 vraie. La gare est une cible, pas un moyen d'arriver ; avion et voiture ne sont pas le mode indiqué.",
+   "answer": 2
+  },
+  "877b32e0-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Les attaquants de Mumbai sont arrivés par bateau » : option 2 vraie. Le train n'apparaît que comme cible (gare), l'avion et la voiture ne sont pas le moyen indiqué.",
+   "answer": 2
+  },
+  "8b3208f6-q2-en": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "undetermined"
+   ],
+   "comment": "négation (non mentionné)",
+   "rationale": "Peine de mort pour une première infraction (0), « especially when you are crossing international borders » (1) et chiens renifleurs « without notice » (2) sont dans le passage. La confiscation de sacs n'est pas mentionnée : les sacs laissés seuls attirent l'attention des autorités, sans plus.",
+   "answer": 3
+  },
+  "8b3208f6-q2-fr": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "undetermined"
+   ],
+   "comment": "négation (laquelle n'est pas mentionnée)",
+   "rationale": "Mentionnés : sanctions « même pour les premières infractions » jusqu'à « la peine de mort » (0), « surtout lorsque vous traversez des frontières internationales » (1), chiens renifleurs « sans préavis » (2). Le texte dit seulement que des sacs sans surveillance attirent l'attention des autorités ; une confiscation sans drogue n'est pas mentionnée.",
+   "answer": 3
+  },
+  "8c5e56a4-q1-en": {
+   "options": [
+    "undetermined",
+    "undetermined",
+    "true",
+    "false"
+   ],
+   "comment": "l'énoncé dit « presence » là où le passage dit « absence » ; lu comme « indépendamment des signaux »",
+   "rationale": "« Biological clocks are self sustaining oscillators which will continue ... even in the absence of external cues » : 2 est la seule entité dite continuer. Les rythmes périodiques sont « not simply responses » aux signaux, et les cycles endogènes sont produits par les horloges, sans que leur persistance soit dite. Les rythmes observés dépendent des cycles endogènes.",
+   "answer": 2
+  },
+  "8c5e56a4-q1-fr": {
+   "options": [
+    "undetermined",
+    "undetermined",
+    "true",
+    "undetermined"
+   ],
+   "comment": "la question dit « malgré la présence » alors que le texte dit « en l'absence » de stimulation extérieure",
+   "rationale": "Le texte dit que « les horloges biologiques sont des oscillateurs autosuffisants qui continueront un cycle... même en l'absence de stimulation extérieure » : option 2 vraie au sens visé. Les cycles endogènes et les rythmes périodiques sont liés à ces horloges, mais leur persistance n'est pas affirmée ; les rythmes observés n'en dépendent que « souvent en grande partie ».",
+   "answer": 2
+  },
+  "8eafb5da-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« the same bad weather that had caused the aborted landing » : 3 vraie. L'inaccessibilité concerne le lieu du crash, pas la piste (0). Aucun autre avion ni déroutement : le passage donne la météo comme cause, 1 et 2 fausses.",
+   "answer": 3
+  },
+  "8eafb5da-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« le même mauvais temps qui avait entraîné l'atterrissage avorté » : option 3 vraie. C'est le lieu du crash qui est difficile d'accès, pas le lieu d'atterrissage ; aucun autre avion n'est évoqué ; Kokoda était la destination prévue, pas un détournement.",
+   "answer": 3
+  },
+  "912039e0-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« northern Chile was under Inca rule » : 3 vraie. Les Mapuche/Araucaniens occupaient le centre et le sud (0 et 2 fausses). « Americans » n'est pas le maître du nord.",
+   "answer": 3
+  },
+  "912039e0-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« le nord du Chili était sous la domination inca » : option 3 vraie. Les Araucaniens (Mapuche) habitaient le centre et le sud ; les Américains ne sont pas cités comme dirigeants.",
+   "answer": 3
+  },
+  "940ddc63-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« check well in advance ... what permits or additional licensing are required » : filmer là où l'on a les permis, 3 vraie. Voler au-dessus d'une foule est « almost always a bad idea » (0, 2 fausses) ; filmer là où la photo est interdite est exclu (1 fausse).",
+   "answer": 3
+  },
+  "940ddc63-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Le texte conseille de vérifier « à l'avance ce que vous êtes autorisé à filmer et quels permis... sont nécessaires » : option 3 vraie. Voler près d'une foule est « presque toujours une mauvaise idée » (0 et 2 fausses) ; filmer là où la photo est interdite est exclu (« il ne faut même pas penser à en enregistrer une vidéo »).",
+   "answer": 3
+  },
+  "95a7df7f-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« could possibly open the door for civil unions in the future » : 1 vraie. Le réexamen aura lieu en 2015 ou 2016, pas immédiatement (0). Aucune session d'urgence (2). L'interdiction était justement la phrase supprimée (3 contredite).",
+   "answer": 1
+  },
+  "95a7df7f-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "la question dit « deuxième session » pour « deuxième phrase »",
+   "rationale": "La défaillance de la deuxième phrase « pourrait éventuellement ouvrir la porte à des unions civiles à l'avenir » : option 1 vraie. Le réexamen aura lieu en 2015 ou 2016, pas immédiatement ; aucune session d'urgence ; l'interdiction est justement ce qui a échoué.",
+   "answer": 1
+  },
+  "99c512b1-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the split is much earlier than has been anticipated » : 1 vraie. Rien ne dit que la découverte, l'analyse moléculaire ou la recherche aient été plus précoces que prévu.",
+   "answer": 1
+  },
+  "99c512b1-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« la séparation s'est faite bien avant que ce à quoi on s'attendait » : option 1 vraie. La découverte du fossile, l'analyse moléculaire et les recherches ne sont pas dites plus précoces que prévu.",
+   "answer": 1
+  },
+  "9a6da400-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L'Armée rouge soviétique a envahi la Pologne « in violation of the Riga Peace Treaty » : 3 vraie. Les Polonais sont les envahis, la Roumanie est un lieu de repli, les fronts biélorusse et ukrainien sont créés par les Soviétiques.",
+   "answer": 3
+  },
+  "9a6da400-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Les soldats de l'Armée rouge de l'Union soviétique ont envahi la Pologne, « violant ainsi le Traité de Paix de Riga » et le pacte de non-agression : option 3 vraie. Polonais, Roumains et Ukrainiens ne violent rien (le front ukrainien est créé par les Soviétiques).",
+   "answer": 3
+  },
+  "9c4f1dc6-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the police-guarded entrance to Downing Street » : 2 vraie. Trafalgar Square, le Spring Forum et l'hôtel sont sur le trajet ou la destination, sans mention de garde policière.",
+   "answer": 2
+  },
+  "9c4f1dc6-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« en face de l'entrée gardée par la police de Downing Street » : option 2 vraie. Trafalgar Square, le Forum de printemps et l'hôtel sont sur le parcours ou la destination, pas gardés par la police selon le texte.",
+   "answer": 2
+  },
+  "9dd46427-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Maciej Krezel and guide Anna Ogarzynska » : le skieur guidé est Krezel (2 vraie). Ogarzynska est la guide, pas la skieuse guidée (3 fausse). Jochemsen et Park n'ont pas de guide.",
+   "answer": 2
+  },
+  "9dd46427-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Le skieur polonais malvoyant Maciej Krezel et sa guide Anna Ogarzynska » : option 2 vraie. Anna Ogarzynska est la guide, pas la skieuse aidée ; Jochemsen et Park n'ont pas de guide mentionné.",
+   "answer": 2
+  },
+  "a015cbc1-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation (atypique) : étiquettes = l'option décrit-elle le château",
+   "rationale": "« large glazed windows and thin walls » rendent 0 et 3 vraies ; « more of a fortified house than a true castle » rend 2 vraie. Un ouvrage conçu pour résister aux attaques est contredit par « would not have been able to resist a determined attack ».",
+   "answer": 1
+  },
+  "a015cbc1-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "étiquette = l'option est-elle atypique pour la période ; déduction à partir de « typique de l'époque »",
+   "rationale": "Le château est « typique de l'époque » : maison fortifiée, baies fenêtres vitrées, minces parois, défense nécessaire seulement contre de petites bandes. Grandes fenêtres, défenses réduites et parois minces sont donc typiques. Des fondations conçues pour résister à des assauts vont à l'encontre de ce modèle d'époque paisible.",
+   "answer": 1
+  },
+  "a156588d-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "comment": "option 3 : « experimentation ... also guide scientific research » la rend défendable",
+   "rationale": "« an experiment is a test that is used to eliminate one or more of the possible hypotheses » : 0 vraie. Comprendre le monde est le but de la science (1). Poser des questions est une autre activité (2). Le passage dit que l'expérimentation guide aussi la recherche, mais comme rôle, pas comme but de l'expérience.",
+   "answer": 0
+  },
+  "a156588d-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "undetermined"
+   ],
+   "comment": "phrase source mal traduite, rattachement ambigu de « poser des questions » et « oriente »",
+   "rationale": "« une expérience est un test qui sert à éliminer une ou plusieurs des hypothèses possibles » : option 0 vraie. Comprendre le monde est l'objectif de la science, pas de l'expérience. La phrase, mal construite, peut aussi se lire comme si l'expérience servait à « poser des questions » et « oriente également la recherche » : options 2 et 3 non tranchées.",
+   "answer": 0
+  },
+  "a4b2e405-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La société de gestion « gave no initial reason ... but blamed logistical reasons by the next day » : 1 vraie. Le groupe s'est excusé sans expliquer ; propriétaire du stade et fans n'expliquent rien.",
+   "answer": 1
+  },
+  "a4b2e405-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La société de gestion HK Management « a invoqué des raisons logistiques dès le lendemain » : option 1 vraie. Le groupe s'est seulement excusé ; le propriétaire du stade et les fans n'ont rien expliqué.",
+   "answer": 1
+  },
+  "a58fbc10-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« shift in specialization of the hand from locomotion to manipulation » : 0 vraie. Porter du poids, locomotion et marche sur les phalanges sont les usages abandonnés.",
+   "answer": 0
+  },
+  "a58fbc10-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le fossile révèle le passage de la fonction de la main « de la locomotion à la manipulation » : option 0 vraie. Porter le poids et la locomotion sur les articulations décrivent le chimpanzé, la locomotion est l'usage abandonné.",
+   "answer": 0
+  },
+  "a6f42dca-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« believed to have been the result of hostile fire » : 1 vraie. Le relief accidenté, la montagne et le mauvais temps gênent les recherches ou situent le crash, sans en être la cause.",
+   "answer": 1
+  },
+  "a6f42dca-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« il semblerait que cela ait été causé par un incendie malveillant » : option 1 vraie. Le terrain montagneux est le lieu de l'accident ; terrain accidenté et intempéries gênent les recherches, ils ne sont pas la cause.",
+   "answer": 1
+  },
+  "aa13d0c9-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Several Bishkek residents blamed protesters from the south » : 0 vraie. Les forces de l'ordre étaient absentes ; « anarchy » est le mot d'un observateur ; les bandes sont les pillards.",
+   "answer": 0
+  },
+  "aa13d0c9-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Plusieurs habitants de Bichkek ont reproché les manifestants du sud d'être responsables de l'anarchie » : option 0 vraie. Les forces de l'ordre étaient absentes ; anarchistes et bandes ne sont pas ceux qui accusent.",
+   "answer": 0
+  },
+  "abe44620-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le « up bow » ressemble à un V et produit « a softer sound » : 2 vraie. Le « down bow », tiré, qui commence au talon (là où la main tient l'archet), est « stronger » : 0, 1 et 3 fausses.",
+   "answer": 2
+  },
+  "abe44620-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le symbole « pousser » ressemble à un V ; « le haut » signifie commencer par la pointe et pousser l'archet ; « un archet vers le haut produit généralement un son plus doux » : option 2 vraie. Le symbole « tirer », tirer l'archet et commencer à la hausse correspondent à l'archet vers le bas, plus fort.",
+   "answer": 2
+  },
+  "adbf20ca-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Les conséquences du manque d'acides aminés sont « growth depression, malnutrition, and ultimately death » : 1, 2, 3 vraies. La difficulté de digestion concerne les protéines végétales non cuites, pas le manque d'acides aminés.",
+   "answer": 0
+  },
+  "adbf20ca-q2-fr": {
+   "options": [
+    "undetermined",
+    "true",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Conséquences citées de la carence : « troubles de la croissance, malnutrition et en fin de compte, la mort » (1, 2, 3 vraies). Les troubles digestifs ne sont pas cités comme conséquence ; le texte parle seulement de feuilles difficiles à digérer.",
+   "answer": 0
+  },
+  "b5f7e20b-q2-en": {
+   "options": [
+    "undetermined",
+    "undetermined",
+    "true",
+    "undetermined"
+   ],
+   "comment": "superlatif ambigu : 0, 1, 3 sont tous dans la même zone « almost all » sûre",
+   "rationale": "Plages de la côte nord (de Long Bay à Devonport, district de North Harbour) : « almost all ... with safe swimming ». Plages de Tamaki Drive en Central Auckland : « Swimming is safe », sans réserve. Seule la deuxième formulation est sans exception, d'où 2 ; le passage ne compare pas vraiment les niveaux de sécurité.",
+   "answer": 2
+  },
+  "b5f7e20b-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "comparaison « presque toutes » contre « sans danger »",
+   "rationale": "Plages du North Shore (district de North Harbour, de Long Bay à Devonport) : « presque toutes » permettent de se baigner en sécurité. Plages de Tamaki Drive, dans le centre d'Auckland : « La baignade y est sans danger », sans réserve. Le centre d'Auckland est donc le lieu le moins dangereux.",
+   "answer": 2
+  },
+  "b908d115-q1-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Today Apple is going to reinvent the phone » : 1 vraie. « make history » n'est pas réinventer l'histoire ; l'entreprise et la technologie ne sont pas citées.",
+   "answer": 1
+  },
+  "b908d115-q1-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Aujourd'hui, Apple réinvente le téléphone » : option 1 vraie. « L'histoire » apparaît dans « entrer dans l'histoire », pas comme objet réinventé ; l'entreprise et la technologie ne sont pas citées.",
+   "answer": 1
+  },
+  "b97f01d0-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« investigated for trespassing rather than vandalism » : 0 vraie, 2 fausse. « The sign was not physically damaged » : 1 fausse. Le vol n'est pas l'objet de l'enquête.",
+   "answer": 0
+  },
+  "b97f01d0-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le suspect fait l'objet d'une enquête « pour intrusion plutôt que pour vandalisme » : option 0 vraie, option 2 contredite. « Le panneau n'a pas été endommagé » contredit les dommages ; aucun vol n'est évoqué.",
+   "answer": 0
+  },
+  "bae956af-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Les touristes sont otages ; « Six hostages, including the children and elderly, were released » : les enfants étaient otages ; les photographes ont été relâchés aussi, donc otages. Aucun policier otage n'est mentionné : Mendoza est un ancien policier.",
+   "answer": 1
+  },
+  "bae956af-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Les otages sont des touristes de Hong Kong (0 vraie), « dont des enfants » (2 vraie) ; les photographes, d'abord libérés, ont « pris la place d'une dame âgée », ils étaient donc otages (3 vraie). Mendoza est un ancien policier, mais aucun policier n'est pris en otage.",
+   "answer": 1
+  },
+  "bf418aec-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« visiting castles in the Loire Valley, the Rhine valley » : 2 vraie. Le Danube est associé aux villes (croisière) et le canal Érié à la navigation, pas aux châteaux. « Any inland waterway » généralise au-delà du passage.",
+   "answer": 2
+  },
+  "bf418aec-q1-fr": {
+   "options": [
+    "undetermined",
+    "undetermined",
+    "true",
+    "undetermined"
+   ],
+   "comment": "",
+   "rationale": "Le texte associe les châteaux à « la vallée de la Loire, la vallée du Rhin » : option 2 vraie. Le Danube est cité pour une croisière vers des sites intéressants et le canal Erie pour du bateau, sans château ; « n'importe quelle voie navigable » généralise au-delà du texte.",
+   "answer": 2
+  },
+  "bff93f6b-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« about seventy kilometres away from ... Fujian » : 2 vraie. 11 est la vitesse en km/h, 9 la date ; 77 n'apparaît pas.",
+   "answer": 2
+  },
+  "bff93f6b-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "aucune option correcte d'après le passage (17 km) ; erreur de traduction probable, réponse 70 au jugé",
+   "rationale": "Le texte dit que l'œil du typhon était « à environ 17 km » de Fujian. Aucune option ne vaut 17 : 9 est la date, 11 km/h la vitesse, 70 et 77 ne figurent pas. Toutes les options sont contredites ; 70 est probablement visé (« dix-sept » pour « soixante-dix »).",
+   "answer": 2
+  },
+  "c1a49e80-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Un agent est utile pour un voyage « beyond a traveller's previous experience », et beaucoup se spécialisent par type de voyage : 1 vraie. Rentrer chez soi, parler la langue ou connaître la culture sont l'inverse de ce cas.",
+   "answer": 1
+  },
+  "c1a49e80-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Un voyagiste est utile pour « un périple qui dépasse le cadre des expériences précédentes du voyageur » : une excursion spéciale faite pour la première fois (1) correspond. Un aller-retour vers sa ville d'origine, une langue maîtrisée ou une culture familière sont dans le cadre de son expérience.",
+   "answer": 1
+  },
+  "c1e66f80-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« flooding as high as 20 feet during Hurricane Katrina » : 2 vraie. La largeur de 100 pieds, l'eau à hauteur de taille et les 6 pouces de pluie décrivent la situation actuelle ou une estimation, pas Katrina.",
+   "answer": 2
+  },
+  "c1e66f80-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le neuvième district « a connu des inondations atteignant 20 pieds de haut lors de l'ouragan Katrina » : option 2 vraie. Les 100 pieds de large, l'eau à hauteur de la taille et la brèche à 6 pouces décrivent la situation actuelle ou une hypothèse, pas Katrina.",
+   "answer": 2
+  },
+  "d66a289f-q1-en": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "négation ; 1 et 2 par inférence (cour ouverte)",
+   "rationale": "« an inner sanctuary that only the priests could enter » : un citoyen ordinaire n'y apporte pas de sacrifices (3 fausse). « People would bring sacrifices », la cour est « open », cérémonies et fêtes ont lieu au temple : 0, 1, 2 sont des déductions directes du contraste avec le sanctuaire.",
+   "answer": 3
+  },
+  "d66a289f-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "étiquette = impossibilité de rencontrer un citoyen à cet endroit",
+   "rationale": "« un sanctuaire intérieur auquel seuls les prêtres pouvaient accéder » : un citoyen moyen ne peut pas y être (3 vraie). Les gens apportaient des sacrifices et la cour était ouverte, et rien n'exclut les citoyens des cérémonies et festivités : les options 0, 1 et 2 ne sont pas des lieux impossibles.",
+   "answer": 3
+  },
+  "da478939-q1-en": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "option 0 : vivre plus écologiquement est symptomatique, mais s'attaquer à une cause serait la solution de fond",
+   "rationale": "« if we do not only want a temporary solution, then we should find the root of the problems » : 2 vraie. Militantisme et adhésion au mouvement sont du « symptomatic treatment » (1, 3 fausses). Le mode de vie extravagant est cité comme cause, mais boycotter n'est ni présenté comme solution de fond ni exclu.",
+   "answer": 2
+  },
+  "da478939-q1-fr": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Pour une solution non temporaire, « nous devons trouver la racine des problèmes et les désactiver » : option 2 vraie. Militer et rejoindre le mouvement environnemental relèvent du « traitement symptomatique » (1 et 3 fausses). Le boycott du mode de vie extravagant n'est pas proposé, même si ce mode de vie aggrave les problèmes.",
+   "answer": 2
+  },
+  "de137320-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« as a result of the crusades people began to use buttons » : 2 vraie. La période gothique et le Moyen Âge sont le cadre temporel, pas la cause ; Byzance influence le vêtement au début.",
+   "answer": 2
+  },
+  "de137320-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Un des plus grands progrès de l'époque, suite aux croisades, fut l'utilisation de boutons » : option 2 vraie. La période gothique et le Moyen Âge sont le cadre temporel, l'influence byzantine porte sur la robe ; ils ne sont pas la cause.",
+   "answer": 2
+  },
+  "de412bd4-q1-en": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "négation",
+   "rationale": "« extreme weather conditions have been hampering rescue efforts » et « the amount and thickness of the pack ice ... is the worst » : 0, 1, 2 vraies. La glace qui fond n'est pas évoquée, la glace est au contraire épaisse et écrasante.",
+   "answer": 3
+  },
+  "de412bd4-q1-fr": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "négation",
+   "rationale": "Les conditions météorologiques extrêmes entravent les secours (0), la quantité et l'épaisseur de la banquise sont « les pires » depuis 15 ans (1, 2) : ce sont des problèmes. La fonte de la glace n'en est pas un : la glace est au contraire abondante et épaisse.",
+   "answer": 3
+  },
+  "df129b3d-q2-en": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "« Though smaller » (0), « an archipelago with 15 islands » (1) et « the same time zone as Hawaii » (3) sont vraies. « The Cook Islands do not have any cities » : Rarotonga et Aitutaki sont les îles principales, pas des villes.",
+   "answer": 2
+  },
+  "df129b3d-q2-fr": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "« Bien que plus petite » (0 vraie), « archipel de 15 îles » (1 vraie), « même fuseau horaire qu'Hawaï » (3 vraie). « Aucune ville sur les îles Cook » : Rarotonga et Aitutaki sont les principales îles, pas des villes (2 fausse).",
+   "answer": 2
+  },
+  "e31d2597-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« After you become comfortable with formatting and editing ... then later, you might create your own website » : construire son site est la dernière étape (2). S'exercer à la mise en forme, à l'édition et écrire pour un blog établi viennent avant.",
+   "answer": 2
+  },
+  "e31d2597-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Après, et seulement après avoir maîtrisé le formatage et la révision en ligne, vous pourrez créer votre propre site internet » : la création du site est la dernière étape (2). Le formatage, la révision et l'écriture pour un blogue établi viennent avant.",
+   "answer": 2
+  },
+  "e58215e8-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le noyau est « orbited by electrons » et « The electrons have a negative electric charge » : 2 vraie. Positif = protons, sans charge = neutrons, tous deux dans le noyau.",
+   "answer": 2
+  },
+  "e58215e8-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le noyau est « orbité par des électrons », et « les électrons ont une charge électrique négative » : option 2 vraie. La charge positive est celle des protons, l'absence de charge celle des neutrons, tous deux dans le noyau.",
+   "answer": 2
+  },
+  "e8d9bf70-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Protesters hope to collect a petition of 1.2 million signatures » : 0 vraie. Roberto Jefferson a le projet en main, l'Église s'oppose, Marta Suplicy a rédigé le projet initial.",
+   "answer": 0
+  },
+  "e8d9bf70-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Les manifestants espèrent recueillir 1,2 million de signatures pour leur pétition » : option 0 vraie. Roberto Jefferson détient le projet de loi, Marta Suplicy l'a rédigé, l'Église s'oppose à la légalisation.",
+   "answer": 0
+  },
+  "e96771e5-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« you must first survey the scene to ensure your safety » : 0 vraie. S'approcher et noter la position viennent ensuite ; attendre de l'aide n'est pas évoqué comme première étape.",
+   "answer": 0
+  },
+  "e96771e5-q1-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Avant d'examiner la victime, assurez votre sécurité en inspectant les lieux » : option 0 vraie. Approcher la victime et noter sa position viennent ensuite ; attendre les secours n'est pas indiqué.",
+   "answer": 0
+  },
+  "e98f1cde-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La fête célébrait le premier anniversaire de mariage, et le couple « came to Buffalo to celebrate » : 0 vraie. L'événement formel est « scheduled for a later date » (1 fausse) ; le Texas est le lieu du mariage (2 fausse) ; le mariage date d'un an (3 fausse).",
+   "answer": 0
+  },
+  "e98f1cde-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "La fête célébrait le premier anniversaire de mariage du couple, venu « à Buffalo pour fêter l'occasion » : option 0 vraie. La cérémonie officielle était prévue « à une date ultérieure » (1 fausse) ; le Texas est le lieu du mariage, il y a un an (2 et 3 fausses).",
+   "answer": 0
+  },
+  "e9edddef-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« July 2020, when the Olympics had been scheduled » : 3 vraie. Août-septembre 2021 sont les dates des Paralympiques ; mars 2020 est la date des politiques d'annulation.",
+   "answer": 3
+  },
+  "e9edddef-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Les politiques d'annulation ne s'étendent pas « jusqu'en juillet 2020, date à laquelle les Jeux olympiques avaient été prévus » : option 3 vraie. Août et septembre 2021 sont les dates des paralympiques reportés ; mars 2020 est la date des politiques d'annulation.",
+   "answer": 3
+  },
+  "ed37f8c9-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Le document traite des frontières (3), de l'avenir de Jérusalem (0) et de la présence militaire dans la vallée du Jourdain (2). La guerre de 1967 ne sert qu'à dater les frontières ; sa cause n'est pas un sujet du document.",
+   "answer": 1
+  },
+  "ed37f8c9-q1-fr": {
+   "options": [
+    "true",
+    "undetermined",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Le document traite du différend frontalier (3), du « futur État de Jérusalem » (0) et de la présence militaire dans la vallée du Jourdain (2). La guerre de 1967 n'est citée que comme repère pour les frontières ; sa cause n'est pas mentionnée, sans que la liste « parmi les autres sujets » soit dite exhaustive.",
+   "answer": 1
+  },
+  "f27109a6-q1-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Le fonds aide les pays touchés « to cope with the impacts » (3) et l'argent pourrait financer « flood-proof houses ... crop diversification » (0, 2). Le partage de technologies avec les pays en développement est un autre sujet à l'ordre du jour, pas un usage du fonds.",
+   "answer": 1
+  },
+  "f27109a6-q1-fr": {
+   "options": [
+    "true",
+    "undetermined",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Le fonds aiderait les pays touchés « à faire face aux impacts » (3 vraie) : maisons résistantes aux inondations (2) et diversification des cultures (0). Le partage des technologies est un autre sujet de l'ordre du jour, pas un usage cité du fonds ; la liste (« pourrait être reversé ») n'est pas dite exhaustive.",
+   "answer": 1
+  },
+  "f34eeb25-q2-en": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« funerals for Jeff Weise and three of the nine victims » : trois victimes (1 vraie). Quatre compte Jeff Weise, le tireur, qui n'est pas une victime ; neuf est le total des victimes ; un ne correspond à rien.",
+   "answer": 1
+  },
+  "f34eeb25-q2-fr": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« les funérailles de Jeff Weise et de trois des neuf victimes ont eu lieu » : trois victimes (1 vraie). Neuf est le total des victimes ; quatre compte Jeff Weise, qui n'est pas une victime ; une ne correspond à rien.",
+   "answer": 1
+  },
+  "f3a2e5b2-q2-en": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Les plateaux sont « treeless » : des plateaux boisés ne sont pas typiques (1 fausse). « Steep fjords » (2), « wide, open treeless space » (0) et « treeless moorland » (3, nom régional « hei ») sont décrits comme typiques.",
+   "answer": 1
+  },
+  "f3a2e5b2-q2-fr": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "négation",
+   "rationale": "Les plateaux sont « un vaste espace sans arbre » : des plateaux boisés ne sont pas typiques (1 fausse). Les grandes étendues (« étendue sans limites »), les fjords et vallées escarpées, et les landes (« hei ») sont typiques.",
+   "answer": 1
+  },
+  "f4358739-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the discovery of his tomb in 1922 made him a celebrity » : 2 vraie. La tombe n'a pas été pillée (0) ; il n'était pas important de son temps (1) ; il n'était pas sur la plupart des listes royales (3).",
+   "answer": 2
+  },
+  "f4358739-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« la découverte de sa tombe en 1922 a fait de lui une célébrité » : option 2 vraie. La tombe est restée « pratiquement intacte » (0 fausse) ; il n'était pas important dans l'Antiquité (1 fausse) ni inscrit sur la plupart des listes (3 fausse).",
+   "answer": 2
+  },
+  "f681f61e-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« unable to take the drugs ... as they are banned from the Games » : 3 vraie. Il souffre bien (0 fausse) ; le passage donne l'interdiction comme raison, pas un malaise (1) ni un souci de forme (2).",
+   "answer": 3
+  },
+  "f681f61e-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Il n'a pas pu prendre les médicaments, « ceux-ci étant interdits au sein des Jeux » : option 3 vraie. Il avait des plaintes et de la douleur (0 fausse) ; le texte donne l'interdiction comme raison, pas des effets indésirables (1 et 2 fausses).",
+   "answer": 3
+  },
+  "f8a56859-q1-en": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« 23,764 square kilometres (9,174 sq mi) in Europe » : 3 vraie. 9174 est en miles carrés, 755688 est la partie asiatique, 1600 la longueur en km.",
+   "answer": 3
+  },
+  "f8a56859-q1-fr": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« 23 764 kilomètres carrés en Europe » : option 3 vraie. 755 688 km² sont en Asie, 1 600 km est la longueur ; 9 174 ne figure pas dans le texte.",
+   "answer": 3
+  },
+  "f8aa1709-q2-en": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "question mal formée : énoncé « does not » mais trois options inexactes et une seule exacte ; réponse choisie selon la construction des options (sinon 0, 1 ou 3)",
+   "rationale": "Les langues auxiliaires sont « artificial or constructed ... with the intent of facilitating communication » : 2 vraie. « Organic » (0) et « natural » (1) décrivent les lingua francas, dont elles sont distinctes ; « dominant » (3) est aussi un trait des lingua francas.",
+   "answer": 2
+  },
+  "f8aa1709-q2-fr": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "négation ; trois options fausses, 0 choisie car elle reprend la définition en changeant seulement « organiques »",
+   "rationale": "Les langues auxiliaires sont « artificielles ou construites, créées dans le but de faciliter la communication » (2 vraie). Les langues « naturelles ou organiques » qui « deviennent dominantes » sont les langues véhiculaires : l'option 0 (organiques), l'option 1 (naturelles et construites) et l'option 3 (dominantes) sont toutes contredites.",
+   "answer": 0
+  },
+  "ff74aa9f-q2-en": {
+   "options": [
+    "false",
+    "undetermined",
+    "true",
+    "undetermined"
+   ],
+   "comment": "",
+   "rationale": "« Kerala's temple festivals ... with regular procession of decorated elephants » : 2 vraie. « Everywhere » de novembre à mai généralise à tort (0 fausse). « In temples » et « on the streets of Kerala » ne sont pas précisés par le passage, les processions pouvant avoir lieu dans l'un ou l'autre.",
+   "answer": 2
+  },
+  "ff74aa9f-q2-fr": {
+   "options": [
+    "false",
+    "undetermined",
+    "true",
+    "undetermined"
+   ],
+   "comment": "",
+   "rationale": "Les festivals des temples du Kerala ont « de fréquentes processions d'éléphants décorés » : option 2 vraie. Le texte ne dit pas qu'on en voit partout de novembre à mai (0 fausse) ; « dans les temples » en général et « dans les rues de Kerala » ne sont ni établis ni exclus.",
+   "answer": 2
+  }
+ }
+}

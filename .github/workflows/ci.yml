@@ -1,0 +1,79 @@
+name: CI
+
+# Pull requests, plus the branches they merge into: feat/mvp (integration branch, where PRs
+# land) and main. Pushes to feature branches are covered by their pull request.
+on:
+  push:
+    branches: [feat/mvp, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Actions are pinned by commit SHA (a tag can be moved to other code); the comment gives the
+# version, and Dependabot (.github/dependabot.yml) updates both.
+
+# A new push to the same branch or pull request cancels the run it makes obsolete.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          # Same uv as the Dockerfile (uv:0.11) and the build backend (uv_build<0.12).
+          version: ">=0.11.3,<0.12"
+      - run: uv sync --locked
+      # The Makefile targets developers run before pushing, so CI and local checks match.
+      - run: make lint
+      - run: make typecheck
+      - run: make test
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks lists the commits of a pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Same gitleaks as the pre-commit hook (.pre-commit-config.yaml): change both together.
+          GITLEAKS_VERSION: 8.30.0
+          # Comments need write access; a leak already fails the job.
+          GITLEAKS_ENABLE_COMMENTS: false
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t quiztonic:ci .
+      # The image must also start and answer its healthcheck (prompts packaged, imports
+      # resolved). Fake keys: the startup catalog check may fail, the API still starts.
+      - name: Start the image and wait for /v1/health
+        run: |
+          docker run -d --name api -p 127.0.0.1:8000:8000 \
+            -e OPENROUTER_API_KEY=sk-or-ci-placeholder \
+            -e QUIZTONIC_API_KEY_HASHES=0000000000000000000000000000000000000000000000000000000000000000 \
+            quiztonic:ci
+          for _ in $(seq 30); do
+            curl -fsS http://127.0.0.1:8000/v1/health && exit 0
+            sleep 2
+          done
+          docker logs api
+          exit 1

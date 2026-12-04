@@ -1,0 +1,82 @@
+# État du projet
+
+> Page tenue à jour par chaque pull request qui change une version, un réglage par défaut, une mesure de référence ou une décision en attente. Dernière mise à jour : 2026-12-04.
+
+## En bref
+
+- **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
+- **Documents de référence** : [PRD](../PRD.md) 0.23 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.31 (comment).
+- **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
+- **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
+- **Le travail en cours n'est pas écrit ici**, il serait périmé en une heure. Il est dans les pull requests ouvertes (`gh pr list`), les branches `claude/*` et le tableau de suivi de la session de coordination.
+
+## Versions
+
+| Document | Version | Dernier changement |
+|---|---|---|
+| [PRD.md](../PRD.md) | 0.23 | Fichiers Markdown et texte en upload (F-40) |
+| [DESIGN.md](../DESIGN.md) | 0.31 | Fichiers Markdown et texte en upload, format lu dans le contenu (0.31) |
+| Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.0.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` |
+
+L'historique détaillé est en fin de chaque document.
+
+## Ce qui est livré
+
+- **Le cœur du MVP** (exigences P0) : quiz vérifiés depuis un texte, un Markdown ou un PDF. Chaque question cite son passage, un second modèle d'une autre famille vérifie, et un rapport donne le coût, la couverture et les avertissements. Le tout passe par une API REST avec clés client et erreurs normalisées, dans une image Docker. Bilan dans [MVP.md](MVP.md).
+- **Depuis le MVP** :
+  - contrôle à l'aveugle des options que le vérifieur ne sait pas trancher (DESIGN 0.18) ;
+  - page de test `/demo` ;
+  - OCR des pages PDF sans texte exploitable (F-35, DESIGN 0.27) ;
+  - banc qualité figé et banc lecture (F-38, DESIGN 0.28) ;
+  - rapport de coût qui signale un coût incomplet ou estimé (F-26, revue du 2026-12-04) ;
+  - cache des consignes de génération, actif par défaut, et génération groupée des premières questions en option (DESIGN 0.29, C-38) ;
+  - fichiers Markdown et texte envoyés en upload, format reconnu à son contenu ; un format reconnu mais pas lu reçoit un refus qui le nomme et liste les formats acceptés (F-40, DESIGN 0.31).
+- **Pas encore** :
+  - images de texte (F-36), Word et PowerPoint (F-39) ;
+  - flashcards (F-29) ;
+  - instance publique (question Q-1, itération 3) ;
+  - traitements asynchrones (Q-14, après la v1).
+
+## Configuration par défaut
+
+| Tâche | Modèle | Rôle |
+|---|---|---|
+| Génération | `anthropic/claude-haiku-5.5` | Écrit les questions |
+| Vérification | `openai/gpt-oss-120b` | Revérifie chaque question (autre famille que la génération) |
+| Contrôle à l'aveugle | `deepseek/deepseek-v4-flash-0731` (raisonnement `low`) | Cherche une autre option défendable sans connaître la réponse |
+| OCR | `google/gemini-3.1-flash-lite` | Lit les pages PDF sans texte exploitable |
+| Embeddings | `openai/text-embedding-3-small` | Recherche de passages et détection des doublons |
+| Juge | `google/gemini-4-hydrogen` | Mesures seulement, jamais l'API |
+
+Réglages de coût (DESIGN §8.1, C-38) :
+
+- **cache des consignes** actif (`QUIZTONIC_GENERATION__PROMPT_CACHE=true`) : les longues consignes de rédaction, identiques pour toutes les questions d'un document, sont facturées dix fois moins cher par Anthropic à partir de la deuxième question ;
+- **génération groupée** en option, désactivée (`QUIZTONIC_GENERATION__BATCH_SIZE=1`, une question par appel). À 2, environ 6 % de moins encore, un gain qui reste dans le bruit des mesures ; à 4, trop lent.
+
+Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages).
+
+## Mesures de référence
+
+| Niveau du banc | Run de référence | Valide pour le code actuel ? |
+|---|---|---|
+| `smoke` | aucun | — |
+| `dev` | `2026-12-04_dev_f6d0da0a_nojudge-3` | **Oui** : configuration actuelle (`f6d0da0a`), texte lu avec l'OCR |
+| `test` | `2026-12-03_full_4627ea8a_nojudge` (run `full`, qui couvre `dev` et `test`) | **Non** : antérieur à l'OCR, qui a changé le texte lu de `hal-fr-graphes-connaissances` et `zenodo-en-model-cards` |
+
+La référence `dev` livre 178 questions sur 182 (98 %), refait 23,5 % des questions après un premier refus, couvre 92,5 % du document et coûte 0,0021 $ par question livrée ; son pire temps courant touche le délai de 2 minutes ce jour-là (résumé en tête du [rapport](../evals/results/bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md)). C'est le premier run du code actuel qui garde sa lecture de chaque document, OCR compris : les rejeux (vérifieur, contrôle à l'aveugle, test de réponse) peuvent s'en servir, alors qu'ils refusent `2026-12-04_dev_f6d0da0a_nojudge-2`. Ce dernier reste un second échantillon de la même configuration sur le même texte : `quality compare` accepte les deux ensemble comme base, ce qui réduit le bruit.
+Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-v1/HISTORY.md) ; la procédure est dans le skill `.claude/skills/benchmark`.
+
+## Décisions en attente
+
+- **Ce qu'est une question « difficile »** : près de la moitié des questions refusées sont des questions difficiles jugées trop simples, soit 11 à 13 % du coût. Rien n'est réglé avant de l'avoir défini ([COST_LEVERS.md](research/COST_LEVERS.md), point 2).
+- **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
+- **Plus tard, décidé le 2026-12-04** :
+  - sortir les commandes de mesure du paquet vers `evals/` (point 2, deuxième temps) ;
+  - mesurer la couverture des tests (point 8).
+- **Questions produit ouvertes** : tableau de [PRD §12](../PRD.md), par exemple l'hébergement (Q-1) ou les valeurs par défaut des limites (Q-7).
+
+## Où trouver le reste
+
+- Toute la documentation, classée : [docs/README.md](README.md).
+- La revue du projet du 2026-12-04 et ses décisions : [docs/review/2026-12-REVIEW.md](review/2026-12-REVIEW.md).
+- Les mesures et leurs conclusions : [`evals/results/README.md`](../evals/results/README.md).

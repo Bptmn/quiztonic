@@ -1,0 +1,26 @@
+# Gitleaks configuration: the default rules plus one narrow exception.
+#
+# CI (GITLEAKS_VERSION) and the pre-commit hook both run gitleaks 8.30.0.
+# Exceptions stay narrow: one rule allowlist ([[rules.allowlists]]) per false
+# positive, never a global [[allowlists]] table.
+
+[extend]
+useDefault = true
+
+# A rule extended by its id keeps the default regex, entropy and allowlists.
+[[rules]]
+id = "generic-api-key"
+
+    # Eval reports store each candidate's fingerprint under "key": the first
+    # 16 hex digits of a SHA-256 (evals.key_rules.candidate_key), not a
+    # credential. Only that exact line in an eval benchmark report, or in a
+    # component report of a frozen benchmark, is allowed.
+    [[rules.allowlists]]
+    description = "Candidate fingerprints in eval benchmark reports"
+    condition = "AND"
+    paths = [
+        '''^evals/benchmark/[^/]+\.json$''',
+        '''^evals/results/bench-v[0-9]+/components/[^/]+\.json$''',
+    ]
+    regexTarget = "line"
+    regexes = ['''^\s*"key": "[0-9a-f]{16}",?\s*$''']

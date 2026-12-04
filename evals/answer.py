@@ -1,0 +1,432 @@
+"""Answer check: can a cheap model answer delivered questions without understanding the document?
+
+Two conditions, both with the options shuffled per item (``random.Random(f"{seed}:{index}")``) so
+the position of the key carries no signal: ``options_only`` (stem and options) and
+``single_passage`` (one cited passage at a time, for hard questions citing at least two).
+"""
+
+import hashlib
+import json
+import random
+from collections import defaultdict
+from collections.abc import Sequence
+from datetime import date
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel
+
+from evals.replay import _usd, read_reports, recorded_documents, run_budgeted
+from evals.report import SuiteReport, _pct, _table
+from evals.runner import DATASETS_DIR, tracked
+from quiztonic.config import Settings
+from quiztonic.domain.document import Document
+from quiztonic.domain.errors import QuizTonicError
+from quiztonic.domain.options import Difficulty, QuestionType
+from quiztonic.generation.generator import format_passage
+from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.port import ModelOutputError, StructuredModel
+from quiztonic.llm.prompts import render
+
+Condition = Literal["options_only", "single_passage"]
+CHANCE_SINGLE = 0.25
+
+
+class Answer(BaseModel):
+    """The model's answer: the 0-based indices of the options it chooses."""
+
+    chosen_indices: list[int]
+
+
+class AnswerItem(BaseModel):
+    """A delivered question; the key and the citations are kept for scoring, never prompted."""
+
+    source: str
+    document_id: str
+    difficulty: Difficulty
+    type: QuestionType
+    stem: str
+    options: list[str]
+    correct_indices: list[int]
+    cited_passage_ids: list[str]  # distinct, in citation order
+
+
+class AnswerOutcome(BaseModel):
+    item_index: int
+    condition: Condition
+    passage_id: str | None
+    chosen: list[int] | None
+    correct: bool | None  # None: the call failed
+    error: str | None
+
+
+class Tally(BaseModel):
+    total: int = 0
+    correct: int = 0
+    accuracy: float | None = None
+
+
+class AnswerMetrics(BaseModel):
+    """``errors`` are failed calls; they are in no tally."""
+
+    errors: int
+    options_only: Tally
+    by_type: dict[str, Tally]
+    by_difficulty: dict[str, Tally]
+    single_longest: dict[str, Tally]  # single questions: key is the longest option (ties) or not
+    single_passage_questions: int  # hard questions citing at least two passages, asked
+    single_passage_solved: int  # of those, answered correctly with at least one passage
+    single_passage_fully_judged: int = 0  # of those, every cited passage's call was judged
+    single_passage_calls: Tally
+
+
+class AnswerReport(BaseModel):
+    date: str
+    suite: str
+    model: str
+    reasoning: str | None
+    sources: list[str]
+    seed: int
+    budget_usd: float
+    spent_usd: float
+    stopped_by_budget: bool
+    calls: int
+    cost_per_call_usd: float | None
+    metrics: AnswerMetrics
+    outcomes: list[AnswerOutcome]
+
+
+def extract_answer_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[AnswerItem]:
+    """The delivered questions of recorded runs."""
+    return [
+        AnswerItem(
+            source=source,
+            document_id=document.id,
+            difficulty=question["difficulty"],
+            type=question["type"],
+            stem=question["stem"],
+            options=list(question["options"]),
+            correct_indices=list(question["correct_indices"]),
+            cited_passage_ids=list(dict.fromkeys(c["passage_id"] for c in question["citations"])),
+        )
+        for source, report in reports
+        for document in report.documents
+        for question in document.questions
+    ]
+
+
+def shuffle_item(item: AnswerItem, item_index: int, *, seed: int) -> tuple[list[str], list[int]]:
+    """Shuffle the options with ``random.Random(f"{seed}:{item_index}")`` and renumber the key."""
+    order = list(range(len(item.options)))
+    random.Random(f"{seed}:{item_index}").shuffle(order)  # noqa: S311 - not crypto
+    key = {old for old in item.correct_indices}
+    return [item.options[old] for old in order], [
+        new for new, old in enumerate(order) if old in key
+    ]
+
+
+def is_correct(chosen: Sequence[int], key: Sequence[int], option_count: int) -> bool:
+    """The chosen set equals the key; out-of-range or duplicate indices are wrong."""
+    if len(set(chosen)) != len(chosen) or any(not 0 <= i < option_count for i in chosen):
+        return False
+    return set(chosen) == set(key)
+
+
+def _format_question(item: AnswerItem, options: Sequence[str]) -> str:
+    """Stem and indexed options only: no key, explanation or quotes."""
+    lines = [f"Stem: {item.stem}", "Options:"]
+    lines.extend(f"{index}) {option}" for index, option in enumerate(options))
+    return "\n".join(lines)
+
+
+def _is_multi_passage_hard(item: AnswerItem) -> bool:
+    return item.difficulty == "hard" and len(item.cited_passage_ids) >= 2
+
+
+def _tally(correct: Sequence[bool]) -> Tally:
+    total = len(correct)
+    right = sum(correct)
+    return Tally(total=total, correct=right, accuracy=right / total if total else None)
+
+
+def _group(pairs: Sequence[tuple[str, bool]]) -> dict[str, Tally]:
+    groups: dict[str, list[bool]] = defaultdict(list)
+    for key, correct in pairs:
+        groups[key].append(correct)
+    return {key: _tally(values) for key, values in sorted(groups.items())}
+
+
+def _key_is_longest(item: AnswerItem) -> bool:
+    lengths = [len(option) for option in item.options]
+    return len(item.correct_indices) == 1 and lengths[item.correct_indices[0]] == max(lengths)
+
+
+def answer_metrics(items: Sequence[AnswerItem], outcomes: Sequence[AnswerOutcome]) -> AnswerMetrics:
+    errors = sum(outcome.correct is None for outcome in outcomes)
+    judged = [o for o in outcomes if o.correct is not None]
+    options_only = [o for o in judged if o.condition == "options_only"]
+    passage_calls = [o for o in judged if o.condition == "single_passage"]
+    by_question: dict[int, list[bool]] = defaultdict(list)
+    for outcome in passage_calls:
+        by_question[outcome.item_index].append(bool(outcome.correct))
+    singles = [o for o in options_only if items[o.item_index].type == "single"]
+    return AnswerMetrics(
+        errors=errors,
+        options_only=_tally([bool(o.correct) for o in options_only]),
+        by_type=_group([(items[o.item_index].type, bool(o.correct)) for o in options_only]),
+        by_difficulty=_group(
+            [(items[o.item_index].difficulty, bool(o.correct)) for o in options_only]
+        ),
+        single_longest=_group(
+            [
+                (
+                    "longest" if _key_is_longest(items[o.item_index]) else "not_longest",
+                    bool(o.correct),
+                )
+                for o in singles
+            ]
+        ),
+        single_passage_questions=len(by_question),
+        single_passage_solved=sum(any(values) for values in by_question.values()),
+        single_passage_fully_judged=sum(
+            len(values) == len(items[index].cited_passage_ids)
+            for index, values in by_question.items()
+        ),
+        single_passage_calls=_tally([bool(o.correct) for o in passage_calls]),
+    )
+
+
+async def answer_call(
+    model: StructuredModel,
+    item: AnswerItem,
+    item_index: int,
+    condition: Condition,
+    passage_id: str | None,
+    *,
+    options: Sequence[str],
+    key: Sequence[int],
+    document: Document | None,
+    timeout_s: float,
+) -> AnswerOutcome:
+    """One answering call; a failed call is a non-verdict (``correct=None``)."""
+    identity = {"item_index": item_index, "condition": condition, "passage_id": passage_id}
+    passages = (
+        format_passage(document, passage_id) if document and passage_id is not None else "(none)"
+    )
+    messages = render(
+        "answer",
+        question_type=item.type,
+        question=_format_question(item, options),
+        passages=passages,
+    )
+    try:
+        answer = await model.ainvoke(
+            messages, Answer, timeout_s=timeout_s, tags=["task:answer", condition]
+        )
+    except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
+        return AnswerOutcome(**identity, chosen=None, correct=None, error=type(exc).__name__)
+    chosen = list(answer.chosen_indices)
+    return AnswerOutcome(
+        **identity,
+        chosen=chosen,
+        correct=is_correct(chosen, key, len(options)),
+        error=None,
+    )
+
+
+def _interleave(
+    jobs: list[tuple[int, Condition, str | None]],
+) -> list[tuple[int, Condition, str | None]]:
+    """Spread the ``single_passage`` jobs evenly among the ``options_only`` ones (stable sort)."""
+    groups = {c: [j for j in jobs if j[1] == c] for c in ("options_only", "single_passage")}
+    keyed = [
+        ((n + 0.5) / len(group), c != "options_only", job)
+        for c, group in groups.items()
+        for n, job in enumerate(group)
+    ]
+    return [job for _, _, job in sorted(keyed, key=lambda k: (k[0], k[1]))]
+
+
+def answer_stem(day: date, model: str, reasoning: str | None, source_stems: Sequence[str]) -> str:
+    slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
+    digest = hashlib.sha256("\n".join(sorted(source_stems)).encode()).hexdigest()[:8]
+    return f"{day.isoformat()}_answer_{slug}_{digest}"
+
+
+async def run_answer_check(
+    *,
+    sources: Sequence[Path],
+    suite: str,
+    settings: Settings,
+    model: StructuredModel,
+    budget_usd: float,
+    concurrency: int,
+    timeout_s: float,
+    out_dir: Path,
+    seed: int = 0,
+    today: date | None = None,
+    datasets_dir: Path = DATASETS_DIR,
+) -> AnswerReport:
+    """Ask ``model`` to answer the delivered questions of ``sources`` under a spend cap.
+
+    Every ``options_only`` call comes first, then one ``single_passage`` call per cited passage
+    of each hard question citing at least two. Documents are re-ingested only for the latter; a
+    cited passage they lack raises ``ValueError`` before any call. The spend cap works as in
+    ``run_replay``. The Markdown and JSON reports are written to ``out_dir``.
+    """
+    stems, reports = read_reports(sources)
+    items = extract_answer_items(reports)
+    multi = [i for i, item in enumerate(items) if _is_multi_passage_hard(item)]
+    documents = recorded_documents(
+        [report for _, report in reports],
+        [items[i].document_id for i in multi],
+        suite,
+        settings,
+        datasets_dir,
+    )
+    missing = sorted(
+        {
+            f"{items[i].document_id}:{pid}"
+            for i in multi
+            for pid in items[i].cited_passage_ids
+            if pid not in {p.id for p in documents[items[i].document_id].passages}
+        }
+    )
+    if missing:
+        raise ValueError(
+            f"cited passages absent from the re-ingested documents: {', '.join(missing)}"
+        )
+
+    jobs: list[tuple[int, Condition, str | None]] = [
+        (i, "options_only", None) for i in range(len(items))
+    ]
+    jobs += [(i, "single_passage", pid) for i in multi for pid in items[i].cited_passage_ids]
+    jobs = _interleave(jobs)
+    shuffled = {i: shuffle_item(item, i, seed=seed) for i, item in enumerate(items)}
+
+    tracker = CostTracker()
+    outcomes: dict[int, AnswerOutcome] = {}
+
+    async def run_one(job_index: int) -> None:
+        item_index, condition, passage_id = jobs[job_index]
+        item = items[item_index]
+        options, key = shuffled[item_index]
+        outcomes[job_index] = await answer_call(
+            model,
+            item,
+            item_index,
+            condition,
+            passage_id,
+            options=options,
+            key=key,
+            document=documents.get(item.document_id),
+            timeout_s=timeout_s,
+        )
+
+    with tracked(tracker):
+        stopped = await run_budgeted(
+            len(jobs), run_one, tracker=tracker, budget_usd=budget_usd, concurrency=concurrency
+        )
+
+    ordered = [outcomes[j] for j in sorted(outcomes)]
+    breakdown = tracker.breakdown()
+    usage = breakdown.by_task.get("answer")
+    report = AnswerReport(
+        date=(today or date.today()).isoformat(),
+        suite=suite,
+        model=model.model_id,
+        reasoning=settings.reasoning.verification,
+        sources=stems,
+        seed=seed,
+        budget_usd=budget_usd,
+        spent_usd=breakdown.total_usd,
+        stopped_by_budget=stopped,
+        calls=len(ordered),
+        cost_per_call_usd=usage.cost_usd / usage.calls if usage and usage.calls else None,
+        metrics=answer_metrics(items, ordered),
+        outcomes=ordered,
+    )
+    write_answer_reports(report, out_dir)
+    return report
+
+
+def report_stem(report: AnswerReport) -> str:
+    return answer_stem(
+        date.fromisoformat(report.date), report.model, report.reasoning, report.sources
+    )
+
+
+def write_answer_reports(report: AnswerReport, out_dir: Path) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stem = report_stem(report)
+    (out_dir / f"{stem}.json").write_text(answer_to_json(report), encoding="utf-8")
+    (out_dir / f"{stem}.md").write_text(answer_to_markdown(report), encoding="utf-8")
+
+
+def answer_to_json(report: AnswerReport) -> str:
+    return (
+        json.dumps(report.model_dump(mode="json"), sort_keys=True, indent=2, ensure_ascii=False)
+        + "\n"
+    )
+
+
+def _acc(tally: Tally) -> str:
+    return "n/d" if tally.accuracy is None else _pct(tally.accuracy)
+
+
+def _rows(groups: dict[str, Tally]) -> list[list[str]]:
+    return [[f"`{key}`", str(t.total), str(t.correct), _acc(t)] for key, t in groups.items()]
+
+
+def answer_to_markdown(report: AnswerReport) -> str:
+    m = report.metrics
+    header = ["Groupe", "Appels", "Justes", "Exactitude"]
+    cost = report.cost_per_call_usd
+    longest = m.single_longest
+    return "\n".join(
+        [
+            f"# Test de réponse, suite `{report.suite}`",
+            "",
+            f"- Date : {report.date}",
+            f"- Modèle : `{report.model}`",
+            f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
+            "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
+            f"- Graine du mélange : {report.seed}",
+            f"- Appels : {report.calls}",
+            f"- Erreurs : {m.errors}",
+            f"- Coût total : {_usd(report.spent_usd)}",
+            f"- Coût par appel : {_usd(cost)}",
+            f"- Plafond : {report.budget_usd:.4f} $ ("
+            + ("atteint, test interrompu" if report.stopped_by_budget else "non atteint")
+            + ")",
+            "",
+            "## Options seules",
+            "",
+            "Attention : un score au-dessus du hasard mêle la devinabilité des questions et la "
+            "culture générale du modèle.",
+            "",
+            f"Exactitude globale : {_acc(m.options_only)} sur {m.options_only.total} appels. "
+            f"Le hasard donne {_pct(CHANCE_SINGLE)} pour une question à réponse unique "
+            "à quatre options.",
+            "",
+            "### Par type",
+            "",
+            *_table(header, _rows(m.by_type)),
+            "### Par difficulté",
+            "",
+            *_table(header, _rows(m.by_difficulty)),
+            "### Réponse unique : la bonne réponse est-elle l'option la plus longue ?",
+            "",
+            "Égalités comprises dans « longest ».",
+            "",
+            *_table(header, _rows(longest)),
+            "## Un seul passage",
+            "",
+            f"- Questions difficiles citant au moins deux passages : {m.single_passage_questions}",
+            f"- Dont tous les appels ont été jugés : {m.single_passage_fully_judged}",
+            f"- Résolues avec au moins un passage seul : {m.single_passage_solved}",
+            f"- Exactitude par appel : {_acc(m.single_passage_calls)} "
+            f"({m.single_passage_calls.correct} / {m.single_passage_calls.total})",
+            "",
+        ]
+    )

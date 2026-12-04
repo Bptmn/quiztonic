@@ -1,0 +1,7 @@
+# Stage 5 of the 2026-12-02 model benchmark: the cheapest verifier that is not a rubber stamp in
+# the replay (gpt-oss-120b), measured end to end with the reference generator
+# (anthropic/claude-haiku-5.5). deepseek-v4-flash@low is left out: smaller saving per call
+# (-19 %) and more critical misses than gpt-oss-120b in the replay.
+
+[[verification]]
+model = "openai/gpt-oss-120b"

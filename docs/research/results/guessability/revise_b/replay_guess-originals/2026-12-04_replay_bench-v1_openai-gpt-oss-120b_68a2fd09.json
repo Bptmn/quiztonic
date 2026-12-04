@@ -1,0 +1,5780 @@
+{
+  "budget_usd": 0.15,
+  "cost_per_verification_usd": 0.00044064444444444454,
+  "date": "2026-12-04",
+  "defect_detection": {},
+  "evidence": "top3",
+  "input_tokens_per_call": 2428.735042735043,
+  "latency_p50_s": 4.054792707902379,
+  "latency_p95_s": 11.169579999987036,
+  "metrics": {
+    "agreement": 0.8717948717948718,
+    "caught_by_code": {},
+    "errors": 4,
+    "extra_by_code": {
+      "difficulty_matches": 3,
+      "distractors_plausible": 2,
+      "key_exact": 11
+    },
+    "extra_rejections": 15,
+    "invalid_outputs": 0,
+    "items": 121,
+    "missed_critical": 0,
+    "reference_rejected": 0
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0003",
+        "p-0004",
+        "p-0005"
+      ],
+      "item_index": 0,
+      "latency_s": 3.982016708003357,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles affirmations sur la crise de la fin de l'Ancien Régime et ses conséquences sont justifiées par les faits historiques de la France des années 1780 et 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0003",
+        "p-0006"
+      ],
+      "item_index": 1,
+      "latency_s": 3.56433687498793,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi le tiers état réclamait-il un vote par tête lors de l'ouverture des états généraux de 1789 à Versailles ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0004",
+        "p-0005",
+        "p-0007"
+      ],
+      "item_index": 2,
+      "latency_s": 8.528636250062846,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0005",
+        "p-0006"
+      ],
+      "item_index": 3,
+      "latency_s": 4.2996173340361565,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Que décide l'Assemblée constituante dans la nuit du 4 août 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0003",
+        "p-0006",
+        "p-0010",
+        "p-0011"
+      ],
+      "item_index": 4,
+      "latency_s": 4.509278166922741,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle a été la conséquence de la Constitution civile du clergé, votée en juillet 1790, sur le corps des prêtres ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0004",
+        "p-0007"
+      ],
+      "item_index": 5,
+      "latency_s": 4.123932541930117,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel mois et quelle année la France déclare-t-elle la guerre à l'Autriche pendant la Révolution ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0005",
+        "p-0006",
+        "p-0007",
+        "p-0009"
+      ],
+      "item_index": 6,
+      "latency_s": 3.835599249927327,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Après la chute de Robespierre en juillet 1794, quelle est l'attitude de la Convention envers les institutions mises en place pendant la Terreur ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0006",
+        "p-0007",
+        "p-0009",
+        "p-0010"
+      ],
+      "item_index": 7,
+      "latency_s": 6.956389957922511,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles difficultés ont conduit le Directoire à se tourner vers les militaires pour se maintenir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0005",
+        "p-0006",
+        "p-0010",
+        "p-0011"
+      ],
+      "item_index": 8,
+      "latency_s": 3.3318958330200985,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011",
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les effets durables de la Révolution française, quelles réalisations sont correctement attribuées à cette période ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0011"
+      ],
+      "item_index": 9,
+      "latency_s": 16.78902820800431,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0011"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Alfred Wegener proposed continental drift in 1912 using coastline shapes and matching fossils, but geologists largely rejected it. What best contrasts the kind of evidence Wegener relied on with the evidence that later supported the idea that plates move?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0006",
+        "p-0008",
+        "p-0011"
+      ],
+      "item_index": 10,
+      "latency_s": 4.001141541986726,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "If new oceanic crust forms at mid-ocean ridges and then moves away from them on both sides, which of the following must be true of the seafloor?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0008",
+        "p-0011"
+      ],
+      "item_index": 11,
+      "latency_s": 2.565790874999948,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which of the following statements correctly describe the gravity-based forces that move tectonic plates, according to current understanding?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0006",
+        "p-0007",
+        "p-0008",
+        "p-0010"
+      ],
+      "item_index": 12,
+      "latency_s": 5.938720208010636,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007",
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A geologist compares two places: one lies on a mid-ocean ridge where plates separate, and the other lies at a subduction zone where one plate slides under another. Which pairing correctly describes how these settings differ in the kind of crust and hazards they produce?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0006",
+        "p-0007",
+        "p-0008",
+        "p-0010"
+      ],
+      "item_index": 13,
+      "latency_s": 2.4191071250243112,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "When two continental plates meet at a convergent boundary and neither sinks easily, what typically happens to the crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0009",
+        "p-0010"
+      ],
+      "item_index": 14,
+      "latency_s": 3.572453249944374,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which of the seven largest tectonic plates is the largest of all?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "evidence_ids": [
+        "p-0005",
+        "p-0006",
+        "p-0008",
+        "p-0010",
+        "p-0011"
+      ],
+      "item_index": 15,
+      "latency_s": 8.169466624967754,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Why do the islands in the Hawaiian chain become older the farther they are from the currently active hotspot?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0007",
+        "p-0009"
+      ],
+      "item_index": 16,
+      "latency_s": 3.1742835000623018,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles substances une plante verte prélève-t-elle dans son environnement pour fabriquer ses sucres lors de la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0003"
+      ],
+      "item_index": 17,
+      "latency_s": 3.1927167079411447,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel ensemble de vaisseaux de la plante distribue les sucres fabriqués dans les feuilles vers les autres organes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0006",
+        "p-0007",
+        "p-0009"
+      ],
+      "item_index": 18,
+      "latency_s": 3.9385867920937017,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle stratégie permet à une plante grasse du désert, comme le cactus, de limiter ses pertes d'eau tout en continuant à assimiler le carbone ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0005",
+        "p-0006",
+        "p-0009"
+      ],
+      "item_index": 19,
+      "latency_s": 4.054792707902379,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Une plante reste dans l'obscurité complète pendant toute la nuit. Quel processus explique qu'elle rejette alors du dioxyde de carbone ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0009"
+      ],
+      "item_index": 20,
+      "latency_s": 3.081521457992494,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0005"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi une plante ne rejette-t-elle pas de dioxygène pendant la nuit, alors qu'elle en rejette le jour ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-fr-photosynthese",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0005",
+        "p-0009"
+      ],
+      "item_index": 21,
+      "latency_s": 4.726006833021529,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Que se passe-t-il dans les cellules d'une plante pendant la nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-vaccines",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0004",
+        "p-0005"
+      ],
+      "item_index": 22,
+      "latency_s": 2.810086166020483,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which immune cells produce antibodies that bind to a specific part of a pathogen?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-vaccines",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0004",
+        "p-0006",
+        "p-0007"
+      ],
+      "item_index": 23,
+      "latency_s": 2.6005931670079008,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which boy was inoculated with material from a cowpox sore by English physician Edward Jenner, leading to his later finding that the boy did not develop smallpox when exposed to it?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-vaccines",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0006",
+        "p-0008"
+      ],
+      "item_index": 24,
+      "latency_s": 2.52403091697488,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A disease spreads so that each infected person passes it on to an average of 4 others in a population where nobody is immune. Using the standard herd immunity threshold rule, what share of the population must be immune to stop the disease from spreading easily?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mini-en-vaccines",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0006",
+        "p-0008"
+      ],
+      "item_index": 25,
+      "latency_s": 5.514620375004597,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A pathogen has a basic reproduction number of 8 in a fully susceptible population, and its strains change continuously, so its vaccine must be reformulated every year. Which combination correctly describes the share of the population that must be immune to stop its spread and the vaccine's upkeep?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "mini-en-vaccines",
+      "error": "TimeoutError",
+      "evidence_ids": [
+        "p-0002",
+        "p-0005",
+        "p-0006",
+        "p-0007"
+      ],
+      "item_index": 26,
+      "latency_s": 60.003905582940206,
+      "option_verdicts": [],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "In vaccine testing, which phase typically enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0005"
+      ],
+      "item_index": 27,
+      "latency_s": 3.2830798340728506,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle rencontre entre une masse d'air et une masse d'eau provoque le brouillard qui recouvre les îles de Kerstal presque chaque matin en été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0005",
+        "p-0007"
+      ],
+      "item_index": 28,
+      "latency_s": 3.8716893329983577,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles conclusions peut-on tirer en combinant le seuil de salinité nécessaire à la verrine et l'histoire des lagunes de l'archipel de Kerstal ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0007"
+      ],
+      "item_index": 29,
+      "latency_s": 3.8607481659855694,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle était la raison principale de l'adoption de la Charte des marées en 1801 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "fiction-fr-archipel-kerstal",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0007"
+      ],
+      "item_index": 30,
+      "latency_s": 4.8119598750490695,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel effet la digue construite en 1888 pour agrandir le port de Mirande a-t-elle eu ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0004"
+      ],
+      "item_index": 31,
+      "latency_s": 5.354539167019539,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004",
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004",
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "The Callan Ferry harbour clock was built on the same float-and-pipe design as the Brelwick clock. Which of the following conclusions follow from how that design works and from the water conditions at Callan Ferry?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0003",
+        "p-0004"
+      ],
+      "item_index": 32,
+      "latency_s": 4.0737466249847785,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "What did Telloway use in 1776 to replace the copper parts of the float chamber and pipe at Brelwick?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible"
+      ],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0003",
+        "p-0004"
+      ],
+      "item_index": 33,
+      "latency_s": 3.4807196670444682,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Telloway replaced the original copper float chamber with a tin-and-lead alloy. Why did the new float chamber have to be made twice as thick?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0003",
+        "p-0004"
+      ],
+      "item_index": 34,
+      "latency_s": 4.223923583049327,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A tide clock of the Brelwick design was installed at Callan Ferry, a harbour on a lake joined to the sea by a long canal. Its dial performed poorly there. Given how the float and pipe register the water, why did it fail?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0003",
+        "p-0004"
+      ],
+      "item_index": 35,
+      "latency_s": 3.1718214580323547,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which of the following statements about the Guild of Pilots' timekeeping are true?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0003",
+        "p-0007",
+        "p-0011",
+        "p-0019",
+        "p-0061"
+      ],
+      "item_index": 36,
+      "latency_s": 2.722397041041404,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel savant est considéré comme le fondateur de l'égyptologie en France ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": "TimeoutError",
+      "evidence_ids": [
+        "p-0007",
+        "p-0011",
+        "p-0019",
+        "p-0020",
+        "p-0026"
+      ],
+      "item_index": 37,
+      "latency_s": 60.00429183407687,
+      "option_verdicts": [],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel élève de Maspero, auteur de la thèse de l'École des hautes études intitulée Hymne à Ammon Râ des papyrus égyptiens du Musée de Boulaq, fut chargé de suppléer Maspero au Collège de France lorsque celui-ci partit fonder la Mission permanente du Caire en 1880 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0011",
+        "p-0019",
+        "p-0020",
+        "p-0021",
+        "p-0026",
+        "p-0027"
+      ],
+      "item_index": 38,
+      "latency_s": 6.98106554208789,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "En 1873, Maspero proposa au gouvernement français de créer une école au Caire sur le modèle d'une institution déjà existante. Quelle était cette institution ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0018",
+        "p-0020",
+        "p-0021",
+        "p-0022",
+        "p-0032",
+        "p-0041"
+      ],
+      "item_index": 39,
+      "latency_s": 4.4180896249599755,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021",
+            "p-0020"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel était l'objectif principal des fouilles menées par Mariette en Égypte, avant que Maspero ne reprenne la direction du travail sur le terrain ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0020",
+        "p-0024",
+        "p-0032",
+        "p-0041",
+        "p-0050"
+      ],
+      "item_index": 40,
+      "latency_s": 5.0708566249813884,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Au sein de la Mission archéologique du Caire, dirigée par Maspero, comment les travaux étaient-ils répartis entre les arabisants et les égyptologues ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0022",
+        "p-0035",
+        "p-0036",
+        "p-0037"
+      ],
+      "item_index": 41,
+      "latency_s": 3.4714842500397936,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0035",
+            "p-0036"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0036"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0022",
+            "p-0036"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles découvertes M. Amélineau fit-il à Omm-el-Gaab, dans la nécropole d'Abydos, lors de ses fouilles de 1895 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0022",
+        "p-0036",
+        "p-0041"
+      ],
+      "item_index": 42,
+      "latency_s": 2.8392721669515595,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "En quelle année M. Victor Loret a-t-il découvert, à Thèbes, les hypogées de Thoutmôsis Ier, de Thoutmôsis III, de Maharpiriou et d'Aménôthès II ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0020",
+        "p-0026",
+        "p-0033",
+        "p-0045",
+        "p-0050"
+      ],
+      "item_index": 43,
+      "latency_s": 3.145122415968217,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel changement de nom et de statut la Mission permanente du Caire a-t-elle connu lorsqu'elle s'est installée dans l'édifice construit près du nouveau Musée égyptien ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0005",
+        "p-0020",
+        "p-0026",
+        "p-0027",
+        "p-0048",
+        "p-0055",
+        "p-0056"
+      ],
+      "item_index": 44,
+      "latency_s": 3.1460753330029547,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055",
+            "p-0056"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel savant, qui a soutenu en 1898 une thèse remarquable sur l'Ordre lotiforme après avoir enseigné l'histoire ancienne à Bordeaux, a pris en janvier 1915 la direction de l'Institut archéologique du Caire ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0018",
+        "p-0021",
+        "p-0027",
+        "p-0032",
+        "p-0060",
+        "p-0061"
+      ],
+      "item_index": 45,
+      "latency_s": 6.509603666025214,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0062"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062",
+            "p-0061"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle contribution la génération d'égyptologues active après 1867 a-t-elle apportée directement sur le terrain égyptien ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0007",
+        "p-0012",
+        "p-0018"
+      ],
+      "item_index": 46,
+      "latency_s": 6.53621558402665,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi la cour imposait-elle au tiers-état des costumes et une étiquette distincts lors des préparatifs des états-généraux de 1789 ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0007",
+        "p-0011",
+        "p-0012"
+      ],
+      "item_index": 47,
+      "latency_s": 8.053243583999574,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0007"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0007"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0007"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi le tiers-état, lors de la vérification des pouvoirs, se gardait-il de prendre la moindre mesure particulière et restait-il dans la salle commune ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0012",
+        "p-0018",
+        "p-0019",
+        "p-0061"
+      ],
+      "item_index": 48,
+      "latency_s": 4.164374249987304,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle est la conséquence de la modification que la noblesse apporte au projet de conciliation proposé par Necker au nom du roi ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0016",
+        "p-0031",
+        "p-0032",
+        "p-0043",
+        "p-0044",
+        "p-0061",
+        "p-0076",
+        "p-0077"
+      ],
+      "item_index": 49,
+      "latency_s": 2.901014875038527,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0043"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0061"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0016"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel est le nom de l'archevêque de Paris qui, poursuivi, fut contraint de promettre de rejoindre l'assemblée nationale ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0056",
+        "p-0057",
+        "p-0075",
+        "p-0095"
+      ],
+      "item_index": 50,
+      "latency_s": 2.6013090839842334,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi les agitations qui éclataient à Paris se faisaient-elles ressentir presque aussitôt à Versailles, où siégeaient la cour et l'assemblée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0058",
+        "p-0068",
+        "p-0069",
+        "p-0078",
+        "p-0083",
+        "p-0092",
+        "p-0093"
+      ],
+      "item_index": 51,
+      "latency_s": 6.415809917030856,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0062"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel militaire avait reçu le commandement général des troupes qui s'approchaient de Paris, à la veille de l'insurrection ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0058",
+        "p-0059",
+        "p-0068",
+        "p-0069",
+        "p-0072",
+        "p-0073"
+      ],
+      "item_index": 52,
+      "latency_s": 4.642331084003672,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0072"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Que devait-il arriver à un homme trouvé armé et portant la cocarde parisienne sans avoir été enrôlé par son district dans la garde bourgeoise ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0078",
+        "p-0081",
+        "p-0082",
+        "p-0087"
+      ],
+      "item_index": 53,
+      "latency_s": 2.747046999982558,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0081"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0082"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Lors de la journée du 14 juillet 1789 à Paris, quelles actions la foule a-t-elle menées avant ou pendant son assaut contre la Bastille ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0033",
+        "p-0088",
+        "p-0091",
+        "p-0096"
+      ],
+      "item_index": 54,
+      "latency_s": 5.821206207969226,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0091"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Lorsque le roi Louis XVI se rend seul et sans escorte à l'assemblée, quelle réaction de l'assistance le discours du monarque suscite-t-il, et quel mot l'assemblée emploie-t-elle désormais pour se désigner ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "evidence_ids": [
+        "p-0047",
+        "p-0058",
+        "p-0096",
+        "p-0097"
+      ],
+      "item_index": 55,
+      "latency_s": 5.411841375054792,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0096"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0097",
+            "p-0096"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0097",
+            "p-0096"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi peut-on considérer la révolution comme accomplie après le retour du roi à Paris ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0007",
+        "p-0011"
+      ],
+      "item_index": 56,
+      "latency_s": 2.6429342919727787,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which statements about the astronomer Hipparchus, who lived and worked at Rhodes around 160 BC, are supported by the passages?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0010",
+        "p-0011",
+        "p-0012",
+        "p-0013",
+        "p-0014",
+        "p-0038"
+      ],
+      "item_index": 57,
+      "latency_s": 6.433800416998565,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013",
+            "p-0014",
+            "p-0038"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014",
+            "p-0013"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Why did Ptolemy's astronomical theories remain accepted for roughly fourteen centuries?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0017",
+        "p-0018",
+        "p-0019",
+        "p-0026"
+      ],
+      "item_index": 58,
+      "latency_s": 3.4977967500453815,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017",
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0019"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017",
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Ptolemy gathered the local times at which observers in different places recorded the start of the same lunar eclipse, and found the times differed. What did he conclude from this difference about the shape of the earth?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0027",
+        "p-0028",
+        "p-0032",
+        "p-0033"
+      ],
+      "item_index": 59,
+      "latency_s": 4.72500962507911,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028",
+            "p-0032"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0028",
+            "p-0032"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Ptolemy could explain the daily rising and setting of the stars equally well by a spinning earth or a spinning celestial sphere, and the speed of a spinning sphere seemed implausible. Which combination of considerations led him to keep the earth stationary?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0028",
+        "p-0031",
+        "p-0032",
+        "p-0033"
+      ],
+      "item_index": 60,
+      "latency_s": 2.8298092499608174,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0028"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0029"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0033"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "According to Ptolemy's reasoning, why did he conclude that the earth does not rotate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0041",
+        "p-0042",
+        "p-0043"
+      ],
+      "item_index": 61,
+      "latency_s": 4.301658916985616,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041",
+            "p-0042"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which arrangement did Ptolemy use to explain why Venus always stays near the sun in the sky, appearing alternately as a morning star and an evening star?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0044",
+        "p-0045",
+        "p-0046",
+        "p-0047",
+        "p-0068"
+      ],
+      "item_index": 62,
+      "latency_s": 4.382632708991878,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0045"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "In Ptolemy's model of Mars, what is the role of the point M that moves uniformly around the earth along the deferent?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0055",
+        "p-0057",
+        "p-0059",
+        "p-0061",
+        "p-0063",
+        "p-0066",
+        "p-0067"
+      ],
+      "item_index": 63,
+      "latency_s": 4.713915999978781,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0059"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0057"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which considerations led Copernicus to explain the daily turning of the stars by a rotation of the earth rather than a rotation of the whole heavens?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0023",
+        "p-0033",
+        "p-0063",
+        "p-0065"
+      ],
+      "item_index": 64,
+      "latency_s": 4.2721814579563215,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0065"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0065"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0063"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "What did Copernicus conclude about the stars and other celestial bodies from the reasoning about how large the celestial sphere would have to be?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0072",
+        "p-0096",
+        "p-0097"
+      ],
+      "item_index": 65,
+      "latency_s": 2.1468366249464452,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0096"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0096"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "In 1576, which Danish king offered the astronomer Tycho Brahe the Island of Hven so that he could pursue his studies undisturbed and build an observatory?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0050",
+        "p-0051",
+        "p-0103",
+        "p-0105",
+        "p-0107",
+        "p-0109",
+        "p-0111",
+        "p-0123"
+      ],
+      "item_index": 66,
+      "latency_s": 3.6388039590092376,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0105"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which of the following statements about Galileo's early life are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0137",
+        "p-0139",
+        "p-0140",
+        "p-0144"
+      ],
+      "item_index": 67,
+      "latency_s": 11.169579999987036,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0140"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Why did Galileo's enemies suspect that his Dialogue was an attack on the Pope himself?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0137",
+        "p-0138",
+        "p-0144",
+        "p-0146"
+      ],
+      "item_index": 68,
+      "latency_s": 12.54660479107406,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0144",
+            "p-0146"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0137"
+          ],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0144"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0137"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Galileo's Dialogue of the two Systems had been prepared under conditions the Pope set for its publication, yet Galileo was still prosecuted over it in 1633. Why was he judged to have disobeyed the Church?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "evidence_ids": [
+        "p-0147",
+        "p-0149",
+        "p-0150",
+        "p-0151"
+      ],
+      "item_index": 69,
+      "latency_s": 6.8281026660697535,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0150",
+            "p-0151"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0149"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "How did Sister Maria Celeste help her father with the seven Penitential Psalms that his sentence required him to recite?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0006",
+        "p-0007",
+        "p-0008"
+      ],
+      "item_index": 70,
+      "latency_s": 4.8100401249248534,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Des charges positives se déplacent à la vitesse v, perpendiculaire à un champ d'induction magnétique uniforme B, en l'absence de champ électrique. Un fil rectiligne, orienté comme v, transporte un courant dû à ces mêmes charges et est placé dans le même champ B. Comment la force magnétique subie par ce fil se compare-t-elle à la force magnétique subie par une seule charge ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0014",
+        "p-0015",
+        "p-0031",
+        "p-0044"
+      ],
+      "item_index": 71,
+      "latency_s": 2.81801050005015,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0016"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0016"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0016"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0016"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Deux circuits dont toutes les spires sont bobinées dans le même sens produisent des champs magnétiques qui s'ajoutent. Quel est le signe de l'induction mutuelle M12 entre ces deux circuits ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": "TimeoutError",
+      "evidence_ids": [
+        "p-0017",
+        "p-0018",
+        "p-0020"
+      ],
+      "item_index": 72,
+      "latency_s": 60.001992790959775,
+      "option_verdicts": [],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les affirmations suivantes sur l'opérateur gradient appliqué à un champ scalaire f, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0027",
+        "p-0028",
+        "p-0035",
+        "p-0055"
+      ],
+      "item_index": 73,
+      "latency_s": 5.067883374984376,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0028",
+            "p-0027"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans l'équation locale de la magnétostatique ∇ ∧ B⃗ = μ0 J⃗, quelle grandeur est à l'origine du champ magnétique ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0009",
+        "p-0035",
+        "p-0057"
+      ],
+      "item_index": 74,
+      "latency_s": 3.0989492080407217,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0034",
+            "p-0035",
+            "p-0057"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle est l'expression du module du champ magnétique créé à la distance a d'un fil rectiligne infini parcouru par un courant d'intensité I ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0035",
+        "p-0040",
+        "p-0044",
+        "p-0057"
+      ],
+      "item_index": 75,
+      "latency_s": 8.824441417003982,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041",
+            "p-0044"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0035"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle est l'expression du champ magnétique au centre O d'une spire circulaire de rayon R parcourue par un courant I ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0030",
+        "p-0045",
+        "p-0057"
+      ],
+      "item_index": 76,
+      "latency_s": 2.7001745000015944,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0049"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans un cylindre de rayon R parcouru par un courant volumique uniforme I, comment varie le module du champ magnétique à l'intérieur du cylindre (r ≤ R) lorsque la distance r à l'axe augmente ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-magnetostatique",
+      "error": null,
+      "evidence_ids": [
+        "p-0030",
+        "p-0051",
+        "p-0055",
+        "p-0056"
+      ],
+      "item_index": 77,
+      "latency_s": 3.4379911250434816,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0056"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pour un solénoïde infini de rayon R, parcouru par un courant I et comportant n spires par mètre, quelles affirmations sur les grandeurs à l'extérieur du solénoïde sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0006",
+        "p-0008",
+        "p-0010"
+      ],
+      "item_index": 78,
+      "latency_s": 8.814847458037548,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les affirmations suivantes sur les dates de vie de Copernic et de Galilée, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "evidence_ids": [
+        "p-0006",
+        "p-0007",
+        "p-0008",
+        "p-0013"
+      ],
+      "item_index": 79,
+      "latency_s": 5.240283124963753,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0009"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0009"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0009"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008",
+            "p-0009"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle association décrit correctement l'origine de la richesse selon les physiocrates et la valeur selon les classiques britanniques ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0002",
+        "p-0008",
+        "p-0026"
+      ],
+      "item_index": 80,
+      "latency_s": 4.32237737509422,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans une redirection HTTP, quel élément de la réponse envoyée par le serveur indique au navigateur l'adresse vers laquelle il doit se rendre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0005",
+        "p-0006",
+        "p-0008"
+      ],
+      "item_index": 81,
+      "latency_s": 7.88516350009013,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les codes de redirection HTTP suivants, lesquels correspondent à une redirection permanente ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "difficulty_matches"
+      ],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0005",
+        "p-0006",
+        "p-0008"
+      ],
+      "item_index": 82,
+      "latency_s": 3.380282625090331,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Un site réorganise ses pages et reçoit aussi des formulaires envoyés en POST. Quel code de redirection doit-il renvoyer pour que les moteurs de recherche mettent à jour l'URL dans leurs index tout en garantissant que la méthode et le corps de la requête restent inchangés ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0008"
+      ],
+      "item_index": 83,
+      "latency_s": 2.4701936249621212,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0005",
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel code de redirection HTTP indique que la ressource n'a pas été modifiée et que la copie mise en cache localement peut être utilisée ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0003",
+        "p-0006",
+        "p-0008",
+        "p-0010",
+        "p-0011",
+        "p-0012",
+        "p-0013",
+        "p-0026"
+      ],
+      "item_index": 84,
+      "latency_s": 4.770887500024401,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0010",
+            "p-0011"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0011"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Un site n'a pas le contrôle de la configuration de son serveur et veut rediriger un visiteur vers une autre URL uniquement si une condition est remplie. Quelle méthode répond à ce besoin ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0003",
+        "p-0013",
+        "p-0015",
+        "p-0016",
+        "p-0019"
+      ],
+      "item_index": 85,
+      "latency_s": 6.239642333006486,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0013"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les situations suivantes, lesquelles justifient la mise en place de redirections entre différents noms ou adresses d'un même site ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0005",
+        "p-0017",
+        "p-0018"
+      ],
+      "item_index": 86,
+      "latency_s": 3.955990625079721,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 1,
+          "status": "not_determinable"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017",
+            "p-0005"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "not_determinable"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi un serveur peut-il répondre à une requête non sécurisée (comme PUT, POST ou DELETE) par une redirection 303 (See Other) vers une page dédiée plutôt que par le contenu directement ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0006",
+        "p-0020",
+        "p-0021"
+      ],
+      "item_index": 87,
+      "latency_s": 2.6722894170088693,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020",
+            "p-0021"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans Apache, que se passe-t-il lorsqu'on ajoute le mot clé `permanent` à une directive `Redirect` ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0008",
+        "p-0011",
+        "p-0024"
+      ],
+      "item_index": 88,
+      "latency_s": 7.32975937507581,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which kinds of things can metadata be used to describe?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0005",
+        "p-0006",
+        "p-0012"
+      ],
+      "item_index": 89,
+      "latency_s": 3.0606469159247354,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Which statements about how research data is accessed are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0007",
+        "p-0008",
+        "p-0009"
+      ],
+      "item_index": 90,
+      "latency_s": 3.7501072499435395,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "For a soil dataset made of separate layer measurements per soil profile, which of these is an example of metadata that each layer must have recorded for it?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0012",
+        "p-0024",
+        "p-0025",
+        "p-0026"
+      ],
+      "item_index": 91,
+      "latency_s": 3.262530083069578,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0012"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0012",
+            "p-0024",
+            "p-0025",
+            "p-0026"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A data manager has migrated a collection of research files to a newer file format and must keep a record of that change so it stays usable as the collection grows and files are moved. Which approach best fits this need?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0013",
+        "p-0014",
+        "p-0016",
+        "p-0017",
+        "p-0018"
+      ],
+      "item_index": 92,
+      "latency_s": 3.287107333075255,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0014"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0016"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015",
+            "p-0013"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Why do metadata schemas add content rules and controlled vocabularies to their elements?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0007",
+        "p-0011",
+        "p-0021",
+        "p-0022"
+      ],
+      "item_index": 93,
+      "latency_s": 3.6296104160137475,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0022"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A sensor records its readings and, in the same step, saves the time and location of each reading without anyone entering them. Which way of gathering metadata does this illustrate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "evidence_ids": [
+        "p-0024",
+        "p-0025",
+        "p-0026"
+      ],
+      "item_index": 94,
+      "latency_s": 3.4410743749467656,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0025"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0025"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "A research collection holds hundreds of datasets that share one collection-level reference, such as a licence and contact details. The reference must be changeable with a single edit, and searching the collection should not require opening every data file. Which storage arrangement meets both needs?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0008",
+        "p-0009",
+        "p-0010",
+        "p-0020",
+        "p-0022"
+      ],
+      "item_index": 95,
+      "latency_s": 5.192967165959999,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0003",
+            "p-0020",
+            "p-0022"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002",
+            "p-0008"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans une recherche en sociologie, quelle phase sert à donner du sens aux données recueillies afin de générer un savoir sur le sujet étudié ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0004",
+        "p-0005",
+        "p-0006",
+        "p-0009",
+        "p-0019"
+      ],
+      "item_index": 96,
+      "latency_s": 9.739027166971937,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0006",
+            "p-0005"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0006"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0004"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0005"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les affirmations suivantes sur la démarche de recherche en sciences sociales, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0003",
+        "p-0009",
+        "p-0010",
+        "p-0018"
+      ],
+      "item_index": 97,
+      "latency_s": 2.577240541926585,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0010",
+            "p-0003"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quels sont les trois grands objectifs poursuivis lors de la pré-enquête en recherche en sciences sociales ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0015",
+        "p-0016",
+        "p-0019",
+        "p-0022"
+      ],
+      "item_index": 98,
+      "latency_s": 2.5348507500020787,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0015"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans une démarche de recherche, lesquelles des affirmations suivantes sur les hypothèses, les variables et les indicateurs sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0009",
+        "p-0017",
+        "p-0019",
+        "p-0021",
+        "p-0022"
+      ],
+      "item_index": 99,
+      "latency_s": 3.124199041048996,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0017"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0017"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Une équipe de recherche veut savoir si deux caractéristiques d'une grande population sont liées, et compare plusieurs groupes à partir de données chiffrées. Quelle approche correspond le mieux à cette démarche ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0004",
+        "p-0007",
+        "p-0016",
+        "p-0019",
+        "p-0021",
+        "p-0022"
+      ],
+      "item_index": 100,
+      "latency_s": 3.631336583988741,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0019",
+            "p-0004"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019",
+            "p-0021"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0019"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Que doit faire le chercheur lorsque les données qu'il recueille s'écartent de celles qu'il attendait ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "halshs-fr-sociologie-recherche",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0003",
+        "p-0006",
+        "p-0022"
+      ],
+      "item_index": 101,
+      "latency_s": 3.6566212920006365,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0021",
+            "p-0022"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0022"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021",
+            "p-0022"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0021",
+            "p-0022"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Au cours de l'analyse d'une recherche en sociologie, un chercheur obtient des observations qui contredisent son interprétation initiale. Quelle démarche correspond le mieux aux principes de l'analyse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0003",
+        "p-0071",
+        "p-0072"
+      ],
+      "item_index": 102,
+      "latency_s": 3.6777153750881553,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles affirmations décrivent correctement le champ d'application du guide de cybersécurité destiné aux start-up du numérique ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0006",
+        "p-0034",
+        "p-0035",
+        "p-0055"
+      ],
+      "item_index": 103,
+      "latency_s": 2.8036547920200974,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0002"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Pourquoi la sécurité informatique passe-t-elle parfois après d'autres priorités dans les jeunes entreprises technologiques ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0009",
+        "p-0010",
+        "p-0011",
+        "p-0040"
+      ],
+      "item_index": 104,
+      "latency_s": 3.9121230830205604,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0010"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0010"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0009",
+            "p-0010"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Dans une start-up, des journaux d'évènements et des alertes de production d'un client sont modifiés par une personne malveillante avant d'être consultés. Quelle catégorie de données est touchée et quelle propriété de sécurité est la plus directement atteinte ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0021",
+        "p-0023",
+        "p-0024",
+        "p-0036"
+      ],
+      "item_index": 105,
+      "latency_s": 7.13621000002604,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0024",
+            "p-0021"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0023"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0024"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0023"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les pratiques suivantes, lesquelles permettent de réduire les risques liés aux composants tiers utilisés dans un produit logiciel ?"
+    },
+    {
+      "accepted": null,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": "TimeoutError",
+      "evidence_ids": [
+        "p-0011",
+        "p-0026",
+        "p-0027",
+        "p-0036"
+      ],
+      "item_index": 106,
+      "latency_s": 60.00333508395124,
+      "option_verdicts": [],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Une start-up copie sa base de données clients de production dans son environnement de développement pour tester une nouvelle fonctionnalité, et plusieurs développeurs y accèdent. Quelle décision est la plus conforme aux recommandations de sécurisation de cet environnement ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0021",
+        "p-0023",
+        "p-0024",
+        "p-0027",
+        "p-0031"
+      ],
+      "item_index": 107,
+      "latency_s": 3.631387957953848,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0031"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel outil est recommandé dès le démarrage des développements pour gérer les composants logiciels tiers et établir une nomenclature (SBOM) ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0015",
+        "p-0026",
+        "p-0041",
+        "p-0055",
+        "p-0057",
+        "p-0058"
+      ],
+      "item_index": 108,
+      "latency_s": 3.33468199998606,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0055"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle mesure est recommandée pour limiter les risques liés aux comptes d'administration lors des déploiements dans une start-up du numérique ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0002",
+        "p-0006",
+        "p-0047",
+        "p-0048",
+        "p-0049"
+      ],
+      "item_index": 109,
+      "latency_s": 7.295337083050981,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0048"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel poste est recommandé pour dédier des effectifs à la cybersécurité lors du passage à l'échelle d'une start-up ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0051",
+        "p-0052",
+        "p-0053",
+        "p-0054"
+      ],
+      "item_index": 110,
+      "latency_s": 4.114098540972918,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0053"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0053"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0053"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0052"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles mesures une start-up peut-elle prendre pour réduire les risques liés à l'utilisation d'un service Cloud pour ses données ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "evidence_ids": [
+        "p-0007",
+        "p-0009",
+        "p-0037",
+        "p-0059",
+        "p-0060"
+      ],
+      "item_index": 111,
+      "latency_s": 5.039303375058807,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0059",
+            "p-0060"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0060"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel type de contenu doit figurer dans la présentation aux investisseurs (pitch deck) diffusée largement au début d'une levée de fonds ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0010",
+        "p-0069",
+        "p-0084"
+      ],
+      "item_index": 112,
+      "latency_s": 2.6322628339985386,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelle direction interministérielle a rédigé le guide d'usage de l'IA pour les agents publics de l'État, en lien avec la DITP et la DGAFP ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0001",
+        "p-0004",
+        "p-0007",
+        "p-0008",
+        "p-0010",
+        "p-0066",
+        "p-0069"
+      ],
+      "item_index": 113,
+      "latency_s": 6.409182541072369,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001",
+            "p-0008"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0001"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel est le statut juridique du guide d'usage de l'IA destiné aux agents publics de l'État, tel que présenté dans son introduction ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0014",
+        "p-0015",
+        "p-0016",
+        "p-0027",
+        "p-0041"
+      ],
+      "item_index": 114,
+      "latency_s": 4.138299499987625,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0014",
+            "p-0041"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014",
+            "p-0041"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014",
+            "p-0041"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0014",
+            "p-0041"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Un agent utilise un assistant d'IA générative sans accès à internet ni à une base documentaire pour vérifier une réglementation récente. Quelle conclusion faut-il tirer des limites de cet outil ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0010",
+        "p-0017",
+        "p-0018",
+        "p-0019",
+        "p-0020",
+        "p-0027"
+      ],
+      "item_index": 115,
+      "latency_s": 5.4113045000704005,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0017",
+            "p-0018"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0020",
+            "p-0018"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0018",
+            "p-0020"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Parmi les trois catégories d'outils d'IA classées selon leur niveau de sécurité pour les agents publics, laquelle est le premier choix pour les usages professionnels ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0010",
+        "p-0025",
+        "p-0026",
+        "p-0027",
+        "p-0036",
+        "p-0037",
+        "p-0072"
+      ],
+      "item_index": 116,
+      "latency_s": 2.6730968749616295,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0027",
+            "p-0010"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0026"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Selon les bonnes pratiques d'usage de l'IA pour un agent public, quelles démarches sont recommandées avant ou pendant l'utilisation d'un outil d'IA ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0033",
+        "p-0034",
+        "p-0035",
+        "p-0036"
+      ],
+      "item_index": 117,
+      "latency_s": 6.738715165993199,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0034",
+            "p-0036"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0034",
+            "p-0035",
+            "p-0036"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0034",
+            "p-0036"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0034",
+            "p-0035",
+            "p-0036"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Un agent demande à un outil d'IA de rédiger entièrement un courriel à un usager pour lui refuser une aide, puis il relit le texte et l'ajuste avant envoi. Quelles obligations de mention et de traçabilité s'appliquent à cet usage ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0039",
+        "p-0040",
+        "p-0042"
+      ],
+      "item_index": 118,
+      "latency_s": 4.641634957981296,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0039"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0039",
+            "p-0040"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0039",
+            "p-0040"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0039"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quel type de biais de l'IA consiste à associer automatiquement certains métiers à un sexe, par exemple infirmière et femme ou ingénieur et homme ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0058",
+        "p-0063",
+        "p-0064",
+        "p-0065"
+      ],
+      "item_index": 119,
+      "latency_s": 4.009684583987109,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0064"
+          ],
+          "index": 0,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0064",
+            "p-0058"
+          ],
+          "index": 1,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0058",
+            "p-0065"
+          ],
+          "index": 2,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0064",
+            "p-0058"
+          ],
+          "index": 3,
+          "status": "correct"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Avant de diffuser un compte rendu de réunion rédigé à partir d'une transcription automatique, quelles vérifications faut-il effectuer ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "evidence_ids": [
+        "p-0027",
+        "p-0038",
+        "p-0084",
+        "p-0085",
+        "p-0089"
+      ],
+      "item_index": 120,
+      "latency_s": 5.445265458081849,
+      "option_verdicts": [
+        {
+          "evidence_passage_ids": [
+            "p-0085",
+            "p-0084"
+          ],
+          "index": 0,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0027"
+          ],
+          "index": 1,
+          "status": "incorrect"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0085",
+            "p-0084"
+          ],
+          "index": 2,
+          "status": "correct"
+        },
+        {
+          "evidence_passage_ids": [
+            "p-0085"
+          ],
+          "index": 3,
+          "status": "incorrect"
+        }
+      ],
+      "reference_codes": [],
+      "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+      "stem": "Quelles précautions faut-il prendre avant de diffuser une documentation technique rédigée avec l'aide d'une IA ?"
+    }
+  ],
+  "output_tokens_per_call": 1076.974358974359,
+  "per_kind": null,
+  "reasoning": null,
+  "seed": null,
+  "sources": [
+    "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals"
+  ],
+  "spent_usd": 0.05549728000000001,
+  "stopped_by_budget": false,
+  "suite": "bench-v1",
+  "timeout_s": 60.0,
+  "wrong_passage_mean_distance": null
+}

@@ -1,0 +1,2616 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "correct_first_option_rate": 0.0,
+    "correct_longest_option_rate": 0.36755952380952384,
+    "cost_per_delivered_usd": 0.0007157335,
+    "cost_usd": 0.00654193225,
+    "coverage": 0.91875,
+    "delivery_rate": 1.0,
+    "first_pass_rejection_rate": 0.29375,
+    "latency_s": 40.277
+  },
+  "config_hash": "4627ea8a",
+  "date": "2026-12-02",
+  "documents": [
+    {
+      "attempts": 15,
+      "cost_by_task": {
+        "embeddings": 0.00013292,
+        "generation": 0.0,
+        "verification": 0.007949069000000001
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 5,
+      "format": "text",
+      "id": "revolution-francaise",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 52.434,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.0,
+        "correct_longest_option_rate": 0.42857142857142855,
+        "cost_per_delivered_usd": 0.0008081989000000001,
+        "cost_usd": 0.008081989000000001,
+        "coverage": 0.9,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 52.434
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 1164,
+              "char_start": 1022,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 4299,
+              "char_start": 4178,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Les 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 1021,
+              "char_start": 879,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 631,
+              "char_start": 428,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0001",
+              "quote": "Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Le tiers état supporte l'essentiel des impôts tandis que les privilégiés en sont exemptés, ce qui explique la résistance qui bloque les réformes fiscales. Par ailleurs, la mauvaise récolte de 1788 fait monter le prix du pain, et ce manque de pain pousse les Parisiennes à marcher sur Versailles en octobre 1789. Les deux autres propositions contredisent les faits : le vote par tête était réclamé par le tiers état, et les états généraux se sont ouverts à Versailles au printemps 1789.",
+          "id": "q-01",
+          "options": [
+            "Les états généraux s'ouvrent à Paris le 5 mai 1789, après des élections tenues à l'automne 1788, ce qui retarde la révolte des femmes parisiennes",
+            "Le poids des impôts reposant surtout sur le tiers état, face aux privilèges fiscaux des deux premiers ordres, qui ont fait échouer les réformes de Turgot, Necker et Calonne",
+            "Le vote par tête défendu par les privilégiés pour conserver la majorité des voix aux états généraux, avant la marche sur Versailles en octobre 1789",
+            "La hausse du prix du pain après la mauvaise récolte de 1788, qui a été l'un des motifs de la marche des Parisiennes sur Versailles en octobre 1789"
+          ],
+          "stem": "Quels éléments, pris ensemble, permettent d'expliquer les tensions qui mènent à la crise de 1789 et aux événements de l'automne de la même année ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2352,
+              "char_start": 2219,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 426,
+              "char_start": 355,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0001",
+              "quote": "le tiers état, qui regroupe plus de neuf Français sur dix, le troisième",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Le poids démographique du tiers état (plus de neuf Français sur dix) provient du premier passage, tandis que l'égalité entre ses députés et ceux des deux autres ordres réunis figure dans le récit de l'ouverture des états généraux. Ensemble, ces faits montrent qu'un vote par tête lui donnerait la majorité, ce que ne dit aucune phrase isolée.",
+          "id": "q-02",
+          "options": [
+            "Il supporte l'essentiel des impôts et il compte autant de députés que les deux autres ordres réunis, si bien qu'un vote par ordre lui donnerait l'avantage numérique.",
+            "Il regroupe plus de neuf Français sur dix et il compte autant de députés que les deux autres ordres réunis, si bien qu'un vote par tête lui donnerait l'avantage numérique.",
+            "Il regroupe plus de neuf Français sur dix et il est exempté des redevances dues aux seigneurs, si bien qu'un vote par tête lui donnerait l'avantage numérique.",
+            "Il dispose d'un tiers des députés, à égalité avec chacun des deux autres ordres, si bien qu'un vote par tête lui donnerait l'avantage numérique."
+          ],
+          "stem": "Quelle combinaison de deux faits explique le mieux pourquoi le tiers état réclamait un vote par tête aux états généraux de 1789 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2721,
+              "char_start": 2530,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Trois jours plus tard, le 20 juin, trouvant leur salle fermée, ils se réunissent dans la salle du Jeu de paume et jurent de ne pas se séparer avant d'avoir donné une constitution à la France.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Le 20 juin 1789, les députés du tiers état trouvent la salle où ils devaient se réunir fermée. Ils se rassemblent alors dans la salle du Jeu de paume, où ils prêtent le serment de ne pas se séparer avant d'avoir donné une constitution à la France.",
+          "id": "q-03",
+          "options": [
+            "Parce que la France vient d'achever sa constitution",
+            "Parce que le roi vient de dissoudre leur assemblée",
+            "Parce que les privilégiés exigent désormais un vote par tête",
+            "Parce que leur salle de réunion était fermée"
+          ],
+          "stem": "Pourquoi les députés du tiers état se réunissent-ils dans la salle du Jeu de paume le 20 juin 1789 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3247,
+              "char_start": 3197,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "La Bastille tombe après quelques heures de combat.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 3611,
+              "char_start": 3503,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "La Bastille tombe après quelques heures de combat le 14 juillet 1789, et lors de la Grande Peur de fin juillet, des paysans attaquent des châteaux et brûlent les registres des redevances seigneuriales. Le renvoi de Necker a eu lieu le 11 juillet, et la Grande Peur est située à la fin de juillet dans les campagnes.",
+          "id": "q-04",
+          "options": [
+            "La Grande Peur éclate au printemps 1789 et touche surtout les quartiers urbains de Paris",
+            "Le roi renvoie Necker le 14 juillet 1789, le jour même de la prise de la Bastille",
+            "Pendant la Grande Peur, des paysans brûlent les registres des redevances seigneuriales",
+            "La Bastille, prison d'État, tombe le 14 juillet 1789 après quelques heures de combat"
+          ],
+          "stem": "Parmi les affirmations suivantes sur les événements de juillet 1789, lesquelles correspondent aux faits rapportés ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3878,
+              "char_start": 3737,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Quelques semaines plus tard, le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen, inspirée par les idées des Lumières.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "La Déclaration des droits de l'homme et du citoyen a été adoptée le 26 août 1789 par l'Assemblée constituante, quelques semaines après l'abolition des privilèges dans la nuit du 4 août.",
+          "id": "q-05",
+          "options": [
+            "Le Directoire",
+            "Les États généraux",
+            "L'Assemblée constituante",
+            "La Convention nationale"
+          ],
+          "stem": "Quelle assemblée a adopté la Déclaration des droits de l'homme et du citoyen le 26 août 1789 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4905,
+              "char_start": 4754,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "La Constitution civile du clergé, votée en juillet 1790, fait élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La Constitution civile du clergé fait élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État, ce qui correspond à l'option selon laquelle ils sont choisis par les citoyens et soumis à l'État. Les autres options attribuent la nomination au roi ou au clergé, et une tutelle au pape, ce qui contredit le texte.",
+          "id": "q-06",
+          "options": [
+            "Les prêtres et évêques étaient nommés par le roi et soumis à l'autorité du pape.",
+            "Les prêtres et évêques étaient choisis par les citoyens et soumis à l'État.",
+            "Les prêtres et évêques étaient choisis par le clergé lui-même et soumis à l'autorité du pape.",
+            "Les prêtres et évêques étaient nommés par le roi et restaient indépendants de l'État."
+          ],
+          "stem": "Quel principe la Constitution civile du clergé, votée en juillet 1790, établit-elle pour la désignation et le statut des ecclésiastiques ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6308,
+              "char_start": 6162,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "Le 10 août 1792, des Parisiens, aidés par les fédérés venus de province, prennent d'assaut le palais des Tuileries, et la monarchie est suspendue.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "La suspension de la monarchie résulte de la prise d'assaut du palais des Tuileries le 10 août 1792, menée par des Parisiens aidés des fédérés venus de province. La fuite à Varennes (juin 1791), la fusillade du Champ-de-Mars (juillet 1791) et la victoire de Valmy (20 septembre 1792) correspondent à d'autres événements.",
+          "id": "q-07",
+          "options": [
+            "La victoire de Valmy",
+            "La fuite de Louis XVI à Varennes",
+            "La prise du palais des Tuileries",
+            "La fusillade du Champ-de-Mars"
+          ],
+          "stem": "Quel événement du 10 août 1792 a entraîné la suspension de la monarchie ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7478,
+              "char_start": 7311,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "La loi des suspects permet d'arrêter toute personne soupçonnée d'hostilité à la Révolution, et le Tribunal révolutionnaire prononce de nombreuses condamnations à mort.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La loi des suspects autorisait l'arrestation de toute personne soupçonnée d'hostilité à la Révolution. Les autres mesures citées ont d'autres objets : fixer les prix, concentrer le pouvoir exécutif ou lever des troupes.",
+          "id": "q-08",
+          "options": [
+            "Le décret de levée de trois cent mille hommes en vue de la guerre",
+            "La loi des suspects",
+            "La création du Comité de salut public, qui concentrait le pouvoir exécutif",
+            "La loi du Maximum, qui fixait un prix plafond pour les denrées"
+          ],
+          "stem": "Quelle loi adoptée pendant la Terreur permettait d'arrêter toute personne jugée hostile à la Révolution ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8294,
+              "char_start": 8235,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "un régime dirigé par cinq directeurs et par deux assemblées",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La Constitution de l'an III établit un régime dirigé par cinq directeurs, associés à deux assemblées. Les autres réponses attribuent l'exécutif à un seul homme, à deux consuls ou à un général, ce qui contredit ce texte.",
+          "id": "q-09",
+          "options": [
+            "Deux consuls désignés par le Conseil des Anciens",
+            "Un collège de cinq directeurs",
+            "Un général désigné par les assemblées",
+            "Un seul premier consul élu par l'armée"
+          ],
+          "stem": "Qui exerçait le pouvoir exécutif sous le régime établi par la Constitution de l'an III, en 1795 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9100,
+              "char_start": 8971,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Elle a mis fin à la société d'ordres et aux privilèges, proclamé l'égalité devant la loi et affirmé la souveraineté de la nation.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 9254,
+              "char_start": 9101,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Elle a créé un système administratif uniforme fondé sur les départements, et elle a adopté le système métrique en 1795 pour unifier les poids et mesures.",
+              "supports_options": [
+                1,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "La Révolution a mis fin à la société d'ordres et aux privilèges, et elle a créé un système administratif uniforme fondé sur les départements. Le droit de vote pour les femmes n'a pas été obtenu par Olympe de Gouges, et le système métrique a été adopté en 1795, non en 1789.",
+          "id": "q-10",
+          "options": [
+            "L'obtention du droit de vote pour les femmes dès 1791",
+            "L'adoption du système métrique dès 1789",
+            "La fin de la hiérarchie par ordres et des privilèges",
+            "La mise en place de départements comme base de l'administration"
+          ],
+          "stem": "Parmi les propositions suivantes, lesquelles correspondent à des transformations apportées par la Révolution française ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        }
+      ],
+      "regenerations": 5,
+      "rejections": {
+        "difficulty_matches": 3,
+        "distractors_plausible": 1,
+        "faithfulness": 1,
+        "key_exact": 2
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "le tiers état, qui regroupe plus de neuf Français sur dix, le troisième",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le tiers état compte autant de députés que les deux autres ordres réunis : avec un vote par tête, il bénéficierait donc de l'avantage numérique. Ce calcul s'appuie aussi sur le fait qu'il regroupe plus de neuf Français sur dix, information donnée dans un autre passage.",
+                "options": [
+                  "Parce que le tiers état, qui regroupe la grande majorité des Français, compte autant de députés que les deux autres ordres réunis, un vote par tête lui serait favorable.",
+                  "Parce que le tiers état, qui regroupe la grande majorité des Français, est exempté de la taille et de la gabelle, un vote par tête lui serait favorable.",
+                  "Parce que chaque ordre dispose d'un nombre égal de députés, un vote par tête avantagerait la noblesse et le clergé face au tiers état.",
+                  "Parce que les privilégiés défendent le vote par ordre, un vote par tête leur serait favorable en cas de désaccord entre les ordres."
+                ],
+                "stem": "Pourquoi le tiers état réclamait-il un vote par tête lors de l'ouverture des états généraux de 1789, alors que les privilégiés défendaient le vote par ordre ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is a direct restatement of a single sentence in passage p-0003, requiring no synthesis across multiple passages, thus not meeting the hard‑difficulty definition."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "La participation à la guerre d'indépendance américaine a creusé la dette de l'État, et les mauvaises récoltes, surtout celle de 1788, ont fait monter le prix du pain. Les tentatives de réforme fiscale de ministres comme Turgot, Necker et Calonne ont échoué face aux privilégiés. Le serment du Jeu de paume, lui, date du 20 juin 1789, bien après la convocation des états généraux.",
+                "options": [
+                  "La dette accumulée pendant la guerre d'indépendance américaine",
+                  "La hausse du prix du pain après les mauvaises récoltes de 1788",
+                  "L'échec des réformes fiscales face à la résistance des privilégiés",
+                  "Le serment du Jeu de paume, prononcé avant la convocation des états généraux"
+                ],
+                "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux en 1789 ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "All three correct options are explicitly stated in a single passage (p-0002); answering requires only recall, not inference or synthesis across multiple sources, so the question is not hard."
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Le 20 septembre 1792, l'armée française remporte la victoire de Valmy contre les Prussiens",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La victoire de l'armée française contre les Prussiens le 20 septembre 1792 est celle de Valmy. Les autres lieux cités dans le texte sont liés à d'autres événements : l'arrestation de Louis XVI, la fusillade de juillet 1791 et la prise d'assaut du palais en août 1792.",
+                "options": [
+                  "Varennes",
+                  "Champ-de-Mars",
+                  "Valmy",
+                  "Tuileries"
+                ],
+                "stem": "Quelle bataille, remportée contre les Prussiens le 20 septembre 1792, est une victoire de l'armée française ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "faithfulness",
+                  "detail": "The answer key is not verified against the passage."
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "The distractors are not plausible because they are not battles, making them trivially false."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The difficulty field is misspelled as \"difficulty_matches\" instead of \"difficulty_matches\"."
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "À l'intérieur, une insurrection éclate en Vendée au printemps 1793, à la suite de la levée de trois cent mille hommes décidée par la Convention.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'insurrection vendéenne éclate au printemps 1793 à la suite de la levée de trois cent mille hommes décidée par la Convention. Les autres mesures citées (exécution du roi, Comité de salut public, loi du Maximum) sont des événements distincts de la même période, sans lien de cause à effet avec la Vendée dans le texte.",
+                "options": [
+                  "Le recrutement de trois cent mille soldats décidé par la Convention",
+                  "L'exécution de Louis XVI sur la place de la Révolution",
+                  "La création du Comité de salut public en avril 1793",
+                  "L'instauration de la loi du Maximum sur les denrées"
+                ],
+                "stem": "Quelle mesure prise par la Convention a déclenché l'insurrection en Vendée au printemps 1793 ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, met fin au Directoire.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "Le Directoire prend fin avec le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, que Bonaparte mène avec l'aide de son frère Lucien et de l'abbé Sieyès. La Constitution de 1795 avait au contraire établi ce régime, et les succès italiens de Bonaparte ne l'ont pas renversé.",
+                "options": [
+                  "La promulgation de la Constitution de l'an III en 1795",
+                  "Une insurrection royaliste menée contre les cinq directeurs",
+                  "Un coup d'État mené par Bonaparte le 18 brumaire an VIII",
+                  "La victoire remportée par Bonaparte en Italie en 1796 et 1797"
+                ],
+                "stem": "Quel événement a mis fin au régime du Directoire en novembre 1799 ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1]"
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 26.0,
+          "cost_usd": 0.00013292,
+          "input_tokens": 6646.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 15.0,
+          "cost_usd": 0.0,
+          "input_tokens": 48667.0,
+          "output_tokens": 26304.0
+        },
+        "verification": {
+          "calls": 15.0,
+          "cost_usd": 0.007949069000000001,
+          "input_tokens": 31478.0,
+          "output_tokens": 16575.0
+        }
+      }
+    },
+    {
+      "attempts": 15,
+      "cost_by_task": {
+        "embeddings": 0.00010404,
+        "generation": 0.0,
+        "verification": 0.008135255999999999
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "markdown",
+      "id": "plate-tectonics",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 51.131,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.0,
+        "correct_longest_option_rate": 0.375,
+        "cost_per_delivered_usd": 0.0008239295999999998,
+        "cost_usd": 0.008239295999999998,
+        "coverage": 0.9,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.3,
+        "latency_s": 51.131
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 2553,
+              "char_start": 2417,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The lithosphere is the rigid outer shell made of the crust and the uppermost part of the mantle, and it is roughly 100 kilometres thick.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 2608,
+              "char_start": 2554,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "It is broken into large pieces called tectonic plates.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "The lithosphere is the rigid outer shell formed by the crust and the uppermost part of the mantle, about 100 kilometres thick, and it is divided into tectonic plates. The asthenosphere is the weaker layer the plates move over, while the cores lie much deeper.",
+          "id": "q-01",
+          "options": [
+            "The inner core, a solid sphere lying beneath the mantle",
+            "The asthenosphere, a hot and weak upper-mantle layer",
+            "The outer core, which is composed mainly of liquid iron and nickel",
+            "The lithosphere, made of the crust and the uppermost mantle"
+          ],
+          "stem": "Which layer of the Earth is rigid, roughly 100 kilometres thick, and broken into large moving pieces known as tectonic plates?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3739,
+              "char_start": 3563,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 3895,
+              "char_start": 3740,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 3463,
+              "char_start": 3278,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "Scientists once attributed the motion mainly to convection currents in the mantle, in which hot material rises and cooler material sinks, dragging the plates along like a conveyor belt.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Current thinking attributes plate motion mainly to gravity acting on the plates: slab pull, where sinking old oceanic lithosphere at subduction zones pulls the plate behind it, and ridge push, where new lithosphere at ridges slides downhill. The conveyor-belt convection idea was an earlier view, and sinking of cold seafloor happens at subduction zones, not at mid-ocean ridges.",
+          "id": "q-02",
+          "options": [
+            "Young, cold seafloor sinking at a mid-ocean ridge and dragging the plates apart from that point",
+            "Hot mantle material rising and cooler material sinking, carrying the plates along like a conveyor belt",
+            "Newly formed lithosphere at a mid-ocean ridge sliding downhill because it stands higher than the older seafloor",
+            "Old, cold, dense oceanic lithosphere sinking at a subduction zone and dragging the rest of the plate behind it"
+          ],
+          "stem": "Which of the following describe forces that most researchers today consider responsible for moving tectonic plates? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4342,
+              "char_start": 4244,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "At a divergent boundary the plates separate and magma rises to fill the gap, creating new crust. The other options describe subduction, convergent collision, and transform motion instead.",
+          "id": "q-03",
+          "options": [
+            "The plates slide past each other without any new material forming.",
+            "The plates lock together and build up mountain ranges.",
+            "Magma rises to fill the gap and creates new crust.",
+            "Oceanic crust is pushed beneath the other plate and destroyed."
+          ],
+          "stem": "At a divergent plate boundary, what happens as the two plates move apart?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5273,
+              "char_start": 5124,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0008",
+              "quote": "When two continental plates collide, neither one subducts easily because both are light, so the crust is crumpled and uplifted into a mountain range.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "When two continental plates collide, neither subducts easily because both are light, so the crust is crumpled and uplifted into mountains, as with the Himalayas. The trench, island arc and sliding-fault options describe other boundary types.",
+          "id": "q-04",
+          "options": [
+            "A deep ocean trench forms as one landmass dives beneath its neighbor",
+            "The crust splits along a fault where the plates slide past each other",
+            "The crust crumples and lifts upward, building a mountain range",
+            "A volcanic island arc forms as one plate sinks under another"
+          ],
+          "stem": "What typically happens at a plate boundary where two landmasses made of light continental crust push into each other?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6182,
+              "char_start": 6011,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "The Pacific plate is the largest of all and lies almost entirely beneath the ocean, whereas the African plate contains both a large continent and a great deal of seafloor.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "The Pacific plate is described as the largest of all the plates and as lying almost entirely beneath the ocean, whereas the African plate contains a large continent along with seafloor.",
+          "id": "q-05",
+          "options": [
+            "The Indo-Australian plate",
+            "The Pacific plate",
+            "The African plate",
+            "The North American plate"
+          ],
+          "stem": "Which of the seven major tectonic plates is the largest of all and lies almost entirely beneath the ocean?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6691,
+              "char_start": 6604,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "Pangaea began to break apart roughly 200 million years ago, opening the Atlantic Ocean.",
+              "supports_options": [
+                0,
+                1,
+                3
+              ]
+            },
+            {
+              "char_end": 8729,
+              "char_start": 8577,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "with the oldest oceanic crust, about 180 million years old, found far from any ridge, while the continents contain rocks that are billions of years old.",
+              "supports_options": [
+                1,
+                2
+              ]
+            },
+            {
+              "char_end": 8901,
+              "char_start": 8730,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "Pangaea began to break apart about 200 million years ago, but the oldest surviving oceanic crust is only about 180 million years old, so crust from the earliest stage of the breakup is no longer present. Subduction zones carry slabs down into the mantle, which is how old seafloor is recycled. The other options conflict with the stated dates or with the very old age of continental rocks.",
+          "id": "q-06",
+          "options": [
+            "Pangaea finished breaking up about 180 million years ago, so the oldest seafloor still present formed while the supercontinent was still intact.",
+            "The oldest seafloor still present formed after Pangaea had begun to break up, so older oceanic crust must have been recycled into the mantle.",
+            "The continents and the seafloor both formed about 180 million years ago, so the oldest continental rocks are no older than the oldest oceanic crust.",
+            "Oceanic crust forms only at ridges, so the Atlantic must have opened after 180 million years ago, long after Pangaea had started to split."
+          ],
+          "stem": "The oldest oceanic crust still found today is about 180 million years old, while Pangaea began to break apart roughly 200 million years ago. Which conclusion do these two facts, together with how subduction zones work, best support?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7512,
+              "char_start": 7413,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "The largest earthquakes, called megathrust earthquakes, occur where one plate slides under another.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 9472,
+              "char_start": 9261,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0012",
+              "quote": "Understanding plate boundaries allows scientists to map earthquake hazards and to design buildings that can resist shaking, although it still does not make it possible to predict the exact time of an earthquake.",
+              "supports_options": [
+                1,
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Megathrust earthquakes, the largest kind, occur where one plate slides under another, as in a subduction zone. Mapping plate boundaries lets scientists map earthquake hazards and design buildings to resist shaking, but it does not allow the exact time of an earthquake to be predicted. The other options wrongly link the setting to ridges, plumes or exact forecasting.",
+          "id": "q-07",
+          "options": [
+            "Its earthquakes come mainly from a stationary mantle plume, so the risk is tied to island chains and tsunamis are unlikely to affect the coast.",
+            "Its earthquakes can be forecast to the day once the boundary is mapped, so engineers only need to plan for the date of the next event.",
+            "Its largest quakes are likely to be megathrust events, so mapping the boundary can guide buildings designed to resist strong shaking, though the exact timing stays unpredictable.",
+            "Its quakes will be mild because spreading ridges dominate this setting, so buildings need no special design and the local hazard is low overall."
+          ],
+          "stem": "A coastal city sits directly above a zone where one tectonic plate slides beneath another. Which conclusion about the city's earthquake risk is best supported by the passages?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8075,
+              "char_start": 7878,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The plate moves over a fixed plume of hot mantle material. Volcanoes form above the plume, are carried away as the plate moves, and new ones form over the plume, so the islands get older with distance from the active site. The other options reverse which part moves, invoke subduction, which hotspot volcanoes are not linked to, or attribute the chain to eruptions pushing islands apart.",
+          "id": "q-08",
+          "options": [
+            "Each new eruption at the hotspot pushes the previous islands sideways across the ocean floor",
+            "The Pacific plate moves over a stationary plume of hot material, carrying earlier volcanoes away from it",
+            "The Pacific plate sinks into the mantle at a subduction zone, dragging older islands downward",
+            "The hotspot itself drifts northwest across the seafloor, leaving older volcanoes behind it"
+          ],
+          "stem": "Why do the volcanic islands in a hotspot chain such as Hawaii become older the farther they lie from the currently active volcano?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8391,
+              "char_start": 8266,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "Networks of Global Positioning System receivers record the position of stations on different plates with millimetre precision",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Networks of Global Positioning System receivers record the positions of stations on different plates with millimetre precision, which lets plate motion be measured directly. The other methods are indirect evidence or sources not described as direct measurement of plate motion.",
+          "id": "q-09",
+          "options": [
+            "Dating rock samples collected from the continental interiors",
+            "Networks of satellite receivers that track station positions on different plates",
+            "Recording changes in the magnetic polarity of volcanic rock layers",
+            "Measuring the depth of earthquakes along the seafloor trenches with sonar"
+          ],
+          "stem": "Which measurement method allows scientists today to observe the movement of tectonic plates directly, rather than inferring it indirectly?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8661,
+              "char_start": 8507,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "the age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1237,
+              "char_start": 1165,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "new oceanic crust forms at the ridges and then moves away on both sides.",
+              "supports_options": [
+                1,
+                3
+              ]
+            },
+            {
+              "char_end": 3739,
+              "char_start": 3597,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Seafloor spreading means new crust forms at ridges and moves outward, and crust age increases with distance from ridges, so age tracks distance travelled from the ridge. Old, cold lithosphere sinking at subduction zones, combined with new crust forming at ridges, implies a balance between crust created and crust descending. The ridge push claim is wrong because slab pull is the stronger force and explains the fast motion of plates attached to large slabs. The claim that the ridge is the oldest seafloor is wrong because crust is youngest at the ridge.",
+          "id": "q-10",
+          "options": [
+            "Since the oldest crust lies far from any ridge, the mid-ocean ridge itself must be the oldest part of the seafloor, where crust has accumulated over the longest time.",
+            "Since the crust is youngest at the ridges and grows older with distance, crust must be carried outward from ridges over time, so distance from a ridge indicates crustal age.",
+            "Since slab pull is the stronger force, ridge push must be the main reason plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+            "Since new crust forms at ridges while old, cold lithosphere sinks at subduction zones, seafloor created at ridges must be balanced by seafloor lost at subduction zones."
+          ],
+          "stem": "Which conclusions follow when the passages' facts about where new seafloor forms, how seafloor age varies, and what drives plates are combined? (select all that apply)",
+          "type": "multiple"
+        }
+      ],
+      "regenerations": 5,
+      "rejections": {
+        "difficulty_matches": 3,
+        "distractors_plausible": 1,
+        "key_exact": 3
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "In 1960 the American geologist Harry Hess proposed the hypothesis of seafloor spreading: new oceanic crust forms at the ridges and then moves away on both sides.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "As lava cools, iron-rich minerals lock in the direction of the Earth's magnetic field, and because the field reverses its polarity from time to time, the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Slab pull is generally considered the stronger of the two forces, which explains why plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "Seafloor spreading means new crust forms at the ridge and moves outward on both sides, so the magnetic bands mirrored across a ridge record crust of similar age. Slab pull is described as the stronger of the two gravitational forces. The oldest crust lies far from ridges, not near them, and most researchers now regard gravity acting on the plates as dominant over convection.",
+                "options": [
+                  "Matching magnetic bands on the two flanks of a ridge should correspond to crust of roughly equal age, because crust forms at the ridge and then moves outward on both sides.",
+                  "Slab pull, the weight of cold dense lithosphere sinking at subduction zones, is generally considered stronger than ridge push.",
+                  "The oldest oceanic crust, about 180 million years old, lies closest to the mid-ocean ridges where new crust forms.",
+                  "Mantle convection currents, rather than gravity acting on the plates, are the dominant force moving plates today."
+                ],
+                "stem": "Which statements about the evidence for seafloor spreading and the forces moving tectonic plates are supported by the passages?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Each option can be decided from a single passage without requiring synthesis or inference across multiple passages, so the question does not meet the hard‑difficulty criteria."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "the age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge, while the continents contain rocks that are billions of years old.",
+                    "supports_options": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "because the field reverses its polarity from time to time, the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism.",
+                    "supports_options": [
+                      3
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Slab pull is generally considered the stronger of the two forces, which explains why plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation": "Oceanic crust age increases with distance from ridges, with the oldest about 180 million years old far from ridges, which implies age increases away from the ridge. Continents contain rocks billions of years old, far older than oceanic crust. Symmetrical magnetic bands arise from reversals recorded in crust formed at a ridge and moved outward on both sides. The ridge push statement is wrong because plates attached to large slabs are pulled by slab pull, not pushed as the main driver.",
+                "options": [
+                  "Because the oldest oceanic crust is roughly 180 million years old and lies far from any ridge, the seafloor must get older with distance from the ridge rather than being uniform in age.",
+                  "Because the continents hold rocks billions of years old, the continental crust must be far older than the oceanic crust found in the ocean basins today.",
+                  "Because ridge push acts on newly formed lithosphere that stands higher than older seafloor, the plates attached to large subducting slabs are pushed rather than pulled.",
+                  "Because magnetic stripes record field reversals, a ridge's symmetrical magnetic bands can be used to infer that crust on both flanks formed at the same ridge."
+                ],
+                "stem": "Which statements are supported by the passages about how the age of the seafloor and the forces driving plates can be inferred from the evidence?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Each correct answer is a near‑verbatim restatement of a single sentence from one passage; no inference or synthesis across multiple passages is required, so the question does not meet the ‘hard’ difficulty criteria."
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The plume of hot material stays fixed while the Pacific plate moves northwest over it. Older volcanoes are carried away from the hotspot and new ones form above it, so the islands get older with distance from the active one.",
+                "options": [
+                  "Each island was pushed off the hotspot by an earthquake along a subduction zone",
+                  "The Pacific plate carries earlier volcanoes away from the hotspot as it drifts, while new ones form over it",
+                  "Lava from the youngest island gradually hardens and sinks into the seabed",
+                  "Erosion by ocean currents wears the older islands down faster than the younger ones"
+                ],
+                "stem": "Why does the chain of Hawaiian islands become older the farther they are from the currently active volcanic site?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "The largest earthquakes, called megathrust earthquakes, occur where one plate slides under another.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The most powerful earthquakes are megathrust earthquakes, which occur where one plate slides under another. The other options describe hotspot volcanism or a cause the passage does not give for these quakes; tsunamis are a result of these earthquakes, not their trigger.",
+                "options": [
+                  "Hotspot earthquake, triggered by a plume of hot mantle material rising beneath a moving plate",
+                  "Megathrust earthquake, generated where one plate slides under another at a plate boundary",
+                  "Hotspot chain earthquake, caused as a plate carries older volcanoes away from a fixed source",
+                  "Tsunami earthquake, a quake that is itself set off by a large wave travelling across the ocean"
+                ],
+                "stem": "Which kind of earthquake is produced where one tectonic plate dives beneath another, and is among the most powerful earthquakes on Earth?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0, 2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Iceland sits on the Mid-Atlantic Ridge, which is why it has so many volcanoes and geysers.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Iceland sits on the Mid-Atlantic Ridge, a divergent boundary where plates move apart, magma rises into the gap and new crust forms. That spreading setting, not subduction or a hotspot plume, accounts for its volcanoes and geysers.",
+                "options": [
+                  "Plates sliding under one another at a subduction zone, where one plate descends beneath another",
+                  "Magma rising to fill a gap as two plates pull apart along a mid-ocean ridge, creating new crust",
+                  "A stationary plume of hot mantle material rising beneath a plate that drifts slowly over it",
+                  "Lighter granite from thick continental crust rising up through the denser oceanic crust"
+                ],
+                "stem": "Iceland has many volcanoes and geysers. Which geological setting best explains this activity?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 (granite rising) is not a recognized tectonic setting for Iceland and is implausible compared to the other realistic distractors (subduction, hotspot)."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is explicitly stated in a single sentence of passage p-0007; no inference or synthesis across multiple passages is required."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 26.0,
+          "cost_usd": 0.00010404,
+          "input_tokens": 5202.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 15.0,
+          "cost_usd": 0.0,
+          "input_tokens": 48120.0,
+          "output_tokens": 21130.0
+        },
+        "verification": {
+          "calls": 15.0,
+          "cost_usd": 0.008135255999999999,
+          "input_tokens": 28019.0,
+          "output_tokens": 17082.0
+        }
+      }
+    },
+    {
+      "attempts": 11,
+      "cost_by_task": {
+        "embeddings": 0.00012068000000000004,
+        "generation": 0.0,
+        "verification": 0.005460848000000001
+      },
+      "delivered": 8,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "pdf",
+      "id": "photosynthese",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 34.74,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.0,
+        "correct_longest_option_rate": 0.5,
+        "cost_per_delivered_usd": 0.0006976910000000001,
+        "cost_usd": 0.0055815280000000005,
+        "coverage": 1.0,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.375,
+        "latency_s": 34.74
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 868,
+              "char_start": 742,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres êtres vivants.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Les animaux sont hétérotrophes : ils ne fabriquent pas leur propre matière organique et dépendent de celle produite par d'autres êtres vivants. Les plantes vertes, les cyanobactéries et les algues réalisent la photosynthèse, elles sont donc autotrophes.",
+          "id": "q-01",
+          "options": [
+            "Les cyanobactéries",
+            "Les plantes vertes",
+            "Les algues",
+            "Les animaux"
+          ],
+          "stem": "Parmi ces êtres vivants, lequel dépend de la matière organique fabriquée par d'autres êtres vivants pour se nourrir ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1445,
+              "char_start": 1333,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Leur surface est protégée par une cuticule cireuse et par l'épiderme, percé de petits orifices appelés stomates.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1728,
+              "char_start": 1512,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau, c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Les stomates sont de petits pores de l'épiderme foliaire, ouverts et fermés par deux cellules de garde, qui permettent les échanges gazeux de la feuille. Les thylakoïdes et les grana sont des structures internes des chloroplastes, et le phloème distribue les sucres dans la plante.",
+          "id": "q-02",
+          "options": [
+            "Le phloème",
+            "Les stomates",
+            "Les grana",
+            "Les thylakoïdes"
+          ],
+          "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3024,
+              "char_start": 2882,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "La première étape, appelée phase claire ou phase photochimique, a lieu dans les membranes des thylakoïdes et dépend directement de la lumière.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 3181,
+              "char_start": 3068,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Cette énergie sert à casser des molécules d'eau, un phénomène appelé photolyse de l'eau, qui libère du dioxygène.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "La phase claire se déroule dans les membranes des thylakoïdes : la lumière sert à casser des molécules d'eau (photolyse), ce qui libère du dioxygène. Les autres lieux ou mécanismes ne correspondent pas à cette étape.",
+          "id": "q-03",
+          "options": [
+            "Dans les caroténoïdes, par dégradation de la chlorophylle",
+            "Dans les membranes des thylakoïdes, par photolyse de l'eau",
+            "Dans l'enveloppe externe du chloroplaste, par fixation du dioxyde de carbone",
+            "Dans le stroma, par réduction du dioxyde de carbone"
+          ],
+          "stem": "Dans la photosynthèse, où a lieu la phase claire (photochimique) et d'où provient le dioxygène rejeté par les plantes ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4157,
+              "char_start": 4037,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 7771,
+              "char_start": 7661,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "Les mitochondries sont le siège de la respiration, alors que les chloroplastes sont celui de la photosynthèse.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 7660,
+              "char_start": 7610,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "tandis que la nuit, seule la respiration continue.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "La respiration a lieu dans les mitochondries et continue la nuit, alors que la photosynthèse ne fournit plus d'énergie. Le cycle de Calvin, qui fixe le CO2 par la Rubisco, ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit. La combinaison de ces deux faits donne la bonne réponse.",
+          "id": "q-04",
+          "options": [
+            "Les chloroplastes continuent de produire l'ATP, tandis que la respiration cesse faute de dioxyde de carbone",
+            "La photosynthèse continue dans les mitochondries, tandis que la respiration cesse faute de dioxygène",
+            "La respiration se poursuit dans les mitochondries, tandis que la fixation du CO2 cesse faute d'ATP et de NADPH",
+            "La respiration s'arrête, tandis que la Rubisco continue de fixer le CO2 grâce aux réserves de sucres"
+          ],
+          "stem": "Une plante est laissée toute la nuit dans l'obscurité. Quel processus se poursuit dans ses cellules, et lequel s'interrompt, et pourquoi ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5129,
+              "char_start": 4956,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "La disponibilité de l'eau compte aussi, puisqu'en cas de sécheresse, la plante ferme ses stomates, ce qui réduit l'entrée de dioxyde de carbone et ralentit la photosynthèse.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "En cas de sécheresse, la plante ferme ses stomates, ce qui limite l'entrée du dioxyde de carbone et ralentit la photosynthèse. Le stockage nocturne du CO2 est propre aux plantes CAM, la perte d'eau par stomates ouverts n'est pas la réponse à la sécheresse, et la dénaturation des enzymes résulte d'une température trop élevée, non d'un manque d'eau.",
+          "id": "q-05",
+          "options": [
+            "Elle dénature ses enzymes en augmentant sa température interne",
+            "Elle accélère la perte d'eau en ouvrant grand ses stomates",
+            "Elle réduit l'entrée de dioxyde de carbone en fermant ses stomates",
+            "Elle ouvre ses stomates la nuit pour stocker le dioxyde de carbone"
+          ],
+          "stem": "Lors d'une sécheresse, pourquoi une plante ralentit-elle sa photosynthèse ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6862,
+              "char_start": 6683,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0008",
+              "quote": "dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Les mesures révèlent que, dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère baisse légèrement en été, période de forte activité végétale, puis remonte en hiver.",
+          "id": "q-06",
+          "options": [
+            "Il augmente légèrement chaque été, lorsque la végétation est la plus active, puis diminue en hiver",
+            "Il reste stable toute l'année, quelle que soit l'activité de la végétation",
+            "Il diminue légèrement chaque été, lorsque la végétation est la plus active, puis augmente de nouveau en hiver",
+            "Il diminue fortement chaque hiver, puis remonte brusquement au printemps"
+          ],
+          "stem": "Selon les mesures de l'atmosphère, quelle est l'évolution saisonnière du dioxyde de carbone dans l'hémisphère nord ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7660,
+              "char_start": 7496,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue.",
+              "supports_options": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "char_end": 7431,
+              "char_start": 7304,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "La respiration consomme du dioxygène et des sucres pour libérer de l'énergie, et elle rejette du dioxyde de carbone et de l'eau",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 7771,
+              "char_start": 7661,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0009",
+              "quote": "Les mitochondries sont le siège de la respiration, alors que les chloroplastes sont celui de la photosynthèse.",
+              "supports_options": [
+                0,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La nuit, seule la respiration continue : elle consomme du dioxygène et rejette du dioxyde de carbone et de l'eau. La photosynthèse ne peut pas avoir lieu sans lumière, et les mitochondries, non les chloroplastes, sont le siège de la respiration.",
+          "id": "q-07",
+          "options": [
+            "La photosynthèse s'arrête, tandis que la respiration se poursuit dans les chloroplastes.",
+            "La respiration seule se poursuit, avec consommation de dioxygène et rejet de dioxyde de carbone.",
+            "La photosynthèse seule se poursuit, avec rejet de dioxygène et absorption de dioxyde de carbone.",
+            "La respiration s'arrête, tandis que la photosynthèse se poursuit dans les mitochondries."
+          ],
+          "stem": "Que se passe-t-il dans une plante la nuit, lorsque la lumière ne permet plus la photosynthèse ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 9194,
+              "char_start": 9090,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "Van Helmont en conclut, de façon partiellement erronée, que l'arbre s'était construit à partir de l'eau.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 9618,
+              "char_start": 9494,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "Au dix-neuvième siècle, on comprit que la plante absorbe le dioxyde de carbone et que l'amidon s'accumule dans ses feuilles.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 1604,
+              "char_start": 1512,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau",
+              "supports_options": [
+                0,
+                3
+              ]
+            },
+            {
+              "char_end": 9089,
+              "char_start": 9035,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0011",
+              "quote": "alors que la terre n'avait presque pas perdu de masse.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "La masse de l'arbre vient surtout du dioxyde de carbone de l'air : la plante absorbe ce gaz, et les stomates des feuilles le laissent entrer. L'idée que l'arbre s'était construit à partir de l'eau est partiellement erronée, car l'eau absorbée par les racines ne fournit pas l'essentiel de la matière. La terre ne perd presque pas de masse, et le dioxygène est rejeté par la plante, non fixé.",
+          "id": "q-08",
+          "options": [
+            "Le dioxygène de l'air, fixé par les feuilles pour construire la matière végétale",
+            "L'eau puisée par les racines, qui s'accumule telle quelle dans les tissus de l'arbre",
+            "La terre du pot, dont la matière se transfère progressivement vers le tronc",
+            "Le dioxyde de carbone de l'air, absorbé par les feuilles via les stomates"
+          ],
+          "stem": "Van Helmont a constaté que son saule avait gagné environ soixante-quatre kilogrammes sans que la terre perde presque de masse. Quelle est la source principale de cette masse, en tenant compte à la fois de l'absorption par la plante et du rôle des feuilles ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 3,
+      "rejections": {
+        "difficulty_matches": 1,
+        "key_exact": 2
+      },
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Elle ne nécessite pas directement de lumière, mais elle utilise l'ATP et le NADPH produits par la phase claire.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Le terme de phase sombre est un peu trompeur, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "Le cycle de Calvin n'a pas besoin de lumière directement, mais il utilise l'ATP et le NADPH produits par la phase claire. Comme la phase claire ne fournit ces molécules qu'à la lumière, le cycle s'arrête la nuit. Les mitochondries, où a lieu la respiration, ne sont pas inactives la nuit, et le cycle de Calvin ne se déroule pas dans elles.",
+                "options": [
+                  "Il se déroule dans les mitochondries, qui sont inactives la nuit",
+                  "Il fixe le dioxyde de carbone grâce à la lumière captée par le stroma",
+                  "Il consomme l'ATP et le NADPH fournis en continu par la phase claire",
+                  "Il produit le dioxygène consommé par la respiration nocturne des feuilles"
+                ],
+                "stem": "Pourquoi le cycle de Calvin, dit phase sombre parce qu'il ne nécessite pas directement de lumière, s'arrête-t-il pendant la nuit ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is explicitly stated in a single sentence of the passage; no inference or synthesis across multiple passages is required, so the question is not hard."
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Les plantes en C4, dont le maïs, concentrent le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec. Ouvrir les stomates la nuit est le fonctionnement des plantes CAM, comme les cactus, et l'enrichissement de l'air en CO2 est une pratique des horticulteurs, non une adaptation de la plante.",
+                "options": [
+                  "Regrouper le CO2 près de l'enzyme Rubisco",
+                  "Ouvrir les stomates la nuit pour stocker le CO2",
+                  "Fermer les stomates la nuit pour conserver l'eau",
+                  "Enrichir l'air ambiant en CO2 comme dans une serre"
+                ],
+                "stem": "Dans un climat chaud et sec, quel mécanisme permet au maïs de limiter les pertes liées à la photosynthèse ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Leur combustion libère rapidement le carbone qui avait été fixé il y a très longtemps, ce qui augmente la teneur de l'atmosphère en dioxyde de carbone et contribue au réchauffement climatique.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Les combustibles fossiles proviennent de la transformation de matière organique ancienne ayant fixé du carbone par photosynthèse. Leur combustion libère rapidement ce carbone ancien, ce qui augmente le dioxyde de carbone de l'atmosphère et contribue au réchauffement climatique.",
+                "options": [
+                  "Elle restitue rapidement à l'atmosphère un carbone fixé depuis très longtemps, ce qui accroît le dioxyde de carbone atmosphérique.",
+                  "Elle retire du carbone de l'atmosphère en le fixant dans des réservoirs souterrains, ce qui accroît la capacité d'absorption des forêts.",
+                  "Elle réduit la photosynthèse du phytoplancton, ce qui diminue le rôle des océans comme puits de carbone.",
+                  "Elle libère de grandes quantités d'oxygène, ce qui diminue la teneur de l'atmosphère en dioxyde de carbone."
+                ],
+                "stem": "Pourquoi la combustion du charbon, du pétrole ou du gaz naturel contribue-t-elle au réchauffement climatique ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 20.0,
+          "cost_usd": 0.00012068000000000004,
+          "input_tokens": 6034.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 11.0,
+          "cost_usd": 0.0,
+          "input_tokens": 38873.0,
+          "output_tokens": 16374.0
+        },
+        "verification": {
+          "calls": 11.0,
+          "cost_usd": 0.005460848000000001,
+          "input_tokens": 24815.0,
+          "output_tokens": 11408.0
+        }
+      }
+    },
+    {
+      "attempts": 8,
+      "cost_by_task": {
+        "embeddings": 7.090000000000003e-05,
+        "generation": 0.0,
+        "verification": 0.004194016
+      },
+      "delivered": 8,
+      "error": null,
+      "first_pass_rejections": 0,
+      "format": "pdf",
+      "id": "how-vaccines-work",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 22.803,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.0,
+        "correct_longest_option_rate": 0.16666666666666666,
+        "cost_per_delivered_usd": 0.0005331145,
+        "cost_usd": 0.004264916,
+        "coverage": 0.875,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.0,
+        "latency_s": 22.803
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 1096,
+              "char_start": 1018,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "cytotoxic T cells find and destroy the body's own cells once they are infected",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Cytotoxic T cells search for the body's own cells once they are infected and destroy them. Directing other immune cells is the job of helper T cells, antibody production belongs to B cells, and engulfing microbes is done by innate cells such as neutrophils and macrophages.",
+          "id": "q-01",
+          "options": [
+            "Producing antibodies that bind to a specific part of a pathogen",
+            "Coordinating the overall response by directing other immune cells",
+            "Locating and killing host cells that have already become infected",
+            "Engulfing and digesting microbes that breach the outer skin barrier"
+          ],
+          "stem": "Within the adaptive immune system, what is the role of cytotoxic T cells?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1848,
+              "char_start": 1724,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1924,
+              "char_start": 1849,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "The secondary response, after a second exposure, is faster and much larger.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "The primary response to a first encounter with an antigen is slow, with antibody levels peaking after one or two weeks. The secondary response after a second exposure is faster and much larger. The distractors reverse or change these stated facts.",
+          "id": "q-02",
+          "options": [
+            "The secondary response to a repeated antigen is slower and weaker than the primary response",
+            "Antibody levels after a first exposure to an antigen peak after one or two weeks",
+            "Antibody levels after a first exposure to an antigen peak within one or two days",
+            "The secondary response to a repeated antigen is faster and much larger than the primary response"
+          ],
+          "stem": "Which statements about the immune response to an antigen are correct? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2754,
+              "char_start": 2562,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Smallpox was eventually eradicated through a global vaccination campaign: the World Health Organization declared it eliminated in 1980, and it remains the only human disease eradicated so far.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "The passage states that smallpox was eradicated through a global vaccination campaign and that the World Health Organization declared it eliminated in 1980.",
+          "id": "q-03",
+          "options": [
+            "Yellow fever",
+            "Measles",
+            "Rabies",
+            "Smallpox"
+          ],
+          "stem": "Which human disease was declared eliminated by the World Health Organization in 1980 through a global vaccination campaign?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3591,
+              "char_start": 3292,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0004",
+              "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply. The polio injection and the hepatitis A vaccine are examples. They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 3119,
+              "char_start": 3032,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "Examples are the vaccines against measles, mumps and rubella, and against yellow fever.",
+              "supports_options": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "char_end": 3290,
+              "char_start": 3181,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "they are generally not given to people with a severely weakened immune system, and they need careful storage.",
+              "supports_options": [
+                0,
+                1,
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "Inactivated vaccines contain pathogens that have been killed and cannot multiply, and they are safe for people with weak immune systems, although they often need several doses. Live attenuated vaccines contain a living but weakened pathogen and are generally not given to people with a severely weakened immune system, so the measles, yellow fever and rubella vaccines are unsuitable here.",
+          "id": "q-04",
+          "options": [
+            "A live attenuated vaccine such as the rubella vaccine, which contains a weakened living virus",
+            "A live attenuated vaccine such as the yellow fever vaccine, which contains a weakened living virus",
+            "A live attenuated vaccine such as the measles vaccine, which contains a weakened living virus",
+            "A killed-pathogen vaccine such as the polio injection, which cannot multiply in the body"
+          ],
+          "stem": "A patient with a severely weakened immune system needs a vaccine against polio. Which type of vaccine is suitable for this patient, and why?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4817,
+              "char_start": 4778,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "and is quickly broken down by the body.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 4692,
+              "char_start": 4534,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "The cells use these instructions to produce a single viral protein, for example the spike protein of the coronavirus, which the immune system then recognises.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "The genetic message in mRNA vaccines is quickly broken down by the body after use, and the cells use it to make a viral protein, such as the coronavirus spike protein, which the immune system then recognises. The message does not enter the nucleus or change DNA, and the lipid particles are only a carrier, not the antigen.",
+          "id": "q-05",
+          "options": [
+            "The lipid particles themselves are the antigen that the immune system responds to.",
+            "The cells build a viral protein that the immune system learns to recognise.",
+            "The genetic message stays in the cell nucleus and is copied into the person's DNA.",
+            "The body breaks down the genetic message fairly quickly after the cells have used it."
+          ],
+          "stem": "Which statements correctly describe how mRNA vaccines work in a person's body? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6357,
+              "char_start": 6288,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "A simple rule says that the threshold is one minus one divided by R0.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "The herd immunity threshold is one minus one divided by R0. With an R0 of 5, one divided by 5 is 0.2, so the threshold is 1 minus 0.2, which is 80 percent of the population.",
+          "id": "q-06",
+          "options": [
+            "75 percent",
+            "20 percent",
+            "80 percent",
+            "95 percent"
+          ],
+          "stem": "A disease has a basic reproduction number (R0) of 5, meaning one infected person infects on average 5 people in a fully susceptible population. Using the standard threshold rule for herd immunity, what share of the population must be immune to stop the infection from spreading easily?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6430,
+              "char_start": 6288,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0006",
+              "quote": "A simple rule says that the threshold is one minus one divided by R0. For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+              "supports_options": [
+                1,
+                2
+              ]
+            },
+            {
+              "char_end": 8054,
+              "char_start": 7835,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0008",
+              "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "The threshold is one minus one divided by R0, which for an R0 of 4 gives 75 percent. Because the virus mutates continuously, as influenza does, experts must review circulating strains and update the vaccine periodically, rather than relying on a single long-lasting formulation.",
+          "id": "q-07",
+          "options": [
+            "About 50 percent immune, with the vaccine composition unchanged for decades",
+            "About 75 percent immune, with the vaccine composition revised each year",
+            "About 75 percent immune, with one lifelong dose giving lasting protection",
+            "About 95 percent immune, with the vaccine composition revised each year"
+          ],
+          "stem": "A hypothetical virus has a basic reproduction number (R0) of 4 and mutates continuously, as influenza does. What share of the population would need to be immune to stop its spread, and how would the vaccine need to be handled over time?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7011,
+              "char_start": 6830,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0007",
+              "quote": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or with another vaccine, and they measure how well the vaccine prevents disease.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Phase 3 trials involve thousands or tens of thousands of participants, are often compared with a placebo or another vaccine, and measure how effectively the vaccine prevents disease. Phase 1 uses few volunteers and focuses on safety, while Phase 2 involves hundreds of people and examines immune response and dose.",
+          "id": "q-08",
+          "options": [
+            "Post-approval safety monitoring",
+            "Phase 1 trials",
+            "Phase 2 trials",
+            "Phase 3 trials"
+          ],
+          "stem": "In vaccine testing, which phase typically enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease, often by comparison with a placebo?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 0,
+      "rejections": {},
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 17.0,
+          "cost_usd": 7.090000000000003e-05,
+          "input_tokens": 3545.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 8.0,
+          "cost_usd": 0.0,
+          "input_tokens": 23963.0,
+          "output_tokens": 9084.0
+        },
+        "verification": {
+          "calls": 8.0,
+          "cost_usd": 0.004194016,
+          "input_tokens": 15697.0,
+          "output_tokens": 8784.0
+        }
+      }
+    }
+  ],
+  "generation_cost_usd": 0.026167729000000004,
+  "judge_averages": {},
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.0,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": true,
+  "latency_p50_s": 42.935500000000005,
+  "latency_p95_s": 52.23855,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-oss-120b"
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "2a1524afa9e1",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reasoning": {
+    "generation": null,
+    "judge": null,
+    "verification": null
+  },
+  "suite": "mini",
+  "total_cost_usd": 0.026167729000000004,
+  "totals": {
+    "attempts": 49,
+    "cost_by_task": {
+      "embeddings": 0.00042854000000000004,
+      "generation": 0.0,
+      "verification": 0.025739189000000003
+    },
+    "cost_per_delivered_usd": 0.0007268813611111113,
+    "delivered": 36,
+    "delivery_rate": 1.0,
+    "first_pass_by_difficulty": {
+      "easy": {
+        "rejected": 1,
+        "slots": 9
+      },
+      "hard": {
+        "rejected": 5,
+        "slots": 9
+      },
+      "medium": {
+        "rejected": 5,
+        "slots": 18
+      }
+    },
+    "first_pass_rejections": 11,
+    "regenerations": 13,
+    "rejections": {
+      "difficulty_matches": 7,
+      "distractors_plausible": 2,
+      "faithfulness": 1,
+      "key_exact": 7
+    },
+    "rejections_by_difficulty": {
+      "easy": {
+        "difficulty_matches": 1,
+        "distractors_plausible": 1,
+        "faithfulness": 1
+      },
+      "hard": {
+        "difficulty_matches": 6,
+        "distractors_plausible": 1,
+        "key_exact": 1
+      },
+      "medium": {
+        "key_exact": 6
+      }
+    },
+    "replacements": 0,
+    "requested": 36,
+    "tokens_by_task": {
+      "embeddings": {
+        "calls": 89.0,
+        "cost_usd": 0.00042854000000000004,
+        "input_tokens": 21427.0,
+        "output_tokens": 0.0
+      },
+      "generation": {
+        "calls": 49.0,
+        "cost_usd": 0.0,
+        "input_tokens": 159623.0,
+        "output_tokens": 72892.0
+      },
+      "verification": {
+        "calls": 49.0,
+        "cost_usd": 0.025739189000000003,
+        "input_tokens": 100009.0,
+        "output_tokens": 53849.0
+      }
+    }
+  }
+}

@@ -1,0 +1,2547 @@
+{
+ "date": "2026-12-04",
+ "dataset": "bench-v1",
+ "dataset_version": "1.2.0",
+ "reference": "référence LLM (Claude, arbitrée)",
+ "split": "test",
+ "reason": "Mesure finale du juge retenu sur dev (gemini-4-hydrogen, effort par défaut, clé exacte selon le PRD §10.1)",
+ "model": "google/gemini-4-hydrogen",
+ "reasoning": null,
+ "prompt": "judge.md",
+ "prompt_version": "03b91c2fe417",
+ "seed": 0,
+ "clean": 16,
+ "plant": {
+  "wrong_key": 3,
+  "true_distractor": 3,
+  "wrong_passage": 5
+ },
+ "limit": null,
+ "budget_usd": 0.88,
+ "spent_usd": 0.8429255599999999,
+ "stopped_by_budget": false,
+ "cost_per_call_usd": 0.023889642857142852,
+ "input_tokens_per_call": 3064.0,
+ "output_tokens_per_call": 2572.4857142857145,
+ "latency_p50_s": 15.317501333076507,
+ "latency_p95_s": 35.574557375139555,
+ "items": [
+  {
+   "id": "v1-h-0028",
+   "base": "v1-h-0028",
+   "document_id": "ec-fr-etat-union-2026",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0028",
+    "document_id": "ec-fr-etat-union-2026",
+    "difficulty": "hard",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Quelles affirmations sont justifiées par la situation de l'Union européenne face à la Chine et aux capacités électriques renouvelables ?",
+     "options": [
+      "La dépendance de l'UE envers la Chine atteint 90 % pour certaines terres rares, et son déficit commercial avec ce pays dépasse 1 milliard d'euros par jour.",
+      "Une capacité renouvelable six fois supérieure à celle installée l'an dernier attend encore son raccordement au réseau.",
+      "Le dialogue avec la Chine a déjà rééquilibré les échanges commerciaux et stoppé la désindustrialisation en Europe.",
+      "La Corporation européenne sur les matières premières critiques finance la stratégie Global Gateway de 12 milliards d'euros."
+     ],
+     "correct_indices": [
+      0,
+      1
+     ],
+     "explanation": "La première affirmation combine deux faits : la dépendance à la Chine pour les terres rares (90 %) et le déficit commercial quotidien avec la Chine (1 milliard d'euros). La seconde découle du constat que la capacité renouvelable en attente de raccordement est six fois supérieure à celle installée, ce qui montre que le réseau limite l'exploitation de l'électricité produite. Les deux autres affirmations attribuent à tort un résultat ou un financement à un dispositif qui ne le produit pas, ou affirment un rééquilibrage que les passages présentent comme encore à obtenir.",
+     "citations": [
+      {
+       "passage_id": "p-0011",
+       "quote": "Nous dépendons à plus de 80 % de la Chine pour bon nombre de matières premières critiques. À 90 % pour certaines terres rares.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0010",
+       "quote": "Notre déficit commercial avec la Chine s'élève aujourd'hui à 1 milliard d'euros par jour.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0009",
+       "quote": "Mais une capacité six fois supérieure est encore en attente de raccordement.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0099+true_distractor",
+   "base": "v1-l-0099",
+   "document_id": "hal-fr-taln-amr",
+   "split": "test",
+   "confidence": "high",
+   "kind": "true_distractor",
+   "replay": {
+    "source": "v1-l-0099",
+    "document_id": "hal-fr-taln-amr",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Parmi les travaux de cette bibliographie, lesquels ont été publiés dans les actes de la conférence nord-américaine de l'Association for Computational Linguistics (NAACL) en 2021 ?",
+     "options": [
+      "Xue et al. (2021)",
+      "Qiu et al. (2024)",
+      "Procopio, Tripodi et Navigli (2021)",
+      "Liu et al. (2020)"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Les travaux de Procopio, Tripodi et Navigli (2021) et de Xue et al. (2021) sont publiés dans les actes de la conférence NAACL 2021. Celui de Liu et al. (2020) paraît dans une autre revue (Transactions of the ACL), et celui de Qiu et al. (2024) dans les actes de la conférence NAACL 2024.",
+     "citations": [
+      {
+       "passage_id": "p-0034",
+       "quote": "PROCOPIO L., TRIPODI R. & NAVIGLI R. (2021). SGL : Speaking the graph languages of semantic parsing via multilingual translation. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics : Human Language Technologies.",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0037",
+       "quote": "XUE L., CONSTANT N., ROBERTS A., KALE M., AL-RFOU R., SIDDHANT A., BARUA A. & RAFFEL C. (2021). mT5 : A massively multilingual pre-trained text-to-text transformer. In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics : Human Language Technologies.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "true_distractor",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0021",
+   "base": "v1-l-0021",
+   "document_id": "hal-fr-optimisation",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0021",
+    "document_id": "hal-fr-optimisation",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Dans l'exemple du problème de Robbins, traité avec la méthode des équations différentielles-algébriques, quelles conditions aux limites sont imposées au système ?",
+     "options": [
+      "x1(0) = 1 et x2(0) = 1",
+      "p1(0) = 0 et p2(0) = 0",
+      "x1(4) = 0,04 et p2(4) = 0",
+      "x1(4)² + x2(4)² = 0,04 et p2(4)x1(4) − p1(4)x2(4) = 0"
+     ],
+     "correct_indices": [
+      0,
+      3
+     ],
+     "explanation": "Les conditions aux limites retenues sont la valeur initiale de l'état x1(0) = 1 et x2(0) = 1, ainsi que la condition finale x1(4)² + x2(4)² = 0,04 combinée à p2(4)x1(4) − p1(4)x2(4) = 0. Il n'y a en revanche aucune condition initiale sur l'état adjoint p(0), qui reste libre.",
+     "citations": [
+      {
+       "passage_id": "p-0133",
+       "quote": "Finalement, les quatre conditions aux limites correspondant aux quatres équations différentielles sont 0 = x1(0) − 1 (8.24) 0 = x2(0) − 1 (8.25) 0 = x1(4)2 + x2(4)2 − 0.04 (8.26) 0 = p2(4)x1(4) − p1(4)x2(4) (8.27)",
+       "supports_options": [
+        0,
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0132",
+       "quote": "Comme λ est complètement libre, cela implique que p(0) est également libre, il n'y a donc pas de conditions initiales sur p.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0035",
+   "base": "v1-h-0035",
+   "document_id": "zenodo-en-model-cards",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0035",
+    "document_id": "zenodo-en-model-cards",
+    "difficulty": "easy",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Which of the following are sections that an ML model card contains?",
+     "options": [
+      "Deployment logs",
+      "Intended use",
+      "Trained model weights",
+      "Performance metrics"
+     ],
+     "correct_indices": [
+      1,
+      3
+     ],
+     "explanation": "An ML model card has sections including intended use and performance metrics. The trained model weights are the model the card accompanies, not a section of the card, and deployment logs are not listed among its sections.",
+     "citations": [
+      {
+       "passage_id": "p-0003",
+       "quote": "Model details Intended use Training data Performance metrics Ethical considerations",
+       "supports_options": [
+        1,
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0003",
+       "quote": "An ML Model Card is a structured document that accompanies a trained ML model.",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0017",
+   "base": "v1-h-0017",
+   "document_id": "datagouv-fr-programme-maternelle",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0017",
+    "document_id": "datagouv-fr-programme-maternelle",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel type de matériel l'enseignant ajoute-t-il pour les enfants d'environ quatre ans dans leurs expérimentations motrices ?",
+     "options": [
+      "Des patins et des échasses, qui sollicitent l'équilibre",
+      "Des voiles et des plumes, qui initient ou prolongent le mouvement",
+      "Des sacs de graines et des anneaux, pour agir sur des objets",
+      "Des feuilles et des supports sonores, pour développer l'écoute"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Pour les enfants autour de quatre ans, l'enseignant enrichit les expérimentations avec des matériels qui sollicitent l'équilibre, comme les patins et les échasses. Les voiles et les plumes servent à initier ou prolonger le mouvement, surtout pour les plus jeunes ; les sacs de graines et les anneaux servent à expérimenter des objets ; les feuilles et supports sonores relèvent des activités expressives.",
+     "citations": [
+      {
+       "passage_id": "p-0051",
+       "quote": "Pour les enfants autour de quatre ans, l'enseignant enrichit ces expérimentations à l'aide de matériels sollicitant l'équilibre (patins, échasses, etc.)",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0027",
+   "base": "v1-l-0027",
+   "document_id": "acl-en-bert",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0027",
+    "document_id": "acl-en-bert",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Why does BERT's pre-training include a next sentence prediction task in addition to predicting masked words?",
+     "options": [
+      "To train a model that generates text using only left-to-right context",
+      "To learn relationships between two sentences, which language modeling does not directly capture",
+      "To build the WordPiece vocabulary of 30,000 tokens from the training corpus",
+      "To replace masked word prediction so that no input tokens need to be hidden"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passages say that question answering and natural language inference depend on relationships between two sentences, which language modeling does not directly capture. Binarized next sentence prediction is therefore added to pre-training so the model learns those relationships. The other options describe masking, vocabulary construction, or left-to-right generation, which are not the reason for this task.",
+     "citations": [
+      {
+       "passage_id": "p-0017",
+       "quote": "Many important downstream tasks such as Question Answering (QA) and Natural Language Inference (NLI) are based on understanding the relationship between two sentences, which is not directly captured by language modeling.",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0017",
+       "quote": "In order to train a model that understands sentence relationships, we pre-train for a binarized next sentence prediction task that can be trivially generated from any monolingual corpus.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0108+wrong_passage",
+   "base": "v1-h-0108",
+   "document_id": "ec-fr-etat-union-2026",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0108",
+    "document_id": "ec-fr-etat-union-2026",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Quelles mesures la Commission européenne propose-t-elle pour encadrer l'accès des mineurs aux réseaux sociaux ?",
+     "options": [
+      "Des mini-comptes surveillés par les parents entre 13 et 15 ans",
+      "Une limite de deux heures par jour dès 13 ans",
+      "Un accès interdit aux réseaux sociaux pour les moins de 13 ans",
+      "Des comptes personnels ouverts dès 13 ans"
+     ],
+     "correct_indices": [
+      0,
+      2
+     ],
+     "explanation": "La Commission propose d'interdire les médias sociaux avant 13 ans, puis de n'autoriser entre 13 et 15 ans que des mini-comptes installés et surveillés par les parents ou tuteurs. Les comptes personnels ne sont permis qu'à partir de 15 ans, et la limite quotidienne d'une heure ne concerne que les 13-15 ans.",
+     "citations": [
+      {
+       "passage_id": "p-0056",
+       "quote": "Pas de médias sociaux avant l'âge de 13 ans.",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0056",
+       "quote": "Ainsi, les enfants entre 13 et 15 ans ne disposeront que de mini-comptes, installés et surveillés par leurs parents ou tuteurs, avec des fonctionnalités restreintes et une durée d'utilisation limitée d'une heure par jour.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0105",
+   "base": "v1-h-0105",
+   "document_id": "hal-fr-graphes-connaissances",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0105",
+    "document_id": "hal-fr-graphes-connaissances",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Une équipe dispose de données modélisées en graphe RDF. Elle veut, en Python, vérifier que ces données respectent des contraintes SHACL avec un rapport détaillé des violations, puis les stocker sur un service proposé par l'INRAE. Quelle combinaison d'outils convient ?",
+     "options": [
+      "rdflib pour la validation, puis consultation via ts.opendata.inrae.fr",
+      "PySHACL pour la validation, puis stockage sur une instance Virtuoso de la DipSO",
+      "NetworkX pour la validation, puis stockage sur une instance Virtuoso de la DipSO",
+      "py2neo pour la validation, puis stockage dans une base Neo4J de la DipSO"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "PySHACL assure la validation de graphes RDF avec un reporting détaillé des violations de contraintes SHACL, et la DipSO propose le stockage de graphes RDF sur une instance Virtuoso. Les autres combinaisons attribuent la validation à un outil qui ne la fait pas (rdflib, NetworkX), ou supposent un service Neo4J que l'offre de la DipSO ne mentionne pas.",
+     "citations": [
+      {
+       "passage_id": "p-0014",
+       "quote": "PySHACL : validation des graphes RDF, reporting détaillé des violations des contraintes SHACL",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0015",
+       "quote": "Stockage de graphes de données RDF sur une instance Virtuoso",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0026",
+   "base": "v1-l-0026",
+   "document_id": "halshs-fr-belle-epoque",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0026",
+    "document_id": "halshs-fr-belle-epoque",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Pourquoi l'affaire Dreyfus est-elle considérée comme une charnière entre le XIXe et le XXe siècle ?",
+     "options": [
+      "Elle a provoqué la naissance de l'Action française, fondée en 1898 par les adversaires du régime",
+      "Elle a inauguré une rupture économique mondiale, née du renversement de conjoncture de 1896",
+      "Elle a révélé qu'un consensus national était impossible et que la tradition patriotique française était contradictoire",
+      "Elle a mis en place le régime républicain, définitivement installé en 1879 après plusieurs crises"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "L'affaire Dreyfus est une charnière parce qu'elle a dévoilé l'impossibilité d'un consensus en France et les contradictions de la tradition patriotique française. Les autres options attribuent à d'autres événements (Action française, conjoncture de 1896, installation de la République) des effets qui ne viennent pas de l'affaire Dreyfus.",
+     "citations": [
+      {
+       "passage_id": "p-0017",
+       "quote": "Mais celui-ci est aussi, pour ce qui concerne la France, déterminé par les conséquences immédiates de l'affaire Dreyfus, véritable charnière entre le XIXe et le XXe siècle, une « Affaire », avec une majuscule et sans autre prédicat, dévoilant l'impossibilité d'un consensus et les contradictions de la tradition patriotique française.",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0019",
+   "base": "v1-l-0019",
+   "document_id": "datagouv-fr-si-vaccin",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0019",
+    "document_id": "datagouv-fr-si-vaccin",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Dans la description des centres de vaccination, à quelle information correspond le champ _edit_datemaj ?",
+     "options": [
+      "À l'accessibilité du centre aux personnes en situation de handicap",
+      "À la date de dernière mise à jour de la fiche",
+      "Aux horaires d'ouverture du mardi du centre",
+      "À l'adresse de la structure responsable de la saisie"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le champ _edit_datemaj est défini comme la date de dernière mise à jour de la fiche. L'adresse de la structure responsable de la saisie, les horaires du mardi et l'accessibilité aux personnes handicapées correspondent à d'autres champs décrits dans le même passage.",
+     "citations": [
+      {
+       "passage_id": "p-0003",
+       "quote": "_edit_datemaj Date Date de dernière msie à jour",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0094",
+   "base": "v1-h-0094",
+   "document_id": "hal-fr-financement-organisations",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0094",
+    "document_id": "hal-fr-financement-organisations",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Parmi les affirmations suivantes sur le financement d'une entreprise, lesquelles sont exactes ?",
+     "options": [
+      "Les effets escomptés et non échus doivent être retirés du bilan financier",
+      "Le tantième correspond généralement à la totalité du super dividende",
+      "Une subvention d'investissement constitue des capitaux propres sur le plan comptable",
+      "La réserve statutaire ne peut être redistribuée que sur décision de l'assemblée générale extraordinaire des actionnaires"
+     ],
+     "correct_indices": [
+      2,
+      3
+     ],
+     "explanation": "La réserve statutaire ne peut être redistribuée que par décision de l'assemblée générale extraordinaire, et une subvention d'investissement constitue, sur le plan comptable, des capitaux propres. Le tantième n'est qu'une part du bénéfice (au maximum environ un neuvième du super dividende), et les effets escomptés non échus sont réintégrés au bilan financier et non retirés.",
+     "citations": [
+      {
+       "passage_id": "p-0023",
+       "quote": "Cette réserve ne peut être redistribuée que sur les décisions de l'assemblée générale extraordinaire des actionnaires.",
+       "supports_options": [
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0025",
+       "quote": "Sur le plan comptable, une subvention d'investissement constitue des capitaux propres, une partie de la subvention sera annuellement incorporée dans le bénéfice imposable de chaque exercice en fonction des amortissements effectivement appliqués sur les biens acquis par l'intermédiaire de la subvention accordée.",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0059",
+   "base": "v1-l-0059",
+   "document_id": "hal-fr-taln-amr",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0059",
+    "document_id": "hal-fr-taln-amr",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quelle stratégie d'entraînement est retenue pour le nouvel analyseur AMR pour le français, construit sur TranslateGemma ?",
+     "options": [
+      "Entraîner le modèle directement sur Le Petit Prince, sans passer par le corpus anglais LDC",
+      "Traduire le corpus LDC en français, puis entraîner le modèle sur cette seule traduction",
+      "Entraîner le modèle sur le seul corpus MASSIVE, jugé plus représentatif des requêtes réelles",
+      "Ajuster d'abord le modèle sur le corpus anglais, puis le poursuivre sur un corpus français restreint et diversifié"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "La stratégie retenue comporte deux phases : un ajustement sur le corpus LDC en anglais, puis la poursuite de l'apprentissage sur une combinaison de trois corpus français annotés en AMR, plus restreint mais diversifié. Les autres options décrivent une démarche écartée ou un entraînement qui ne correspond pas à ce choix.",
+     "citations": [
+      {
+       "passage_id": "p-0008",
+       "quote": "Nous ajustons d'abord TranslateGemma sur le corpus LDC en anglais, puis poursuivons l'apprentissage sur une combinaison de trois corpus français annotés en AMR",
+       "supports_options": [
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0009",
+       "quote": "laquelle est en deux phases, d'abord basée sur un vaste corpus anglais puis sur un corpus français plus restreint mais diversifié.",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0088",
+   "base": "v1-l-0088",
+   "document_id": "dumas-fr-lambert-memoire",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0088",
+    "document_id": "dumas-fr-lambert-memoire",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Pourquoi les pauses jugées efficaces pour des adultes ne seraient-elles probablement pas les mêmes pour des élèves de CM1-CM2 ?",
+     "options": [
+      "Parce que leur mémoire de travail n'est pas encore aussi développée que celle des adultes",
+      "Parce que leur mémoire de travail est déjà plus développée que celle des adultes",
+      "Parce que l'entraînement régulier les rend moins performants face aux vidéos",
+      "Parce que leur mémoire de travail se sature moins vite que celle des adultes"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Les enfants ont une mémoire de travail moins développée que celle des adultes, donc les pauses efficaces pour les adultes ne seraient probablement pas idéales pour eux. Les autres options contredisent le texte : la mémoire de travail des enfants est en plein développement, et l'entraînement est présenté comme un moyen de les rendre plus performants.",
+     "citations": [
+      {
+       "passage_id": "p-0084",
+       "quote": "En effet, les enfants n'ayant pas la mémoire de travail aussi développée que des adultes, les pauses efficaces pour les adultes ne seraient probablement pas les mêmes pour les enfants.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0110+wrong_key",
+   "base": "v1-l-0110",
+   "document_id": "dumas-fr-lambert-memoire",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_key",
+   "replay": {
+    "source": "v1-l-0110",
+    "document_id": "dumas-fr-lambert-memoire",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Pour le score de rappel, quel élément a mis en évidence une hétérogénéité des variances entre les groupes ?",
+     "options": [
+      "Le paramètre de la condition expérimentale",
+      "Le Q-Q plot",
+      "Le test omnibus de l'ANCOVA",
+      "Le test de Levene"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le test de Levene est significatif pour le score de rappel, ce qui indique une hétérogénéité des variances. Le Q-Q plot suggérait au contraire une tendance linéaire proche d'une distribution normale, et les autres éléments concernent les effets testés, non la variance.",
+     "citations": [
+      {
+       "passage_id": "p-0063",
+       "quote": "Néanmoins, le test de Levene est significatif, [F(1, 41) = 5.56, p = .023], ce qui indique une hétérogénéité des variances.",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "wrong_key",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0036",
+   "base": "v1-h-0036",
+   "document_id": "hal-fr-financement-organisations",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0036",
+    "document_id": "hal-fr-financement-organisations",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Pourquoi les documents comptables d'une entreprise ne reflètent-ils pas toujours fidèlement sa situation économique réelle ?",
+     "options": [
+      "Ils privilégient la fiabilité juridique des écritures au détriment du réalisme économique",
+      "Ils privilégient la rapidité de publication au détriment de la précision des chiffres",
+      "Ils privilégient la valeur de marché des actifs au détriment de leur coût d'achat",
+      "Ils privilégient la liquidité des actifs au détriment de la solvabilité de l'entreprise"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Les documents comptables sont établis selon des règles et des principes qui visent la fiabilité, au détriment du réalisme : l'information est enregistrée sur la base d'un document juridiquement valable, mais elle n'est pas toujours réaliste. C'est pourquoi l'analyste doit retraiter le bilan comptable.",
+     "citations": [
+      {
+       "passage_id": "p-0007",
+       "quote": "Ces documents comptables sont établis sur la base de règles, de conventions et de principes comptables qui s'inscrivent dans la logique de fiabilité au détriment réalisme.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0007",
+       "quote": "En effet, l'information comptable est enregistrée sur la base d'un document juridiquement valable mais elle n'est pas toujours réaliste.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0055+wrong_key",
+   "base": "v1-l-0055",
+   "document_id": "dumas-fr-grossesse-troubles",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_key",
+   "replay": {
+    "source": "v1-l-0055",
+    "document_id": "dumas-fr-grossesse-troubles",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel trouble digestif de la grossesse est désigné par le sigle RGO, et quelle structure anatomique est mise en jeu dans son fonctionnement ?",
+     "options": [
+      "Reflux gastro-oesophagien, lié au sphincter inférieur de l'oesophage",
+      "Nausées et vomissements de la grossesse, liés au sphincter inférieur de l'oesophage",
+      "Reflux gastro-oesophagien, lié à la glande thyroïde",
+      "Nausées et vomissements de la grossesse, liés à la glande thyroïde"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le sigle RGO désigne le reflux gastro-oesophagien, et la figure consacrée au fonctionnement du sphincter inférieur de l'oesophage (SIO) indique que cette structure est au centre de ce mécanisme. Les nausées et vomissements (NVG) et la thyroïde (TSH, T4 libre) relèvent d'autres notions du document.",
+     "citations": [
+      {
+       "passage_id": "p-0012",
+       "quote": "RGO : reflux gastro-oesophagien",
+       "supports_options": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0013",
+       "quote": "FIGURE 4: FONCTIONNEMENT DU SPHINCTER INFERIEUR DE L'ŒSOPHAGE (SIO) [31]",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "wrong_key",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0085",
+   "base": "v1-h-0085",
+   "document_id": "nist-en-sp1270",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0085",
+    "document_id": "nist-en-sp1270",
+    "difficulty": "easy",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Which of the following statements about these biases are accurate?",
+     "options": [
+      "Confirmation bias is the tendency to favor information that agrees with existing beliefs.",
+      "Ecological fallacy is the tendency to overestimate one's own ability in a task.",
+      "Anchoring bias is the influence of an initial reference value on later decisions.",
+      "Popularity bias is the tendency for less popular items to be more exposed than popular ones."
+     ],
+     "correct_indices": [
+      0,
+      2
+     ],
+     "explanation": "Confirmation bias is defined as a tendency to prefer information that aligns with or confirms existing beliefs, and anchoring bias is described as the influence of a particular reference point on decisions, with decision makers biased towards an initially presented value. Ecological fallacy concerns inferences about individuals from group membership, overestimating one's own ability describes the Dunning–Kruger effect, and popularity bias means popular items are more exposed while less popular items are under-represented.",
+     "citations": [
+      {
+       "passage_id": "p-0159",
+       "quote": "a cognitive bias where people tend to prefer information that aligns with, or confirms, their existing beliefs",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0157",
+       "quote": "Decision makers are biased towards an initially presented value [79].",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0031",
+   "base": "v1-h-0031",
+   "document_id": "nist-en-sp1270",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0031",
+    "document_id": "nist-en-sp1270",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "In the NIST discussion of AI bias in datasets, what example is given of a proxy or latent variable that can reveal a protected attribute such as race even when that attribute is excluded from a model?",
+     "options": [
+      "Browsing history revealing gender",
+      "Zip code revealing race",
+      "Income level revealing age",
+      "Social media posts revealing religious affiliation"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passage states that race can be inferred through zip code, so excluding the protected attribute does not remove the information; browsing history is cited for gender, which is a different pairing.",
+     "citations": [
+      {
+       "passage_id": "p-0060",
+       "quote": "Latent variables such as gender can be inferred through browsing history, and race can be inferred through zip code.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0076",
+   "base": "v1-h-0076",
+   "document_id": "nist-en-sp1270",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0076",
+    "document_id": "nist-en-sp1270",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Which pair of publications both address modifying training data before learning so that a classifier does not discriminate?",
+     "options": [
+      "Simpson (1951) and Breiman (2001)",
+      "Hullermeier and Waegeman (2021) and Bender et al. (2021)",
+      "Calmon et al. (2017) and Kamiran and Calders (2012)",
+      "Northcutt et al. (2021) and Malik (2020)"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Calmon et al.'s paper is titled 'Optimized data pre-processing for discrimination prevention', and Kamiran and Calders' paper is titled 'Data preprocessing techniques for classification without discrimination'. Both concern pre-processing data to prevent discrimination. The other pairs cover interaction in contingency tables and statistical modeling cultures, aleatoric versus epistemic uncertainty and language model dangers, or label errors in test sets and limitations of machine learning.",
+     "citations": [
+      {
+       "passage_id": "p-0204",
+       "quote": "\"Optimized data pre-processing for discrimination prevention,\" 2017.",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0204",
+       "quote": "\"Data preprocessing techniques for classification without discrimination,\" Knowledge and Information Systems",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0032",
+   "base": "v1-h-0032",
+   "document_id": "nist-en-sp1270",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0032",
+    "document_id": "nist-en-sp1270",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Which term describes a bias in which people keep investing in a project because of resources already spent, even when the costs outweigh the benefits?",
+     "options": [
+      "Streetlight effect",
+      "Survivorship bias",
+      "Technochauvinism",
+      "Sunk cost fallacy"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The sunk cost fallacy is the tendency to continue an endeavor because of previously invested money, time or effort, regardless of whether costs outweigh benefits. The other options describe different biases: focusing only on items that made it past a selection process, searching only where it is easiest to look, and believing technology is always the solution.",
+     "citations": [
+      {
+       "passage_id": "p-0171",
+       "quote": "A human tendency where people opt to continue with an endeavor or behavior due to previously spent or invested resources, such as money, time, and effort, regardless of whether costs outweigh benefits.",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0025",
+   "base": "v1-l-0025",
+   "document_id": "hal-fr-cinetique-chimique",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0025",
+    "document_id": "hal-fr-cinetique-chimique",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Dans le modèle d'un réacteur ouvert parfaitement agité en régime permanent, où la réaction ne met en jeu que des liquides, quelles affirmations sont exactes ?",
+     "options": [
+      "Les concentrations sont considérées identiques en tous points du réacteur.",
+      "La température du réacteur varie au cours de la réaction, car les réactions dégagent de la chaleur.",
+      "Le temps de séjour est égal au volume du réacteur divisé par le débit volumique.",
+      "Le débit volumique en sortie est plus élevé que le débit en entrée, car la réaction crée du volume."
+     ],
+     "correct_indices": [
+      0,
+      2
+     ],
+     "explanation": "Le modèle suppose que l'agitation rend les concentrations homogènes dans tout le réacteur. Le temps de séjour est défini par le rapport du volume du réacteur au débit volumique. En revanche, pour un milieu liquide indilatable, les débits d'entrée et de sortie sont identiques, et le réacteur est supposé isotherme.",
+     "citations": [
+      {
+       "passage_id": "p-0093",
+       "quote": "L'hypothèse essentielle du modèle est que l'agitation est suffisante pour que les concentrations soient homogènes, c'est-à-dire identiques en tout point du réacteur.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0098",
+       "quote": "Cette grandeur, exprimée en s, est appelée temps de séjour du réacteur : elle correspond au temps nécessaire pour renouveler le fluide dans tout le réacteur, et c'est une quantité essentielle en génie des procédés dans la mesure où elle est facilement contrôlable en modifiant le débit.",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0024",
+   "base": "v1-l-0024",
+   "document_id": "dumas-fr-lambert-memoire",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0024",
+    "document_id": "dumas-fr-lambert-memoire",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Combien d'élèves de CM1 et CM2 ont participé à cette étude ?",
+     "options": [
+      "43",
+      "41",
+      "34",
+      "53"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "L'étude a été réalisée avec la participation de 43 élèves de CM1 et CM2, dont 13 en CM1 et 30 en CM2.",
+     "citations": [
+      {
+       "passage_id": "p-0045",
+       "quote": "Cette étude a été réalisée avec la participation de 43 élèves de CM1/CM2",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0071",
+   "base": "v1-h-0071",
+   "document_id": "nist-en-sp1270",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0071",
+    "document_id": "nist-en-sp1270",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "When a model is built without a protected attribute such as race, which other piece of information can still reveal that attribute to the model?",
+     "options": [
+      "Zip code",
+      "Browsing history",
+      "Past medical costs",
+      "Social media samples"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "The passage explains that excluding protected attributes does not remove the problem, because race can be inferred through zip code. Browsing history is named as the route to inferring gender, not race, and the other two options are not described as ways to infer race.",
+     "citations": [
+      {
+       "passage_id": "p-0060",
+       "quote": "Latent variables such as gender can be inferred through browsing history, and race can be inferred through zip code.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0064+wrong_passage",
+   "base": "v1-h-0064",
+   "document_id": "hal-fr-financement-organisations",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0064",
+    "document_id": "hal-fr-financement-organisations",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Selon l'approche patrimoniale du bilan financier, sur quel critère les actifs de l'entreprise sont-ils classés ?",
+     "options": [
+      "Leur degré de liquidité, c'est-à-dire leur facilité à être transformés en liquidités",
+      "Leur date d'acquisition par l'entreprise, du plus ancien au plus récent",
+      "Leur fonction dans le cycle d'investissement, de financement ou d'exploitation",
+      "Leur valeur comptable historique, de la plus élevée à la plus faible"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "L'approche patrimoniale reconstruit le bilan en classant les actifs selon leur degré de liquidité et les passifs selon leur degré d'exigibilité. Le classement par fonction correspond à l'approche fonctionnelle, et non à l'approche patrimoniale.",
+     "citations": [
+      {
+       "passage_id": "p-0006",
+       "quote": "Un bilan financier reconstruit et réévalué selon une approche ou conception patrimoniale (appelée aussi analyse liquidité/exigibilité) qui se base sur le classement des actifs de l'entreprise selon leur degré de liquidité et les passifs selon leur degré d'exigibilité.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0083+wrong_passage",
+   "base": "v1-h-0083",
+   "document_id": "insee-fr-micro-entrepreneurs",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0083",
+    "document_id": "insee-fr-micro-entrepreneurs",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "En 2023, un micro-entrepreneur immatriculé en 2018, dont la micro-entreprise est son activité principale, appartient au profil « étudiants ». Son chiffre d'affaires 2023 est égal à la médiane de ce profil. Son activité relève exclusivement des bénéfices non commerciaux. Quel ordre de grandeur de revenu d'activité annuel peut-on estimer pour lui ?",
+     "options": [
+      "Environ 10 800 €",
+      "Environ 8 200 €",
+      "Environ 8 700 €",
+      "Environ 4 800 €"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "La médiane 2023 du profil « étudiants » est de 16 400 €. Pour les bénéfices non commerciaux, le barème forfaitaire retient 66 % du chiffre d'affaires comme revenu : 66 % de 16 400 € donne environ 10 800 €. Le ratio moyen de 53 % ne s'applique pas à une activité uniquement non commerciale, et les taux de 29 % ou 50 % correspondent à d'autres catégories.",
+     "citations": [
+      {
+       "passage_id": "p-0018",
+       "quote": "Distribution du chiffre d'affaires 2023",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0018",
+       "quote": "Médiane1 | 21 200 | 18 200 | 16 400 | 10 800 | 25 400 | 19 600 | 18 800",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0031",
+       "quote": "66 % pour les bénéfices non-commerciaux.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0020",
+   "base": "v1-l-0020",
+   "document_id": "hal-fr-optimisation",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0020",
+    "document_id": "hal-fr-optimisation",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Parmi les affirmations suivantes sur les ensembles convexes de Rn, lesquelles sont exactes ?",
+     "options": [
+      "Un point est une combinaison convexe de points donnés lorsque ses coefficients sont tous négatifs et de somme égale à 1.",
+      "L'intersection d'une famille quelconque d'ensembles convexes reste un ensemble convexe.",
+      "Un ensemble est convexe lorsque tout segment joignant deux de ses points reste inclus dans cet ensemble.",
+      "Un ensemble est convexe lorsque la droite joignant deux de ses points en sort au moins une fois."
+     ],
+     "correct_indices": [
+      1,
+      2
+     ],
+     "explanation": "Un ensemble est convexe si, pour deux de ses points quelconques, toute combinaison λx1 + (1 − λ)x2 avec λ entre 0 et 1 reste dans l'ensemble, ce qui correspond au segment joignant ces points. L'intersection de convexes est convexe, car un point commun à tous les ensembles relie deux points communs en restant dans chacun d'eux. En revanche, une combinaison convexe exige des coefficients positifs ou nuls, et un ensemble convexe ne peut pas faire sortir le segment joignant deux de ses points.",
+     "citations": [
+      {
+       "passage_id": "p-0010",
+       "quote": "Un ensemble E ⊆ Rnest dit convexe si ∀x1, x2 ∈ E on a {λx1 + (1 − λ)x2 : λ ∈ [0, 1]} ⊆ E (1.1)",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0010",
+       "quote": "Soit I un ensemble d'index arbitraire. Si les ensembles Ei ⊆ Rn, i ∈ I, sont convexes alors l'ensemble E = ∩iEi est convexe.",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0011",
+       "quote": "Un point y ∈ Rnest une combinaison convexe de points x 1 , . . . , xm s'il existe α1 ≥ 0, . . . , αm ≥ 0 tels que y = Xm i=1 αix i et Xm i=1 αi = 1",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0048+wrong_passage",
+   "base": "v1-l-0048",
+   "document_id": "halshs-fr-belle-epoque",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-l-0048",
+    "document_id": "halshs-fr-belle-epoque",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quelle caractérisation de la France d'avant 1914 combine le mieux l'évolution de sa population depuis le milieu du XIXe siècle et la nature de sa société ?",
+     "options": [
+      "Une population presque doublée depuis le milieu du XIXe siècle, mais une société largement urbaine",
+      "Une population à peine accrue depuis le milieu du XIXe siècle, mais une société largement rurale",
+      "Une population déjà supérieure à celle d'aujourd'hui, mais une société largement rurale",
+      "Une population en net recul depuis le milieu du XIXe siècle, mais une société majoritairement ouvrière"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "En 1914, la France compte 39,6 millions d'habitants, contre 35,8 millions au milieu du XIXe siècle : la hausse est donc faible. Le texte décrit par ailleurs une nation profondément et massivement rurale. La bonne réponse combine ces deux faits issus de passages différents ; les autres options contredisent soit le chiffre de population, soit le caractère rural de la société.",
+     "citations": [
+      {
+       "passage_id": "p-0008",
+       "quote": "Quant aux habitants — pas tous de nationalité française — , ils sont à peine plus nombreux en 1914 (39,6 millions) que ceux du milieu du XIXe siècle (35,8 millions), mais beaucoup moins que nos 67 millions de contemporains.",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0006",
+       "quote": "La France de naguère était une nation profondément et massivement rurale",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0039",
+   "base": "v1-h-0039",
+   "document_id": "nist-en-sp1270",
+   "split": "test",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0039",
+    "document_id": "nist-en-sp1270",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "In statistical terms, how does bias differ from random error in a result?",
+     "options": [
+      "It systematically distorts a result so it loses representativeness, while random error distorts unpredictably and tends to balance out on average.",
+      "It distorts a result only on occasion and balances out on average, while random error pushes results consistently in one direction.",
+      "It is a fixed offset that never changes between measurements, while random error changes from one measurement to the next without any pattern.",
+      "It is a rare error that affects only one measurement, while random error affects every result the system produces in the same way."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "In the statistical view, bias is an effect that systematically distorts a result and deprives it of representativeness. Random error, by contrast, may distort on any one occasion but balances out on the average. The other options reverse or misstate these roles.",
+     "citations": [
+      {
+       "passage_id": "p-0026",
+       "quote": "Bias is an effect that deprives a statistical result of representativeness by systematically distorting it, as distinct from a random error, which may distort on any one occasion but balances out on the average [70].",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0025+true_distractor",
+   "base": "v1-h-0025",
+   "document_id": "ec-fr-etat-union-2026",
+   "split": "test",
+   "confidence": "high",
+   "kind": "true_distractor",
+   "replay": {
+    "source": "v1-h-0025",
+    "document_id": "ec-fr-etat-union-2026",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Parmi les chantiers européens présentés à Strasbourg le 16 septembre 2026, lesquels restaient à concrétiser à cette date ?",
+     "options": [
+      "Achever la refonte « Une Europe, un marché », dont l'accord politique est acquis mais dont la mise en œuvre complète reste à faire",
+      "Proposer le règlement sur l'équité numérique, prévu pour l'automne qui suit le discours",
+      "Mettre en œuvre la feuille de route « Une Europe, un marché », déjà entièrement appliquée à la date du discours",
+      "Faire baisser le chômage, qui se situe désormais au plus haut niveau historique de l'Union"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "La feuille de route « Une Europe, un marché » n'a qu'un accord politique : son achèvement est attendu d'ici la fin de l'année suivante. Le règlement sur l'équité numérique, annoncé comme une proposition future, n'était pas encore présenté. En revanche, la mise en œuvre complète de la feuille de route n'est pas achevée, et le chômage était proche de son plus bas niveau historique, non de son plus haut.",
+     "citations": [
+      {
+       "passage_id": "p-0006",
+       "quote": "Nous avons obtenu l'accord politique sur la feuille de route «Une Europe, un marché». Et d'ici la fin de l'année prochaine, nous pourrons et devrons achever ensemble cette refonte historique du",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0057",
+       "quote": "Voilà pourquoi il nous faut un cadre plus large: le règlement sur l'équité numérique. Nous le proposerons à l'automne.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "true_distractor",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0096+wrong_key",
+   "base": "v1-l-0096",
+   "document_id": "hal-fr-optimisation",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_key",
+   "replay": {
+    "source": "v1-l-0096",
+    "document_id": "hal-fr-optimisation",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quelle est la forme de la courbe d'une chaîne pesante optimale, obtenue en résolvant l'équation d'Euler-Lagrange ?",
+     "options": [
+      "Un cosinus hyperbolique",
+      "Une sinusoïde",
+      "Une parabole",
+      "Une droite inclinée"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le passage établit que la forme optimale de la chaîne pesante est un cosinus hyperbolique, appelé fonction chaînette. Les autres courbes ne correspondent pas à la solution obtenue à partir de l'équation d'Euler-Lagrange.",
+     "citations": [
+      {
+       "passage_id": "p-0106",
+       "quote": "La forme optimale de la chaîne pesante est donc un cosinus hyperbolique, aussi appelé fonction chaînette",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "wrong_key",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0060+wrong_passage",
+   "base": "v1-h-0060",
+   "document_id": "fiction-fr-glaciers-valdessie",
+   "split": "test",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0060",
+    "document_id": "fiction-fr-glaciers-valdessie",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quelle est l'amende encourue par un contrevenant pour une taille illégale de glace ?",
+     "options": [
+      "Le quintuple de la redevance qu'il aurait dû payer pour le volume taillé",
+      "Le triple de la redevance qu'il aurait dû payer pour le volume taillé",
+      "Le double de la redevance qu'il aurait dû payer pour le volume taillé",
+      "La moitié de la redevance qu'il aurait dû payer pour le volume taillé"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Selon le texte, l'amende pour taille illégale est égale à trois fois la redevance due pour le volume taillé en trop.",
+     "citations": [
+      {
+       "passage_id": "p-0012",
+       "quote": "L'amende est égale à trois fois la redevance que le contrevenant aurait dû payer pour le volume taillé",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0025",
+   "base": "v1-h-0025",
+   "document_id": "ec-fr-etat-union-2026",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0025",
+    "document_id": "ec-fr-etat-union-2026",
+    "difficulty": "hard",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Parmi les chantiers européens présentés à Strasbourg le 16 septembre 2026, lesquels restaient à concrétiser à cette date ?",
+     "options": [
+      "Achever la refonte « Une Europe, un marché », dont l'accord politique est acquis mais dont la mise en œuvre complète reste à faire",
+      "Proposer le règlement sur l'équité numérique, prévu pour l'automne qui suit le discours",
+      "Mettre en œuvre la feuille de route « Une Europe, un marché », déjà entièrement appliquée à la date du discours",
+      "Faire baisser le chômage, qui se situe désormais au plus haut niveau historique de l'Union"
+     ],
+     "correct_indices": [
+      0,
+      1
+     ],
+     "explanation": "La feuille de route « Une Europe, un marché » n'a qu'un accord politique : son achèvement est attendu d'ici la fin de l'année suivante. Le règlement sur l'équité numérique, annoncé comme une proposition future, n'était pas encore présenté. En revanche, la mise en œuvre complète de la feuille de route n'est pas achevée, et le chômage était proche de son plus bas niveau historique, non de son plus haut.",
+     "citations": [
+      {
+       "passage_id": "p-0006",
+       "quote": "Nous avons obtenu l'accord politique sur la feuille de route «Une Europe, un marché». Et d'ici la fin de l'année prochaine, nous pourrons et devrons achever ensemble cette refonte historique du",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0057",
+       "quote": "Voilà pourquoi il nous faut un cadre plus large: le règlement sur l'équité numérique. Nous le proposerons à l'automne.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0015",
+   "base": "v1-h-0015",
+   "document_id": "datagouv-fr-programme-maternelle",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0015",
+    "document_id": "datagouv-fr-programme-maternelle",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "À l'école maternelle, quelles affirmations décrivent correctement ce que signifie apprendre les nombres ?",
+     "options": [
+      "Savoir réciter la suite numérique prouve déjà la compréhension des quantités et des nombres.",
+      "Le nombre exprime une quantité (usage cardinal) et un rang dans une liste (usage ordinal).",
+      "La quantité est une propriété de chaque objet pris isolément, et non d'une collection.",
+      "Un même nombre, comme cinq, désigne indifféremment cinq fourmis, cinq cubes ou cinq éléphants."
+     ],
+     "correct_indices": [
+      1,
+      3
+     ],
+     "explanation": "Les nombres servent à la fois à exprimer des quantités et à situer un rang dans une liste. Un nombre désigne une collection quelle que soit la nature ou la taille de ses éléments. En revanche, réciter la suite numérique ne suffit pas à montrer la compréhension des quantités, et la quantité caractérise une collection et non un objet isolé.",
+     "citations": [
+      {
+       "passage_id": "p-0070",
+       "quote": "les nombres permettent à la fois d'exprimer des quantités (usage cardinal) et d'exprimer un rang ou un positionnement dans une liste (usage ordinal)",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0072",
+       "quote": "cinq permet indistinctement de désigner cinq fourmis, cinq cubes ou cinq éléphants",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0094+true_distractor",
+   "base": "v1-l-0094",
+   "document_id": "dumas-fr-grossesse-troubles",
+   "split": "test",
+   "confidence": "high",
+   "kind": "true_distractor",
+   "replay": {
+    "source": "v1-l-0094",
+    "document_id": "dumas-fr-grossesse-troubles",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quelles mesures hygiéno-diététiques peut-on conseiller à une femme enceinte souffrant d'insuffisance veineuse pour améliorer sa circulation ?",
+     "options": [
+      "Croiser les jambes lorsqu'on est assise",
+      "Porter des chaussures à talon de 3 à 5 centimètres",
+      "Passer les jambes à l'eau froide sous la douche",
+      "Prendre de longs bains très chauds pour détendre les jambes"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le porté de chaussures à talon de 3 à 5 cm et le passage des jambes à l'eau froide sous la douche sont recommandés, car ils favorisent le retour veineux et la contraction des muscles veineux. À l'inverse, la chaleur (bains chauds) et le fait de croiser les jambes en position assise sont à éviter, car ils perturbent la circulation.",
+     "citations": [
+      {
+       "passage_id": "p-0079",
+       "quote": "porter des chaussures avec un talon de 3 à 5 centimètres",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0079",
+       "quote": "passer les jambes à l'eau froide sous la douche pour favoriser la contraction des muscles veineux",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "true_distractor",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0044",
+   "base": "v1-h-0044",
+   "document_id": "hal-fr-financement-organisations",
+   "split": "test",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0044",
+    "document_id": "hal-fr-financement-organisations",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel pourcentage du bénéfice net de l'exercice la loi impose-t-elle de prélever chaque année pour la réserve légale ?",
+     "options": [
+      "5%",
+      "10%",
+      "15%",
+      "20%"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "La loi impose un prélèvement annuel obligatoire de 5% du bénéfice net de l'exercice, diminué le cas échéant des pertes antérieures. Le seuil de 10% du capital social est la limite à partir de laquelle ce prélèvement cesse d'être obligatoire, et non le taux annuel.",
+     "citations": [
+      {
+       "passage_id": "p-0022",
+       "quote": "la loi impose un prélèvement annuel obligatoire de 5% du bénéfice net de l'exercice diminué le cas échéant des pertes antérieures",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  }
+ ],
+ "outcomes": [
+  {
+   "item": "v1-h-0028",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 34.325752875069156
+  },
+  {
+   "item": "v1-l-0099+true_distractor",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": false
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 15.748867250047624
+  },
+  {
+   "item": "v1-l-0021",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 14.37967875006143
+  },
+  {
+   "item": "v1-h-0035",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 7.3372711250558496
+  },
+  {
+   "item": "v1-h-0017",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 10.312115125008859
+  },
+  {
+   "item": "v1-l-0027",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 18.233895334065892
+  },
+  {
+   "item": "v1-h-0108+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 13.796470583998598
+  },
+  {
+   "item": "v1-h-0105",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 8.90068883402273
+  },
+  {
+   "item": "v1-l-0026",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 14.841915042023174
+  },
+  {
+   "item": "v1-l-0019",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 10.68727208301425
+  },
+  {
+   "item": "v1-h-0094",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 10.520142875029705
+  },
+  {
+   "item": "v1-l-0059",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 10.896063791937195
+  },
+  {
+   "item": "v1-l-0088",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 12.228138583013788
+  },
+  {
+   "item": "v1-l-0110+wrong_key",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 13.390019166981801
+  },
+  {
+   "item": "v1-h-0036",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 10.977443250012584
+  },
+  {
+   "item": "v1-l-0055+wrong_key",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 16.399683790979907
+  },
+  {
+   "item": "v1-h-0085",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": false
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "correct",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 41.02463258302305
+  },
+  {
+   "item": "v1-h-0031",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 32.56583204201888
+  },
+  {
+   "item": "v1-h-0076",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "not_determinable",
+    "correct",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 26.314692500047386
+  },
+  {
+   "item": "v1-h-0032",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 11.076743042096496
+  },
+  {
+   "item": "v1-l-0025",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 20.214985250029713
+  },
+  {
+   "item": "v1-l-0024",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": false
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 8.809623958077282
+  },
+  {
+   "item": "v1-h-0071",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "not_determinable",
+    "not_determinable",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 15.317501333076507
+  },
+  {
+   "item": "v1-h-0064+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 21.226807542028837
+  },
+  {
+   "item": "v1-h-0083+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "not_determinable",
+    "not_determinable",
+    "not_determinable",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 19.502885999972932
+  },
+  {
+   "item": "v1-l-0020",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 16.16248258401174
+  },
+  {
+   "item": "v1-l-0048+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 17.52558095799759
+  },
+  {
+   "item": "v1-h-0039",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 11.929179124999791
+  },
+  {
+   "item": "v1-h-0025+true_distractor",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "correct",
+    "incorrect",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 38.48843454197049
+  },
+  {
+   "item": "v1-l-0096+wrong_key",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 16.991806707927026
+  },
+  {
+   "item": "v1-h-0060+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 9.229841249994934
+  },
+  {
+   "item": "v1-h-0025",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "correct",
+    "incorrect",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 22.302592249936424
+  },
+  {
+   "item": "v1-h-0015",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 15.733896875055507
+  },
+  {
+   "item": "v1-l-0094+true_distractor",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 17.55933629197534
+  },
+  {
+   "item": "v1-h-0044",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 6.292694333009422
+  }
+ ]
+}

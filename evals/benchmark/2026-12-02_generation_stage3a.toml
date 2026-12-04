@@ -1,0 +1,16 @@
+# Stage 3a of the 2026-12-02 model benchmark: lower reasoning effort for the two generation
+# candidates whose stage-2 shortfall came from reasoning cost or latency (inkling-2-mini:
+# 97 % delivery but reference cost and 114 s p95; deepseek-v4-flash-0731: -20 % cost but
+# deadline-limited at 120 s). Verifier fixed to openai/gpt-6-luna.
+
+[[generation]]
+model = "thinkingmachines/inkling-2-mini"
+reasoning = "medium"
+
+[[generation]]
+model = "thinkingmachines/inkling-2-mini"
+reasoning = "low"
+
+[[generation]]
+model = "deepseek/deepseek-v4-flash-0731"
+reasoning = "low"

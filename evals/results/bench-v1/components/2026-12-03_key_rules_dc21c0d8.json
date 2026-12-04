@@ -1,0 +1,115 @@
+{
+  "blind_cost_per_call_usd": 0.00039690143437499996,
+  "blind_model": "deepseek/deepseek-v4-flash-0731",
+  "date": "2026-12-03",
+  "replays": [
+    {
+      "blind_calls": 6,
+      "cost_per_verification_usd": {},
+      "escalate_blind_calls": 0,
+      "escalate_missing_blind": 0,
+      "escalated": null,
+      "evidence": "top3",
+      "groups": {
+        "true_distractor": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 39
+        },
+        "uncited_true_distractor": {
+          "accepted": {
+            "by_type": 3,
+            "lenient": 3,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 37
+        },
+        "wrong_key": {
+          "accepted": {
+            "by_type": 0,
+            "lenient": 0,
+            "lenient_blind": 0,
+            "strict": 0
+          },
+          "judged": 38
+        },
+        "wrong_passage": {
+          "accepted": {
+            "by_type": 32,
+            "lenient": 32,
+            "lenient_blind": 29,
+            "strict": 29
+          },
+          "judged": 38
+        }
+      },
+      "missing_blind": 6,
+      "name": "2026-12-03_replay_bench-v1_openai-gpt-oss-120b_plant-true_distractor+uncited_true_distractor+wrong_key+wrong_passage_s0_n40_dcb2f3dd",
+      "suite": "bench-v1"
+    }
+  ],
+  "suites": [
+    {
+      "cost_per_attempt_usd": 0.0018936495147058822,
+      "escalation_cost_usd": null,
+      "fixed_cost_usd": 0.01325542,
+      "recorded_attempts": 544,
+      "recorded_delivered": 359,
+      "rules": {
+        "by_type": {
+          "attempts": 484,
+          "blind_calls": 0,
+          "delivered": 363,
+          "escalations": 0,
+          "first_pass_rejections": 83,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 42
+        },
+        "lenient": {
+          "attempts": 469,
+          "blind_calls": 0,
+          "delivered": 363,
+          "escalations": 0,
+          "first_pass_rejections": 76,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 52
+        },
+        "lenient_blind": {
+          "attempts": 473,
+          "blind_calls": 53,
+          "delivered": 363,
+          "escalations": 0,
+          "first_pass_rejections": 79,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 49
+        },
+        "strict": {
+          "attempts": 544,
+          "blind_calls": 0,
+          "delivered": 359,
+          "escalations": 0,
+          "first_pass_rejections": 119,
+          "initial_slots": 364,
+          "missing_blind": 0,
+          "missing_escalation": 0,
+          "relaxed_deliveries": 0
+        }
+      },
+      "sources": [
+        "2026-12-03_full_4627ea8a_nojudge"
+      ],
+      "suite": "bench-v1:full"
+    }
+  ]
+}

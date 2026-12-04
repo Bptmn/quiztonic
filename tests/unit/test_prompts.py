@@ -1,0 +1,259 @@
+from importlib import resources
+
+import pytest
+
+from quiztonic.generation.generator import (
+    DIFFICULTY_DEFINITIONS,
+    DIFFICULTY_RUBRIC,
+    rubric_version,
+    target_definition,
+)
+from quiztonic.llm.prompts import prompt_version, render, with_cache_breakpoint
+
+GENERATION_VARS = {
+    "language": "fr",
+    "question_type": "single",
+    "difficulty": "easy",
+    "difficulty_definition": "recall of one explicit fact",
+    "difficulty_rubric": DIFFICULTY_RUBRIC,
+    "passages": '<passage id="p-0001" page="1">x</passage>',
+    "related_passages": "",
+    "previous_attempt": "",
+    "failures": "",
+}
+VERIFICATION_VARS = {
+    "question": "Q?",
+    "cited_passages": '<passage id="p-0001" page="1">x</passage>',
+    "evidence": '<passage id="p-0002" page="2">y</passage>',
+    "difficulty": "easy",
+    "difficulty_definition": "recall of one explicit fact",
+}
+
+
+def test_render_substitutes_and_versions() -> None:
+    msgs = render("generation", **GENERATION_VARS)
+    assert msgs[0].type == "system" and msgs[1].type == "human"
+    assert 'id="p-0001"' in str(msgs[1].content)
+    assert len(prompt_version("generation")) == 12
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_render_verification_and_judge(name: str) -> None:
+    msgs = render(name, **VERIFICATION_VARS)  # type: ignore[arg-type]
+    assert "p-0002" in str(msgs[1].content)
+    assert "Q?" in str(msgs[1].content)
+    assert len(prompt_version(name)) == 12
+
+
+@pytest.mark.parametrize("name", ["generation", "verification", "judge"])
+def test_system_part_treats_passages_as_data(name: str) -> None:
+    vars_ = GENERATION_VARS if name == "generation" else VERIFICATION_VARS
+    system = str(render(name, **vars_)[0].content)  # type: ignore[arg-type]
+    assert "<passage>" in system and "never" in system.lower()
+
+
+def test_missing_variable_raises_key_error() -> None:
+    with pytest.raises(KeyError):
+        render("generation", language="fr")
+
+
+def test_generation_prompt_carries_the_rules() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    for needle in (
+        "verbatim",
+        "all of the above",
+        "none of the above",
+        "at least 2",
+        "according to",
+    ):
+        assert needle in text
+
+
+def test_difficulty_rubric_lists_every_level_from_the_definitions() -> None:
+    lines = DIFFICULTY_RUBRIC.splitlines()
+    assert lines == [f"- {level}: {text}" for level, text in DIFFICULTY_DEFINITIONS.items()]
+    assert [line.split(":")[0] for line in lines] == ["- easy", "- medium", "- hard"]
+
+
+@pytest.mark.parametrize("name", ["generation", "verification", "judge"])
+def test_no_prompt_keeps_its_own_copy_of_a_difficulty_definition(name: str) -> None:
+    # Single source of truth: the definitions only reach the prompts through DIFFICULTY_*.
+    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    for definition in DIFFICULTY_DEFINITIONS.values():
+        assert definition not in template
+    assert "$difficulty_definition" in template
+
+
+def test_generator_sees_the_whole_rubric() -> None:
+    system = str(render("generation", **GENERATION_VARS)[0].content)
+    assert DIFFICULTY_RUBRIC in system
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_verifier_and_judge_check_only_the_target_definition(name: str) -> None:
+    # Shown every level, the verifier classified paraphrased medium questions as easy (12b).
+    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    assert "$difficulty_rubric" not in template
+    system = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
+    assert "(easy: recall of one explicit fact)" in system
+
+
+def test_easy_and_medium_definitions_are_the_prd_ones() -> None:
+    assert (
+        DIFFICULTY_DEFINITIONS["easy"] == "recall of one explicit fact stated in a single passage"
+    )
+    assert (
+        DIFFICULTY_DEFINITIONS["medium"] == "comprehension or application (rephrasing, an example)"
+    )
+
+
+def test_hard_definition_is_operational() -> None:
+    hard = DIFFICULTY_DEFINITIONS["hard"]
+    assert hard.startswith(
+        "inference or synthesis across several passages, or a fine distinction between close "
+        "notions"
+    )
+    assert "different passages" in hard and "restates a single sentence" in hard
+
+
+def test_generation_prompt_carries_the_distractor_and_hard_question_rules() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    for needle in (
+        "mutually exclusive",
+        "the passages do not settle",
+        "ruled out by the stem's wording",
+        "the explanation",
+        "at least one fact from another passage",
+    ):
+        assert needle in text
+
+
+def test_generation_prompt_asks_for_rival_answers() -> None:
+    # Guessability study (docs/research/GUESSABILITY.md, option A): distractors that do not answer
+    # the stem were the main common-sense cue; rule 11 (no inverted stem) stays alongside.
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    for needle in (
+        "a rival answer to the exact question asked",
+        "fits every word and presupposition of the stem",
+        "A true statement that does not answer the question is not a distractor",
+        "as if you had never seen the passages",
+        "must not repeat a distinctive word or phrase of the stem",
+        "each half appears in exactly two options",
+        "Never write an inverted stem",
+    ):
+        assert needle in text
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_verifier_and_judge_share_the_prd_criteria_c_and_d(name: str) -> None:
+    text = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
+    # (c) keeps the PRD F-13 wording; the carve-out is not absolute (ruling R26).
+    assert (
+        "the incorrect options are of the same nature as the correct answers, neither absurd "
+        "nor trivially false" in text
+    )
+    assert (
+        "Being contradicted by the passages is required of a distractor and is not by itself a "
+        "reason to fail (c)" in text
+    )
+    assert "never fail (c)" not in text
+    # (d) is conformity to the target definition, not a floor.
+    assert "no simpler and no more demanding than that definition" in text
+    assert "not from the length or the framing of the stem" in text
+
+
+def test_generation_prompt_says_how_to_reach_each_level() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    guidance = text.split("How to reach each level:")[1].split("## Rules")[0]
+    for level in ("easy", "medium", "hard"):
+        assert f"- {level}:" in guidance
+    assert "in your own words" in guidance
+    assert "or equivalents in $language" not in text and "or equivalents in fr" in text
+
+
+def test_target_definition_adds_the_multiple_note_to_easy_only() -> None:
+    easy = DIFFICULTY_DEFINITIONS["easy"]
+    assert target_definition("easy", "single") == easy
+    assert target_definition("easy", "multiple") == (
+        f"{easy}; for a multiple question, one explicit fact per correct option"
+    )
+    for level in ("medium", "hard"):
+        for question_type in ("single", "multiple"):
+            assert target_definition(level, question_type) == DIFFICULTY_DEFINITIONS[level]  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("name", ["verification", "judge"])
+def test_verifier_and_judge_templates_never_mention_another_level(name: str) -> None:
+    # Any mention of "easy" or "recall" made the verifier check medium questions against easy.
+    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    assert "easy" not in template and "recall" not in template
+
+
+def test_generator_knows_how_an_easy_multiple_question_looks() -> None:
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    easy = text.split("How to reach each level:")[1].split("- medium:")[0]
+    assert "one stated fact per correct option" in easy
+
+
+def test_rubric_version_covers_the_definitions_and_the_easy_multiple_note(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import quiztonic.generation.generator as generator
+
+    before = rubric_version()
+    assert len(before) == 12 and int(before, 16) >= 0
+    monkeypatch.setitem(generator.DIFFICULTY_DEFINITIONS, "medium", "something else")
+    after_definition = rubric_version()
+    monkeypatch.setattr(generator, "EASY_MULTIPLE_NOTE", "another note")
+    assert len({before, after_definition, rubric_version()}) == 3
+
+
+def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
+    # Integrators render options in their own order and format (letters, shuffled lists).
+    template = (resources.files("quiztonic.llm") / "prompts" / "generation.md").read_text("utf-8")
+    assert "never by a number, index or letter" in template
+
+
+def test_generation_system_part_is_the_same_for_every_slot() -> None:
+    # DESIGN C-38: the slot's type and difficulty go to the user part, so the system part can
+    # be cached once per document language.
+    other = {
+        **GENERATION_VARS,
+        "question_type": "multiple",
+        "difficulty": "hard",
+        "difficulty_definition": "inference across passages",
+    }
+    first = render("generation", **GENERATION_VARS)
+    second = render("generation", **other)
+    assert first[0].content == second[0].content
+    assert "Question type: multiple" in str(second[1].content)
+
+
+def _rules(name: str) -> str:
+    text = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    return text.split("## Rules\n", 1)[1].split("\nReturn only the structured object", 1)[0]
+
+
+def test_batch_prompt_keeps_the_generation_rules_word_for_word() -> None:
+    assert _rules("generation_batch") == _rules("generation")
+    msgs = render(
+        "generation_batch",
+        language="fr",
+        difficulty_rubric="- easy: x",
+        slots="## Slot 1",
+        count="1",
+    )
+    assert "## Slot 1" in str(msgs[1].content)
+
+
+def test_cache_breakpoint_wraps_the_system_text_unchanged() -> None:
+    msgs = render("generation", **GENERATION_VARS)
+    marked = with_cache_breakpoint(msgs)
+    block = marked[0].content[0]
+    assert isinstance(block, dict)
+    assert block == {
+        "type": "text",
+        "text": msgs[0].content,
+        "cache_control": {"type": "ephemeral"},
+    }
+    assert marked[1] is msgs[1]

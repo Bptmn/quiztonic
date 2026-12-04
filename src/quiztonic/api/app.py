@@ -1,0 +1,73 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+import structlog
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from quiztonic import __version__
+from quiztonic.api.demo import router as demo_router
+from quiztonic.api.limits import BodyLimitMiddleware
+from quiztonic.api.middleware import RequestContextMiddleware
+from quiztonic.api.problems import install_problem_handlers
+from quiztonic.api.routes import router
+from quiztonic.config import Settings
+from quiztonic.observability.logging import configure_logging
+from quiztonic.service import QuizService
+from quiztonic.wiring import CatalogMonitor, open_wiring
+
+
+def create_app(
+    settings: Settings | None = None,
+    *,
+    service: QuizService | None = None,
+    catalog: CatalogMonitor | None = None,
+) -> FastAPI:
+    """Build the application.
+
+    By default the lifespan creates the real wiring (shared HTTP client, catalog check,
+    ``QuizService``). Passing ``service`` (and optionally ``catalog``) skips it entirely: no
+    client is built and no network call is made, which is how the tests inject scripted models.
+    """
+    settings = settings or Settings()
+    configure_logging(log_format=settings.log_format)
+    if not settings.api_key_hashes:
+        # Fail-closed but silent otherwise: every quiz request would get a 401.
+        structlog.get_logger("quiztonic.api").warning(
+            "no_client_keys", hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key)"
+        )
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        async with open_wiring(settings) as wiring:
+            app.state.catalog = wiring.catalog
+            app.state.service = wiring.service
+            yield
+
+    app = FastAPI(
+        title="QuizTonic",
+        version=__version__,
+        lifespan=None if service is not None else lifespan,
+    )
+    app.state.settings = settings
+    app.state.service = service
+    app.state.catalog = catalog
+    app.add_middleware(
+        BodyLimitMiddleware,
+        max_file_mb=settings.limits.max_file_mb,
+        max_chars=settings.limits.max_chars,
+    )
+    if settings.cors_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_methods=["*"],
+            allow_headers=["*"],
+            expose_headers=["X-Trace-ID", "X-Request-ID"],
+        )
+    app.add_middleware(RequestContextMiddleware)
+    install_problem_handlers(app)
+    app.include_router(router, prefix="/v1")
+    if settings.demo_enabled:
+        app.include_router(demo_router)
+    return app

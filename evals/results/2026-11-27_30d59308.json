@@ -1,0 +1,238 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "cost_usd": 0.027956095,
+    "coverage": 0.8428571428571429,
+    "delivery_rate": 0.725,
+    "first_pass_rejection_rate": 0.5625,
+    "latency_s": 88.4665
+  },
+  "config_hash": "30d59308",
+  "date": "2026-11-27",
+  "documents": [
+    {
+      "attempts": 20,
+      "cost_by_task": {
+        "embeddings": 0.00014694000000000003,
+        "generation": 0.017522600000000003,
+        "verification": 0.015112674999999999
+      },
+      "delivered": 7,
+      "error": null,
+      "first_pass_rejections": 5,
+      "format": "text",
+      "id": "revolution-francaise",
+      "judge": {
+        "difficulty_matches": 0.8571428571428571,
+        "distractors_plausible": 1.0,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.09610618,
+      "judge_errors": 0,
+      "judged": 7,
+      "language": "fr",
+      "latency_s": 90.497,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.032782215,
+        "coverage": 0.8571428571428571,
+        "delivery_rate": 0.7,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 90.497
+      },
+      "partial_reason": "budget_exhausted",
+      "regenerations": 9,
+      "rejections": {
+        "citation_not_found": 1,
+        "difficulty_matches": 9,
+        "distractors_plausible": 4,
+        "faithfulness": 1,
+        "key_exact": 6
+      },
+      "replacements": 3,
+      "requested": 10
+    },
+    {
+      "attempts": 20,
+      "cost_by_task": {
+        "embeddings": 0.00011394000000000001,
+        "generation": 0.015408299999999998,
+        "verification": 0.01523805
+      },
+      "delivered": 7,
+      "error": null,
+      "first_pass_rejections": 5,
+      "format": "markdown",
+      "id": "plate-tectonics",
+      "judge": {
+        "difficulty_matches": 1.0,
+        "distractors_plausible": 0.7142857142857143,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.09203085999999999,
+      "judge_errors": 0,
+      "judged": 7,
+      "language": "en",
+      "latency_s": 97.628,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.03076029,
+        "coverage": 0.8571428571428571,
+        "delivery_rate": 0.7,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 97.628
+      },
+      "partial_reason": "budget_exhausted",
+      "regenerations": 9,
+      "rejections": {
+        "difficulty_matches": 9,
+        "distractors_plausible": 5,
+        "faithfulness": 1,
+        "key_exact": 7,
+        "options_invalid": 1
+      },
+      "replacements": 3,
+      "requested": 10
+    },
+    {
+      "attempts": 16,
+      "cost_by_task": {
+        "embeddings": 0.00013834000000000003,
+        "generation": 0.0122679,
+        "verification": 0.011213575
+      },
+      "delivered": 5,
+      "error": null,
+      "first_pass_rejections": 7,
+      "format": "pdf",
+      "id": "photosynthese",
+      "judge": {
+        "difficulty_matches": 0.6,
+        "distractors_plausible": 0.8,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.07322598,
+      "judge_errors": 0,
+      "judged": 5,
+      "language": "fr",
+      "latency_s": 48.79,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.023619815,
+        "coverage": 0.8,
+        "delivery_rate": 0.625,
+        "first_pass_rejection_rate": 0.875,
+        "latency_s": 48.79
+      },
+      "partial_reason": "budget_exhausted",
+      "regenerations": 8,
+      "rejections": {
+        "difficulty_matches": 6,
+        "distractors_plausible": 8,
+        "key_exact": 1,
+        "self_contained": 1
+      },
+      "replacements": 0,
+      "requested": 8
+    },
+    {
+      "attempts": 16,
+      "cost_by_task": {
+        "embeddings": 0.00010096000000000001,
+        "generation": 0.0129874,
+        "verification": 0.011573700000000003
+      },
+      "delivered": 7,
+      "error": null,
+      "first_pass_rejections": 3,
+      "format": "pdf",
+      "id": "how-vaccines-work",
+      "judge": {
+        "difficulty_matches": 1.0,
+        "distractors_plausible": 0.8571428571428571,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.10189822,
+      "judge_errors": 0,
+      "judged": 7,
+      "language": "en",
+      "latency_s": 116.951,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.024662060000000003,
+        "coverage": 0.8571428571428571,
+        "delivery_rate": 0.875,
+        "first_pass_rejection_rate": 0.375,
+        "latency_s": 116.951
+      },
+      "partial_reason": "deadline_exceeded",
+      "regenerations": 7,
+      "rejections": {
+        "difficulty_matches": 9,
+        "distractors_plausible": 4,
+        "faithfulness": 1,
+        "key_exact": 4,
+        "self_contained": 1
+      },
+      "replacements": 1,
+      "requested": 8
+    }
+  ],
+  "generation_cost_usd": 0.11182438,
+  "judge_averages": {
+    "difficulty_matches": 0.8846153846153846,
+    "distractors_plausible": 0.8461538461538461,
+    "faithfulness": 1.0,
+    "key_exact": 1.0,
+    "self_contained": 1.0
+  },
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.36326124,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "latency_p50_s": 94.0625,
+  "latency_p95_s": 114.05254999999998,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-6-luna"
+  },
+  "prompt_versions": {
+    "generation": "734ea31620c6",
+    "judge": "3b1993f1f6f1",
+    "verification": "2d27bc880825"
+  },
+  "suite": "mini",
+  "total_cost_usd": 0.47508562,
+  "totals": {
+    "attempts": 72,
+    "cost_by_task": {
+      "embeddings": 0.00050018,
+      "generation": 0.058186199999999993,
+      "verification": 0.053138000000000005
+    },
+    "delivered": 26,
+    "delivery_rate": 0.7222222222222222,
+    "first_pass_rejections": 20,
+    "regenerations": 33,
+    "rejections": {
+      "citation_not_found": 1,
+      "difficulty_matches": 33,
+      "distractors_plausible": 21,
+      "faithfulness": 3,
+      "key_exact": 18,
+      "options_invalid": 1,
+      "self_contained": 2
+    },
+    "replacements": 7,
+    "requested": 36
+  }
+}

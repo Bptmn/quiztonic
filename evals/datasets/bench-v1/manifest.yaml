@@ -1,0 +1,638 @@
+# QuizTonic benchmark, version 1 (DESIGN C-25). Frozen: never edit this folder in place.
+# A change to the data is a new version (README.md, "Versions"); tests/unit/test_bench_freeze.py
+# pins SHA256SUMS per version and the core digest (what a run measures) per MAJOR.
+kind: quiztonic-bench
+name: bench-v1
+version: 1.2.0
+frozen: 2026-12-03
+description: "Documents d'étudiants en majorité francophones (cours, polycopiés, diaporamas, mémoires, articles), 2 à 86 pages, avec un jeu dev pour itérer et un jeu test réservé aux jalons."
+# C1 means a first public deposit after this date: the latest training cutoff among the models of
+# the reference configuration at freeze time.
+contamination_reference: "2026-06 (Claude Haiku 5.5, génération ; gpt-oss-120b : 2024-06 ; juge Gemini 4 Hydrogen : date non publiée)"
+default_seed: 12
+# smoke: three documents, about 28 questions, ~0.07 $; dev, test and full (dev + test) are implicit.
+tiers:
+  smoke: [mini-fr-revolution-francaise, mini-en-vaccines, fiction-fr-archipel-kerstal]
+# Runs of the test split allowed per benchmark version (milestones only), logged in history.jsonl.
+test_reads_per_version: 3
+gates:
+  citations_valid_min: 1.0
+  delivery_rate_min: 0.95
+  max_document_errors: 0
+  # Paired by document against a baseline run: flagged when the 95 % interval of the mean change
+  # excludes zero and the change goes past the threshold (absolute) or relative share.
+  regressions:
+    delivery_rate: {direction: higher, threshold: 0.03}
+    coverage: {direction: higher, threshold: 0.05}
+    judge_key_exact: {direction: higher, threshold: 0.03}
+    judge_faithfulness: {direction: higher, threshold: 0.03}
+    first_pass_rejection_rate: {direction: lower, threshold: 0.05, blocking: false}
+    cost_per_delivered_usd: {direction: lower, relative: 0.10, blocking: false}
+    latency_s: {direction: lower, relative: 0.20, blocking: false}
+components:
+  verifier:
+    status: ready
+    path: components/verifier
+    description: "Questions candidates annotées (référence du vérifieur, N-2). Guide figé en 1.0.0 ; en 1.1.0, les 220 questions et une première passe de Claude ; en 1.2.0, la référence faite par des modèles, sans contrôle humain : Claude avec un raisonnement poussé, Mistral Large, arbitrage des désaccords, confiance par étiquette (labels-final.json)."
+  belebele:
+    status: ready
+    path: components/belebele
+    description: "100 questions de lecture publiques corrigées par des humains, en français et en anglais (Belebele, CC BY-SA 4.0) : faux rejets du vérifieur sur des clés justes, détection d'une clé fausse glissée exprès. Ajouté en 1.1.0."
+  ocr:
+    status: phase
+    path: components/ocr
+    description: "19 pages imprimées anciennes (Wikisource, scans du domaine public) et leurs transcriptions relues, figées pour le CER de l'OCR en P1 ; plus les variantes scan.pdf des documents."
+documents:
+  - id: mini-fr-revolution-francaise
+    split: dev
+    title: "La Révolution française"
+    language: fr
+    domain: "histoire"
+    genre: course
+    level: "lycée"
+    license: "CC0-1.0"
+    attribution: "Texte original écrit pour QuizTonic"
+    source_url: null
+    published: "2026-11"
+    contamination: C0
+    tuning_exposed: true
+    origin: "suite mini (revolution-francaise)"
+    main: {path: documents/mini-fr-revolution-francaise/revolution_francaise.txt, format: text, sha256: b17fcff55ea01d9000011bdfece6c6f94b70264f57e84509e674397b18e81132, bytes: 10072}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Suite de réglage depuis PR #1 : jamais en test."
+  - id: mini-en-plate-tectonics
+    split: dev
+    title: "Plate tectonics"
+    language: en
+    domain: "géologie"
+    genre: course
+    level: "lycée"
+    license: "CC0-1.0"
+    attribution: "Original text written for QuizTonic"
+    source_url: null
+    published: "2026-11"
+    contamination: C0
+    tuning_exposed: true
+    origin: "suite mini (plate-tectonics)"
+    main: {path: documents/mini-en-plate-tectonics/plate_tectonics.md, format: markdown, sha256: af5d4448cc234e7e71f8b0e4a4e44ad2bf9086128d3b1c6f6c9dfe9a6517899c, bytes: 9473}
+    options: {count: 10, difficulty: {easy: 0.2, medium: 0.5, hard: 0.3}, types: {single: 0.8, multiple: 0.2}, seed: 12}
+  - id: mini-fr-photosynthese
+    split: dev
+    title: "La photosynthèse"
+    language: fr
+    domain: "biologie"
+    genre: course
+    level: "lycée"
+    license: "CC0-1.0"
+    attribution: "Texte original écrit pour QuizTonic (PDF produit par evals/datasets/mini/make_pdfs.py)"
+    source_url: null
+    published: "2026-11"
+    contamination: C0
+    tuning_exposed: true
+    origin: "suite mini (photosynthese)"
+    main: {path: documents/mini-fr-photosynthese/photosynthese.pdf, format: pdf, sha256: f34839be83995796f5f7dd74075598b7f12dead2a7cf4eb0c9119af7e7362d7b, bytes: 9307}
+    variants:
+      - {path: documents/mini-fr-photosynthese/photosynthese.txt, format: text, kind: native, sha256: 86306a1f3f60d5176de09f05f67e3963e4efdb1709245080e706270947b61e19, bytes: 10089, notes: "Texte dont le PDF est tiré."}
+      - {path: documents/mini-fr-photosynthese/variants/structured.md, format: markdown, kind: generated, generator: markdown_from_text, sha256: ce29d96e1d84d7f783b66bff3925385046f4bfaebf6ae3fb8d86a3e7585d18f9, bytes: 10099, notes: "Source structurée des variantes, tirée du texte."}
+      - {path: documents/mini-fr-photosynthese/variants/document.docx, format: docx, kind: generated, phase: P1, generator: docx_file, truth: documents/mini-fr-photosynthese/variants/structured.md, sha256: 8ac71fdc3de0adeceaf363604d55680688055beed378c0e2e03253bb17557c90, bytes: 7580}
+      - {path: documents/mini-fr-photosynthese/variants/slides.pptx, format: pptx, kind: generated, phase: P1, generator: pptx_file, truth: documents/mini-fr-photosynthese/variants/slides.truth.json, sha256: f677d31f1a9ce6ce7a511b949ab3c6799367005be2c97cdde56ffa52843555d4, bytes: 32335}
+      - {path: documents/mini-fr-photosynthese/variants/page.html, format: html, kind: generated, phase: P1, generator: html_page, truth: documents/mini-fr-photosynthese/variants/structured.md, sha256: 705ecdf012d3548e281a9c9eaca2ca515309f804e790b7068892d42f64598ce0, bytes: 11153}
+      - {path: documents/mini-fr-photosynthese/variants/scan.pdf, format: pdf, kind: generated, phase: P1, generator: pdf_scan, truth: documents/mini-fr-photosynthese/variants/scan.truth.json, sha256: 6f07ba28c0eda754f2e72a04c9bd01aad6f7b0f7db37aaaccd5227d5b8c96fa1, bytes: 975803, notes: "Scan sans couche texte : OCR requis (P1)."}
+    options: {count: 8, difficulty: {easy: 0.25, medium: 0.5, hard: 0.25}, types: {single: 1.0}, seed: 12}
+  - id: mini-en-vaccines
+    split: dev
+    title: "How vaccines work"
+    language: en
+    domain: "médecine"
+    genre: course
+    level: "lycée"
+    license: "CC0-1.0"
+    attribution: "Original text written for QuizTonic (PDF made by evals/datasets/mini/make_pdfs.py)"
+    source_url: null
+    published: "2026-11"
+    contamination: C0
+    tuning_exposed: true
+    origin: "suite mini (how-vaccines-work)"
+    main: {path: documents/mini-en-vaccines/vaccins.pdf, format: pdf, sha256: a60c208e712f7f0adff91add9ea1d42b2e12a9e1ffc504af21272ff91ba52d64, bytes: 8779}
+    variants:
+      - {path: documents/mini-en-vaccines/vaccins.txt, format: text, kind: native, sha256: 665248cbb5fd8eb1cb32fdae24c329ba21765e8e135055f11b7d984f2eb9510d, bytes: 8948, notes: "Text the PDF is made from."}
+    options: {count: 8, difficulty: {easy: 0.25, medium: 0.5, hard: 0.25}, types: {single: 0.75, multiple: 0.25}, seed: 12}
+  - id: fiction-fr-archipel-kerstal
+    split: dev
+    title: "L'archipel de Kerstal"
+    language: fr
+    domain: "géographie et histoire (inventées)"
+    genre: course
+    level: "lycée"
+    license: "CC0-1.0"
+    attribution: "Texte original écrit pour QuizTonic, faits inventés"
+    source_url: null
+    published: "2026-12"
+    contamination: C0
+    invented_facts: true
+    tuning_exposed: true
+    origin: "suite fiction (archipel-kerstal)"
+    main: {path: documents/fiction-fr-archipel-kerstal/archipel_kerstal.md, format: markdown, sha256: 7a3fd4221025e353f5b5654b652451508c07c202819a7b88a0bad9bf6c8f2500, bytes: 5347}
+    variants:
+      - {path: documents/fiction-fr-archipel-kerstal/variants/document.pdf, format: pdf, kind: generated, generator: pdf_text, truth: documents/fiction-fr-archipel-kerstal/archipel_kerstal.md, sha256: e365120fd2f57a85b15c72570f54912e269ed09bdfadd345180fa2a1a238e137, bytes: 27312}
+      - {path: documents/fiction-fr-archipel-kerstal/variants/document.docx, format: docx, kind: generated, phase: P1, generator: docx_file, truth: documents/fiction-fr-archipel-kerstal/archipel_kerstal.md, sha256: 7f0f2784a100e2652449e507d5682847693af35960793d1e16242c10d736553c, bytes: 5936}
+      - {path: documents/fiction-fr-archipel-kerstal/variants/slides.pptx, format: pptx, kind: generated, phase: P1, generator: pptx_file, truth: documents/fiction-fr-archipel-kerstal/variants/slides.truth.json, sha256: 745825272d3e53130d5da98e743920f073c45eee52870fbc4466eb5cdab049f3, bytes: 21547}
+      - {path: documents/fiction-fr-archipel-kerstal/variants/page.html, format: html, kind: generated, phase: P1, generator: html_page, truth: documents/fiction-fr-archipel-kerstal/archipel_kerstal.md, sha256: 073465eb30dfcca5f1805452eaa61ffa99574b7ad1034618697ced511e5a678f, bytes: 6382}
+      - {path: documents/fiction-fr-archipel-kerstal/variants/scan.pdf, format: pdf, kind: generated, phase: P1, generator: pdf_scan, truth: documents/fiction-fr-archipel-kerstal/variants/scan.truth.json, sha256: 33fe4b0e89ff792da64fbb47adda776fc92d8ce84c4362778091dc6506760d80, bytes: 537998, notes: "Scan sans couche texte : OCR requis (P1)."}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.4, hard: 0.3}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: fiction-en-halvren-tide-clock
+    split: dev
+    title: "The Halvren Tide Clock"
+    language: en
+    domain: "technique et histoire (inventées)"
+    genre: course
+    level: "lycée"
+    license: "CC0-1.0"
+    attribution: "Original text written for QuizTonic, invented facts"
+    source_url: null
+    published: "2026-12"
+    contamination: C0
+    invented_facts: true
+    tuning_exposed: true
+    origin: "suite fiction (halvren-tide-clock)"
+    main: {path: documents/fiction-en-halvren-tide-clock/halvren_tide_clock.txt, format: text, sha256: e3064d377bc8e4da0d458cda9026347b88eb54278654530bfb6c2f7f1b634e1c, bytes: 3824}
+    variants:
+      - {path: documents/fiction-en-halvren-tide-clock/variants/structured.md, format: markdown, kind: generated, generator: markdown_from_text, sha256: c78bc7167618788418badcc5501014e16ea8fa638e872a51423e582063b9a7d1, bytes: 3838, notes: "Source structurée des variantes, tirée du texte."}
+      - {path: documents/fiction-en-halvren-tide-clock/variants/document.pdf, format: pdf, kind: generated, generator: pdf_text, truth: documents/fiction-en-halvren-tide-clock/variants/structured.md, sha256: cfb283a3b09f5c04c4c9d3efe7f7fc05c6b84ceed14629f094bbda87621ad9b0, bytes: 25033}
+      - {path: documents/fiction-en-halvren-tide-clock/variants/document.docx, format: docx, kind: generated, phase: P1, generator: docx_file, truth: documents/fiction-en-halvren-tide-clock/variants/structured.md, sha256: 34b89efcf878fa6738649677a0daee89441922a5275715170eaa52e987ac7a41, bytes: 5244}
+      - {path: documents/fiction-en-halvren-tide-clock/variants/slides.pptx, format: pptx, kind: generated, phase: P1, generator: pptx_file, truth: documents/fiction-en-halvren-tide-clock/variants/slides.truth.json, sha256: 9c6abc30f2221023f23ba1ab49231d606f79ad95bb72e1a775f3325b95b25b1b, bytes: 17811}
+      - {path: documents/fiction-en-halvren-tide-clock/variants/page.html, format: html, kind: generated, phase: P1, generator: html_page, truth: documents/fiction-en-halvren-tide-clock/variants/structured.md, sha256: ddc1bb9c6309b3602e3796582802764a07274b39335ff6f915445aa69de65891, bytes: 4781}
+      - {path: documents/fiction-en-halvren-tide-clock/variants/scan.pdf, format: pdf, kind: generated, phase: P1, generator: pdf_scan, truth: documents/fiction-en-halvren-tide-clock/variants/scan.truth.json, sha256: e4822e05628e1b2cf29bc7b8e39d318641205bea38a883b0229aeb81d6fd6dd7, bytes: 390253, notes: "Scan sans couche texte : OCR requis (P1)."}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.4, hard: 0.3}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: long-fr-maspero-egyptologie
+    split: dev
+    title: "Les études égyptologiques"
+    language: fr
+    domain: "égyptologie"
+    genre: essay
+    level: "licence"
+    license: "Domaine public"
+    attribution: "Gaston Maspero (1846-1916), « Les études égyptologiques », 1915 ; texte de Project Gutenberg eBook #10768, en-tête et licence Gutenberg retirés"
+    source_url: "https://www.gutenberg.org/ebooks/10768"
+    published: "1915"
+    contamination: C3
+    tuning_exposed: true
+    origin: "suite long (maspero-egyptologie)"
+    main: {path: documents/long-fr-maspero-egyptologie/maspero_egyptologie.txt, format: text, sha256: 4147cce2418a0fdf8b0c84426c78715c5d3fcb8384a89cd498370febf3d6eb7d, bytes: 58901}
+    options: {count: 20, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: long-fr-thiers-revolution
+    split: dev
+    title: "Histoire de la Révolution française, tome 1, chapitre II"
+    language: fr
+    domain: "histoire"
+    genre: history_book
+    level: "licence"
+    license: "Domaine public"
+    attribution: "Adolphe Thiers (1797-1877), Histoire de la Révolution française ; texte de Project Gutenberg eBook #9945, en-tête et licence retirés ; PDF produit par evals/datasets/long/make_pdf.py"
+    source_url: "https://www.gutenberg.org/ebooks/9945"
+    published: "1823"
+    contamination: C3
+    tuning_exposed: true
+    origin: "suite long (thiers-revolution)"
+    main: {path: documents/long-fr-thiers-revolution/thiers_revolution.pdf, format: pdf, sha256: be309cfd9735309a4d85f0e2a36429c11df9f07ee106c329b6a8fc6f1efc1f3d, bytes: 71993}
+    variants:
+      - {path: documents/long-fr-thiers-revolution/thiers_revolution.txt, format: text, kind: native, sha256: 0c82a9884e65b732f2c07ace1cd0d9b88214030771d9b3a628b73c13c5eba1af, bytes: 93441, notes: "Texte dont le PDF est tiré."}
+    options: {count: 20, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: long-en-ball-great-astronomers
+    split: dev
+    title: "Great Astronomers (Introduction to Galileo)"
+    language: en
+    domain: "astronomie"
+    genre: popular_science
+    level: "grand public"
+    license: "Domaine public"
+    attribution: "Robert S. Ball (1840-1913), Great Astronomers, 1895 ; Project Gutenberg eBook #2298, header and licence removed"
+    source_url: "https://www.gutenberg.org/ebooks/2298"
+    published: "1895"
+    contamination: C3
+    tuning_exposed: true
+    origin: "suite long (ball-great-astronomers)"
+    main: {path: documents/long-en-ball-great-astronomers/ball_great_astronomers.md, format: markdown, sha256: c0da4363c36901db84fdbc0ea0459a44589b25d8a12d77d1a378bae74ddfccde, bytes: 127675}
+    options: {count: 20, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: hal-fr-magnetostatique
+    split: dev
+    title: "Électricité - Magnétostatique"
+    language: fr
+    domain: "physique"
+    genre: lecture_notes
+    level: "licence"
+    license: "CC-BY-4.0"
+    attribution: "Najim Mansour, « Électricité - Magnétostatique », cours, HAL hal-05200748 version 2"
+    source_url: "https://hal.science/hal-05200748v2"
+    published: "2025-10"
+    contamination: C2
+    tuning_exposed: false
+    origin: "corpus (hal-fr-magnetostatique-pdf)"
+    main: {path: downloads/hal-fr-magnetostatique/cours.pdf, format: pdf, sha256: 373662eb8b88d0ec5a75046a768567ad51cb5fa51c93b49c8c98334f9f8a32f9, bytes: 6468747, url: "https://hal.science/hal-05200748v2/document"}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Formules extraites en désordre : cas réel de cours scientifique."
+  - id: hal-fr-pensee-economique
+    split: dev
+    title: "Histoire de la pensée économique I"
+    language: fr
+    domain: "économie"
+    genre: lecture_notes
+    level: "licence"
+    license: "CC-BY-4.0"
+    attribution: "Antoine Gentier, « Histoire de la pensée économique I », cours, HAL hal-05090464 version 1"
+    source_url: "https://hal.science/hal-05090464v1"
+    published: "2025-05"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/hal-fr-pensee-economique/cours.pdf, format: pdf, sha256: 84365385a4565d572bd076b4c7be26fca2b18053f610960dbe54de27477520f4, bytes: 148459, url: "https://hal.science/hal-05090464v1/document"}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Rédigé en 2008, déposé en 2025."
+  - id: mdn-fr-redirections
+    split: dev
+    title: "Redirections en HTTP"
+    language: fr
+    domain: "informatique (web)"
+    genre: web_page
+    level: "licence"
+    license: "CC-BY-SA-2.5"
+    attribution: "Contributeurs de MDN, « Redirections en HTTP », MDN Web Docs, mdn/translated-content au commit 5943c1e9"
+    source_url: "https://github.com/mdn/translated-content/blob/5943c1e9259159edd8f787a918a46ce98246ff4e/files/fr/web/http/guides/redirections/index.md"
+    published: "2025"
+    contamination: C3
+    tuning_exposed: false
+    origin: "corpus (mdn-fr-redirections)"
+    main: {path: downloads/mdn-fr-redirections/index.md, format: markdown, sha256: cac46d07740afd4c84d66cd01daeb0b638b04e1f73399f14fad084225b91bef1, bytes: 17764, url: "https://raw.githubusercontent.com/mdn/translated-content/5943c1e9259159edd8f787a918a46ce98246ff4e/files/fr/web/http/guides/redirections/index.md"}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Markdown réel : en-tête YAML et macros {{...}} de MDN. CC BY-SA, accepté pour des fichiers de données (décision du 2026-12-03)."
+  - id: zenodo-en-metadata-guide
+    split: dev
+    title: "Metadata Guide for agrosystem science"
+    language: en
+    domain: "documentation scientifique"
+    genre: guide
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Boße, Rey-Mazón, Sennhenn, Vedder, Schneider, « Metadata Guide for agrosystem science », 2025, Zenodo record 17640538"
+    source_url: "https://zenodo.org/records/17640538"
+    published: "2025-11"
+    contamination: C2
+    tuning_exposed: false
+    origin: "corpus (zenodo-en-metadata-guide-pdf)"
+    main: {path: downloads/zenodo-en-metadata-guide/guide.pdf, format: pdf, sha256: 2b6469c727b7b1931ebf95ddce43cecbfe4f8946011ef328d7dc5ff6bf6903b5, bytes: 468177, url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.pdf/content"}
+    variants:
+      - {path: downloads/zenodo-en-metadata-guide/guide.docx, format: docx, kind: native, phase: P1, sha256: 1e9a307c6ac866e7c4a337cff0be0c5a7a83caac43a17c9d2ce1d3c2ec6fe748, bytes: 65260, url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.docx/content"}
+      - {path: downloads/zenodo-en-metadata-guide/guide.odt, format: odt, kind: native, phase: P2, sha256: c35e76b0b9d6cabcb5d75243a17084e0b5753c226028feb43ff61408f4c00f12, bytes: 72605, url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.odt/content"}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: halshs-fr-sociologie-recherche
+    split: dev
+    title: "Les grandes étapes de la recherche en Sociologie"
+    language: fr
+    domain: "sociologie"
+    genre: slides
+    level: "licence"
+    license: "CC-BY-4.0"
+    attribution: "Saïd Belguidoum, « Les grandes étapes de la recherche en Sociologie », support de cours, HAL halshs-05850716 version 1"
+    source_url: "https://shs.hal.science/halshs-05850716v1"
+    published: "2026-11"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/halshs-fr-sociologie-recherche/slides.pdf, format: pdf, sha256: cced98b6ad8c4354a91e2d71371f57246ffc1e39e8c58203d92037adbe3e03b8, bytes: 364420, url: "https://shs.hal.science/halshs-05850716v1/document"}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Diaporama exporté en PDF (40 diapositives). Produit en 2022, déposé en 2026-11."
+  - id: anssi-fr-cybersecurite-startups
+    split: dev
+    title: "Guide de cybersécurité à l'usage des start-up du numérique"
+    language: fr
+    domain: "cybersécurité (entrepreneuriat)"
+    genre: guide
+    level: "professionnel"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "ANSSI, avec la Mission French Tech, « Guide de cybersécurité à l'usage des start-up du numérique », version 1.0, février 2026"
+    source_url: "https://messervices.cyber.gouv.fr/documents-guides/guide_cybersecurite_start-up_numerique_FR_v1.pdf"
+    published: "2026-02"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: downloads/anssi-fr-cybersecurite-startups/guide.pdf, format: pdf, sha256: 8a439aff016fa5623dd654f1c333b6aa6d9a8ccad7b53f461d52d07f00337433, bytes: 3794743, url: "https://messervices.cyber.gouv.fr/documents-guides/guide_cybersecurite_start-up_numerique_FR_v1.pdf"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Licence écrite dans le PDF (p. 40). Ajouté pour l'annotation humaine : domaine connu de l'annotateur. Un peu de jargon de développement logiciel (CI/CD, SBOM)."
+  - id: dinum-fr-guide-ia-agents
+    split: dev
+    title: "Guide d'usage de l'IA pour les agents publics de l'État"
+    language: fr
+    domain: "intelligence artificielle (grand public)"
+    genre: guide
+    level: "grand public"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "Direction interministérielle du numérique (DINUM), avec la DITP et la DGAFP, « Guide d'usage de l'IA pour les agents publics de l'État », version accessible, 2026"
+    source_url: "https://www.numerique.gouv.fr/offre-accompagnement/guide-usage-intelligence-artificielle/"
+    published: "2026-06"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: downloads/dinum-fr-guide-ia-agents/guide.pdf, format: pdf, sha256: 477847f1da31b0584e7cbb1f5bbef756b9f8253411414e0c83b98489ed771783, bytes: 942807, url: "https://www.numerique.gouv.fr/documents/288/Guide_dusage_de_lIA_pour_les_agents_publics_de_l%C3%89tat_-_accessible.pdf"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Licence du site (etalab-2.0, mentions légales de numerique.gouv.fr), sans mention dans le PDF. Version accessible : texte propre, couverture sans texte (page 1 sautée). Publié en juin 2026, le mois de la date de référence : classé C2. Cite des outils commerciaux d'IA."
+  - id: fiction-fr-glaciers-valdessie
+    split: test
+    title: "Droit des glaciers communaux en Haute-Valdessie"
+    language: fr
+    domain: "droit (inventé)"
+    genre: course
+    level: "licence"
+    license: "CC0-1.0"
+    attribution: "Texte original écrit pour QuizTonic, institutions et faits inventés"
+    source_url: null
+    published: "2026-12"
+    contamination: C0
+    invented_facts: true
+    tuning_exposed: false
+    origin: "ajout v1 (écrit pour le benchmark)"
+    main: {path: documents/fiction-fr-glaciers-valdessie/cours.md, format: markdown, sha256: f18233178cf48b8844f2bed458ed1ed01e0cea8eb861887fa97611405f7e30bf, bytes: 7740}
+    variants:
+      - {path: documents/fiction-fr-glaciers-valdessie/variants/document.pdf, format: pdf, kind: generated, generator: pdf_text, truth: documents/fiction-fr-glaciers-valdessie/cours.md, sha256: c8265b28b2eeb98ccf15e71f4a9b754e29ba5b4d2332be6f93e808e30bc3af66, bytes: 29665}
+      - {path: documents/fiction-fr-glaciers-valdessie/variants/document.docx, format: docx, kind: generated, phase: P1, generator: docx_file, truth: documents/fiction-fr-glaciers-valdessie/cours.md, sha256: 2aa3f8df19a7d27a8c9afd23c531cb36827688459a0a70bef33a02994265357a, bytes: 7131}
+      - {path: documents/fiction-fr-glaciers-valdessie/variants/slides.pptx, format: pptx, kind: generated, phase: P1, generator: pptx_file, truth: documents/fiction-fr-glaciers-valdessie/variants/slides.truth.json, sha256: f464d2a1c68531be5754880c9779a6678f455374ce36aa2f5fcc77f62288408e, bytes: 29225}
+      - {path: documents/fiction-fr-glaciers-valdessie/variants/page.html, format: html, kind: generated, phase: P1, generator: html_page, truth: documents/fiction-fr-glaciers-valdessie/cours.md, sha256: e836581eeade890a434a354b1ff2efaa048aad004af9736674e92e8d900fa1a3, bytes: 9170}
+      - {path: documents/fiction-fr-glaciers-valdessie/variants/scan.pdf, format: pdf, kind: generated, phase: P1, generator: pdf_scan, truth: documents/fiction-fr-glaciers-valdessie/variants/scan.truth.json, sha256: 897da1531f522b1fafb57fee26381b1c87f7593b1ae959727fc2ccf54708495d, bytes: 761579, notes: "Scan sans couche texte : OCR requis (P1)."}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Mesure la devinabilité sur le jeu de test : aucun modèle ne peut connaître ces faits."
+  - id: hal-fr-droit-notarial
+    split: test
+    title: "Cours de droit notarial"
+    language: fr
+    domain: "droit"
+    genre: lecture_notes
+    level: "licence"
+    license: "CC-BY-4.0"
+    attribution: "Ulrich Bite'E Ella, « Cours de droit notarial », cours, HAL hal-05694870 version 1"
+    source_url: "https://hal.science/hal-05694870v1"
+    published: "2026-07"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/hal-fr-droit-notarial/cours.pdf, format: pdf, sha256: 5ee647e1d90efb7675899a3c93fdf682172647d1bf2c8725fc89ab7b9ac1b697, bytes: 898362, url: "https://hal.science/hal-05694870v1/document"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: dumas-fr-grossesse-troubles
+    split: test
+    title: "Prise en charge thérapeutique et nutritionnelle des troubles digestifs et veineux chez la femme enceinte"
+    language: fr
+    domain: "pharmacie et santé"
+    genre: thesis
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Marine Douvillé, « Prise en charge thérapeutique et nutritionnelle des troubles digestifs et veineux chez la femme enceinte », thèse d'exercice en pharmacie, DUMAS dumas-05650811 version 1"
+    source_url: "https://dumas.ccsd.cnrs.fr/dumas-05650811v1"
+    published: "2019-09"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (DUMAS)"
+    main: {path: downloads/dumas-fr-grossesse-troubles/these.pdf, format: pdf, sha256: be0547346c32af185754d3ed9ce3123b0b98099295b22779710a40affbacae35, bytes: 3602141, url: "https://dumas.ccsd.cnrs.fr/dumas-05650811v1/document"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Soutenue en 2019, déposée en 2026-10 : peut avoir circulé avant le dépôt."
+  - id: hal-fr-cinetique-chimique
+    split: test
+    title: "Cours de cinétique chimique, L2 Chimie"
+    language: fr
+    domain: "chimie"
+    genre: lecture_notes
+    level: "licence"
+    license: "CC-BY-4.0"
+    attribution: "Pierre Lidon, « Cours de cinétique chimique, L2 Chimie », HAL hal-05645869 version 1"
+    source_url: "https://hal.science/hal-05645869v1"
+    published: "2026-06"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/hal-fr-cinetique-chimique/cours.pdf, format: pdf, sha256: a061facf19b055c17ccae3b6de3fb46dddd6f5509b15363289735f15d3b55b24, bytes: 534973, url: "https://hal.science/hal-05645869v1/document"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Déposé le mois du cutoff de Claude Haiku 5.5 : classé C2 par prudence."
+  - id: hal-fr-financement-organisations
+    split: test
+    title: "Cours : financement des organisations"
+    language: fr
+    domain: "gestion et finance"
+    genre: lecture_notes
+    level: "licence"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "Sahar Ayadi, « Cours : financement des organisations », HAL hal-05775452 version 1"
+    source_url: "https://hal.science/hal-05775452v1"
+    published: "2026-10"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/hal-fr-financement-organisations/cours.pdf, format: pdf, sha256: 23256a781bc0370cba9cade5efda5719351c589d5cb621fc57badc96afd3ecdc, bytes: 564623, url: "https://hal.science/hal-05775452v1/document"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Produit en 2025-09, déposé en 2026-10."
+  - id: halshs-fr-belle-epoque
+    split: test
+    title: "La Belle Époque"
+    language: fr
+    domain: "histoire"
+    genre: lecture_notes
+    level: "licence"
+    license: "CC0-1.0"
+    attribution: "Dominique Lejeune, « La Belle Époque », cours, HAL halshs-03159909 version 1"
+    source_url: "https://shs.hal.science/halshs-03159909v1"
+    published: "2021-03"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/halshs-fr-belle-epoque/cours.pdf, format: pdf, sha256: 5aab22d561d15075fe78ccf47bcab1d993ee80fa92105272e6afcf132916a7c8, bytes: 436780, url: "https://shs.hal.science/halshs-03159909v1/document"}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: hal-fr-graphes-connaissances
+    split: test
+    title: "Introduction aux graphes de connaissances"
+    language: fr
+    domain: "informatique (IA)"
+    genre: slides
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "François-Xavier Sennesal et Sophie Aubin, « Introduction aux graphes de connaissances », HAL hal-05712367 version 1"
+    source_url: "https://hal.inrae.fr/hal-05712367v1"
+    published: "2026-08"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/hal-fr-graphes-connaissances/slides.pdf, format: pdf, sha256: 270e77f8a8cf55a2cf5ccf646194813bdef53767fcf9fc3adfa8a3929c90d7dc, bytes: 1701134, url: "https://hal.inrae.fr/hal-05712367v1/document"}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Diaporama exporté en PDF (37 diapositives). Produit en 2025-09, déposé en 2026-08."
+  - id: hal-fr-optimisation
+    split: test
+    title: "Optimisation non-linéaire, calcul des variations et commande optimale"
+    language: fr
+    domain: "mathématiques appliquées"
+    genre: lecture_notes
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Paul Malisani, « Optimisation non-linéaire, calcul des variations et commande optimale », HAL hal-05064903 version 2"
+    source_url: "https://hal.science/hal-05064903v2"
+    published: "2025-05"
+    contamination: C2
+    tuning_exposed: false
+    origin: "ajout v1 (HAL)"
+    main: {path: downloads/hal-fr-optimisation/cours.pdf, format: pdf, sha256: b32f0f13a2bf57b401a17ea24c5bac473937eefb46f1dd44420ff2316413c94e, bytes: 1396733, url: "https://hal.science/hal-05064903v2/document"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "86 pages, nombreuses formules : cas long et mathématique."
+  - id: dumas-fr-lambert-memoire
+    split: test
+    title: "Mémoire de travail et apprentissage multimédia"
+    language: fr
+    domain: "sciences de l'éducation"
+    genre: thesis
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Amélie Lambert, « Mémoire de travail et apprentissage multimédia », mémoire de master, DUMAS dumas-05728333 version 1"
+    source_url: "https://dumas.ccsd.cnrs.fr/dumas-05728333v1"
+    published: "2026-08"
+    contamination: C1
+    tuning_exposed: false
+    origin: "corpus (dumas-fr-lambert-memoire-pdf)"
+    main: {path: downloads/dumas-fr-lambert-memoire/memoire.pdf, format: pdf, sha256: 8f30656ab2aaedf53f57c7cf71467f786e54f7a2363cb9d1eb20d579c8622889, bytes: 1933747, url: "https://dumas.ccsd.cnrs.fr/dumas-05728333v1/document"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+  - id: hal-fr-taln-amr
+    split: test
+    title: "Un décodeur pour l'analyse sémantique AMR en français"
+    language: fr
+    domain: "linguistique informatique"
+    genre: article
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Checchin, Jacques, Guille, « Un décodeur pour l'analyse sémantique AMR en français », TALN 2026, HAL hal-05708374 version 1"
+    source_url: "https://hal.science/hal-05708374v1"
+    published: "2026-07"
+    contamination: C1
+    tuning_exposed: false
+    origin: "corpus (hal-fr-taln-amr-pdf)"
+    main: {path: downloads/hal-fr-taln-amr/article.pdf, format: pdf, sha256: 803820e21fe38926921be8a2834bf3cd55f68083b033e730e79a1e8cc0690327, bytes: 394124, url: "https://hal.science/hal-05708374v1/document"}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Article en deux colonnes."
+  - id: datagouv-fr-si-vaccin
+    split: test
+    title: "SI Vaccin Covid : description des données"
+    language: fr
+    domain: "santé publique (données)"
+    genre: official
+    level: "professionnel"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "Ministère des Solidarités et de la Santé, « SI Vaccin Covid : description des données », v0.3, 2021, data.gouv.fr"
+    source_url: "https://www.data.gouv.fr/fr/datasets/lieux-de-vaccination-contre-la-covid-19/"
+    published: "2021-04"
+    contamination: C2
+    tuning_exposed: false
+    origin: "corpus (datagouv-fr-si-vaccin-pdf)"
+    main: {path: downloads/datagouv-fr-si-vaccin/description.pdf, format: pdf, sha256: 6558275f4400c2051bb5e6547f1541713e1530143de3022bbe362adeb55cb364, bytes: 474512, url: "https://static.data.gouv.fr/resources/lieux-de-vaccination-contre-la-covid-19/20210412-143448/si-vaccin-description-des-donnees-v03.pdf"}
+    variants:
+      - {path: downloads/datagouv-fr-si-vaccin/description.docx, format: docx, kind: native, phase: P1, sha256: 250b5278a56e641f80c1653561abbfe7b1eeeb261ccc944205aadb82e0103a0b, bytes: 593581, url: "https://static.data.gouv.fr/resources/lieux-de-vaccination-contre-la-covid-19/20210412-143427/si-vaccin-description-des-donnees-v03.docx"}
+    options: {count: 6, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Document court (3 pages) et technique, surtout des tableaux."
+  - id: datagouv-fr-programme-maternelle
+    split: test
+    title: "Programme d'enseignement de l'école maternelle"
+    language: fr
+    domain: "sciences de l'éducation"
+    genre: official
+    level: "professionnel"
+    license: "Licence Ouverte 1.0 (Etalab)"
+    attribution: "Ministère de l'Éducation nationale, « Programme d'enseignement de l'école maternelle », Bulletin officiel spécial n° 2 du 26 mars 2015, data.gouv.fr"
+    source_url: "https://www.data.gouv.fr/fr/datasets/programme-denseignement-de-lecole-maternelle/"
+    published: "2015-03"
+    contamination: C3
+    tuning_exposed: false
+    origin: "corpus (datagouv-fr-programme-maternelle-pdf)"
+    main: {path: downloads/datagouv-fr-programme-maternelle/programme.pdf, format: pdf, sha256: 56a25170da8b0b76863dd3ca1caca93852be13d4b16fb10a02f663b79d9ffbfb, bytes: 688834, url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20210126-150349/ensel712-annexe-1312894.pdf"}
+    variants:
+      - {path: downloads/datagouv-fr-programme-maternelle/programme.odt, format: odt, kind: native, phase: P2, sha256: 2410695f7d9096dc858030b4905897eb40b4290196ffe478859efa02fde18a37, bytes: 122437, url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145208/Programme_enseignement_ecole_maternelle.odt"}
+      - {path: downloads/datagouv-fr-programme-maternelle/programme.epub, format: epub, kind: native, phase: P2, sha256: f91a0b4978a60d203f41386beb26026895b9cab4fe7ab50be31f1aab34d46e51, bytes: 78908, url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145231/Programme_enseignement_ecole_maternelle_MENESR.epub"}
+    options: {count: 12, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Texte officiel très repris en ligne : classé C3. Licence Ouverte 1.0 : sous réserve de la politique de licences."
+  - id: zenodo-en-model-cards
+    split: test
+    title: "Tutorial: Introduction to ML model cards"
+    language: en
+    domain: "informatique (IA)"
+    genre: slides
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Leyla Jael Castro, « Tutorial: Introduction to ML model cards », 2025, Zenodo record 17062307"
+    source_url: "https://zenodo.org/records/17062307"
+    published: "2025-09"
+    contamination: C2
+    tuning_exposed: false
+    origin: "corpus (zenodo-en-model-cards-pdf)"
+    main: {path: downloads/zenodo-en-model-cards/slides.pdf, format: pdf, sha256: e3786835e8aba60cc285871fec9952a44e15ec9c99fa15fabed271c02dae55f0, bytes: 897319, url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.pdf/content"}
+    variants:
+      - {path: downloads/zenodo-en-model-cards/slides.pptx, format: pptx, kind: native, phase: P1, sha256: 6f4aca39ec0cba4fa66d9519e4ab2634f4ff812344914f2020b5510f0751e4fc, bytes: 1776212, url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.pptx/content"}
+      - {path: downloads/zenodo-en-model-cards/slides.odp, format: odp, kind: native, phase: P2, sha256: d9359eab0920f8e8d9216a83e09ffa38e163a8dacd5f64c10e5f5a936eb77b2b, bytes: 690119, url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.odp/content"}
+    options: {count: 6, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Diaporama de 23 diapositives, une page image sans texte (17)."
+  - id: acl-en-bert
+    split: test
+    title: "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+    language: en
+    domain: "informatique (TAL)"
+    genre: article
+    level: "master"
+    license: "CC-BY-4.0"
+    attribution: "Devlin, Chang, Lee, Toutanova, « BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding », NAACL-HLT 2019, ACL Anthology N19-1423"
+    source_url: "https://aclanthology.org/N19-1423/"
+    published: "2019-06"
+    contamination: C3
+    tuning_exposed: false
+    origin: "corpus (acl-en-bert-pdf)"
+    main: {path: downloads/acl-en-bert/N19-1423.pdf, format: pdf, sha256: 987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4, bytes: 786279, url: "https://aclanthology.org/N19-1423.pdf"}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Sonde de contamination : article parmi les plus cités, connu de tous les modèles."
+  - id: nist-en-sp1270
+    split: test
+    title: "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence"
+    language: en
+    domain: "éthique de l'IA"
+    genre: report
+    level: "professionnel"
+    license: "Domaine public"
+    attribution: "Schwartz, Vassilev, Greene, Perine, Burt, Hall, « Towards a Standard for Identifying and Managing Bias in Artificial Intelligence », NIST Special Publication 1270, 2022 (œuvre du gouvernement des États-Unis)"
+    source_url: "https://doi.org/10.6028/NIST.SP.1270"
+    published: "2022-03"
+    contamination: C3
+    tuning_exposed: false
+    origin: "corpus (nist-en-sp1270-pdf)"
+    main: {path: downloads/nist-en-sp1270/NIST.SP.1270.pdf, format: pdf, sha256: 334042ba11ed24d7446cc31967e6e1eb4921f50a17eec4eb14ef1bff078f1e09, bytes: 1705944, url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf"}
+    options: {count: 20, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "86 pages, 225 000 caractères : près du plafond (N-8)."
+  - id: ec-fr-etat-union-2026
+    split: test
+    title: "Discours sur l'état de l'Union 2026"
+    language: fr
+    domain: "géopolitique (Union européenne)"
+    genre: official
+    level: "grand public"
+    license: "CC-BY-4.0"
+    attribution: "Commission européenne, « Discours sur l'état de l'Union 2026 de la présidente von der Leyen », Strasbourg, 16 septembre 2026, SPEECH/26/1868, version française"
+    source_url: "https://ec.europa.eu/commission/presscorner/detail/fr/speech_26_1868"
+    published: "2026-09-16"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: downloads/ec-fr-etat-union-2026/discours.pdf, format: pdf, sha256: 849ae2d2c0d71482c547499e2a8ac4cfffc5ead356a41217ca5be4ca2f05fc2f, bytes: 176593, url: "https://ec.europa.eu/commission/presscorner/api/files/document/print/fr/speech_26_1868/SPEECH_26_1868_FR.pdf"}
+    options: {count: 10, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Licence : avis juridique de la Commission (contenu de l'UE sous CC BY 4.0, sauf mention contraire). Discours politique : les questions portent sur ce que dit le texte, pas sur les faits. Dernière page : contacts presse (noms et numéros professionnels), une question qui les cite est un défaut."
+  - id: insee-fr-micro-entrepreneurs
+    split: test
+    title: "Micro-entrepreneurs immatriculés en 2018 : profils et destins divers sous un régime peu rémunérateur et peu pérenne"
+    language: fr
+    domain: "économie (entrepreneuriat)"
+    genre: article
+    level: "grand public"
+    license: "Licence Ouverte 2.0 (Etalab)"
+    attribution: "Damien Richet (Insee), « Micro-entrepreneurs immatriculés en 2018 : profils et destins divers sous un régime peu rémunérateur et peu pérenne », Insee Première n° 2118, 15 juillet 2026"
+    source_url: "https://www.insee.fr/fr/statistiques/9022618"
+    published: "2026-07-15"
+    contamination: C1
+    tuning_exposed: false
+    origin: "ajout v1 (annotation humaine)"
+    main: {path: documents/insee-fr-micro-entrepreneurs/micro_entrepreneurs.md, format: markdown, sha256: 9fadcee975dd83d8342902f27d55b0412688cb5701e99b76a2345ae46fa08daf, bytes: 26993}
+    options: {count: 8, difficulty: {easy: 0.3, medium: 0.5, hard: 0.2}, types: {single: 0.7, multiple: 0.3}, seed: 12}
+    notes: "Page HTML convertie en Markdown le 2026-12-03 (menus, sommaire et graphiques retirés, tableaux gardés). Le PDF porte une mention « reproduction partielle autorisée » : non retenu ; la page relève de la Licence Ouverte 2.0 du site, qui couvre les publications."

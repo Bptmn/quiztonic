@@ -1,0 +1,67 @@
+"""Text normalization (DESIGN section 4.3) and tolerant quote lookup."""
+
+import re
+import unicodedata
+
+_QUOTE_TABLE = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"'})
+_DEHYPHENATE = re.compile(r"(?<=[^\W\d_])-\n(?=[^\W\d_])")
+_SPACES_AROUND_NEWLINE = re.compile(r"[ ]*\n[ ]*")
+_BLANK_LINES = re.compile(r"\n{3,}")
+_SINGLE_NEWLINE = re.compile(r"(?<!\n)\n(?!\n)")
+_SPACES = re.compile(r" {2,}")
+_LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
+
+# Unicode's own line and paragraph separators mark the breaks that carry structure (list items,
+# headings, paragraphs of a PDF page, DESIGN section 4.3): they survive the joining of wrapped
+# lines and become "\n" and "\n\n".
+LINE_BREAK = "\u2028"
+PARAGRAPH_BREAK = "\u2029"
+_SEPARATORS = str.maketrans({LINE_BREAK: "\n", PARAGRAPH_BREAK: "\n\n"})
+
+
+def _is_control(char: str) -> bool:
+    return unicodedata.category(char) == "Cc" and char not in "\n\t"
+
+
+def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
+    """Normalize ``raw`` so that quotes can later be matched against it exactly.
+
+    ``keep_line_breaks`` preserves single newlines (Markdown, where line
+    structure carries headings, lists and code). Without it, a single newline is a wrapped line
+    and becomes a space; ``LINE_BREAK`` and ``PARAGRAPH_BREAK`` are kept in both modes.
+    """
+    # A JSON "\ud800" escape yields a lone surrogate, which no UTF-8 encoder accepts.
+    text = _LONE_SURROGATE.sub("\ufffd", raw)
+    text = unicodedata.normalize("NFKC", text).translate(_QUOTE_TABLE)
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = "".join(" " if char == "\t" else char for char in text if not _is_control(char))
+    # Join "word-\nword" only for lowercase letters on both sides, so that
+    # "Jean-\nPaul" and real hyphens are left alone.
+    text = _DEHYPHENATE.sub(_join_if_lowercase, text)
+    text = _SPACES_AROUND_NEWLINE.sub("\n", text)
+    text = _BLANK_LINES.sub("\n\n", text)
+    if not keep_line_breaks:
+        text = _SINGLE_NEWLINE.sub(" ", text)
+    text = text.translate(_SEPARATORS)
+    text = _SPACES_AROUND_NEWLINE.sub("\n", text)
+    text = _BLANK_LINES.sub("\n\n", text)
+    return _SPACES.sub(" ", text)
+
+
+def _join_if_lowercase(match: re.Match[str]) -> str:
+    start = match.start()
+    end = match.end()
+    source = match.string
+    if source[start - 1].islower() and source[end].islower():
+        return ""
+    return match.group(0)
+
+
+def find_quote(haystack: str, quote: str) -> tuple[int, int] | None:
+    """Return ``(start, end)`` of the first whitespace/typography-tolerant match, or ``None``."""
+    tokens = normalize_text(quote).split()
+    if not tokens:
+        return None
+    pattern = r"\s+".join(re.escape(token) for token in tokens)
+    match = re.search(pattern, haystack)
+    return (match.start(), match.end()) if match else None

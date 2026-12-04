@@ -1,0 +1,4401 @@
+{
+  "budget_usd": 0.3,
+  "cost_per_verification_usd": 0.00022265577889447254,
+  "date": "2026-12-02",
+  "metrics": {
+    "agreement": 0.6105527638190955,
+    "caught_by_code": {
+      "difficulty_matches": {
+        "rejected": 1,
+        "total": 95
+      },
+      "distractors_plausible": {
+        "rejected": 1,
+        "total": 72
+      },
+      "faithfulness": {
+        "rejected": 0,
+        "total": 6
+      },
+      "key_exact": {
+        "rejected": 1,
+        "total": 30
+      },
+      "self_contained": {
+        "rejected": 0,
+        "total": 3
+      }
+    },
+    "errors": 0,
+    "extra_by_code": {
+      "key_exact": 1
+    },
+    "extra_rejections": 1,
+    "invalid_outputs": 0,
+    "items": 398,
+    "missed_critical": 30,
+    "reference_rejected": 155
+  },
+  "model": "upstage/solar-mini4",
+  "outcomes": [
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 0,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Parmi les éléments suivants, lesquels expliquent la crise financière et sociale qui conduit Louis XVI à convoquer les états généraux en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 1,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quels éléments, pris ensemble, expliquent le mécontentement du tiers état à la veille de la convocation des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 2,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Pourquoi le tiers état réclamait-il un vote par tête lors des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 3,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quel texte adopté par l'Assemblée constituante le 26 août 1789 proclame que les hommes naissent et demeurent libres et égaux en droits ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 4,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelle assemblée abolit la royauté et proclame la République en France en septembre 1792 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 5,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "À la fin de l'Ancien Régime, pourquoi la crise financière et la hausse du prix du pain pesaient-elles surtout sur le tiers état ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 6,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles affirmations relient correctement les idées politiques, la situation fiscale et les événements survenus entre 1788 et octobre 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 7,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Pourquoi les députés du tiers état se sont-ils réunis dans la salle du Jeu de paume le 20 juin 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 8,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur les événements de juillet 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 9,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Qui a marché sur Versailles les 5 et 6 octobre 1789 pour réclamer du pain ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 10,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelle a été la principale conséquence de la Constitution civile du clergé, votée en juillet 1790, sur le corps ecclésiastique ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 11,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelle assemblée abolit la royauté en France le lendemain de la victoire de Valmy, en septembre 1792 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 12,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quel est le but de la loi du Maximum décrétée par la Convention ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 13,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelle est la conséquence directe du coup d'État du 18 brumaire an VIII (9 novembre 1799) sur le régime politique en place en France ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 14,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Parmi les affirmations suivantes sur l'héritage de la Révolution française, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 15,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Wegener noted that identical fossils such as Mesosaurus were found on continents now separated by wide oceans. Which modern observation best supports the idea that those continents were once joined and are still moving apart?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 16,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "The oldest oceanic crust still preserved on the seafloor is about 180 million years old, while the breakup of the supercontinent Pangaea began roughly 200 million years ago. What does this timing imply about the ocean floor that exists today?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 17,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A geologist drills into the seafloor that belongs to the North American plate's share of the Atlantic, once right at the Mid-Atlantic Ridge and once far from the ridge toward the American coast. What age relationship should she expect between the two samples?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 18,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which layer of the upper mantle is hot and weak enough to deform very slowly over geological time while remaining solid, so that the tectonic plates above it can move?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 19,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "The Big Island of Hawaii is volcanically active even though it lies far from any boundary between tectonic plates. Which explanation fits the geology described, and what does it imply for using plate boundary maps alone to anticipate volcanic hazards?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 20,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A survey crosses a mid-ocean ridge and finds matching bands of normal and reversed magnetism on both flanks. Crust far from the ridge is about 180 million years old. Which conclusion best combines these observations?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 21,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A plate has a large, old, cold slab sinking into the mantle at one edge and a mid-ocean ridge at its other edge. Which statement best explains the forces acting on this plate and how fast such plates tend to move?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 22,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly explain how magnetic stripes and crust ages support the idea that new seafloor forms at mid-ocean ridges and moves outward?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 23,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which part of the Earth's upper mantle is rigid enough to be part of the outer shell broken into tectonic plates, but lies beneath the crust and is roughly 100 kilometres thick when combined with the crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 24,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following statements correctly describe what drives the motion of Earth's tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 25,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 26,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "When a dense oceanic plate dives beneath a continental plate at a convergent boundary, what typically forms on the overriding continental side?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 27,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which of the following is the largest tectonic plate of the lithosphere?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 28,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Along the Hawaiian island chain, the islands get older the farther they are from the active hotspot. What process produces this pattern?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 29,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "What does the finding that ocean floor becomes older the farther it lies from mid-ocean ridges help establish?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 30,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A coastal city sits directly above a subduction zone, where one tectonic plate slides beneath another. Which conclusion best describes what knowing the location of this boundary can and cannot offer the city's planners?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 31,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Dans la photosynthèse, quelle est la source du dioxygène rejeté par les plantes lors de la phase claire ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 32,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Une plante est placée dans l'obscurité complète pendant plusieurs heures. Quelle affirmation décrit correctement ce qui se passe dans ses chloroplastes et ses échanges gazeux ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 33,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Pendant une journée ensoleillée, les stomates d'une feuille restent grands ouverts. Quelle affirmation décrit correctement le rôle de cette ouverture pour la photosynthèse et pour l'équilibre hydrique de la plante ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 34,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Une plante est laissée dans l'obscurité complète pendant une nuit entière. Quel bilan des échanges gazeux peut-on attendre de cette plante au cours de la nuit, sachant que la photosynthèse ne peut pas fonctionner sans lumière ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 35,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Dans l'hémisphère nord, pourquoi la quantité de dioxyde de carbone de l'atmosphère baisse-t-elle légèrement chaque été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 36,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Van Helmont a planté un saule de quelques kilogrammes dans un pot de terre pesée. Après cinq ans, l'arbre avait gagné environ soixante-quatre kilogrammes, la terre ayant presque pas perdu de masse. Quelle explication de ce gain de masse est la plus cohérente avec ce que l'on sait de la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 37,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Une plante exposée à un fort ensoleillement et à une forte chaleur ferme partiellement ses stomates pour limiter la perte d'eau. Qu'advient-il de sa photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 38,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Une plante verte passe une nuit entière dans l'obscurité complète. Quel est le bilan de ses échanges gazeux avec l'air pendant cette nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 39,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Pourquoi les animaux et les champignons dépendent-ils, en fin de compte, de la photosynthèse pour leur alimentation ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 40,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Dans les feuilles des plantes, comment appelle-t-on les pores de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 41,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Un maïs subit une forte chaleur et ferme en partie ses stomates pour limiter la perte d'eau. Quelle est la conséquence la plus directe sur sa photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 42,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles lumières la chlorophylle absorbe-t-elle surtout, ce qui explique la couleur verte des plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 43,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelle stratégie permet à un cactus, plante dite CAM, d'économiser l'eau tout en absorbant du dioxyde de carbone ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 44,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelle est l'évolution saisonnière de la quantité de dioxyde de carbone de l'atmosphère dans l'hémisphère nord, et comment se relie-t-elle à l'activité de la végétation ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 45,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Pourquoi une plante dégage-t-elle du dioxygène pendant la journée, alors que ce dégagement n'a pas lieu la nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 46,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Un élève place un brin d'élodée, plante d'aquarium, sous un entonnoir immergé, selon la méthode ancienne de mesure de la photosynthèse, et compte les bulles de gaz qui montent. Quelle prédiction est la mieux fondée sur ce que l'on sait de la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 47,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which immune cells specialise in finding and destroying the body's own cells after a virus has infected them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 48,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A person recovers from an infection with a particular virus. Years later the same virus enters their body, and the immune system stops it within a day or two, far faster than the first time. Which feature of the immune system best explains this faster response?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 49,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which physician first noticed that milkmaids who had caught cowpox seemed protected from smallpox, and went on to test this idea by inoculating a boy?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 50,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statement correctly describes vaccine types for a person with a severely weakened immune system?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 51,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "In a vaccine's clinical trial sequence, which phase enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 52,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A virus has entered some of a person's own body cells. Which type of white blood cell is most directly responsible for locating those infected cells and killing them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 53,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly describe the immune system's memory and its response when the body meets the same antigen again?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 54,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which disease did the World Health Organization declare eliminated in 1980 through a global vaccination campaign, making it the only human disease eradicated so far?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 55,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A manufacturer is designing a vaccine against a bacterium whose protective target is a sugar on its surface, for infants whose immune systems respond poorly to sugars alone. Which design best achieves a lasting protective memory, and why does it need a later dose?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 56,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Which statements correctly describe how mRNA vaccines against COVID-19 work once they are given to a person?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 57,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A disease has a basic reproduction number (R0) of 5. Using the simple rule that the immunity threshold equals one minus one divided by R0, what share of the population must be immune to stop the disease from spreading easily?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 58,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "A virus has a basic reproduction number (R0) of 8 and changes very little over time, so a single vaccine can protect for decades. What share of the population must be immune to stop its spread, and does its vaccine need yearly updates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 59,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Why do health agencies keep collecting adverse event reports for a vaccine after it has been approved for use?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 60,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi le tiers état réclamait-il un vote par tête lors de l'ouverture des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 61,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur des événements de l'année 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 62,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quelle réaction l'exécution de Louis XVI, le 21 janvier 1793, provoque-t-elle chez les puissances étrangères ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 63,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quel rôle joue le Comité de salut public, créé en avril 1793 par la Convention ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 64,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quel événement provoque directement l'insurrection qui éclate en Vendée au printemps 1793 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 65,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Compte tenu de la composition de la société d'Ancien Régime, pourquoi les députés du tiers état défendaient-ils le vote par tête lors des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 66,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi le tiers état éprouvait-il un profond ressentiment envers l'ordre social de la France à la fin du XVIIIe siècle ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 67,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quels facteurs ont contribué à la crise financière et sociale qui précède la convocation des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 68,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état se proclament-ils Assemblée nationale le 17 juin 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 69,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 70,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "En quelle année l'Assemblée constituante a-t-elle aboli les privilèges et le régime féodal dans la nuit du 4 août ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 71,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quelle a été la conséquence de la Constitution civile du clergé, votée en juillet 1790, sur les membres du clergé français ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 72,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Où Louis XVI est-il reconnu et arrêté lors de sa tentative de fuite hors de Paris en juin 1791 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 73,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi le Directoire s'appuie-t-il de plus en plus sur l'armée pour se maintenir au pouvoir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 74,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quelles transformations la Révolution française a-t-elle concrètement produites en France ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 75,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which statements follow from knowing that new oceanic crust forms at mid-ocean ridges and then moves away on both sides, and that the magnetic bands in the rocks mirror each other across a ridge?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 76,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Tectonic plates slide over a layer beneath them. Which property of that layer allows the plates to move?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 77,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following are gravity-driven mechanisms that researchers now think move tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 78,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 79,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Iceland lies on the Mid-Atlantic Ridge. How does the type of plate boundary running through Iceland differ from the boundary type where the world's largest earthquakes occur?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 80,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "When two continental plates run into each other, why does the crust rise into mountains instead of one plate sinking beneath the other?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 81,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the seven major tectonic plates is the largest of all?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 82,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "The oldest oceanic crust still preserved on the seafloor is about 180 million years old, while the breakup of the supercontinent Pangaea began roughly 200 million years ago. What does this timing imply?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 83,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Why does the chain of Hawaiian islands become older with increasing distance from the currently active hotspot?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 84,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which conclusions follow from combining how the age of seafloor changes with distance from mid-ocean ridges and how gravity-driven forces act on plates at ridges and subduction zones?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 85,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "What can seismologists trace by studying the pattern of earthquake depths along subduction zones?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 86,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pendant la nuit, en l'absence de lumière, une plante verte ne peut plus fabriquer de sucres par photosynthèse. Quels échanges gazeux avec l'air observe-t-on alors ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 87,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Des chercheurs isolent des chloroplastes dont les thylakoïdes ont été détruits, mais dont le stroma, avec la Rubisco, est intact. Ils les placent à l'obscurité en leur fournissant du dioxyde de carbone. Que se passe-t-il ensuite ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 88,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Une plante verte est placée dans l'obscurité complète pendant 24 heures, avec de l'eau et du dioxyde de carbone disponibles. Quel bilan des échanges gazeux observe-t-on pendant cette période ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 89,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Dans l'expérience de van Helmont, un jeune saule planté dans un pot de terre a gagné environ soixante-quatre kilogrammes en cinq ans, alors que la terre a presque perdu sa masse. Quelle explication correspond le mieux à la compréhension moderne de l'essentiel de cette masse gagnée par l'arbre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 90,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Selon la compréhension moderne, par quelle voie le carbone qui forme la masse d'un arbre entre-t-il principalement dans la plante ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 91,
+      "reference_codes": [
+        "faithfulness"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Un jeune saule gagne environ soixante-quatre kilogrammes en cinq ans, alors que la terre de son pot perd presque toute sa masse. Compte tenu du rôle des stomates des feuilles et des échanges gazeux de la plante, quelle explication rend le mieux compte de cette masse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 92,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Une plante qui ferme ses stomates pendant une journée très chaude et sèche voit sa photosynthèse ralentir. Quelle explication relie correctement le rôle des stomates au facteur qui limite alors la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 93,
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Un végétal ferme ses stomates en pleine journée pour limiter la perte d'eau. Quelle est la conséquence la plus directe sur la fabrication de sucres dans ses feuilles ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 94,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi la photosynthèse se trouve-t-elle à la base de presque toutes les chaînes alimentaires ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 95,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Dans une feuille, quels sont les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 96,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Dans la photosynthèse, où a lieu la phase claire et de quoi dépend-elle directement ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 97,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Quelle stratégie permet à un cactus, qui fonctionne selon le mode CAM, de limiter ses pertes d'eau tout en absorbant du dioxyde de carbone ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 98,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi le taux de CO2 atmosphérique de l'hémisphère nord recule-t-il légèrement durant l'été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 99,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Pourquoi une plante rejette-t-elle du dioxygène pendant la journée, mais pas pendant la nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 100,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which type of immune cell produces antibodies that bind to a specific part of an invading microbe and can mark bacteria for destruction?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 101,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "In the adaptive immune system, which lymphocytes would a learner expect to be responsible for neutralising a virus by producing proteins that latch onto a pathogen's surface markers, and which cells would they expect to instead hunt down and kill the body's own cells after they have been infected by a virus?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 102,
+      "reference_codes": [
+        "self_contained"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following statements about the immune response to a vaccine or repeated exposure to a pathogen are supported by the explanation of how vaccination works?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 103,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which type of white blood cell in the adaptive immune system makes proteins that bind to a specific part of a pathogen and can neutralise viruses?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 104,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which of the following statements about how the immune system responds to a vaccine or to repeated exposure to the same pathogen are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 105,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which English physician noticed that milkmaids who had caught cowpox seemed protected from smallpox?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 106,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Why do inactivated vaccines, such as the polio injection, usually need several doses to give full protection?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 107,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "Which statements correctly describe how mRNA-based vaccines act inside the body?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 108,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "A disease has a basic reproduction number (R0) of 5. Using the standard rule for the herd immunity threshold, what share of the population must be immune to stop its spread?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 109,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "A pathogen with a basic reproduction number (R0) of 4 mutates continuously, as influenza does. What share of the population must be immune to stop its spread, and what does its vaccine need over time?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 110,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r2",
+      "stem": "In the development of a vaccine, which stage of clinical testing is used to judge how effectively the product protects people against the illness it targets?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 111,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Lors des états généraux de 1789, pourquoi le tiers état réclamait-il le vote par tête plutôt que le vote par ordre, alors qu'il regroupait la grande majorité des Français ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 112,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi la mauvaise récolte de 1788 a-t-elle pesé plus lourdement sur le tiers état que sur les privilégiés, au point d'alimenter la contestation de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 113,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quel penseur des Lumières a développé l'idée de souveraineté du peuple, que la Révolution reprend en affirmant la souveraineté de la nation ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 114,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les origines de la crise qui mène à la réunion des états généraux de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 115,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les idées politiques et les conditions de vie à la veille de la Révolution, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 116,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur la prise de la Bastille le 14 juillet 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 117,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Sous la Constitution de 1791, quelle condition fallait-il remplir pour pouvoir voter ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 118,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi le soutien au nouveau régime révolutionnaire s'est-il durablement affaibli dans certaines régions de l'ouest de la France ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 119,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quel rôle le roi conserve-t-il dans la monarchie instaurée par la Constitution de 1791 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 120,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quel événement, survenu en novembre 1799, a renversé le régime en place depuis 1795 et permis à Bonaparte de prendre le pouvoir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 121,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quelle est la cause la plus directe de la marche de milliers de Parisiennes sur Versailles les 5 et 6 octobre 1789, qui ramène la famille royale à Paris ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 122,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": false,
+      "codes": [
+        "key_exact"
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 123,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi les députés du tiers état réclamaient-ils un vote par tête lors des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 124,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi le tiers état réclame-t-il un vote par tête lors des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 125,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les événements de l'été 1789 en France, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 126,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "En quelle année la Déclaration des droits de l'homme et du citoyen a-t-elle été adoptée par l'Assemblée constituante ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 127,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quelle assemblée abolit la royauté en France en septembre 1792 et proclame la République ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 128,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quel rôle joue le Comité de salut public, créé par la Convention en avril 1793 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 129,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quel régime, établi par la Constitution de 1795 et dirigé par cinq membres, a été renversé par Bonaparte en novembre 1799 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 130,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quelles mesures concrètes la Révolution française a-t-elle réellement mises en œuvre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 131,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which layer of the Earth's mantle is hot and weak enough to flow very slowly over geological time, allowing the tectonic plates to move on top of it?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 132,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Why do the active volcanoes of the Hawaiian islands form in a chain whose islands get older with distance from the currently active site?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 133,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A coastal city sits on a subduction zone, where one tectonic plate slides under another and produces the largest earthquakes. Based on what plate-boundary science makes possible, what can planners realistically do for this city?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 134,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which two observations, taken together, support the idea that new oceanic crust forms at mid-ocean ridges and then moves away on both sides of them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 135,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A geologist measures a layer beneath the rigid plates that is solid yet deforms so slowly that it behaves almost like a fluid over millions of years. Which part of the Earth's interior best fits this description, and what role does it play for the plates above?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 136,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which statements correctly describe the gravity-driven forces that move tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 137,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 138,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "At a convergent boundary where a dense oceanic plate meets a lighter continental plate, what happens to the oceanic plate, and what landforms result?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 139,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which of the seven major lithospheric plates is the largest of all?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 140,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which geological setting produces the largest earthquakes, known as megathrust quakes?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 141,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Three settings are compared: a subduction zone where one plate slides under another, a mid-ocean ridge where two plates pull apart, and a stationary mantle plume beneath a moving plate. Which pairing correctly matches the setting where the largest earthquakes occur and the setting where new crust forms at the surface?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 142,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Oceanic crust is dated across the seafloor. What pattern does its age show relative to the mid-ocean ridges, and what does that imply about where the youngest seafloor is found?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 143,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Present-day oceanic crust is at most about 180 million years old, even though Pangaea began breaking apart roughly 200 million years ago and the continents contain rocks billions of years old. What best explains why no older seafloor survives at the surface?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 144,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Quel gaz les organismes photosynthétiques libèrent-ils dans l'atmosphère lors de la fabrication de sucres à partir de lumière, d'eau et de dioxyde de carbone ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 145,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi des plantes comme les cactus ouvrent-elles leurs stomates la nuit plutôt que le jour ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 146,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Dans l'hémisphère nord, à quelle période de l'année la quantité de dioxyde de carbone de l'atmosphère remonte-t-elle après avoir diminué légèrement ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 147,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Un saule planté dans un pot de terre pesée a gagné environ soixante-quatre kilogrammes en cinq ans, alors que la terre n'a presque pas perdu de masse. Compte tenu de ce que l'on sait aujourd'hui de la photosynthèse, d'où provient principalement cette masse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 148,
+      "reference_codes": [
+        "difficulty_matches",
+        "key_exact"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Joseph Priestley a montré en 1771 qu'une plante pouvait renouveler l'air vicié par la combustion d'une bougie. Quelle explication est la mieux justifiée par le fonctionnement des feuilles et de la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 149,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Un lapin se nourrit uniquement d'herbe. Quelle affirmation décrit correctement son mode de nutrition par rapport à la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 150,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 151,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Lors de la photolyse de l'eau pendant la phase claire de la photosynthèse, quel gaz est libéré par les plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 152,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Une feuille de plante est placée dans l'obscurité complète pendant toute une nuit. Quelle est la conséquence la plus directe pour le cycle de Calvin et pour les échanges gazeux de la plante ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 153,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Comment une plante grasse comme le cactus limite-t-elle ses pertes d'eau dans un milieu chaud et sec ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 154,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pourquoi la quantité de dioxyde de carbone de l'atmosphère diminue-t-elle légèrement chaque été dans l'hémisphère nord ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 155,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Pendant une nuit sans lumière, quels échanges gazeux une plante verte réalise-t-elle avec l'air, et pourquoi ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 156,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "D'où proviennent les combustibles fossiles comme le charbon, le pétrole et le gaz naturel ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 157,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "In vaccine trials, which phase typically enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 158,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which description best matches the role of B cells in the adaptive immune response?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 159,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which of the following statements about vaccination and the body's immune response are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 160,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which disease was the first to be eradicated through a global vaccination campaign, as declared by the World Health Organization in 1980?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 161,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A person with a severely weakened immune system needs protection against a disease that can be prevented by vaccination. Which vaccine is most appropriate for them to receive, and why?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 162,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "Which statements correctly describe what happens to messenger RNA vaccine instructions once they reach a person's cells?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 163,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A disease has a basic reproduction number (R0) of 10. Using the simple rule that the immunity threshold equals one minus one divided by R0, what share of the population must be immune for herd immunity to stop its spread?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 164,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A vaccine candidate is being evaluated in a large trial where a group receives the vaccine and another receives a placebo, with the aim of checking whether people who get the shot are protected from the illness. Which trial phase best matches this design and goal?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 165,
+      "reference_codes": [],
+      "source": "2026-12-01_9630741d_nojudge_r3",
+      "stem": "A hypothetical virus has a basic reproduction number (R0) of 4, and it mutates continuously so that its vaccine must be reformulated every year, as with influenza. Which statement best describes what this means for reaching herd immunity?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 166,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Parmi les facteurs qui ont alimenté la crise financière et sociale de la France à la veille de 1789, lesquels sont exacts ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 167,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pourquoi les députés du tiers état se réunissent-ils dans la salle du Jeu de paume le 20 juin 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 168,
+      "reference_codes": [
+        "distractors_plausible",
+        "faithfulness",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pourquoi le tiers état réclame-t-il un vote par tête lors de l'ouverture des états généraux en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 169,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelle combinaison de facteurs explique le plus directement la colère du tiers état à la veille de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 170,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles conclusions peut-on tirer de la situation de la France à la veille de la réunion des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 171,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Après le serment du Jeu de paume, de quelle manière Louis XVI met-il fin à l'impasse entre le tiers état et les deux autres ordres ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 172,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quels événements sont mentionnés comme liés à la prise de la Bastille ou à la période qui l'a précédée en juillet 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 173,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelle assemblée abolit les privilèges et le régime féodal dans la nuit du 4 août 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 174,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelle a été la conséquence de la condamnation de la Constitution civile du clergé par le pape ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 175,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Lors de sa tentative de fuite de Paris dans la nuit du 20 au 21 juin 1791, en quel lieu Louis XVI est-il reconnu et arrêté ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 176,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quel était le but de la loi du Maximum décrétée par la Convention ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 177,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quel événement du 9 novembre 1799 a mis fin au régime du Directoire et porté Bonaparte au pouvoir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 178,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelles affirmations décrivent correctement l'héritage de la Révolution française ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 179,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Wegener noticed identical fossils such as Mesosaurus and Glossopteris on continents now separated by wide oceans. Given that Pangaea began to break apart roughly 200 million years ago and opened the Atlantic, what does the shared fossil distribution imply?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 180,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which observations would support Harry Hess's 1960 hypothesis that new oceanic crust forms at mid-ocean ridges and then moves away on both sides?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 181,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which conclusions about what drives plate motion follow from the idea that new oceanic crust forms at mid-ocean ridges and then spreads outward, combined with the gravity-based mechanisms now favoured by most researchers?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 182,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which conclusions follow from combining the model in which new oceanic crust forms at mid-ocean ridges and moves outward with the measured ages and magnetic patterns of the seafloor?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 183,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "At a convergent boundary where two continental plates collide, why does a major mountain range form instead of a subduction zone?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 184,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "What explains why the chain of Hawaiian islands gets older the farther each island lies from the currently active volcano?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 185,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which measurement method lets scientists directly track the relative motion of tectonic plates today?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 186,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A coastal city sits directly above a subduction zone, where one tectonic plate slides under another. Which conclusion best follows from what is known about such places?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 187,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A chain of volcanic islands lies in the middle of an ocean, far from any plate edge. The island at one end is still active, and the islands farther along the chain are progressively older. Which process best explains this pattern?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 188,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "An oceanic plate slides beneath a continental plate along a coastline. Which conclusion about earthquake hazard at this boundary is best supported by what is known about plate boundaries?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 189,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following observations support the idea that continents have moved apart over geological time?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 190,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A geologist finds that one tectonic plate moves noticeably faster than a plate of similar size that carries mostly continental crust and has no large subducting oceanic slab along its edges. Which mechanism best explains the faster motion?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 191,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which layer of the Earth lies beneath the rigid lithosphere, is hot and weak enough to flow very slowly over geological time, yet is not liquid?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 192,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which statements about the forces that move tectonic plates match the current understanding of how they work?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 193,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "At which type of plate boundary do two plates move apart, causing magma to rise and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 194,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "At a convergent boundary where an oceanic plate meets a continental plate, what happens to the oceanic plate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 195,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the seven major tectonic plates is the largest of all?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 196,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "What does the Ring of Fire, the horseshoe-shaped zone surrounding the Pacific Ocean, correspond to in terms of plate boundaries?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 197,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Scientists sampling oceanic crust along a path leading away from a mid-ocean ridge would most likely find what pattern in the crust's age?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 198,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "The oldest surviving oceanic crust is about 180 million years old and lies far from any mid-ocean ridge. The breakup of the supercontinent Pangaea began roughly 200 million years ago. Which conclusion follows from these two facts about the seafloor?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 199,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Lors de la phase claire de la photosynthèse, quelle molécule est cassée par l'énergie lumineuse captée par la chlorophylle, libérant du dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 200,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Une plante verte est placée toute la nuit dans l'obscurité complète. Parmi les processus qui restent actifs, lequel explique son bilan gazeux avec l'air pendant cette nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 201,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pourquoi certaines plantes grasses, comme les cactus, ouvrent-elles leurs stomates la nuit plutôt que le jour ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 202,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pourquoi les horticulteurs enrichissent-ils parfois en dioxyde de carbone l'air des serres ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 203,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pourquoi les animaux et les champignons sont-ils qualifiés d'hétérotrophes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 204,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Dans une feuille, comment s'appellent les petites ouvertures de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 205,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Quelle couleur de lumière la chlorophylle réfléchit-elle principalement, ce qui donne aux plantes leur couleur ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 206,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "En plein jour, par forte chaleur, un plant ferme ses stomates pour limiter la perte d'eau. Quelle est la conséquence la plus directe sur le cycle de Calvin ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 207,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Chez les plantes CAM, comme les cactus, pourquoi les stomates s'ouvrent-ils pendant la nuit ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 208,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Dans l'hémisphère nord, pourquoi la quantité de dioxyde de carbone de l'atmosphère diminue-t-elle légèrement chaque été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 209,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Pendant la nuit, lorsque la lumière est absente et que la photosynthèse ne peut plus avoir lieu, quel processus une plante continue-t-elle d'effectuer ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 210,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Van Helmont a planté un saule de quelques kilogrammes dans un pot de terre et a constaté un gain d'environ soixante-quatre kilogrammes en cinq ans. Quelle est la source principale de cette masse gagnée par l'arbre, que son interprétation initiale n'avait pas identifiée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 211,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Within the adaptive immune system, which type of lymphocyte acts as an organiser that directs the overall defensive reaction?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 212,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A candidate vaccine for young children against a capsule-coated bacterium contains only the bacterium's surface sugar, with no protein attached. Based on the principles of vaccine design, what is the most likely concern with this vaccine?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 213,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A patient with a severely weakened immune system needs protection against a disease for which both a live attenuated vaccine and an inactivated vaccine exist. Which choice best balances safety and protection?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 214,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A manufacturer has an inactivated vaccine that is safe for people with weak immune systems, but it provokes a weak response, so several doses are needed. Which change would most plausibly reduce the number of doses while keeping the vaccine non-living and safe?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 215,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "In the testing of a new vaccine before licensing, which phase enrolls thousands or tens of thousands of participants and measures how well the vaccine prevents disease?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 216,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A virus has infected some of a person's own body cells. Which immune cell type is specialised to locate those infected cells and destroy them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 217,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following statements about the immune system's memory after an infection or vaccination are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 218,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which English physician, after noticing that milkmaids who had caught cowpox seemed protected from smallpox, inoculated a boy with material from a cowpox sore?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 219,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A child receives a tetanus vaccine, and a booster dose is given years later. Which description best explains what the immune system learns from the vaccine and why the booster helps?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 220,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "Which of the following statements about the components and mechanisms of certain vaccines are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 221,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "If a disease has a basic reproduction number of 5, what share of the population must be immune to stop its spread, using the simple threshold rule based on R0?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 222,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A company wants to know whether a newly developed vaccine actually protects people from illness before regulators approve it. Which stage of testing would be designed to show how well the vaccine prevents disease in a very large group, often by comparing it against a dummy treatment or an existing vaccine?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 223,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r1",
+      "stem": "A respiratory virus mutates continuously and has a basic reproduction number (R0) of 8. A vaccine is matched to the strains circulating last year. About what share of the population must be immune to stop spread, and what does the virus's mutation imply for vaccination?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 224,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Lors des états généraux de 1789, le tiers état réclamait le vote par tête. Si les délibérations s'étaient tenues par ordre, quelle conséquence aurait le plus probablement eue ce mode de vote pour le tiers état, compte tenu de sa place dans la société et de ses charges fiscales ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 225,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Avant 1789, deux ordres bénéficiaient de privilèges fiscaux tandis que le tiers état supportait l'essentiel des impôts. Parmi les transformations apportées par la Révolution française, laquelle répond directement à cette inégalité fiscale et juridique ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 226,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Aux états généraux de 1789, le tiers état réclame le vote par tête plutôt que le vote par ordre. Quelle raison, fondée à la fois sur la place du tiers état dans la société d'Ancien Régime et sur le nombre de députés prévu pour chaque ordre, explique le mieux cette revendication ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 227,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles affirmations décrivent correctement le lien entre la crise du pain de 1788 et les événements de l'année 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 228,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état se réunissent-ils dans la salle du Jeu de paume le 20 juin 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 229,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état réclament-ils le vote par tête lors de l'ouverture des états généraux en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 230,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quels événements sont mentionnés dans le récit de la prise de la Bastille et de la Grande Peur en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 231,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles difficultés le Directoire devait-il affronter, et qui l'ont poussé à s'appuyer de plus en plus sur l'armée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 232,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles réalisations concrètes la Révolution française a-t-elle laissées à la France ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 233,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelles affirmations relient correctement les événements de 1788-1789 entre eux ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 234,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelle est la cause la plus directe de la marche des Parisiennes sur Versailles les 5 et 6 octobre 1789, en reliant la situation des subsistances aux événements de l'année précédente ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 235,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers état se retrouvent-ils dans la salle du Jeu de paume le 20 juin 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 236,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Parmi les faits liés à la prise de la Bastille et à la Grande Peur de 1789, lesquels sont exacts ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 237,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "En quelle année l'Assemblée constituante a-t-elle adopté la Déclaration des droits de l'homme et du citoyen ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 238,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi la Constitution civile du clergé a-t-elle provoqué une division au sein du clergé français en 1790 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 239,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Lors de quelle bataille, livrée le 20 septembre 1792, l'armée française a-t-elle vaincu les Prussiens ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 240,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quel événement a déclenché le soulèvement vendéen au printemps 1793 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 241,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelle forme de pouvoir exécutif la Constitution de 1795 (an III) a-t-elle instaurée, et comment était-elle encadrée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 242,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Concernant le statut de l'esclavage en France après la Révolution, quelles affirmations sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 243,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "The supercontinent Pangaea began to break apart roughly 200 million years ago. The oldest oceanic crust still found today is about 180 million years old and lies far from any mid-ocean ridge. What can be concluded about that oldest ocean floor?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 244,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which observations would support the idea that new oceanic crust forms at mid-ocean ridges and then moves away on both sides of them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 245,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which of the following are mechanisms that geologists today describe as moving tectonic plates through gravity acting on the plates themselves?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 246,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which of the following statements about the speeds at which tectonic plates move are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 247,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "A geologist studies a coastal region where one tectonic plate slides beneath another, a setting that produces the largest earthquakes. Which conclusion about what mapping plate boundaries can achieve for this region is best supported?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 248,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "An chain of islands in the middle of an ocean plate has volcanoes that grow progressively older with distance from the only island still erupting, and that active island is far from any plate boundary. Which explanation best accounts for how this chain formed?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 249,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "A coastal region lies on a boundary where one tectonic plate slides beneath another, and its earthquake hazards have already been mapped. Which conclusion about this region is best supported by plate tectonics?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 250,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "In 1912 Alfred Wegener proposed that continents themselves drifted through the solid rock of the ocean floor. Which statement best describes how the modern theory of plate tectonics refines this view?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 251,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "The oldest seafloor found today is only about 180 million years old, while some continental rocks are billions of years old, and the supercontinent Pangaea began breaking apart roughly 200 million years ago. Which explanation best accounts for this contrast?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 252,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "The freshwater reptile Mesosaurus and the plant Glossopteris are found on continents now separated by wide oceans. Those continents were once joined in the supercontinent Pangaea, which began breaking apart roughly 200 million years ago. What does this timing imply about when these shared species lived?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 253,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which conclusions about the seafloor follow from combining the magnetic evidence with the evidence on the age of oceanic crust, for the idea that new crust forms at mid-ocean ridges and spreads outward on both sides?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 254,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which layer of the Earth lies directly beneath the rigid lithosphere and is hot and weak enough to let the tectonic plates move over it, even though it is not liquid?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 255,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which statements correctly describe the gravity-based forces thought to move tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 256,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "At which type of plate boundary do two tectonic plates move apart, with magma rising to fill the gap and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 257,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "At a convergent boundary where two continental plates collide, why does a major mountain range form instead of a subduction zone?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 258,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which of the lithosphere's major plates is the largest of all, lying almost entirely beneath the ocean?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 259,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Why do the islands in a hotspot chain such as Hawaii become older the farther they lie from the currently active volcano?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 260,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which measurement shows that the oldest oceanic crust sits far from any mid-ocean ridge, supporting the idea that the seafloor spreads from ridges?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 261,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Quelle méthode ancienne permet de suivre l'activité photosynthétique en observant un brin d'élodée placé sous un entonnoir immergé et éclairé ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 262,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi une plante CAM, comme le cactus, ouvre-t-elle ses stomates la nuit et les referme-t-elle le jour ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 263,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pourquoi les animaux, qui ne peuvent pas fabriquer eux-mêmes leur matière organique, dépendent-ils indirectement de la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 264,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 265,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Lors de la photosynthèse, quelle est la source du dioxygène libéré par les plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 266,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Pendant la nuit, en l'absence de lumière, que se passe-t-il dans les feuilles d'une plante verte en matière d'échanges gazeux, et pourquoi le cycle de Calvin ne peut-il pas compenser ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 267,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Dans une expérience où un brin d'élodée est placé sous un entonnoir immergé et éclairé, on rapproche progressivement la lampe et l'on compte les bulles de gaz qui montent. Pourquoi le nombre de bulles par minute augmente-t-il lorsque la lampe se rapproche ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 268,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Selon les mesures du dioxyde de carbone atmosphérique, quel phénomène saisonnier est observé dans l'hémisphère nord ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 269,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Que se passe-t-il dans les échanges gazeux d'une plante pendant la nuit, quand la photosynthèse ne peut pas avoir lieu ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 270,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Dans l'expérience du jeune saule plantée par van Helmont au dix-septième siècle, d'où provenait principalement la masse de près de soixante-quatre kilogrammes gagnée par l'arbre, sachant que la plante absorbe du dioxyde de carbone par ses feuilles et que les stomates laissent entrer ce gaz ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 271,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which English physician first noticed that milkmaids who had caught cowpox seemed protected from smallpox?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 272,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Killed-pathogen vaccines are safe for people with weak immune systems but often trigger a weaker immune response. What is the most likely role of an adjuvant added to such a vaccine?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 273,
+      "reference_codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "A toddler with a severely weakened immune system needs protection against measles. Which vaccine approach best fits this child's situation, given how the main vaccine types differ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 274,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Why do killed-pathogen vaccines, which cannot multiply in the body, usually need several doses to give full protection?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 275,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which type of white blood cell finds and kills the body's own cells after a virus has taken over those cells?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 276,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which of the following statements about the immune response to a vaccine or a pathogen are supported by the description of the primary and secondary responses to an antigen?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 277,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which human disease is the only one that has been eradicated so far through a global vaccination campaign?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 278,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "A conjugate vaccine attaches a sugar from a bacterium's surface to a protein. Why is this linking used for vaccines given to young children, and what does it help the body build afterwards?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 279,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "Which statements correctly describe how mRNA COVID-19 vaccines work in the body?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 280,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "A disease has a basic reproduction number of 5. Using the standard rule for herd immunity, what share of the population must be immune to stop its spread?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 281,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "A vaccine-preventable disease has a basic reproduction number (R0) of 4. Using the standard threshold rule for herd immunity, what share of the population must be immune to stop its spread, and which vaccine-related claim is correct about why vaccines needing annual updates differ from those that do not?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 282,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r2",
+      "stem": "In the clinical trial process for a vaccine, which phase mainly checks safety in a small group of volunteers before larger testing of immune response and dose?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 283,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quel lien explique le mieux la convocation des états généraux de 1789 par Louis XVI en lien avec la guerre d'indépendance américaine ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 284,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pourquoi le tiers état réclame-t-il le vote par tête lors de l'ouverture des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 285,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quels événements sont décrits comme ayant eu lieu lors de la révolte parisienne du 14 juillet 1789 ou en lien avec elle ? Plusieurs réponses sont possibles."
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 286,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pourquoi la Constitution civile du clergé provoque-t-elle une division au sein du clergé en 1790 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 287,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Dans la monarchie instaurée par la Constitution de 1791, à qui revient le pouvoir de faire les lois ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 288,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Comment appelle-t-on un prêtre qui refuse de prêter serment à la Constitution civile du clergé, lors de la querelle religieuse de 1790 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 289,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelle victoire l'armée française remporte-t-elle le 20 septembre 1792 contre les Prussiens ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 290,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelle mesure la Convention prend-elle en septembre 1793 pour renforcer la répression contre les ennemis de la Révolution ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 291,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quel événement, survenu le 9 novembre 1799, a mis un terme au régime du Directoire ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 292,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pourquoi le Directoire, régime fragile, se tournait-il de plus en plus vers l'armée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 293,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles affirmations décrivent exactement le parcours de l'abolition de l'esclavage en France entre 1794 et 1848 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 294,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Parmi les affirmations suivantes sur les idées des Lumières et la Déclaration des droits de l'homme et du citoyen de 1789, lesquelles sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 295,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelle combinaison de facteurs explique la position du tiers état lors des états généraux de 1789, qui le conduit à revendiquer la représentation de la nation et à rejeter le vote par ordre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 296,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pourquoi les députés du tiers état réclament-ils un vote par tête lors de l'ouverture des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 297,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles affirmations sur la Bastille et sa prise le 14 juillet 1789 sont exactes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 298,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quel texte la Constituante adopte-t-elle le 26 août 1789 pour proclamer que les hommes naissent et demeurent libres et égaux en droits ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 299,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Lors de sa tentative de fuite de Paris dans la nuit du 20 au 21 juin 1791, dans quelle localité Louis XVI est-il reconnu et arrêté ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 300,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quel est le but de la loi du Maximum, décrétée par la Convention en 1793 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 301,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pourquoi la date du 18 brumaire an VIII (9 novembre 1799) est-elle souvent retenue comme la fin de la Révolution française ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 302,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelles transformations la Révolution française a-t-elle durablement introduites en France ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 303,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Early-twentieth-century geologists doubted that continents could move at all. Which kind of modern evidence most directly demonstrates that the continents are currently moving?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 304,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which layer of the Earth lies beneath the rigid lithosphere, is hot and weak enough to flow very slowly over geological time, and yet is not liquid?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 305,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which rock is the main material of oceanic crust, the thin layer averaging about 7 kilometres in thickness?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 306,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Why can tectonic plates move over the layer beneath them even though that layer is not molten?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 307,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following describe gravity-based forces that are considered today to move tectonic plates?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 308,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Why did most geologists of Wegener's time reject his hypothesis that continents had once been joined and had drifted apart?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 309,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which statements about the evidence for seafloor spreading and the forces that move tectonic plates are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 310,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about how fast tectonic plates move and what powers their motion are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 311,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "At which type of plate boundary do two tectonic plates move apart, with magma rising to fill the gap and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 312,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Where two tectonic plates pull apart at a mid-ocean ridge, magma rises to fill the gap and new seafloor forms. Which description best fits the crust created there?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 313,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Two large landmasses made of light, continental rock meet head-on at a plate boundary and neither sinks easily into the mantle. What landform is most likely to result from this collision?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 314,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the lithosphere's seven major plates is the largest of all, lying almost entirely beneath the ocean?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 315,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Why does the Hawaiian island chain become progressively older with distance from its currently active volcano?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 316,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Why is the oldest seafloor found today only about 180 million years old, while some continental rocks are billions of years old?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 317,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which measurement shows that the oldest oceanic crust is roughly 180 million years old, far from any mid-ocean ridge, and what does this age pattern indicate about the crust relative to the ridges?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 318,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pourquoi l'expérience de van Helmont sur le saule conduisit-elle à une conclusion partiellement erronée sur l'origine de la masse de l'arbre, et quelle découverte ultérieure a corrigé cette interprétation en identifiant le rôle du dioxyde de carbone absorbé par la plante ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 319,
+      "reference_codes": [
+        "faithfulness",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Lorsqu'une bougie qui brûle vicie l'air d'un récipient contenant une plante, quelle conclusion peut-on tirer sur les conditions et la partie de la plante qui renouvellent cet air ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 320,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Comment nomme-t-on les organismes capables de fabriquer eux-mêmes leur matière organique à partir de substances minérales, comme le font les plantes vertes lors de la photosynthèse ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 321,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Dans une feuille, comment s'appellent les petits orifices de l'épiderme qui laissent entrer le dioxyde de carbone et sortir le dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 322,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Quelle lumière la chlorophylle réfléchit-elle, ce qui explique la couleur verte des plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 323,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pendant la nuit, en l'absence de lumière, quel est le bilan gazeux d'une plante verte et pourquoi ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 324,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Un cactus, plante adaptée à un climat chaud et sec, limite ses pertes d'eau grâce à une stratégie particulière de ses stomates. Laquelle décrit correctement son fonctionnement ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 325,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Selon les mesures de la concentration de dioxyde de carbone dans l'atmosphère, quelle évolution saisonnière est observée dans l'hémisphère nord ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 326,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Pendant la journée, une plante rejette du dioxygène dans l'air. Quelle est la raison de ce phénomène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 327,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Van Helmont a constaté qu'un saule planté dans un pot de terre avait gagné environ soixante-quatre kilogrammes en cinq ans, alors que la terre avait presque perdu sa masse. À la lumière des découvertes ultérieures sur les échanges gazeux des feuilles, quelle est la source principale de cette masse gagnée ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 328,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which type of immune cell locates and kills a person's own body cells after those cells have become infected by a pathogen?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 329,
+      "reference_codes": [
+        "self_contained"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about the immune response to a repeated exposure to the same pathogen are supported by the explanation of how vaccines work?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 330,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which statement correctly describes how vaccines are used for people with weak immune systems?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 331,
+      "reference_codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A severely immunocompromised patient needs protection against measles. Which vaccine approach is the most appropriate choice, and why?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 332,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Inactivated vaccines contain killed pathogens that cannot multiply, yet they often need several doses to protect a person well. What best explains why repeated doses are needed?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 333,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A disease has a basic reproduction number (R0) of 4, and a vaccine-induced immunity threshold for herd protection is applied. Which statement best explains why measles, with a much higher R0, would need a different level of population immunity than that disease, and what happens to the threshold when vaccination coverage drops below it?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 334,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A country's measles vaccine still protects each vaccinated person for decades, yet measles outbreaks have returned there. Which conclusion best accounts for this?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 335,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A newly identified virus has an R0 of 4 and mutates continuously, as influenza does. Which description best fits the vaccination strategy it would require?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 336,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Why are conjugate vaccines against bacteria such as pneumococcus designed to link a bacterial sugar to a protein, rather than using the sugar alone in young children?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 337,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A person is exposed to a new virus, and their body takes several days to mount a response that is tailored specifically to that virus and that remembers it for future encounters. Which part of the immune system does this describe, and what sets it apart?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 338,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about the immune system's response when the body meets the same pathogen a second time are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 339,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which English physician, after noticing that milkmaids who had caught cowpox seemed protected from smallpox, inoculated a boy with material from a cowpox sore?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 340,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Inactivated vaccines, which contain killed pathogens, are often given as several doses rather than one. What best explains this?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 341,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "Which of the following statements about how mRNA vaccines work in the body are accurate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 342,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "A disease has a basic reproduction number (R0) of 5. Using the rule that the herd immunity threshold equals one minus one divided by R0, what share of the population must be immune to stop the disease from spreading?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 343,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c_nojudge_r3",
+      "stem": "In the clinical trial process for a vaccine, which phase is mainly designed to check safety using only a small group of volunteers?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 344,
+      "reference_codes": [
+        "difficulty_matches",
+        "faithfulness",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi le tiers état réclame-t-il le vote par tête lors de l'ouverture des états généraux de 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 345,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quels événements sont mentionnés dans le récit de la prise de la Bastille et de la Grande Peur en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 346,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quel est le rôle du roi dans le système mis en place par la Constitution de 1791 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 347,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quelle a été la conséquence de la Constitution civile du clergé, votée en juillet 1790, sur le soutien au nouveau régime dans certaines régions de l'ouest ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 348,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quelle décision de la Convention a déclenché l'insurrection survenue en Vendée au printemps 1793 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 349,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "À la veille de la Révolution, quelles affirmations sont exactes au sujet de la situation du tiers état et de la diffusion des idées critiques ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 350,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi le tiers état réclamait-il le vote par tête lors de l'ouverture des états généraux en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 351,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "En 1789, pourquoi le vote par tête aurait-il permis au tiers état de peser sur une réforme fiscale que les privilégiés combattaient ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 352,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quels faits concernent la prise de la Bastille et la Grande Peur en 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 353,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quel texte la Assemblée constituante adopte-t-elle le 26 août 1789 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 354,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Sous la Constitution de 1791, quelle conséquence découle du mode de suffrage appliqué à l'élection de l'assemblée législative ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 355,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quelle victoire l'armée française a-t-elle remportée contre les Prussiens le 20 septembre 1792 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 356,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi la Convention a-t-elle créé le Comité de salut public en avril 1793 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 357,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Confronté à des difficultés financières, à des complots et à la poursuite de la guerre, sur quelle force le Directoire tente-t-il surtout de s'appuyer pour se maintenir ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "item_index": 358,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Parmi les transformations issues de la Révolution française, lesquelles sont correctement décrites ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 359,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pangaea began to break apart roughly 200 million years ago, opening the Atlantic Ocean. The oldest oceanic crust found far from any mid-ocean ridge is about 180 million years old. What does this combination of facts imply?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 360,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following are observations that support the idea that new oceanic crust forms at mid-ocean ridges and then moves outward from them?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 361,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements correctly combine the evidence on seafloor age with the forces that move plates away from mid-ocean ridges?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 362,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which conclusions can be drawn by combining the magnetic stripe evidence in seafloor rocks with the pattern of how old oceanic crust is at different distances from mid-ocean ridges?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 363,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Why can the asthenosphere allow the tectonic plates above it to move, even though it is not liquid?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 364,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements about the forces that move Earth's tectonic plates reflect current scientific understanding?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 365,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "At which type of plate boundary do two tectonic plates move apart, with magma rising to fill the gap and create new crust?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 366,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "What typically happens at a boundary where two continental plates collide head-on?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 367,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the seven major tectonic plates is the largest of all and lies almost entirely beneath the ocean?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 368,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "The North American plate carries North America together with half of the Atlantic seafloor, up to the Mid-Atlantic Ridge, and GPS stations show that North America and Europe are moving apart. Which conclusion follows about the Atlantic Ocean?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 369,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A coastal city sits above a place where an oceanic plate is sliding beneath a continental plate. Which conclusion best follows from what is known about plate boundaries and earthquake risk for this city?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 370,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Why do the volcanic islands in the Hawaiian chain become progressively older the farther they lie from the currently active volcano?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "item_index": 371,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "What can seismologists determine by studying the pattern of earthquake depths along subduction zones?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 372,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi une plante en climat chaud et sec, comme le maïs ou la canne à sucre, perd-elle moins de matière lors de la photosynthèse grâce à son mécanisme en C4 ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 373,
+      "reference_codes": [
+        "distractors_plausible",
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Selon les mesures du dioxyde de carbone atmosphérique, pourquoi la quantité de CO2 dans l'hémisphère nord diminue-t-elle légèrement chaque été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 374,
+      "reference_codes": [
+        "key_exact"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Dans l'expérience du saule planté au dix-septième siècle par un médecin flamand, l'arbre prend environ soixante-quatre kilogrammes en cinq ans, tandis que le sol du pot change à peine de poids. Quelle conclusion ce résultat permet-il de tirer sur l'origine de la matière de l'arbre ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 375,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Quelle explication moderne rend le mieux compte de la hausse de masse du saule planté par van Helmont, alors que la masse de la terre a presque diminué ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 376,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Un chercheur reproduit l'expérience de Priestley avec une plante entière placée dans une pièce totalement obscure, alors qu'une bougie y brûle. Que faut-il attendre concernant le renouvellement de l'air ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 377,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Une forêt est abattue et son bois est brûlé sur place, tandis qu'une forêt voisine, intacte, continue de croître. Compte tenu du rôle des plantes dans le renouvellement de l'air et du rôle des forêts dans le cycle du carbone, quelle est la conséquence attendue sur la teneur de l'atmosphère en dioxyde de carbone ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 378,
+      "reference_codes": [
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pendant la nuit, une plante cesse de rejeter du dioxygène. Quelle explication combine correctement le fonctionnement de la phase sombre et celui de la respiration ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 379,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pendant une sécheresse, une plante ferme ses stomates pour limiter la perte d'eau. Quelle conséquence est la plus directe pour la photosynthèse de la feuille ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 380,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pourquoi la photosynthèse est-elle considérée comme la base de presque toutes les chaînes alimentaires ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 381,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Dans une feuille de plante, quelles structures permettent l'entrée du dioxyde de carbone et la sortie du dioxygène ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 382,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Lors de la photosynthèse, d'où provient le dioxygène rejeté par les plantes ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 383,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pendant la nuit, en l'absence de lumière, quel est l'état de la photosynthèse et de la respiration chez une plante verte, et pourquoi ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 384,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Un chercheur place un brin d'élodée sous un entonnoir immergé et éclairé, puis compte les bulles qui remontent. Quelle grandeur sa mesure permet-elle d'estimer ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 385,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Dans l'hémisphère nord, comment évolue la quantité de dioxyde de carbone de l'atmosphère pendant l'hiver, après la baisse observée en été ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "photosynthese",
+      "error": null,
+      "item_index": 386,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Pendant la nuit, quel échange gazeux une plante réalise-t-elle principalement avec l'air qui l'entoure ?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 387,
+      "reference_codes": [
+        "difficulty_matches",
+        "distractors_plausible"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "In the adaptive immune system, what do B cells produce to bind to a specific part of a pathogen?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 388,
+      "reference_codes": [
+        "self_contained"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements about the body's immune response to vaccination and repeated exposure to a pathogen are supported by the explanation of how vaccines work?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 389,
+      "reference_codes": [
+        "difficulty_matches"
+      ],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "In the clinical trial process for a new vaccine, which phase is mainly designed to assess safety in a small group of volunteers before larger studies?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 390,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "When the body meets a pathogen for the first time, how does the adaptive immune system's response compare with the innate immune system's response in speed and specificity?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 391,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which statements about the immune system's response to a first exposure to an antigen, a repeated exposure, and vaccination are correct?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 392,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which English physician noticed that milkmaids who had caught cowpox seemed protected from smallpox?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 393,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A vaccine is being designed for infants against a bacterium whose outer surface is coated with a sugar. Some children who will receive it may have a severely weakened immune system, so the vaccine must not contain a living organism. Which design is most suitable?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 394,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "Which of the following statements about mRNA vaccines and vaccine adjuvants are accurate?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 395,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "For a contagious disease with a basic reproduction number of 5, what share of the population must be immune before the infection can no longer spread easily?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 396,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A newly identified virus has a basic reproduction number (R0) of 4 and mutates continuously, as influenza does. Which statement best describes what a vaccination programme against it would require?"
+    },
+    {
+      "accepted": true,
+      "codes": [],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "item_index": 397,
+      "reference_codes": [],
+      "source": "2026-12-01_5fcda47c",
+      "stem": "A health team wants to find out whether a vaccine that has already been licensed and widely given causes a very rare problem, one that would appear in only a tiny fraction of recipients. Which activity is best suited to detect such a problem?"
+    }
+  ],
+  "output_tokens_per_call": 546.0904522613065,
+  "reasoning": null,
+  "sources": [
+    "2026-12-01_9630741d_nojudge_r1",
+    "2026-12-01_9630741d_nojudge_r2",
+    "2026-12-01_9630741d_nojudge_r3",
+    "2026-12-01_5fcda47c_nojudge_r1",
+    "2026-12-01_5fcda47c_nojudge_r2",
+    "2026-12-01_5fcda47c_nojudge_r3",
+    "2026-12-01_5fcda47c"
+  ],
+  "spent_usd": 0.09054452000000007,
+  "stopped_by_budget": false,
+  "suite": "mini"
+}

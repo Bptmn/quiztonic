@@ -1,0 +1,231 @@
+"""``quiztonic quality``: the quality bench, the frozen ``evals/datasets/bench-v1`` (DESIGN C-25,
+C-37). Free: verify, fetch, estimate, compare, reference. Paid: run (always with
+``--budget-usd``). Building a new version only: build-variants, record, seal, pack. The other
+commands of ``quality`` live in annotate, belebele, judge and baseline.
+
+``quiztonic bench`` is its former name, kept as a hidden, deprecated alias for one version.
+"""
+
+import asyncio
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+from quiztonic.cli.measure.common import (
+    DatasetOption,
+    TierOption,
+    eval_settings,
+    load_bench,
+    offline_settings,
+)
+from quiztonic.cli.measure.costs import CacheFlag, cache_summary, response_cache
+from quiztonic.cli.tracing import LangSmithFlag, command_tracing
+from quiztonic.observability.logging import configure_logging
+
+quality_app = typer.Typer(
+    help="Quality bench (frozen bench-v1): generate quizzes and measure them.",
+    no_args_is_help=True,
+)
+
+
+@quality_app.command("verify")
+def verify_command(
+    dataset: DatasetOption = "bench-v1",
+    require_downloads: Annotated[
+        bool, typer.Option(help="Fail when a downloaded file is missing.")
+    ] = False,
+) -> None:
+    """Check the folder against SHA256SUMS and the manifest (free, offline)."""
+    bench = load_bench(dataset)
+    from evals.bench.integrity import core_digest, verify
+
+    problems = verify(bench, require_downloads=require_downloads)
+    for problem in problems:
+        mark = "FAIL" if problem.blocking else "warn"
+        typer.echo(f"{mark} {problem.path}: {problem.message}")
+    manifest = bench.manifest
+    typer.echo(
+        f"{bench.name} {manifest.version}: {len(manifest.documents)} documents, core "
+        f"{core_digest(bench)[:16]}, manifest {bench.manifest_digest[:16]}"
+    )
+    if any(p.blocking for p in problems):
+        raise typer.Exit(code=1)
+
+
+@quality_app.command("fetch")
+def fetch_command(
+    dataset: DatasetOption = "bench-v1",
+    release: Annotated[
+        str | None, typer.Option(help="GitHub release tag whose archive holds the downloads.")
+    ] = None,
+) -> None:
+    """Download the files that are not committed and check their SHA-256 (free)."""
+    bench = load_bench(dataset)
+    from evals.bench.fetch import fetch
+
+    outcomes = fetch(bench, release=release)
+    for outcome in outcomes:
+        typer.echo(f"{outcome.status:10} {outcome.path} {outcome.detail}".rstrip())
+    if any(o.status == "failed" for o in outcomes):
+        raise typer.Exit(code=1)
+
+
+@quality_app.command("estimate")
+def estimate_command(
+    tier: TierOption,
+    dataset: DatasetOption = "bench-v1",
+    judge: Annotated[bool, typer.Option(help="Include the LLM judge.")] = False,
+    repeat: Annotated[int, typer.Option(min=1)] = 1,
+) -> None:
+    """Expected cost of a run (free)."""
+    bench = load_bench(dataset)
+    from evals.bench.run import estimate
+
+    planned = estimate(bench, tier, judge=judge, settings=offline_settings())
+    typer.echo(
+        f"{tier}: {planned.questions} questions x {repeat} run(s): generation "
+        f"{planned.generation_usd * repeat:.2f} $, judge {planned.judge_usd * repeat:.2f} $, "
+        f"total {planned.total_usd * repeat:.2f} $ ({planned.basis})"
+    )
+
+
+@quality_app.command("run")
+def run_command(
+    tier: TierOption,
+    budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap for the whole command.")],
+    dataset: DatasetOption = "bench-v1",
+    judge: Annotated[bool, typer.Option(help="Run the LLM judge (~0.024 $ a question).")] = False,
+    repeat: Annotated[int, typer.Option(min=1, help="Independent runs (noise, pairing).")] = 1,
+    reason: Annotated[
+        str | None, typer.Option(help="Milestone that justifies reading the test split.")
+    ] = None,
+    langsmith: LangSmithFlag = False,
+    use_cache: CacheFlag = True,
+) -> None:
+    """Run a tier against the real models and record it (paid: estimate first)."""
+    bench = load_bench(dataset)
+    from evals.bench.run import BudgetExceeded, SplitReadRefused, run_tier
+    from evals.runner import CatalogCheckFailed
+
+    configure_logging()
+    cache = response_cache(use_cache)
+    try:
+        with command_tracing(langsmith):  # one trace per document when on
+            written = asyncio.run(
+                run_tier(
+                    bench,
+                    tier,
+                    eval_settings(),
+                    budget_usd=budget_usd,
+                    use_judge=judge,
+                    repeat=repeat,
+                    reason=reason,
+                    cache=cache,
+                )
+            )
+    except (BudgetExceeded, SplitReadRefused) as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(code=2) from None
+    except CatalogCheckFailed as exc:
+        typer.echo("Catalog check failed, run aborted:", err=True)
+        for error in exc.errors:
+            typer.echo(f"  - {error}", err=True)
+        raise typer.Exit(code=1) from None
+    for path in written:
+        typer.echo(f"Run written: {path} (and the .json next to it)")
+    typer.echo(cache_summary(cache))
+
+
+@quality_app.command("compare")
+def compare_command(
+    baseline: Annotated[list[Path], typer.Option(help="Run JSON of the baseline (repeatable).")],
+    candidate: Annotated[list[Path], typer.Option(help="Run JSON of the candidate (repeatable).")],
+    dataset: DatasetOption = "bench-v1",
+    out: Annotated[Path | None, typer.Option(help="Write the Markdown report here.")] = None,
+) -> None:
+    """Paired comparison by document with intervals and the manifest's gates (free)."""
+    bench = load_bench(dataset)
+    from evals.bench.compare import IncomparableRuns, compare, to_markdown
+    from evals.bench.run import load_run
+
+    try:
+        result = compare(
+            bench.manifest, [load_run(p) for p in baseline], [load_run(p) for p in candidate]
+        )
+    except IncomparableRuns as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(code=2) from None
+    if result.unpinned_ingestion:
+        typer.echo(
+            f"Warning: {result.unpinned_ingestion} run(s) predate the ingestion pin, so nothing "
+            "checks that both sides read the same text: make sure no ingestion change "
+            f"separates them (git log -- evals/results/{bench.name}/ingestion.json).",
+            err=True,
+        )
+    markdown = to_markdown(result, [p.stem for p in baseline], [p.stem for p in candidate])
+    if out is not None:
+        out.write_text(markdown, encoding="utf-8")
+        typer.echo(f"Comparison written: {out}")
+    else:
+        typer.echo(markdown)
+    if result.blocking_failures:
+        raise typer.Exit(code=1)
+
+
+@quality_app.command("reference")
+def reference_command(
+    run: Annotated[str, typer.Argument(help="Run name (file stem) to mark as a reference.")],
+    dataset: DatasetOption = "bench-v1",
+) -> None:
+    """Mark a recorded run as a reference in the history (free)."""
+    bench = load_bench(dataset)
+    from evals.bench.run import mark_reference
+
+    mark_reference(bench, run)
+    typer.echo(f"{run} marked as a reference")
+
+
+@quality_app.command("build-variants")
+def build_variants_command(dataset: DatasetOption) -> None:
+    """New version only: generate the format variants and record their hashes."""
+    bench = load_bench(dataset)
+    from evals.bench.integrity import record
+    from evals.bench.variants import build_all
+
+    written = build_all(bench)
+    updated = record(type(bench)(bench.folder))
+    typer.echo(f"{len(written)} files generated, {len(updated)} hashes recorded")
+
+
+@quality_app.command("record")
+def record_command(dataset: DatasetOption) -> None:
+    """New version only: write the SHA-256 and size of every present file in the manifest."""
+    bench = load_bench(dataset)
+    from evals.bench.integrity import record
+
+    typer.echo(f"{len(record(bench))} hashes recorded")
+
+
+@quality_app.command("seal")
+def seal_command(dataset: DatasetOption) -> None:
+    """New version only: write SHA256SUMS and print the digests to pin in the freeze test."""
+    bench = load_bench(dataset)
+    from evals.bench.integrity import core_digest, seal
+
+    digest = seal(bench)
+    typer.echo(f"SHA256SUMS {digest}")
+    typer.echo(f"core       {core_digest(bench)}")
+    typer.echo("Pin both in tests/unit/test_bench_freeze.py and add the CHANGELOG entry.")
+
+
+@quality_app.command("pack")
+def pack_command(
+    out: Annotated[Path, typer.Option(help="Directory of the release archive.")],
+    dataset: DatasetOption = "bench-v1",
+) -> None:
+    """Archive the downloaded files for a GitHub release asset (free)."""
+    bench = load_bench(dataset)
+    from evals.bench.fetch import pack
+
+    typer.echo(f"Archive written: {pack(bench, out)}")

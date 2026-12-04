@@ -1,0 +1,2426 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@high",
+ "labels": {
+  "v1-h-0001": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00092-93 : à implémenter « dès le démarrage des développements », entre autres un « Outil de gestion des composants logiciels tiers (SCA/SBOM) » : option 0 vraie. L00094 : le DAST vient « une fois que les autres outils sont déjà éprouvés », donc pas dès le démarrage : option 1 fausse. Cartographie réseau et compression de sauvegardes ne figurent pas parmi ces outils et ne gèrent pas les composants tiers : options 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0002": {
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "comment": "Option 2 : L00013 (permanentes) et L00044 (temporaires) se contredisent sur les pages de progression.",
+   "rationale": "L00012 : « Redirections temporaires pendant la maintenance du site ou les périodes d'indisponibilité » rend l'option 0 vraie. L00013 classe parmi les redirections permanentes la préservation des marque-pages après changement d'URL (option 1 fausse) ; un formulaire dont l'URL change définitivement relève aussi du permanent (L00031 « faites pour durer éternellement »), option 3 fausse. L'option 2 est contradictoire dans le document : L00013 range les « pages de progression lors du téléchargement d'un fichier » dans la ligne des redirections permanentes, alors que L00044 et L00142 rattachent les pages de progression aux redirections temporaires (303).",
+   "support": "yes"
+  },
+  "v1-h-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00055 : la plaque emporte les anciens volcans et la chaîne d'îles « become older with distance from the active hotspot » : l'option 3 est vraie, l'option 1 l'inverse. L00055 : le panache est fixe et la plaque continue de dériver, donc pas d'arrêt (option 2) ; le document parle d'une chaîne d'îles, pas d'une fusion en une seule île (option 0).",
+   "support": "yes"
+  },
+  "v1-h-0004": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00014 : l'ARN messager « is quickly broken down by the body » (0 vraie) ; « produce a single viral protein ... which the immune system then recognises » (1 vraie) ; L00013-14 : « wrapped in tiny lipid particles » (2 vraie, lipide = graisse). L00014 : « does not enter the cell nucleus, does not change the person's DNA » contredit 3.",
+   "support": "yes"
+  },
+  "v1-h-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00023 : « around one case per million doses for many vaccines, and they occur within minutes » : 2 vraie. Les fréquences d'un sur dix mille, mille ou cent et les délais d'un jour, de plusieurs heures ou jours (0, 1, 3) sont contredits.",
+   "support": "yes"
+  },
+  "v1-h-0006": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00014 le flotteur monte avec l'eau qui entre, et L00031 à Callan Ferry le niveau dépend de la pluie plus que de la marée, d'où un cadran qui ne reflète pas la marée. Opt 1 : L00018 le cliquet agit sur la roue mémoire, pas sur l'aiguille principale. Opt 2 : rien sur un colmatage, le lac n'est même pas saumâtre. Opt 3 : L00018 l'aiguille rouge est remise à zéro à la main chaque matin à six heures.",
+   "support": "yes"
+  },
+  "v1-h-0007": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00125 : « Échangez avec vos collègues sur vos usages : • Quelles tâches ? • Quelles données ? • Quels outils ? » : 0 vraie. Budgets et contrats (1), formations et salaires (2), prompts et sanctions (3) ne figurent pas dans cette liste, que le document donne en trois éléments : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0008": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00105 : « Fonds de roulement (FR) = Capitaux permanents - Actifs immobilisés = (CP+PNC) -ANC » : option 0 vraie. L'option 1 est la formule du BFRT (L00120), fausse. L'option 2 inverse la soustraction et l'option 3 additionne au lieu de soustraire : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0009": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00015 : « nous continuons à fragmenter notre capital, nos réseaux et notre pouvoir d'achat », juste après la liste des atouts : option 1 vraie. L00005 : les dépenses de défense ont « augmenté de plus de 80 % », pas baissé (option 0 fausse). L00014 : chômage « proche de son plus bas niveau historique » (option 2 fausse). L00016 : les rapports Draghi et Letta sont la logique suivie, pas abandonnés (option 3 fausse).",
+   "support": "yes"
+  },
+  "v1-h-0010": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "Option 2 déduite de « à l'exception de » (L00036) : le document ne dit pas en toutes lettres qu'il défendait la colonisation.",
+   "rationale": "0 : L00037 « Modélisation de la concurrence le duopole de Cournot ». 1 : L00035 « La liberté d'enseignement (Bastiat baccalauréat et socialisme), Frédéric Passy ». 2 : L00036 « L'opposition à la colonisation (à l'exception de Paul Leroy Beaulieu) », il est l'exception, donc favorable à la colonisation. 3 : L00037 la tarification optimale des chemins de fer figure chez les ingénieurs économistes (Minart, Dupuit, Cournot), pas chez J.-B. Say.",
+   "support": "yes"
+  },
+  "v1-h-0011": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 1 : L00027 « an alloy of tin and lead ... called pewterine ». Opt 0 : le tuyau deux fois plus étroit (L00020) concerne la stabilité de la lecture, pas le matériau. Opt 2 : c'est la chambre en pewterine qui est doublée (L00027), le cuivre est remplacé. Opt 3 : le cadre en chêne est une conséquence, sans tuyau de cuivre.",
+   "support": "yes"
+  },
+  "v1-h-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00012 : « Socrate (469-399) et Platon (427-348) la dialectique Aristote (384-322) la logique ». Socrate et Platon sont associés à la dialectique ; Aristote à la logique ; Thalès appartient à la civilisation ionienne, sans lien avec la dialectique.",
+   "support": "yes"
+  },
+  "v1-h-0013": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "0 : L00402-405 les systèmes déployés peuvent se comporter autrement que prévu, il est difficile de savoir si la performance réelle égale les mesures de laboratoire, et la mesure clé est de déployer des systèmes de surveillance du biais qui alertent le personnel. 1 : contredit, L00318 les contextes de déploiement dérivent et L00150 une surveillance continue est requise. 2 : contredit, rien ne dit que le déployé est plus précis, et la surveillance vise le système en production. 3 : contredit, le biais vient aussi des données et du contexte (L00069, L00153 tests continus).",
+   "support": "yes"
+  },
+  "v1-h-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00070 : « Le dépistage par mammographie réduit la mortalité d'environ 30 à 40 % chez les femmes qui font ce dépistage » : option 2 vraie, les autres fourchettes (10-15 %, 60-70 %, 3-4 %) sont contredites.",
+   "support": "yes"
+  },
+  "v1-h-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Option 0 : L00197, la récitation de la suite numérique « ne traduit pas une véritable compréhension des quantités et des nombres » : fausse. Option 1 : L00199, les nombres expriment « des quantités (usage cardinal) » et « un rang ou un positionnement dans une liste (usage ordinal) » : vraie. Option 2 : L00202-L00203, « la quantité n'est pas la caractéristique d'un objet mais d'une collection d'objets » : fausse. Option 3 : L00204, « cinq permet indistinctement de désigner cinq fourmis, cinq cubes ou cinq éléphants » : vraie.",
+   "support": "yes"
+  },
+  "v1-h-0016": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00127-128 : parmi les aspects à structurer, « Le maintien en condition de sécurité du produit (MCS) y compris la détection et le traitement des incidents de sécurité » : option 3 vraie. Le MCO et l'automatisation sont des aspects distincts de la même liste, sans mention des incidents : options 1 et 2 fausses. La limitation des environnements techniques est une recommandation (L00131), pas l'aspect qui couvre les incidents : option 0 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0017": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00148-L00149 : « Pour les enfants autour de quatre ans, l'enseignant enrichit ces expérimentations à l'aide de matériels sollicitant l'équilibre (patins, échasses, etc.) » : option 0 vraie. Les voiles et plumes sont proposés « notamment pour les plus jeunes » dans les activités expressives (L00151), les sacs de graines et anneaux servent à agir sur les objets sans mention d'âge (L00145), les supports sonores relèvent des actions expressives (L00150) : options 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0018": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00084-85 : les « créateurs de la construction » sont les plus pérennes (37 %), et L00125 leur donne le chiffre d'affaires moyen le plus élevé (27 600 euros). Les étudiants ont la pérennité la plus faible (13 %, L00008), les expérimentés viennent en second (35 %, L00085) et les chômeurs sont à 34 % (L00111) : options 0, 1 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0019": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "Option 3 : le mécanisme (extension du crédit) est une lecture directe de L00029, le document dit seulement que la réforme échoua.",
+   "rationale": "L00029 : le Peel Act sépare la BoE en deux départements, « Emission de billets garantis par l'or, Dépôts non pris en compte dans le rapport à l'encaisse métallique ce qui limita les effets réels de la réforme et conduit à son échec » ; L00022-23 monopole d'émission britannique dès 1694. 0 et 1 : contredits, les billets étaient garantis par l'or et le monopole n'est ni étendu ni retiré. 2 : contredit, le monopole existait depuis 1694 et ce sont les dépôts qui restaient sans couverture. 3 : conforme ; « le crédit s'étendre sans couverture » reformule directement des dépôts hors du rapport à l'encaisse.",
+   "support": "yes"
+  },
+  "v1-h-0020": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00112 : « développer avec l'Ukraine un système de défense antimissile modulaire et d'un coût abordable. Notre projet Freyja est au cœur de cette collaboration » : option 1 vraie. Patriot désigne les missiles américains achetés (L00111), SAFE des fonds (L00113), le Conseil européen de sécurité un format de dirigeants (L00103) : options 0, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0021": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Option 2 maladroitement formulée (« autorisations d'accès à une cession interdite ») mais le sens suit L00082 ; option 0 lue comme glacier stable (règles de 1874), sinon plafond au quarantième (L00072).",
+   "rationale": "0 : L00021 plafond = vingtième de la fonte, 40 000/20 = 2 000, et L00079-80 le régime de 1874 s'applique dès 1 000 m³ ; la loi de 1987 (L00072, quarantième pour les glaciers en recul) ne vise pas les glaciers restés sous les règles de 1874. 1 : L00079-80 le seuil est de 1 000 m³, pas 800, et 800 est en dessous. 2 : L00082 la loi interdit toute cession et la Cour suprême a refusé d'y voir de simples autorisations d'accès, donc location impossible. 3 : L00084 simple proposition de loi de 2021, siège consultatif sans droit de vote.",
+   "support": "yes"
+  },
+  "v1-h-0022": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "0 : L00075 « suspendre lui-même la taille pendant dix jours au plus en cas d'urgence ». 1 : contredit, L00075 « sans attendre la décision du conseil ». 2 : le plafond des glaciers stables est fixé par la loi (L00021, L00072-73), le garde n'a reçu que le pouvoir de suspension. 3 : rien de tel, la loi de 1987 donne un pouvoir de suspension, pas d'augmentation.",
+   "support": "yes"
+  },
+  "v1-h-0023": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00278 : « Situer et nommer les différentes parties du corps humain, sur soi ou sur une représentation » (option 0 vraie) ; L00278-L00279 : « Connaître et mettre en œuvre quelques règles d'hygiène corporelle et d'une vie saine » (option 2 vraie). L00280 : « Prendre en compte les risques de l'environnement familier proche (... produits toxiques) » : manipuler des produits toxiques (option 1) et les milieux « éloignés et inconnus » (option 3) contredisent ce texte, fausses.",
+   "support": "yes"
+  },
+  "v1-h-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00033 : « En 1752, le gouvernement de l'archipel quitte à son tour Port-Hélice pour Mirande ». 1750 est la fin de l'exode des verriers (L00033), 1743 la crise (L00030), 1744 le début des départs (L00033) : aucune n'est l'année du transfert du gouvernement.",
+   "support": "yes"
+  },
+  "v1-h-0025": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00016-L00017 : « Nous avons obtenu l'accord politique sur la feuille de route « Une Europe, un marché ». Et d'ici la fin de l'année prochaine, nous pourrons et devrons achever ensemble cette refonte » : option 0 vraie, option 2 (« déjà entièrement appliquée ») fausse. L00153 : règlement sur l'équité numérique, « Nous le proposerons à l'automne » (discours du 16 septembre, L00001) : option 1 vraie. L00014 : chômage « proche de son plus bas niveau historique » : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Option 0 : L00074-L00075, l'enseignant « accueille les erreurs « positives » ... en les valorisant et en proposant une reformulation » : vraie. Option 1 : la correction immédiate avec répétition s'oppose à cette valorisation et reformulation (L00066, L00074-L00075) : fausse. Option 2 : L00091-L00092, les jeux phoniques visent « en particulier » les enfants sans évolution dans les essais d'écriture, pas les seuls bons scripteurs : fausse. Option 3 : même passage, « séances courtes de manière régulière » : vraie.",
+   "support": "yes"
+  },
+  "v1-h-0027": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00145 : « les parents font l'amer constat des conséquences: insomnies, anxiété, et même automutilations » : option 0 vraie. L00144 : on confisque aux enfants « leur attention, leur concentration », ce qui contredit l'option 1 ; les options 2 et 3 (créativité, informations fiables) ne sont pas des conséquences du smartphone dans le texte, qui ne décrit que des effets négatifs : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0028": {
+   "options": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Option 0 : « dépasse 1 milliard » ajoute une nuance que « s'élève à 1 milliard » (L00027) ne porte pas.",
+   "rationale": "Option 0 : L00029 « À 90 % pour certaines terres rares » est exact, mais L00027 dit que le déficit « s'élève aujourd'hui à 1 milliard d'euros par jour », pas qu'il le dépasse : non établi. Option 1 : L00025, plus de 80 GW installés l'an dernier et « une capacité six fois supérieure est encore en attente de raccordement » : vraie. Option 2 : L00028 « il faut à présent que ce dialogue produise des résultats » et désindustrialisation en cours (L00027) : fausse. Option 3 : Global Gateway (L00087) concerne le corridor médian, sans lien avec la Corporation (L00032) : fausse.",
+   "support": "yes"
+  },
+  "v1-h-0029": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00048 : « Assistant IA interministériel (assistant.numerique.gouv.fr) : assistant conversationnel sécurisé pour la rédaction, le résumé et la reformulation » : 0 vraie. L00048-49 : Assistant Transcripts enregistre les réunions en présentiel, Visio transcrit les visioconférences ; L00054 : Vibe est un outil commercial gratuit : 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0030": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00011 : bandes symétriques de part et d'autre de la dorsale, fixées par le refroidissement de la lave et les inversions du champ, pas par la convection ; L00060 : l'âge de la croûte augmente avec la distance à la dorsale, donc la croûte la plus proche est la plus jeune. L00010 : la croûte se forme à la dorsale puis s'écarte. Options 1 et 2 vraies, 0 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0031": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Deux options vraies pour une question à réponse unique : la tige dit « such as race », et l'historique de navigation qui révèle le genre est aussi un exemple du document (L00174).",
+   "rationale": "L00174 : « Latent variables such as gender can be inferred through browsing history, and race can be inferred through zip code. » 0 : exemple donné tel quel, le genre étant un attribut protégé (L00177). 1 : exemple donné, et c'est celui de la race. 2 : le document ne lie pas revenu et âge ; il cite le faible revenu comme attribut non protégé (L00176). 3 : les réseaux sociaux servent d'exemple de biais d'échantillonnage (L00167-168), pas de révélation de la religion.",
+   "support": "yes"
+  },
+  "v1-h-0032": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00496 sunk cost fallacy : continuer à cause des ressources déjà investies, « regardless of whether costs outweigh benefits ». Streetlight effect = chercher là où c'est le plus facile (L00495-496) ; survivorship bias = se concentrer sur ce qui a passé la sélection (L00497) ; technochauvinism = croire que la technologie est toujours la solution (L00497-498).",
+   "support": "yes"
+  },
+  "v1-h-0033": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00021 : « Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo ... and they measure how well the vaccine prevents disease » : 2 vraie. Phase 1 (petit nombre, sécurité), phase 2 (centaines) et la surveillance après autorisation (L00022) ne correspondent pas à la description : 0, 1, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0034": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Option 0 : L00070-L00071, « Autour de quatre ans, les enfants découvrent que les personnes ... pensent et ressentent, et chacun différemment de l'autre » : vraie. Option 1 : le texte place cette découverte vers quatre ans et n'attribue aux enfants de deux ans aucun savoir de ce type ; l'affirmation va à l'encontre du passage : fausse. Option 2 : L00089, « les sons-voyelles sont plus aisés à percevoir que les sons-consonnes ... c'est par eux qu'il convient de commencer » : vraie. Option 3 : L00079-L00080, l'habileté à évoquer « ne sera constituée que vers huit ans » : fausse.",
+   "support": "yes"
+  },
+  "v1-h-0035": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00017 liste les sections : Model details, Intended use, Training data, Performance metrics, Ethical considerations. « Intended use » et « Performance metrics » y figurent. Les journaux de déploiement n'en font pas partie, et les poids du modèle ne sont pas une section : la carte est un document qui accompagne le modèle entraîné (L00015).",
+   "support": "yes"
+  },
+  "v1-h-0036": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00021-L00022 : les documents comptables suivent « la logique de fiabilité au détriment réalisme » ; l'information est « enregistrée sur la base d'un document juridiquement valable mais elle n'est pas toujours réaliste » : option 0 vraie. La rapidité de publication (option 1) n'est jamais invoquée ; L00024, les actifs sont enregistrés au coût historique, pas à la valeur de marché (option 2 contredite) ; l'arbitrage liquidité/solvabilité (option 3) est sans rapport avec ce passage : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00127-L00128 : « la seule solution est une solution européenne. Et cette solution, c'est le pacte sur la migration et l'asile », « un cadre européen commun » : option 1 vraie. Une réponse nationale séparée (option 0) contredit « solution européenne ». Le texte combat les passeurs (sanctions, L00126-L00127 ; L00131) au lieu de conclure des accords avec eux (option 2 fausse) et prévoit des voies de migration régulière (L00133-L00134), pas la fermeture complète des frontières (option 3 fausse).",
+   "support": "yes"
+  },
+  "v1-h-0038": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Option 3 : aucune condition de ce type, le guide prévoit une actualisation régulière (L00003).",
+   "rationale": "L00002 : « il n'a pas, en tant que tel, de portée réglementaire » : 0 vraie, 1 contredite. L00021-22 : le guide est « destiné à être complété » par des chartes ministérielles qui « s'appliquent en priorité » : 2 fausse. L00003 : il « a vocation à être actualisé régulièrement » selon les évolutions et retours d'expérience, sans condition de décision du Premier ministre : 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0039": {
+   "options": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "comment": "Option 2 : « systematically distorting » (L00072) n'équivaut pas à un décalage constant, mais le document ne l'exclut pas non plus.",
+   "rationale": "L00072 : le biais prive le résultat de représentativité en le déformant systématiquement, l'erreur aléatoire peut déformer à une occasion mais se compense en moyenne. 0 : conforme. 1 : inverse les deux notions, contredit. 2 : « décalage fixe qui ne change jamais » et erreur « sans aucun motif » ajoutent une précision que le document ne porte ni ne contredit. 3 : contredit, le biais est systématique et ce n'est pas l'erreur aléatoire qui touche tout résultat de la même façon.",
+   "support": "yes"
+  },
+  "v1-h-0040": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00110 : pour FR < 0, « les ressources stables de l'entreprise sont insuffisantes pour financer la totalité des ANC » : option 0 vraie. Les options 1 et 2 décrivent les cas FR > 0 (L00108) et FR = 0 (L00109) : fausses. L00110-L00111 : financer des emplois longs par des ressources courtes fait « courir un risque important d'insolvabilité », ce qui contredit « sans risque » (option 3).",
+   "support": "yes"
+  },
+  "v1-h-0041": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00186 : « Mentionner en pied du compte rendu que celui-ci a été produit à partir d'une transcription automatique et vérifié par le rédacteur » : 0 vraie. L00182 : « l'IA peut traiter un échange exploratoire comme une décision arrêtée » (1 vraie) et « la transcription automatique peut confondre des voix proches » (3 vraie). Diffuser sans relecture (2) est contredit par « Relire ... avant diffusion ».",
+   "support": "yes"
+  },
+  "v1-h-0042": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 2 : L00043 « reconnu et arrêté à Varennes ». Opt 0 : le Champ-de-Mars est le lieu d'une fusillade en juillet 1791 (L00043). Opt 1 : Valmy est une victoire de 1792 (L00048). Opt 3 : les Tuileries sont la résidence de la famille royale (L00034), d'où part la fuite.",
+   "support": "yes"
+  },
+  "v1-h-0043": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00019 : « 79 % d'entre eux gardent leur ancien emploi, contre 35 % dans l'ensemble » : option 1 vraie. Ils sont à 95 % salariés juste avant (L00052), donc pas sans emploi : option 0 fausse. Construction 1,8 % pour ce profil (L00031) : option 2 fausse. 76 % créent en activité de complément (L00019-20) : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0044": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00062 : « la loi impose un prélèvement annuel obligatoire de 5% du bénéfice net de l'exercice » : option 0 vraie. 10 % est le plafond cumulé exprimé en part du capital social (L00063), pas le prélèvement ; 15 % et 20 % ne figurent pas : options 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0045": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00181-182 : data room chez un fournisseur de confiance apportant chiffrement, contrôle d'accès et traçabilité : option 0 vraie. L00182 : il faut prendre en compte la localisation des datacenters et les lois extraterritoriales : option 1 contredite, fausse. L00182 : « révoquer les accès des participants qui quittent le projet » à chaque étape : option 2 vraie, option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "« satellite-based » n'est pas dans le texte, mais GPS l'implique.",
+   "rationale": "L00060 : « Networks of Global Positioning System receivers » mesurent directement le mouvement et montrent que l'Amérique du Nord et l'Europe s'écartent : option 0 vraie (GPS = système satellitaire, reformulation sans nuance nouvelle). Les magnétomètres (L00010-L00011) ont servi à cartographier les bandes, preuve indirecte et non mesure actuelle du mouvement ; la tomographie et la datation au carbone 14 ne figurent pas dans le document et ne mesurent pas un mouvement.",
+   "support": "yes"
+  },
+  "v1-h-0047": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00020 : l'enseignant met en valeur « le cheminement de l'enfant et les progrès qu'il fait par rapport à lui-même » : option 1 vraie. L00020 : l'évaluation « n'est pas un instrument de prédiction ni de sélection », ce qui écarte le classement entre camarades (option 0) et l'anticipation des résultats futurs (option 2) ; la vitesse d'exécution (option 3) n'est jamais un critère et sort de cette logique : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0048": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00134 : transparence envers les clients en cas de vulnérabilité, puis « Prévenir également l'ANSSI via le CERT-FR » : option 0 vraie. Les incubateurs, l'hébergeur cloud et le fournisseur SaaS de supervision apparaissent ailleurs (L00133) comme appuis techniques, pas comme destinataires du signalement : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0049": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00014 le flotteur suit l'eau, L00031 le niveau à Callan Ferry dépend de la pluie bien plus que de la marée, donc la lecture ne renseigne pas sur la marée. Opt 1 : L00018 la roue mémoire est entraînée par la roue lente, et rien sur un double comptage. Opt 2 : L00031 les horloges commandées après le passage au pewterine, donc pas de cuivre. Opt 3 : L00016 le rapport de quatre réduit la rotation, il ne surestime pas, et ce n'est pas la cause.",
+   "support": "yes"
+  },
+  "v1-h-0050": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00003 : « cytotoxic T cells find and destroy the body's own cells once they are infected » : 1 vraie. Les cellules B produisent des anticorps (L00002), les T auxiliaires coordonnent (L00003), les neutrophiles englobent les microbes (L00002) : 0, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0051": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "0 : la théorie du cycle est rattachée à J.-B. Say (L00033) et à Juglar, Coquelin, Modeste, Cernuschi (L00034), jamais à Bastiat. 1 : L00035 le libre-échange du Second Empire est porté par Michel Chevalier ; Dupuit est un ingénieur économiste (L00037). 2 : L00036 « La privatisation de la défense nationale (Molinari article la production privée de sécurité) ». 3 : L00036 « L'abolition de l'esclavage (Schoelcher, Molinari de 1834 à 1848) ».",
+   "support": "yes"
+  },
+  "v1-h-0052": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : les réponses de redirection ont des codes qui commencent par 3 « et un en-tête Location contenant l'URL vers laquelle rediriger » ; L00019 confirme que le navigateur charge l'URL de l'en-tête Location. L'option 1 est vraie ; des codes commençant par 5, 2 ou 4 ne sont ni des codes de redirection (qui commencent par 3) ni porteurs de l'adresse.",
+   "support": "yes"
+  },
+  "v1-h-0053": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "0 : L00025 garde nommé par le conseil, révocable seulement par le préfet, règle de 1902 qui « garantit son indépendance ». 1 : le contrôle des lots revient au garde (L00025), pas au préfet. 2 : le plafond est un maximum (L00021), sans lien avec la règle de 1902. 3 : la durée du mandat (L00019) n'a rien à voir avec cette règle.",
+   "support": "yes"
+  },
+  "v1-h-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00008 : la phase claire « a lieu dans les membranes des thylakoïdes » et la photolyse de l'eau « libère du dioxygène » ; L00009 : le dioxygène « provient donc de l'eau, et non du dioxyde de carbone ». La membrane externe et la respiration (0), les caroténoïdes (2) et le stroma, siège du cycle de Calvin (L00011, option 3), sont contredits.",
+   "support": "yes"
+  },
+  "v1-h-0055": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00018 : le seuil est « one minus one divided by R0 », soit 1 - 1/5 = 80 % : 0 vraie par calcul direct. 20 % (1/R0), 75 % (exemple R0 = 4) et 95 % (rougeole) sont faux pour R0 = 5.",
+   "support": "yes"
+  },
+  "v1-h-0056": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00019 « il compte autant de députés que les deux autres ordres réunis ». Opt 1 : L00008 le tiers état supporte la taille et la gabelle, il n'en est pas exempté. Opt 2 : rien de tel, il a autant de députés que les deux autres ordres réunis. Opt 3 : la guerre a creusé la dette de l'État (L00010), sans lien avec le mode de vote.",
+   "support": "yes"
+  },
+  "v1-h-0057": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00140 : « une séance quotidienne (de trente à quarante-cinq minutes environ ...) » : option 0 vraie ; les autres durées (une à deux heures, dix à vingt minutes, quarante-cinq minutes à une heure et demie) sont contredites.",
+   "support": "yes"
+  },
+  "v1-h-0058": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00021 « trouvant leur salle fermée ». Opt 1 : le roi ne cède qu'ensuite (L00021), rien sur un ordre de siéger là. Opt 2 : le vote par ordre est défendu par les privilégiés (L00019), pas exigé dans cette salle. Opt 3 : L00021 ils jurent au contraire de ne pas se séparer.",
+   "support": "yes"
+  },
+  "v1-h-0059": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00022 place les « Out-of-scope use cases » sous Intended use et L00036 dit qu'une carte complète fait partie du paquet final au déploiement : option 0 vraie. L00019 met développeur et version sous Model Details, L00036 « Start early, improve on the way » : option 1 vraie. L'algorithme d'entraînement relève de Model Details (L00019) et la carte se commence tôt : option 2 fausse. La licence est sous Model Details (L00020), pas sous Intended use : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0060": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00059 : « L'amende est égale à trois fois la redevance ». Seule l'option 1 (triple) correspond ; quintuple, double et moitié sont contredits.",
+   "support": "yes"
+  },
+  "v1-h-0061": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00022-23 : « la nuit, seule la respiration continue », et la respiration « consomme du dioxygène » et « rejette du dioxyde de carbone » (L00022) : l'option 3 est vraie. L00012 : le cycle de Calvin « s'arrête donc la nuit » (0 fausse) ; l'absence de photosynthèse la nuit exclut 1 ; la respiration continue, donc 2 est fausse.",
+   "support": "yes"
+  },
+  "v1-h-0062": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Opt 3 : L00013 Rousseau, Du contrat social (1762), souveraineté du peuple ; L00032 la Déclaration affirme la souveraineté de la nation, l'autre formulation qu'annonce l'énoncé. Opt 0 : De l'esprit des lois paraît en 1748 (L00013). Opt 1 : le vote par tête n'est pas un ouvrage de 1762. Opt 2 : Voltaire, sans ouvrage daté de 1762.",
+   "support": "yes"
+  },
+  "v1-h-0063": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00261-L00262 : les enfants « découvrent le cycle que constituent la naissance, la croissance ... en assurant les soins nécessaires aux élevages et aux plantations dans la classe » : options 0 et 1 vraies. L00262-L00264 : ils « regroupent des animaux en fonction de leurs caractéristiques (poils, plumes, écailles, etc.) » : option 2 vraie. L00273 : la gravité et l'attraction entre pôles aimantés sont des phénomènes « qu'ils étudieront beaucoup plus tard », et ce n'est pas le monde vivant : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0064": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00015-L00016 : l'approche patrimoniale « se base sur le classement des actifs de l'entreprise selon leur degré de liquidité » : option 0 vraie. Le classement par cycle d'investissement, de financement, d'exploitation est l'approche fonctionnelle (L00017-L00018) : option 2 fausse. La date d'acquisition et la valeur historique (options 1 et 3) ne sont pas des critères de classement, le bilan financier abandonne même le coût historique (L00035) : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0065": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00010-L00011 « mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain ». Opt 1 : la guerre a creusé la dette de l'État (L00010), pas le prix du pain. Opt 2 : Du contrat social est un livre d'idées (L00013). Opt 3 : la taille et la gabelle sont des impôts (L00008), le texte n'en fait pas la cause de la hausse du pain.",
+   "support": "yes"
+  },
+  "v1-h-0066": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00022 : la section Intended use décrit « Use cases that were envisioned during development », avec usages, utilisateurs et cas hors périmètre. Performance metrics (L00027), Model Details (L00019) et Training data (L00024) traitent d'autre chose.",
+   "support": "yes"
+  },
+  "v1-h-0067": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 2 : L00019 autant de députés que les deux autres ordres réunis, donc majorité si chaque député vote. Opt 0 : les cahiers sont rédigés par les électeurs (L00018), et « chaque ordre compte pour une voix » décrit le vote par ordre. Opt 1 : autant que les deux autres ordres réunis, pas que le clergé seul. Opt 3 : Montesquieu (L00013) n'est pas lié au mode de vote.",
+   "support": "yes"
+  },
+  "v1-h-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "Opt 3 : « elle a été rétablie » désigne l'esclavage, comme la tournure un peu lâche du texte lui-même.",
+   "rationale": "L00070 : abolition décrétée par la Convention le 4 février 1794, esclavage rétabli par Bonaparte en 1802, abolition définitive en 1848. Opt 2 et opt 3 reprennent ces étapes. Opt 0 : rien sur 1789, et elle a été remise en cause en 1802. Opt 1 : 1794 et non 1795, et il y a eu un retour en 1802.",
+   "support": "yes"
+  },
+  "v1-h-0069": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "0 : réf. [99] Al-Alawi et al., « The Role of Artificial Intelligence in Recruitment Process Decision-Making », 2021, citée L00117 pour les technologies d'embauche. 1 : réf. [101] Brown et Richardson, « Algorithm-driven Hiring Tools… Disability Discrimination? », 2020. 2 : réf. [93] Perrett et al. 1998, effets du dimorphisme sexuel sur l'attrait facial, sans rapport avec l'embauche. 3 : réf. [98] Kahneman et al. 1982, heuristiques et biais, sans rapport avec l'embauche.",
+   "support": "yes"
+  },
+  "v1-h-0070": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00154 : « il est de la responsabilité de l'utilisateur du service de correctement le configurer et d'en compléter la sécurité avec ses propres mesures » : options 0 et 1 vraies. L00160 : « éviter d'utiliser des fonctionnalités propres à un seul fournisseur » : option 2 fausse. L00154 : la sécurité n'est assurée qu'en partie par le fournisseur : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0071": {
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "comment": "Tige ambiguë : « a protected attribute such as race… that attribute » ; le document associe l'historique de navigation au genre (L00174).",
+   "rationale": "L00173-174 : l'exclusion d'attributs protégés ne suffit pas, « race can be inferred through zip code ». 0 : conforme. 1 : L00174 l'historique de navigation révèle le genre, pas la race ; vrai si « that attribute » désigne un attribut protégé quelconque, non établi s'il désigne la race. 2 : les coûts médicaux passés illustrent un mauvais indicateur des besoins de soins (L00176-177), pas la révélation de la race. 3 : les données de réseaux sociaux illustrent le biais d'échantillonnage (L00167-168).",
+   "support": "yes"
+  },
+  "v1-h-0072": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "L00056 dit aussi « copie mise en cache localement (qui était obsolète) », formulation maladroite, mais L00062 tranche.",
+   "rationale": "L00062 : 304 Not Modified, « ceci indique que la valeur dans le cache est encore correcte et peut être utilisée » : option 1 vraie. 302 et 307 servent quand la page est temporairement indisponible (L00048, L00050), 300 est une redirection manuelle listant des choix (L00056, L00061) : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0073": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Glossaire L00466-467 : Dunning–Kruger = tendance des personnes peu compétentes à surestimer leur capacité ; ecological fallacy = inférence sur un individu d'après son appartenance à un groupe. 0 et 3 : conformes. 1 : la définition donnée est celle de l'erreur écologique, le biais de confirmation est la préférence pour ce qui confirme ses croyances (L00462). 2 : la définition donnée est celle de Dunning–Kruger, l'ancrage est l'influence d'un point de référence (L00456).",
+   "support": "yes"
+  },
+  "v1-h-0074": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Réf. [135] Calmon et al. 2017 « Optimized data pre-processing for discrimination prevention » (pré-traitement, L00279) et [142] Parasurama et Sedoc 2021 « Gendered Language in Resumes and its Implications for Algorithmic Bias in Hiring ». 0 : Simpson 1951 [134] porte sur les tableaux de contingence, pas le pré-traitement. 2 : Bolukbasi 2016 [141] (stéréotypes dans les plongements de mots) et Breiman 2001 [152] (deux cultures de la modélisation) ne couvrent pas l'embauche. 3 : Hullermeier et Waegeman [149] (incertitude) et Bender et al. [154] (grands modèles de langue) ne couvrent aucun des deux besoins.",
+   "support": "yes"
+  },
+  "v1-h-0075": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00016 : la verrine « ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil [...] la plante meurt ». L'option 1 (au-delà de 38 g/L) est donc vraie ; 3,8 g/L, l'eau douce et l'eau sous 38 g/L sont contredites.",
+   "support": "yes"
+  },
+  "v1-h-0076": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Réf. [135] Calmon et al. 2017 « Optimized data pre-processing for discrimination prevention » et [136] Kamiran et Calders 2012 « Data preprocessing techniques for classification without discrimination ». 0 : Simpson 1951 [134] et Breiman 2001 [152], hors sujet. 1 : Hullermeier et Waegeman [149] et Bender et al. [154], hors sujet. 3 : Northcutt et al. [140] (erreurs d'étiquettes) et Malik [147] (limites du ML), hors sujet.",
+   "support": "yes"
+  },
+  "v1-h-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00176 : RLG = AC/PC, donc stocks compris : option 0 fausse. L00177 : le ratio de liquidité relative RLR=(VR+VD)/PC « ignore les stocks considérés comme l'élément le moins liquide de l'actif à CT » : option 3 vraie. L00178 : RLI = « Valeurs disponibles/Passifs courants », « uniquement les disponibilités » : option 1 vraie, option 2 (créances et stocks au numérateur) fausse.",
+   "support": "yes"
+  },
+  "v1-h-0078": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00104 : « N'utilisez pas l'IA : utilisez un traducteur en ligne classique (moins énergivore) ou traduisez vous-même » : 0 vraie, 1 contredite. Le guide ne propose pas de faire traduire par un collègue (2) et l'image générée (3) est hors sujet : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0079": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00044 : « The Pacific plate is the largest of all » : option 1 vraie, les plaques eurasienne, africaine et nord-américaine sont donc plus petites.",
+   "support": "yes"
+  },
+  "v1-h-0080": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00055 : la plaque pacifique dérive au-dessus du point chaud, emporte les anciens volcans et de nouveaux se forment : option 0 vraie. Le panache est « stationary » (L00055), ce qui contredit l'option 1. Le document n'explique pas l'ordre des âges par l'enfoncement des îles ni par une subduction ; la plus jeune île est encore active (L00055-L00056), ce qui écarte les options 2 et 3.",
+   "support": "yes"
+  },
+  "v1-h-0081": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00011 et L00016 : « Continuum Donnée Information Connaissance » ; L00013-L00014 : « Information: donnée + sens », « Connaissance: information formalisée ». La progression donnée, information, connaissance (option 1) est vraie. Les options 0 et 2 inversent l'ordre, l'option 3 saute l'information alors que la connaissance est définie à partir de l'information : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0082": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00109 : pour FR = 0, « les ressources stables de l'entreprise sont juste égales à l'actif immobilisé » et l'entreprise « ne dispose d'aucune marge de sécurité » : option 0 vraie. Les options 1 et 2 décrivent FR > 0 (L00108) et FR < 0 (L00110) : fausses. L'option 3 (dettes à court terme finançant les stocks) relève du BFR et ne décrit pas FR = 0 : fausse.",
+   "support": "yes"
+  },
+  "v1-h-0083": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Calcul : 16 400 × 0,66 ≈ 10 800 ; ce montant coïncide avec la médiane d'un autre profil (hors marché de l'emploi), piège possible mais la réponse reste juste.",
+   "rationale": "Figure 3 (L00132-136) : la médiane des « étudiants » en activité principale est 16 400 euros. L00248 : ratio de 66 % pour les bénéfices non commerciaux, soit 16 400 × 0,66 ≈ 10 820 euros : option 0 vraie. 8 200 correspond au ratio de 50 % (BIC), 8 700 au ratio moyen de 53 % et 4 800 au ratio de 29 % : options 1, 2 et 3 fausses pour une activité exclusivement BNC.",
+   "support": "yes"
+  },
+  "v1-h-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00002 : « Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres » : 3 vraie. L00001 : plantes vertes, algues et certaines bactéries réalisent la photosynthèse ; L00003 : les cyanobactéries ont libéré le dioxygène de l'atmosphère par photosynthèse : 0, 1 et 2 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0085": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "0 : L00462 « prefer information that aligns with, or confirms, their existing beliefs ». 1 : contredit, l'erreur écologique est une inférence individu/groupe (L00467), la surestimation de soi est Dunning–Kruger. 2 : L00456-457 influence d'un point de référence, « biased towards an initially presented value ». 3 : inverse la définition, L00487 les éléments populaires sont plus exposés et les moins populaires sous-représentés.",
+   "support": "yes"
+  },
+  "v1-h-0086": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Option 0 : L00023 les importations fossiles ont coûté « quelque 90 milliards d'euros supplémentaires » ; L00024 « Pour obtenir cette indépendance, il faut électrifier l'Europe », ce qui réduirait la facture des importations : vraie. Option 2 : L00029-L00032, dépendance « à plus de 80 % » et Corporation qui « nous aidera à obtenir ce dont nous avons besoin et constituer les réserves » : vraie. Option 1 : la dépendance aux terres rares est traitée par la Corporation, pas par l'électrification (L00032) : fausse. Option 3 : le déficit avec la Chine (L00027) est traité par le dialogue et les outils commerciaux (L00028-L00029), pas par l'électricité : fausse.",
+   "support": "yes"
+  },
+  "v1-h-0087": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00165 : « restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts en cas d'incident de sécurité » : option 0 vraie. Le recrutement n'est pas la raison donnée, le chiffrement reste recommandé à part (L00172), et donner à chacun le droit de modifier le SI est l'inverse du moindre privilège (L00164-166) : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0088": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Opt 0 : fait exact (fissure en 1775) mais faux comme cause de l'épaisseur.",
+   "rationale": "Opt 1 : L00027 « Pewterine ... is soft. The float chamber had to be made twice as thick ». Opt 0 : la fissure de 1775 (L00025) explique le remplacement du cuivre, pas l'épaisseur de la chambre. Opt 2 : le rétrécissement du tuyau (L00020) n'a rien à voir avec l'épaisseur. Opt 3 : L00027 le pewterine résiste bien mieux à l'eau saumâtre que le cuivre.",
+   "support": "yes"
+  },
+  "v1-h-0089": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Calcul au vingtième (règle par défaut) ; pour un glacier en recul de plus de 10 % la loi de 1987 donnerait 375 m³ (L00072), aucune option ne le propose.",
+   "rationale": "L00021 plafond = vingtième de la fonte : 15 000/20 = 750 m³ ; L00079-80 régime de 1874 tant que la fonte atteint 1 000 m³, ce qui est le cas. 0 : 750 juste mais le terrain ne retombe pas dans le droit ordinaire. 1 : vrai. 2 : 3 000 m³ correspondrait au cinquième. 3 : 1 500 m³ au dixième.",
+   "support": "yes"
+  },
+  "v1-h-0090": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "Question sur la mention de licence/avertissement en tête du document, pas sur le contenu.",
+   "rationale": "L00003 : « L'archipel, ses habitants et tous les faits décrits ici sont inventés » et le texte est « original écrit pour QuizTonic ». L'option 3 est vraie ; légendes locales, archives historiques et relevés d'explorateurs sont exclus par « tous les faits [...] sont inventés ».",
+   "support": "yes"
+  },
+  "v1-h-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00150 : les directives Redirect et RedirectMatch « définissent une réponse 302 par défaut » ; L00169 précise qu'il faut un paramètre (code ou « permanent ») pour un autre type, dont 301 (L00172-L00174). Option 1 vraie, 301 fausse ; 200 et 404 ne sont pas des redirections, fausses.",
+   "support": "yes"
+  },
+  "v1-h-0092": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00150-151 : « Indiquer en pied de page que la note a été préparée avec l'assistance d'une IA et validée par le rédacteur » : 3 vraie. Restreindre la lecture aux managers (0), l'attribuer au seul service juridique (1) ou dire qu'elle remplace la circulaire (2, contredit par « Vérifier la parfaite conformité avec le texte officiel », L00149) sont faux.",
+   "support": "yes"
+  },
+  "v1-h-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Réf. [63] : A. L. Samuel, « Some Studies in Machine Learning Using the Game of Checkers », IBM Journal of Research and Development, 1959 (citée L00067). M. Mitchell [86] a écrit un livre de 2019 ; Milano, Taddeo et Floridi [64] traitent des systèmes de recommandation ; Suresh et Guttag [60, 90] d'un cadre sur les sources de préjudice.",
+   "support": "yes"
+  },
+  "v1-h-0094": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Option 0 : L00080-L00081, les EENE « doivent être réintégrés au bilan », pas retirés : fausse. Option 1 : L00067, le tantième a pour maximum d'usage « 1/9 du super dividende » : fausse. Option 2 : L00070, « Sur le plan comptable, une subvention d'investissement constitue des capitaux propres » : vraie. Option 3 : L00063-L00064, la réserve statutaire « ne peut être redistribuée que sur les décisions de l'assemblée générale extraordinaire » : vraie.",
+   "support": "yes"
+  },
+  "v1-h-0095": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Réf. [216] Dietvorst, Simmons, Massey, « Algorithm aversion: people erroneously avoid algorithms after seeing them err », J Exp Psychol Gen, 2015. 0 : réf. [217], mêmes auteurs mais Management Science 2018, donc pas l'article demandé. 2 : réf. [198] Friedler et al. 2021. 3 : réf. [199] Kusner et al.",
+   "support": "yes"
+  },
+  "v1-h-0096": {
+   "options": [
+    "false",
+    "undetermined",
+    "true",
+    "false"
+   ],
+   "comment": "Opt 1 : deux faits exacts reliés par une causalité que le document ne porte pas (l'échec de Callan Ferry n'est pas attribué au tuyau).",
+   "rationale": "Opt 0 : L00016 quatre pieds font un quart de tour seulement. Opt 1 : L00020 le tuyau fait suivre le niveau moyen, et L00031 Callan Ferry échoue à cause du niveau piloté par la pluie, mais le document ne relie pas cet échec au tuyau étroit : le « so » ajoute un lien causal non établi. Opt 2 : L00027 en toutes lettres. Opt 3 : L00025 le cuivre est remplacé parce que l'eau saumâtre le rend cassant, et L00027 le pewterine est mou, pas plus solide contre les vagues.",
+   "support": "yes"
+  },
+  "v1-h-0097": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00049 : « Visio (visio.numerique.gouv.fr) : transcription automatique et résumé de réunions en visioconférence » : 2 vraie. Assistant Transcripts sert aux réunions en présentiel (L00048-49), l'Assistant IA interministériel est conversationnel (L00048), ChatGPT gratuit est un outil commercial à usage très limité (L00053-54) : 0, 1, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0098": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00176-177 : utiliser les coûts médicaux passés pour prédire les besoins futurs « leads to severe under-prediction of healthcare needs in groups that do not have sufficient access to health care ». 0 : conforme. 1 et 2 : contredits. 3 : le document parle de sous-estimation des besoins de soins, les coûts étant l'entrée du modèle, pas sa prédiction.",
+   "support": "yes"
+  },
+  "v1-h-0099": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00143 : « Dédier des effectifs à la cybersécurité • Créer un ou plusieurs postes dédiés à la cybersécurité (RSSI) » : option 0 vraie. Responsable des incidents clients, directeur de l'infogérance et administrateur de facturation ne sont pas cités : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0100": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00179-180 : le pitch deck « ne doit contenir que des informations non sensibles, c'est-à-dire disponibles en sources ouvertes ou non stratégiques » : option 2 vraie. Les informations plus sensibles ne se partagent qu'ensuite, après signature d'un NDA (L00180) : options 0 et 3 fausses. La messagerie chiffrée sert à transmettre des informations sensibles (L00180-181), elle n'autorise pas à les mettre dans le pitch deck : option 1 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0101": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00033 les tables étaient « less exact than the clock on stormy days ». Opt 1 : L00033 « they could be carried on board, which the clock obviously could not ». Opt 2 : lire la marée depuis la salle sans descendre au quai est le but de l'horloge (L00008), pas des tables. Opt 3 : les tables ne remplacent aucune pièce, et le pewterine résiste à l'eau saumâtre (L00027).",
+   "support": "yes"
+  },
+  "v1-h-0102": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00093-94 : pour une décision importante (« attribution d'une aide »), conserver une trace de l'outil, du résultat proposé, de la décision et des critères ; L00097 : « Mention obligatoire si l'IA a contribué à la décision » : 2 vraie. L'IA a aidé à instruire la décision, pas seulement à reformuler : 0 fausse ; ne garder aucune trace des critères (1) ou seulement la décision sans informer l'usager (3) est contredit.",
+   "support": "yes"
+  },
+  "v1-h-0103": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Réf. [80] : A. Caliskan, J. J. Bryson et A. Narayanan, « Semantics derived automatically from language corpora contain human-like biases », Science, 2017. Danks et London [81] : biais algorithmique des systèmes autonomes ; Passi et Barocas [77] : formulation du problème ; Fast et Horvitz [49] : perception publique de l'IA.",
+   "support": "yes"
+  },
+  "v1-h-0104": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00047 « La critique du marxisme par Böhm-Bawerk (la valeur) », repris L00048, dans le chapitre des marginalistes (après 1870, « au tournant de 1900 »). Wicksell, Pareto et Schumpeter sont cités dans ce chapitre pour d'autres travaux (taux d'intérêt, optimum, entrepreneur), pas pour cette critique.",
+   "support": "yes"
+  },
+  "v1-h-0105": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00080 : « PySHACL : validation des graphes RDF, reporting détaillé des violations des contraintes SHACL » ; L00083 : la DipSO propose le « Stockage de graphes de données RDF sur une instance Virtuoso » : option 1 vraie. rdflib (L00080) sert à créer, manipuler, consulter, et ts.opendata.inrae.fr est de la consultation, pas du stockage : option 0 fausse. NetworkX manipule des graphes de propriétés (L00081), py2neo interagit avec Neo4J et la DipSO n'offre pas de Neo4J (L00083) : options 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "L'ordre sujet/objet/prédicat est brouillé par l'extraction du schéma mais reste lisible.",
+   "rationale": "L00053-L00054 : « Des instances (entités) typés par des classes », avec le schéma « Sujet Objet Prédicat ex:Jean ex:Personne rdf:type » (ex:Jean sujet, ex:Personne objet, rdf:type prédicat) : Jean est une instance de la classe Personne, option 0 vraie. Jean est le sujet, pas le prédicat (option 1 fausse) ; l'option 2 inverse instance et classe ; l'option 3 fait de Personne le sujet et parle d'un lieu : fausses.",
+   "support": "yes"
+  },
+  "v1-h-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00178 : « L'objectif de l'école maternelle est d'enrichir les possibilités de création et l'imaginaire musical ... en les confrontant à la diversité des univers musicaux » : option 0 vraie. Le texte ne parle ni de partitions ni de conservatoire, et l'enseignement porte sur l'exploration de la voix de tous (L00179-L00182) : options 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-h-0108": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00150 : « Pas de médias sociaux avant l'âge de 13 ans » (option 2 vraie) ; « les enfants entre 13 et 15 ans ne disposeront que de mini-comptes, installés et surveillés par leurs parents » (option 0 vraie) ; durée « limitée d'une heure par jour », pas deux (option 1 fausse) ; « Pas de compte personnel avant l'âge de 15 ans » (option 3 fausse).",
+   "support": "yes"
+  },
+  "v1-h-0109": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00016 : les plantes CAM, « comme les cactus, ouvrent leurs stomates la nuit pour stocker le dioxyde de carbone et les referment le jour » : 2 vraie, 0 et 3 contredites. L00015 : la concentration du CO2 autour de la Rubisco est le fait des plantes C4 comme le maïs, pas des cactus : 1 fausse.",
+   "support": "yes"
+  },
+  "v1-h-0110": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00006 : en 1796, « the English physician Edward Jenner » inocule James Phipps avec du matériel de vaccine (cowpox) : 0 vraie. Pasteur travaille dans les années 1880 sur d'autres vaccins (L00007) ; Koch et Lister ne sont pas cités et le document attribue l'expérience à Jenner : 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0001": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "« Non public » lu comme « non diffusé » sur data.gouv.fr, déduction directe.",
+   "rationale": "0 : L00008-L00009, lat_coor1 et long_coor1 « Format GPS » (latitude, longitude), vraie. 1 : L00014, lieu_tel « téléphone Non public », donc non diffusé, vraie. 2 : L00014, centre_contact_mail « courriel Non public », fausse. 3 : L00015, date_fermeture est de type « Date », pas booléen, fausse.",
+   "support": "yes"
+  },
+  "v1-l-0002": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "comment": "Option 3 ambiguë : seconde exclusion du 22 juin et réunion à l'église Saint-Louis (L00094).",
+   "rationale": "L00080-L00082 : le 20 juin, la salle des états fermée, « d'autres proposent la salle du jeu de paume; on s'y rend aussitôt » : option 0 vraie. Marly est le lieu où siège le conseil du roi (L00076-L00078), et le projet d'aller à Paris est écarté (L00085-L00086) : options 1 et 2 fausses. Mais L00094 : le 22 juin, le jeu de paume étant retenu par les princes, l'assemblée « se rendit à l'église de Saint-Louis » ; selon l'exclusion visée, l'option 3 peut être vraie, et le document ne dit pas que cette église est « voisine de Versailles ».",
+   "support": "yes"
+  },
+  "v1-l-0003": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00155-157 : « boire au minimum 1,5 litres d'eau par jour » (0 vraie, 3 contredite) et « favoriser les aliments riches en fibres » (1 vraie) ; même chose dans la fiche L00304-305. Rester allongée après les repas (2) n'est pas un conseil contre la constipation, et le document conseille au contraire l'activité physique (L00157) et de ne pas s'allonger après les repas (L00077, L00128) : fausse.",
+   "support": "yes"
+  },
+  "v1-l-0004": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00044-L00045 « a mismatch between pre-training and fine-tuning, since the [MASK] token does not appear during fine-tuning. To mitigate this... ». Opt 1 : L00044 « we only predict the masked words rather than reconstructing the entire input ». Opt 2 : le token de classification n'a rien à voir avec ce choix. Opt 3 : L00145 la procédure force au contraire une représentation contextuelle de chaque token.",
+   "support": "yes"
+  },
+  "v1-l-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00051 et L00053 : l'état de l'art sert à voir « quels résultats ont été établis et quels débats subsistent », « quelles dimensions [...] restent insuffisamment étudiées » et quelle contribution apporter : option 2 vraie. L00051 « Il ne s'agit pas simplement d'accumuler des références » contredit l'option 3 ; L00053 (cadres théoriques mobilisés) contredit l'option 0 ; L00044 et L00056 (objet délimité, problématique qui ne se réduit pas à une question générale) contredisent l'option 1.",
+   "support": "yes"
+  },
+  "v1-l-0006": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00241 : « Vous avez craint, leur dit-il; eh bien! c'est moi qui me fie à vous », après être venu sans garde ni escorte (L00240) : option 2 vraie. Le roi rassure l'assemblée et se plaint « avec douceur » des méfiances, sans exiger de soumission ni reprocher la révolte : options 0 et 3 fausses. Il a au contraire nommé des officiers pour la garde bourgeoise (L00213) : option 1 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0007": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "Opt 3 : le texte dit Louis Lumière, « les frères Lumière » reste une reformulation fidèle.",
+   "rationale": "Opt 0 : L00080 Charles Pathé et son frère Émile forment un holding qui vend films, appareils et pellicules. Opt 1 : L00078-L00079 Méliès fait en 1899 son premier long métrage, L'affaire Dreyfus. Opt 2 : L00072 La Sortie des usines Lumière est projetée à titre expérimental en mars 1895 devant une société savante, pas en public au Grand Café en 1894. Opt 3 : L00072-L00073 première présentation publique au Salon indien du Grand Café le 28 décembre 1895, par Louis Lumière.",
+   "support": "yes"
+  },
+  "v1-l-0008": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Option 3 : L00128-129 dit que Hipparque a posé les fondations de la science, mais le lieu (Alexandrie) contredit Rhodes ; jugée fausse.",
+   "rationale": "L00051-53 : Hipparque « compiled a catalogue of the principal fixed stars », le plus ancien conservé : option 0 vraie. L00064-65 : il « devised the indispensable method of calculation … trigonometry » : option 1 vraie. Les éclipses observées à Babylone remontent à une période très reculée et ne lui sont pas attribuées (L00034-35) : option 2 fausse. L00039-43 : l'astronomie commence sous les Ptolémées à Alexandrie, mais Hipparque « lived and worked at Rhodes » : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0009": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00075-76 : dans une base ou un tableur, « Only one record (the collection-level record) … has to be changed » : option 0 vraie. L00070 : une référence de collection écrite dans chaque fichier oblige à « edit every single affected file » : option 1 fausse. L00072 : avec des fichiers séparés, « you still have to open the same number of files to make queries or changes » : option 2 fausse. Un README par dossier de jeu de données est aussi un fichier par jeu, à modifier 300 fois (même logique que L00071-72) : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0010": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "Option 3 : le serment de Galien figure dans la thèse (page 64) mais n'est pas un traitement.",
+   "rationale": "L00060 : traitements « dits « alternatifs » : phytothérapie, homéopathie et parfois même en aromathérapie » ; L00349 le répète : 0, 1 et 2 vraies. Le serment de Galien (L00343) est le serment du pharmacien en fin de thèse, pas une approche thérapeutique : 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00055-56 : les effets digestifs « sont principalement dus aux modifications hormonales physiologiques se mettant en place au cours de la gestation » : 0 vraie. Les modifications circulatoires et les troubles veineux du deuxième trimestre (L00056) concernent les troubles veineux, pas digestifs : 1, 2 fausses. Les infections digestives (3) ne sont pas évoquées et le document donne une autre origine : fausse.",
+   "support": "yes"
+  },
+  "v1-l-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00105-109 : chaque équinoxe se déplace par rapport aux étoiles, si lentement que « twenty five thousand years » sont nécessaires pour un tour complet : option 1 vraie. 2 500 ans (option 0) est faux d'un facteur dix. Un tour par an (option 2) et l'immobilité (option 3) contredisent ce passage.",
+   "support": "yes"
+  },
+  "v1-l-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00024 : « Dataset level metadata describes individual objects », avec l'exemple des mesures de sol d'une année dans un LTE : option 3 vraie. La collection décrit l'ensemble (L00023) et le composant des parties d'un objet (L00024-25). Le document ne connaît que trois niveaux, aucun « licensing level » (L00023).",
+   "support": "yes"
+  },
+  "v1-l-0014": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00221 : si on interrompt la réaction avant les équilibres, « le produit majoritaire est celui qui est formé le plus rapidement, et les proportions [...] sont données par les constantes de vitesse » : options 1 et 3 vraies. L00218 : le produit le plus stable et les constantes d'équilibre correspondent au contrôle thermodynamique, quand on attend longtemps : options 0 et 2 fausses dans ce cas.",
+   "support": "yes"
+  },
+  "v1-l-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00019 : Maspero est « mis en lumière dès sa sortie de l'École normale par deux Mémoires : Essai sur l'inscription dédicatoire du Temple d'Abydos (1867) » : 1 vraie. Le Chapitre LXIV du Livre des Morts est de Guieysse, 1876 (L00016) ; les Hypogées royaux (1886, L00015) et les Hymnes au Soleil (1868, L00012) sont de Lefébure : 0, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0016": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007-08 : Mariette, en Égypte, « avait fondé le service des Antiquités » : 2 vraie. Le Musée égyptien du Louvre est l'affaire de Pierret, conservateur (L00010) ; le ministère de l'Instruction publique est celui de Duruy (L00003) ; l'Exposition universelle de 1867 est un événement, pas une fondation de Mariette : 0, 1, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0017": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "Option 0 jugée fausse parce que la question demande la meilleure solution et que L00075-76 décrit mieux avec l'enregistrement de collection unique.",
+   "rationale": "L00075-76 : une base pointant vers un enregistrement de collection rend la recherche souple et ne demande de modifier qu'un enregistrement : option 3 vraie. Un tableur qui répète la référence ligne par ligne demande de modifier chaque ligne, donc moins bien que l'option 3 (L00076) : option 0 fausse comme « meilleure » solution. L00070 : métadonnées dans chaque fichier, recherche lente et chaque fichier à modifier : option 1 fausse. L00072 : fichiers XML séparés, autant de fichiers à ouvrir : option 2 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0018": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00168-L00169 : Mirabeau « propose de demander au roi le renvoi des troupes » : option 0 vraie. Il ne demande ni la dissolution de l'assemblée ni la libération des gardes-françaises (épisode antérieur et distinct, L00156-L00161), et l'adresse va au roi, pas au maréchal de Broglie : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0019": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00010 : « _edit_datemaj Date Date de dernière msie à jour », l'option 1 est vraie. L'accessibilité est lieu_accessibilite (L00010-L00011), le mardi est rdv_mardi (L00011), l'adresse de la structure est structure_num/voie/cp (L00009-L00010) : options 0, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0020": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00035 la combinaison convexe exige α1 ≥ 0, ..., αm ≥ 0, pas des coefficients négatifs. Opt 1 : L00032 Lemme 1, l'intersection d'une famille d'index arbitraire de convexes est convexe. Opt 2 : L00032 définition 1, {λx1 + (1 − λ)x2 : λ ∈ [0, 1]} ⊆ E, c'est-à-dire le segment, repris en L00033. Opt 3 : contraire de la définition.",
+   "support": "yes"
+  },
+  "v1-l-0021": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00691 (8.24) et (8.25), x1(0) = 1 et x2(0) = 1. Opt 1 : L00685 p(0) est libre, « il n'y a donc pas de conditions initiales sur p ». Opt 2 : la condition finale porte sur x1(4)² + x2(4)² = 0,04 et sur p2(4)x1(4) − p1(4)x2(4) = 0, pas sur x1(4) seul ni p2(4) seul. Opt 3 : L00691 (8.26) et (8.27).",
+   "support": "yes"
+  },
+  "v1-l-0022": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00062-63 : les instruments produisent des métadonnées avec les données, et « Automatic metadata collection avoids data entry errors and reduces the effort required » : option 2 vraie. L'extraction depuis la gestion des subventions sert aux chercheurs et projets (L00063-64), pas aux mesures de capteur : option 0 fausse. La saisie manuelle après coup (options 1 et 3) est l'inverse de ce que le document recommande pour éviter les erreurs.",
+   "support": "yes"
+  },
+  "v1-l-0023": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00010-L00011 : lieu_accessibilite « accessible aux personnes en situation de handicap (t=True OUI) », option 0 vraie. Les horaires du lundi (rdv_lundi, L00011), le samedi (rdv_samedi, L00012) et la date de mise à jour (_edit_datemaj, L00010) sont d'autres champs : options 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0024": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00130 : « Cette étude a été réalisée avec la participation de 43 élèves de CM1/CM2 », dont 13 CM1 et 30 CM2 : option 0 vraie. 41 n'apparaît que comme degré de liberté des tests (F(1, 41), L00167), 34 et 53 nulle part : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0025": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00258 : concentrations « identiques en tout point du réacteur » : option 0 vraie. L00271 : τ = Vr/Q, temps de séjour : option 2 vraie. L00260 : le réacteur est supposé isotherme, température constante : option 1 fausse. L00268 : avec des liquides, milieu indilatable, débits identiques en entrée et en sortie : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0026": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Opt 0 : lien causal Affaire → Action française ni affirmé ni démenti (le texte les juxtapose, L00057, L00178).",
+   "rationale": "Opt 2 : L00056-L00057 l'Affaire, charnière entre les deux siècles, dévoile « l'impossibilité d'un consensus et les contradictions de la tradition patriotique française ». Opt 0 : L00057 la naissance de l'Action française en 1898 est présentée comme une rupture distincte, « presque au même moment », sans que le texte dise que l'Affaire l'a provoquée. Opt 1 : L00056 le renversement de conjoncture de 1896 est une autre rupture, mondiale et économique. Opt 3 : L00057 le régime est en place depuis 1879, bien avant l'Affaire.",
+   "support": "yes"
+  },
+  "v1-l-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 1 : L00046-L00047 la relation entre deux phrases « is not directly captured by language modeling », d'où la tâche NSP. Opt 0 : la génération de gauche à droite décrit GPT (L00161), pas le but de NSP. Opt 2 : le vocabulaire WordPiece n'est pas lié à NSP. Opt 3 : NSP s'ajoute au MLM (L00013 « In addition to the masked language model », L00154 perte = somme des deux).",
+   "support": "yes"
+  },
+  "v1-l-0028": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00055 : on craignit « de le voir disparaître soudain, laissant vacante en Égypte une place que la France avait intérêt à conserver » : 0 vraie. L00052 : l'Exposition de 1867 « marqua l'apogée de son crédit », ce qui contredit 1 ; la victoire de 1870-71 est allemande et renforce l'influence allemande, sans abandon français de Boulaq (2) ; aucun arrêt de Dendérah faute de fonds n'est mentionné, et la crainte a une autre cause (3) : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0029": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00049-L00050 : avec beaucoup d'informations présentées très vite, « le rafraichissement de l'information sera alors interrompu par une autre information [...]. L'information présentée précédemment sera alors oubliée » : option 2 vraie. L00046 : la charge extrinsèque augmente avec le rythme et le nombre d'éléments, elle ne diminue pas (option 0 fausse). L00048 : la surcharge « empêche la compréhension et le stockage », pas un passage trop précoce en mémoire à long terme (option 1 fausse). La concurrence des canaux avec préférence du texte sur l'image n'est pas l'explication donnée pour cet oubli (option 3 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0030": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L01611-1613 : l'instrument montre « an object at a distance of say fifty miles, as if it were but five miles » : option 0 vraie. Deux milles (L01599) est la portée rapportée pour la lunette flamande, et dix ou vingt-cinq milles n'apparaissent pas : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0031": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00041-42 : le Dublin Core original compte 15 éléments, étendu ensuite à 55 termes : option 0 inversée, fausse. L00048-49 : le namespace « declares a unique set of elements and definitions » et indique à quel schéma appartient chaque élément : option 1 vraie. L00040-41 : un schéma peut spécifier « the syntax in which elements must be encoded … such as XML » : option 2 vraie. L00044 : la saisie libre rend ambiguë une date comme 3/10/15 (3 octobre ou 10 mars) : option 3 vraie.",
+   "support": "yes"
+  },
+  "v1-l-0032": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "Exposant n mal extrait (« c0 (1+kτ) n ») mais lisible avec L00292.",
+   "rationale": "L00293 : pour n réacteurs identiques en série, cs = c0/(1+kτ)^n : option 0 vraie ; le texte précise que ce résultat diffère du réacteur unique de volume nVr, qui donne c0/(1+nkτ) : option 1 fausse. L00293-L00294 : la mise en série augmente le degré de conversion, et cs diminue quand n croît : option 3 vraie. L00286 : en parallèle, l'association « ne modifie donc pas le taux de conversion » : option 2 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0033": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Le nom de d'Indy précède la citation, dans le passage cité.",
+   "rationale": "Opt 0 : L00125-L00126 Vincent d'Indy, disciple de César Franck, catholique conservateur, farouche antidreyfusard, cofondateur de la Schola Cantorum. Opt 1, 2, 3 : L00127 Fauré, Debussy et Ravel sont présentés comme les représentants des avant-gardes, sans lien avec Franck ni la Schola.",
+   "support": "yes"
+  },
+  "v1-l-0034": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00026-28 et L00265 : la partie 2 « Les troubles veineux » traite de l'insuffisance veineuse et des hémorroïdes : 1 vraie. Le RGO, la constipation et les ballonnements sont traités dans la partie 1, troubles digestifs (L00015-25) : 0, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0035": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00041 : la Revue égyptologique, « que M. REVILLOUT édita depuis 1880 jusqu'à sa mort, en 1912 » : 2 vraie. 1880 est l'année du premier numéro, 1878 celle de la dissolution du comité des Mélanges, 1885 n'est pas sa mort : 0, 1, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0036": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Licence : le document la range dans les métadonnées d'usage (L00019), pas dans la liste L00020 qui conditionne l'interprétation.",
+   "rationale": "L00019-20 : sans la localisation exacte (coordonnées GPS), la date, la profondeur d'échantillonnage, l'humidité ou la méthode d'analyse, les données « cannot be reliably interpreted later or compared » : options 0 et 1 vraies. Le rendement à la récolte est une autre donnée, pas une métadonnée de l'échantillon de sol, et la liste ne la cite pas : option 2 fausse. La licence sert à savoir ce qu'on peut faire des données (L00019), pas à interpréter ou comparer la mesure : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00172 : à l'intérieur du cylindre, « B⃗ int = μ0Ir / 2πR² ⃗eθ » (65) : à I et R fixés, B est proportionnel à r, option 1 vraie. Constant (0) et proportionnel à r² (2) sont contredits par cette formule ; la décroissance en 1/r (3) est le champ extérieur (67, L00175), pas l'intérieur.",
+   "support": "yes"
+  },
+  "v1-l-0038": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00014-15 : « Lefébure s'enferma dans un enseignement très technique et s'isola si complètement du reste de l'École » qu'il demeura presque sans influence : 0 vraie. C'est Guieysse qui fut enlevé par la politique (L00016, option 1) ; les copies des Hypogées valent celles de Lepsius pour l'exactitude (L00016, option 2) ; il publia dans une demi-douzaine de revues (L00013-14, option 3) : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0039": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00247 : « la responsabilité du notaire est contractuelle lorsque [...] le notaire a reçu sa mission d'un contrat de mandat, et non de la loi » : option 0 vraie. L00251-L00252 : « le notaire ne commet une faute que dans la mesure où il méconnaît une obligation inhérente à son statut » : option 1 vraie. L00248 : la distinction « présente peu d'intérêt quant aux effets, sauf sur le plan de la prescription » contredit l'option 2. L00240 : le libre choix du notaire par le client est un argument de l'école contractuelle, pas délictuelle : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0040": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00687-689 : chez Tycho, toutes les planètes tournent autour du soleil, et le soleil, portant ces orbites, décrit « a mighty circle around the earth » : option 1 vraie. Le déférent autour de la terre est le schéma de Ptolémée (L00648-653), pas celui de Tycho : option 0 fausse. Soleil fixe au centre (option 2) et planètes autour de la lune (option 3) contredisent L00687-689.",
+   "support": "yes"
+  },
+  "v1-l-0041": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00020 la représentation d'ELMo est la concaténation des représentations gauche-droite et droite-gauche. Opt 1 : L00034 BERT utilise une auto-attention bidirectionnelle, GPT une attention où chaque token ne voit que sa gauche. Opt 2 : inversé, L00149, L00160. Opt 3 : L00149 « BERT and OpenAI GPT are fine-tuning approaches, while ELMo is a feature-based approach ».",
+   "support": "yes"
+  },
+  "v1-l-0042": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00096 : Regan et al. (2024), « MASSIVE multilingual Abstract Meaning Representation : A dataset and baselines for hallucination detection » : option 0 vraie. L00016 et L00097 : Vijay et Hershcovich (2024), AMR pour des prédictions juridiques plus équitables : option 2 vraie. L00093 (Liu et al., mBART, débruitage pour la traduction) et L00100 (Xue et al., mT5) ne portent pas sur l'AMR : options 1 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0043": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L01231-1237 : croyant à une hallucination, il demande aux serviteurs s'ils voient l'objet, et se convainc qu'il n'est « no mere creation of the fancy » : option 0 vraie. La constellation (Cassiopée, L01228) n'est pas la raison de l'appel, et la recherche d'archives ou la mesure n'en sont pas non plus ; la mesure se fait ensuite chez lui au quadrant (L01252-1253) : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0044": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L01111-1117 : compas ouvert d'une étoile à l'autre puis reporté sur un cercle divisé : option 0 vraie. L01259-1263 : la position de l'étoile nouvelle ne change pas sensiblement au-dessus et au-dessous du pôle, donc elle n'est pas aussi proche que la lune : option 1 contredite. L01161-1163 : il mesure les erreurs de son petit instrument et en tient compte : option 2 vraie. L01119-1124 : l'arbalestrille s'utilise sans aucune aide optique, il n'y avait pas de télescope : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0045": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "La lettre est rapportée comme une rumeur (« On prétend ») et après le meurtre ; acceptée comme motif de l'accusation.",
+   "rationale": "L00228-L00229 : on accusait Flesselles de trahison, on prétendait qu'il avait trompé le peuple « en lui promettant plusieurs fois des armes » ; L00230 : la lettre à Delaunay « tandis que j'amuse les Parisiens avec des cocardes » : option 0 vraie. C'est Besenval qui conseillait à Delaunay de résister (L00222) et Delaunay qui voulait faire sauter la place (L00225) : option 1 fausse. Rien sur un refus de la milice ni un tir sur l'Hôtel-de-Ville, et Delaunay est décapité par la foule (L00227) : options 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00266-270 : l'éclipse de lune étant due à l'ombre de la terre, elle commence « at the same instant from whatever part of the earth the moon could be seen » : option 0 vraie. Le document ne lie pas le début de l'éclipse au coucher du soleil sur un méridien (option 1), ne parle pas d'une durée plus longue à l'ouest (option 2) et dit l'éclipse visible partout où la lune est visible, pas seulement sous le soleil au zénith (option 3) : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0047": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00080 : « Ces préparatifs pouvaient se faire en une demi-journée; mais le clergé avait résolu la veille de se réunir aux communes, et on voulait empêcher cette réunion » : option 2 vraie, option 3 contredite. L00079-L00080 : le plan de Necker est modifié et « tout-à-fait défiguré » : option 0 fausse. Aucun transfert dans une autre ville n'est mentionné ici : option 1 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0048": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 1 : L00028 39,6 millions en 1914 contre 35,8 au milieu du XIXe, « à peine plus nombreux », et L00013, L00021 une nation « massivement rurale ». Opt 0 : ni doublement ni société urbaine (L00032 60 % de ruraux en 1900). Opt 2 : L00028 bien moins que les 67 millions actuels. Opt 3 : la population augmente légèrement, et les ruraux dominent, les ouvriers sont une catégorie en marge (L00032).",
+   "support": "yes"
+  },
+  "v1-l-0049": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Les descriptions des options 0 et 2 sont exactes en elles-mêmes, mais ne répondent pas à la question.",
+   "rationale": "L00012 : « La pré-enquête, ou la phase exploratoire, permet de construire progressivement l'objet de recherche, de formuler une problématique et d'élaborer des hypothèses » : option 1 vraie. L00012-L00013 : l'enquête recueille les données et l'analyse les interprète, ce ne sont pas la phase demandée ; la « restitution » ne fait pas partie des trois phases du document.",
+   "support": "yes"
+  },
+  "v1-l-0050": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00069-70 : Maspero assignait aux arabisants « de restituer sur le terrain la topographie du Caire de Makrîzî » (0 vraie) et occupait les égyptologues « à explorer les temples et les tombeaux thébains » (1 vraie) « ou à rechercher dans les monastères du Said les pauvres débris de la littérature copte » (2 vraie). Le Journal des Débats sert à une souscription (L00068) et aux articles de Maspero (L00109), pas à publier les Mémoires de la Mission : 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0051": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00165 : « le vieux maréchal de Broglie en avait reçu le commandement général » : option 0 vraie. Besenval n'a que le commandement particulier des troupes autour de Paris ; Necker est ministre et Mirabeau député : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0052": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00155-L00156 : les gardes-françaises étaient blessés de voir leurs jeunes officiers « ne faire presque aucun service, ne figurer que les jours de parade » : option 0 vraie. L00154-L00155 : ils se plaignaient de la « sévérité barbare de la nouvelle discipline » et de leur nouveau colonel (option 1 fausse), étaient « mêlées tous les jours » au peuple (option 2 fausse), et sentaient « que toute carrière leur était fermée » (option 3 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0053": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Option 0 indéterminable : nuance de nécessité absente de L00478-480, formulation ambiguë.",
+   "rationale": "L00478-482 : si les étoiles étaient à des distances très variées, il serait « wildly improbable » qu'elles fassent toutes leur tour dans le même temps, d'où une seule sphère : option 2 vraie. L'option 0 transforme cette improbabilité en nécessité (« would each need a different time ») et parle confusément d'un décalage « jugé peu probable » : formulation qui peut se lire comme une paraphrase approximative ou comme une inversion du raisonnement. Option 1 inversée (distance commune, vitesses inégales jugées impossibles) : fausse. Option 3 : Ptolémée refuse la rotation de la terre (L00460-466) : fausse.",
+   "support": "yes"
+  },
+  "v1-l-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00077 : l'approche quantitative vise « à décrire les caractéristiques d'une population, à comparer des groupes » : option 1 vraie. L00078 : l'approche qualitative vise les représentations, les logiques d'action et l'étude de situations particulières ; ces descriptions sont exactes mais ne correspondent pas à l'objectif posé : options 0, 2 et 3 fausses comme réponses.",
+   "support": "yes"
+  },
+  "v1-l-0055": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00036 : « RGO : reflux gastro-oesophagien » ; L00124-125 : le RGO tient à une « diminution de la pression du sphincter inférieur de l'oesophage (SIO) » : 0 vraie. Les nausées et vomissements ont pour sigle NVG (L00035), et la thyroïde est liée à l'hCG dans les NVG (L00072), pas au RGO : 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0056": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Opt 3 : L00144-L00145 « The purpose of this is to bias the representation towards the actual observed word ». Opt 0 : L00145 l'encodeur ne sait justement pas quels mots il devra prédire. Opt 1 : L00046 Ti sert à prédire le token d'origine dans tous les cas. Opt 2 : la proportion choisie reste 15 % (L00045).",
+   "support": "yes"
+  },
+  "v1-l-0057": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00171-L00172 : l'ANF « a été créée le 17 mars 1992 » : option 1 vraie. 1948 est la fondation de l'UINL en Argentine (L00180), 2002 et 1978 ne sont pas des dates de création de l'ANF : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0058": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "Option 0 : « Amxent » (titre transcrit, extraction) est rendu par « Ancien » ; l'association auteur-ouvrage est juste mais le titre est modifié.",
+   "rationale": "L00071-72 : de Bouriant, « Deux jours de fouilles à Tell-el-Amama, l'Église copte du tombeau de Déga » (3 vraie) ; de Virey, « l'Étude sur un parchemin rapporté de Thèbes » (2 vraie) ; les Hypogées royaux de Thèbes sont de Lefébure (1 fausse). Loret a bien les « Tombeaux de l'Amxent Amenhotep », mais l'option écrit « l'Ancien Amenhotep », mot que le document ne donne pas : 0 indéterminable.",
+   "support": "yes"
+  },
+  "v1-l-0059": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00021-L00024 : ajustement d'abord sur LDC en anglais, puis sur une combinaison de trois corpus français, « plus restreint mais diversifié » : option 3 vraie. L00021 « plutôt que de traduire le corpus LDC » contredit l'option 1 ; le passage par LDC contredit l'option 0 ; les trois corpus combinés (ding-01, Le Petit Prince, MASSIVE) contredisent l'option 2.",
+   "support": "yes"
+  },
+  "v1-l-0060": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Option 2 : conseil de la partie constipation, jamais donné pour le RGO ; étiquetée fausse comme hors sujet.",
+   "rationale": "L00128 et L00300 : « boire en dehors des repas » (0 vraie) et « éviter les aliments et breuvages irritants et acides » (1 vraie). Les fibres (2) sont un conseil contre la constipation (L00157), absent des listes RGO et brûlures d'estomac (L00127-129, L00190-191) : fausse. Se coucher juste après les repas (3) est contredit (L00128, L00191).",
+   "support": "yes"
+  },
+  "v1-l-0061": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0, 1, 2 : L00662-L00663 conditions aux bords (8.11) x1(0) = 1, (8.12) x2(0) = 1, (8.13) x1(4)² + x2(4)² = 0,04. Opt 3 : p est l'état adjoint, pas l'état x, et L00685 il n'y a pas de condition initiale sur p.",
+   "support": "yes"
+  },
+  "v1-l-0062": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00069-70 : les arabisants sont chargés de « restituer sur le terrain la topographie du Caire de Makrîzî » (3 vraie, 0 fausse) et les égyptologues d'« explorer les temples et les tombeaux thébains » (1 vraie, 2 fausse). Les options 0 et 2 inversent les rôles.",
+   "support": "yes"
+  },
+  "v1-l-0063": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00011 : la fonction des notaires « peut se définir comme celle de la prévention des conflits de droit » ; L00012 : intervention « dissuasive de contestations judiciaires » liées à une élaboration imparfaite des actes ; L00125 « Son rôle est préventif : il est d'empêcher les différends de naître » : option 2 vraie. Représenter l'État devant les juridictions administratives n'est jamais évoqué (hors sujet) ; percevoir les droits d'enregistrement n'est pas présenté comme fonction (L00107 parle seulement de la formalité d'enregistrement) ; trancher les litiges par décision de justice relève du magistrat, qui traite les « accidents » (L00124) : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0064": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00193-194 : « il vaut mieux privilégier les anti-acides à base d'alginates de sodium et de magnésium que ceux à base d'aluminium », pour éviter « une exposition de l'enfant à l'aluminium » : 0 vraie, 1 fausse. Les dérivés anthracéniques (L00172) et l'huile de paraffine (L00171) sont des laxatifs déconseillés ou contre-indiqués, pas des anti-acides : 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0065": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00025 : « dF⃗ est perpendiculaire à la fois à d⃗l et B⃗ » : option 3 vraie, option 0 (parallèle à dl) fausse. L00112-L00113 : « le champ magnétique élémentaire dB⃗ n'a aucune signification physique » (option 1 fausse, voir aussi L00029 « intermédiaire de calcul ») et « B⃗ = ∫dB⃗ grandeur physique mesurable » (option 2 vraie).",
+   "support": "yes"
+  },
+  "v1-l-0066": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00888-893 : une fois la sphère matérielle abandonnée, Copernic voit que les étoiles « might lie at the most varied degrees of remoteness », certaines des centaines ou des milliers de fois plus loin : option 1 vraie. L00872-875 : la sphère a un diamètre au moins des milliers de fois celui de la terre et les étoiles sont de vastes objets : options 0 et 2 fausses. La même distance pour toutes, sur une sphère matérielle, est justement ce qu'il rejette (L00857-864) : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0067": {
+   "options": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00348-350 (résumé) : « quelques notions de physiopathologie » (0 vraie), « les règles hygiénodiététiques permettant de réduire les désagréments » (2 vraie), conseils « regroupés sous forme de fiche » (1 vraie, voir aussi les Fiches conseils L00296-311). La thèse porte sur la femme enceinte ; le dosage de médicaments pour le nouveau-né (3) n'y figure pas : fausse.",
+   "support": "yes"
+  },
+  "v1-l-0068": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00068 : variable = « caractéristique susceptible de prendre différentes valeurs » (option 3 vraie) ; indicateur = « information observable ou mesurable utilisée pour renseigner une dimension du phénomène » (option 1 vraie). L00069 : en démarche qualitative, l'hypothèse prend la forme de propositions interprétatives, pas de mesure chiffrée (option 0 fausse). L00065 : « L'hypothèse ne constitue pas un résultat déjà démontré » (option 2 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0069": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00085-L00086 : le modèle de Baddeley et Hitch « repose sur trois sous-systèmes principaux », ce qui contredit l'option 0 (composant unique). L'administrateur central « coordonne les ressources attentionnelles et supervise l'ensemble du système » (option 3 vraie) ; la boucle phonologique est « dédiée au traitement et au maintien temporaire des informations verbales » (option 2 vraie) ; le calepin visuo-spatial gère « les informations visuelles et spatiales », pas verbales (option 1 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0070": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Question sur une entrée de la bibliographie, pas sur le contenu de l'article.",
+   "rationale": "Opt 2 : L00125 « Hector J Levesque, Ernest Davis, and Leora Morgenstern. 2011. The winograd schema challenge », et L00174 « Levesque et al., 2011 ». Les années 2017, 2009 et 2014 sont contredites par la référence.",
+   "support": "yes"
+  },
+  "v1-l-0071": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00217 : le peuple « enlève les canons et une grande quantité de fusils » aux Invalides : option 0 vraie. L00219 : deux hommes « brisent à coups de hache les chaînes du pont, qui retombe » : option 1 vraie. L00218 : le député reçoit « la parole de la garnison de ne pas faire feu si elle n'est attaquée » : option 3 vraie. L00216 : M. de Sombreuil fait défendre l'entrée et veut demander des ordres à Versailles : option 2 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0072": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Options 0 et 3 : hors des explications données par le document, écartées plutôt que contredites mot pour mot.",
+   "rationale": "L00120 : les apprenants font rarement des pauses, ce qui « pourrait s'expliquer par un manque de connaissances métacognitives, ils ne savent pas à quel moment et dans quel but il est utile de faire de pauses » : option 2 vraie. Même ligne : « les vidéos proposent un bouton de contrôle », ce qui contredit l'option 1. Aucune croyance des élèves sur une complexité qui diminuerait (option 0) ni crainte d'une hausse de la charge extrinsèque (option 3) n'est rapportée : L00218-L00219 et L00231 sont des hypothèses de l'auteure sur son étude, pas des raisons attribuées aux élèves.",
+   "support": "yes"
+  },
+  "v1-l-0073": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00032 définition 1, tout point λx1 + (1 − λ)x2 avec λ ∈ [0, 1] reste dans E, c'est le segment. Opt 1 : ni origine ni caractère borné dans la définition. Opt 2 : la somme de Minkowski (L00034) est une opération sur les ensembles, pas la définition de la convexité. Opt 3 : pas dans la définition.",
+   "support": "yes"
+  },
+  "v1-l-0074": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00136 : « B⃗0 = μ0I / 2R ⃗ez » (43) au centre de la spire : option 2 vraie. μ0I/(4πR) n'est que le facteur devant ∫dθ dans le calcul (L00136), μ0I/(2πR) est le champ d'un fil infini (L00111), μ0I/R² n'apparaît nulle part : toutes contredites par (43).",
+   "support": "yes"
+  },
+  "v1-l-0075": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007 : « Chabas en province, à Chalon-sur-Saône, où il s'était appliqué surtout au déchiffrement des textes » : 0 vraie (décoder = déchiffrer). L'exploration du sol et la copie des inscriptions sont de Mariette (L00007-08), la grammaire des documents thébains d'E. de Rougé (L00007), la publication des œuvres du père de J. de Rougé (L00009) : 1, 2, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0076": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00235 : pauses imposées « afin qu'il puisse apprendre de façon plus efficace que simplement regarder entièrement une vidéo » et explicitation des démarches « afin de les faire se questionner sur leurs connaissances » ; L00237 : apprendre « au fait de rester actif durant le visionnage » : option 0 vraie. Réduire la durée des vidéos, revoir chaque séquence sans la quitter, remplacer l'enseignant : jamais évoqués, sans rapport avec le passage, fausses.",
+   "support": "yes"
+  },
+  "v1-l-0077": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "Opt 1 : jugée fausse car la définition du cours (L00179) n'exige qu'une inégalité large ; une lecture « possible mais non garantie » la rendrait indéterminable.",
+   "rationale": "Opt 0 : L00180-L00181 les valeurs propres de la Hessienne « sont toutes non négatives ». Opt 1 : L00179-L00180 le minimum local est défini par f(x) ≥ f(x̄), inégalité large, donc la stricte supériorité ne découle pas de la définition. Opt 2 : contredit par les valeurs propres non négatives. Opt 3 : L00180 « le gradient de f s'annule en x̄ ».",
+   "support": "yes"
+  },
+  "v1-l-0078": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00016 : rdv_consultation_prevaccination « Possibilité de faire une consultation de prévaccination sur place (t=True OUI) », option 3 vraie. Option 0 correspond à un autre champ, reserve_professionels_sante (L00016-L00017), fausse. Options 1 et 2 (dimanche, réservation par téléphone seulement) relèvent d'autres champs (rdv_dimanche L00014, rdv_tel L00015), fausses.",
+   "support": "yes"
+  },
+  "v1-l-0079": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00150 : « Il n'existait point encore de feuilles publiques, rendant compte des séances [...]; on avait besoin de se rapprocher pour s'entretenir et s'instruire des évènemens. Le jardin du Palais-Royal était le lieu des plus fréquens rassemblemens » : option 0 vraie. L'Hôtel-de-ville est au contraire le lieu de réunion obtenu par les électeurs (L00150), la solde de la garde n'est pas évoquée, et les emprunts pour les subsistances sont une proposition de l'assemblée (L00144) : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0080": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00121 : « le notaire a pour principale prérogative le pouvoir d'authentifier les actes » : option 0 vraie. La tutelle de la Chambre nationale (L00137), l'organisation de l'examen de premier clerc (L00134) et la désignation d'un liquidateur (L00135-L00137) appartiennent au Ministre de la justice, pas au notaire : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0081": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00136 : « L'énergie d'activation correspond à la barrière énergétique que les réactifs doivent franchir » : option 0 vraie. La constante apparente (L00132), l'ordre partiel (L00054) et la molécularité (L00147) désignent d'autres grandeurs.",
+   "support": "yes"
+  },
+  "v1-l-0082": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "comment": "Question mal formée : Bailly devient maire (prévôt), Lafayette commandant de la milice (L00248-L00250).",
+   "rationale": "L00245-L00246 : un prévôt et un commandant-général restaient à nommer ; « Bailly fut désigné » et nommé successeur de Flesselles, « sous le titre de maire de Paris ». Mais L00248-L00250 : « Il restait à nommer un commandant de la milice » et Lafayette est proclamé commandant. Bailly n'est donc que prévôt : l'option 3 est vraie ou fausse selon qu'on lit la question comme portant sur les deux postes ou sur la désignation qui suit. Aumont a refusé, Flesselles est mort et Lally n'est pas désigné : options 0, 1 et 2 fausses.",
+   "support": "no"
+  },
+  "v1-l-0083": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00074-L00075 : « Le danger était égal pour toutes deux. La dernière résolution nuisait autant au roi qu'aux premiers ordres » : option 0 vraie. L00075 : le parlement offre au contraire de consentir tous les impôts (option 1 fausse). L00076-L00077 : Necker, attaché à la cause populaire, voulait que le roi ordonne la réunion des ordres pour les mesures d'intérêt général (option 2 fausse). L00073-L00074 : le clergé vote la réunion par 149 voix sur 115 (option 3 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00204 : l'assemblée « nomme M. de Lafayette vice-président, pour soulager le respectable archevêque de Vienne » : option 3 vraie. Lally-Tolendal, Clermont-Tonnerre et Mounier interviennent dans la même séance mais ne sont pas nommés vice-présidents : options 0, 1 et 2 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0085": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00071, passage de premier clerc à notaire : « La deuxième condition concerne l'âge minimum qui est de vingt-deux ans » : option 2 vraie. Vingt ans est l'âge minimum du clerc de notaire (L00044), dix-huit et vingt-cinq ans ne figurent pas : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0086": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00055-56 : « en 1873, M. Maspero avait proposé au gouvernement français de créer au Caire une école analogue à celle qui existait à Athènes pour l'étude des monuments grecs » : 0 vraie. Le musée gréco-romain d'Alexandrie est une tentative ultérieure, comme directeur en Égypte (L00061) ; la chaire d'arabe (2) et les fouilles de Memphis (3) ne sont pas ce projet : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0087": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L02015-2018 : la punition vient de ce que, en publiant le Dialogue, il avait désobéi à l'injonction de 1616 (L01841-1843 : ne pas enseigner ni défendre la doctrine) ; L02029-2040 lui reproche de traiter le mouvement de la terre comme discutable : option 2 vraie. Le titre cité est « The Dialogue of the two Systems » (L01900-1901), sans Copernic présenté comme auteur d'un fait prouvé : option 0 fausse. Rien ne dit que le Pape a retiré ses conditions (option 1). L01950-1956 : un des arguments du Pape a bien été introduit, dans la bouche de Simplicio, et non retiré : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0088": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00243 : « les enfants n'ayant pas la mémoire de travail aussi développée que des adultes, les pauses efficaces pour les adultes ne seraient probablement pas les mêmes » : option 0 vraie, option 1 (plus développée) contredite. L00225 : les enfants sont « très vulnérables à la surcharge cognitive comparativement à un adulte », ce qui contredit l'option 3. L00236 : l'entraînement régulier doit les rendre « plus performants », contraire de l'option 2.",
+   "support": "yes"
+  },
+  "v1-l-0089": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00019-20 : « nommé, en 1869, répétiteur du cours d'archéologie égyptienne à l'École pratique des hautes études » : 2 vraie (répétiteur = chargé de répéter le cours). La maîtrise de conférences à Lyon et la suppléance au Collège de France sont celles de Lefébure (L00014) ; la direction de la Mission du Caire date de 1881 (L00056-59) : 0, 1, 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0090": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00051-53 : catalogue des principales étoiles fixes, le plus ancien conservé : option 0 vraie. L00064-65 : il invente la trigonométrie : option 1 vraie. L00042 : il travaille à Rhodes, pas à Alexandrie : option 2 fausse. L00031-33 : ce sont les premiers astronomes, à une époque préhistorique, qui rangent Mercure parmi les planètes : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00064 et L00067 : avec le corpus français complet, « score moyen de 73,6 » : option 1 vraie. 54,5 et 68,1 sont les scores moyens de mBART (L00064-L00065), 77,8 le score de TranslateGemma sur ding-01 seul (L00060, L00064).",
+   "support": "yes"
+  },
+  "v1-l-0092": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L02015-2018 : il fallait une punition exemplaire parce qu'en publiant le Dialogue il avait désobéi à l'injonction de 1616 de ne pas enseigner ni défendre la doctrine (L01841-1843) : option 2 vraie. Paul V n'a pas retiré sa protection, il est mort en 1623 (L01857-1863) : option 0 fausse. Le titre devait présenter la doctrine comme hypothèse et rien ne dit qu'il l'ait présentée comme un fait établi : option 1 fausse. L01953 : un argument du Pape a été introduit, pas retiré : option 3 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Le document ne donne pas la limite z ≫ R explicitement ; elle se déduit en une ligne de (56) ou de sin α = R/r.",
+   "rationale": "L00146 : B(z) = μ0I R² / (2 (R² + z²)^(3/2)) ; L00156 : B = μ0I/(2R) sin³α avec sin α = R/r (L00145). Pour z ≫ R, r ≈ z donc B ≈ μ0 I R² / (2 z³) : déduction directe pour un étudiant de ce niveau, option 0 vraie. Les formes en R/z², 1/z et R²/z ne correspondent pas à cette limite (décroissance en 1/z³) : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0094": {
+   "options": [
+    "false",
+    "true",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00232 : « porter des chaussures avec un talon de 3 à 5 centimètres » (1 vraie) et « passer les jambes à l'eau froide sous la douche » (2 vraie). « en position assise, éviter de croiser les jambes » contredit 0 ; L00231 : « éviter toutes sources de chaleur (... les bains chauds ...) » contredit 3.",
+   "support": "yes"
+  },
+  "v1-l-0095": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L02051-2054 : l'emprisonnement devait servir « both as a punishment to Galileo and as a warning to others » : option 0 vraie. L'abjuration est une condition séparée pour adoucir la peine (L02046-2049), il n'est pas question de publier une rétractation du livre ; l'exil d'Italie et la récompense ne figurent pas dans la sentence : options 1, 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0096": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00549 « La forme optimale de la chaîne pesante est donc un cosinus hyperbolique, aussi appelé fonction chaînette », après la solution x(t) = (C/ρg) cosh(tρg/C) en L00545. Opt 1, 2, 3 : contredites par cette solution.",
+   "support": "yes"
+  },
+  "v1-l-0097": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00120 : « Annales du Service des Antiquités, fondées en 1899 par M. Loret » (0 vraie) ; L00123 : « composa pour la collection Ars una le traité Égypte (1912) » (1 vraie). L00117-118 : le musée d'Assiout date de 1911-1914, pas de 1905 (2 fausse) ; L00122 : les Causeries d'Égypte datent de 1906, pas de 1916 (3 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0098": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Option 3 : le pouls est l'usage visé de l'horloge (L01513-1514), pas l'observation du lustre.",
+   "rationale": "L01507-1509 : que l'arc soit long ou court, « the time occupied in each vibration was sensibly the same » : option 2 vraie, option 1 contredite. Le poids ne joue aucun rôle dans cette observation, la chute selon le poids est l'affaire d'Aristote à la tour (L01521-1523) : option 0 fausse. L'aide aux médecins pour compter le pouls est le but de l'horloge construite ensuite (L01512-1514), pas ce qu'il a remarqué sur le lustre : option 3 fausse comme réponse.",
+   "support": "yes"
+  },
+  "v1-l-0099": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Question sur la bibliographie.",
+   "rationale": "L00094-L00095 : Procopio et al. (2021) dans les actes NAACL 2021 ; L00100-L00101 : Xue et al. (2021) idem : options 0 et 2 vraies. L00095-L00096 : Qiu et al. publiés à NAACL 2024, pas 2021 ; L00093 : Liu et al. (2020) dans les Transactions of the ACL : options 1 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0100": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "La formule du serment (L00087) précède immédiatement la première citation.",
+   "rationale": "L00086-L00087 : Mounier propose de s'engager « à ne pas se séparer avant l'établissement d'une constitution », et la formule dit « de ne jamais vous séparer, de vous rassembler partout où les circonstances l'exigeront, jusqu'à ce que la constitution du royaume soit établie » : option 0 vraie. « Partout où les circonstances l'exigeront » contredit les options 1 et 3, et « jusqu'à ce que la constitution [...] soit établie et affermie » contredit l'option 2.",
+   "support": "yes"
+  },
+  "v1-l-0101": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00183 : à l'équilibre, « Les deux réactions opposées doivent donc avoir la même vitesse », k1[A]∞ = k−1[B]∞ : option 3 vraie, ce qui contredit le rapport du double (option 2). Les vitesses v1 = k1[A] et v−1 = k−1[B] (L00179) ne sont pas nulles, les deux espèces coexistant à l'équilibre (L00184, L00210-L00211) : options 0 et 1 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0102": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Opt 0 : L00044 l'allocation est versée à partir de 65 ans, pas 60. Opt 1 : L00046-L00047 « Rien n'étant prévu contre le risque de maladie », recours aux sociétés de secours mutuel aux prestations « toujours modestes ». Opt 2 : la loi de 1910 porte sur les retraites, et rien n'est prévu contre la maladie. Opt 3 : L00040 la loi du 29 juin 1905 fixe 8 heures dans les mines, et L00046 les retraites des mineurs fonctionnent « selon des systèmes antérieurs ».",
+   "support": "yes"
+  },
+  "v1-l-0103": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00126 : « la Mission avait perdu son nom et modifié son statut : elle était devenue l'Institut français d'Archéologie orientale du Caire et elle avait reçu la personnalité civile » : 3 vraie. Elle n'est ni dissoute (0), ni restée sous son nom initial (1, contredit par « perdu son nom »), ni transférée à l'École d'Athènes (2) : fausses.",
+   "support": "yes"
+  },
+  "v1-l-0104": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00103 : examiner les observations qui contredisent les premières interprétations ; L00110 : les hypothèses peuvent être « nuancées, reformulées ou rejetées » et il faut les confronter à l'ensemble des résultats, pas rechercher uniquement ce qui les confirme : option 3 vraie, options 1 et 2 contredites. L00113 : la recherche « ne clôt pas nécessairement un questionnement », et reformuler sans examiner les données va contre L00110 : option 0 fausse.",
+   "support": "yes"
+  },
+  "v1-l-0105": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00159 : la Chambre nationale « possède la personnalité juridique et son siège est fixé dans la capitale politique Yaoundé » : option 3 vraie. Bafoussam, Douala et Garoua sont écartés par cette mention unique du siège (elle n'a que des démembrements dans les régions).",
+   "support": "yes"
+  },
+  "v1-l-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00006-L00007 : étiquette « humiliante » imposée au tiers-état ; « Les hommes ne sont pas moins jaloux de leur dignité que de leurs droits », les cahiers défendaient de condescendre à « tout cérémonial outrageant » : option 0 vraie. Les députés du tiers participent à la procession (L00008-L00009) : option 1 fausse. Le document ne parle ni de payer la salle ni de cahiers demandant de siéger avec la noblesse, et le motif donné est la dignité : options 2 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00066 : la divergence construit « un champ scalaire [...] à partir d'un champ vectoriel » : option 0 vraie, option 2 (l'inverse) fausse. L00053 et L00057 : le gradient « transforme un champ scalaire en un champ vectoriel » : option 3 vraie. L00058-L00059 : grad f « est perpendiculaire aux surfaces (f = Cte) » : option 1 (parallèle) fausse.",
+   "support": "yes"
+  },
+  "v1-l-0108": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Options 2 et 3 : la description est exacte (IPP en dernier recours, réglisse fréquemment utilisée) mais ni l'une ni l'autre n'est la classe à privilégier en première intention.",
+   "rationale": "L00130-131 : « En première intention, il est préférable de conseiller les alginates » ; le gel « persiste entre 2 et 4 heures » : 0 vraie. L00134 : les antihistaminiques H2 viennent en seconde intention (1 fausse) ; L00135-136 : les IPP en dernière intention (2 n'est pas la classe de première intention) ; L00144 : la réglisse est « contreindiquée chez la femme enceinte » (3 fausse).",
+   "support": "yes"
+  },
+  "v1-l-0109": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00042 : LDC 3.0 « comporte 59 255 phrases annotées en AMR » : option 2 vraie. L00045-L00046 : 2 915 répliques (ding-01), 1 548 phrases (Le Petit Prince) et 1 471 requêtes (MASSIVE) décrivent les corpus français, pas LDC : options 0, 1 et 3 fausses.",
+   "support": "yes"
+  },
+  "v1-l-0110": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00180, score de rappel : « le test de Levene est significatif, [F(1, 41) = 5.56, p = .023], ce qui indique une hétérogénéité des variances » : option 3 vraie. Le Q-Q plot montre au contraire une tendance linéaire (même ligne) ; le test omnibus de l'ANCOVA et le paramètre de la condition servent à tester les effets (L00184-L00186), pas l'homogénéité des variances : fausses.",
+   "support": "yes"
+  }
+ }
+}

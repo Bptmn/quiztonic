@@ -1,0 +1,231 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "cost_usd": 0.026202602499999998,
+    "coverage": 0.75625,
+    "delivery_rate": 1.0,
+    "first_pass_rejection_rate": 0.48125,
+    "latency_s": 71.98075
+  },
+  "config_hash": "63329ada",
+  "date": "2026-11-27",
+  "documents": [
+    {
+      "attempts": 17,
+      "cost_by_task": {
+        "embeddings": 0.00013813999999999998,
+        "generation": 0.016224099999999998,
+        "verification": 0.010801575
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 4,
+      "format": "text",
+      "id": "revolution-francaise",
+      "judge": {
+        "difficulty_matches": 0.9,
+        "distractors_plausible": 0.7,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.17793702,
+      "judge_errors": 0,
+      "judged": 10,
+      "language": "fr",
+      "latency_s": 60.03,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.027163814999999997,
+        "coverage": 0.8,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.4,
+        "latency_s": 60.03
+      },
+      "partial_reason": null,
+      "regenerations": 6,
+      "rejections": {
+        "difficulty_matches": 3,
+        "distractors_plausible": 3,
+        "key_exact": 1,
+        "options_invalid": 1
+      },
+      "replacements": 1,
+      "requested": 10
+    },
+    {
+      "attempts": 19,
+      "cost_by_task": {
+        "embeddings": 0.00012557999999999997,
+        "generation": 0.0177079,
+        "verification": 0.013688035000000001
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 4,
+      "format": "markdown",
+      "id": "plate-tectonics",
+      "judge": {
+        "difficulty_matches": 0.8,
+        "distractors_plausible": 0.9,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.1685373,
+      "judge_errors": 0,
+      "judged": 10,
+      "language": "en",
+      "latency_s": 85.873,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.031521515,
+        "coverage": 0.6,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.4,
+        "latency_s": 85.873
+      },
+      "partial_reason": null,
+      "regenerations": 7,
+      "rejections": {
+        "difficulty_matches": 6,
+        "distractors_plausible": 2,
+        "key_exact": 2
+      },
+      "replacements": 2,
+      "requested": 10
+    },
+    {
+      "attempts": 14,
+      "cost_by_task": {
+        "embeddings": 0.00014267999999999998,
+        "generation": 0.014098699999999999,
+        "verification": 0.010756175000000001
+      },
+      "delivered": 8,
+      "error": null,
+      "first_pass_rejections": 5,
+      "format": "pdf",
+      "id": "photosynthese",
+      "judge": {
+        "difficulty_matches": 0.875,
+        "distractors_plausible": 0.75,
+        "faithfulness": 1.0,
+        "key_exact": 1.0,
+        "self_contained": 1.0
+      },
+      "judge_cost_usd": 0.1378242,
+      "judge_errors": 0,
+      "judged": 8,
+      "language": "fr",
+      "latency_s": 57.186,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.024997555,
+        "coverage": 0.875,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.625,
+        "latency_s": 57.186
+      },
+      "partial_reason": null,
+      "regenerations": 6,
+      "rejections": {
+        "difficulty_matches": 2,
+        "distractors_plausible": 2,
+        "key_exact": 2
+      },
+      "replacements": 0,
+      "requested": 8
+    },
+    {
+      "attempts": 14,
+      "cost_by_task": {
+        "embeddings": 0.00010449999999999998,
+        "generation": 0.011750599999999998,
+        "verification": 0.009272424999999999
+      },
+      "delivered": 8,
+      "error": null,
+      "first_pass_rejections": 4,
+      "format": "pdf",
+      "id": "how-vaccines-work",
+      "judge": {
+        "difficulty_matches": 0.75,
+        "distractors_plausible": 0.75,
+        "faithfulness": 0.875,
+        "key_exact": 1.0,
+        "self_contained": 0.875
+      },
+      "judge_cost_usd": 0.1533967,
+      "judge_errors": 0,
+      "judged": 8,
+      "language": "en",
+      "latency_s": 84.834,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_usd": 0.021127524999999998,
+        "coverage": 0.75,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 84.834
+      },
+      "partial_reason": null,
+      "regenerations": 5,
+      "rejections": {
+        "difficulty_matches": 4,
+        "distractors_plausible": 2,
+        "self_contained": 1
+      },
+      "replacements": 1,
+      "requested": 8
+    }
+  ],
+  "generation_cost_usd": 0.10481040999999999,
+  "judge_averages": {
+    "difficulty_matches": 0.8333333333333334,
+    "distractors_plausible": 0.7777777777777778,
+    "faithfulness": 0.9722222222222222,
+    "key_exact": 1.0,
+    "self_contained": 0.9722222222222222
+  },
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.63769522,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": false,
+  "latency_p50_s": 72.432,
+  "latency_p95_s": 85.71715,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-6-luna"
+  },
+  "prompt_versions": {
+    "generation": "15d74e17ca92",
+    "judge": "a7550e3ab012",
+    "verification": "2c61f184c349"
+  },
+  "suite": "mini",
+  "total_cost_usd": 0.74250563,
+  "totals": {
+    "attempts": 64,
+    "cost_by_task": {
+      "embeddings": 0.0005108999999999999,
+      "generation": 0.059781299999999996,
+      "verification": 0.04451821
+    },
+    "delivered": 36,
+    "delivery_rate": 1.0,
+    "first_pass_rejections": 17,
+    "regenerations": 24,
+    "rejections": {
+      "difficulty_matches": 15,
+      "distractors_plausible": 9,
+      "key_exact": 5,
+      "options_invalid": 1,
+      "self_contained": 1
+    },
+    "replacements": 4,
+    "requested": 36
+  }
+}

@@ -1,0 +1,3430 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "cost_per_delivered_usd": 0.003259812416666667,
+    "cost_usd": 0.014826841874999998,
+    "coverage": 0.6416666666666666,
+    "delivery_rate": 0.525,
+    "first_pass_rejection_rate": 0.675,
+    "latency_s": 53.579
+  },
+  "config_hash": "c6a81f2d",
+  "date": "2026-12-02",
+  "documents": [
+    {
+      "attempts": 20,
+      "cost_by_task": {
+        "embeddings": 0.00010039999999999999,
+        "generation": 0.004438717500000001,
+        "verification": 0.009853975
+      },
+      "delivered": 5,
+      "error": null,
+      "first_pass_rejections": 6,
+      "format": "text",
+      "id": "revolution-francaise",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 54.998,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0028786185,
+        "cost_usd": 0.0143930925,
+        "coverage": 0.6,
+        "delivery_rate": 0.5,
+        "first_pass_rejection_rate": 0.6,
+        "latency_s": 54.998
+      },
+      "partial_reason": "budget_exhausted",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 2409,
+              "char_start": 2161,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "Le tiers état réclamait un vote par tête, ce qui lui était favorable puisqu'il comptait autant de députés que les deux autres ordres réunis. Cette information est explicitement mentionnée dans le passage principal.",
+          "id": "q-01",
+          "options": [
+            "Le tiers état exigeait que les états généraux soient dissous immédiatement.",
+            "Le tiers état demandait un vote par tête plutôt que par ordre.",
+            "Le tiers état réclamait l'abolition immédiate de la monarchie.",
+            "Le tiers état voulait que seuls les nobles soient autorisés à voter."
+          ],
+          "stem": "Quelle était la principale revendication du tiers état lors des états généraux de 1789 ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3247,
+              "char_start": 2898,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne. Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal. La Bastille tombe après quelques heures de combat.",
+              "supports_options": [
+                0,
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Le renvoi de Necker et la prise de la Bastille sont des événements qui ont eu lieu à Paris en juillet 1789. Les attaques de châteaux par les paysans et la Déclaration des droits de l'homme et du citoyen ne sont pas spécifiquement mentionnés comme des événements parisiens dans le texte.",
+          "id": "q-02",
+          "options": [
+            "Le roi fait venir des troupes autour de Paris et renvoie Necker le 11 juillet.",
+            "Une foule prend des armes aux Invalides et fait tomber la Bastille le 14 juillet.",
+            "Des paysans attaquent des châteaux et brûlent les registres des redevances seigneuriales à Paris.",
+            "La Déclaration des droits de l'homme et du citoyen est signée à Paris."
+          ],
+          "stem": "Quels événements spécifiques ont eu lieu en juillet 1789 à Paris pendant la Révolution française ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3736,
+              "char_start": 3640,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "L'abolition des privilèges et du régime féodal a eu lieu dans la nuit du 4 août 1789, comme le mentionne le passage principal.",
+          "id": "q-03",
+          "options": [
+            "Le 14 juillet 1789",
+            "La nuit du 4 août 1789",
+            "Le 26 août 1789",
+            "Le 5 octobre 1789"
+          ],
+          "stem": "Quelle date marque l'abolition des privilèges et du régime féodal pendant la Révolution française ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5055,
+              "char_start": 4754,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "La Constitution civile du clergé, votée en juillet 1790, fait élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État. Le pape la condamne, et le clergé se divise entre prêtres qui prêtent serment à la Constitution, dits jureurs, et prêtres réfractaires, qui refusent.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "La Constitution civile du clergé, votée en juillet 1790, a fait élire les prêtres et les évêques par les citoyens et les a placés sous l'autorité de l'État. Cette mesure a conduit à une division entre les prêtres jureurs et les prêtres réfractaires, affaiblissant le soutien au nouveau régime dans certaines régions.",
+          "id": "q-04",
+          "options": [
+            "La création des départements.",
+            "La vente des biens de l'État.",
+            "La Constitution civile du clergé.",
+            "L'émission des assignats."
+          ],
+          "stem": "Quelle mesure prise par l'Assemblée constituante en 1790 a profondément divisé le clergé en France ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6308,
+              "char_start": 6162,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "Le 10 août 1792, des Parisiens, aidés par les fédérés venus de province, prennent d'assaut le palais des Tuileries, et la monarchie est suspendue.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "La monarchie a été suspendue le 10 août 1792, lorsque des Parisiens et des fédérés ont pris d'assaut le palais des Tuileries. Cette information est directement tirée du passage p-0007.",
+          "id": "q-05",
+          "options": [
+            "Le 10 août 1792",
+            "Le 20 septembre 1792",
+            "Le 22 septembre 1792",
+            "Le 21 juin 1791"
+          ],
+          "stem": "Quelle est la date à laquelle la monarchie a été suspendue en France ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 10,
+      "rejections": {
+        "citation_not_found": 7,
+        "difficulty_matches": 8,
+        "distractors_plausible": 5,
+        "faithfulness": 2,
+        "key_exact": 6
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "La participation de la France à la guerre d'indépendance américaine (1778-1783) a considérablement creusé la dette de l'État, ce qui est clairement indiqué dans le passage p-0002. Les autres options ne sont pas mentionnées dans les passages fournis comme des causes principales de la crise financière.",
+                "options": [
+                  "La mauvaise gestion des finances par Louis XVI",
+                  "La participation coûteuse de la France à la guerre d'indépendance américaine",
+                  "L'augmentation des dépenses de la cour royale",
+                  "La baisse des recettes fiscales due à la fuite des capitaux"
+                ],
+                "stem": "Quelle était la principale cause de la crise financière que la France traversait à la fin du XVIIIe siècle ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [1]; not determinable: options [0, 1, 2, 3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "Le passage confirme que la guerre a creusé la dette, mais ne justifie pas l’affirmation de la réponse déclarée selon laquelle elle en était la cause principale."
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les autres options proposent des causes financières plausibles, mais les passages ne les contredisent pas. Ils ne permettent donc pas de les établir comme distracteurs incorrects."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La guerre comme facteur d’endettement est directement énoncée dans un seul passage. Établir qu’elle était la cause principale nécessiterait une comparaison que les passages ne fournissent pas."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "La société est divisée en trois ordres : le clergé forme le premier ordre, la noblesse le deuxième et le tiers état, qui regroupe plus de neuf Français sur dix, le troisième. Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs. Cette inégalité nourrit un profond ressentiment.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Selon le passage p-0001, la société française était divisée en trois ordres : le clergé (premier ordre), la noblesse (deuxième ordre) et le tiers état (troisième ordre). Les deux premiers ordres bénéficiaient de privilèges, notamment fiscaux, ce qui les distingue comme les ordres privilégiés.",
+                "options": [
+                  "Le clergé et la noblesse",
+                  "La bourgeoisie et la noblesse",
+                  "Le clergé et la bourgeoisie",
+                  "La noblesse et le tiers état"
+                ],
+                "stem": "Quels étaient les deux principaux ordres privilégiés dans la société française avant la Révolution ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse se déduit directement d’un seul passage, qui identifie explicitement les deux premiers ordres et leurs privilèges ; elle ne répond pas au niveau de difficulté hard demandé."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État. Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire. Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés.",
+                    "supports_options": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "Les options 0, 1 et 2 sont correctes car elles sont directement supportées par les citations des passages p-0002 et p-0001. La participation à la guerre d'indépendance américaine a creusé la dette de l'État (p-0002). Les mauvaises récoltes, notamment en 1788, ont fait monter le prix du pain (p-0002). La résistance des privilégiés aux réformes fiscales est également mentionnée (p-0002). L'option 3, bien que mentionnée dans les passages, ne contribue pas directement à la crise financière mais aux idées des Lumières qui influencent la société.",
+                "options": [
+                  "La participation de la France à la guerre d'indépendance américaine entre 1778 et 1783.",
+                  "Les mauvaises récoltes, notamment en 1788, qui ont fait monter le prix du pain.",
+                  "La résistance des privilégiés aux réformes fiscales proposées par les ministres comme Turgot et Necker.",
+                  "La publication des œuvres de Montesquieu, Rousseau et Voltaire."
+                ],
+                "stem": "Quels facteurs ont contribué à la crise financière de la France à la fin du XVIIIe siècle ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0002"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal. Quelques semaines plus tard, le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen.",
+                    "supports_options": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Le 20 juin 1789, les députés du tiers état se proclament Assemblée nationale, affirmant qu'ils représentent la nation. Trois jours plus tard, le 20 juin, trouvant leur salle fermée, ils se réunissent dans la salle du Jeu de paume et jurent de ne pas se séparer avant d'avoir donné une constitution à la France. C'est le serment du Jeu de paume.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "Les options 0, 1 et 2 sont correctes car elles sont directement supportées par les citations des passages p-0005 et p-0003. L'abolition des privilèges et du régime féodal est mentionnée dans le passage p-0005. L'adoption de la Déclaration des droits de l'homme et du citoyen est également mentionnée dans le passage p-0005. Le serment du Jeu de paume est décrit dans le passage p-0003. L'option 3, bien que mentionnée dans les passages, ne marque pas la fin de l'Ancien Régime mais influence les idées de la société.",
+                "options": [
+                  "L'abolition des privilèges et du régime féodal dans la nuit du 4 août 1789.",
+                  "L'adoption de la Déclaration des droits de l'homme et du citoyen le 26 août 1789.",
+                  "Le serment du Jeu de paume le 20 juin 1789.",
+                  "La publication des œuvres de Montesquieu, Rousseau et Voltaire."
+                ],
+                "stem": "Quels événements ont marqué la fin de l'Ancien Régime en France ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0005"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal. Quelques semaines plus tard, le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen, inspirée par les idées des Lumières. Le texte proclame que les hommes naissent et demeurent libres et égaux en droits, et il affirme les droits naturels à la liberté, à la propriété, à la sûreté et à la résistance à l'oppression. Il reconnaît aussi la liberté d'opinion et d'expression, et le principe de la souveraineté de la nation.",
+                    "supports_options": [
+                      0,
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation": "Les options 0, 1 et 3 sont correctes car elles sont directement supportées par les citations des passages p-0005. L'abolition des privilèges et du régime féodal est mentionnée dans le passage p-0005. L'adoption de la Déclaration des droits de l'homme et du citoyen est également mentionnée dans le passage p-0005. La proclamation de la souveraineté de la nation est également mentionnée dans le passage p-0005. L'option 2 n'est pas supportée par les passages.",
+                "options": [
+                  "L'abolition des privilèges et du régime féodal.",
+                  "L'adoption de la Déclaration des droits de l'homme et du citoyen.",
+                  "Le refus de payer les impôts en signe de protestation.",
+                  "La proclamation de la souveraineté de la nation."
+                ],
+                "stem": "Quelles mesures ont été prises par l'Assemblée constituante pour marquer la fin de l'Ancien Régime ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "L’option 2 est pertinente et plausible, mais les passages ne la contredisent pas : ils ne permettent donc pas de la vérifier comme un distracteur incorrect."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Les options correctes sont directement énoncées dans un seul passage. Il n’est nécessaire ni de synthétiser plusieurs passages ni de tirer une inférence."
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 3,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne. Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal. La Bastille tombe après quelques heures de combat. [...] Dans les campagnes, la peur de complots aristocratiques provoque à la fin de juillet un mouvement de panique collective appelé la Grande Peur.",
+                    "supports_options": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "Le renvoi de Necker, la prise de la Bastille et la Grande Peur sont des événements mentionnés dans le texte. La Déclaration des droits de l'homme et du citoyen a été adoptée plus tard, en août 1789.",
+                "options": [
+                  "Le renvoi de Necker par le roi le 11 juillet.",
+                  "La prise des armes aux Invalides et la chute de la Bastille le 14 juillet.",
+                  "La Grande Peur dans les campagnes à la fin de juillet.",
+                  "La signature de la Déclaration des droits de l'homme et du citoyen."
+                ],
+                "stem": "Quels événements marquent le début de la Révolution française en 1789 ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0004"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne. Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal. La Bastille tombe après quelques heures de combat. [...] Dans les campagnes, la peur de complots aristocratiques provoque à la fin de juillet un mouvement de panique collective appelé la Grande Peur. Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+                    "supports_options": [
+                      0,
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "Le renvoi de Necker, la prise de la Bastille et les attaques de châteaux par les paysans sont des événements mentionnés dans le texte. La Déclaration des droits de l'homme et du citoyen a été adoptée plus tard, en août 1789.",
+                "options": [
+                  "Le roi fait venir des troupes autour de Paris et renvoie Necker le 11 juillet.",
+                  "Une foule prend des armes aux Invalides et fait tomber la Bastille le 14 juillet.",
+                  "Des paysans attaquent des châteaux et brûlent les registres des redevances seigneuriales.",
+                  "La Déclaration des droits de l'homme et du citoyen est signée."
+                ],
+                "stem": "Quels événements se sont produits en juillet 1789 pendant la Révolution française ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0004"
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "À l'intérieur, une insurrection éclate en Vendée au printemps 1793, à la suite de la levée de trois cent mille hommes décidée par la Convention.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "En septembre 1793, la Convention décrète que la terreur est à l'ordre du jour.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La Convention fixe également un prix maximum pour les denrées, c'est la loi du Maximum, afin de lutter contre la vie chère.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La Convention a décrété que la terreur était à l'ordre du jour en septembre 1793 pour lutter contre les opposants à la Révolution. Cette information est soutenue par le passage <passage id=\"p-0009\"> : \"En septembre 1793, la Convention décrète que la terreur est à l'ordre du jour.\"",
+                "options": [
+                  "La Convention a décidé de lever une armée de trois cent mille hommes.",
+                  "La Convention a créé le Comité de salut public.",
+                  "La Convention a décrété que la terreur était à l'ordre du jour.",
+                  "La Convention a fixé un prix maximum pour les denrées."
+                ],
+                "stem": "Quelle mesure a été prise par la Convention en septembre 1793 pour lutter contre les opposants à la Révolution ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les options 0 et 1 sont des mesures comparables, mais la date de l’option 3 n’est pas établie : elle ne peut donc pas être écartée comme distracteur faux."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse consiste à repérer une date et une formulation presque identiques à celles du passage, sans réelle compréhension ou application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La Terreur s'achève avec la chute de Robespierre. Le 9 thermidor an II, soit le 27 juillet 1794, des députés qui craignent d'être à leur tour visés le font arrêter.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La loi des suspects permet d'arrêter toute personne soupçonnée d'hostilité à la Révolution, et le Tribunal révolutionnaire prononce de nombreuses condamnations à mort.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "Cette exécution provoque l'hostilité des monarchies européennes, qui forment une coalition contre la France.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La Convention thermidorienne démantèle alors les institutions de la Terreur.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La chute de Robespierre le 27 juillet 1794 marque la fin de la Terreur. Cette information est soutenue par le passage <passage id=\"p-0009\"> : \"La Terreur s'achève avec la chute de Robespierre. Le 9 thermidor an II, soit le 27 juillet 1794, des députés qui craignent d'être à leur tour visés le font arrêter.\"",
+                "options": [
+                  "La chute de Robespierre le 27 juillet 1794.",
+                  "L'abolition de la loi des suspects.",
+                  "La fin de la guerre contre les monarchies européennes.",
+                  "L'instauration du Directoire."
+                ],
+                "stem": "Quel événement marque la fin de la Terreur pendant la Révolution française ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est donnée directement dans le passage; la question demande surtout de retrouver un fait explicite, sans compréhension ou application suffisante pour le niveau moyen visé."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Cette date marque traditionnellement la fin de la Révolution française.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Le coup d'État du 18 brumaire an VIII est mentionné comme marquant traditionnellement la fin de la Révolution française.",
+                "options": [
+                  "L'adoption de la Constitution de l'an III en 1795.",
+                  "Le coup d'État du 18 brumaire an VIII.",
+                  "La victoire de Napoléon Bonaparte en Italie en 1796.",
+                  "La création du Directoire."
+                ],
+                "stem": "Quel événement marque traditionnellement la fin de la Révolution française ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est donnée explicitement dans le passage et la question demande seulement de la restituer, sans compréhension ou application suffisante pour le niveau moyen visé."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "La Constitution de l'an III, adoptée en 1795, établit le Directoire, un régime dirigé par cinq directeurs et par deux assemblées, le Conseil des Cinq-Cents et le Conseil des Anciens.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  3
+                ],
+                "explanation": "La Constitution de l'an III établit le Directoire et deux assemblées, dont le Conseil des Cinq-Cents, chargé de conseiller le régime. Le Conseil des Anciens est également mentionné, mais la question porte sur l'assemblée qui conseille le Directoire, ce qui correspond au Conseil des Cinq-Cents.",
+                "options": [
+                  "Le Conseil des Anciens.",
+                  "La Convention nationale.",
+                  "Le Sénat.",
+                  "Le Conseil des Cinq-Cents."
+                ],
+                "stem": "Quelle assemblée a été créée par la Constitution de l'an III pour conseiller le Directoire ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [3]; not determinable: options [0, 3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "Le passage ne justifie pas l’affirmation clé selon laquelle le Conseil des Cinq-Cents conseille le Directoire et ne permet pas de le distinguer du Conseil des Anciens sur ce point."
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Le Conseil des Anciens est nommé dans le passage comme l’autre assemblée, et rien ne permet d’écarter son rôle éventuel de conseil. Il constitue donc un concurrent ambigu plutôt qu’un distracteur établi comme incorrect."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La question sollicite une restitution factuelle directe plutôt qu’une compréhension ou une application."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Bonaparte renverse le régime avec l'aide de son frère Lucien et de l'abbé Sieyès, et il devient Premier consul.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "Le passage indique que Napoléon Bonaparte a renversé le Directoire avec l'aide de son frère Lucien et de l'abbé Sieyès. Les autres options ne sont pas mentionnées comme ayant participé au coup d'État.",
+                "options": [
+                  "Le Conseil des Anciens.",
+                  "Les royalistes.",
+                  "Son frère Lucien et l'abbé Sieyès.",
+                  "L'armée française."
+                ],
+                "stem": "Quel groupe a aidé Napoléon Bonaparte à renverser le Directoire lors du coup d'État du 18 brumaire ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0, 1, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Les autres options sont plausibles dans le contexte, mais le passage ne permet pas de les établir comme fausses; elles sont plutôt non déterminables."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse exige seulement de retrouver une information énoncée directement, sans compréhension ou application allant au-delà d’un rappel simple."
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Elle a mis fin à la société d'ordres et aux privilèges, proclamé l'égalité devant la loi et affirmé la souveraineté de la nation.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Elle a créé un système administratif uniforme fondé sur les départements",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Elle a adopté le système métrique en 1795 pour unifier les poids et mesures.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "l'abolition de l'esclavage, décrétée par la Convention le 4 février 1794, rétablie par Bonaparte en 1802, puis définitivement abolie en 1848.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  2
+                ],
+                "explanation": "Les trois premiers changements sont explicitement mentionnés dans le passage comme des transformations majeures apportées par la Révolution française. L'abolition définitive de l'esclavage n'est pas mentionnée comme un changement apporté par la Révolution elle-même, mais comme une question ouverte qui a été décrétée puis rétablie par la suite.",
+                "options": [
+                  "La fin de la société d'ordres et l'adoption de l'égalité devant la loi",
+                  "La création d'un système administratif uniforme basé sur les départements",
+                  "L'adoption du système métrique en 1795 pour unifier les poids et mesures",
+                  "L'abolition définitive de l'esclavage en 1791"
+                ],
+                "stem": "Quels sont les changements majeurs apportés par la Révolution française en France ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0011"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Elle a adopté le système métrique en 1795 pour unifier les poids et mesures.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Ses principes de liberté et d'égalité continuent d'inspirer de nombreux textes constitutionnels dans le monde.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1,
+                  3
+                ],
+                "explanation": "Le passage mentionne que la Révolution a adopté le système métrique en 1795 pour unifier les poids et mesures, et que ses principes de liberté et d'égalité continuent d'inspirer de nombreux textes constitutionnels dans le monde. Les autres options sont incorrectes car la Révolution a mis fin à la monarchie absolue et a créé un système administratif fondé sur les départements, non les provinces.",
+                "options": [
+                  "L'instauration d'une monarchie absolue",
+                  "L'unification des poids et mesures avec le système métrique",
+                  "L'établissement d'un système administratif basé sur les provinces",
+                  "L'inspiration des textes constitutionnels par les principes de liberté et d'égalité"
+                ],
+                "stem": "Quels sont les héritages durables de la Révolution française en France ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0011"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Elle a créé un système administratif uniforme fondé sur les départements.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Elle a proclamé l'égalité devant la loi et affirmé la souveraineté de la nation.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1,
+                  3
+                ],
+                "explanation": "Le passage indique que la Révolution a créé un système administratif uniforme fondé sur les départements et a affirmé la souveraineté de la nation. Les autres options sont incorrectes car la Révolution a mis fin à la société d'ordres et aux privilèges, et elle a adopté le système métrique pour unifier les poids et mesures.",
+                "options": [
+                  "L'instauration d'une société fondée sur les privilèges de naissance",
+                  "La création d'un système administratif uniforme basé sur les départements",
+                  "L'adoption d'un système de mesures variées pour chaque région",
+                  "L'affirmation de la souveraineté de la nation"
+                ],
+                "stem": "Quels changements majeurs la Révolution française a-t-elle apportés à la société française ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0011"
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 19.0,
+          "cost_usd": 0.00010039999999999999,
+          "input_tokens": 5020.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 20.0,
+          "cost_usd": 0.004438717500000001,
+          "input_tokens": 35056.0,
+          "output_tokens": 6731.0
+        },
+        "verification": {
+          "calls": 13.0,
+          "cost_usd": 0.009853975,
+          "input_tokens": 27461.0,
+          "output_tokens": 12844.0
+        }
+      }
+    },
+    {
+      "attempts": 20,
+      "cost_by_task": {
+        "embeddings": 7.89e-05,
+        "generation": 0.004911184999999999,
+        "verification": 0.01251625
+      },
+      "delivered": 6,
+      "error": null,
+      "first_pass_rejections": 6,
+      "format": "markdown",
+      "id": "plate-tectonics",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 73.604,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0029177224999999995,
+        "cost_usd": 0.017506334999999998,
+        "coverage": 0.8333333333333334,
+        "delivery_rate": 0.6,
+        "first_pass_rejection_rate": 0.6,
+        "latency_s": 73.604
+      },
+      "partial_reason": "budget_exhausted",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 2768,
+              "char_start": 2609,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Beneath it lies the asthenosphere, a layer of the upper mantle that is hot and weak enough to flow very slowly over geological time, although it is not liquid.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct option is 'It is hot and weak enough to flow very slowly over geological time.' because the passage describes the asthenosphere as a layer of the upper mantle that is hot and weak enough to flow very slowly, although it is not liquid. The other options incorrectly describe the asthenosphere as rigid, solid and moving quickly, or liquid and located in the Earth's core.",
+          "id": "q-01",
+          "options": [
+            "It is rigid and forms the Earth's outer shell.",
+            "It is solid and moves very quickly.",
+            "It is hot and weak enough to flow very slowly over geological time.",
+            "It is liquid and located in the Earth's core."
+          ],
+          "stem": "Which of the following best describes the mechanical behaviour of the asthenosphere?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4291,
+              "char_start": 4244,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "At a divergent boundary, two plates move apart.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "The correct answer is 'Divergent boundary' because the passage explicitly states that at a divergent boundary, two plates move apart.",
+          "id": "q-02",
+          "options": [
+            "Divergent boundary",
+            "Convergent boundary",
+            "Transform boundary",
+            "Subduction boundary"
+          ],
+          "stem": "What type of plate boundary involves two plates moving apart?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5006,
+              "char_start": 4724,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0008",
+              "quote": "When an oceanic plate meets a continental plate, the denser oceanic plate is forced beneath the other in a process called subduction. This creates a deep ocean trench and a chain of volcanoes on the overriding plate, as in the Andes, where the Nazca plate dives under South America.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct option is supported by the passage which states that when an oceanic plate meets a continental plate, the denser oceanic plate is forced beneath the other, creating a deep ocean trench and a chain of volcanoes.",
+          "id": "q-03",
+          "options": [
+            "A high mountain range",
+            "A deep ocean trench and a chain of volcanoes",
+            "A mid-ocean ridge",
+            "A large, flat plain"
+          ],
+          "stem": "What geological feature is typically formed when an oceanic plate converges with a continental plate?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 6010,
+              "char_start": 5810,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0009",
+              "quote": "The lithosphere is divided into seven major plates and several smaller ones. The seven largest are the Pacific, North American, Eurasian, African, Antarctic, Indo-Australian and South American plates.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "easy",
+          "explanation": "The Pacific Plate is one of the seven major tectonic plates mentioned in the passage. The Nazca, Cocos, and Caribbean plates are smaller plates.",
+          "id": "q-04",
+          "options": [
+            "Pacific Plate",
+            "Nazca Plate",
+            "Cocos Plate",
+            "Caribbean Plate"
+          ],
+          "stem": "Which of the following is one of the seven major tectonic plates?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7412,
+              "char_start": 7013,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0010",
+              "quote": "Because plate boundaries concentrate the stress, they also concentrate earthquakes and volcanoes. About 90 percent of the world's earthquakes occur along the Ring of Fire, a horseshoe-shaped zone about 40,000 kilometres long that surrounds the Pacific Ocean and contains roughly three quarters of the world's active volcanoes. This zone corresponds to a nearly continuous series of subduction zones.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct option is supported by the passage which states that about 90 percent of the world's earthquakes occur along the Ring of Fire, a zone that corresponds to a nearly continuous series of subduction zones where plates interact. The other options are incorrect because they focus on specific types of volcanic activity or regions that are not the primary cause of the majority of earthquakes and volcanoes.",
+          "id": "q-05",
+          "options": [
+            "The movement and interaction of tectonic plates, especially along the Ring of Fire.",
+            "The eruption of hotspot volcanoes, such as those in Hawaii.",
+            "The continuous activity of megathrust earthquakes in the Pacific Ocean.",
+            "The geological activity in the Indian Ocean and Japan."
+          ],
+          "stem": "What is the primary cause of the majority of the world's earthquakes and volcanoes?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 8729,
+              "char_start": 8507,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0011",
+              "quote": "the age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge, while the continents contain rocks that are billions of years old.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct option is supported by the evidence that the age of the oceanic crust increases with distance from the ridges. The other options are not supported by the text or contradict the information given in the passage.",
+          "id": "q-06",
+          "options": [
+            "Oceanic crust is always the same age.",
+            "Oceanic crust gets older as it moves away from ridges.",
+            "Continental crust is younger than oceanic crust.",
+            "The oldest oceanic crust is found near ridges."
+          ],
+          "stem": "What does the age of oceanic crust show about plate tectonics?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 10,
+      "rejections": {
+        "citation_not_found": 2,
+        "difficulty_matches": 6,
+        "distractors_plausible": 6,
+        "key_exact": 8,
+        "key_invalid": 3,
+        "self_contained": 1
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option is the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, which is mentioned as evidence supporting the theory of plate tectonics today. The other options are either part of the original hypothesis of continental drift or not mentioned in the passages as current evidence.",
+                "options": [
+                  "The observation that the coastlines of South America and Africa fit together like pieces of a puzzle.",
+                  "The pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone.",
+                  "The discovery of identical fossils of the freshwater reptile Mesosaurus on different continents.",
+                  "The measurement of the age of oceanic crust using radar technology."
+                ],
+                "stem": "Which of the following is a key piece of evidence that supports the theory of plate tectonics today?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [0, 2]; not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Options 0 and 2 are also supported by the passages as evidence relevant to plate tectonics, so they do not function as incorrect distractors for a single-answer question."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Option 1 is directly stated in one sentence of p-0011. Selecting it requires no inference or synthesis across passages, so the question is not hard."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "Most geologists rejected his idea because Wegener could not explain what force was strong enough to move continents through the solid rock of the ocean floor.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Modern technology has made it possible to measure plate motion directly. Networks of Global Positioning System receivers record the position of stations on different plates with millimetre precision and show, for example, that North America and Europe are moving apart.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option highlights the main difference between the original hypothesis of continental drift and the modern theory of plate tectonics. The original hypothesis could not explain the forces behind the movement of continents, while the modern theory provides a mechanism for this movement. The other options present factual information but do not capture the main difference between the two theories.",
+                "options": [
+                  "The original hypothesis proposed that continents moved through solid oceanic rock, while the modern theory explains the forces behind the movement.",
+                  "The original hypothesis was based on the distribution of identical fossils, while the modern theory relies on measuring plate motion using GPS.",
+                  "The original hypothesis suggested that all continents formed a single supercontinent, while the modern theory states that continents are currently merging.",
+                  "The original hypothesis was proposed by a meteorologist, while the modern theory was developed by a team of geologists."
+                ],
+                "stem": "What is one of the main differences between the original hypothesis of continental drift and the modern theory of plate tectonics?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 3 is not contradicted by the cited material, and option 1 is not established as false; the passages leave its claim about modern theory’s reliance on GPS unresolved."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "He observed that the coastlines of South America and Africa fit together like pieces of a puzzle, and that identical fossils, such as those of the freshwater reptile Mesosaurus and the plant Glossopteris, were found on continents now separated by wide oceans.",
+                    "supports_options": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Modern technology has made it possible to measure plate motion directly. Networks of Global Positioning System receivers record the position of stations on different plates with millimetre precision and show, for example, that North America and Europe are moving apart.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "The correct option identifies a key piece of evidence that supports the modern theory of plate tectonics but was not available to Alfred Wegener when he proposed the hypothesis of continental drift. The other options present evidence that was available to Wegener and used to support his hypothesis.",
+                "options": [
+                  "The matching of coastal outlines between continents.",
+                  "The distribution of identical fossils across separated continents.",
+                  "The measurement of plate motion using networks of Global Positioning System receivers.",
+                  "The observation of the Wadati-Benioff zone in subduction zones."
+                ],
+                "stem": "What is one of the key pieces of evidence that supports the modern theory of plate tectonics, but was not available to support the original hypothesis of continental drift?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Options 0 and 1 are plausible but contradicted by the passage. Option 3 is a plausible alternative, but the evidence does not establish that it was unavailable to Wegener, so it is not shown to be an incorrect distractor."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is stated directly in the passage about modern evidence; establishing it does not require synthesis across passages or a fine distinction."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Supporting evidence came from magnetic stripes in the seafloor rocks. As lava cools, iron-rich minerals lock in the direction of the Earth's magnetic field, and because the field reverses its polarity from time to time, the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "The age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge, while the continents contain rocks that are billions of years old.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "He observed that the coastlines of South America and Africa fit together like pieces of a puzzle, and that identical fossils, such as those of the freshwater reptile Mesosaurus and the plant Glossopteris, were found on continents now separated by wide oceans.",
+                    "supports_options": [
+                      1,
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "The correct options are supported by the passages: symmetrical bands of magnetism (p-0003) and the increasing age of oceanic crust (p-0011). The other options are related to Wegener's hypothesis of continental drift (p-0002), not the evidence for plate tectonics.",
+                "options": [
+                  "Symmetrical bands of normal and reversed magnetism in rocks on either side of a mid-ocean ridge.",
+                  "The presence of identical fossils on continents now separated by wide oceans.",
+                  "The increasing age of oceanic crust with distance from mid-ocean ridges.",
+                  "The observation that continents fit together like pieces of a puzzle."
+                ],
+                "stem": "Which of the following are part of the evidence that supports the theory of plate tectonics?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0011"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Today most researchers think that gravity acting on the plates themselves plays the dominant role. The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it. The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Scientists once attributed the motion mainly to convection currents in the mantle, in which hot material rises and cooler material sinks, dragging the plates along like a conveyor belt.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option is supported by the passages: gravity acting on the plates, primarily through slab pull and ridge push (p-0006). The other options are either outdated or incorrect mechanisms according to the passages.",
+                "options": [
+                  "Convection currents in the mantle dragging the plates along like a conveyor belt.",
+                  "Gravity acting on the plates, primarily through slab pull and ridge push.",
+                  "The magnetic field of the Earth aligning and locking minerals in the oceanic crust.",
+                  "The weight of the continents pushing against the oceanic plates."
+                ],
+                "stem": "Which of the following mechanisms are considered to drive the movement of tectonic plates according to current understanding?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_invalid",
+                  "detail": "multiple question needs at least 2 correct indices"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Supporting evidence came from magnetic stripes in the seafloor rocks. As lava cools, iron-rich minerals lock in the direction of the Earth's magnetic field, and because the field reverses its polarity from time to time, the rocks on either side of a ridge show symmetrical bands of normal and reversed magnetism.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "ships equipped with sonar and magnetometers mapped the seafloor and discovered a continuous chain of underwater mountains, the mid-ocean ridge, which circles the globe for about 65,000 kilometres.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "The age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "The correct options are supported by the passages: symmetrical bands of normal and reversed magnetism in seafloor rocks (p-0003) and the discovery of a continuous chain of underwater mountains, the mid-ocean ridge (p-0003). The other options are evidence that confirm the theory of plate tectonics but were not part of the initial support for the hypothesis of seafloor spreading.",
+                "options": [
+                  "Symmetrical bands of normal and reversed magnetism in seafloor rocks on either side of a mid-ocean ridge.",
+                  "The discovery of a continuous chain of underwater mountains, the mid-ocean ridge, which circles the globe.",
+                  "The age of the oceanic crust increasing with distance from the ridges, with the oldest oceanic crust found far from any ridge.",
+                  "The pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, tracing the path of the descending slab into the mantle."
+                ],
+                "stem": "Which of the following evidence supported the hypothesis of seafloor spreading and the development of the theory of plate tectonics?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0011"
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "The core is divided into a liquid outer core and a solid inner core, both composed mainly of iron and nickel.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option is 'Iron and nickel' because the passage explicitly states that both the outer and inner cores are composed mainly of iron and nickel. The other options list elements that are not mentioned as primary components of the Earth's outer core in the passage.",
+                "options": [
+                  "Iron and nickel",
+                  "Silicon and oxygen",
+                  "Aluminium and calcium",
+                  "Magnesium and sulfur"
+                ],
+                "stem": "What is the primary composition of the Earth's outer core?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is stated directly in the passage and requires simple recall, not the comprehension or application expected for medium difficulty."
+                }
+              ]
+            }
+          ],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Today most researchers think that gravity acting on the plates themselves plays the dominant role. The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it. The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option identifies the two main mechanisms that drive the movement of tectonic plates: gravity acting on the plates through slab pull and ridge push. This is supported by the explanation in the main passage that most researchers think gravity acting on the plates themselves plays the dominant role, with slab pull and ridge push being the specific mechanisms.",
+                "options": [
+                  "Convection currents in the mantle, where hot material rises and cooler material sinks, dragging the plates along.",
+                  "Gravity acting on the plates, specifically through slab pull and ridge push.",
+                  "The expansion of the Earth's crust due to the heat from the planet's core.",
+                  "The magnetic field of the Earth interacting with the metallic core, creating movement in the plates."
+                ],
+                "stem": "What are the two main mechanisms that drive the movement of tectonic plates according to current scientific understanding?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_invalid",
+                  "detail": "multiple question needs at least 2 correct indices"
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Today most researchers think that gravity acting on the plates themselves plays the dominant role. The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it. The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+                    "supports_options": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1,
+                  2
+                ],
+                "explanation": "The correct options identify the two main forces that drive the movement of tectonic plates: gravity acting on the plates through slab pull and ridge push. These mechanisms are supported by the explanation in the main passage that most researchers think gravity acting on the plates themselves plays the dominant role, with slab pull and ridge push being the specific mechanisms.",
+                "options": [
+                  "Convection currents in the mantle, where hot material rises and cooler material sinks, dragging the plates along.",
+                  "Gravity acting on the plates through slab pull.",
+                  "Gravity acting on the plates through ridge push.",
+                  "The expansion of the Earth's crust due to the heat from the planet's core."
+                ],
+                "stem": "Which of the following forces are considered to drive the movement of tectonic plates according to current scientific understanding?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Today most researchers think that gravity acting on the plates themselves plays the dominant role. The first mechanism is slab pull: at a subduction zone, the old, cold and dense oceanic lithosphere sinks into the mantle, and its weight pulls the rest of the plate behind it. The second is ridge push: newly formed lithosphere at a mid-ocean ridge stands higher than the older seafloor, and it slides downhill under its own weight.",
+                    "supports_options": [
+                      1,
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1,
+                  2
+                ],
+                "explanation": "The correct options identify the two main mechanisms that contribute to the movement of tectonic plates: slab pull and ridge push. These mechanisms are driven by gravity acting on the plates, as explained in the main passage. The first mechanism is slab pull, where the old, cold, and dense oceanic lithosphere sinks into the mantle, pulling the rest of the plate behind it. The second mechanism is ridge push, where newly formed lithosphere at a mid-ocean ridge slides downhill under its own weight.",
+                "options": [
+                  "Convection currents in the mantle dragging the plates along.",
+                  "Slab pull caused by the sinking of dense oceanic lithosphere.",
+                  "Ridge push due to the downhill slide of newly formed lithosphere.",
+                  "The expansion of the Earth's crust due to radioactive decay."
+                ],
+                "stem": "Which of the following are mechanisms that contribute to the movement of tectonic plates according to current scientific understanding?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 0 is a plausible historical explanation, but the evidence only says convection is not considered dominant; it does not rule out a contribution. Since the stem asks what contributes, this option is not clearly an incorrect distractor."
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 7
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Modern technology has made it possible to measure plate motion directly. Networks of Global Positioning System receivers record the position of stations on different plates with millimetre precision and show, for example, that North America and Europe are moving apart. Other lines of evidence confirm the theory: the age of the oceanic crust increases with distance from the ridges, with the oldest oceanic crust, about 180 million years old, found far from any ridge, while the continents contain rocks that are billions of years old. Seismologists also use the pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone, to trace the path of the descending slab into the mantle.",
+                    "supports_options": [
+                      0,
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "The correct options are supported by the evidence that modern technology allows direct measurement of plate motion using GPS receivers, and the pattern of earthquake depths along subduction zones, which traces the path of the descending slab into the mantle. The other options are not supported by the text or contradict the information given in the passage.",
+                "options": [
+                  "Direct measurement of plate motion using Global Positioning System receivers.",
+                  "The uniform age of all oceanic crusts across the globe.",
+                  "The pattern of earthquake depths along subduction zones, known as the Wadati-Benioff zone.",
+                  "The presence of the same rock types on all continents."
+                ],
+                "stem": "What evidence supports the theory of plate tectonics today?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_invalid",
+                  "detail": "single question needs 1 correct index, got 2"
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 8
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0012",
+                    "quote": "It recycles carbon between the surface and the interior over millions of years, which helps regulate the climate.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option states that plate tectonics regulates the climate by recycling carbon between the surface and the interior over millions of years, which is explicitly mentioned in the main passage (p-0012). The other options are plausible but are not supported by the passages provided.",
+                "options": [
+                  "By constantly reshaping the continents and oceans to optimize heat distribution.",
+                  "By recycling carbon between the surface and the interior over millions of years.",
+                  "By creating and destroying mountain ranges that affect atmospheric circulation.",
+                  "By controlling the distribution of volcanic activity and its cooling effects."
+                ],
+                "stem": "What is the primary mechanism by which plate tectonics regulates the Earth's climate?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0, 2, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "The alternatives are not established as false by the passages; they are largely unsupported rather than contradicted. Option 0's claim that tectonics acts to “optimize” heat distribution is also less plausible than the other proposed mechanisms."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct option restates a single sentence in p-0012, so answering does not require the synthesis or inference expected for hard difficulty."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option describes the process at divergent boundaries where two plates move apart, allowing magma to rise and create new crust, as explained in p-0007. The other options are plausible but are not supported by the passages provided. Option 1 describes subduction, which occurs at convergent boundaries and does not create new oceanic crust. Option 2 describes hotspot volcanoes, which are not primarily responsible for the formation of new oceanic crust. Option 3 describes sediment deposition, which does not create new crust.",
+                "options": [
+                  "The movement of plates away from each other at divergent boundaries, allowing magma to rise and create new crust.",
+                  "The collision of two continental plates, causing one to subduct beneath the other and form new crust from the resulting magma.",
+                  "The upwelling of hotspot plumes from deep within the mantle, creating new crust as they reach the surface.",
+                  "The erosion and deposition of sediment along passive continental margins, gradually building up new crust."
+                ],
+                "stem": "What geological activity is primarily responsible for the formation of new oceanic crust?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct answer is directly stated in the description of divergent boundaries in a single passage; it does not require hard inference or synthesis."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0012",
+                    "quote": "It recycles carbon between the surface and the interior over millions of years, which helps regulate the climate.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "About 90 percent of the world's earthquakes occur along the Ring of Fire, a horseshoe-shaped zone about 40,000 kilometres long that surrounds the Pacific Ocean and contains roughly three quarters of the world's active volcanoes.",
+                    "supports_options": [
+                      3
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0012",
+                    "quote": "It also concentrates valuable mineral resources, such as copper and gold, along ancient boundaries.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option is supported by the passage p-0012, which states that plate tectonics recycles carbon between the surface and the interior over millions of years, helping to regulate the climate. The other options, while related to plate tectonics, do not specifically address the regulation of climate.",
+                "options": [
+                  "The recycling of carbon between the surface and the interior through plate tectonics.",
+                  "The movement of tectonic plates altering the distribution of landmasses and oceans.",
+                  "The concentration of valuable mineral resources along ancient plate boundaries.",
+                  "The occurrence of earthquakes and volcanoes along plate boundaries."
+                ],
+                "stem": "What is the primary mechanism that regulates the Earth's climate over millions of years according to the provided passages?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 1 is a plausible tectonic process, but options 2 and 3 describe outcomes unrelated to climate regulation and are readily eliminated by the stem."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct option restates a single sentence in p-0012; answering does not require synthesis or inference across passages."
+                },
+                {
+                  "code": "self_contained",
+                  "detail": "The stem refers to “the provided passages,” so it is not understandable as a standalone question without the document."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 9
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 22.0,
+          "cost_usd": 7.89e-05,
+          "input_tokens": 3945.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 20.0,
+          "cost_usd": 0.004911184999999999,
+          "input_tokens": 35340.0,
+          "output_tokens": 6519.0
+        },
+        "verification": {
+          "calls": 15.0,
+          "cost_usd": 0.01251625,
+          "input_tokens": 28932.0,
+          "output_tokens": 17801.0
+        }
+      }
+    },
+    {
+      "attempts": 16,
+      "cost_by_task": {
+        "embeddings": 0.00010346,
+        "generation": 0.00329822,
+        "verification": 0.009808225
+      },
+      "delivered": 3,
+      "error": null,
+      "first_pass_rejections": 6,
+      "format": "pdf",
+      "id": "photosynthese",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 42.811,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.004403301666666667,
+        "cost_usd": 0.013209905000000001,
+        "coverage": 0.3333333333333333,
+        "delivery_rate": 0.375,
+        "first_pass_rejection_rate": 0.75,
+        "latency_s": 42.811
+      },
+      "partial_reason": "budget_exhausted",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 954,
+              "char_start": 587,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "Les organismes qui réalisent la photosynthèse sont dits autotrophes, car ils fabriquent eux-mêmes leur matière organique à partir de substances minérales. Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres êtres vivants. La photosynthèse se trouve donc à la base de presque toutes les chaînes alimentaires.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "medium",
+          "explanation": "La photosynthèse permet aux organismes autotrophes de fabriquer leur propre matière organique à partir de substances minérales, ce qui les place à la base de presque toutes les chaînes alimentaires. Les autres options ne correspondent pas à ce rôle décrit dans le passage.",
+          "id": "q-01",
+          "options": [
+            "Elle produit de la matière organique à partir de substances minérales.",
+            "Elle transforme les sucres en énergie lumineuse.",
+            "Elle permet aux animaux de fabriquer leur propre matière organique.",
+            "Elle réduit la quantité de dioxygène dans l'atmosphère."
+          ],
+          "stem": "Quel rôle joue la photosynthèse dans les chaînes alimentaires ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1332,
+              "char_start": 1264,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "Chez les plantes, la photosynthèse a lieu surtout dans les feuilles.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "easy",
+          "explanation": "La photosynthèse chez les plantes se déroule principalement dans les feuilles, comme le mentionne le passage : 'Chez les plantes, la photosynthèse a lieu surtout dans les feuilles.'",
+          "id": "q-02",
+          "options": [
+            "Dans les racines",
+            "Dans les tiges",
+            "Dans les feuilles",
+            "Dans les fleurs"
+          ],
+          "stem": "Où se déroule principalement la photosynthèse chez les plantes ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2494,
+              "char_start": 2343,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "La chlorophylle absorbe principalement la lumière bleue et rouge, mais réfléchit la lumière verte, ce qui donne leur couleur aux feuilles. Cette information est clairement indiquée dans le passage.",
+          "id": "q-03",
+          "options": [
+            "La lumière bleue",
+            "La lumière verte",
+            "La lumière rouge",
+            "Toutes les couleurs"
+          ],
+          "stem": "Quelle couleur la chlorophylle réfléchit-elle, ce qui explique la couleur verte des feuilles ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 8,
+      "rejections": {
+        "citation_not_found": 3,
+        "difficulty_matches": 8,
+        "distractors_plausible": 1,
+        "faithfulness": 1,
+        "key_exact": 5
+      },
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "Elle utilise le dioxyde de carbone de l'air et l'eau pour fabriquer des sucres, principalement du glucose, et elle libère du dioxygène.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "La photosynthèse permet aux plantes vertes de transformer l'énergie lumineuse en énergie chimique pour fabriquer des sucres, principalement du glucose, comme indiqué dans le passage. Les autres options ne correspondent pas aux produits principaux de la photosynthèse décrits.",
+                "options": [
+                  "De l'eau",
+                  "Du glucose",
+                  "Du dioxyde de carbone",
+                  "De l'oxygène"
+                ],
+                "stem": "Quel est le principal produit organique fabriqué par les plantes vertes grâce à la photosynthèse ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est donnée presque mot pour mot dans le passage ; il s’agit surtout d’un rappel direct, plus simple que la compréhension ou l’application attendue pour un niveau moyen."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 3,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "La phase claire produit aussi deux molécules riches en énergie ou en pouvoir réducteur : l'ATP, qui est la monnaie énergétique de la cellule, et le NADPH.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "La phase claire de la photosynthèse produit deux molécules riches en énergie ou en pouvoir réducteur : l'ATP, qui est la monnaie énergétique de la cellule, et le NADPH. Les autres options décrivent des processus qui ne correspondent pas à la phase claire.",
+                "options": [
+                  "Produire du dioxyde de carbone et de l'eau à partir de glucose et de dioxygène.",
+                  "Transformer l'énergie lumineuse en énergie chimique sous forme d'ATP et de NADPH.",
+                  "Absorber le dioxygène et libérer du dioxyde de carbone.",
+                  "Fixer le dioxyde de carbone sur des molécules à cinq atomes de carbone."
+                ],
+                "stem": "Quelle est la fonction principale de la phase claire de la photosynthèse?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La bonne réponse reprend directement une information explicite du passage sur la phase claire; la trouver ne demande ni synthèse entre plusieurs passages ni inférence."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "Une enzyme appelée Rubisco. Cette enzyme est probablement la protéine la plus abondante sur la Terre.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Les chercheurs qui tentent d'améliorer les cultures, par exemple en modifiant la Rubisco",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "L'enzyme responsable de la fixation du dioxyde de carbone lors du cycle de Calvin est la Rubisco. La citation du passage p-0005 mentionne qu'il s'agit probablement de la protéine la plus abondante sur la Terre. Les autres options sont incorrectes car elles mentionnent une enzyme différente (ATP synthase) ou une caractéristique non mentionnée dans les passages (spécificité aux plantes à fleurs).",
+                "options": [
+                  "La Rubisco ; elle est la protéine la plus abondante sur la Terre.",
+                  "La Rubisco ; elle est spécifique aux plantes à fleurs.",
+                  "L'ATP synthase ; elle est la protéine la plus abondante sur la Terre.",
+                  "L'ATP synthase ; elle est spécifique aux plantes à fleurs."
+                ],
+                "stem": "Quelle protéine est responsable de la fixation du dioxyde de carbone lors du cycle de Calvin, et pourquoi est-elle remarquable sur Terre ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0005"
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0005",
+                    "quote": "La phase claire produit aussi deux molécules riches en énergie ou en pouvoir réducteur : l'ATP, qui est la monnaie énergétique de la cellule, et le NADPH. (...) Elle ne nécessite pas directement de lumière, mais elle utilise l'ATP et le NADPH produits par la phase claire.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "La phase claire de la photosynthèse produit de l'ATP et du NADPH, qui sont utilisés dans le cycle de Calvin pour fixer le dioxyde de carbone. Les autres options sont incorrectes car elles mentionnent des produits ou des utilisations non mentionnés dans les passages.",
+                "options": [
+                  "L'ATP et le NADPH ; ils sont utilisés dans le cycle de Calvin pour fixer le dioxyde de carbone.",
+                  "Le glucose et l'oxygène ; ils sont utilisés pour la respiration cellulaire.",
+                  "L'ATP et le NADPH ; ils sont utilisés pour la synthèse des protéines.",
+                  "Le glucose et l'oxygène ; ils sont utilisés pour la production de chlorophylle."
+                ],
+                "stem": "Quels sont les deux produits riches en énergie générés lors de la phase claire de la photosynthèse, et où sont-ils utilisés ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0005"
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "dans une serre, les horticulteurs enrichissent parfois l'air en dioxyde de carbone pour augmenter les rendements.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "L'option correcte est qu'elle augmente les rendements des plantes, car le passage mentionne que les horticulteurs enrichissent l'air en dioxyde de carbone pour augmenter les rendements.",
+                "options": [
+                  "Elle permet aux plantes de photosynthétiser uniquement la nuit.",
+                  "Elle réduit la production de matière organique par les plantes.",
+                  "Elle augmente les rendements des plantes.",
+                  "Elle empêche les stomates de s'ouvrir."
+                ],
+                "stem": "Quel est l'effet d'une augmentation de la concentration en dioxyde de carbone sur les plantes en serre ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [3]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est donnée presque mot pour mot dans le passage : il suffit de repérer l'affirmation sur l'augmentation des rendements, sans véritable compréhension ou application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "L'option correcte est que les plantes concentrent le dioxyde de carbone autour de la Rubisco, car le passage mentionne que les plantes en C4, comme le maïs et la canne à sucre, utilisent cette stratégie. L'option 3 est incorrecte car elle décrit une conséquence de la photosynthèse plutôt qu'une adaptation. L'option 0 est incorrecte car elle décrit une stratégie qui empêcherait la photosynthèse.",
+                "options": [
+                  "Les plantes ferment leurs stomates jour et nuit.",
+                  "Les plantes concentrent le dioxyde de carbone autour de la Rubisco.",
+                  "Les plantes augmentent la production de dioxygène.",
+                  "Les plantes ouvrent leurs stomates uniquement la nuit pour stocker le dioxyde de carbone."
+                ],
+                "stem": "Quelle adaptation permettent aux plantes de continuer à photosynthétiser dans des climats chauds et secs ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [3]"
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Les adaptations sont énoncées presque mot pour mot dans le passage; les repérer demande surtout un rappel direct plutôt qu’une compréhension ou une application de difficulté moyenne."
+                }
+              ]
+            }
+          ],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "les forêts tropicales et le phytoplancton des océans sont parmi les plus gros contributeurs. Elles révèlent aussi la saisonnalité : dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "L'option correcte est celle qui mentionne la photosynthèse accrue des forêts tropicales et du phytoplancton en été, car le passage explique que la quantité de dioxyde de carbone diminue en été lorsque la végétation est la plus active.",
+                "options": [
+                  "L'augmentation de l'activité volcanique en été.",
+                  "La photosynthèse accrue des forêts tropicales et du phytoplancton en été.",
+                  "La réduction des émissions industrielles pendant les mois chauds.",
+                  "L'absorption accrue de dioxyde de carbone par les océans en été."
+                ],
+                "stem": "Quel phénomène explique la diminution saisonnière du dioxyde de carbone atmosphérique dans l'hémisphère nord ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [1]; not determinable: options [0, 1, 2, 3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "L’explication générale par l’activité saisonnière de la végétation est appuyée, mais le passage n’établit pas que l’activité estivale des forêts tropicales et du phytoplancton explique spécifiquement cette baisse."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "les forêts tropicales et le phytoplancton des océans sont parmi les plus gros contributeurs. Elles révèlent aussi la saisonnalité : dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "L'option correcte est celle qui mentionne la photosynthèse des plantes et des végétaux, car le passage explique que la quantité de dioxyde de carbone diminue en été lorsque la végétation est la plus active.",
+                "options": [
+                  "La respiration cellulaire des organismes vivants.",
+                  "La photosynthèse des plantes et des végétaux.",
+                  "La décomposition de la matière organique.",
+                  "L'activité métabolique des animaux."
+                ],
+                "stem": "Quelle activité biologique explique la diminution saisonnière du dioxyde de carbone atmosphérique dans l'hémisphère nord ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La photosynthèse est le processus qui permet aux plantes de convertir l'énergie solaire en biomasse. Cela est clairement indiqué dans le premier passage qui mentionne que la photosynthèse convertit l'énergie solaire en biomasse, même si son rendement reste modeste.",
+                "options": [
+                  "La respiration cellulaire",
+                  "La fermentation",
+                  "La photosynthèse",
+                  "La combustion"
+                ],
+                "stem": "Quel processus biologique permet de convertir l'énergie solaire en biomasse ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [1, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "La respiration est une alternative plausible, mais la combustion est triviale à écarter à partir du mot « biologique » dans le stem. La fermentation n’est pas évaluée par les passages."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est donnée presque mot pour mot dans p-0009 : il suffit de repérer une information explicite, sans véritable raisonnement de compréhension ou d’application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "Une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "Le passage indique que les plantes cultivées convertissent généralement environ 1 à 2 % de l'énergie solaire reçue en biomasse. C'est une information explicite qui permet de déterminer la réponse correcte.",
+                "options": [
+                  "5 à 10 %",
+                  "20 à 30 %",
+                  "1 à 2 %",
+                  "40 à 50 %"
+                ],
+                "stem": "Quel est le pourcentage approximatif de l'énergie solaire convertie en biomasse par une plante cultivée ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse est explicitement donnée dans le passage et ne demande qu’un repérage direct, ce qui est plus simple que le niveau medium visé."
+                }
+              ]
+            },
+            {
+              "attempt": 3,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0009",
+                    "quote": "La photosynthèse et la respiration cellulaire sont deux processus complémentaires. La respiration consomme du dioxygène et des sucres pour libérer de l'énergie, et elle rejette du dioxyde de carbone et de l'eau, c'est-à-dire presque exactement l'inverse de la photosynthèse.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0010",
+                    "quote": "Les êtres photosynthétiques absorbent plusieurs dizaines de milliards de tonnes de carbone.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La photosynthèse est le processus par lequel les plantes et certains organismes absorbent le dioxyde de carbone de l'atmosphère et le transforment en matière organique, en utilisant l'énergie solaire. Les autres options ne correspondent pas à ce processus spécifique.",
+                "options": [
+                  "La respiration cellulaire",
+                  "La fermentation",
+                  "La photosynthèse",
+                  "La combustion des combustibles fossiles"
+                ],
+                "stem": "Dans un écosystème, quel processus permet de fixer le carbone atmosphérique sous forme de matière organique ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "citation_not_found",
+                  "detail": "quote not found in passage p-0010"
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Quelques années plus tard, le médecin néerlandais Jan Ingenhousz établit que cet effet n'apparaît qu'à la lumière et seulement avec les parties vertes de la plante.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La bonne réponse est 'Les plantes effectuent la photosynthèse uniquement à la lumière et uniquement avec leurs parties vertes.' Cette conclusion est tirée des expériences de Jan Ingenhousz, qui a montré que l'effet de renouvellement de l'air vicié par les plantes n'apparaît qu'à la lumière et seulement avec les parties vertes de la plante (p-0011).",
+                "options": [
+                  "Les plantes absorbent le dioxyde de carbone et produisent de l'amidon uniquement la nuit.",
+                  "Les plantes renouvellement de l'air vicié indépendamment de la lumière et des parties vertes.",
+                  "Les plantes effectuent la photosynthèse uniquement à la lumière et uniquement avec leurs parties vertes.",
+                  "Les plantes libèrent du dioxygène en permanence, quel que soit le niveau d'éclairage."
+                ],
+                "stem": "Quelle conclusion Jan Ingenhousz a-t-il tirée de ses expériences sur les plantes ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La réponse reprend directement une conclusion énoncée dans un seul passage; elle ne nécessite ni synthèse entre plusieurs passages ni inférence difficile."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0011",
+                    "quote": "Au dix-neuvième siècle, on comprit que la plante absorbe le dioxyde de carbone et que l'amidon s'accumule dans ses feuilles.",
+                    "supports_options": [
+                      2
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "À l'intérieur des cellules des feuilles, la photosynthèse se déroule dans des organites appelés chloroplastes.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "La bonne réponse est 'L'amidon est une substance qui s'accumule dans les feuilles des plantes en tant que résultat de la photosynthèse.' Cette conclusion est tirée des passages p-0011 et p-0002, qui expliquent que la plante absorbe le dioxyde de carbone et que l'amidon s'accumule dans ses feuilles pendant la photosynthèse.",
+                "options": [
+                  "L'amidon est le principal gaz libéré par les plantes lors de la photosynthèse.",
+                  "L'amidon est un sous-produit de la photosynthèse qui s'accumule dans les racines des plantes.",
+                  "L'amidon est une substance qui s'accumule dans les feuilles des plantes en tant que résultat de la photosynthèse.",
+                  "L'amidon est un nutriment essentiel absorbé par les plantes pour effectuer la photosynthèse."
+                ],
+                "stem": "Quel rôle joue l'amidon dans la photosynthèse selon les compréhensions du dix-neuvième siècle ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "La bonne réponse reprend directement une seule phrase du passage p-0011; elle ne nécessite ni synthèse entre plusieurs passages ni inférence."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 17.0,
+          "cost_usd": 0.00010346,
+          "input_tokens": 5173.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 16.0,
+          "cost_usd": 0.00329822,
+          "input_tokens": 30108.0,
+          "output_tokens": 4316.0
+        },
+        "verification": {
+          "calls": 13.0,
+          "cost_usd": 0.009808225,
+          "input_tokens": 29271.0,
+          "output_tokens": 12300.0
+        }
+      }
+    },
+    {
+      "attempts": 16,
+      "cost_by_task": {
+        "embeddings": 7.796e-05,
+        "generation": 0.0034328750000000006,
+        "verification": 0.010687199999999997
+      },
+      "delivered": 5,
+      "error": null,
+      "first_pass_rejections": 6,
+      "format": "pdf",
+      "id": "how-vaccines-work",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 42.903,
+      "metrics": {
+        "citations_valid": 1.0,
+        "cost_per_delivered_usd": 0.0028396069999999996,
+        "cost_usd": 0.014198034999999998,
+        "coverage": 0.8,
+        "delivery_rate": 0.625,
+        "first_pass_rejection_rate": 0.75,
+        "latency_s": 42.903
+      },
+      "partial_reason": "budget_exhausted",
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 846,
+              "char_start": 738,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0001",
+              "quote": "B cells produce antibodies, which are proteins that bind to a specific part of a pathogen called an antigen.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct option is 'They produce proteins that bind to specific parts of pathogens.' This is supported by the passage which states that B cells produce antibodies, which are proteins that bind to a specific part of a pathogen called an antigen. The other options are incorrect because they describe the roles of other components of the immune system: the first option describes the role of helper T cells, the second option describes the role of neutrophils and macrophages, and the third option describes the role of the innate immune system.",
+          "id": "q-01",
+          "options": [
+            "They coordinate the immune response.",
+            "They engulf and destroy microbes.",
+            "They produce proteins that bind to specific parts of pathogens.",
+            "They trigger inflammation and fever."
+          ],
+          "stem": "What role do B cells play in the immune system?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1362,
+              "char_start": 1206,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 1639,
+              "char_start": 1437,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "A vaccine trains the adaptive immune system without causing the disease. It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1205,
+              "char_start": 1098,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0002",
+              "quote": "After an infection, most of these cells die, but a few long-lived memory B cells and memory T cells remain.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            1,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Memory cells recognise a pathogen quickly and mount a faster and stronger response upon a second exposure, as stated in the main passage. Memory cells are produced when the body first encounters an antigen, which is also mentioned in the main passage. Memory cells remain in the body after an infection and help prepare the immune system for future encounters with the same pathogen, as explicitly mentioned in the main passage. The statement that memory cells cause the primary response to be slow is incorrect because the primary response's slowness is due to the body's initial encounter with the antigen, not the memory cells.",
+          "id": "q-02",
+          "options": [
+            "Memory cells recognise a pathogen quickly and mount a much faster and stronger response upon a second exposure.",
+            "Memory cells are produced when the body first encounters an antigen.",
+            "Memory cells cause the primary response to be slow with antibody levels peaking after one or two weeks.",
+            "Memory cells remain in the body after an infection and help prepare the immune system for future encounters with the same pathogen."
+          ],
+          "stem": "Which of the following statements about memory cells are correct? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2362,
+              "char_start": 2215,
+              "origin": "text_layer",
+              "page": 1,
+              "passage_id": "p-0003",
+              "quote": "He inoculated a boy named James Phipps with material from a cowpox sore, and later showed that the boy did not develop smallpox when exposed to it.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "The correct option is 'Material from a cowpox sore', as stated in the passage. Jenner used material from a cowpox sore to inoculate James Phipps, which later protected him from smallpox. The other options are incorrect because they mention materials not used in Jenner's first vaccine experiment.",
+          "id": "q-03",
+          "options": [
+            "Material from a smallpox sore",
+            "Material from a cowpox sore",
+            "Material from a chicken cholera pathogen",
+            "Material from a rabies pathogen"
+          ],
+          "stem": "What was the source of the material used by Edward Jenner in his first vaccine experiment?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4817,
+              "char_start": 4428,
+              "origin": "text_layer",
+              "page": 2,
+              "passage_id": "p-0005",
+              "quote": "They deliver a small piece of genetic instructions, wrapped in tiny lipid particles, to a person's cells. The cells use these instructions to produce a single viral protein, for example the spike protein of the coronavirus, which the immune system then recognises. The messenger RNA does not enter the cell nucleus, does not change the person's DNA, and is quickly broken down by the body.",
+              "supports_options": [
+                0,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct options are those that accurately describe the mechanism of mRNA vaccines. Option 0 is correct because it states that mRNA vaccines deliver genetic instructions wrapped in lipid particles to a person's cells, which is explicitly mentioned in the passage. Option 3 is correct because it describes how the cells use these instructions to produce a viral protein that the immune system recognizes, which is also stated in the passage. Option 1 is incorrect because mRNA vaccines do not alter the person's DNA. Option 2 is incorrect because the mRNA does not enter the cell nucleus or change the person's genetic code, as stated in the passage.",
+          "id": "q-04",
+          "options": [
+            "They deliver genetic instructions wrapped in lipid particles to a person's cells.",
+            "They alter the person's DNA to produce a viral protein.",
+            "The mRNA enters the cell nucleus and changes the person's genetic code.",
+            "The cells use the genetic instructions to produce a viral protein, which the immune system then recognizes."
+          ],
+          "stem": "Which of the following are true about how messenger RNA (mRNA) vaccines work? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 7011,
+              "char_start": 6830,
+              "origin": "text_layer",
+              "page": 3,
+              "passage_id": "p-0007",
+              "quote": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or with another vaccine, and they measure how well the vaccine prevents disease.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "The correct option is 'The effectiveness of the vaccine in preventing disease.' This is supported by the main passage, which states that Phase 3 trials measure how well the vaccine prevents disease. The other options describe measurements or focuses of other trial phases or post-approval monitoring.",
+          "id": "q-05",
+          "options": [
+            "The safety and side effects of the vaccine.",
+            "The immune response and the appropriate dose.",
+            "The effectiveness of the vaccine in preventing disease.",
+            "The long-term effects and rare adverse events."
+          ],
+          "stem": "Which of the following is primarily measured in Phase 3 vaccine trials?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 8,
+      "rejections": {
+        "difficulty_matches": 10,
+        "distractors_plausible": 3,
+        "faithfulness": 2,
+        "key_exact": 3
+      },
+      "replacements": 0,
+      "requested": 8,
+      "slots": [
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "B cells produce antibodies, which are proteins that bind to a specific part of a pathogen called an antigen. Antibodies can neutralise viruses, mark bacteria for destruction and activate other defences.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option is 'They produce antibodies to neutralize pathogens.' This is supported by the passage which states that B cells produce antibodies that can neutralize viruses, mark bacteria for destruction, and activate other defenses. The other options are incorrect because they describe the functions of different types of immune cells. The first option describes the role of helper T cells, the second option describes the general function of the innate immune system, and the third option describes the role of cytotoxic T cells.",
+                "options": [
+                  "They coordinate the immune response and help other cells.",
+                  "They produce antibodies to neutralize pathogens.",
+                  "They engulf and destroy microbes by phagocytosis.",
+                  "They find and destroy the body's infected cells."
+                ],
+                "stem": "What is the primary role of B cells in the immune system?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is stated almost directly in the passage, so identifying it requires straightforward retrieval rather than medium-level comprehension or application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "The adaptive immune system reacts more slowly, taking days to build a response the first time it meets a pathogen, but it is highly specific and it has memory.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "The correct option is 'It is highly specific and has memory.' This is supported by the passage which states that the adaptive immune system reacts more slowly but is highly specific and has memory. The other options are incorrect because they describe characteristics of the innate immune system. The first option describes the reaction time of the innate immune system, the second option describes physical barriers which are part of the innate immune system, and the third option describes the inflammatory response triggered by the innate immune system.",
+                "options": [
+                  "It reacts within minutes or hours to most invaders.",
+                  "It includes physical barriers such as the skin.",
+                  "It is highly specific and has memory.",
+                  "It triggers inflammation and fever."
+                ],
+                "stem": "Which of the following is a characteristic of the adaptive immune system?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The correct option repeats the passage’s wording, so selecting it requires little beyond direct matching rather than medium-level comprehension or application."
+                }
+              ]
+            }
+          ],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "After an infection, most of these cells die, but a few long-lived memory B cells and memory T cells remain.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1,
+                  3
+                ],
+                "explanation": "The primary response being slow with antibody levels peaking after one or two weeks is stated in the main passage. Memory cells recognising the pathogen quickly and mounting a faster and stronger response is also mentioned in the main passage. The fact that most infected cells die but a few long-lived memory cells remain is explicitly mentioned in the main passage. The secondary response being slower and weaker is incorrect as the main passage states it is faster and much larger.",
+                "options": [
+                  "The primary response is slow, with antibody levels peaking after one or two weeks.",
+                  "Memory cells recognise the pathogen quickly and mount a faster and stronger response.",
+                  "The secondary response is slower and weaker than the primary response.",
+                  "Most infected cells die after an infection, but a few long-lived memory cells remain."
+                ],
+                "stem": "Which of the following are characteristics of the body's immune response to a pathogen?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [3]; not determinable: options [3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "The declared answer key includes option 3, but the cited text does not clearly support its claim about most infected cells."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Options 0 and 1 are direct recall, but deciding whether option 3 is supported requires resolving an unclear reference in the passage, making the keyed set less straightforward than easy recall."
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "The hepatitis B vaccine, made of a protein produced by yeast cells, is a recombinant vaccine.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  3
+                ],
+                "explanation": "The correct option is the hepatitis B vaccine, which is explicitly mentioned as a recombinant vaccine made of a protein produced by yeast cells. The other options describe different types of vaccines that do not fit the specific criteria given in the question.",
+                "options": [
+                  "Inactivated vaccines, such as the polio injection and the hepatitis A vaccine, which contain killed pathogens.",
+                  "Toxoid vaccines, like those against tetanus and diphtheria, which are made from inactivated toxins.",
+                  "Conjugate vaccines, which link a sugar from the surface of a bacterium to a protein to trigger a good memory response.",
+                  "The hepatitis B vaccine, which is a recombinant vaccine made of a protein produced by yeast cells."
+                ],
+                "stem": "Which of the following vaccines uses a piece of the pathogen, specifically a protein produced by yeast cells?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is stated explicitly in a single passage, so identifying it requires no inference or synthesis across passages."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "Conjugate vaccines link a sugar from the surface of a bacterium to a protein, because sugars alone do not trigger a good memory response in young children.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "The correct option is conjugate vaccines. The explanation in the passage states that conjugate vaccines link a sugar from the surface of a bacterium to a protein because sugars alone do not trigger a good memory response in young children. The other options describe different types of vaccines that do not fit this specific criteria.",
+                "options": [
+                  "Inactivated vaccines, which contain killed pathogens.",
+                  "Toxoid vaccines, which are made from inactivated toxins.",
+                  "Conjugate vaccines, which link a sugar from the surface of a bacterium to a protein.",
+                  "Recombinant vaccines, which contain a piece of the pathogen, such as a protein."
+                ],
+                "stem": "Which type of vaccine uses a sugar from the surface of a bacterium linked to a protein to trigger a good memory response in young children?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer directly restates a single sentence in passage p-0004; no inference or synthesis across passages is needed."
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 4
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Measles is one of the most contagious diseases, with an R0 of 12 to 18, so about 95 percent of the population needs to be immune to stop its spread.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "The correct option is '95 percent' because the passage states that measles is one of the most contagious diseases with an R0 of 12 to 18, requiring about 95 percent of the population to be immune to stop its spread. The other options are either too low or too high based on the given information.",
+                "options": [
+                  "50 percent",
+                  "75 percent",
+                  "95 percent",
+                  "100 percent"
+                ],
+                "stem": "What is the approximate percentage of the population that needs to be immune to prevent the spread of measles, given its high contagiousness?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is stated directly in the passage, so the question mainly tests recall rather than comprehension or application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "It is particularly important for people who cannot be vaccinated, such as newborn babies or patients with a weakened immune system.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option is 'To prevent the spread of an infection by protecting those who cannot be vaccinated' because the passage explains that herd immunity is particularly important for people who cannot be vaccinated, such as newborn babies or patients with a weakened immune system. The other options do not align with the explanation provided in the passage.",
+                "options": [
+                  "To ensure that every individual is vaccinated",
+                  "To prevent the spread of an infection by protecting those who cannot be vaccinated",
+                  "To eliminate the need for any medical interventions",
+                  "To increase the overall health of the population through better nutrition"
+                ],
+                "stem": "What is the purpose of herd immunity in a population?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 0 is a plausible misconception, but option 3 is about nutrition and is off-topic rather than a plausible alternative purpose of herd immunity."
+                }
+              ]
+            }
+          ],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 3,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Phase 1 trials involve a small number of volunteers and look mainly at safety.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  2
+                ],
+                "explanation": "The correct option is 'To look mainly at safety with a small number of volunteers.' This is directly supported by the information in the main passage, which states that Phase 1 trials involve a small number of volunteers and focus on safety. The other options describe activities that occur in later phases of the clinical trials.",
+                "options": [
+                  "To measure how well the vaccine prevents disease.",
+                  "To test the immune response and the dose.",
+                  "To look mainly at safety with a small number of volunteers.",
+                  "To compare the vaccine with a placebo or another vaccine."
+                ],
+                "stem": "What is the primary focus of Phase 1 clinical trials for vaccines?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The answer is stated nearly verbatim in the passage and requires only direct recall, below the target of comprehension or application."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Serious allergic reactions are very rare, at around one case per million doses for many vaccines, and they occur within minutes, which is why people are asked to wait after the injection.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "The correct option is 'To monitor for serious allergic reactions that may occur within minutes.' This is supported by the main passage, which explains that serious allergic reactions are very rare but can occur within minutes, hence the need for people to wait after the injection. The other options do not accurately reflect the primary reason for the waiting period as described in the passage.",
+                "options": [
+                  "To ensure the vaccine has enough time to start working.",
+                  "To monitor for serious allergic reactions that may occur within minutes.",
+                  "To allow the immune system to build up a response over time.",
+                  "To observe for common side effects like pain or redness at the injection site."
+                ],
+                "stem": "Why are people typically asked to wait for a short period after receiving a vaccine?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The passage states the reason for waiting directly and in nearly the same terms as the correct option, so answering requires little more than locating an explicit fact."
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine, which is why people are advised to get a flu shot every year.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option is supported by the passage p-0008, which states that the influenza virus mutates continuously, a process called antigenic drift, requiring annual updates to the vaccine. The other options are not supported by the passages: the influenza virus is not easily eradicated, the WHO's recommendations are based on the circulating strains, and there is no mention of people's immune systems developing resistance.",
+                "options": [
+                  "The influenza virus undergoes continuous mutations called antigenic drift.",
+                  "The influenza virus is easily eradicated by current vaccines.",
+                  "The World Health Organization changes its recommendations every year.",
+                  "People's immune systems develop resistance to the influenza virus over time."
+                ],
+                "stem": "What is the primary reason that influenza vaccines need to be updated annually?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [2]; not determinable: options [1, 3]"
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "Option 2 is supported by the passage, so it is not a valid distractor and makes the single-answer key incomplete."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The primary answer directly restates the passage's explanation in one sentence; no inference or synthesis is needed."
+                }
+              ]
+            },
+            {
+              "attempt": 2,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0006",
+                    "quote": "Measles is one of the most contagious diseases, with an R0 of 12 to 18, so about 95 percent of the population needs to be immune to stop its spread.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "Smallpox has been eradicated, and polio has been reduced by more than 99 percent since 1988, to a handful of cases each year in a few countries.",
+                    "supports_options": [
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0008",
+                    "quote": "The World Health Organization estimates that vaccination against diseases such as diphtheria, tetanus, whooping cough and measles prevents between three and five million deaths every year.",
+                    "supports_options": [
+                      2,
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The correct option is supported by the passage p-0006, which states that measles is one of the most contagious diseases, with an R0 of 12 to 18, so about 95 percent of the population needs to be immune to stop its spread. The other options are not supported by the passages as having the highest threshold for herd immunity.",
+                "options": [
+                  "Measles",
+                  "Polio",
+                  "Diphtheria",
+                  "Whooping cough"
+                ],
+                "stem": "Which of the following diseases requires the highest percentage of a population to be immune to achieve herd immunity?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "verifier disagrees on options [0]; not determinable: options [0, 1, 2, 3]"
+                },
+                {
+                  "code": "faithfulness",
+                  "detail": "The cited passage supports a 95% threshold for measles, but does not establish that this is the highest threshold among the listed diseases."
+                },
+                {
+                  "code": "distractors_plausible",
+                  "detail": "The alternatives are relevant diseases, but the passages do not establish that any of them is an incorrect answer to the comparison."
+                },
+                {
+                  "code": "difficulty_matches",
+                  "detail": "The only stated threshold is a single fact about measles; the passages provide no comparison requiring hard inference or synthesis."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "failed",
+          "type": "single",
+          "zone_id": 7
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 22.0,
+          "cost_usd": 7.796e-05,
+          "input_tokens": 3898.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 16.0,
+          "cost_usd": 0.0034328750000000006,
+          "input_tokens": 27595.0,
+          "output_tokens": 4629.0
+        },
+        "verification": {
+          "calls": 16.0,
+          "cost_usd": 0.010687199999999997,
+          "input_tokens": 34220.0,
+          "output_tokens": 12821.0
+        }
+      }
+    }
+  ],
+  "generation_cost_usd": 0.05930736749999999,
+  "judge_averages": {},
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.0,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": true,
+  "latency_p50_s": 48.9505,
+  "latency_p95_s": 70.81309999999999,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "mistralai/mistral-small-3.2-24b-instruct",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-6-luna"
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reasoning": {
+    "generation": null,
+    "judge": null,
+    "verification": null
+  },
+  "suite": "mini",
+  "total_cost_usd": 0.05930736749999999,
+  "totals": {
+    "attempts": 72,
+    "cost_by_task": {
+      "embeddings": 0.00036072,
+      "generation": 0.016080997500000003,
+      "verification": 0.04286564999999999
+    },
+    "cost_per_delivered_usd": 0.003121440394736842,
+    "delivered": 19,
+    "delivery_rate": 0.5277777777777778,
+    "first_pass_by_difficulty": {
+      "easy": {
+        "rejected": 2,
+        "slots": 9
+      },
+      "hard": {
+        "rejected": 9,
+        "slots": 9
+      },
+      "medium": {
+        "rejected": 13,
+        "slots": 18
+      }
+    },
+    "first_pass_rejections": 24,
+    "regenerations": 36,
+    "rejections": {
+      "citation_not_found": 12,
+      "difficulty_matches": 32,
+      "distractors_plausible": 15,
+      "faithfulness": 5,
+      "key_exact": 22,
+      "key_invalid": 3,
+      "self_contained": 1
+    },
+    "rejections_by_difficulty": {
+      "easy": {
+        "citation_not_found": 2,
+        "difficulty_matches": 1,
+        "faithfulness": 1,
+        "key_exact": 1
+      },
+      "hard": {
+        "citation_not_found": 6,
+        "difficulty_matches": 15,
+        "distractors_plausible": 9,
+        "faithfulness": 2,
+        "key_exact": 10,
+        "key_invalid": 1,
+        "self_contained": 1
+      },
+      "medium": {
+        "citation_not_found": 4,
+        "difficulty_matches": 16,
+        "distractors_plausible": 6,
+        "faithfulness": 2,
+        "key_exact": 11,
+        "key_invalid": 2
+      }
+    },
+    "replacements": 0,
+    "requested": 36,
+    "tokens_by_task": {
+      "embeddings": {
+        "calls": 80.0,
+        "cost_usd": 0.00036072,
+        "input_tokens": 18036.0,
+        "output_tokens": 0.0
+      },
+      "generation": {
+        "calls": 72.0,
+        "cost_usd": 0.016080997500000003,
+        "input_tokens": 128099.0,
+        "output_tokens": 22195.0
+      },
+      "verification": {
+        "calls": 57.0,
+        "cost_usd": 0.04286564999999999,
+        "input_tokens": 119884.0,
+        "output_tokens": 55766.0
+      }
+    }
+  }
+}

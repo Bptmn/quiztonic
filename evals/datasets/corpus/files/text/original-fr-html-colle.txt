@@ -1,0 +1,14 @@
+<h2 style="color:#1f4e79">La Révolution industrielle</h2>
+<p><em>Texte original écrit pour le corpus de test de QuizTonic (CC0), collé tel quel depuis l'éditeur d'un espace numérique de travail : les balises HTML font partie du texte envoyé.</em></p>
+<p>La <strong>Révolution industrielle</strong> désigne le passage d'une économie agricole et artisanale à une économie dominée par l'industrie et la machine. Elle commence en Grande-Bretagne vers 1760, puis gagne la Belgique, la France, l'Allemagne et les États-Unis au XIX<sup>e</sup> siècle.</p>
+<p>Plusieurs conditions expliquent ce départ britannique&nbsp;: des réserves de charbon abondantes, un empire colonial qui fournit des matières premières et des débouchés, des banques capables de financer les entreprises, et une agriculture plus productive qui libère de la main-d'œuvre.</p>
+<h3>Les innovations techniques</h3>
+<ul>
+<li>La <strong>machine à vapeur</strong>, perfectionnée par James Watt à partir de 1769, fournit une énergie indépendante des cours d'eau.</li>
+<li>Dans le textile, la navette volante (1733) puis les métiers mécaniques multiplient la production de tissus.</li>
+<li>Le <strong>chemin de fer</strong> se développe après 1830 : la ligne Liverpool-Manchester ouvre en 1830.</li>
+</ul>
+<h3>Les conséquences sociales</h3>
+<p>Les usines attirent les ruraux vers les villes, qui grandissent très vite et sans plan. Les ouvriers, dont beaucoup de femmes et d'enfants, travaillent souvent plus de douze heures par jour. En France, la loi de 1841 interdit le travail des enfants de moins de huit ans dans les manufactures, une première limite encore peu appliquée.</p>
+<table border="1"><tr><th>Date</th><th>Événement</th></tr><tr><td>1769</td><td>Brevet de la machine de Watt</td></tr><tr><td>1830</td><td>Ligne Liverpool-Manchester</td></tr><tr><td>1841</td><td>Loi française sur le travail des enfants</td></tr></table>
+<p>&copy; Collège exemple &mdash; <a href="https://ent.exemple.invalid/cours/histoire">Retour au cours</a></p>

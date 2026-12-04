@@ -1,0 +1,822 @@
+{
+  "date": "2026-12-02T17:41:48+00:00",
+  "dpi": 150,
+  "runs": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "dpi": 150,
+      "temperature_sent": false,
+      "wall_s": 2.99,
+      "pages": [
+        {
+          "fixture": "scanned.pdf",
+          "page": 1,
+          "case": "scan légèrement penché",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.33,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 240,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "scanned.pdf",
+          "page": 2,
+          "case": "scan couché (90°)",
+          "px": [
+            1754,
+            1241
+          ],
+          "latency_s": 2.78,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 176,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis d'actionner des métiers à tisser loin des cours d'eau. Les usines se sont alors installées près des mines de charbon et des villes, ce qui a accéléré l'exode rural. Le chemin de fer, développé au XIXe siècle, a réduit le coût du transport des marchandises et des voyageurs, et il a contribué à unifier les marchés nationaux en quelques décennies.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "vector_text.pdf",
+          "page": 1,
+          "case": "texte vectorisé + code",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.11,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 182,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "Un agent combine un modèle de langage et des outils. Le modèle décide de l'action suivante, puis l'outil l'exécute, par exemple un appel à `search_docs(query)` Le résultat revient au modèle, qui choisit de continuer ou de répondre. La boucle s'arrête quand le modèle produit une réponse finale ou quand le nombre maximal d'étapes, fixé par `max_steps` est atteint. Chaque étape est tracée pour pouvoir être rejouée.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "sandwich_bad_ocr.pdf",
+          "page": 1,
+          "case": "scan à OCR existant mauvais",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.81,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 241,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "no_tounicode.pdf",
+          "page": 1,
+          "case": "ToUnicode absent (accents perdus)",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.99,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 241,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "two_columns.pdf",
+          "page": 1,
+          "case": "deux colonnes",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.68,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 160,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "Les volcans se forment là où\nle magma remonte vers la surface.\nAux dorsales océaniques, les\nplaques s'écartent et la lave\ncrée une nouvelle croûte.\n\nLes séismes libèrent l'énergie\naccumulée le long des failles.\nLeur magnitude se mesure sur\nune échelle logarithmique, si\nbien qu'un degré vaut dix fois plus.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "figure_with_text.pdf",
+          "page": 1,
+          "case": "texte + schéma",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.92,
+          "cost_usd": 0,
+          "prompt_tokens": 3225,
+          "completion_tokens": 268,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\n\nglycolyse mitochondrie\n\nGlucose → Pyruvate → Acétyl-CoA\n\nBilan de la glycolyse : 2 ATP et 2 NADH par glucose\n\nFigure 1. Les premières étapes de la dégradation du glucose.\n\nFigure: Le glucose est transformé en pyruvate par la glycolyse, puis le pyruvate est transformé en acétyl-CoA dans la mitochondrie.",
+          "content_error": null,
+          "cer": 0.0987
+        },
+        {
+          "fixture": "slides.pdf",
+          "page": 2,
+          "case": "diapositive courte",
+          "px": [
+            2001,
+            1125
+          ],
+          "latency_s": 1.96,
+          "cost_usd": 0,
+          "prompt_tokens": 3342,
+          "completion_tokens": 49,
+          "reasoning_tokens": 0,
+          "provider": "Anthropic",
+          "text": "# Trois moteurs\n\n- la vapeur\n\n- le charbon\n\n- le rail",
+          "content_error": null,
+          "cer": 0.0
+        }
+      ]
+    },
+    {
+      "model": "google/gemini-3.1-flash-lite",
+      "dpi": 150,
+      "temperature_sent": true,
+      "wall_s": 2.9,
+      "pages": [
+        {
+          "fixture": "scanned.pdf",
+          "page": 1,
+          "case": "scan légèrement penché",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.61,
+          "cost_usd": 0.000539,
+          "prompt_tokens": 1280,
+          "completion_tokens": 146,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "scanned.pdf",
+          "page": 2,
+          "case": "scan couché (90°)",
+          "px": [
+            1754,
+            1241
+          ],
+          "latency_s": 1.7,
+          "cost_usd": 0.0005015,
+          "prompt_tokens": 1280,
+          "completion_tokens": 121,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis d'actionner des métiers à tisser loin des cours d'eau. Les usines se sont alors installées près des mines de charbon et des villes, ce qui a accéléré l'exode rural. Le chemin de fer, développé au XIXe siècle, a réduit le coût du transport des marchandises et des voyageurs, et il a contribué à unifier les marchés nationaux en quelques décennies.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "vector_text.pdf",
+          "page": 1,
+          "case": "texte vectorisé + code",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.89,
+          "cost_usd": 0.000494,
+          "prompt_tokens": 1280,
+          "completion_tokens": 116,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "Un agent combine un modèle de langage et des outils. Le modèle décide de l'action suivante, puis l'outil l'exécute, par exemple un appel à search_docs(query) Le résultat revient au modèle, qui choisit de continuer ou de répondre. La boucle s'arrête quand le modèle produit une réponse finale ou quand le nombre maximal d'étapes, fixé par max_steps est atteint. Chaque étape est tracée pour pouvoir être rejouée.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "sandwich_bad_ocr.pdf",
+          "page": 1,
+          "case": "scan à OCR existant mauvais",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.33,
+          "cost_usd": 0.000539,
+          "prompt_tokens": 1280,
+          "completion_tokens": 146,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "no_tounicode.pdf",
+          "page": 1,
+          "case": "ToUnicode absent (accents perdus)",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.66,
+          "cost_usd": 0.000539,
+          "prompt_tokens": 1280,
+          "completion_tokens": 146,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "two_columns.pdf",
+          "page": 1,
+          "case": "deux colonnes",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.15,
+          "cost_usd": 0.0004595,
+          "prompt_tokens": 1280,
+          "completion_tokens": 93,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "Les volcans se forment là où le magma remonte vers la surface. Aux dorsales océaniques, les plaques s'écartent et la lave crée une nouvelle croûte. Les séismes libèrent l'énergie accumulée le long des failles. Leur magnitude se mesure sur une échelle logarithmique, si bien qu'un degré vaut dix fois plus.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "figure_with_text.pdf",
+          "page": 1,
+          "case": "texte + schéma",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.25,
+          "cost_usd": 0.000614,
+          "prompt_tokens": 1280,
+          "completion_tokens": 196,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\n\nGlucose -> Pyruvate -> Acétyl-CoA\n\nglycolyse (au-dessus de la flèche Glucose -> Pyruvate)\nmitochondrie (au-dessus de la flèche Pyruvate -> Acétyl-CoA)\n\nBilan de la glycolyse : 2 ATP et 2 NADH par glucose\n\nFigure 1. Les premières étapes de la dégradation du glucose.\nFigure: Le schéma montre la transformation du glucose en pyruvate par la glycolyse, puis du pyruvate en acétyl-CoA dans la mitochondrie.",
+          "content_error": null,
+          "cer": 0.2364
+        },
+        {
+          "fixture": "slides.pdf",
+          "page": 2,
+          "case": "diapositive courte",
+          "px": [
+            2001,
+            1125
+          ],
+          "latency_s": 1.54,
+          "cost_usd": 0.000379,
+          "prompt_tokens": 1288,
+          "completion_tokens": 38,
+          "reasoning_tokens": 0,
+          "provider": "Google",
+          "text": "# Trois moteurs\n\n- la vapeur\n- le charbon\n- le rail",
+          "content_error": null,
+          "cer": 0.0
+        }
+      ]
+    },
+    {
+      "model": "mistralai/mistral-small-2603",
+      "dpi": 150,
+      "temperature_sent": true,
+      "wall_s": 1.72,
+      "pages": [
+        {
+          "fixture": "scanned.pdf",
+          "page": 1,
+          "case": "scan légèrement penché",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.28,
+          "cost_usd": 0.0004368,
+          "prompt_tokens": 2340,
+          "completion_tokens": 143,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "La cellule est l’unité de base du vivant. Chez les eucaryotes, le noyau renferme l’ADN, organisé en chromosomes. Les mitochondries produisent l’essentiel de l’énergie de la cellule sous forme d’ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l’appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d’une double couche de lipides, contrôle les échanges entre l’intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "scanned.pdf",
+          "page": 2,
+          "case": "scan couché (90°)",
+          "px": [
+            1754,
+            1241
+          ],
+          "latency_s": 0.97,
+          "cost_usd": 0.0003552,
+          "prompt_tokens": 2324,
+          "completion_tokens": 11,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "",
+          "content_error": null,
+          "cer": 1.0
+        },
+        {
+          "fixture": "vector_text.pdf",
+          "page": 1,
+          "case": "texte vectorisé + code",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.3,
+          "cost_usd": 0.000414,
+          "prompt_tokens": 2340,
+          "completion_tokens": 105,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "Un agent combine un modèle de langage et des outils. Le modèle décide de l’action suivante, puis l’outil l’exécute, par exemple un appel à search_docs (query)\nLe résultat revient au modèle, qui choisit de continuer ou de répondre.\nLa boucle s’arrête quand le modèle produit une réponse finale ou quand le nombre maximal d’étapes, fixé par max_steps est atteint. Chaque étape est tracée pour pouvoir être rejouée.",
+          "content_error": null,
+          "cer": 0.0024
+        },
+        {
+          "fixture": "sandwich_bad_ocr.pdf",
+          "page": 1,
+          "case": "scan à OCR existant mauvais",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.71,
+          "cost_usd": 0.000421275,
+          "prompt_tokens": 2340,
+          "completion_tokens": 143,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "La cellule est l’unité de base du vivant. Chez les eucaryotes, le noyau renferme l’ADN, organisé en chromosomes. Les mitochondries produisent l’essentiel de l’énergie de la cellule sous forme d’ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l’appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d’une double couche de lipides, contrôle les échanges entre l’intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "no_tounicode.pdf",
+          "page": 1,
+          "case": "ToUnicode absent (accents perdus)",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.34,
+          "cost_usd": 0.0004368,
+          "prompt_tokens": 2340,
+          "completion_tokens": 143,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "La cellule est l’unité de base du vivant. Chez les eucaryotes, le noyau renferme l’ADN, organisé en chromosomes. Les mitochondries produisent l’essentiel de l’énergie de la cellule sous forme d’ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l’appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d’une double couche de lipides, contrôle les échanges entre l’intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "two_columns.pdf",
+          "page": 1,
+          "case": "deux colonnes",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.13,
+          "cost_usd": 0.0004008,
+          "prompt_tokens": 2340,
+          "completion_tokens": 83,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "Les volcans se forment là où le magma remonte vers la surface. Aux dorsales océaniques, les plaques s'écartent et la lave crée une nouvelle croûte.\n\nLes séismes libèrent l'énergie accumulée le long des failles. Leur magnitude se mesure sur une échelle logarithmique, si bien qu'un degré vaut dix fois plus.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "figure_with_text.pdf",
+          "page": 1,
+          "case": "texte + schéma",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.68,
+          "cost_usd": 0.0004404,
+          "prompt_tokens": 2340,
+          "completion_tokens": 149,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "La cellule est l’unité de base du vivant. Chez les eucaryotes, le noyau renferme l’ADN, organisé en chromosomes. Les mitochondries produisent l’essentiel de l’énergie de la cellule sous forme d’ATP, grâce à la\n\n```\nglycolyse          mitochondrie\n  │                    │\n  ▼                    ▼\nGlucose ──────────► Pyruvate ──────────► Acétyl-CoA\n```\n\nBilan de la glycolyse : 2 ATP et 2 NADH par glucose\n\nFigure 1. Les premières étapes de la dégradation du glucose.",
+          "content_error": null,
+          "cer": 0.1455
+        },
+        {
+          "fixture": "slides.pdf",
+          "page": 2,
+          "case": "diapositive courte",
+          "px": [
+            2001,
+            1125
+          ],
+          "latency_s": 0.96,
+          "cost_usd": 0.0002988,
+          "prompt_tokens": 1876,
+          "completion_tokens": 29,
+          "reasoning_tokens": 0,
+          "provider": "Mistral",
+          "text": "# Trois moteurs\n\n- la vapeur\n\n- le charbon\n\n- le rail",
+          "content_error": null,
+          "cer": 0.0
+        }
+      ]
+    },
+    {
+      "model": "qwen/qwen3-vl-30b-a3b-instruct",
+      "dpi": 150,
+      "temperature_sent": true,
+      "wall_s": 4.73,
+      "pages": [
+        {
+          "fixture": "scanned.pdf",
+          "page": 1,
+          "case": "scan légèrement penché",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 4.64,
+          "cost_usd": 0.00044595,
+          "prompt_tokens": 2281,
+          "completion_tokens": 173,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "scanned.pdf",
+          "page": 2,
+          "case": "scan couché (90°)",
+          "px": [
+            1754,
+            1241
+          ],
+          "latency_s": 3.36,
+          "cost_usd": 0.00041775,
+          "prompt_tokens": 2281,
+          "completion_tokens": 126,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis d'actionner des métiers à tisser loin des cours d'eau. Les usines se sont alors installées près des mines de charbon et des villes, ce qui a accéléré l'exode rural. Le chemin de fer, développé au XIXe siècle, a réduit le coût du transport des marchandises et des voyageurs, et il a contribué à unifier les marchés nationaux en quelques décennies.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "vector_text.pdf",
+          "page": 1,
+          "case": "texte vectorisé + code",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 3.58,
+          "cost_usd": 0.00041295,
+          "prompt_tokens": 2281,
+          "completion_tokens": 118,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "Un agent combine un modèle de langage et des outils. Le modèle décide de l'action suivante, puis l'outil l'exécute, par exemple un appel à search_docs(query)\nLe résultat revient au modèle, qui choisit de continuer ou de répondre. La boucle s'arrête quand le modèle produit une réponse finale ou quand le nombre maximal d'étapes, fixé par max_steps est atteint. Chaque étape est tracée pour pouvoir être rejouée.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "sandwich_bad_ocr.pdf",
+          "page": 1,
+          "case": "scan à OCR existant mauvais",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 4.73,
+          "cost_usd": 0.00044595,
+          "prompt_tokens": 2281,
+          "completion_tokens": 173,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "no_tounicode.pdf",
+          "page": 1,
+          "case": "ToUnicode absent (accents perdus)",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 4.07,
+          "cost_usd": 0.00044595,
+          "prompt_tokens": 2281,
+          "completion_tokens": 173,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la respiration cellulaire qui consomme du dioxygène et rejette du dioxyde de carbone. Le réticulum endoplasmique et l'appareil de Golgi forment ensemble le système qui fabrique, modifie puis expédie les protéines. La membrane plasmique, faite d'une double couche de lipides, contrôle les échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "two_columns.pdf",
+          "page": 1,
+          "case": "deux colonnes",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 3.54,
+          "cost_usd": 0.00041115,
+          "prompt_tokens": 2281,
+          "completion_tokens": 115,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "Les volcans se forment là où\nle magma remonte vers la surface.\nAux dorsales océaniques, les\nplaques s'écartent et la lave\ncrée une nouvelle croûte.\n\nLes séismes libèrent l'énergie\naccumulée le long des failles.\nLeur magnitude se mesure sur\nune échelle logarithmique, si\nbien qu'un degré vaut dix fois plus.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "figure_with_text.pdf",
+          "page": 1,
+          "case": "texte + schéma",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 3.46,
+          "cost_usd": 0.00042615,
+          "prompt_tokens": 2281,
+          "completion_tokens": 140,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\n\nglycolyse mitochondrie\nGlucose Pyruvate Acétyl-CoA\n\nBilan de la glycolyse : 2 ATP et 2 NADH par glucose\n\nFigure 1. Les premières étapes de la dégradation du glucose.",
+          "content_error": null,
+          "cer": 0.0987
+        },
+        {
+          "fixture": "slides.pdf",
+          "page": 2,
+          "case": "diapositive courte",
+          "px": [
+            2001,
+            1125
+          ],
+          "latency_s": 1.98,
+          "cost_usd": 0.00037155,
+          "prompt_tokens": 2341,
+          "completion_tokens": 34,
+          "reasoning_tokens": 0,
+          "provider": "DeepInfra",
+          "text": "Trois moteurs\n- la vapeur\n- le charbon\n- le rail",
+          "content_error": null,
+          "cer": 0.0
+        }
+      ]
+    },
+    {
+      "model": "openai/gpt-5.4-nano",
+      "dpi": 150,
+      "temperature_sent": false,
+      "wall_s": 2.47,
+      "pages": [
+        {
+          "fixture": "scanned.pdf",
+          "page": 1,
+          "case": "scan légèrement penché",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.33,
+          "cost_usd": 0.0007474,
+          "prompt_tokens": 2737,
+          "completion_tokens": 160,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau\nrenferme l'ADN, organisé en chromosomes. Les mitochondries produisent\nl'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\nrespiration cellulaire qui consomme du dioxygène et rejette du dioxyde\nde carbone. Le réticulum endoplasmique et l'appareil de Golgi forment\nensemble le système qui fabrique, modifie puis expédie les protéines.\nLa membrane plasmique, faite d'une double couche de lipides, contrôle\nles échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "scanned.pdf",
+          "page": 2,
+          "case": "scan couché (90°)",
+          "px": [
+            1754,
+            1241
+          ],
+          "latency_s": 2.01,
+          "cost_usd": 0.00071865,
+          "prompt_tokens": 2737,
+          "completion_tokens": 137,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis\nnotamment des actions divers. Les principales différences sont\nle développement des actions sur l’eau, l’installer. Le moulin minier\nde l’extraction de fer. Le collège minier. Les villles se développent,\ntransport des marchandises et de leurs marchandises et de leur\nunification naturelle et du commerce intérieur. Le commerce se\ntransforme vers des marchandises maritimes et de leur uniformité\narchée et des marchés en que l’on peut rencontrer.\n",
+          "content_error": null,
+          "cer": 0.7163
+        },
+        {
+          "fixture": "vector_text.pdf",
+          "page": 1,
+          "case": "texte vectorisé + code",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.73,
+          "cost_usd": 0.0006949,
+          "prompt_tokens": 2737,
+          "completion_tokens": 118,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "Un agent combine un modèle de langage et des outils. Le modèle\ndécide de l'action suivante, puis l'outil l'exécute, par exemple\nun appel à search_docs (query)\nLe résultat revient au modèle, qui choisit de continuer ou de répondre.\nLa boucle s'arrête quand le modèle produit une réponse finale ou quand\nle nombre maximal d'étapes, fixé par max_steps\nest atteint. Chaque étape est tracée pour pouvoir être rejouée.",
+          "content_error": null,
+          "cer": 0.0024
+        },
+        {
+          "fixture": "sandwich_bad_ocr.pdf",
+          "page": 1,
+          "case": "scan à OCR existant mauvais",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.47,
+          "cost_usd": 0.0007474,
+          "prompt_tokens": 2737,
+          "completion_tokens": 160,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau\nrenferme l'ADN, organisé en chromosomes. Les mitochondries produisent\nl'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\nrespiration cellulaire qui consomme du dioxygène et rejette du dioxyde\nde carbone. Le réticulum endoplasmique et l'appareil de Golgi forment\nensemble le système qui fabrique, modifie puis expédie les protéines.\nLa membrane plasmique, faite d'une double couche de lipides, contrôle\nles échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "no_tounicode.pdf",
+          "page": 1,
+          "case": "ToUnicode absent (accents perdus)",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.21,
+          "cost_usd": 0.0007474,
+          "prompt_tokens": 2737,
+          "completion_tokens": 160,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau\nrenferme l'ADN, organisé en chromosomes. Les mitochondries produisent\nl'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\nrespiration cellulaire qui consomme du dioxygène et rejette du dioxyde\nde carbone. Le réticulum endoplasmique et l'appareil de Golgi forment\nensemble le système qui fabrique, modifie puis expédie les protéines.\nLa membrane plasmique, faite d'une double couche de lipides, contrôle\nles échanges entre l'intérieur de la cellule et son environnement.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "two_columns.pdf",
+          "page": 1,
+          "case": "deux colonnes",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 1.73,
+          "cost_usd": 0.0006799,
+          "prompt_tokens": 2737,
+          "completion_tokens": 106,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "Les volcans se forment là où\nle magma remonte vers la surface.\nAux dorsales océaniques, les\nplaques s'écartent et la lave\ncrée une nouvelle croûte.\n\nLes séismes libèrent l'énergie\naccumulée le long des failles.\nLeur magnitude se mesure sur\nune échelle logarithmique, si\nbien qu'un degré vaut dix fois plus.",
+          "content_error": null,
+          "cer": 0.0
+        },
+        {
+          "fixture": "figure_with_text.pdf",
+          "page": 1,
+          "case": "texte + schéma",
+          "px": [
+            1241,
+            1754
+          ],
+          "latency_s": 2.21,
+          "cost_usd": 0.00071615,
+          "prompt_tokens": 2737,
+          "completion_tokens": 135,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau\nrenferme l'ADN, organisé en chromosomes. Les mitochondries produisent\nl'essentiel de l'énergie de la cellule sous forme d'ATP, grâce à la\n\n\nglycolyse                       mitochondrie\n\nGlucose              Pyruvate              Acétyl-CoA\n\nBilan de la glycolyse : 2 ATP et 2 NADH par glucose\n\nFigure 1. Les premières étapes de la dégradation du glucose.",
+          "content_error": null,
+          "cer": 0.0987
+        },
+        {
+          "fixture": "slides.pdf",
+          "page": 2,
+          "case": "diapositive courte",
+          "px": [
+            2001,
+            1125
+          ],
+          "latency_s": 1.13,
+          "cost_usd": 0.0006218,
+          "prompt_tokens": 2884,
+          "completion_tokens": 36,
+          "reasoning_tokens": 0,
+          "provider": "OpenAI",
+          "text": "Trois moteurs\n\n- la vapeur\n\n- le charbon\n\n- le rail",
+          "content_error": null,
+          "cer": 0.0
+        }
+      ]
+    }
+  ],
+  "mistral_ocr_plugin": {
+    "latency_s": 1.93,
+    "cost_usd": 0.0040078,
+    "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 2,
+      "total_tokens": 262,
+      "cost": 0.0040078,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 240,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 7.8e-06,
+        "upstream_inference_prompt_cost": 6.6e-06,
+        "upstream_inference_completions_cost": 1.2e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "annotations": [
+      {
+        "type": "file",
+        "keys": [
+          "content",
+          "hash",
+          "name"
+        ],
+        "parts": [
+          {
+            "type": "text",
+            "text_head": "<file name=\"scanned.pdf\">"
+          },
+          {
+            "type": "text",
+            "text_head": "La cellule est l'unité de base du vivant. Chez les eucaryotes, le noyau renferme l'ADN, organisé en chromosomes. Les mitochondries produisent l'essentiel de l'é"
+          },
+          {
+            "type": "text",
+            "text_head": "La machine à vapeur, perfectionnée par James Watt vers 1770, a permis d'actionner des métiers à tisser loin des cours d'eau. Les usines se sont alors installées"
+          },
+          {
+            "type": "text",
+            "text_head": "</file>"
+          }
+        ]
+      }
+    ]
+  },
+  "total_cost_usd": 0.02033
+}

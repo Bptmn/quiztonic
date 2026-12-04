@@ -1,0 +1,1538 @@
+{
+  "averages": {
+    "citations_valid": 1.0,
+    "correct_first_option_rate": 0.07142857142857142,
+    "correct_longest_option_rate": 0.42857142857142855,
+    "cost_per_delivered_usd": 0.000808537,
+    "cost_usd": 0.00808537,
+    "coverage": 0.8,
+    "delivery_rate": 1.0,
+    "first_pass_rejection_rate": 0.45,
+    "latency_s": 38.5695
+  },
+  "config_hash": "d89695ff",
+  "date": "2026-12-02",
+  "documents": [
+    {
+      "attempts": 15,
+      "cost_by_task": {
+        "embeddings": 0.00011288000000000002,
+        "generation": 0.0,
+        "verification": 0.00825781
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 5,
+      "format": "markdown",
+      "id": "archipel-kerstal",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "fr",
+      "latency_s": 40.062,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.14285714285714285,
+        "correct_longest_option_rate": 0.42857142857142855,
+        "cost_per_delivered_usd": 0.000837069,
+        "cost_usd": 0.00837069,
+        "coverage": 0.8,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.5,
+        "latency_s": 40.062
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 152,
+              "char_start": 82,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0001",
+              "quote": "L'archipel, ses habitants et tous les faits décrits ici sont inventés.",
+              "supports_options": [
+                0,
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Le texte précise que l'archipel, ses habitants et tous les faits décrits sont inventés. L'affirmation de l'élève, qui suppose un archipel réel ou partiellement réel, est donc fausse.",
+          "id": "q-01",
+          "options": [
+            "Le lieu et les faits sont authentiques, seuls les habitants ont été inventés par l'auteur du récit",
+            "L'archipel existe bel et bien, mais la carte de l'expédition n'a jamais été publiée par les chercheurs",
+            "L'archipel est réel et seule la description de ses habitants a été imaginée pour rendre le récit plus vivant",
+            "Le texte présente l'archipel comme une création : le lieu et les personnes sont fictifs, tout comme les faits qui les concernent"
+          ],
+          "stem": "Un élève affirme que l'archipel de Kerstal est un archipel réel, découvert lors d'une expédition, et que seuls certains détails de sa description seraient romancés. Que faut-il lui répondre ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1330,
+              "char_start": 1151,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 3437,
+              "char_start": 3346,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1745,
+              "char_start": 1565,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 3631,
+              "char_start": 3503,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Entre 1744 et 1750, la plupart des familles de verriers s'installent à Ilvèse et à Mirande, où l'on plante de nouvelles lagunes.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 3748,
+              "char_start": 3632,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "En 1752, le gouvernement de l'archipel quitte à son tour Port-Hélice pour Mirande, qui devient la nouvelle capitale.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            2,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "La verrine ne survit qu'au-dessus de 38 g/L de salinité, et les lagunes de Port-Hélice sont tombées à 31 g/L en deux ans après le changement de courant de 1743. Les verriers ont alors quitté Port-Hélice et Calbe pour Ilvèse et Mirande, et le gouvernement a suivi en 1752. La verrine fleurit en hiver, de décembre à février, et sa récolte a lieu à la fin de la floraison, ce qui rend l'option sur l'été fausse.",
+          "id": "q-02",
+          "options": [
+            "La verrine fleurit surtout en été, entre juin et septembre, et sa récolte a lieu au début de la floraison",
+            "Après 1743, la salinité des lagunes de Port-Hélice tombe à 31 g/L, en dessous du seuil de survie de la verrine",
+            "En 1752, le gouvernement de l'archipel quitte Port-Hélice pour Mirande, qui devient la nouvelle capitale",
+            "Les verriers de Port-Hélice et de Calbe s'installent à Ilvèse et à Mirande, où l'on replante de nouvelles lagunes"
+          ],
+          "stem": "Dans l'archipel de Kerstal, quelles affirmations décrivent exactement les conséquences de la crise du sel de 1743 sur les lagunes, les verriers et le gouvernement ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1330,
+              "char_start": 1151,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "Les eaux très salées du courant de Vaskel baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre. Les îles du nord ne sont pas concernées, Mirande n'est pas désignée comme seule touchée, et Grise-Mer désigne la zone des hauts-fonds d'où viennent ces eaux, non le lieu des lagunes.",
+          "id": "q-03",
+          "options": [
+            "Uniquement sur l'île de Mirande, la plus vaste de l'archipel",
+            "Dans les îles du nord, d'Orne-Haute à Ilvèse",
+            "Sur la côte de Grise-Mer, au large de l'archipel",
+            "Dans les îles du sud, de Calbe à Ténu"
+          ],
+          "stem": "Avant le milieu du XVIIIe siècle, dans quelle partie de l'archipel de Kerstal les lagunes présentaient-elles surtout une forte salinité ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1330,
+              "char_start": 1151,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 1745,
+              "char_start": 1565,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+              "supports_options": [
+                0,
+                2,
+                3
+              ]
+            },
+            {
+              "char_end": 4865,
+              "char_start": 4718,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0,
+            2
+          ],
+          "difficulty": "hard",
+          "explanation": "Les eaux du courant de Vaskel dépassaient 42 g/L dans les îles du sud jusqu'au milieu du XVIIIe siècle, au-dessus du seuil de 38 g/L requis par la verrine. La digue de 1888 a dilué les lagunes de Mirande avec de l'eau de mer peu salée, ce qui a conduit à interdire la récolte pendant onze ans. Le seuil de survie est de 38 g/L, non de 42 g/L, et la récolte se fait à la fin de la floraison hivernale.",
+          "id": "q-04",
+          "options": [
+            "Après la digue de 1888, l'arrivée d'eau de mer peu salée a fait tomber la salinité des lagunes de Mirande sous le seuil nécessaire à la verrine, ce qui a motivé l'interdiction de récolte.",
+            "La récolte de la verrine se fait au printemps, juste après sa floraison hivernale, lorsque les tiges sont encore vertes.",
+            "Au milieu du XVIIIe siècle, les lagunes des îles du sud, de Calbe à Ténu, dépassaient régulièrement une salinité suffisante pour la survie de la verrine.",
+            "La verrine ne peut survivre que dans une eau dont la salinité dépasse 42 grammes par litre, valeur mesurée dans les lagunes du sud de l'archipel."
+          ],
+          "stem": "Quelles conclusions peuvent être tirées de la salinité des eaux et de l'histoire de la récolte de verrine à Kerstal ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1745,
+              "char_start": 1565,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+              "supports_options": [
+                0
+              ]
+            },
+            {
+              "char_end": 4431,
+              "char_start": 4334,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            0
+          ],
+          "difficulty": "hard",
+          "explanation": "La verrine meurt en une saison si la salinité descend sous 38 g/L, tandis que les gardiens des marées peuvent interdire la récolte dès que la salinité passe sous 40 g/L. Ce seuil plus élevé ferme donc la lagune avant que la plante ne soit menacée. La Charte de 1801 est, de plus, adoptée pour éviter l'épuisement des lagunes après la crise de 1743.",
+          "id": "q-05",
+          "options": [
+            "Le seuil de 40 g/L laisse une marge de sécurité au-dessus de 38 g/L : la récolte est interdite avant que les tiges de verrine ne noircissent et que la plante ne meure.",
+            "Le seuil de 40 g/L correspond exactement à la salinité de survie de la verrine, que la Charte reprend sans modification.",
+            "Le seuil de 40 g/L a été fixé en 1689, à la création du Conseil des Douze Phares, pour protéger les lagunes de Mirande.",
+            "Le seuil de 40 g/L sert à limiter la récolte de verrine seulement pendant les mois où elle est en fleur, entre décembre et février."
+          ],
+          "stem": "Pourquoi la Charte des marées de 1801 fixe-t-elle le seuil d'interdiction de récolte d'une lagune à 40 g/L, alors que la verrine ne survit que dans une eau dépassant 38 g/L ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1745,
+              "char_start": 1565,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "medium",
+          "explanation": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt.",
+          "id": "q-06",
+          "options": [
+            "Une eau dont la salinité est exactement de trente-huit grammes par litre",
+            "Une eau dont la salinité dépasse trente-huit grammes par litre",
+            "Une eau douce sans aucun sel dissous",
+            "Une eau dont la salinité reste inférieure à dix grammes par litre"
+          ],
+          "stem": "Quelle est la condition de salinité de l'eau nécessaire à la survie de la verrine ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2533,
+              "char_start": 2396,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Ils sont conduits par la navigatrice Albane Corvisart, qui obtient du conseil d'Orvade le droit d'exploiter les lagunes pendant cent ans.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 2395,
+              "char_start": 2282,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "Selon les registres de la ville d'Orvade, sur le continent, les premiers colons débarquent à Port-Hélice en 1612.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Les premiers colons débarquent à Port-Hélice en 1612, et le conseil d'Orvade accorde le droit d'exploiter les lagunes pendant cent ans. Les colons sont conduits par la navigatrice Albane Corvisart, non par un marchand de Sélande, et Port-Hélice, non Calbe, devient la première capitale.",
+          "id": "q-07",
+          "options": [
+            "La première capitale de l'archipel est établie à Calbe.",
+            "Les premiers colons sont conduits par un marchand venu de Sélande.",
+            "Les premiers colons arrivent à Port-Hélice en 1612.",
+            "Le droit d'exploiter les lagunes est accordé pour cent ans."
+          ],
+          "stem": "Quels faits sont établis au sujet de la fondation de Port-Hélice, la première capitale de l'archipel ? (plusieurs réponses possibles)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3345,
+              "char_start": 3094,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0005",
+              "quote": "Un banc de sable formé lors d'une tempête dévie les eaux salées de Grise-Mer vers l'ouest : elles longent désormais les îles du nord, d'Orne-Haute à Mirande, tandis que les lagunes du sud reçoivent l'eau beaucoup plus douce des pluies et des rivières.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "Un banc de sable formé lors d'une tempête a dévié les eaux salées de Grise-Mer vers l'ouest, ce qui a changé la trajectoire du courant de Vaskel et entraîné la crise.",
+          "id": "q-08",
+          "options": [
+            "L'arrivée de familles de verriers venues de Calbe à Ilvèse",
+            "Une sécheresse prolongée qui a fait monter la salinité des lagunes du sud",
+            "Une tempête qui a détruit les lagunes de Port-Hélice",
+            "Un banc de sable qui a dévié le courant et les eaux salées vers l'ouest"
+          ],
+          "stem": "Quelle est la cause première de la crise du sel de 1743 dans l'archipel de Vaskel ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 4431,
+              "char_start": 4334,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0006",
+              "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre.",
+              "supports_options": [
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Selon la Charte des marées de 1801, un gardien des marées peut interdire la récolte d'une lagune dont la salinité descend sous quarante grammes par litre.",
+          "id": "q-09",
+          "options": [
+            "Vingt grammes par litre",
+            "Soixante grammes par litre",
+            "Quarante grammes par litre",
+            "Cent grammes par litre"
+          ],
+          "stem": "Quel seuil de salinité permet aux gardiens des marées d'interdire la récolte dans une lagune ?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 5117,
+              "char_start": 5050,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0007",
+              "quote": "Aujourd'hui, seuls quatre fours fonctionnent encore, tous à Ilvèse.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "Le texte indique que seuls quatre fours fonctionnent encore aujourd'hui, tous à Ilvèse. Les autres nombres sont donc exclus.",
+          "id": "q-10",
+          "options": [
+            "Deux",
+            "Quatre",
+            "Un seul",
+            "Aucun"
+          ],
+          "stem": "Combien de fours à verre de brume fonctionnent encore aujourd'hui ?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 5,
+      "rejections": {
+        "difficulty_matches": 2,
+        "key_exact": 3
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "les premiers colons débarquent à Port-Hélice en 1612",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "Ils sont conduits par la navigatrice Albane Corvisart, qui obtient du conseil d'Orvade le droit d'exploiter les lagunes pendant cent ans.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  1
+                ],
+                "explanation": "Les registres d'Orvade indiquent que les premiers colons débarquent à Port-Hélice en 1612, sous la conduite de la navigatrice Albane Corvisart. L'année 1650 correspond au décompte des fours à verre, et Sélande est un port de vente du verre de brume, non l'origine des colons.",
+                "options": [
+                  "Les premiers colons débarquent à Port-Hélice en 1612.",
+                  "Les premiers colons sont conduits par Albane Corvisart.",
+                  "Les premiers colons débarquent à Calbe en 1650.",
+                  "Les premiers colons sont conduits par un marchand venu de Sélande."
+                ],
+                "stem": "Quels faits sont établis au sujet de la fondation de Port-Hélice, la première capitale de l'archipel ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 4
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 5
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Le Conseil a classé les dernières lagunes à verrine d'Ilvèse en réserve protégée en 1964, alors que la digue de Mirande date de 1888.",
+                "options": [
+                  "1888",
+                  "1964",
+                  "1975",
+                  "1999"
+                ],
+                "stem": "En quelle année le Conseil a-t-il classé les dernières lagunes à verrine d'Ilvèse en réserve protégée ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 6
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "L'archipel, ses habitants et tous les faits décrits ici sont inventés.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "Le texte précise que l'archipel, ses habitants et tous les faits décrits sont inventés : il s'agit donc d'une fiction, et non de faits réels, historiques ou attestés.",
+                "options": [
+                  "Ils sont entièrement inventés",
+                  "Ils sont tirés d'observations géographiques réelles",
+                  "Ils sont établis à partir d'archives historiques de la région",
+                  "Ils relèvent d'un récit de voyage authentifié par des témoins"
+                ],
+                "stem": "Quel est le statut de l'archipel de Kerstal, de ses habitants et des faits qui le décrivent ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Identifying the status requires only locating a single explicit sentence, which is a low‑complexity recall task, not matching the medium difficulty level."
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0002",
+                    "quote": "quand l'air chaud du large rencontre l'eau froide du courant, un brouillard épais recouvre les îles presque chaque matin, de juin à septembre.",
+                    "supports_options": [
+                      1
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  1
+                ],
+                "explanation": "Le brouillard naît lorsque l'air chaud du large rencontre l'eau froide du courant de Vaskel, ce qui explique le brouillard de la saison des brumes, de juin à septembre. Les autres options attribuent le phénomène à des causes que les passages ne retiennent pas : le courant va du nord au sud et est froid, les eaux salées ont un autre rôle, et les étés sont secs et venteux.",
+                "options": [
+                  "Les eaux très salées venues des hauts-fonds de Grise-Mer s'évaporent à l'aube",
+                  "Le contact entre l'air chaud venu du large et les eaux froides du courant de Vaskel",
+                  "Un courant chaud qui remonte du sud vers le nord réchauffe la surface de la mer",
+                  "Les vents humides de l'hiver qui persistent sur les îles jusqu'à la fin de l'été"
+                ],
+                "stem": "Pourquoi un brouillard épais recouvre-t-il presque chaque matin les îles de l'archipel de Kerstal pendant l'été ?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [0]"
+                }
+              ]
+            }
+          ],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+                    "supports_options": [
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée.",
+                    "supports_options": [
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0007",
+                    "quote": "Aujourd'hui, seuls quatre fours fonctionnent encore, tous à Ilvèse.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  3
+                ],
+                "explanation": "La verrine ne survit que si la salinité dépasse 38 g/L ; la digue de 1888 a dilué les lagunes de Mirande avec de l'eau de mer peu salée, ce qui a interdit la récolte pendant onze ans. Par ailleurs, les quatre fours actifs sont tous à Ilvèse, dont les lagunes ont été classées en réserve en 1964. Les autres affirmations sont fausses : le seuil de salinité est supérieur à 38 g/L et la protection d'Ilvèse date de 1964, non de 1888.",
+                "options": [
+                  "Après la construction d'une digue en 1888, de l'eau de mer peu salée a envahi les lagunes de l'ouest de Mirande, où la récolte a été interdite pendant onze ans.",
+                  "La verrine peut prospérer dans une eau dont la salinité n'atteint que 30 grammes par litre, à condition d'être récoltée en hiver.",
+                  "Les lagunes d'Ilvèse ont été placées en réserve protégée dès 1888, juste après la chute de production à Mirande.",
+                  "Aujourd'hui, les quatre fours encore en activité de l'archipel fonctionnent tous à Ilvèse, où les dernières lagunes à verrine sont protégées depuis 1964."
+                ],
+                "stem": "Quelles affirmations sont exactes au sujet de la verrine et de la production de verre de brume à Kerstal ?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "All required facts are stated verbatim in a single passage (p-0007); answering does not require inference across multiple passages or synthesis, so the question is not hard as defined."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 2
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 26.0,
+          "cost_usd": 0.00011288000000000002,
+          "input_tokens": 5644.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 15.0,
+          "cost_usd": 0.0,
+          "input_tokens": 43218.0,
+          "output_tokens": 20664.0
+        },
+        "verification": {
+          "calls": 15.0,
+          "cost_usd": 0.00825781,
+          "input_tokens": 31503.0,
+          "output_tokens": 15459.0
+        }
+      }
+    },
+    {
+      "attempts": 14,
+      "cost_by_task": {
+        "embeddings": 8.318000000000001e-05,
+        "generation": 0.0,
+        "verification": 0.007716869999999999
+      },
+      "delivered": 10,
+      "error": null,
+      "first_pass_rejections": 4,
+      "format": "text",
+      "id": "halvren-tide-clock",
+      "judge": {},
+      "judge_cost_usd": 0.0,
+      "judge_errors": 0,
+      "judged": 0,
+      "language": "en",
+      "latency_s": 37.077,
+      "metrics": {
+        "citations_valid": 1.0,
+        "correct_first_option_rate": 0.0,
+        "correct_longest_option_rate": 0.42857142857142855,
+        "cost_per_delivered_usd": 0.000780005,
+        "cost_usd": 0.007800049999999999,
+        "coverage": 0.8,
+        "delivery_rate": 1.0,
+        "first_pass_rejection_rate": 0.4,
+        "latency_s": 37.077
+      },
+      "partial_reason": null,
+      "questions": [
+        {
+          "citations": [
+            {
+              "char_end": 676,
+              "char_start": 417,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0001",
+              "quote": "The loss of the ship and of eleven sailors led the Brelwick Guild of Pilots to offer a prize of three hundred crowns to anyone who could build a machine that showed the state of the tide inside the pilots' hall, without anyone having to walk down to the quay.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "After the Corran Belle was lost through a misjudged tide, the Guild offered the prize for a machine that showed the tide's state inside the pilots' hall, so no one had to go down to the quay to check it.",
+          "id": "q-01",
+          "options": [
+            "To reward the captain who had grounded the Corran Belle for his service to the town",
+            "To pay for dredging the river Halvren so larger ships could enter the harbour",
+            "To fund a lighthouse that would warn sailors of shoals near the river mouth",
+            "To obtain a device that displayed the tide's state inside the pilots' hall without anyone walking down to the quay"
+          ],
+          "stem": "Why did the Brelwick Guild of Pilots offer a prize of three hundred crowns for a new machine?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 789,
+              "char_start": 678,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0001",
+              "quote": "The prize was won in 1771 by Mara Telloway, a clockmaker's widow who had kept her late husband's workshop open.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "The passage states that the prize was won in 1771 by Mara Telloway, whose machine was later known as the Halvren tide clock.",
+          "id": "q-02",
+          "options": [
+            "1859",
+            "1772",
+            "1764",
+            "1771"
+          ],
+          "stem": "In what year was the prize offered by the Brelwick Guild of Pilots for a machine showing the state of the tide won?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 1512,
+              "char_start": 1398,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "Because of this ratio, a rise of the water by four feet turns the slow wheel through only one quarter of a circle.",
+              "supports_options": [
+                0,
+                2
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "A four-foot rise turns the slow wheel a quarter of a circle, so a rise of eight feet, twice that amount, turns it half a circle.",
+          "id": "q-03",
+          "options": [
+            "One quarter of a circle",
+            "A full circle",
+            "Half a circle",
+            "One eighth of a circle"
+          ],
+          "stem": "In the tide clock, if the water rises eight feet, through what fraction of a full circle does the slow wheel turn?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2228,
+              "char_start": 2106,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "but the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 3437,
+              "char_start": 3304,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+              "supports_options": [
+                2,
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            2,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "The float follows the average level of the water it is connected to, and the pipe only smooths out fast waves, so slow rain-driven rises pass through to the dial and look like tide. The Callan Ferry lake level depends mainly on rain, so the clock would mostly show rainfall. The pipe does not block slow changes, and the ratchet stops the red hand from falling, so it keeps the highest level.",
+          "id": "q-04",
+          "options": [
+            "The narrow inlet pipe would filter out slow changes in level, so the rain-driven rises would be ignored by the float.",
+            "The red hand would drop back with the main hand when the lake level fell, so the day's highest level would be lost.",
+            "Its float would respond to slow rain-driven rises in level, so the dial would show those rises as if they were tidal.",
+            "Its dial would mostly reflect rainfall rather than the tide, because the lake's level changes with rain far more than with the tide."
+          ],
+          "stem": "The Halvren tide clock works by a float that rises with the water level in a chamber fed by a slow pipe, and its red hand is held by a ratchet. If this clock were installed at a harbour on a lake joined to the sea by a long canal, where the water level changes more with rain than with the tide, which statements about its readings would be correct? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2914,
+              "char_start": 2796,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Telloway replaced the copper parts in 1776 with an alloy of tin and lead that the Brelwick foundries called pewterine.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "easy",
+          "explanation": "The passage states that in 1776 Telloway replaced the copper parts with an alloy of tin and lead that the Brelwick foundries called pewterine.",
+          "id": "q-05",
+          "options": [
+            "Brass mixed with fresh river sand",
+            "An alloy of tin and lead",
+            "Pure iron coated with green enamel",
+            "Oak reinforced with bronze fittings"
+          ],
+          "stem": "What metal-based material did Telloway use in 1776 to replace the copper parts of the float chamber and pipe of the Brelwick tide clock, a material the local foundries called pewterine?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 2987,
+              "char_start": 2915,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Pewterine resists brackish water far better than copper, but it is soft.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 2794,
+              "char_start": 2654,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "In 1775 the pipe cracked during a storm and the clock showed a false low tide for two days, during which a fishing boat struck the old pier.",
+              "supports_options": [
+                0
+              ]
+            }
+          ],
+          "correct_indices": [
+            2
+          ],
+          "difficulty": "medium",
+          "explanation": "Copper turned green and brittle in the brackish river water, and pewterine resists that water far better than copper, though it is softer and needed a thicker chamber. The other options contradict the passage: pewterine is softer, not harder, the chamber had to be thicker, and the storm produced a false low tide.",
+          "id": "q-06",
+          "options": [
+            "The copper pipe had caused the clock to display a false high tide during the 1775 storm",
+            "Pewterine was harder than copper, so it resisted storm damage better during rough weather",
+            "Pewterine withstood the salty-fresh river water much better than copper, although it was softer",
+            "Pewterine allowed a thinner float chamber, which made the clock lighter and removed the need for a new frame"
+          ],
+          "stem": "Why did Telloway replace the copper float chamber and pipe with a tin-and-lead alloy in 1776?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3437,
+              "char_start": 3259,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 1203,
+              "char_start": 1128,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0002",
+              "quote": "As the tide rises, river water enters the chamber and lifts a hollow float.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 2228,
+              "char_start": 2031,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "Waves and wakes make the river surface jump up and down every few seconds, but the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            3
+          ],
+          "difficulty": "hard",
+          "explanation": "The float rises with whatever raises the water in its chamber, so at Callan Ferry rainfall changes the reading far more than the tide does. The narrow pipe admits water slowly, so the float tracks the average level rather than each wave. The red hand keeps the highest level reached, not the lowest, and the tide tables were described as less exact than the clock, which was removed because they could be carried on board.",
+          "id": "q-07",
+          "options": [
+            "The printed tide tables introduced by the Guild around 1840 were more exact than the clock on stormy days, which is why the clock was removed.",
+            "At Callan Ferry the clock often gave misleading readings, because its float reacts to any change in water level, including rain-driven rises, not only to the tide.",
+            "The red memory hand is reset every morning and then drops as the water falls, so it shows the lowest level reached during the day.",
+            "A passing wake or wave would barely move the float, because the narrow pipe admits water only slowly and the float follows the average river level."
+          ],
+          "stem": "Which statements about how the Halvren tide clock's float responds to the water are correct? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3437,
+              "char_start": 3259,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+              "supports_options": [
+                3
+              ]
+            },
+            {
+              "char_end": 3527,
+              "char_start": 3439,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "By 1840 the Guild had begun to publish printed tide tables calculated a year in advance.",
+              "supports_options": [
+                2
+              ]
+            },
+            {
+              "char_end": 3756,
+              "char_start": 3661,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The Brelwick clock was taken out of the pilots' hall in 1859 and is now kept in the town museum",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1,
+            2,
+            3
+          ],
+          "difficulty": "easy",
+          "explanation": "The passage states that the Callan Ferry clock never worked well, that by 1840 the Guild published printed tide tables calculated a year in advance, and that the Brelwick clock left the pilots' hall in 1859 for the town museum. It says the tables were less exact than the clock on stormy days, so the claim that they were more exact is wrong.",
+          "id": "q-08",
+          "options": [
+            "The printed tide tables were more exact than the clock on stormy days",
+            "The Brelwick clock was moved out of the pilots' hall into a town museum in 1859",
+            "The Guild had begun publishing printed tide tables calculated a year in advance by 1840",
+            "The clock installed at Callan Ferry never worked well"
+          ],
+          "stem": "Which of the following statements about the Guild of Pilots' tide-measuring clocks and printed tide tables are supported by their history? (select all that apply)",
+          "type": "multiple"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3437,
+              "char_start": 3259,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+              "supports_options": [
+                3
+              ]
+            }
+          ],
+          "correct_indices": [
+            3
+          ],
+          "difficulty": "medium",
+          "explanation": "The Callan Ferry harbour lies on a lake joined to the sea by a long canal, so its water level changes with the rain far more than with the tide. A clock suited to tidal changes therefore worked poorly there.",
+          "id": "q-09",
+          "options": [
+            "Its water level was almost unaffected by weather, so the clock should have kept good time",
+            "Its water level responded more to the tide than to rainfall",
+            "It stood on the open coast, with no lake or canal linking it to the sea",
+            "Its water level responded more to rainfall than to the tide"
+          ],
+          "stem": "What local condition made the harbour clock installed at Callan Ferry perform poorly?",
+          "type": "single"
+        },
+        {
+          "citations": [
+            {
+              "char_end": 3437,
+              "char_start": 3304,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0004",
+              "quote": "that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+              "supports_options": [
+                1
+              ]
+            },
+            {
+              "char_end": 2228,
+              "char_start": 2157,
+              "origin": "text_layer",
+              "page": null,
+              "passage_id": "p-0003",
+              "quote": "the float follows the average level of the river rather than each wave.",
+              "supports_options": [
+                1
+              ]
+            }
+          ],
+          "correct_indices": [
+            1
+          ],
+          "difficulty": "hard",
+          "explanation": "The clock's float follows the average level of the water it sits in, whatever causes the change. A harbour whose level is driven mainly by rain therefore gives readings of rainfall-driven changes, not of the tide. The clock was not reliable at Callan Ferry for exactly this reason.",
+          "id": "q-10",
+          "options": [
+            "The sea's tide times, delayed by the canal's length, because the float is fed through the canal",
+            "Changes in the lake's level caused by rain, which the float would follow in the same way it follows the tide",
+            "Only the highest water level of each day, because the ratchet would lock the red hand at that point",
+            "The tide height with the same six-minute lag found at Brelwick, since the mechanism is identical"
+          ],
+          "stem": "A tide clock built on the Brelwick design is installed at a harbour on a lake that is joined to the sea by a long canal, where the lake's level changes mostly with rainfall rather than the tide. What would the clock most likely show?",
+          "type": "single"
+        }
+      ],
+      "regenerations": 4,
+      "rejections": {
+        "difficulty_matches": 2,
+        "key_exact": 2
+      },
+      "replacements": 0,
+      "requested": 10,
+      "slots": [
+        {
+          "attempts": 1,
+          "difficulty": "hard",
+          "history": [],
+          "id": "s-01",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Pewterine resists brackish water far better than copper, but it is soft.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0001",
+                    "quote": "was installed in the pilots' hall in the spring of 1772 and remained in service, with several changes, until 1859.",
+                    "supports_options": [
+                      2
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  2
+                ],
+                "explanation": "Copper corroded in brackish water and pewterine, a tin and lead alloy, resisted it better but was soft. The clock was installed in 1772 and remained in service until 1859, about eighty-seven years. A narrower pipe gave a steadier reading with a delay, not a faster one, and the pewterine chamber was made thicker and heavier, not thinner.",
+                "options": [
+                  "Pewterine replaced copper because it resisted the brackish river water far better, although it was softer than copper.",
+                  "Halving the width of the inlet pipe made the clock follow each wave closely, giving a faster but less steady reading.",
+                  "The clock stayed in service in the pilots' hall for about eighty-seven years, from its 1772 installation until its removal in 1859.",
+                  "Switching to pewterine made the float chamber thinner, so the clock could be mounted on a lighter frame than before."
+                ],
+                "stem": "Which statements about the Halvren tide clock's materials, design changes and working life are correct?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "All correct options are directly stated in single passages; answering does not require inference or synthesis across multiple passages."
+                }
+              ]
+            }
+          ],
+          "id": "s-02",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-03",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-04",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "easy",
+          "history": [],
+          "id": "s-05",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-06",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 1
+        },
+        {
+          "attempts": 2,
+          "difficulty": "easy",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Telloway replaced the copper parts in 1776 with an alloy of tin and lead that the Brelwick foundries called pewterine.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The passage states that in 1776 Telloway replaced the copper parts with an alloy of tin and lead that the Brelwick foundries called pewterine.",
+                "options": [
+                  "An alloy of tin and lead called pewterine",
+                  "Pure iron coated with green enamel",
+                  "Oak reinforced with bronze fittings",
+                  "Brass mixed with fresh river sand"
+                ],
+                "stem": "What material did Telloway use in 1776 to replace the copper parts of the float chamber and pipe of the Brelwick tide clock?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2, 3]"
+                }
+              ]
+            }
+          ],
+          "id": "s-07",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 2
+        },
+        {
+          "attempts": 2,
+          "difficulty": "medium",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0004",
+                    "quote": "These tables were less exact than the clock on stormy days, but they could be carried on board, which the clock obviously could not.",
+                    "supports_options": [
+                      0
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0
+                ],
+                "explanation": "The passage says the printed tide tables were less exact than the clock on stormy days but could be carried on board, which the clock obviously could not. So their portability was the advantage.",
+                "options": [
+                  "They could be carried on board ships, which the clock could not be",
+                  "They predicted the tides more accurately than any mechanical clock",
+                  "They replaced the need for any pilot to consult the harbour water level",
+                  "They were calculated only on the day they were printed for each harbour"
+                ],
+                "stem": "Why were printed tide tables increasingly used by the Guild of Pilots from about 1840, even though they were less exact than the harbour clock on stormy days?",
+                "type": "single"
+              },
+              "failures": [
+                {
+                  "code": "key_exact",
+                  "detail": "not determinable: options [2]"
+                }
+              ]
+            }
+          ],
+          "id": "s-08",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 3
+        },
+        {
+          "attempts": 1,
+          "difficulty": "medium",
+          "history": [],
+          "id": "s-09",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "single",
+          "zone_id": 0
+        },
+        {
+          "attempts": 2,
+          "difficulty": "hard",
+          "history": [
+            {
+              "attempt": 1,
+              "candidate": {
+                "citations": [
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "Telloway's first pipe was a quarter of an inch wide; she later found that a pipe half as wide gave a steadier reading, at the cost of a delay of about six minutes behind the true tide.",
+                    "supports_options": [
+                      0
+                    ]
+                  },
+                  {
+                    "passage_id": "p-0003",
+                    "quote": "but the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+                    "supports_options": [
+                      3
+                    ]
+                  }
+                ],
+                "correct_indices": [
+                  0,
+                  3
+                ],
+                "explanation": "The narrower pipe steadied the reading but delayed it by about six minutes, so the displayed tide lagged. The pipe's slow exchange of water is why the float tracks the average level instead of each wave. The narrower pipe did not make the reading more sensitive to waves, and the red hand is driven by a ratchet that only lets it move forward, so it never falls back.",
+                "options": [
+                  "The displayed tide came about six minutes behind the true tide after the narrower pipe was used.",
+                  "The main hand would show each passing wave more sharply once the pipe was halved in width.",
+                  "The red hand would fall back with the main hand whenever the water level dropped during the day.",
+                  "The float follows the river's average level rather than each individual wave, because the pipe admits water slowly."
+                ],
+                "stem": "Telloway's first float pipe was a quarter inch wide, and she later found that a pipe half as wide gave a steadier reading. Which statements about the Halvren tide clock are correct?",
+                "type": "multiple"
+              },
+              "failures": [
+                {
+                  "code": "difficulty_matches",
+                  "detail": "Both correct options are directly stated in a single passage; answering does not require inference or synthesis across multiple passages, so the question is not hard."
+                }
+              ]
+            }
+          ],
+          "id": "s-10",
+          "replacement_of": null,
+          "status": "accepted",
+          "type": "multiple",
+          "zone_id": 1
+        }
+      ],
+      "usage_by_task": {
+        "embeddings": {
+          "calls": 25.0,
+          "cost_usd": 8.318000000000001e-05,
+          "input_tokens": 4159.0,
+          "output_tokens": 0.0
+        },
+        "generation": {
+          "calls": 14.0,
+          "cost_usd": 0.0,
+          "input_tokens": 40819.0,
+          "output_tokens": 17901.0
+        },
+        "verification": {
+          "calls": 14.0,
+          "cost_usd": 0.007716869999999999,
+          "input_tokens": 28268.0,
+          "output_tokens": 15227.0
+        }
+      }
+    }
+  ],
+  "generation_cost_usd": 0.01617074,
+  "judge_averages": {},
+  "judge_calibrated": false,
+  "judge_cost_usd": 0.0,
+  "judge_note": "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont indicatifs et ne constituent pas un critère de sortie.",
+  "judge_skipped": true,
+  "latency_p50_s": 38.5695,
+  "latency_p95_s": 39.912749999999996,
+  "models": {
+    "embeddings": "openai/text-embedding-3-small",
+    "generation": "anthropic/claude-haiku-5.5",
+    "judge": "google/gemini-4-hydrogen",
+    "verification": "openai/gpt-oss-120b"
+  },
+  "prompt_versions": {
+    "difficulty_rubric": "6984f819d42d",
+    "generation": "036b1da10990",
+    "judge": "03b91c2fe417",
+    "verification": "d24dc2fa7f02"
+  },
+  "reasoning": {
+    "generation": null,
+    "judge": null,
+    "verification": null
+  },
+  "suite": "fiction",
+  "total_cost_usd": 0.01617074,
+  "totals": {
+    "attempts": 29,
+    "cost_by_task": {
+      "embeddings": 0.00019606000000000002,
+      "generation": 0.0,
+      "verification": 0.015974679999999998
+    },
+    "cost_per_delivered_usd": 0.000808537,
+    "delivered": 20,
+    "delivery_rate": 1.0,
+    "first_pass_by_difficulty": {
+      "easy": {
+        "rejected": 3,
+        "slots": 6
+      },
+      "hard": {
+        "rejected": 3,
+        "slots": 6
+      },
+      "medium": {
+        "rejected": 3,
+        "slots": 8
+      }
+    },
+    "first_pass_rejections": 9,
+    "regenerations": 9,
+    "rejections": {
+      "difficulty_matches": 4,
+      "key_exact": 5
+    },
+    "rejections_by_difficulty": {
+      "easy": {
+        "key_exact": 3
+      },
+      "hard": {
+        "difficulty_matches": 3
+      },
+      "medium": {
+        "difficulty_matches": 1,
+        "key_exact": 2
+      }
+    },
+    "replacements": 0,
+    "requested": 20,
+    "tokens_by_task": {
+      "embeddings": {
+        "calls": 51.0,
+        "cost_usd": 0.00019606000000000002,
+        "input_tokens": 9803.0,
+        "output_tokens": 0.0
+      },
+      "generation": {
+        "calls": 29.0,
+        "cost_usd": 0.0,
+        "input_tokens": 84037.0,
+        "output_tokens": 38565.0
+      },
+      "verification": {
+        "calls": 29.0,
+        "cost_usd": 0.015974679999999998,
+        "input_tokens": 59771.0,
+        "output_tokens": 30686.0
+      }
+    }
+  }
+}

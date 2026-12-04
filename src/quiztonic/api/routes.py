@@ -1,0 +1,155 @@
+import uuid
+from typing import Annotated, Any
+
+import structlog
+from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
+from pydantic import ValidationError
+
+from quiztonic import __version__
+from quiztonic.api.auth import require_api_key
+from quiztonic.api.deps import CatalogDep, ServiceDep, SettingsDep
+from quiztonic.api.schemas import Problem, QuizFromTextRequest
+from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
+from quiztonic.domain.options import QuizOptions
+from quiztonic.domain.report import QuizResult
+from quiztonic.domain.sources import FileSource, TextSource
+
+router = APIRouter()
+
+_CHUNK_BYTES = 1024 * 1024
+_COMMON_PROBLEMS = {
+    401: "Missing or invalid API key.",
+    422: "Invalid request, unusable document or no valid question.",
+    503: "Model provider unavailable or credit limit reached.",
+}
+
+
+def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
+    return {code: {"model": Problem, "description": text} for code, text in descriptions.items()}
+
+
+_TEXT_PROBLEMS = _problems(
+    {
+        400: "The JSON body is not valid JSON.",
+        413: "Payload or document length above the limits.",
+        **_COMMON_PROBLEMS,
+    }
+)
+_FILE_PROBLEMS = _problems(
+    {
+        400: "The options field is not valid JSON, or the multipart form is malformed.",
+        413: "File size, page count, pages to read by OCR or document length above the limits.",
+        415: "The file format is not accepted; the message names it and lists the accepted "
+        "formats (PDF, Markdown, plain text).",
+        **_COMMON_PROBLEMS,
+    }
+)
+
+ApiKeyId = Annotated[str, Depends(require_api_key)]
+
+
+@router.get("/health")
+async def health() -> dict[str, str]:
+    return {"status": "ok", "version": __version__}
+
+
+@router.get(
+    "/ready",
+    responses={503: {"model": Problem, "description": "Model catalog check failing."}},
+)
+async def ready(catalog: CatalogDep) -> dict[str, str]:
+    if catalog is None:
+        raise UpstreamUnavailable("The model catalog has not been checked yet.")
+    check = await catalog.current()
+    if not check.ok:
+        raise UpstreamUnavailable(
+            "The OpenRouter model catalog check is failing; the server logs give the reasons."
+        )
+    return {"status": "ready"}
+
+
+@router.post("/quizzes", responses=_TEXT_PROBLEMS)
+async def create_quiz(
+    body: QuizFromTextRequest,
+    request: Request,
+    service: ServiceDep,
+    api_key_id: ApiKeyId,
+) -> QuizResult:
+    """Generate a quiz from plain text or Markdown."""
+    source = TextSource(
+        text=body.source.text, format="markdown" if body.source.type == "markdown" else "plain"
+    )
+    return await _generate(service, source, body.options, request, api_key_id)
+
+
+@router.post("/quizzes/from-file", responses=_FILE_PROBLEMS)
+async def create_quiz_from_file(
+    request: Request,
+    service: ServiceDep,
+    settings: SettingsDep,
+    api_key_id: ApiKeyId,
+    file: Annotated[
+        UploadFile,
+        File(
+            description="The document: a PDF, or a Markdown (.md) or plain-text (.txt) file in "
+            "UTF-8 or in UTF-16 with a byte order mark. The format is read from the content."
+        ),
+    ],
+    options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",
+) -> QuizResult:
+    """Generate a quiz from an uploaded file: PDF, Markdown or plain text."""
+    parsed = _parse_options(options)
+    data = await _read_limited(file, settings.limits.max_file_mb)
+    return await _generate(
+        service, FileSource(data=data, filename=file.filename), parsed, request, api_key_id
+    )
+
+
+async def _generate(
+    service: ServiceDep,
+    source: TextSource | FileSource,
+    options: QuizOptions,
+    request: Request,
+    api_key_id: str,
+) -> QuizResult:
+    trace_id = uuid.uuid7()
+    # RequestContextMiddleware puts it in the X-Trace-ID header of the response, errors
+    # included, and every later log line of the request carries it (DESIGN section 14).
+    request.state.trace_id = str(trace_id)
+    structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
+    return await service.generate(
+        source,
+        options,
+        request_id=str(request.state.request_id),
+        trace_id=trace_id,
+        api_key_id=api_key_id,
+    )
+
+
+def _parse_options(raw: str) -> QuizOptions:
+    try:
+        return QuizOptions.model_validate_json(raw)
+    except ValidationError as exc:
+        # Only location, message and type: never the submitted text.
+        details = exc.errors(include_input=False, include_url=False, include_context=False)
+        if any(error["type"] == "json_invalid" for error in details):
+            raise InvalidRequest("The 'options' form field is not valid JSON.") from None
+        errors = [
+            {"loc": ("form", "options", *error["loc"]), "msg": error["msg"], "type": error["type"]}
+            for error in details
+        ]
+        raise RequestValidationError(errors) from None
+
+
+async def _read_limited(file: UploadFile, max_file_mb: int) -> bytes:
+    """Read the upload in chunks, stopping as soon as the limit is exceeded."""
+    limit = max_file_mb * 1024 * 1024
+    chunks: list[bytes] = []
+    size = 0
+    while chunk := await file.read(_CHUNK_BYTES):
+        size += len(chunk)
+        if size > limit:
+            raise PayloadTooLarge(f"The file is above the maximum of {max_file_mb} MB.")
+        chunks.append(chunk)
+    return b"".join(chunks)

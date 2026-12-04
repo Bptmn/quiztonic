@@ -1,0 +1,143 @@
+{
+  "day": "2026-12-04",
+  "model": "google/gemini-3.1-flash-lite",
+  "reasoning": null,
+  "generation_model": "anthropic/claude-haiku-5.5",
+  "verification_model": "openai/gpt-oss-120b",
+  "deadline_s": 120.0,
+  "budget_usd": 0.2,
+  "spent_usd": 0.1405385878,
+  "stopped_by_budget": false,
+  "cases": [
+    {
+      "case": "gen-fr-pdf-scan-copier",
+      "set": "synthetic",
+      "requested": 10,
+      "delivered": 10,
+      "latency_s": 88.253,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "ocr_failed_pages": [],
+      "skipped_pages": [],
+      "citations": 14,
+      "ocr_citations": 14,
+      "cost_usd": 0.026371572399999998,
+      "cost_by_task": {
+        "ocr": 0.005299999999999999,
+        "embeddings": 0.00011067999999999999,
+        "generation": 0.0144041,
+        "verification": 0.00561647,
+        "blind": 0.0009403224
+      },
+      "warnings": [],
+      "error": null
+    },
+    {
+      "case": "gen-mixed-pdf-text-and-scan",
+      "set": "synthetic",
+      "requested": 10,
+      "delivered": 10,
+      "latency_s": 46.991,
+      "ocr_pages": [
+        3
+      ],
+      "ocr_failed_pages": [],
+      "skipped_pages": [],
+      "citations": 16,
+      "ocr_citations": 3,
+      "cost_usd": 0.020991097,
+      "cost_by_task": {
+        "ocr": 0.00134975,
+        "embeddings": 0.00010465999999999999,
+        "generation": 0.0138192,
+        "verification": 0.005469491,
+        "blind": 0.000247996
+      },
+      "warnings": [],
+      "error": null
+    },
+    {
+      "case": "vector-fr-revolution-francaise",
+      "set": "synthetic",
+      "requested": 10,
+      "delivered": 10,
+      "latency_s": 63.268,
+      "ocr_pages": [
+        1,
+        2,
+        3
+      ],
+      "ocr_failed_pages": [],
+      "skipped_pages": [],
+      "citations": 16,
+      "ocr_citations": 16,
+      "cost_usd": 0.028081151,
+      "cost_by_task": {
+        "ocr": 0.00445425,
+        "embeddings": 0.0001155,
+        "generation": 0.0159746,
+        "verification": 0.007314866,
+        "blind": 0.000221935
+      },
+      "warnings": [],
+      "error": null
+    },
+    {
+      "case": "gen-fr-pdf-31-scanned-pages-first-30",
+      "set": "latency",
+      "requested": 10,
+      "delivered": 10,
+      "latency_s": 48.589,
+      "ocr_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "ocr_failed_pages": [],
+      "skipped_pages": [],
+      "citations": 15,
+      "ocr_citations": 15,
+      "cost_usd": 0.06509476740000002,
+      "cost_by_task": {
+        "ocr": 0.04277250000000001,
+        "embeddings": 0.0004919599999999999,
+        "generation": 0.0159224,
+        "verification": 0.005168973,
+        "blind": 0.0007389344
+      },
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+"""Application settings (DESIGN section 13)."""
+
+import re
+from typing import Annotated, Literal, Self
+
+from pydantic import AliasChoices, BaseModel, Field, SecretStr, field_validator, model_validator
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+
+from quiztonic.observability.logging import LogFormat
+
+
+def model_family(model_id: str) -> str:
+    """Return the provider prefix of a model id (the part before the first ``/``)."""
+    return model_id.split("/", 1)[0]
+
+
+_SHA256_HEX = re.compile(r"[0-9a-f]{64}")
+
+
+def _split_commas(value: object) -> object:
+    if isinstance(value, str):
+        return [item.strip() for item in value.split(",") if item.strip()]
+    return value
+
+
+class ModelSettings(BaseModel):
+    generation: str = "anthropic/claude-haiku-5.5"
+    verification: str = "openai/gpt-oss-120b"
+    embeddings: str = "openai/text-embedding-3-small"
+    judge: str = "google/gemini-4-hydrogen"
+    # Blind check of undetermined options (DESIGN section 9.3): a third family, unlike both the
+    # generator and the verifier (evals/results/UNDETERMINED.md).
+    blind: str = "deepseek/deepseek-v4-flash-0731"
+    # OCR of PDF pages without a usable text layer (DESIGN section 4.2, C-36): any family, as
+    # long as the model reads images (checked against the catalog at startup).
+    ocr: str = "google/gemini-3.1-flash-lite"
+
+
+def family_errors(models: ModelSettings) -> list[str]:
+    """Family clashes between the generation, verification and blind-check models (D7).
+
+    The blind solver judges the options the verifier could not determine, without the key: from
+    the generator's family it would share the blind spot that let it write the distractor, and
+    from the verifier's family the one that left the option undetermined.
+    """
+    generator = model_family(models.generation)
+    verifier = model_family(models.verification)
+    blind = model_family(models.blind)
+    errors: list[str] = []
+    if generator == verifier:
+        errors.append(f"generation and verification models share the same family ({generator!r})")
+    if blind in (generator, verifier):
+        errors.append(
+            f"the blind-check model must not share a family with the generation or "
+            f"verification model ({blind!r})"
+        )
+    return errors
+
+
+ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"]
+
+
+class ReasoningSettings(BaseModel):
+    """Per-task OpenRouter reasoning effort; unset keeps the model's own default.
+
+    The blind solver defaults to ``low``, the effort measured in evals/results/UNDETERMINED.md.
+    """
+
+    generation: ReasoningEffort | None = None
+    verification: ReasoningEffort | None = None
+    judge: ReasoningEffort | None = None
+    blind: ReasoningEffort | None = "low"
+    ocr: ReasoningEffort | None = None
+
+    @field_validator("generation", "verification", "judge", "blind", "ocr", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        """An empty variable (``QUIZTONIC_REASONING__X=``) keeps the model's default."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+
+class Limits(BaseModel):
+    max_file_mb: int = Field(default=20, ge=1)
+    max_pages: int = Field(default=100, ge=1)
+    max_chars: int = Field(default=250_000, ge=1)
+    min_chars: int = Field(default=500, ge=0)
+    # Pages sent to OCR in one request (F-35): above it, pages without a usable text layer get
+    # a 413 before any spend (DESIGN section 4.6).
+    max_ocr_pages: int = Field(default=30, ge=1)
+
+    @model_validator(mode="after")
+    def _min_below_max(self) -> Self:
+        if self.min_chars > self.max_chars:
+            raise ValueError("min_chars must not be greater than max_chars")
+        return self
+
+
+class GenerationSettings(BaseModel):
+    deadline_s: float = Field(default=120, gt=0)
+    attempt_budget_factor: float = Field(default=2.0, gt=0)
+    max_regenerations: int = Field(default=2, ge=0)
+    max_concurrency: int = Field(default=10, ge=1)
+    min_attempt_s: float = Field(default=15, ge=0)
+    llm_timeout_s: float = Field(default=60, gt=0)
+    blind_timeout_s: float = Field(default=60, gt=0)
+    # DESIGN C-38: cost levers. ``prompt_cache`` marks the generation system prompt, identical
+    # for every slot of a document, as a provider cache breakpoint (Anthropic: reads at 0.1x).
+    # ``batch_size`` > 1 writes the first attempt of the initial wave in one call per group of
+    # that many slots; regenerations and replacements stay one call per slot.
+    prompt_cache: bool = True
+    batch_size: int = Field(default=1, ge=1, le=10)
+
+
+class OcrSettings(BaseModel):
+    """OCR of PDF pages without a usable text layer by a vision model (DESIGN section 4.2).
+
+    ``budget_s`` bounds the whole OCR phase inside the request deadline: a page still running
+    when it runs out is reported in ``ocr_failed_pages`` and the quiz is made from the rest.
+    ``max_output_tokens`` bounds one page: the densest corpus page (8,200 characters) takes about
+    2,500 tokens, while a model caught in a repetition loop (the dot leaders of a table of
+    contents) would otherwise write, and bill, up to its own maximum. ``side_px`` is the longest
+    side of a rendered page in pixels, whatever its paper size (an A4 page at 150 dpi is 1,754
+    pixels high), so a large page costs no more image tokens than an A4 page.
+    """
+
+    enabled: bool = True
+    budget_s: float = Field(default=25, gt=0)
+    max_concurrency: int = Field(default=10, ge=1)
+    side_px: int = Field(default=1754, ge=512, le=3000)
+    max_output_tokens: int = Field(default=8000, ge=256)
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="QUIZTONIC_",
+        env_nested_delimiter="__",
+        env_file=".env",
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+
+    openrouter_api_key: SecretStr = Field(
+        validation_alias=AliasChoices("OPENROUTER_API_KEY", "openrouter_api_key")
+    )
+    api_key_hashes: Annotated[list[str], NoDecode]
+    models: ModelSettings = Field(default_factory=ModelSettings)
+    reasoning: ReasoningSettings = Field(default_factory=ReasoningSettings)
+    allow_same_family: bool = False
+    openrouter_data_collection: Literal["allow", "deny"] = "deny"
+    openrouter_zdr: bool = False
+    generation: GenerationSettings = Field(default_factory=GenerationSettings)
+    limits: Limits = Field(default_factory=Limits)
+    ocr: OcrSettings = Field(default_factory=OcrSettings)
+    cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
+    demo_enabled: bool = True
+    log_format: LogFormat = "auto"
+
+    @field_validator("api_key_hashes", "cors_origins", mode="before")
+    @classmethod
+    def _parse_comma_separated(cls, value: object) -> object:
+        return _split_commas(value)
+
+    @field_validator("api_key_hashes")
+    @classmethod
+    def _check_key_hashes(cls, hashes: list[str]) -> list[str]:
+        # Never name the offending entry: the message must not echo configuration values.
+        normalized = [key_hash.lower() for key_hash in hashes]
+        if not all(_SHA256_HEX.fullmatch(key_hash) for key_hash in normalized):
+            raise ValueError(
+                "every API key hash must be a SHA-256 hex digest (64 hexadecimal characters); "
+                "generate one with `quiztonic hash-key`"
+            )
+        return normalized
+
+    @model_validator(mode="after")
+    def _reject_same_family(self) -> Self:
+        if not self.allow_same_family and (errors := family_errors(self.models)):
+            raise ValueError(
+                "; ".join(errors)
+                + "; use different families or set QUIZTONIC_ALLOW_SAME_FAMILY=true"
+            )
+        return self

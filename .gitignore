@@ -1,6 +1,16 @@
 .env
+.env.*
+!.env.example
 .superpowers/
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+dist/
+evals/datasets/corpus/downloads/
+evals/datasets/corpus/generated/
+evals/datasets/bench-v*/downloads/
+.cache/

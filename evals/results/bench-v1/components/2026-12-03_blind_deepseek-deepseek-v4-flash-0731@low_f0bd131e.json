@@ -1,0 +1,2164 @@
+{
+  "budget_usd": 0.06,
+  "cost_per_call_usd": 0.00039690143437499996,
+  "date": "2026-12-03",
+  "input_tokens_per_call": 1848.609375,
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "outcomes": [
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-fr-revolution-francaise",
+      "error": null,
+      "key": "5f90a343a3a17231",
+      "options": [
+        "Leur salle de réunion habituelle était fermée ce jour-là",
+        "Le roi leur avait ordonné de siéger dans cette salle pour voter",
+        "Les privilégiés avaient exigé un vote séparé par ordre dans cette salle",
+        "Ils voulaient dissoudre les états généraux après le vote par ordre"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que le 20 juin 1789, « trouvant leur salle fermée », les députés du tiers état se réunirent dans la salle du Jeu de paume.",
+        "Le roi ne leur avait pas ordonné de siéger dans cette salle, c'est parce qu'ils trouvèrent leur salle fermée qu'ils s'y réunirent.",
+        "Les privilégiés défendaient le vote par ordre, mais rien n'indique qu'ils avaient exigé que le tiers état siège dans la salle du Jeu de paume.",
+        "Les députés du tiers état ne voulaient pas dissoudre les états généraux, ils s'étaient au contraire proclamés Assemblée nationale."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Le 20 juin 1789, pourquoi les députés du tiers état se retrouvent-ils dans la salle du Jeu de paume plutôt que dans leur lieu de réunion habituel ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "key": "5b0b20eeb5656ea5",
+      "options": [
+        "Because the Pacific plate carries earlier volcanoes away from the hotspot as it moves, while new ones form over it",
+        "Because the hotspot plume slowly migrates across the seafloor, leaving older islands behind it",
+        "Because the islands sink under their own weight, so the oldest ones are pushed deepest below the ocean surface",
+        "Because the subduction of the plate beneath neighbouring islands destroys the youngest volcanoes first"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that as the Pacific plate drifts northwest over a stationary hotspot, it carries older volcanoes away while new ones form, making islands older with distance from the active hotspot.",
+        "The passage explicitly describes the hotspot as a stationary plume, not a migrating one, so this option contradicts the source.",
+        "The passage does not mention islands sinking under their own weight, and this option does not explain why older islands are farther from the hotspot.",
+        "The passage attributes the island chain to plate motion over a hotspot, not to subduction destroying younger volcanoes, and no such mechanism is mentioned."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Why do the oldest islands in the Hawaiian chain lie farthest from the currently active hotspot?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-en-plate-tectonics",
+      "error": null,
+      "key": "d267aa636b56658c",
+      "options": [
+        "Networks of satellite-based GPS receivers tracking station positions over time",
+        "Seismic tomography mapping the density of the mantle beneath ocean basins",
+        "Radiocarbon dating of fossils found on opposite continental coasts",
+        "Magnetometer surveys recording reversals in the seafloor's magnetic stripes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that GPS receiver networks measure plate motion directly with millimetre precision, showing North America and Europe moving apart.",
+        "Seismic tomography maps mantle density but does not directly observe the movement of plates over time.",
+        "Radiocarbon dating of fossils is not used to measure plate motion directly and is limited to recent organic materials, not tectonic movement.",
+        "Magnetometer surveys of seafloor magnetic stripes provide historical evidence for seafloor spreading, not direct observation of current plate movement."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Which measurement method allows scientists today to observe the movement of tectonic plates directly, showing for example that North America and Europe are drifting apart?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "mini-en-vaccines",
+      "error": null,
+      "key": "ecf6f6b0da57c7fc",
+      "options": [
+        "Edward Jenner",
+        "Louis Pasteur",
+        "Robert Koch",
+        "Joseph Lister"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that in 1796 the English physician Edward Jenner inoculated a boy named James Phipps with material from a cowpox sore to show protection against smallpox.",
+        "Louis Pasteur developed vaccines in the 1880s, not the late 1700s cowpox inoculation described in the passages.",
+        "Robert Koch is not mentioned in the passages and is not associated with the cowpox inoculation of a boy against smallpox.",
+        "Joseph Lister is known for antiseptic surgery, not for the cowpox inoculation experiment described in the passages."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Which English physician, in the late 1700s, inoculated a boy with material from a cowpox sore to show protection against smallpox?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "key": "62fbd31cd2310b9d",
+      "options": [
+        "The float would rise with rain-swollen water, so the dial would show a height that is not driven by the tide",
+        "The ratchet would lock the main hand, so the dial would stay still regardless of the water level",
+        "The pipe would clog with brackish water, so the float would stop responding to any water at all",
+        "The red hand would reset to zero each hour, so the highest level reached would be lost"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage says the Callan Ferry clock never worked well because its lake harbour's water level changes with rain far more than with the tide, so the float would rise with rain-swollen water and the dial would show a height not driven by the tide.",
+        "The ratchet drives only the memory wheel forward and does not lock the main hand, which is driven by the slow wheel.",
+        "The passage describes brackish water corroding copper, not clogging the pipe, and says pewterine resists brackish water.",
+        "The red hand is reset by hand every morning at six, not automatically each hour."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "A tide clock built on the same float-and-pipe design as the Halvren clock is fitted at a harbour whose water level rises mainly with rain flowing through a lake, not with the sea tide. What would most likely happen to its readings?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-en-halvren-tide-clock",
+      "error": null,
+      "key": "926955d25379ad0c",
+      "options": [
+        "Its float follows the water level, so in a harbour where rain changes the level far more than the tide, its readings mislead pilots about the tide",
+        "Its memory wheel is driven by the climbing wheel, so rain-driven rises are counted twice on the dial",
+        "Its copper pipe corrodes quickly in lake water, so the float chamber cracks soon after installation",
+        "Its slow wheel has four times as many teeth as the climbing wheel, so the main hand overstates every rise in the water"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Callan Ferry's water level changes with rain far more than with the tide, so a float that follows water level would mislead pilots about the tide.",
+        "The memory wheel is driven by the slow wheel through a ratchet, not by the climbing wheel, and rain-driven rises are not described as counted twice.",
+        "The copper corrosion problem is described for brackish river water at Brelwick, not for lake water, and the passage does not say the float chamber cracks at Callan Ferry.",
+        "The gear ratio makes the main hand show water height correctly, not overstate it, and the passage gives no support for this claim."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "The Brelwick-style tide clock works by letting a float rise with the water level in a harbour. Why did the clock installed at Callan Ferry never work well?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "a6d12274d8542e7b",
+      "options": [
+        "Il s'enferma dans un enseignement très technique et s'isola du reste de l'École",
+        "Il quitta l'égyptologie pour la politique dès ses débuts",
+        "Ses copies d'inscriptions furent jugées inexactes par ses pairs",
+        "Il refusa de publier ses travaux dans les revues savantes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that Lefébure “s’enferma dans un enseignement très technique et s’isola si complètement du reste de l’École” that he remained almost without influence.",
+        "Nothing in the passages suggests Lefébure left Egyptology for politics; his career remained in academic and archaeological posts.",
+        "The passage instead praises the exactness of his copies, comparing them favorably to those of Lepsius, Mariette, Dümichen, and Rougé.",
+        "The passages show Lefébure published extensively in many scholarly journals, so refusing to publish is contradicted by the evidence."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Malgré sa connaissance approfondie des textes religieux égyptiens et ses qualités de finesse et de clarté, pourquoi Lefébure a-t-il eu presque aucune influence sur le développement de l'égyptologie ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "a694dc2014cd2db9",
+      "options": [
+        "Maître de conférences à la Faculté des Lettres de Lyon",
+        "Directeur de la Mission archéologique du Caire",
+        "Assistant chargé de répéter le cours d'archéologie égyptienne",
+        "Suppléant de cours au Collège de France"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Aucun passage ne mentionne une nomination de Maspero comme maître de conférences à la Faculté des Lettres de Lyon.",
+        "La direction de la Mission archéologique du Caire n'est liée qu'aux années 1880-1881, et non à 1869.",
+        "Le passage indique qu'en 1869 Maspero fut nommé « répétiteur du cours d'archéologie égyptienne » à l'École pratique des hautes études, ce qui correspond à un assistant chargé de répéter ce cours.",
+        "Les passages évoquent l'enseignement de Maspero au Collège de France, mais non une fonction de suppléant obtenue en 1869."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "En 1869, peu après ses premiers mémoires, quelle fonction Gaston Maspero obtient-il à l'École pratique des hautes études, fondée par Victor Duruy ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "7d64ea0a60bf8913",
+      "options": [
+        "Créer au Caire une école d'études inspirée de celle d'Athènes, consacrée aux monuments grecs",
+        "Fonder à Alexandrie un musée d'antiquités grecques destiné aux visiteurs étrangers",
+        "Instituer au Collège de France une chaire d'arabe réservée aux étudiants égyptiens",
+        "Lancer à Memphis des fouilles permanentes confiées à l'École des hautes études"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that in 1873 Maspero proposed to the French government to create in Cairo a school analogous to the one at Athens for the study of Greek monuments, which matches this option.",
+        "The passage mentions an attempt to establish a Greco-Roman museum in Alexandria, but this was later and not a project submitted to the French government in 1873.",
+        "No passage supports a proposal to create an Arabic chair at the Collège de France for Egyptian students.",
+        "The passage mentions Memphis only in connection with later works (Sérapéum, Mastabas) and not as a project submitted in 1873."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel projet Gaston Maspero soumit-il au gouvernement français en 1873 concernant l'étude de l'Égypte ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "9e6b332b443852a9",
+      "options": [
+        "Parce que sa disparition soudaine laisserait vacant un poste en Égypte que la France tenait à conserver",
+        "Parce que l'Exposition universelle de 1867 avait mis fin à son crédit auprès des autorités égyptiennes",
+        "Parce que la victoire de 1870-1871 avait conduit la France à abandonner ses fouilles de Boulaq",
+        "Parce que les fouilles de Dendérah étaient interrompues faute de financement de la part de l'Égypte"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage dit explicitement que l'on craignait de voir Mariette disparaître soudain, « laissant vacante en Égypte une place que la France avait intérêt à conserver ».",
+        "Le texte affirme au contraire que l'Exposition universelle de 1867 marqua l'apogée du crédit de Mariette en Égypte, et non la fin de ce crédit.",
+        "Le texte indique que la victoire de 1870-1871 renforça l'influence allemande, mais ce n'est pas elle qui fit abandonner les fouilles de Boulaq, et la France ne les abandonna pas.",
+        "Aucun passage ne mentionne une interruption des fouilles de Dendérah faute de financement égyptien; Dendérah est seulement cité parmi les publications de Mariette."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi craignait-on, lorsque la santé de Mariette se dégrada gravement, que la France perde sa place en Égypte ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "e8937b4bdd693032",
+      "options": [
+        "Restituer sur le terrain la topographie du Caire décrite par Makrîzî",
+        "Explorer les temples et les tombeaux de Thèbes",
+        "Rechercher les restes de littérature copte dans les monastères du Said",
+        "Faire paraître dans le Journal des Débats les volumes des Mémoires"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que Maspero assignait aux arabisants la tâche de restituer sur le terrain la topographie du Caire de Makrîzî.",
+        "Le passage précise que les égyptologues étaient occupés à explorer les temples et les tombeaux thébains.",
+        "Le passage indique que Maspero occupait les égyptologues à rechercher dans les monastères du Said les pauvres débris de la littérature copte.",
+        "Aucun passage ne mentionne le Journal des Débats comme support de publication des Mémoires de la Mission."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Au sein de la Mission archéologique du Caire dirigée par Maspero, quelles tâches étaient confiées aux différents spécialistes ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "3ebd55f4ed5ecaa1",
+      "options": [
+        "Décoder les écrits anciens",
+        "Explorer le sol et copier les inscriptions en Égypte",
+        "Établir la grammaire des documents thébains",
+        "Publier les travaux inachevés de son père"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Chabas, working in Chalon-sur-Saône, applied himself especially to the decipherment of texts, which corresponds to decoding ancient writings.",
+        "The passage attributes exploring the soil and copying inscriptions in Egypt to Mariette, not to Chabas.",
+        "The passage attributes establishing the grammar of second-period Theban documents to E. de Rougé, not to Chabas.",
+        "Nothing in the passages indicates that Chabas's main activity was publishing his father's unfinished works."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Chabas, qui travaillait en province à Chalon-sur-Saône parmi les égyptologues de la génération qui a suivi Champollion, quelle était son activité principale ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-maspero-egyptologie",
+      "error": null,
+      "key": "371087927f7ee82f",
+      "options": [
+        "Le Musée égyptien du Louvre",
+        "Le ministère de l'Instruction publique",
+        "Le service des Antiquités",
+        "L'Exposition Universelle de Paris"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le Musée égyptien du Louvre est un musée parisien, et les passages attribuent à Mariette une institution en Égypte, non au Louvre.",
+        "Le ministère de l'Instruction publique est une administration française, sans lien avec la gestion du patrimoine archéologique égyptien par Mariette.",
+        "Le passage p-0002 indique explicitement que Mariette « avait fondé le service des Antiquités » en Égypte.",
+        "L'Exposition Universelle de Paris est un événement, non une institution égyptienne de protection du patrimoine archéologique."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Mariette Pacha, actif en Égypte au XIXe siècle, a mis en place quelle institution chargée de la protection et de la gestion du patrimoine archéologique égyptien ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "2900c82be08f0e26",
+      "options": [
+        "Parce que la dernière résolution du tiers-état nuisait autant au roi qu'aux premiers ordres",
+        "Parce que le parlement avait refusé d'accorder au roi les impôts qu'il demandait",
+        "Parce que le ministre Necker s'opposait à toute réunion des ordres en un seul corps",
+        "Parce que le clergé avait voté à une forte majorité contre la réunion avec les communes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que la dernière résolution du tiers-état « nuisait autant au roi qu'aux premiers ordres », ce qui provoqua la réconciliation de la cour et de l'aristocratie.",
+        "Le passage affirme au contraire que le parlement offrit de consentir tous les impôts, et non qu'il refusa de les accorder au roi.",
+        "Le passage montre Necker proposant un plan de conciliation, mais ne présente pas son opposition comme la cause du rapprochement entre la cour et l'aristocratie.",
+        "Le passage indique que le clergé vota pour la réunion avec les communes à une majorité de 149 voix contre 115, et non contre cette réunion."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi la cour et la haute aristocratie se sont-elles rapprochées lorsque le tiers-état se déclarait prêt à se passer des deux premiers ordres ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "0607d0122b7c80fa",
+      "options": [
+        "Parce que le plan de Necker avait été adopté sans aucune modification",
+        "Pour transférer la séance des états dans une autre ville",
+        "Pour empêcher le clergé de se réunir aux communes",
+        "Parce que les préparatifs de la séance royale exigeaient plusieurs jours"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage précise que le plan de Necker fut modifié et défiguré, non adopté sans modification.",
+        "Aucun passage ne mentionne un transfert de la séance des états dans une autre ville comme motif de la fermeture.",
+        "Le passage affirme que la salle fut fermée sous un prétexte, mais que la véritable raison était d'empêcher la réunion du clergé aux communes, résolue la veille.",
+        "Le passage indique explicitement que les préparatifs pouvaient se faire en une demi-journée, donc l'idée qu'ils exigeaient plusieurs jours est contredite."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi la salle des états est-elle fermée et les séances suspendues jusqu'au 22 juin, alors que les préparatifs de la séance royale auraient pu être faits rapidement ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "ed8904ba05fcf5c7",
+      "options": [
+        "de ne pas se disperser avant que la constitution soit établie",
+        "de siéger uniquement dans la salle des états jusqu'à la séance royale",
+        "de se séparer dès que la constitution sera seulement proposée au roi",
+        "de ne se rassembler qu'à Paris, sous la protection de la garde"
+      ],
+      "origin": "run",
+      "rationales": [
+        "La formule du serment dit explicitement de ne jamais se séparer jusqu'à ce que la constitution soit établie et affermie.",
+        "Le serment engage à se rassembler partout où les circonstances l'exigeront, non à siéger uniquement dans la salle des états.",
+        "Le serment promet de ne pas se séparer jusqu'à l'établissement de la constitution, non de se séparer dès qu'elle serait proposée au roi.",
+        "Le serment ne mentionne pas Paris ni la protection de la garde; la proposition de se rendre à Paris est même écartée."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel engagement les députés prennent-ils en prêtant le serment proposé par Mounier, dans la salle du jeu de paume ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "06952c7ba28214f9",
+      "options": [
+        "Ils voyaient leurs jeunes officiers presque jamais en service, ne paraissant qu'aux jours de parade",
+        "Ils jugeaient la discipline trop indulgente depuis l'arrivée de leur nouveau colonel",
+        "Ils se sentaient trop éloignés du peuple et refusaient de se mêler à lui au quotidien",
+        "Ils estimaient que toute carrière leur restait ouverte, sans barrière liée à leur rang"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage dit exactement que les soldats étaient blessés de voir leurs jeunes officiers « ne faire presque aucun service, ne figurer que les jours de parade ».",
+        "Le passage mentionne la « sévérité barbare de la nouvelle discipline » et des plaintes contre le nouveau colonel, non une discipline trop indulgente.",
+        "Le passage indique au contraire que les gardes-françaises étaient « mêlées tous les jours » au peuple et avaient cédé à ses séductions.",
+        "Le passage affirme l'inverse : « soldats et sous-officiers sentaient que toute carrière leur était fermée »."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel motif de mécontentement les gardes-françaises, troupes d'élite stationnées à Versailles, avaient-elles envers leurs officiers à l'époque de la Révolution ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "35856594b448f8ac",
+      "options": [
+        "Demander au roi le renvoi des troupes",
+        "Demander au roi la dissolution de l'assemblée",
+        "Demander au roi la libération des gardes-françaises",
+        "Demander au maréchal de Broglie le retrait de ses régiments"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que Mirabeau « propose de demander au roi le renvoi des troupes ».",
+        "Mirabeau défend l'assemblée et cherche à intimider le pouvoir, non à demander sa dissolution.",
+        "La libération des soldats enfermés à l'Abbaye est demandée par l'assemblée, mais n'est pas présentée comme la mesure proposée par Mirabeau.",
+        "Aucun passage ne mentionne que Mirabeau aurait demandé au maréchal de Broglie de retirer ses régiments."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quelle mesure Mirabeau propose-t-il à l'assemblée lorsque les troupes royales menacent Paris en juillet 1789 ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "c2212679a05befff",
+      "options": [
+        "Il avait promis plusieurs fois des armes au peuple sans les lui remettre, et une lettre le montrait amusant les Parisiens.",
+        "Il avait conseillé à Delaunay de résister jusqu'à l'arrivée des secours, et il avait tenté de faire sauter la place.",
+        "Il avait refusé d'envoyer la milice parisienne dans la Bastille, et il avait fait tirer le canon sur l'Hôtel-de-Ville.",
+        "Il avait fait décapiter Delaunay après la reddition, et il avait livré les clés de la forteresse aux assaillants."
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that Flesselles repeatedly promised arms that never arrived and that a letter found on Delaunay showed him saying he was amusing the Parisians with cockades.",
+        "The letter advising Delaunay to hold on was from Flesselles, but the passage attributes the promise of relief to Besenval, and there is no evidence Flesselles tried to blow up the fortress.",
+        "Nothing in the passages mentions Flesselles refusing to send the Parisian militia or having cannon fired on the Hôtel-de-Ville.",
+        "The passages say Delaunay was decapitated by the crowd, not by Flesselles, and make no mention of Flesselles delivering the keys of the Bastille."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi la foule accusait-elle Flesselles, prévôt des marchands, de trahison juste avant sa mort lors de la prise de la Bastille ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-fr-thiers-revolution",
+      "error": null,
+      "key": "ed2b5a9aa2cedd01",
+      "options": [
+        "Il exige que l'assemblée se soumette à son autorité militaire",
+        "Il somme l'assemblée de dissoudre la milice bourgeoise de Paris",
+        "Il témoigne sa confiance aux députés en se remettant à eux malgré leurs craintes",
+        "Il reproche aux députés d'avoir provoqué la révolte de la capitale"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Nothing in the passages shows Louis XVI demanding military submission; his attitude is one of confidence and reconciliation.",
+        "The passages do not mention any demand to dissolve the Parisian bourgeois militia; instead the king later satisfies the public wish by recalling Necker.",
+        "The passage directly reports Louis XVI saying 'c'est moi qui me fie à vous,' showing he trusted the deputies despite their fears.",
+        "The passages describe Louis XVI gently complaining of suspicions, not reproaching deputies for provoking the capital's revolt."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Lorsque Louis XVI se présente devant l'assemblée, après être venu seul vers elle et malgré les soupçons qu'on nourrissait à son égard, quelle est la portée de son attitude envers les députés ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "b1ee68c40daac9d3",
+      "options": [
+        "Compiled an early catalogue of the principal fixed stars",
+        "Devised the method of calculation now known as trigonometry",
+        "Made the first recorded observations of eclipses at Babylon",
+        "Launched the study of astronomy at Alexandria under the Ptolemies"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that Hipparchus compiled a catalogue of the principal fixed stars, the earliest work of its kind handed down.",
+        "The passage explicitly states that Hipparchus devised the indispensable method of calculation now known as trigonometry.",
+        "The passages mention scanty earlier observations but never credit Hipparchus with the first recorded observations of eclipses at Babylon.",
+        "The passage says astronomy commenced under the Ptolemies at Alexandria, but credits Hipparchus with working at Rhodes, not with launching the Alexandrian study."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Which of the following are accomplishments credited to the astronomer Hipparchus, who worked at Rhodes around 160 BC?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "351dcd91f1672916",
+      "options": [
+        "An eclipse of the moon begins at one instant for all viewers who can see it",
+        "An eclipse of the moon begins at sunset for all observers on the same meridian",
+        "An eclipse of the moon lasts longer for observers located in the western regions",
+        "An eclipse of the moon is visible only from the place where the sun stands overhead"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that a lunar eclipse must begin at the same instant from whatever part of the Earth the moon can be seen, which is why comparing local recorded times reveals differences in local time and thus sunset.",
+        "The passage says the eclipse begins at the same instant for all viewers, not that it begins at sunset for observers on the same meridian.",
+        "The passage indicates that observers to the west recorded the beginning as earlier in local time, not that the eclipse lasted longer there.",
+        "A lunar eclipse is visible from the night side of the Earth, not only from a place where the sun stands overhead."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Why did Ptolemy use the times at which observers in different cities recorded a lunar eclipse to show that sunset does not occur everywhere at the same moment?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "567866446076904c",
+      "options": [
+        "To check whether the object was a real sight and not a product of his own imagination",
+        "To identify which constellation the new object belonged to",
+        "To find out whether the object had been recorded in earlier years",
+        "To have them fetch instruments so they could measure its brightness"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states he suspected hallucination and called the servants to ask whether they too could see the brilliant object, confirming it was real.",
+        "The passage does not indicate he asked the servants to identify the constellation; he already knew it was in Cassiopeia.",
+        "The passage says he asked the servants whether they could see the object, not whether it had been recorded in earlier years.",
+        "The passage says he called the servants to verify the sight, not to fetch instruments; measurements came later at home."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "When Tycho saw a brilliant new object in the sky in 1572 and wondered whether his own senses were deceiving him, why did he call over the servants who were with him?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "779f6d17d9638d00",
+      "options": [
+        "Heavier chandelier weights made each swing finish in less time",
+        "Each swing lasted noticeably longer as the arc grew wider",
+        "Each swing took about the same time whether its arc was wide or narrow",
+        "Swings were timed to help physicians count patients' pulse rate"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage says nothing about chandelier weight affecting swing time, and the relevant observation concerned arc length, not weight.",
+        "The passage states the opposite: the time of each vibration was sensibly the same whether the arc was long or short.",
+        "The passage explicitly says Galileo noticed that whether the arc was long or short, the time occupied in each vibration was sensibly the same, which suggested a pendulum could regulate a timekeeper.",
+        "The passage says the pendulum clock was later intended to help physicians count pulses, but it does not say Galileo noticed the chandelier's swings being timed for that purpose."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "What did Galileo notice about a swinging chandelier in the cathedral that led him to think a pendulum could regulate a timekeeping device?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "7beceb4dac509121",
+      "options": [
+        "He wrote the Dialogue after Pope Paul V had withdrawn his earlier assurance of protection from the Index",
+        "He published the Dialogue with a title presenting the Copernican system as an established scientific fact",
+        "He published the Dialogue defending the Copernican system despite the 1616 order not to teach or defend it",
+        "He printed the Dialogue only after the Pope's own arguments against Copernicus had been removed from its conclusion"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages say Paul V assured Galileo protection only while Paul V lived, and that the assurance ended with Paul V's death; there is no mention of a formal withdrawal by Paul V.",
+        "The passages record that the Pope required the title to present Copernicanism as a hypothesis, not a scientific fact, and they do not state that Galileo's title violated this condition.",
+        "The passages explicitly say Galileo was admonished in 1616 not to teach or defend Copernicanism and that the publication of the Dialogue was seen as distinctly disobeying that injunction.",
+        "The passages state that Galileo was instructed to conclude the book with the Pope's arguments, and nothing indicates they were removed; in fact, the prosecution was for disobeying the 1616 injunction, not for removing the Pope's arguments."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pope Urban VIII had been a friend of Galileo and had praised his discoveries, yet Galileo was still prosecuted in 1633. What best explains this?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "c4da8654edda93f2",
+      "options": [
+        "The hypothesis framing was accepted, but the Dialogue's title named Copernicus as the author of a proven fact, which the Pope had forbidden.",
+        "The hypothesis framing was accepted, but the Pope's conditions were withdrawn once the Dialogue reached Rome, after Urban's earlier friendship with Galileo had lapsed.",
+        "The hypothesis framing did not help, because the Dialogue defended Copernicanism, which the 1616 admonition had forbidden Galileo to teach or defend.",
+        "The hypothesis framing was accepted, but the Pope's own arguments against Copernicus were left out of the book's conclusion, so it seemed to endorse the doctrine."
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state the title was required to present Copernicanism as a hypothesis, but nowhere say the title named Copernicus as the author of a proven fact.",
+        "The passages mention Urban's earlier favorable reception but do not say his conditions were withdrawn or that his friendship with Galileo lapsed.",
+        "The passages show the 1616 admonition forbade Galileo to teach or defend Copernicanism, and the 1633 condemnation charged that the Dialogue did exactly that, so the hypothesis framing did not save it.",
+        "The passages say Galileo was instructed to include the Pope's arguments in the conclusion, and the condemnation focuses on his defending Copernicanism, not on omitting those arguments."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pope Urban VIII's conditions for publishing Galileo's Dialogue required that its title present Copernicanism only as a hypothesis, yet the book was still condemned in 1633. What best explains this?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "long-en-ball-great-astronomers",
+      "error": null,
+      "key": "4b183ac41a551775",
+      "options": [
+        "It was meant to serve as a warning to others",
+        "It was meant to force him to publish a retraction of his book",
+        "It was meant to exile him permanently from Italy",
+        "It was meant to reward his earlier service to the Church"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states the punishment was meant to serve 'as a warning to others' in addition to punishing Galileo.",
+        "Galileo was required to abjure his heresies, but the imprisonment itself was not meant to force him to publish a retraction of his book.",
+        "The sentence imposed imprisonment in the Holy Office, not permanent exile from Italy.",
+        "The sentence was punitive, not a reward for earlier service to the Church."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Which penalty was Galileo's imprisonment by the Holy Office meant to serve, according to the sentence read to him in 1633, beyond punishing him?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "key": "27ce9d89de976790",
+      "options": [
+        "La modélisation de la concurrence en duopole, due à Cournot",
+        "La liberté d'enseignement, défendue par Frédéric Passy",
+        "La défense de la colonisation, portée par Paul Leroy Beaulieu",
+        "La tarification optimale des chemins de fer, attribuée à Jean-Baptiste Say"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly mentions 'Modélisation de la concurrence le duopole de Cournot', attributing duopoly modeling to Cournot.",
+        "The passage lists 'La liberté d'enseignement' alongside Frédéric Passy, supporting the association.",
+        "The passage states opposition to colonization 'à l'exception de Paul Leroy Beaulieu', implying he defended colonization.",
+        "The document associates optimal railway pricing with the engineer-economists (notably Dupuit), not with Jean-Baptiste Say."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Parmi les travaux et débats attribués aux économistes français du XIXe siècle dans ce document (école continentale et ingénieurs économistes), lesquels sont correctement associés à leur auteur ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "hal-fr-pensee-economique",
+      "error": null,
+      "key": "131429b66706ebfa",
+      "options": [
+        "Knut Wicksell",
+        "Vilfredo Pareto",
+        "Eugen von Böhm-Bawerk",
+        "Joseph Schumpeter"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Wicksell is listed among later marginalist economists but is not identified in the passages as the author of a critique of Marxism on the theory of value.",
+        "Pareto is mentioned for general equilibrium and optimality, not for a critique of Marxism on the theory of value.",
+        "The passages explicitly state that Böhm-Bawerk produced a critique of Marx focusing on value, including the phrase “La critique du marxisme par Böhm-Bawerk (la valeur).”",
+        "Schumpeter is associated with entrepreneurship and economic development, not with a late-nineteenth-century critique of Marx’s theory of value."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel économiste a produit une critique du marxisme portant sur la théorie de la valeur, à la fin du XIXe siècle ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "mdn-fr-redirections",
+      "error": null,
+      "key": "033dfe402f445a19",
+      "options": [
+        "Un site mis hors service pendant quelques heures pour des travaux de maintenance",
+        "Un site qui a changé d'adresse et dont les anciens marque-pages doivent continuer à fonctionner",
+        "Un fichier en cours de téléchargement qui affiche une page de progression",
+        "Un formulaire dont l'URL a été modifiée de façon définitive"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Une indisponibilité de quelques heures pour maintenance correspond explicitement à une redirection temporaire dans les passages.",
+        "Le maintien des anciens marque-pages après un changement d'adresse est cité comme un cas de redirection permanente, non temporaire.",
+        "Les passages indiquent que les redirections temporaires servent à présenter des pages de progression temporaires, ce qui correspond à cette situation.",
+        "Une modification définitive de l'URL d'un formulaire relève d'une redirection permanente, pas d'une redirection temporaire."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Parmi les situations suivantes, laquelle correspond à une redirection temporaire plutôt qu'à une redirection permanente ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "key": "4d4351db5edb38fc",
+      "options": [
+        "The exact GPS coordinates of each sample location",
+        "The sampling depth at which each soil sample was taken",
+        "The crop yield measured at harvest time",
+        "The licence under which the soil data set is shared"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly lists the exact GPS coordinates of sample locations as essential metadata for reliable interpretation and comparison of soil data.",
+        "The passage explicitly lists sampling depth as essential metadata without which soil data cannot be reliably interpreted or compared.",
+        "Crop yield at harvest is a separate dataset variable and is not required metadata for reliably interpreting or comparing soil sample data.",
+        "Licence information concerns data sharing and reuse rights, not the scientific interpretation or comparability of soil measurements."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "In agricultural field trials where soil samples are taken, which details must be documented in the metadata so that the soil data can later be reliably interpreted or compared with other data sets?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "zenodo-en-metadata-guide",
+      "error": null,
+      "key": "79c6cfce49972997",
+      "options": [
+        "One database or spreadsheet holding the metadata for all datasets, with a collection-level record that each dataset is linked to",
+        "A collection reference written into the metadata inside each data file, such as a TIFF or PDF file",
+        "A separate XML or JSON metadata file for each data file, paired with it by a shared filename stem",
+        "A README text file stored in each dataset folder, describing that dataset's licence and location"
+      ],
+      "origin": "run",
+      "rationales": [
+        "A database or spreadsheet with a collection-level record linked to all datasets allows a single edit to that record to change the licence for every dataset in the collection, as stated in the passage.",
+        "Writing a collection reference into each data file would require editing every affected file to change collection-level licence terms, as the passage explicitly notes.",
+        "Separate XML or JSON metadata files paired with each data file would each need to be edited individually to change collection-level licence terms.",
+        "A README file stored in each dataset folder would need to be edited in every folder to change the licence for the whole collection."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "A research group holds 300 soil datasets grouped into one collection, and later needs to change the licence terms that apply to the whole collection. Which metadata arrangement lets this change be made by editing a single record?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "0192ea5eb822deee",
+      "options": [
+        "Un responsable de la sécurité des systèmes d'information (RSSI)",
+        "Un responsable de la gestion des incidents clients",
+        "Un directeur de l'infogérance",
+        "Un administrateur de la plateforme de facturation"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le guide recommande explicitement de créer un ou plusieurs postes dédiés à la cybersécurité, en citant le RSSI.",
+        "Aucun passage ne recommande un responsable de la gestion des incidents clients comme poste dédié à la cybersécurité.",
+        "Le guide recommande de créer des postes dédiés à la cybersécurité, comme un RSSI, et non un directeur de l'infogérance.",
+        "Aucun passage ne recommande un administrateur de la plateforme de facturation pour dédier des effectifs à la cybersécurité."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel poste est recommandé pour dédier des effectifs à la cybersécurité lors du passage à l'échelle d'une start-up ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "942557f6976421b2",
+      "options": [
+        "L'ANSSI, via le CERT-FR",
+        "Les incubateurs qui hébergent la start-up",
+        "L'éditeur du service Cloud hébergeant le produit",
+        "Le fournisseur de la solution SaaS de supervision"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states to 'Prévenir également l'ANSSI via le CERT-FR' when a vulnerability is discovered.",
+        "Incubators are mentioned as offering services, but nothing suggests they are a body to report vulnerabilities to.",
+        "The cloud service editor is not mentioned as a recipient of vulnerability reports; the passage only refers to cloud environments hosting the product.",
+        "The passage mentions SaaS supervision solutions only as tools for monitoring, not as an organization to report vulnerabilities to."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "En cas de découverte d'une vulnérabilité sur un produit, outre l'information des clients, vers quel organisme la start-up doit-elle aussi se tourner pour signaler la faille ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "anssi-fr-cybersecurite-startups",
+      "error": null,
+      "key": "b534ad54f1758532",
+      "options": [
+        "Pour réduire l'ampleur des dégâts en cas d'incident de sécurité",
+        "Pour accélérer le recrutement de nouveaux collaborateurs",
+        "Pour éviter d'avoir à chiffrer les données stockées",
+        "Pour permettre à chaque collaborateur de modifier le système d'information"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts en cas d'incident de sécurité.",
+        "Aucun passage ne lie la limitation des droits d'accès à l'accélération du recrutement.",
+        "La limitation des droits d'accès ne dispense pas de chiffrer les données sensibles, le guide recommandant au contraire de chiffrer ces données.",
+        "Limiter les droits d'accès vise au contraire à empêcher que chaque collaborateur puisse modifier librement le système d'information."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi une start-up doit-elle limiter les droits d'accès de ses collaborateurs au strict nécessaire pour leur travail ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dinum-fr-guide-ia-agents",
+      "error": null,
+      "key": "9baf97b97a17ddee",
+      "options": [
+        "Les tâches, les données et les outils utilisés",
+        "Les budgets, les délais et les contrats fournisseurs",
+        "Les formations, les salaires et les statuts",
+        "Les prompts, les résultats et les sanctions encourues"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le guide recommande explicitement d'échanger sur « Quelles tâches ? Quelles données ? Quels outils ? », ce qui correspond aux tâches, données et outils utilisés.",
+        "Le passage mentionne les échanges entre collègues sur les tâches, les données et les outils, non les budgets, délais ou contrats fournisseurs.",
+        "Les formations, salaires et statuts ne figurent pas dans la liste des éléments à partager entre collègues sur leurs usages de l'IA.",
+        "Les prompts, résultats et sanctions encourues ne sont pas présentés dans le guide comme les trois éléments à partager lors de ces échanges."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Selon le guide d'usage de l'IA pour les agents publics de l'État, quels sont les trois éléments à partager lors d'échanges entre collègues sur leurs usages de l'IA ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "fiction-fr-glaciers-valdessie",
+      "error": null,
+      "key": "be494c369f78e994",
+      "options": [
+        "Suspendre lui-même la taille pendant dix jours au plus en cas d'urgence",
+        "Suspendre la taille pendant dix jours au plus, uniquement après l'accord du conseil",
+        "Fixer lui-même le plafond de fonte pour les glaciers stables",
+        "Augmenter lui-même la taille de dix jours en période de sécheresse"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que la loi de 1987 a donné au garde-glacier le pouvoir de suspendre lui-même la taille pendant dix jours au plus en cas d'urgence, sans attendre le conseil.",
+        "Le texte précise explicitement que cette suspension se fait « sans attendre la décision du conseil », donc l'accord préalable du conseil n'est pas requis.",
+        "Le plafond de fonte est fixé par le conseil de glace, et la loi de 1987 ne donne pas ce pouvoir au garde-glacier.",
+        "La loi de 1987 concerne une suspension de la taille, non une augmentation, et ne mentionne pas un tel pouvoir en période de sécheresse."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel pouvoir la loi du 9 juin 1987 a-t-elle donné au garde-glacier ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "hal-fr-droit-notarial",
+      "error": null,
+      "key": "d681f476b1ccb630",
+      "options": [
+        "Représenter l'État devant les juridictions administratives lors des litiges publics",
+        "Percevoir les droits d'enregistrement exigibles sur les ventes de biens immobiliers",
+        "Éviter que naissent des conflits juridiques en encadrant la rédaction des actes",
+        "Trancher les différends entre particuliers par une décision rendue en justice"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Représenter l'État devant les juridictions administratives est une mission d'avocats ou de services de l'État, non une fonction notariale.",
+        "Percevoir les droits d'enregistrement n'est pas présenté comme la fonction principale du notaire, qui est la prévention des conflits juridiques.",
+        "Le passage affirme explicitement que la fonction des notaires se définit comme la prévention des conflits de droit en encadrant la rédaction des actes.",
+        "Trancher les différends par une décision en justice relève du juge, non du notaire, dont la fonction est de prévenir les conflits."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Dans le vaste domaine du droit, quelle est la fonction principale attribuée aux notaires ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0,
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-droit-notarial",
+      "error": null,
+      "key": "0754a6c492572b7c",
+      "options": [
+        "Authentifier les actes",
+        "Assurer la tutelle de la Chambre Nationale des Notaires",
+        "Organiser l'examen de Premier clerc de notaire",
+        "Désigner un liquidateur de l'étude en cas de cessation de fonction"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0044 indique explicitement que la principale prérogative du notaire dans l'exercice de sa fonction est le pouvoir d'authentifier les actes.",
+        "La tutelle de la Chambre Nationale des Notaires est assurée par le Ministre de la justice, et non par le notaire.",
+        "L'examen de Premier clerc de notaire est organisé par arrêté du Ministre de la justice, non par le notaire.",
+        "Le pouvoir de désigner un liquidateur de l'étude en cas de cessation de fonction est attribué au Ministre de la justice, non au notaire."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Dans l'exercice de sa fonction, quelle est la principale prérogative du notaire ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "dumas-fr-grossesse-troubles",
+      "error": null,
+      "key": "cf1e9ad8d74e23d9",
+      "options": [
+        "Boire en dehors des repas",
+        "Éviter les aliments acides",
+        "Manger des aliments riches en fibres",
+        "Se coucher juste après les repas"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0099 recommande explicitement de boire en dehors des repas.",
+        "Le passage p-0099 recommande explicitement d'éviter les aliments et boissons irritants et acides.",
+        "Aucun passage ne mentionne les aliments riches en fibres comme conseil pour soulager les brûlures d'estomac pendant la grossesse.",
+        "Le passage p-0099 conseille au contraire de ne pas s'allonger dans les 2 heures suivant un repas."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quels conseils hygiéno-diététiques sont recommandés pour soulager les brûlures d'estomac dues au reflux gastro-œsophagien pendant la grossesse ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "dumas-fr-grossesse-troubles",
+      "error": null,
+      "key": "d1ae76eaf03835f8",
+      "options": [
+        "La phytothérapie",
+        "L'homéopathie",
+        "L'aromathérapie",
+        "Le serment de Galien"
+      ],
+      "origin": "run",
+      "rationales": [
+        "La phytothérapie est explicitement citée dans les passages comme une approche thérapeutique alternative examinée dans la thèse.",
+        "L'homéopathie est explicitement citée dans les passages comme une approche thérapeutique alternative examinée dans la thèse.",
+        "L'aromathérapie est mentionnée dans les passages comme l'une des thérapeutiques alternatives abordées dans la thèse.",
+        "Le serment de Galien n'est pas une approche thérapeutique et n'apparaît pas dans les passages comme une alternative de prise en charge."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Parmi les éléments suivants, lesquels sont des approches thérapeutiques que la thèse sur les troubles digestifs et veineux de la femme enceinte examine comme alternatives de prise en charge ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-financement-organisations",
+      "error": null,
+      "key": "23e543cd60ae89b1",
+      "options": [
+        "Leur degré de liquidité, c'est-à-dire leur facilité à être transformés en liquidités",
+        "Leur date d'acquisition par l'entreprise, du plus ancien au plus récent",
+        "Leur fonction dans le cycle d'investissement, de financement ou d'exploitation",
+        "Leur valeur comptable historique, de la plus élevée à la plus faible"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que l'approche patrimoniale classe les actifs selon leur degré de liquidité.",
+        "Aucun passage ne mentionne un classement des actifs selon leur date d'acquisition.",
+        "Le classement par fonction dans les cycles d'investissement, de financement ou d'exploitation correspond à l'approche fonctionnelle, non à l'approche patrimoniale.",
+        "L'approche patrimoniale réévalue les actifs et ne les classe pas selon leur valeur comptable historique."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Selon l'approche patrimoniale du bilan financier, sur quel critère les actifs de l'entreprise sont-ils classés ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-financement-organisations",
+      "error": null,
+      "key": "3c50523eafb708d0",
+      "options": [
+        "5%",
+        "10%",
+        "15%",
+        "20%"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage précise que la loi impose un prélèvement annuel obligatoire de 5 % du bénéfice net de l'exercice pour la réserve légale.",
+        "Le taux de 10 % mentionné dans le passage concerne le plafond de la réserve légale par rapport au capital social, et non le pourcentage annuel prélevé sur le bénéfice net.",
+        "Aucun élément du passage ne fixe le prélèvement de la réserve légale à 15 % du bénéfice net.",
+        "Le passage indique un prélèvement obligatoire de 5 % du bénéfice net, et non de 20 %."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel pourcentage du bénéfice net de l'exercice la loi impose-t-elle de prélever chaque année pour la réserve légale ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-financement-organisations",
+      "error": null,
+      "key": "ffa693527034feac",
+      "options": [
+        "Les ressources stables couvrent juste les actifs immobilisés, sans marge de sécurité",
+        "Les ressources stables dépassent les actifs immobilisés, avec une marge de sécurité",
+        "Les ressources stables sont insuffisantes pour financer la totalité des actifs immobilisés",
+        "Les dettes à court terme financent entièrement les stocks de l'entreprise"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that when FR = 0, resources stables are exactly equal to actifs immobilisés and the company has no marge de sécurité.",
+        "This describes FR > 0, not FR = 0, since resources stables exceeding actifs immobilisés creates a marge de sécurité.",
+        "This describes FR < 0, where resources stables are insufficient to finance all actifs immobilisés.",
+        "Nothing in the passages supports that FR = 0 means short-term debts fully finance inventories; this is unrelated to the definition of FR."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Selon la définition du fonds de roulement net (FR) calculée comme capitaux permanents moins actifs immobilisés, que signifie un FR égal à zéro ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-financement-organisations",
+      "error": null,
+      "key": "b0242073df4974ea",
+      "options": [
+        "Les ressources stables sont insuffisantes pour financer la totalité des actifs immobilisés",
+        "Les ressources stables dépassent les actifs immobilisés, avec une marge de sécurité",
+        "Les ressources stables couvrent juste les actifs immobilisés, sans marge de sécurité",
+        "Les dettes à court terme financent sans risque une partie des actifs immobilisés"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que dans le cas d'un FR négatif, les ressources stables sont insuffisantes pour financer la totalité des actifs immobilisés.",
+        "Cette situation correspond à un FR positif, et non à un FR négatif.",
+        "Cette situation correspond à un FR nul, et non à un FR négatif.",
+        "Même si un FR négatif implique qu'une partie des actifs immobilisés est financée par des dettes à court terme, cette situation est risquée et ne peut pas être qualifiée de « sans risque »."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Dans l'analyse du fonds de roulement net d'une entreprise, que signifie un FR négatif, c'est-à-dire des capitaux permanents inférieurs aux actifs immobilisés ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "halshs-fr-belle-epoque",
+      "error": null,
+      "key": "2dcec68d1c4f3a9d",
+      "options": [
+        "Elle a provoqué la naissance de l'Action française, fondée en 1898 par les adversaires du régime",
+        "Elle a inauguré une rupture économique mondiale, née du renversement de conjoncture de 1896",
+        "Elle a révélé qu'un consensus national était impossible et que la tradition patriotique française était contradictoire",
+        "Elle a mis en place le régime républicain, définitivement installé en 1879 après plusieurs crises"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Although the passage only notes the contemporaneous founding of Action française, it is a well-established historical fact that the Dreyfus affair catalyzed its creation, making this a defensible reason for the affair's hinge status.",
+        "The passage attributes the economic rupture to the 1896 reversal of economic conditions, not to the Dreyfus affair.",
+        "The passage explicitly states that the Dreyfus affair was a 'véritable charnière' because it revealed 'l'impossibilité d'un consensus et les contradictions de la tradition patriotique française'.",
+        "The passage states that the republican regime had been definitively in place since 1879, before the Dreyfus affair, so the affair did not establish it."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi l'affaire Dreyfus est-elle considérée comme une charnière entre le XIXe et le XXe siècle ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halshs-fr-belle-epoque",
+      "error": null,
+      "key": "2f1d2717911768a0",
+      "options": [
+        "Vincent d'Indy",
+        "Gabriel Fauré",
+        "Claude Debussy",
+        "Maurice Ravel"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Vincent d'Indy is explicitly identified as a disciple of César Franck, a co-founder of the Schola Cantorum, and a conservative, antisemitic, farouche antidreyfusard.",
+        "Gabriel Fauré is presented as a modernizing composer of the Belle Époque, not as a disciple of Franck, founder of the Schola Cantorum, or an antidreyfusard.",
+        "Claude Debussy is portrayed as a revolutionary musical modernist, not as a disciple of Franck, founder of the Schola Cantorum, or conservative antidreyfusard.",
+        "Maurice Ravel is described as an avant-garde composer, with no mention of being a Franck disciple, Schola Cantorum founder, or conservative antidreyfusard."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quel compositeur français, disciple de César Franck et fondateur de la Schola Cantorum, était aussi une figure conservatrice et antidreyfusarde de la Belle Époque ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "hal-fr-optimisation",
+      "error": null,
+      "key": "d6d2e6c71eb4299d",
+      "options": [
+        "Que tout segment reliant deux points de E soit contenu dans E",
+        "Que E contienne son origine et soit borné",
+        "Que E soit fermé pour l'addition de Minkowski avec lui-même",
+        "Que E soit l'image d'un espace vectoriel par une application linéaire"
+      ],
+      "origin": "run",
+      "rationales": [
+        "La définition donnée exige exactement que pour tous x1, x2 ∈ E, le segment {λx1 + (1−λ)x2 : λ ∈ [0,1]} soit contenu dans E.",
+        "Contenir l'origine et être borné ne caractérise pas la convexité, car de nombreux ensembles convexes ne contiennent pas l'origine et de nombreux ensembles bornés contenant l'origine ne sont pas convexes.",
+        "La stabilité par somme de Minkowski avec lui-même n'est pas la définition de la convexité et n'implique pas qu'un ensemble soit convexe.",
+        "Être l'image d'un espace vectoriel par une application linéaire n'est ni nécessaire ni suffisant pour qu'un ensemble soit convexe selon la définition."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Selon la définition d'un ensemble convexe, que faut-il vérifier pour qu'un ensemble E de Rn soit convexe ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        3
+      ],
+      "defensible": [
+        0,
+        3
+      ],
+      "document_id": "hal-fr-optimisation",
+      "error": null,
+      "key": "e2b9ca5023bde117",
+      "options": [
+        "x1(0) = 1 et x2(0) = 1",
+        "p1(0) = 0 et p2(0) = 0",
+        "x1(4) = 0,04 et p2(4) = 0",
+        "x1(4)² + x2(4)² = 0,04 et p2(4)x1(4) − p1(4)x2(4) = 0"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Les conditions x1(0)=1 et x2(0)=1 sont bien imposées, comme le montrent les équations (8.11), (8.12), (8.24) et (8.25).",
+        "Le passage indique que p(0) est libre et qu'il n'y a pas de conditions initiales sur p, donc p1(0)=0 et p2(0)=0 ne sont pas imposées.",
+        "La condition terminale est x1(4)^2 + x2(4)^2 = 0,04, et non x1(4)=0,04, et p2(4)=0 n'est pas imposée mais c'est la relation p2(4)x1(4)-p1(4)x2(4)=0 qui l'est.",
+        "Ces deux relations correspondent exactement aux conditions aux limites (8.34) et (8.35) imposées au système."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Dans l'exemple du problème de Robbins, traité avec la méthode des équations différentielles-algébriques, quelles conditions aux limites sont imposées au système ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "hal-fr-optimisation",
+      "error": null,
+      "key": "a03b85b947eeaab6",
+      "options": [
+        "x1(0) = 1",
+        "x2(0) = 1",
+        "x1(4)² + x2(4)² = 0,04",
+        "p1(0) = 1"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage énonce explicitement la condition initiale x1(0) = 1.",
+        "Le passage énonce explicitement la condition aux limites x2(0) = 1 pour le problème de Robbins.",
+        "Le passage énonce explicitement la condition terminale x1(4)² + x2(4)² = 0,04.",
+        "Aucune condition p1(0) = 1 n'est imposée dans le problème de Robbins; les conditions aux limites sur l'état sont x1(0)=1, x2(0)=1 et x1(4)²+x2(4)²=0,04."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pour le problème de Robbins sur l'intervalle [0, 4], quelles sont les conditions aux bords imposées à l'état x = (x1, x2) ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dumas-fr-lambert-memoire",
+      "error": null,
+      "key": "8c08066798b0e1f8",
+      "options": [
+        "Pour les amener à se questionner sur leurs connaissances et à rester actifs pendant la vidéo",
+        "Pour réduire la durée totale de chaque vidéo projetée en classe",
+        "Pour que les élèves revoient chaque séquence sans jamais la quitter",
+        "Pour remplacer progressivement le rôle de l'enseignant pendant la séance"
+      ],
+      "origin": "run",
+      "rationales": [
+        "L'auteure indique qu'elle expliquera explicitement les démarches à suivre pour faire se questionner les élèves sur leurs connaissances, et les pauses visent à maintenir leur engagement et leur activité cognitive.",
+        "Aucun passage ne suggère que les pauses visent à réduire la durée totale des vidéos; elles ajoutent au contraire des moments d'arrêt.",
+        "Les passages ne mentionnent pas que les pauses serviraient à faire revoir chaque séquence sans jamais la quitter.",
+        "Rien dans les passages n'indique que les pauses auraient pour but de remplacer le rôle de l'enseignant."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi l'auteure envisage-t-elle d'imposer des pauses aux élèves pendant le visionnage de vidéos pédagogiques en classe ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "dumas-fr-lambert-memoire",
+      "error": null,
+      "key": "cc0f4a876ba152bb",
+      "options": [
+        "Parce que leur mémoire de travail n'est pas encore aussi développée que celle des adultes",
+        "Parce que leur mémoire de travail est déjà plus développée que celle des adultes",
+        "Parce que l'entraînement régulier les rend moins performants face aux vidéos",
+        "Parce que leur mémoire de travail se sature moins vite que celle des adultes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage p-0084 indique explicitement que les enfants n'ayant pas la mémoire de travail aussi développée que les adultes, les pauses efficaces pour les adultes ne seraient probablement pas les mêmes pour les enfants.",
+        "Cette affirmation contredit les passages, qui soulignent que la mémoire de travail des enfants est immature et moins développée que celle des adultes.",
+        "Aucun passage ne soutient que l'entraînement régulier rend les élèves moins performants face aux vidéos ; les passages suggèrent plutôt qu'un entraînement pourrait les aider.",
+        "Les passages indiquent au contraire que les enfants sont très vulnérables à la surcharge cognitive et que leur mémoire de travail se sature plus facilement, pas moins vite."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Pourquoi les pauses jugées efficaces pour des adultes ne seraient-elles probablement pas les mêmes pour des élèves de CM1-CM2 ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "hal-fr-taln-amr",
+      "error": null,
+      "key": "a7edfdf1f0401c07",
+      "options": [
+        "Détection d'hallucinations à partir de représentations AMR multilingues (Regan et al., 2024)",
+        "Traduction automatique neuronale par pré-entraînement de débruitage multilingue (Liu et al., 2020)",
+        "Prédiction de jugements juridiques plus équitables grâce à la représentation AMR (Vijay et Hershcovich, 2024)",
+        "Pré-entraînement multilingue de type texte vers texte pour la génération (Xue et al., 2021)"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The bibliography includes Regan et al. (2024) on MASSIVE multilingual AMR for hallucination detection, which is a specific application of AMR.",
+        "The described work on neural machine translation via multilingual denoising pre-training does not involve AMR and is not shown to be in the bibliography.",
+        "The bibliography includes Vijay & Hershcovich (2024) on using AMR to facilitate fair legal judgement predictions, which is a specific application of AMR.",
+        "The described work on multilingual text-to-text pre-training for generation does not mention AMR and is not shown to be in the bibliography."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Parmi les travaux figurant dans cette bibliographie, lesquels portent sur l'utilisation de la représentation sémantique AMR (Abstract Meaning Representation) pour une tâche d'application précise ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "datagouv-fr-si-vaccin",
+      "error": null,
+      "key": "6af036888f1f26e1",
+      "options": [
+        "Le centre de vaccination est accessible aux personnes en situation de handicap",
+        "Le centre de vaccination est ouvert le lundi de 08h00 à 12h00 et de 14h00 à 18h00",
+        "Le centre de vaccination est fermé le samedi",
+        "La date de dernière mise à jour de la fiche du centre de vaccination"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que lieu_accessibilite signifie « Centre de vaccination : accessible aux personnes en situation de handicap » avec t=True pour OUI.",
+        "Les horaires du lundi correspondent au champ rdv_lundi, pas à lieu_accessibilite.",
+        "La fermeture le samedi correspond au champ rdv_samedi, pas à lieu_accessibilite.",
+        "La date de dernière mise à jour correspond au champ _edit_datemaj, pas à lieu_accessibilite."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Dans les champs décrivant un centre de vaccination, que signifie la valeur True (t) du champ lieu_accessibilite ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "datagouv-fr-programme-maternelle",
+      "error": null,
+      "key": "58beac0a8fdf247b",
+      "options": [
+        "Le rang de chaque enfant comparé à celui de ses camarades",
+        "L'évolution de chaque enfant comparée à son propre point de départ",
+        "La capacité de chaque enfant à anticiper ses résultats futurs",
+        "La vitesse à laquelle chaque enfant termine les exercices proposés"
+      ],
+      "origin": "run",
+      "rationales": [
+        "L'évaluation positive n'est pas un instrument de sélection et ne repose pas sur un classement des enfants entre eux.",
+        "Le texte indique que l'enseignant doit mettre en valeur le cheminement de l'enfant et les progrès qu'il fait par rapport à lui-même.",
+        "Le texte précise que l'évaluation positive n'est pas un instrument de prédiction, donc anticiper les résultats futurs n'est pas l'objet premier de l'attention.",
+        "La vitesse d'exécution des exercices n'est pas mentionnée comme critère d'évaluation positive à l'école maternelle."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Lorsqu'un enseignant d'école maternelle évalue positivement un enfant, sur quoi doit-il d'abord porter son attention ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "datagouv-fr-programme-maternelle",
+      "error": null,
+      "key": "d72ae54b14db9f62",
+      "options": [
+        "Vers quatre ans, les enfants comprennent que les autres pensent et ressentent différemment d'eux.",
+        "Dès deux ans, les enfants savent déjà que les autres pensent exactement comme eux.",
+        "Les sons-voyelles sont plus aisés à percevoir que les sons-consonnes, c'est pourquoi on commence par eux.",
+        "L'habileté à évoquer ce qui n'est pas présente est pleinement acquise vers quatre ans."
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme qu'autour de quatre ans les enfants découvrent que les personnes, dont eux-mêmes, pensent et ressentent, et chacun différemment de l'autre.",
+        "Le texte indique que ce n'est qu'autour de quatre ans que les enfants découvrent que chacun pense et ressent différemment, et rien ne soutient qu'à deux ans ils savent déjà que les autres pensent exactement comme eux.",
+        "Le passage indique que les sons-voyelles sont plus aisés à percevoir que les sons-consonnes et que c'est par eux qu'il convient de commencer.",
+        "Le texte précise que l'habileté à évoquer ce qui n'est pas présent relève d'un développement continu qui ne sera constitué que vers huit ans, et non vers quatre ans."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Parmi les affirmations suivantes sur le développement du langage à l'école maternelle, lesquelles sont exactes ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "datagouv-fr-programme-maternelle",
+      "error": null,
+      "key": "80296d269b9fe8ad",
+      "options": [
+        "Observer la naissance et la croissance d'un animal ou d'une plante",
+        "Prendre soin d'un élevage ou de plantations installés dans la classe",
+        "Regrouper des animaux selon leurs poils, plumes ou écailles",
+        "Étudier en détail la gravité et l'attraction des pôles aimantés"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que les enfants découvrent le cycle de la naissance et de la croissance en observant les manifestations de la vie animale et végétale.",
+        "Le passage précise que les enfants assurent les soins nécessaires aux élevages et aux plantations dans la classe.",
+        "Le passage mentionne que les enfants identifient, nomment ou regroupent des animaux en fonction de leurs caractéristiques comme les poils, plumes ou écailles.",
+        "Aucun passage n'évoque l'étude de la gravité ou des aimants dans le cadre des activités liées au monde vivant à l'école maternelle."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quelles activités liées au monde vivant sont proposées aux enfants à l'école maternelle ?",
+      "suite": "bench-v1:full",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "acl-en-bert",
+      "error": null,
+      "key": "7dab6530a0630fd9",
+      "options": [
+        "To reduce the mismatch caused by a mask symbol that never appears during fine-tuning",
+        "To force the model to reconstruct the entire input sequence at every position",
+        "To keep the classification token from being used in the prediction step",
+        "To let the model ignore the surrounding context of each chosen token entirely"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages explicitly say the [MASK] token does not appear during fine-tuning, creating a mismatch, and the random replacement strategy mitigates this mismatch.",
+        "The passages state BERT predicts only the masked words, not reconstructing the entire input at every position.",
+        "The masking procedure concerns chosen token positions and the [MASK] symbol, not the [CLS] classification token.",
+        "The model is trained to predict masked tokens using surrounding context, so it does not ignore context."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "During BERT's masked language model pre-training, why are the selected tokens not always replaced with an explicit mask symbol?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "nist-en-sp1270",
+      "error": null,
+      "key": "71aefeb89634c8d2",
+      "options": [
+        "It systematically distorts a result so it loses representativeness, while random error distorts unpredictably and tends to balance out on average.",
+        "It distorts a result only on occasion and balances out on average, while random error pushes results consistently in one direction.",
+        "It is a fixed offset that never changes between measurements, while random error changes from one measurement to the next without any pattern.",
+        "It is a rare error that affects only one measurement, while random error affects every result the system produces in the same way."
+      ],
+      "origin": "run",
+      "rationales": [
+        "This directly matches the passage, which defines bias as systematically distorting a result and random error as distorting unpredictably but balancing out on average.",
+        "This incorrectly attributes balancing out on average to bias and consistent one-directional distortion to random error, contradicting the passage.",
+        "Bias is not necessarily a fixed offset that never changes; it can vary with conditions, and the passage describes it as systematic distortion rather than a constant additive offset.",
+        "This reverses the definitions: bias is systematic and affects results consistently, while random error varies unpredictably rather than affecting every result in the same way."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "In statistical terms, how does bias differ from random error in a result?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "nist-en-sp1270",
+      "error": null,
+      "key": "0230d2e81196bea1",
+      "options": [
+        "Browsing history revealing gender",
+        "Zip code revealing race",
+        "Income level revealing age",
+        "Social media posts revealing religious affiliation"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that 'gender can be inferred through browsing history,' making this a direct example of a proxy revealing a protected attribute.",
+        "The passage explicitly states that 'race can be inferred through zip code,' directly matching the question's example of a proxy revealing race.",
+        "The passage does not mention income level as a proxy for age; it only notes low income status as a sensitive attribute, not as a latent variable revealing age.",
+        "The passage does not mention social media posts as a proxy for religious affiliation or any other protected attribute."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "In the NIST discussion of AI bias in datasets, what example is given of a proxy or latent variable that can reveal a protected attribute such as race even when that attribute is excluded from a model?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "nist-en-sp1270",
+      "error": null,
+      "key": "916bca0cd47eeeb3",
+      "options": [
+        "Severe under-prediction of healthcare needs for those groups",
+        "Severe over-prediction of healthcare needs for those groups",
+        "Accurate prediction of healthcare needs for those groups",
+        "Severe under-prediction of medical costs for those groups"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage directly states that using past medical costs to predict future health interventions leads to severe under-prediction of healthcare needs in groups without sufficient access to health care.",
+        "The passage states the effect is severe under-prediction, not over-prediction, of healthcare needs for groups lacking access to care.",
+        "The passage indicates the prediction is severely biased and inaccurate for these groups, not accurate.",
+        "The passage specifically describes under-prediction of healthcare needs, not under-prediction of medical costs."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "When an AI model uses past medical costs to predict the need for future health interventions, what effect does this have on groups that do not have sufficient access to health care?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": null,
+      "correct_indices": [
+        0
+      ],
+      "defensible": null,
+      "document_id": "nist-en-sp1270",
+      "error": "TimeoutError",
+      "key": "23888ba45b07f173",
+      "options": [
+        "Zip code",
+        "Browsing history",
+        "Past medical costs",
+        "Social media samples"
+      ],
+      "origin": "run",
+      "rationales": [],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "When a model is built without a protected attribute such as race, which other piece of information can still reveal that attribute to the model?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "nist-en-sp1270",
+      "error": null,
+      "key": "cbd45ef358fd97b4",
+      "options": [
+        "A. L. Samuel",
+        "M. Mitchell",
+        "S. Milano and M. Taddeo",
+        "H. Suresh and J. V. Guttag"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Passage p-0186 explicitly attributes the 1959 paper 'Some Studies in Machine Learning Using the Game of Checkers' to A. L. Samuel.",
+        "M. Mitchell is cited for a book on AI, not for the 1959 checkers paper.",
+        "S. Milano and M. Taddeo are cited for a paper on recommender systems, not the 1959 checkers paper.",
+        "H. Suresh and J. V. Guttag are cited for a different paper on machine learning harms, not the 1959 checkers paper."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Who wrote the 1959 paper titled \"Some Studies in Machine Learning Using the Game of Checkers\", published in the IBM Journal of Research and Development?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "nist-en-sp1270",
+      "error": null,
+      "key": "0b4a1844d23e42db",
+      "options": [
+        "Overcoming Algorithm Aversion: People Will Use Imperfect Algorithms If They Can (Even Slightly) Modify Them",
+        "Algorithm aversion: people erroneously avoid algorithms after seeing them err",
+        "The (im)possibility of fairness: Different value systems require different mechanisms for fair decision making",
+        "Counterfactual Fairness"
+      ],
+      "origin": "run",
+      "rationales": [
+        "This is a 2018 Management Science article by the same authors, not the 2015 JEP: General article asked about.",
+        "The passage explicitly cites Dietvorst, Simmons, and Massey's 2015 JEP: General article titled 'Algorithm aversion: people erroneously avoid algorithms after seeing them err,' which matches the question exactly.",
+        "This title is unrelated to the authors or topic of algorithm aversion and does not appear in the passages.",
+        "This title is unrelated to the authors or topic of algorithm aversion and does not appear in the passages."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Which 2015 article by B. J. Dietvorst, J. P. Simmons and C. Massey in the Journal of Experimental Psychology: General studies why people turn away from algorithms after seeing them make mistakes?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ec-fr-etat-union-2026",
+      "error": null,
+      "key": "b091417a64b56bdc",
+      "options": [
+        "Insomnies, anxiété et même automutilations",
+        "Une meilleure concentration et une vie sociale plus riche",
+        "Une hausse de la créativité et de bons résultats scolaires",
+        "Un accès plus large à des informations fiables et indépendantes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que les parents constatent « insomnies, anxiété, et même automutilations » chez l'enfant qui possède un smartphone.",
+        "Le passage décrit des effets négatifs sur le sommeil et le bien-être, non une meilleure concentration ni une vie sociale plus riche.",
+        "Le passage affirme au contraire que l'imagination et les échanges sont entravés, sans mentionner une hausse de la créativité ni de bons résultats scolaires.",
+        "Le passage décrit des conséquences négatives du smartphone et n'évoque pas un accès élargi à des informations fiables et indépendantes."
+      ],
+      "source": "2026-12-03_full_4627ea8a_nojudge",
+      "stem": "Quelles conséquences les parents constatent-ils lorsqu'un enfant possède un smartphone ?",
+      "suite": "bench-v1:full",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    }
+  ],
+  "output_tokens_per_call": 870.609375,
+  "reasoning": "low",
+  "seed": 0,
+  "spent_usd": 0.0346566118,
+  "stopped_by_budget": false
+}

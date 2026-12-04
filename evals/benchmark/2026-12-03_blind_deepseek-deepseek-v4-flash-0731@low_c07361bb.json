@@ -1,0 +1,3116 @@
+{
+  "budget_usd": 0.1,
+  "cost_per_call_usd": 0.0004446433182795699,
+  "date": "2026-12-03",
+  "input_tokens_per_call": 1839.3870967741937,
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "outcomes": [
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "9977aa7fdd7714ae",
+      "options": [
+        "Le recrutement de trois cent mille soldats décidé par la Convention",
+        "L'exécution de Louis XVI sur la place de la Révolution",
+        "La création du Comité de salut public en avril 1793",
+        "L'instauration de la loi du Maximum sur les denrées"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme explicitement que l'insurrection en Vendée au printemps 1793 éclate à la suite de la levée de trois cent mille hommes décidée par la Convention.",
+        "Le passage associe l'exécution de Louis XVI à l'hostilité des monarchies européennes, non au déclenchement de l'insurrection en Vendée.",
+        "Le passage indique que le Comité de salut public a été créé en avril 1793 face aux dangers, mais ne le présente pas comme la cause de l'insurrection vendéenne.",
+        "Le passage situe la loi du Maximum en septembre 1793, après l'insurrection vendéenne, et la présente comme une mesure contre la vie chère, non comme son déclencheur."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle mesure prise par la Convention a déclenché l'insurrection en Vendée au printemps 1793 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "b3f12ca6e235104d",
+      "options": [
+        "La promulgation de la Constitution de l'an III en 1795",
+        "Une insurrection royaliste menée contre les cinq directeurs",
+        "Un coup d'État mené par Bonaparte le 18 brumaire an VIII",
+        "La victoire remportée par Bonaparte en Italie en 1796 et 1797"
+      ],
+      "origin": "run",
+      "rationales": [
+        "La Constitution de l'an III a établi le Directoire en 1795, elle n'y a pas mis fin.",
+        "Le texte mentionne des complots royalistes sous le Directoire, mais aucun insurrection royaliste n'est présentée comme ayant mis fin au régime.",
+        "Le passage indique explicitement que le coup d'État du 18 brumaire an VIII, le 9 novembre 1799, a mis fin au Directoire.",
+        "La victoire de Bonaparte en Italie en 1796-1797 l'a illustré, mais elle n'a pas mis fin au Directoire."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel événement a mis fin au régime du Directoire en novembre 1799 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "38ec2bd50d4eb32d",
+      "options": [
+        "Each island was pushed off the hotspot by an earthquake along a subduction zone",
+        "The Pacific plate carries earlier volcanoes away from the hotspot as it drifts, while new ones form over it",
+        "Lava from the youngest island gradually hardens and sinks into the seabed",
+        "Erosion by ocean currents wears the older islands down faster than the younger ones"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages attribute the island chain to the Pacific plate drifting over a stationary hotspot, not to earthquakes along a subduction zone.",
+        "The passage explicitly states that as the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, making islands older with distance.",
+        "The passages describe plate motion over a hotspot, not lava hardening and sinking, as the cause of the age progression.",
+        "Erosion is not mentioned as the reason for the age difference; the age progression is explained by the plate moving over the hotspot."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why does the chain of Hawaiian islands become older the farther they are from the currently active volcanic site?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "15778eb9c3b23a91",
+      "options": [
+        "Hotspot earthquake, triggered by a plume of hot mantle material rising beneath a moving plate",
+        "Megathrust earthquake, generated where one plate slides under another at a plate boundary",
+        "Hotspot chain earthquake, caused as a plate carries older volcanoes away from a fixed source",
+        "Tsunami earthquake, a quake that is itself set off by a large wave travelling across the ocean"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Hotspot earthquakes are linked to mantle plumes and moving plates, not to one plate diving beneath another.",
+        "The passage states that megathrust earthquakes occur where one plate slides under another and are the largest earthquakes.",
+        "Hotspot chain earthquakes are caused by a plate moving over a fixed mantle plume, not by subduction.",
+        "The passage describes tsunamis as being generated by megathrust earthquakes, not as the cause of earthquakes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which kind of earthquake is produced where one tectonic plate dives beneath another, and is among the most powerful earthquakes on Earth?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "key": "1cfb1324c988e549",
+      "options": [
+        "Regrouper le CO2 près de l'enzyme Rubisco",
+        "Ouvrir les stomates la nuit pour stocker le CO2",
+        "Fermer les stomates la nuit pour conserver l'eau",
+        "Enrichir l'air ambiant en CO2 comme dans une serre"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que les plantes C4 comme le maïs concentrent le CO2 autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+        "Ouvrir les stomates la nuit pour stocker le CO2 est le mécanisme des plantes CAM comme les cactus, non du maïs qui est une plante C4.",
+        "Fermer les stomates la nuit pour conserver l'eau ne correspond pas au mécanisme adaptatif du maïs, qui est la concentration du CO2 autour de la Rubisco.",
+        "Enrichir l'air ambiant en CO2 comme dans une serre est une pratique horticole externe, pas un mécanisme propre au maïs."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans un climat chaud et sec, quel mécanisme permet au maïs de limiter les pertes liées à la photosynthèse ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "key": "96cf8e3d76c88626",
+      "options": [
+        "Elle restitue rapidement à l'atmosphère un carbone fixé depuis très longtemps, ce qui accroît le dioxyde de carbone atmosphérique.",
+        "Elle retire du carbone de l'atmosphère en le fixant dans des réservoirs souterrains, ce qui accroît la capacité d'absorption des forêts.",
+        "Elle réduit la photosynthèse du phytoplancton, ce qui diminue le rôle des océans comme puits de carbone.",
+        "Elle libère de grandes quantités d'oxygène, ce qui diminue la teneur de l'atmosphère en dioxyde de carbone."
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que la combustion libère rapidement du carbone fixé il y a très longtemps, ce qui augmente le CO2 atmosphérique et contribue au réchauffement climatique.",
+        "La combustion ne retire pas du carbone de l'atmosphère pour le fixer dans des réservoirs souterrains, elle fait l'inverse.",
+        "Aucun passage n'indique que la combustion des combustibles fossiles réduit la photosynthèse du phytoplancton.",
+        "La combustion consomme de l'oxygène et produit du dioxyde de carbone, elle n'en libère pas de grandes quantités."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi la combustion du charbon, du pétrole ou du gaz naturel contribue-t-elle au réchauffement climatique ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "b54af380c9df8209",
+      "options": [
+        "Parce que ce mode de vote lui donnerait l'avantage, puisqu'il dispose d'autant de députés que les deux autres ordres réunis",
+        "Parce que ce mode de vote permettrait au clergé et à la noblesse de bloquer toutes les décisions",
+        "Parce que ce mode de vote devait être imposé par le roi avant l'ouverture de la session à Versailles",
+        "Parce que ce mode de vote était réservé aux seuls députés élus au printemps 1789 dans les cahiers de doléances"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que le vote par tête était favorable au tiers état parce qu'il comptait autant de députés que les deux autres ordres réunis.",
+        "Le vote par tête favorisait le tiers état, pas le clergé et la noblesse, qui défendaient au contraire le vote par ordre pour conserver leur avantage.",
+        "Le vote par tête n'a pas été imposé par le roi avant l'ouverture des états généraux, mais réclamé par le tiers état lors de la session.",
+        "Le vote par tête n'était pas réservé aux députés élus au printemps 1789, et les cahiers de doléances ne sont pas liés à ce mode de scrutin."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi le tiers état réclame-t-il le vote par tête lors de l'ouverture des états généraux de 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "2658962f0d9ebdc6",
+      "options": [
+        "Elle déclenche l'insurrection de la Vendée",
+        "Elle unit les monarchies européennes contre la France",
+        "Elle entraîne la chute de Robespierre",
+        "Elle impose la loi du Maximum sur les prix"
+      ],
+      "origin": "run",
+      "rationales": [
+        "L'insurrection de la Vendée est présentée comme une conséquence intérieure de la levée de trois cent mille hommes, et non comme une conséquence extérieure de l'exécution du roi.",
+        "Le passage indique que l'exécution de Louis XVI « provoque l'hostilité des monarchies européennes, qui forment une coalition contre la France », ce qui correspond à une conséquence sur la situation extérieure.",
+        "La chute de Robespierre a lieu en juillet 1794 et relève de la politique intérieure, sans être une conséquence extérieure de l'exécution de Louis XVI.",
+        "La loi du Maximum est une mesure intérieure de lutte contre la vie chère, adoptée en septembre 1793, sans lien direct avec l'exécution de Louis XVI ni avec la situation extérieure."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelle est la conséquence de l'exécution de Louis XVI, le 21 janvier 1793, sur la situation extérieure de la France ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "cc704221fe6d40c5",
+      "options": [
+        "Ils craignent d'être à leur tour visés par la répression",
+        "Ils veulent supprimer la loi du Maximum sur les prix",
+        "Ils souhaitent lever trois cent mille hommes contre la Vendée",
+        "Ils veulent confier la justice au Tribunal révolutionnaire"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que des députés « craignent d'être à leur tour visés » par la répression et font arrêter Robespierre pour cette raison.",
+        "Le passage ne présente pas la suppression de la loi du Maximum comme la raison de l'arrestation de Robespierre, mais seulement la crainte des députés d'être visés.",
+        "Aucun passage ne mentionne une volonté de lever trois cent mille hommes contre la Vendée comme motif de l'arrestation de Robespierre.",
+        "Rien dans les passages n'indique que les députés voulaient confier la justice au Tribunal révolutionnaire, qui était au contraire un instrument de la Terreur."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi des députés font-ils arrêter Robespierre le 9 thermidor an II, soit le 27 juillet 1794 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "key": "795a7c12650b6a8f",
+      "options": [
+        "Elle diminue, car le dioxyde de carbone entre en quantité insuffisante pour alimenter la fixation par la Rubisco, même si la lumière est forte",
+        "Elle augmente, car la fermeture des stomates retient le dioxygène dans la feuille et accélère le cycle de Calvin, même si la lumière est forte",
+        "Elle diminue, car la vapeur d'eau qui sort des stomates empêche l'ATP de rejoindre le stroma pendant la phase sombre, même si la lumière est forte",
+        "Elle reste identique, car la respiration nocturne rejette assez de dioxyde de carbone pour compenser l'entrée bloquée, même si la lumière est forte"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that when a plant closes its stomata, CO2 entry is reduced and photosynthesis slows, so strong light cannot compensate for the CO2 limitation.",
+        "Closing stomata does not retain oxygen to accelerate the Calvin cycle; it mainly blocks CO2 entry, and O2 is not the carbon source for photosynthesis.",
+        "Water vapor loss through stomata has no role in preventing ATP from reaching the stroma, so this explanation is unsupported and incorrect.",
+        "Nocturnal respiration does not provide enough CO2 during the day to compensate for closed stomata, and the passage indicates that stomatal closure reduces photosynthesis."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Un blé est exposé à une forte lumière en plein après-midi d'été, mais ses stomates se referment presque complètement pour limiter la perte d'eau. Qu'advient-il de la photosynthèse, et pourquoi ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "key": "a9e32735788dee16",
+      "options": [
+        "Newborn babies, because herd immunity gives them no protection until they are vaccinated",
+        "Healthy adults whose vaccine has worn off, because measles vaccine protection lasts only a few years",
+        "People with a severely weakened immune system, because live vaccines cannot be given to them and they rely on others being immune",
+        "Healthy travelers abroad, because herd immunity does not apply outside their home country"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage says herd immunity is important for newborn babies because they cannot be vaccinated, but it protects them indirectly, so the claim that herd immunity gives them no protection is incorrect.",
+        "The passage states that the measles vaccine provides protection for decades, not only a few years, so healthy adults whose vaccine has worn off are not the group most dependent on herd immunity for this reason.",
+        "The passage says live attenuated vaccines are generally not given to people with a severely weakened immune system and that herd immunity is particularly important for people who cannot be vaccinated, such as patients with a weakened immune system.",
+        "The passage does not support the claim that herd immunity does not apply outside one's home country, and healthy travelers abroad are not identified as the group most dependent on population immunity."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Measles is highly contagious and is controlled with a live attenuated vaccine. Which group depends most on the rest of the population being immune in order to be protected, and why?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "855021db86d0732d",
+      "options": [
+        "L'Assemblée constituante",
+        "La Convention nationale",
+        "Les États généraux",
+        "Le Directoire"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que l'Assemblée constituante a adopté la Déclaration des droits de l'homme et du citoyen le 26 août 1789.",
+        "La Convention nationale n'est pas mentionnée et n'a pas adopté la Déclaration de 1789, qui est antérieure à sa création.",
+        "Les États généraux, convoqués en 1789, se sont transformés en Assemblée nationale constituante avant le 26 août, et ce n'est pas eux qui ont adopté la Déclaration.",
+        "Le Directoire est un régime postérieur à 1789 et n'a pas adopté la Déclaration des droits de l'homme et du citoyen."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Quelle assemblée a adopté la Déclaration des droits de l'homme et du citoyen le 26 août 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "a716fd23ba547c95",
+      "options": [
+        "Networks of satellite-linked ground receivers tracking station positions over time",
+        "Seismic tomography mapping the density of the mantle beneath ocean basins",
+        "Radiometric dating of rock samples collected from the continental interior",
+        "Magnetometer surveys recording reversals in the orientation of seafloor rock"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that networks of GPS receivers record station positions with millimetre precision and directly show that North America and Europe are moving apart.",
+        "Seismic tomography maps mantle density, which is indirect evidence of plate structure and motion, not a direct measurement of plates drifting apart.",
+        "Radiometric dating of continental rocks gives ages of rocks, not current positions or motions of tectonic plates.",
+        "Magnetometer surveys record past magnetic reversals in seafloor rocks, providing historical evidence for seafloor spreading rather than direct observation of current plate movement."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Which measurement method allows scientists today to observe the movement of tectonic plates directly, showing that North America and Europe are drifting apart?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "photosynthese",
+      "error": null,
+      "key": "65aa349eaa9be2aa",
+      "options": [
+        "Dans les membranes des thylakoïdes",
+        "Dans le stroma",
+        "Dans la membrane externe du chloroplaste",
+        "Dans les caroténoïdes des feuilles"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le texte affirme explicitement que la phase claire ou phase photochimique a lieu dans les membranes des thylakoïdes.",
+        "Le texte indique que le stroma est le lieu de la phase sombre (cycle de Calvin), pas de la phase claire.",
+        "Le texte ne mentionne pas la membrane externe du chloroplaste comme site de la phase claire.",
+        "Les caroténoïdes sont des pigments accessoires, mais le texte situe la phase claire dans les membranes des thylakoïdes, non dans les caroténoïdes eux-mêmes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Dans la photosynthèse, où a lieu la phase claire (phase photochimique) ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "5e44f919164c3651",
+      "options": [
+        "Dans une eau dont la salinité est supérieure à 38 g par litre",
+        "Dans une eau dont la salinité est inférieure à 38 g par litre",
+        "Dans une eau douce, dépourvue de tout sel dissous",
+        "Dans une eau dont la température dépasse 38 degrés"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que la verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre, donc une salinité supérieure à 38 g/L lui convient.",
+        "Le passage précise qu'en dessous de trente-huit grammes par litre, la verrine noircit et meurt, donc une salinité inférieure à 38 g/L ne lui permet pas de survivre.",
+        "Une eau douce sans sel dissous a une salinité nulle, bien inférieure au seuil de 38 g/L requis par la verrine.",
+        "Le passage ne mentionne aucune condition de température de 38 degrés pour la survie de la verrine, qui dépend uniquement de la salinité."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Dans quelles conditions de salinité la verrine peut-elle survivre ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "e52d36ff0de3d0f3",
+      "options": [
+        "Un banc de sable qui a dévié les eaux salées vers l'ouest",
+        "Une sécheresse prolongée qui a réduit l'apport des rivières",
+        "Une épidémie qui a décimé les verriers de la région",
+        "Un changement de capitale qui a détourné les navires de commerce"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly says a sandbank formed during a storm diverted the salty waters of Grise-Mer toward the west, causing the salinity drop.",
+        "The passage states that the lagoons received fresher water from rains and rivers, not that a drought reduced river input.",
+        "No epidemic is mentioned; the glassmakers left only after the salinity crisis ruined their harvests.",
+        "The capital moved to Mirande only in 1752, after the salinity crisis, and it was not the cause of the salinity drop."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel événement a provoqué la baisse de salinité des lagunes de Port-Hélice lors de la crise du sel de 1743 ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "f39ec952d22b42d6",
+      "options": [
+        "Un air chaud venant de la haute mer se heurte aux eaux froides du courant de Vaskel",
+        "Une humidité accumulée pendant les hivers doux se condense dès le lever du soleil",
+        "Des eaux salées de Grise-Mer s'évaporent et forment un voile au-dessus des îles",
+        "Un froid venu de la côte voisine gèle chaque nuit la surface de la mer"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que « quand l'air chaud du large rencontre l'eau froide du courant, un brouillard épais recouvre les îles presque chaque matin ».",
+        "Aucun passage ne mentionne une humidité hivernale se condensant au lever du soleil comme cause du brouillard d'été.",
+        "Le passage attribue le brouillard à la rencontre de l'air chaud du large avec l'eau froide du courant, et non à l'évaporation des eaux salées de Grise-Mer.",
+        "Le texte précise que les hivers sont rarement gelés et que le brouillard estival vient de l'air chaud rencontrant l'eau froide, non d'un gel nocturne de la mer."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi un brouillard épais recouvre-t-il presque chaque matin les îles de Kerstal pendant l'été ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "d43403b4171752db",
+      "options": [
+        "Its float followed a lake level that rain changed more than the tide",
+        "Its memory wheel was fitted backwards, so the red hand never held the highest level",
+        "Its gear ratio was reversed, so a four-foot rise turned the hand a full circle",
+        "Its float was too light to lift, so the hands stayed at the same height"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Callan Ferry lies on a lake joined to the sea by a long canal, where the water level changes with rain far more than with the tide, so a float-based tide clock would give unreliable readings.",
+        "The passages never mention a backwards memory wheel or any problem with the red hand holding the highest level at Callan Ferry.",
+        "The passages describe the gear ratio as making a four-foot rise turn the slow wheel only a quarter circle, and there is no mention of a reversed ratio at Callan Ferry.",
+        "Nothing in the passages suggests the float was too light to lift, and the clock's failure at Callan Ferry is attributed to the lake's water level, not the float's weight."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "The Guild's clock at Callan Ferry never worked well. Why would a float-based tide clock like the Brelwick one give unreliable readings in that harbour?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "0766bc1a0c6ec7e1",
+      "options": [
+        "They could be carried on board a ship",
+        "They were more precise than the clock during storms",
+        "They were calculated fresh each day from rainfall",
+        "They recorded the water level of inland lakes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly says the tables could be carried on board, which the harbour clock could not.",
+        "The passage states the printed tables were less exact than the clock on stormy days, not more precise.",
+        "The tables were calculated a year in advance, not fresh each day from rainfall.",
+        "The tables were tide tables for harbours, and the passage mentions inland lakes only as a place where a tide clock worked poorly."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What was the main practical advantage of the printed tide tables the Guild began publishing in 1840 over the harbour clock?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "c8d8361e2b2fb2c0",
+      "options": [
+        "Its float chamber was built of copper, which corrodes in brackish water",
+        "Its water level changes with rainfall far more than with the tide",
+        "Its red memory hand was reset too late in each morning",
+        "Its gears were cut with a different tooth ratio than at Brelwick"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The copper corrosion problem was specific to Brelwick's brackish water, and the later clocks were ordered after copper was replaced with pewterine.",
+        "The passage states that Callan Ferry's water level changes with rain far more than with the tide, so a tide clock there would least reliably indicate the tide.",
+        "The passages do not suggest that the red memory hand was reset too late at Callan Ferry or that this would affect tide readings.",
+        "Nothing in the passages mentions different gear tooth ratios for the Callan Ferry clock, and the design is described as the same."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "The Guild later ordered a tide clock of this design for Callan Ferry, a harbour where the water rises and falls for reasons other than the tide. Why would that clock be expected to give the least reliable reading of the tide there?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": null,
+      "correct_indices": [
+        0
+      ],
+      "defensible": null,
+      "document_id": "halvren-tide-clock",
+      "error": "TimeoutError",
+      "key": "32aa9c94dda79fed",
+      "options": [
+        "Its float would rise and fall with the rain-driven level, so the dial would show changes that do not reflect the tides it is meant to track.",
+        "Its float would follow each wave, so the dial would jump up and down every few seconds with the surface of the water.",
+        "Its readings would lag about six minutes behind the true level, because the pipe is set to the half-width design.",
+        "Its slow wheel would turn a full circle for every four feet of rise, so the dial would overstate the height of the water."
+      ],
+      "origin": "run",
+      "rationales": [],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "A tide clock built like the Brelwick one, whose float responds to the river's water level, is installed at a harbour where the water level depends mostly on rainfall rather than the tide. What would the clock most likely show?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "1ff89d305c872cf9",
+      "options": [
+        "The narrow pipe lets water in and out only slowly, so brief wave movements barely reach the float",
+        "The copper chamber absorbs wave energy before it can reach the float, so only the average level is recorded",
+        "The brackish water mixes the waves together before they reach the float, so only the average level is recorded",
+        "The wider first pipe admits more water at once, so brief wave movements are smoothed out by its volume"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that the narrow pipe lets water in and out only slowly, so the float follows the average level rather than each wave.",
+        "The passage describes the copper chamber as corroding and cracking, not as absorbing wave energy to smooth the float's reading.",
+        "The passage mentions brackish water only as a cause of copper corrosion, not as a mechanism for mixing waves before they reach the float.",
+        "The passage says the pipe is narrow and lets water in and out only slowly; a wider pipe would admit water more quickly and would not smooth out brief wave movements."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Why does the float in Telloway's tide clock follow the average level of the river rather than each individual wave?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "80059257559fa213",
+      "options": [
+        "1888",
+        "1964",
+        "1898",
+        "1974"
+      ],
+      "origin": "run",
+      "rationales": [
+        "1888 correspond à la construction d'une digue à Mirande, non au classement des lagunes d'Ilvèse.",
+        "Le passage p-0007 affirme explicitement : « En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée. »",
+        "Le passage indique que c'est en 1964, et non en 1898, que le Conseil a classé les lagunes d'Ilvèse en réserve protégée.",
+        "Aucun passage ne mentionne 1974 comme date du classement des lagunes d'Ilvèse en réserve protégée."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "En quelle année le Conseil a-t-il classé les dernières lagunes à verrine d'Ilvèse en réserve protégée ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "06ae31ae03505c5e",
+      "options": [
+        "Because pewterine is softer than copper, so the walls needed extra thickness to stay firm.",
+        "Because pewterine dissolves faster than copper in brackish water, so more material was needed.",
+        "Because the narrow pipe needed a larger chamber to reduce the delay behind the tide.",
+        "Because the old copper chamber had been too heavy for the oak frame, so its walls were thinned."
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages say pewterine is soft, and the float chamber had to be made twice as thick, implying extra thickness was needed to keep it firm.",
+        "The passages state that pewterine resists brackish water far better than copper, not that it dissolves faster.",
+        "The passages mention a narrower pipe causing a delay but never say a larger chamber was needed to reduce that delay.",
+        "The passages say the pewterine chamber was made thicker and made the clock heavier, requiring a new oak frame, not that the old copper chamber was too heavy."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "Why did the float chamber of the Brelwick tide clock have to be made twice as thick after Telloway switched to the pewterine alloy?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "3c221be2088f58e4",
+      "options": [
+        "Its water level responded more to rainfall than to the sea's tides",
+        "Its water level responded more to the sea's tides than to rainfall",
+        "Its clock was built from copper rather than pewterine",
+        "Its harbour was Esk Point, which sits on a lake joined to the sea"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly says the Callan Ferry clock never worked well because that harbour's water level changes with rain far more than with the tide.",
+        "The passage states the opposite: at Callan Ferry the water level changes with rain far more than with the tide.",
+        "The Callan Ferry clock was ordered after the switch to pewterine, and the copper problem was specific to the original Brelwick clock, not the Callan Ferry failure.",
+        "The passage says Callan Ferry, not Esk Point, lies on a lake joined to the sea by a long canal."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r3",
+      "stem": "What explains why the clock installed at the Callan Ferry harbour never worked well?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "4fa943e4173562bc",
+      "options": [
+        "Une Histoire ancienne des peuples de l'Orient",
+        "Les Études égyptiennes",
+        "Le Commentaire sur le livre II d'Hérodote",
+        "La thèse latine De Carchemis oppidi situ et historia antiquissima"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que l'Histoire ancienne des peuples de l'Orient (1875), à l'usage des lycées, devint populaire, fut rééditée huit fois et traduite en plusieurs langues.",
+        "Les Études égyptiennes sont un recueil de mémoires savants, non un ouvrage historique conçu pour les élèves des lycées.",
+        "Le Commentaire sur le livre II d'Hérodote est un fragment savant, non un ouvrage historique scolaire ayant connu de nombreuses rééditions.",
+        "La thèse latine De Carchemis oppidi situ et historia antiquissima est une thèse de doctorat, non un ouvrage destiné aux lycées."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel ouvrage historique de Maspero, conçu pour les élèves des lycées, a connu un grand succès et de nombreuses rééditions ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "bffb617c84f069df",
+      "options": [
+        "la mise en place d'un service chargé de l'administration des antiquités égyptiennes",
+        "la fondation d'une chaire d'égyptologie à l'Université catholique de Paris",
+        "la première publication scientifique des ruines de la ville d'Antinoé",
+        "la rédaction d'un ouvrage de synthèse sur la morale égyptienne"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that the French generation organized the Service des antiquités in Egypt and thereby earned recognition from all European nations, including Germany.",
+        "The chair at the Université catholique de Paris is not an achievement carried out in Egypt and is not associated with the recognition described in the passage.",
+        "Gayet's exploration of Antinoé is mentioned as a scholarly work, but nothing in the passages links it to recognition from other European nations, including Germany.",
+        "The mention of a work on Egyptian morality concerns Jules Baillet's ideas around 1912 and is not presented as an achievement in Egypt earning European recognition."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pour quelle réalisation menée en Égypte la génération d'égyptologues française de la fin du XIXe siècle obtient-elle une reconnaissance des autres nations européennes, y compris l'Allemagne ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "61f74b7bc8cb2839",
+      "options": [
+        "Ils voulaient conserver la séparation des trois ordres en se constituant chacun à part",
+        "Ils craignaient que le roi ne reconnaisse pas la légitimité de leurs pouvoirs",
+        "Ils souhaitaient régler immédiatement la question du vote par tête",
+        "Ils espéraient obtenir l'appui du tiers-état pour leurs propres réformes"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que la noblesse et le clergé, voulant maintenir la division des ordres, soutenaient qu'ils devaient se constituer chacun à part.",
+        "Les passages ne mentionnent aucune crainte que le roi ne reconnaisse la légitimité de leurs pouvoirs.",
+        "Le passage précise explicitement que la question de la vérification en commun n'était pas encore celle du vote par tête.",
+        "Rien dans les passages n'indique qu'ils espéraient obtenir l'appui du tiers-état pour leurs propres réformes."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi la noblesse et le clergé refusaient-ils la vérification des pouvoirs en commun lors de l'ouverture des états-généraux ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "b41f866cb4a5b79c",
+      "options": [
+        "Barnave",
+        "Bailly",
+        "Mirabeau",
+        "Necker"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Barnave speaks about the assembly's decrees but is not the one who proposes the inviolability of deputies.",
+        "Bailly is the president who acts to calm the assembly, but the proposal of inviolability is attributed to Mirabeau.",
+        "The passage explicitly states that Mirabeau reparaît à la tribune et propose de décréter l'inviolabilité de chaque député.",
+        "Necker is mentioned earlier reading a memoir on finances, not proposing inviolability during the armed session."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lors de la séance où les troupes armées entourent la salle de l'assemblée, quel orateur propose de décréter l'inviolabilité de chaque député ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "5171ee935d14878f",
+      "options": [
+        "Laisser les députés libres de tout mandat, car une loi se forme mieux dans un conseil général où les lumières se réunissent",
+        "Reconnaître que les cahiers s'accordaient sur la création d'une ou de deux chambres législatives, ce point étant donc réglé",
+        "Traiter comme absents les députés qui se réclamaient de leurs cahiers, sur proposition de Sieyès adoptée par l'assemblée",
+        "Accepter la proposition du clergé de former un ordre constitué avec le tiers-état, afin d'obtenir des actes communs"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme que si la loi ne peut se faire que dans un conseil général où les lumières se réunissent, les députés doivent être libres et sans mandat obligatoire, et l'assemblée les a effectivement laissés libres.",
+        "Aucun passage ne mentionne que les cahiers s'accordaient sur la création d'une ou de deux chambres législatives, ni que ce point fut réglé.",
+        "Sieyès proposa de regarder comme absents ceux qui se croyaient obligés par leurs cahiers, et cette opinion fut adoptée par l'assemblée.",
+        "Le passage ne rapporte pas une proposition du clergé de former un ordre constitué avec le tiers-état; le clergé avait au contraire voté la vérification séparée."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelles affirmations rendent compte de la position finalement retenue à l'assemblée de 1789 sur les députés qui se disaient liés par leurs cahiers ?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "ece99c68592397e0",
+      "options": [
+        "Ils voyaient leur avancement bloqué et supportaient mal que leurs jeunes officiers fassent presque aucun service",
+        "Ils reprochaient à leurs jeunes officiers de multiplier les services et les déplacements à Versailles",
+        "Ils jugeaient leur colonel trop indulgent envers une troupe qui devait pourtant rester disciplinée",
+        "Ils se plaignaient d'un régime de discipline trop souple qui relâchait la garde du roi"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que soldats et sous-officiers sentaient que toute carrière leur était fermée et étaient blessés de voir leurs jeunes officiers ne faire presque aucun service.",
+        "Le texte reproche aux jeunes officiers de ne faire presque aucun service, et non de multiplier les services et les déplacements à Versailles.",
+        "Le passage évoque au contraire la « sévérité barbare » de la discipline et des plaintes contre le nouveau colonel, non une indulgence excessive.",
+        "Les soldats se plaignaient d'une discipline trop sévère, non d'un régime trop souple qui relâcherait la garde du roi."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les soldats et sous-officiers des gardes-françaises étaient-ils mécontents de leur situation à Paris et à Versailles ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "732304c9514d27a7",
+      "options": [
+        "Il s'y rend de son propre mouvement, sans garde ni escorte.",
+        "Il s'y rend sous la protection d'une forte escorte militaire.",
+        "Il y envoie d'abord ses ministres pour négocier les conditions de sa venue.",
+        "Il attend que les députés viennent le trouver au château."
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que le roi « arrive de son propre mouvement, sans garde et sans escorte », ce qui correspond exactement à cette option.",
+        "Le passage précise explicitement qu'il vint « sans garde et sans escorte », ce qui contredit l'idée d'une forte escorte militaire.",
+        "Aucun passage n'indique que le roi aurait envoyé ses ministres négocier les conditions de sa venue.",
+        "Le texte dit au contraire qu'une députation allait se rendre auprès du roi lorsqu'on apprit qu'il arrivait lui-même."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Lorsque le roi Louis XVI se rend devant l'Assemblée nationale au moment de la crise de Paris, de quelle manière sa démarche est-elle accomplie ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "ce33fdb74cf0f8b2",
+      "options": [
+        "Parce que ses cahiers de doléances lui interdisaient toute cérémonie jugée humiliante pour sa dignité",
+        "Parce que le clergé avait obtenu le droit de siéger seul au centre de la salle",
+        "Parce que la noblesse militaire avait exigé de porter des manteaux noirs pendant la procession",
+        "Parce que le roi avait refusé de recevoir les députés avant la procession de Notre-Dame"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme que les cahiers de doléances défendaient aux députés de condescendre à tout cérémonial outrageant, par souci de leur dignité.",
+        "Aucun passage ne mentionne que le clergé aurait obtenu le droit de siéger seul au centre de la salle.",
+        "Le passage indique que ce sont les députés du tiers-état qui portaient de simples manteaux noirs, non la noblesse militaire.",
+        "Le texte ne dit pas que le roi avait refusé de recevoir les députés avant la procession de Notre-Dame."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi le tiers-état refusait-il de se soumettre à l'étiquette imposée par la cour avant l'ouverture des états-généraux ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "091e721ebb123d12",
+      "options": [
+        "It relied on precise measurements of mechanics that were available in his time",
+        "It matched the belief that heavenly bodies must move in circles, the most perfect and symmetrical shape",
+        "It was the first theory to prove that the earth is globular",
+        "It was supported by royal families in Egypt who spread his ideas"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage says that in the absence of accurate knowledge of mechanics, early philosophers relied on imaginative principles, not on precise mechanical measurements.",
+        "The passages state that Ptolemy's theory seemed convincing because it reconciled celestial motions with the widespread belief that circular movement alone was perfect and therefore the only movement suitable for heavenly bodies.",
+        "Ptolemy gave proofs of the earth's globular shape, but the passage does not say his was the first theory to prove it, and well-established knowledge attributes earlier arguments to Greek thinkers.",
+        "The passage explicitly says there is nothing to support the belief that Ptolemy belonged to royal families, and it never claims they spread his ideas."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why did Ptolemy's astronomical theory, built on combinations of circular movements, seem so convincing to people for many centuries?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "4fe8eb9e479d4a4b",
+      "options": [
+        "Recording when a lunar eclipse began, since it starts at one moment for every place that can see the moon",
+        "Recording when the Great Bear began to rise at each station along the southward route",
+        "Carrying a portable timepiece from one city to another to check the local hour",
+        "Timing how long the sun stayed above the horizon on the longest day of the year"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that Ptolemy used the beginning of a lunar eclipse, which occurs at the same instant everywhere it is visible, to compare local times and thus sunset times at different places.",
+        "The Great Bear's rising is mentioned only as evidence of the earth's curvature, not as a method for comparing sunset times.",
+        "The passages explicitly say there was no chronometer or watch that could be transported from place to place.",
+        "The passages describe Ptolemy comparing local sunset times via lunar eclipses, not by measuring the length of the longest day."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Without clocks that could be carried between places, how did Ptolemy compare the times of sunset at two distant locations?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "c05a3f4d073cf8ae",
+      "options": [
+        "Because a rotating earth would leave the air behind, producing violent blasts that would sweep people off the ground",
+        "Because a rotating earth would make the stars move at uneven speeds across the sphere of the heavens",
+        "Because the stars would be seen to change their relative places over the centuries if the earth turned",
+        "Because a rotating earth would shift the constellations to a different spherical surface each night"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that Ptolemy concluded the earth does not rotate because he thought the air would not share the earth's motion, so violent blasts would sweep people off the ground.",
+        "Ptolemy's concern about uneven speeds applies to the celestial sphere's rotation, not to a rotating earth making the stars move unevenly.",
+        "The stars' unchanged relative places over centuries is used to support their being on one sphere, not as a reason against the earth's rotation.",
+        "The passages do not say Ptolemy thought a rotating earth would shift the constellations to a different spherical surface each night."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "According to Ptolemy's reasoning, why did he conclude that the earth does not rotate?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "0766f64972211822",
+      "options": [
+        "The time of each swing stayed nearly the same whether the arc was wide or narrow",
+        "The swings became faster as the arc grew wider, so speed could be read off",
+        "The heavier the lamp, the longer each swing took, so weight could be measured",
+        "The swings all stopped at the same moment regardless of how far they travelled"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Galileo noticed the time of each vibration was sensibly the same whether the arc was long or short, which suggested a pendulum could control a timekeeper.",
+        "The passage says the time was the same for wide and narrow arcs, not that swings became faster as the arc widened.",
+        "The passage does not mention lamp weight affecting swing time or measuring weight; it focuses on the constancy of vibration time with varying arc length.",
+        "The passage says nothing about swings stopping at the same moment; it concerns the time of each vibration being the same regardless of arc length."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "What did Galileo notice about a swinging lamp in a cathedral that led him to think a pendulum could control a timekeeping device?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "28c1863b368eebcf",
+      "options": [
+        "Imprisonment in the Holy Office at the Pope's pleasure, with weekly recitation of the seven Penitential Psalms for three years",
+        "Permanent exile from Italy, with a ban on ever publishing any scientific work again",
+        "Public burning of his telescope and all copies of his Dialogue in the Roman square",
+        "A fine paid to the Church together with the loss of his professorship at Padua"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Galileo was condemned to imprisonment in the Holy Office during the pleasure of the Papal authorities and to recite the seven Penitential Psalms once a week for three years.",
+        "The passages describe imprisonment in the Holy Office, not permanent exile from Italy, and no ban on ever publishing scientific work again.",
+        "The passages mention no public burning of Galileo's telescope or copies of the Dialogue in a Roman square.",
+        "The passages mention no fine paid to the Church or loss of a professorship at Padua as part of the 1633 sentence."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which penalty was imposed on Galileo by the Inquisition's 1633 sentence, apart from the requirement to make a formal abjuration of his views?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "78f9e81ae39e2c54",
+      "options": [
+        "Directeur de l'Institut archéologique du Caire",
+        "Professeur d'histoire ancienne à Bordeaux",
+        "Directeur de la Revue critique",
+        "Professeur à l'École des hautes études en philologie"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly states that Foucart, author of the discussed 1912-1913 book and co-director of Sphinx, has been director of the Institut archéologique du Caire since January 1915.",
+        "Foucart was professor of ancient history at Bordeaux only from 1898 to 1906, not from January 1915.",
+        "No passage indicates that Foucart was director of the Revue critique, which is mentioned only in connection with another scholar's reviews.",
+        "The passage identifies the scholar as Georges Foucart, and nothing indicates he held a professorship at the École des hautes études in philology."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel poste occupe, à partir de janvier 1915, l'égyptologue qui a publié en 1912-1913 un livre discuté sur l'histoire des religions et la méthode comparative, et qui est l'un des directeurs de la revue Sphinx ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "c3634ba19b8b95d1",
+      "options": [
+        "Des monuments de la IIe dynastie, jamais décrits auparavant",
+        "Les plus anciens vestiges connus de la VIIIe dynastie",
+        "Des inscriptions du Sinaï encore inédites",
+        "Des documents sur l'armée byzantine d'Égypte"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Reinach and Weill discovered at Coptos the first known monuments of the VIIIth dynasty, not monuments of the IInd dynasty.",
+        "The passage explicitly says they discovered together at Coptos 'les premiers monuments connus de la VIIIe dynastie', which corresponds to the earliest known remains of the VIIIth dynasty.",
+        "The Sinai inscriptions are associated with Weill's earlier work, not with the joint discovery at Coptos, which concerned VIIIth dynasty monuments.",
+        "Nothing in the passages mentions any discovery by Reinach and Weill concerning the Byzantine army of Egypt."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lors de leurs fouilles au bord du Nil, quelle découverte A.J. Reinach et Weill ont-ils faite ensemble à Coptos ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "4782eb067dcd6684",
+      "options": [
+        "Elle les chargeait aussi d'annoncer qu'elle maintenait sa décision de vérifier les pouvoirs séparément",
+        "Elle leur interdisait de siéger avec les commissaires du clergé et du tiers-état",
+        "Elle leur ordonnait de proposer la fusion immédiate des trois ordres en une seule assemblée",
+        "Elle les rappelait avant toute conférence afin de négocier directement avec le roi"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique que la mission des commissaires devenait inutile parce que la noblesse les chargeait en même temps de déclarer qu'elle persistait dans sa décision du 6 mai, laquelle enjoignait la vérification séparée.",
+        "Aucun passage n'indique que la noblesse interdisait à ses commissaires de siéger avec ceux du clergé et du tiers-état; elle les envoyait au contraire pour se concerter avec les autres ordres.",
+        "La noblesse ne proposait pas la fusion immédiate des trois ordres, puisqu'elle persistait au contraire dans la vérification séparée des pouvoirs.",
+        "Les textes mentionnent que les envoyés de la noblesse se retirèrent sans fixer de jour pour une nouvelle conférence, mais non qu'ils furent rappelés avant toute conférence pour négocier directement avec le roi."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la noblesse a-t-elle rendu inutile la mission de ses commissaires conciliateurs pendant les conférences de mai 1789 ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "37159beed70d7411",
+      "options": [
+        "Une assemblée de citoyens réunie par une autorité légitime pour attendre d'autres citoyens",
+        "Un ordre constitué qui exigeait de vérifier ses pouvoirs séparément des autres",
+        "Un ordre non constitué qui attendait les conférences des commissaires conciliateurs",
+        "Un ordre constitué qui acceptait d'ouvrir les lettres qui lui étaient adressées"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage indique explicitement que le tiers-état « déclarait former non un ordre, mais une assemblée de citoyens réunis par une autorité légitime pour attendre d'autres citoyens », ce qui correspond exactement à cette option.",
+        "Le tiers-état exigeait la vérification commune des pouvoirs et tenait à éviter toute mesure qui pût le faire considérer comme constitué en ordre séparé.",
+        "C'est le clergé, non le tiers-état, qui s'était déclaré non constitué en attendant les conférences des commissaires conciliateurs.",
+        "Le tiers-état refusait au contraire d'ouvrir les lettres qui lui étaient adressées et se défendait d'être un ordre constitué."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Comment le tiers-état se définissait-il lui-même pendant la session des états généraux de 1789, avant la vérification commune des pouvoirs ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "790973ad9993e307",
+      "options": [
+        "Parce que la résolution des communes nuisait autant au roi qu'aux premiers ordres",
+        "Parce que le clergé avait voté à une forte majorité contre la réunion aux communes",
+        "Parce que le parlement avait refusé de consentir aux impôts sans recourir aux états généraux",
+        "Parce que Necker avait obtenu du roi l'abolition immédiate de tous les privilèges"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme explicitement que « la dernière résolution nuisait autant au roi qu'aux premiers ordres », ce qui explique le rapprochement de la cour et des premiers ordres pour réprimer le tiers-état.",
+        "Le passage indique au contraire que le clergé vota la réunion aux communes à la majorité de 149 voix contre 115, donc pas contre cette réunion.",
+        "Le passage précise que le parlement offrit de se passer des états en promettant de consentir tous les impôts, ce qui est l'inverse de l'énoncé.",
+        "Aucun passage n'indique que Necker aurait obtenu l'abolition immédiate de tous les privilèges; il propose seulement un moyen de conciliation."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la cour et les premiers ordres se sont-ils rapprochés et ont-ils cherché ensemble à réprimer le tiers-état après la décision des communes de se passer des ordres privilégiés ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "0e9909ab269146c0",
+      "options": [
+        "Pour continuer à conseiller les représentants qu'ils avaient élus à l'assemblée",
+        "Pour lire les comptes rendus imprimés des séances de l'assemblée",
+        "Pour se séparer enfin dès l'ouverture de l'Hôtel-de-ville",
+        "Pour réclamer des aumônes destinées au peuple affamé"
+      ],
+      "origin": "run",
+      "rationales": [
+        "Le passage affirme qu'ils restèrent assemblés « pour donner des instructions à leurs députés » et pour « correspondre avec leurs députés », ce qui correspond à conseiller leurs représentants.",
+        "Le passage précise qu'il n'existait pas encore de feuilles publiques rendant compte des séances, donc ils ne pouvaient pas lire de comptes rendus imprimés.",
+        "Le passage indique au contraire qu'ils refusèrent de se séparer et continuèrent à se réunir après l'ouverture de l'Hôtel-de-ville.",
+        "Aucun passage ne mentionne des aumônes pour le peuple affamé comme motif de leur refus de se séparer."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi les électeurs parisiens, répartis en soixante districts, ont-ils refusé de se séparer après les élections de 1789 ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "86b0a3fc1d11eccd",
+      "options": [
+        "Il leur dit qu'il leur fait confiance, malgré leurs craintes",
+        "Il accuse les députés d'avoir organisé les troubles de Paris",
+        "Il ordonne à l'assemblée de suspendre ses séances jusqu'à nouvel ordre",
+        "Il refuse de rencontrer les membres de la députation et repart aussitôt"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage directly reports Louis XVI saying, “Vous avez craint... c'est moi qui me fie à vous,” which means he tells them he trusts them despite their fears.",
+        "The passage describes Louis XVI gently complaining of the deputies' mistrust and reassuring them, not accusing them of organizing the Paris troubles.",
+        "Nothing in the passages indicates that Louis XVI ordered the assembly to suspend its sessions; on the contrary, he came to reassure it.",
+        "The passage states that Louis XVI presented himself before the assembly and was escorted back, so he did not refuse to meet the deputation."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Lorsque Louis XVI se présente devant l'assemblée venue à sa rencontre, comment répond-il aux méfiances que les députés ont eues à son égard ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1,
+        2
+      ],
+      "defensible": [
+        0,
+        1,
+        2
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "581d4c1ac67a4f02",
+      "options": [
+        "He lived and worked mainly at Rhodes",
+        "He compiled the earliest surviving catalogue of principal fixed stars",
+        "He devised trigonometry as a method of calculation for his astronomy",
+        "He was the first person to record eclipses observed at Babylon"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Hipparchus lived and worked at Rhodes about 160 BC.",
+        "The passage says he compiled a catalogue of the principal fixed stars that is the earliest work of its kind handed down.",
+        "The passage says Hipparchus devised trigonometry as the indispensable method of calculation for his astronomical work.",
+        "The passages say eclipses were observed at Babylon from a remote period, but they do not say Hipparchus was the first to record them."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following are true of the ancient astronomer Hipparchus, based on his documented work and life?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "7d924c2b21aa3e00",
+      "options": [
+        "He compiled the earliest surviving catalogue of the principal fixed stars",
+        "He devised trigonometry as a method of calculation for astronomy",
+        "He was the first to recognize Mercury as one of the planets",
+        "He compiled the earliest Chinese records of celestial observations"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Hipparchus compiled a catalogue of the principal fixed stars, described as the earliest work of its kind handed down.",
+        "The passage explicitly states that Hipparchus devised trigonometry as the indispensable method of calculation for astronomy.",
+        "The passages do not credit Hipparchus with recognizing Mercury as a planet, and ancient astronomers knew Mercury as a planet long before his time.",
+        "The passages attribute Hipparchus's work to Rhodes and Greek astronomy, with no mention of Chinese records."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following accomplishments are credited to the ancient astronomer Hipparchus, who worked at Rhodes around 160 BC?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "5d2d4f58ba65a84b",
+      "options": [
+        "Because the circle is the simplest, most symmetrical shape, and heavenly tracks looked curved rather than straight.",
+        "Because precise measurements of planetary distances from the earth showed fixed radii for every body.",
+        "Because mechanics had proven that straight-line motion could never occur among the heavenly bodies.",
+        "Because Ptolemy's own observations at Alexandria recorded only circular paths of the stars across the sky."
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that the circle was the simplest and most symmetrical figure and that, since heavenly tracks were not straight lines, philosophers concluded their movements ought to be circular.",
+        "The passages do not mention precise measurements of planetary distances showing fixed radii, and they instead describe planetary movements as apparent wanderings needing explanation.",
+        "The passage explicitly says early philosophers lacked accurate knowledge of mechanics, so mechanics had not proven anything about straight-line motion among heavenly bodies.",
+        "The passages do not say that Ptolemy's own observations at Alexandria recorded only circular paths, and the conclusion about circular motion predates and is not based on such observations."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Why did early philosophers, lacking accurate knowledge of mechanics, conclude that the heavenly bodies must move in circles?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "d4483f41d53085a5",
+      "options": [
+        "All the stars lie at exactly the same distance from the earth",
+        "All the stars lie at widely varying distances from the earth",
+        "All the stars are small objects no larger than the earth",
+        "The earth itself turns once on its axis each day"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages directly state that the existence of a material celestial sphere would require all the stars to be at exactly the same distances from the earth.",
+        "The passages state that a material celestial sphere would require all stars to be at exactly the same distance, not at widely varying distances.",
+        "The passages do not state that a material celestial sphere requires stars to be small; in fact, Copernicus later deduced the stars must be vast objects, and Ptolemy's sphere only required equal distances.",
+        "Ptolemy explicitly rejected the earth's rotation, so a material celestial sphere as he imagined it would not require the earth to turn on its axis."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "What would a material celestial sphere, as Ptolemy imagined it, require of all the stars?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "0685789f903577e7",
+      "options": [
+        "He asked the servants with him whether they could also see the object he pointed to.",
+        "He checked whether the same bright object had shown in that spot on earlier nights.",
+        "He measured the object's height above the horizon with his cross-staff.",
+        "He sent a servant to fetch his tutor so the sighting could be witnessed."
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states that Tycho called to the servants accompanying him and asked whether they could see the brilliant object he pointed to, and they could, which convinced him it was real.",
+        "The passage notes he knew no bright star had been there when he last looked, but it does not say he checked earlier nights to verify the object's reality.",
+        "The passage says Tycho applied his quadrant to measure the new star after reaching home, not that he used a cross-staff to check whether the object was real.",
+        "The passage never mentions sending a servant to fetch his tutor; his tutor actually tried to interdict such observations."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "On the night of 11 November 1572, what did Tycho do to check that the bright object he saw in the sky was real and not an illusion of his own mind?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "8c016fb540ed1028",
+      "options": [
+        "He was born at Pisa in 1564",
+        "He was born at Florence in 1576",
+        "He entered the University of Pisa at seventeen",
+        "He entered the University of Bologna at twelve"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage explicitly says Galileo was born at Pisa on 18th February, 1564.",
+        "The passage states he was born at Pisa in 1564, not at Florence in 1576.",
+        "The passage states that Galileo was entered at the University of Pisa when he was seventeen years of age.",
+        "The passage says he entered the University of Pisa at seventeen, not the University of Bologna at twelve."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Which of the following facts about Galileo's birth and early university study are correct?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "4e47c48635610707",
+      "options": [
+        "He had been forbidden in 1616 to defend Copernicus, and the Dialogue was judged to breach that order",
+        "The Dialogue was never submitted to the Church's authorities before it was published",
+        "The Dialogue omitted the closing arguments the Pope had supplied against Copernicus",
+        "The Dialogue's title presented Copernicus's system as an established scientific fact"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that Galileo was admonished in 1616 not to teach or defend Copernican doctrine and that the Church judged the Dialogue to have distinctly disobeyed that injunction.",
+        "The passages explicitly say the Dialogue was submitted for inspection by the constituted authorities and that formal leave for publication was given.",
+        "The passages mention that the Pope supplied closing arguments, but they do not state that the Dialogue omitted them or that this was the reason for condemnation.",
+        "The passages refer to a condition about the title showing Copernicanism as hypothesis, but they do not say the Dialogue's title presented it as established fact, and the stated main reason was breach of the 1616 order."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Galileo was privately admonished in 1616 about the Copernican doctrine, yet he was later condemned for publishing his Dialogue. What was the main reason the Church treated the Dialogue as a breach of that earlier order?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "2fe0d4c7ffb2ad2e",
+      "options": [
+        "He would have to publicly defend the orbital motion of the earth in a new book",
+        "He would have to solemnly reject the heretical views by a formal abjuration in the prescribed wording",
+        "He would have to pay a fine to the Holy Office and surrender his telescopes",
+        "He would have to travel to Rome and personally petition the reigning Pope"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passages state that the harsher penalties would be remitted if Galileo abjured, not if he publicly defended the earth's motion in a new book.",
+        "The passage explicitly says the graver punishments would be remitted if Galileo solemnly repudiated the heresies by an abjuration pronounced in the terms laid down.",
+        "The passages mention no condition involving paying a fine or surrendering telescopes as the basis for lifting the harsher penalties.",
+        "The passages do not state that traveling to Rome and petitioning the Pope was the condition for lifting the harsher penalties; Galileo had already traveled to Rome for trial."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Under the sentence of 1633, what was the condition under which the harsher penalties imposed on Galileo for suspected heresy would be lifted?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "9a989ee47d4afad4",
+      "options": [
+        "To punish Galileo personally and to deter others from similar offences",
+        "To reward Galileo's repentance and to encourage other scholars to publish freely",
+        "To transfer the blame for the decree onto the reigning Pope and to protect the Master of the Sacred College",
+        "To settle a dispute over the infallibility of the Pope and to restore Galileo's reputation"
+      ],
+      "origin": "run",
+      "rationales": [
+        "The passage states the emphatic sentence was meant to serve 'both as a punishment to Galileo and as a warning to others.'",
+        "The sentence was not meant to reward repentance or encourage free publication; it punished Galileo and warned others.",
+        "The passages say nothing about transferring blame to the Pope or protecting the Master of the Sacred College as purposes of the sentence.",
+        "The passages do not mention settling a dispute over papal infallibility or restoring Galileo's reputation as aims of the sentence."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Galileo's 1633 sentence imposed imprisonment on him, but the Church's aim in marking the offence in an emphatic way was twofold. Which pair of purposes best describes why the sentence was made public and severe?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        3
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "d94d5dda1659bcb2",
+      "options": [
+        "Le Journal asiatique",
+        "La Zeitschrift für Aegyptische Sprache",
+        "Le Recueil de travaux",
+        "La Revue égyptologique"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le Journal asiatique est cité comme un périodique où Revillout publiait des articles, mais non comme une revue qu'il éditait.",
+        "La Zeitschrift für Aegyptische Sprache est décrite comme une revue berlinoise réservée aux Allemands, sans lien avec Revillout.",
+        "Le Recueil de travaux est présenté comme une publication ressuscitée par M. Maspero, non éditée par Revillout.",
+        "Le passage indique explicitement que « la Revue égyptologique que M. REVILLOUT édita depuis 1880 jusqu'à sa mort, en 1912 »."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel périodique d'égyptologie M. Revillout a-t-il édité depuis 1880 jusqu'à sa mort en 1912 ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "595be60a4f57daaf",
+      "options": [
+        "Ils remontaient à des générations antérieures à l'âge des grandes Pyramides",
+        "Ils étaient postérieurs à la construction des grandes Pyramides",
+        "Ils étaient l'œuvre d'une race nouvelle apparue vers le Moyen Empire",
+        "Ils prouvaient que l'Égypte n'avait jamais connu d'âge de la pierre"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage indique explicitement que M. de Morgan montra qu'il s'agissait « des générations antérieures à l'âge des grandes Pyramides ».",
+        "Le passage affirme le contraire : ces vestiges étaient antérieurs, non postérieurs, à l'âge des grandes Pyramides.",
+        "Cette attribution à une race nouvelle apparue vers le Moyen Empire est celle de Petrie, que de Morgan a précisément corrigée.",
+        "Le passage ne dit pas que de Morgan en conclut l'absence d'âge de la pierre en Égypte ; il les rattache à des générations antérieures aux grandes Pyramides."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle conclusion M. de Morgan tire-t-il des vestiges grossiers de civilisation trouvés près de Haggadah et dans d'autres localités du Saïd, lorsqu'il reprend et étend les fouilles de Petrie ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "6f92599ae8194fc6",
+      "options": [
+        "Parce que Bailly craignait des violences pendant le trajet et une scission de l'assemblée.",
+        "Parce que le clergé venait de refuser de se réunir aux communes.",
+        "Parce que Martin d'Auch avait refusé de prêter serment devant l'assemblée.",
+        "Parce que Bailly avait obtenu du roi la levée de la suspension des séances."
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage précise que Bailly, épouvanté des violences possibles pendant la route et redoutant une scission, s'opposa au projet de se rendre à Paris, ce qui conduisit à proposer le serment de ne pas se séparer.",
+        "Le passage n'indique pas que le clergé venait de refuser de se réunir aux communes, et ce n'est pas la raison donnée pour préférer le serment au départ pour Paris.",
+        "Martin d'Auch n'a pas refusé de prêter serment devant l'assemblée; il a seulement ajouté le mot «opposant» à sa signature, et cet incident est postérieur au choix du serment.",
+        "Le texte montre au contraire que Bailly ne put entrer dans la salle et dut rédiger une protestation, sans qu'il ait obtenu du roi la levée de la suspension."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi l'assemblée, empêchée de siéger, a-t-elle choisi de prêter serment de ne pas se séparer plutôt que de se rendre à Paris en corps ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "69ecab35f07a578d",
+      "options": [
+        "Empêcher le clergé de se réunir aux communes",
+        "Laisser le temps de préparer la salle pour la séance royale",
+        "Permettre à Necker de faire adopter son plan initial",
+        "Sanctionner le serment prêté par Martin d'Auch"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage p-0030 affirme explicitement que le clergé avait résolu de se réunir aux communes et qu'on voulait empêcher cette réunion.",
+        "Les préparatifs de la salle ne sont présentés que comme un prétexte, puisque ces préparatifs pouvaient se faire en une demi-journée.",
+        "Le même passage indique au contraire que le plan de Necker fut modifié et défiguré, et non qu'il s'agissait de le faire adopter.",
+        "Aucun passage ne mentionne Martin d'Auch ni un serment à sanctionner comme motif de la suspension."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel était le motif réel de la suspension des séances ordonnée par le roi jusqu'au 22 juin, au moment où le clergé était sur le point de rejoindre le tiers état ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "e583cb9cec91eef6",
+      "options": [
+        "Le maréchal de Broglie",
+        "Le baron de Besenval",
+        "Lally-Tolendal",
+        "Clermont-Tonnerre"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passage explicitly states that the old maréchal de Broglie received the general command of the troops that were approaching Paris.",
+        "The baron de Besenval received the particular command of the troops surrounding Paris, not the general command of the approaching troops.",
+        "Lally-Tolendal is described as a political figure and envoy, not as a military commander of the troops approaching Paris.",
+        "Clermont-Tonnerre is mentioned only as a political figure associated with Necker and Lally-Tolendal, not as a military commander of the troops approaching Paris."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel militaire avait reçu le commandement général des troupes qui approchaient de Paris à la veille de l'insurrection ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "feea84228388243e",
+      "options": [
+        "A bright new star suddenly seen in the constellation Cassiopeia",
+        "A lunar eclipse observed by students at the University of Rostock",
+        "A royal promise of a canonry from the King of Denmark",
+        "A huge wooden quadrant built for observing the heavens at Augsburg"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passages state that in 1572 Tycho saw a brilliant new star in Cassiopeia, which 'stimulated Tycho's astronomical labours, and started him on his life's work.'",
+        "The lunar eclipse at Rostock occurred in 1566 and is described as an occasion for Tycho's astrological verses, not as the 1572 event that started his life's work.",
+        "The passages mention a royal offer from King Frederick II in 1576, not a promise of a canonry in 1572, and nothing connects such a promise to Tycho's commitment to astronomy.",
+        "No passage mentions a huge wooden quadrant at Augsburg, and it is not presented as the 1572 occurrence that committed Tycho to astronomy."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In 1572, which occurrence led the Danish astronomer Tycho Brahe to commit himself to astronomy as his life's work?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "ba8e0141a039b174",
+      "options": [
+        "Frederick II of Denmark",
+        "Christian IV of Denmark",
+        "Frederick I of Denmark",
+        "Eric XIV of Denmark"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passage explicitly states that Frederick II, King of Denmark, offered Tycho Brahe the Island of Hven in 1576 after Tycho explained he wanted to pursue his studies unmolested.",
+        "Christian IV was the young king crowned in 1596 who reversed the policy of his predecessor regarding Hven, not the king who made the offer in 1576.",
+        "Frederick I is not mentioned in the passages and is not the king who offered Hven to Tycho Brahe.",
+        "Eric XIV was a Swedish king, not a Danish king, and is not mentioned in the passages as offering Hven to Tycho Brahe."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In 1576, which Danish king offered the astronomer Tycho Brahe the Island of Hven so he could pursue his studies unmolested?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "ceba2e991e666f79",
+      "options": [
+        "The 1616 admonition forbade him to teach or defend Copernican doctrine, and the Dialogue defended it despite the papal conditions.",
+        "The Pope had personally signed the 1616 decree, so the approval given to the Dialogue could not override it.",
+        "The Index had condemned Copernicus's treatise in 1633, after the Dialogue was written, so the book was judged retrospectively.",
+        "The 1616 admonition forbade him to observe the planets with a telescope, and the Dialogue relied on such observations."
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passages show the 1616 admonition forbade Galileo to teach or defend Copernican doctrine, and the Dialogue was charged with defending that doctrine despite the Pope's conditions.",
+        "The passages explicitly note that neither Paul V. nor Urban VIII. personally signed the decrees concerning Galileo.",
+        "The passages say Copernicus's treatise was condemned by the Index in 1615, not in 1633 after the Dialogue was written.",
+        "The passages state the 1616 admonition forbade teaching or defending Copernican doctrine, not observing planets with a telescope."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Galileo's 1633 defence relied on his earlier acquittal, and the Dialogue had been prepared under conditions the Pope set. What made that earlier acquittal and the papal approval insufficient to protect him?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "802fd208f78d4498",
+      "options": [
+        "Il a rassemblé en un ensemble cohérent des travaux jusque-là dispersés autour de lui",
+        "Il s'est isolé de l'École en se consacrant à un enseignement très technique",
+        "Il a quitté la recherche scientifique pour se consacrer à la politique",
+        "Il a publié lui-même les Hypogées royaux de Thèbes et leurs copies de relevés"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passage explicitly states that Maspero 'groupa en un faisceau compact les forces qui s'assemblaient autour de lui', coordinating previously dispersed works.",
+        "The passages show Maspero gathering and coordinating a group of scholars, not isolating himself or teaching only technical subjects.",
+        "The passages describe Maspero's scientific and organizational work, not a departure into politics.",
+        "The passages do not attribute the publication of 'Les Hypogées royaux de Thèbes' to Maspero, and it is not supported as his major contribution."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel apport majeur Maspero a-t-il eu pour les travaux des égyptologues de son époque ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "48d52c4f7ac936f5",
+      "options": [
+        "Il s'est engagé dans la vie politique, ce qui l'a éloigné de la recherche égyptologique",
+        "Il a dirigé la Mission archéologique du Caire lors de deux campagnes successives en 1881 et 1883",
+        "Il a accepté un poste d'enseignant à l'École supérieure d'Alger à partir de 1887",
+        "Il a abandonné les hiéroglyphes pour se consacrer à l'étude de la langue hébraïque"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le texte dit explicitement que Guieysse « fut enlevé promptement à l'Égyptologie par la politique », ce qui l'éloigna de la recherche égyptologique.",
+        "C'est Lefébure qui dirigea la Mission archéologique du Caire en 1881 et 1883, tandis que Guieysse n'est pas mentionné à ce titre.",
+        "Le passage attribue le poste de maître de conférences à l'École supérieure d'Alger (1887-1908) à Lefébure, non à Guieysse.",
+        "Aucun passage n'indique que Guieysse aurait abandonné les hiéroglyphes pour l'étude de la langue hébraïque."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi Guieysse, qui avait commencé sa carrière comme collaborateur de Lefébure, a-t-il rapidement cessé de se consacrer à l'égyptologie ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "848a5cb9c621a6df",
+      "options": [
+        "Pour affirmer son pouvoir sans bloquer le fonctionnement de l'administration",
+        "Pour obtenir du clergé qu'il se réunisse aux communes",
+        "Pour empêcher le parlement de consentir lui-même les impôts",
+        "Pour rembourser immédiatement les créanciers de l'État"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage indique que l'assemblée voulait « faire un acte de sa puissance » et « prouver qu'elle n'entendait point arrêter la marche de l'administration », ce qui correspond exactement à cette option.",
+        "La sommation au clergé de se réunir aux communes est un épisode distinct et antérieur, sans lien avec la décision de maintenir la perception des impôts.",
+        "Aucun passage ne mentionne le parlement ni une volonté de l'empêcher de consentir lui-même les impôts.",
+        "Le texte évoque la mise des créanciers de l'État « sous la sauvegarde de la loyauté française » pour prévenir la banqueroute, mais non un remboursement immédiat."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi l'assemblée a-t-elle décidé de maintenir la perception des impôts, pourtant établis sans le consentement national ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "7d9a0d79a3147a9b",
+      "options": [
+        "Il redoute que le roi fasse arrêter les députés dès leur arrivée dans la capitale",
+        "Il craint que la noblesse ne fasse signer aux députés une protestation d'opposition",
+        "Il redoute que les violences subies pendant le trajet et une division de l'assemblée affaiblissent les députés",
+        "Il craint que le clergé ne se rallie seul au plan de Necker avant l'ouverture de la séance royale"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage ne mentionne aucune crainte d'une arrestation par le roi à Paris.",
+        "Le passage ne mentionne aucune crainte que la noblesse fasse signer une protestation d'opposition aux députés.",
+        "Le passage indique que Bailly était « épouvanté des violences que pourrait essuyer l'assemblée pendant la route » et « redoutant d'ailleurs une scission », ce qui correspond à la crainte de violences et d'une division affaiblissant les députés.",
+        "Le passage n'évoque pas le clergé ni le plan de Necker comme motif de l'opposition de Bailly."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi Bailly s'oppose-t-il à la proposition de se rendre à Paris en corps pour poursuivre la séance de l'assemblée ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "f6efdb88f57f06c6",
+      "options": [
+        "Il veut qu'on patiente jusqu'à ce que le souverain ait manifesté ses intentions favorables",
+        "Il veut que les députés acclament le monarque dès son arrivée pour le rassurer",
+        "Il veut que la députation parte immédiatement à l'Hôtel-de-Ville annoncer la réconciliation",
+        "Il veut que les députés quittent la salle avant que le roi ne parvienne jusqu'à eux"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage rapporte que Mirabeau dit : « Attendez que le roi nous ait fait connaître ses bonnes dispositions », ce qui correspond exactement à cette option.",
+        "Mirabeau recommande un « morne respect » et le silence, non des acclamations, comme premier accueil au roi.",
+        "Mirabeau ne demande pas de partir immédiatement à l'Hôtel-de-Ville, mais au contraire de patienter et de rester dans l'attente.",
+        "Mirabeau ne demande pas aux députés de quitter la salle, il leur demande d'attendre avant de se rendre auprès du roi."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Au moment où la députation de l'assemblée allait rejoindre le roi, on annonce que le souverain arrive de lui-même, sans escorte. Pourquoi Mirabeau arrête-t-il alors les députés ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "2e743d15f5b26ce9",
+      "options": [
+        "Déclarer que la noblesse seule peut décider du mode de vérification des pouvoirs de ses membres",
+        "Sommer le clergé de s'expliquer immédiatement et de dire s'il veut rejoindre les communes",
+        "Proposer que les pouvoirs soient vérifiés par des commissaires choisis dans les trois ordres",
+        "Accorder au clergé un délai de trois jours pour répondre à la demande des communes"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Rien dans les passages ne présente Mirabeau comme proposant que la noblesse décide seule de la vérification de ses pouvoirs.",
+        "Le passage p-0013 dit explicitement que Mirabeau proposa de faire une sommation au clergé pour qu'il s'expliquât sur-le-champ et déclarât s'il voulait se réunir aux communes.",
+        "Aucun passage ne mentionne une proposition de Mirabeau de faire vérifier les pouvoirs par des commissaires des trois ordres.",
+        "Le passage indique que le clergé demanda un délai jusqu'au lendemain, non que Mirabeau proposa un délai de trois jours."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Face à l'inaction des communes en mai 1789, quelle proposition Mirabeau fait-il pour sortir de l'impasse avec les deux autres ordres ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "a3d9e66832eaaf4f",
+      "options": [
+        "Necker",
+        "Bailly",
+        "Mounier",
+        "Martin d'Auch"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Necker only read a memoir on finances and is not described as proposing the oath.",
+        "Bailly proposed to postpone the act and later took the oath first, but he did not propose the oath itself.",
+        "The passage states that Mounier proposed that the deputies swear not to separate before a constitution was established.",
+        "Martin d'Auch signed as an opponent and did not propose the oath."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quel député proposa aux membres de l'assemblée de s'engager par serment à ne pas se séparer avant l'établissement d'une constitution ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "fd50577cfe926bbb",
+      "options": [
+        "The sun's own circular orbit turns in the opposite direction to the planets, carrying Mars backward",
+        "Mars circles within a moving circle faster than that circle is carried forward, so its own motion briefly outpaces the drift",
+        "Mars travels a single circle centred on the earth, and its speed alone varies along that circle",
+        "The moving circle is carried forward faster than Mars revolves within it, so the planet drifts backward"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passages describe Ptolemy's model as using a deferent and an epicycle for Mars, not the sun's orbit carrying Mars backward.",
+        "The passages say Mars's revolution in the moving circle is east-to-west and, when it is more rapid than the circle's forward motion, it produces the observed backward movement.",
+        "The passages explicitly reject a single circle centered on the earth as insufficient and state Ptolemy used two perfect motions.",
+        "The passages state that backward motion occurs when the carried-forward motion is less rapid than Mars's revolution within the moving circle, not faster."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "In Ptolemy's model of Mars, what produces the apparent backward (east-to-west) movement of the planet at certain points in its cycle?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1,
+        3
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "fa715278a15d94d4",
+      "options": [
+        "He measured star positions mainly with a telescope borrowed from his tutor",
+        "He used a cross-staff to observe stars secretly, at times when his tutor was asleep",
+        "He gave up observing at Leipzig to concentrate on law and rhetoric",
+        "He judged that repeated measurements of celestial positions were the only sound way to investigate planetary motion"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passage explicitly says 'in those days there were no telescopes,' and Tycho used instruments like a compass and cross-staff, not a telescope borrowed from his tutor.",
+        "The passage says Tycho used a cross-staff and that 'it was when Vedel was asleep that Tycho managed to escape with his cross staff and measure the places of the heavenly bodies.'",
+        "The passages show Tycho continued observing at Leipzig despite his tutor's opposition, and there is no indication he gave up observing to concentrate on law and rhetoric.",
+        "The passage states that Tycho saw 'the only true method of investigating the movements of the heavenly bodies' as 'a protracted series of measurements of their places,' which matches repeated measurements of celestial positions."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "During his student years, how did Tycho Brahe's observing practice reflect his view of how astronomy should be studied, and how did he carry it out?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        3
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "2a4d30a65cf4e82f",
+      "options": [
+        "Timing the speed of ships sailing across open water",
+        "Measuring the temperature of liquids in a sealed glass tube",
+        "Dating the construction of cathedrals and tall towers",
+        "Helping doctors count the heartbeats of their patients"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Nothing in the passages mentions timing ships as a purpose for Galileo's pendulum timekeeper.",
+        "The thermometer is described as a separate invention, not as the purpose of the pendulum timekeeper.",
+        "The passages do not suggest that dating the construction of cathedrals or towers was a use Galileo had in mind.",
+        "The passage states that the immediate object of Galileo's pendulum-controlled timekeeper was to aid physicians in counting the pulses of their patients."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "What was the first practical use Galileo had in mind for the pendulum-controlled timekeeper he built?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "113137ab572ca261",
+      "options": [
+        "Victor Loret",
+        "Georges Foucart",
+        "Gaston Maspero",
+        "M. Montet"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Victor Loret is described as teaching at Lyon and having Montet as a student, but the passage does not attribute to him the co-direction of Sphinx or the January 1915 directorship.",
+        "The passage explicitly states that Georges Foucart, who taught history of religions at Aix-Marseille and was a director of Sphinx since Karl Piehl's death, has been director of the Institut archéologique du Caire since January 1915.",
+        "Gaston Maspero is not the person described; the passage identifies Georges Foucart as the director of the Institut archéologique du Caire since January 1915.",
+        "M. Montet is mentioned only as a student of Victor Loret who distinguished himself at the Institut du Caire, not as the director described in the question."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quel égyptologue, qui codirigeait la revue Sphinx depuis la mort de Karl Piehl et avait enseigné l'histoire des religions à la Faculté d'Aix-Marseille, a pris en janvier 1915 la direction de l'Institut archéologique du Caire ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "7842eb518a64f746",
+      "options": [
+        "Il avait promis à plusieurs reprises des armes qu'il ne livrait pas, et une lettre saisie semblait montrer qu'il temporisait pour tromper les Parisiens",
+        "Il avait remis aux Suisses de la Bastille les clés de la forteresse, et une lettre saisie montrait qu'il avait ordonné la résistance des invalides",
+        "Il avait ordonné la destruction de l'Hôtel-de-Ville pour empêcher les électeurs de se réunir, et un billet de Besenval l'avait compromis",
+        "Il avait fait sauter la poudrière de la Bastille après avoir négocié avec le roi, et une lettre saisie l'accusait d'avoir trahi la garnison"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Les passages rapportent que Flesselles fut accusé d'avoir trompé le peuple en promettant plusieurs fois des armes qu'il ne livrait pas, et qu'une lettre saisie semblait montrer qu'il amusait les Parisiens avec des cocardes.",
+        "Les passages ne disent pas que Flesselles aurait remis les clés de la Bastille aux Suisses ni qu'il aurait ordonné la résistance des invalides.",
+        "Aucun passage ne mentionne que Flesselles aurait ordonné la destruction de l'Hôtel-de-Ville ni un billet de Besenval le compromettant.",
+        "Rien dans les passages n'indique que Flesselles aurait fait sauter la poudrière de la Bastille après avoir négocié avec le roi."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi la foule accusa-t-elle le prévôt des marchands Flesselles de trahison au moment de la prise de la Bastille ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "f27ea48293ffdade",
+      "options": [
+        "Pour prouver qu'elle ne voulait pas bloquer le fonctionnement de l'administration",
+        "Pour organiser immédiatement la banqueroute de l'État et se passer des créanciers",
+        "Pour obtenir du roi un droit de veto sur ses propres décisions",
+        "Pour confier aux parlements le droit de consentir seuls les impôts"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage dit explicitement que l'assemblée, en légalisant la perception des impôts, voulait « prouver qu'elle n'entendait point arrêter la marche de l'administration ».",
+        "Le passage évoque la banqueroute comme un moyen redouté du pouvoir, non comme un but de l'assemblée, qui au contraire met les créanciers sous la sauvegarde de la loyauté française.",
+        "Aucun passage ne lie cette décision à l'obtention d'un droit de veto du roi sur ses propres décisions.",
+        "Rien dans les passages n'indique que l'assemblée voulait confier aux parlements le droit de consentir seuls les impôts; elle légalise provisoirement des impôts établis sans consentement national."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi l'assemblée a-t-elle décidé de légaliser la perception des impôts déjà établis sans le consentement national, tout en affirmant sa puissance ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2,
+        3
+      ],
+      "defensible": [
+        2,
+        3
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "9a987d2a9114abea",
+      "options": [
+        "La protestation de la minorité du clergé obtint la reconnaissance d'un ordre distinct dans l'assemblée.",
+        "Bailly abandonna la présidence aux grands du royaume et de l'église après le ralliement de la noblesse.",
+        "Le ralliement de la noblesse fut arraché sous la pression du désordre et de la menace de troupes.",
+        "Le vote par tête apparut inévitable, ce qui rendait toute réclamation inutile aux députés."
+      ],
+      "origin": "replay",
+      "rationales": [
+        "La protestation de la minorité du clergé fut contestée par l'archevêque de Vienne et par Mirabeau, et ne fut pas reconnue comme établissant un ordre distinct dans l'assemblée.",
+        "Le passage affirme au contraire qu'un simple citoyen, Bailly, continua à présider tous les grands du royaume et de l'église, sans abandonner la présidence.",
+        "Le passage rapporte que « le consentement fut arraché au milieu du désordre » et que l'on disait aux obstinés que des troupes s'approchaient, ce qui confirme la pression du désordre et la menace des troupes.",
+        "Le passage indique explicitement que « le vote par tête devenait inévitable ; toute réclamation était donc inutile et impolitique »."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Après le ralliement de la majorité de la noblesse à l'assemblée générale le 27 juin 1789, quelles conclusions peut-on raisonnablement tirer de la manière dont ce ralliement fut obtenu et de la situation qui en résulta ?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "d1857f7ab074393b",
+      "options": [
+        "Pour transmettre des consignes à leurs députés et suivre les événements de l'assemblée",
+        "Pour publier eux-mêmes les feuilles rendant compte des séances de l'assemblée",
+        "Pour désigner les membres du comité des subsistances de l'assemblée nationale",
+        "Pour se disperser dès que l'Hôtel-de-ville leur fut ouvert"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage affirme explicitement qu'ils étaient demeurés assemblés « pour donner des instructions à leurs députés » et pour « s'instruire des évènemens » de l'assemblée.",
+        "Le passage précise qu'il n'existait pas encore de feuilles publiques rendant compte des séances et que les électeurs se rapprochaient pour s'entretenir, non pour publier eux-mêmes ces feuilles.",
+        "Aucun passage ne mentionne que les électeurs parisiens auraient désigné les membres du comité des subsistances de l'assemblée nationale.",
+        "Le passage indique au contraire qu'après l'ouverture de l'Hôtel-de-ville, les électeurs « continuaient de se réunir », et non qu'ils se dispersaient."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les électeurs parisiens, répartis en soixante districts, sont-ils restés réunis après les élections de 1789 ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "84999377482bc66c",
+      "options": [
+        "About one month",
+        "About seven days",
+        "About twenty-four hours",
+        "About twelve hours"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passages give the celestial sphere's rotation period as twenty-four hours, not about one month.",
+        "The passages give the celestial sphere's rotation period as twenty-four hours, not about seven days.",
+        "The passages state that Ptolemy adopted a stationary earth and a celestial sphere that spins round once in every twenty-four hours.",
+        "The passages give the celestial sphere's rotation period as twenty-four hours, not about twelve hours."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "In Ptolemy's system, how long does the celestial sphere take to make one complete turn around the stationary earth?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "65d86f582e06cb40",
+      "options": [
+        "la création de chaires universitaires à Lyon, Alger, Bordeaux et Aix-Marseille",
+        "la protection des antiquités égyptiennes, rendue efficace par le Service qu'elle avait mis en place",
+        "la publication de la thèse de Jouguet sur la vie municipale en Égypte",
+        "la rédaction de l'Exploration des ruines d'Antinoé par Gayet"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "La création de chaires à Lyon, Alger, Bordeaux et Aix-Marseille est présentée comme une activité en France, sans lien avec la préséance reconnue en Égypte.",
+        "Le passage indique explicitement que la génération française a organisé le Service des antiquités et si bien assuré la protection des antiquités que toutes les nations européennes lui ont reconnu un droit de préséance.",
+        "La thèse de Jouguet sur la vie municipale en Égypte est mentionnée comme un travail savant, mais rien ne l'associe à la reconnaissance de préséance accordée par les autres nations.",
+        "L'Exploration des ruines d'Antinoé par Gayet est citée comme un travail savant, mais le passage ne la relie pas à la reconnaissance de préséance en Égypte."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi la génération d'égyptologues française de la fin du XIXe siècle a-t-elle obtenu une reconnaissance de préséance de la part des autres nations européennes en Égypte ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "af92d47c3503bdb6",
+      "options": [
+        "Fonder la science égyptologique en France",
+        "Fonder le service des Antiquités en Égypte",
+        "Publier la première traduction française du Livre des Morts",
+        "Compiler un Dictionnaire d'Archéologie en 1875"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le passage p-0001 indique que Champollion fut le fondateur de l'égyptologie en France.",
+        "Le passage p-0002 attribue explicitement à Mariette la fondation du service des Antiquités en Égypte.",
+        "Les passages ne mentionnent pas que Champollion ou Mariette ait publié la première traduction française du Livre des Morts.",
+        "Aucun passage n'attribue à Champollion ou à Mariette la compilation d'un Dictionnaire d'Archéologie en 1875."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Quelles réalisations peut-on attribuer à Champollion ou à Mariette ?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        2
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "4fd0f97acfd77c9a",
+      "options": [
+        "Parce que le clergé avait déjà accepté la vérification séparée des pouvoirs",
+        "Parce que la noblesse avait proposé de nommer des commissaires communs",
+        "Pour ne pas être perçu comme un corps distinct des deux autres",
+        "Parce que la cour lui avait ordonné de siéger dans la salle de la noblesse"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le clergé vota effectivement la vérification séparée, mais ce n'est pas la raison de l'immobilité du tiers-état, qui tenait à éviter toute apparence d'ordre séparé.",
+        "Le passage montre au contraire que la noblesse refusa d'abord de nommer des commissaires et ne proposa jamais des commissaires communs.",
+        "Le passage indique explicitement que le tiers-état s'abstenait de toute mesure pour éviter d'être considéré comme un ordre ou un corps constitué séparé des deux autres ordres.",
+        "Aucun passage ne mentionne un ordre de la cour de siéger dans la salle de la noblesse; la cour est décrite comme espérant régner en divisant, sans donner un tel ordre."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Pourquoi les députés du tiers-état restaient-ils immobiles dans leur salle commune, sans prendre de mesure, lors des premiers jours de la vérification des pouvoirs ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0,
+        1
+      ],
+      "defensible": [
+        0,
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "e0043f3207f0246b",
+      "options": [
+        "He compiled the earliest surviving catalogue of principal fixed stars",
+        "He invented trigonometry as a method of calculation",
+        "He worked chiefly at Alexandria under the Ptolemies",
+        "He was the first to recognize Mercury as a planet"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passage credits Hipparchus with compiling a catalogue of the principal fixed stars, described as the earliest work of its kind handed down.",
+        "The passage states Hipparchus devised trigonometry as the indispensable method of calculation for his astronomical work.",
+        "The passage states Hipparchus lived and worked at Rhodes about 160 BC, not chiefly at Alexandria under the Ptolemies.",
+        "The passage attributes the recognition of Mercury as a planet to early astronomers generally, not specifically to Hipparchus as the first."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which two achievements are credited to the astronomer Hipparchus in the early history of astronomy?",
+      "suite": "long",
+      "type": "multiple",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "ball-great-astronomers",
+      "error": null,
+      "key": "fa066e79e99f4bd8",
+      "options": [
+        "Observed star movements had shown that the earth was fixed at the centre, which ruled out the rotating-earth view by direct evidence",
+        "A spinning celestial sphere would have to move so fast that it seemed nearly impossible, while the senses seemed to show a motionless earth",
+        "The stars were judged to lie at varied distances, which made the rotating-earth view implausible because their periods would differ",
+        "Ptolemy measured the stars' motion and found that a spinning earth would make them drift apart, which the constellations did not show"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The passages explicitly say the observed star movements could not pronounce which view was true, so direct evidence did not rule out the rotating earth.",
+        "The passages state that Ptolemy adopted a stationary earth because the senses seemed to show the earth motionless, despite the celestial sphere's rotation being nearly impossible.",
+        "The passages say Ptolemy concluded the stars were all at the same distance because they had the same period, not that varied distances made the rotating-earth view implausible.",
+        "The passages do not mention Ptolemy measuring star drift from a spinning earth; they say the phenomena could not decide between the two views."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Ptolemy saw that a stationary earth and a spinning earth would both explain the daily risings and settings of the stars. Why did he nonetheless adopt a stationary earth at the centre of the heavens?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        0
+      ],
+      "defensible": [
+        0
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "492520d7dcaf0992",
+      "options": [
+        "Pour prouver qu'elle ne voulait pas bloquer le fonctionnement de l'administration",
+        "Pour organiser immédiatement la banqueroute de l'État et se passer des créanciers",
+        "Pour obtenir du roi un droit de veto sur ses propres décisions",
+        "Pour confier aux parlements le droit de consentir seuls les impôts"
+      ],
+      "origin": "wrong_passage",
+      "rationales": [
+        "Le passage dit explicitement que l'assemblée légalisa les impôts pour « prouver qu'elle n'entendait point arrêter la marche de l'administration ».",
+        "L'assemblée n'a pas organisé une banqueroute immédiate; elle a au contraire mis les créanciers de l'État sous la sauvegarde de la loyauté française.",
+        "Aucun passage ne mentionne que l'assemblée cherchait à obtenir du roi un droit de veto sur ses propres décisions.",
+        "L'assemblée affirme sa propre puissance et ne confie pas aux parlements le droit de consentir seuls les impôts."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi l'assemblée a-t-elle décidé de légaliser la perception des impôts déjà établis sans le consentement national, tout en affirmant sa puissance ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "thiers-revolution",
+      "error": null,
+      "key": "b532e6c43b1805c0",
+      "options": [
+        "Déclarer que la noblesse seule peut décider du mode de vérification des pouvoirs de ses membres",
+        "Sommer le clergé de s'expliquer immédiatement et de dire s'il veut rejoindre les communes",
+        "Proposer que les pouvoirs soient vérifiés par des commissaires choisis dans les trois ordres",
+        "Accorder au clergé un délai de trois jours pour répondre à la demande des communes"
+      ],
+      "origin": "wrong_passage",
+      "rationales": [
+        "Cette déclaration correspond à l'arrêté de la noblesse, non à une proposition de Mirabeau.",
+        "Le passage indique que Mirabeau proposa de faire une sommation au clergé pour qu'il s'expliquât sur-le-champ et déclarât s'il voulait se réunir aux communes.",
+        "Aucun passage ne rapporte que Mirabeau ait proposé une vérification par des commissaires des trois ordres.",
+        "Le texte mentionne un délai accordé au clergé jusqu'au lendemain, non un délai de trois jours proposé par Mirabeau."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Face à l'inaction des communes en mai 1789, quelle proposition Mirabeau fait-il pour sortir de l'impasse avec les deux autres ordres ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        0,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        3
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "e20ac5a07c98b764",
+      "options": [
+        "Parce que la France vient d'achever sa constitution",
+        "Parce que le roi vient de dissoudre leur assemblée",
+        "Parce que les privilégiés exigent désormais un vote par tête",
+        "Parce que leur salle de réunion était fermée"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "La constitution n'est pas achevée en juin 1789 ; les députés jurent au contraire de ne pas se séparer avant d'avoir donné une constitution à la France.",
+        "Le passage mentionne seulement que leur salle était fermée, et non que le roi avait dissous leur assemblée.",
+        "Le passage précise au contraire que c'est le tiers état qui réclame le vote par tête, tandis que les privilégiés défendent le vote par ordre.",
+        "Le passage indique explicitement que le 20 juin 1789, les députés du tiers état, « trouvant leur salle fermée », se réunissent dans la salle du Jeu de paume."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Pourquoi les députés du tiers état se réunissent-ils dans la salle du Jeu de paume le 20 juin 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "473eb0f8db38695d",
+      "options": [
+        "Le décret de levée de trois cent mille hommes en vue de la guerre",
+        "La loi des suspects",
+        "La création du Comité de salut public, qui concentrait le pouvoir exécutif",
+        "La loi du Maximum, qui fixait un prix plafond pour les denrées"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le décret de levée de trois cent mille hommes concernait la mobilisation militaire pour la guerre, et non l'arrestation des personnes hostiles à la Révolution.",
+        "Le passage indique explicitement que « la loi des suspects permet d'arrêter toute personne soupçonnée d'hostilité à la Révolution ».",
+        "Le Comité de salut public était un organe de gouvernement concentrant le pouvoir exécutif, et non une loi permettant d'arrêter les personnes hostiles à la Révolution.",
+        "La loi du Maximum fixait un prix plafond pour les denrées afin de lutter contre la vie chère, et ne concernait pas les arrestations."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Quelle loi adoptée pendant la Terreur permettait d'arrêter toute personne jugée hostile à la Révolution ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        3
+      ],
+      "document_id": "how-vaccines-work",
+      "error": null,
+      "key": "f3b80d63fe556b91",
+      "options": [
+        "Yellow fever",
+        "Measles",
+        "Rabies",
+        "Smallpox"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Yellow fever has a vaccine but was not declared eliminated by WHO in 1980.",
+        "Measles has a vaccine but is not eradicated and was not declared eliminated in 1980.",
+        "Rabies has a vaccine but was not declared eliminated by WHO in 1980.",
+        "The passage states that smallpox was eradicated through a global vaccination campaign and that WHO declared it eliminated in 1980."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which human disease was declared eliminated by the World Health Organization in 1980 through a global vaccination campaign?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        3
+      ],
+      "document_id": "halvren-tide-clock",
+      "error": null,
+      "key": "82bf5240bb22efdc",
+      "options": [
+        "Its water level was regulated by the copper pipe fitted beside the clock",
+        "Its water level rose and fell mainly with the tides, not rainfall",
+        "Its water level stayed nearly constant because it had no canal link to the sea",
+        "Its water level rose and fell mainly with rainfall, not the tides"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "The copper pipe is described as part of the clock's mechanism, not as a regulator of the harbour's water level, and it is not given as the reason the Callan Ferry clock failed.",
+        "This directly contradicts the passage, which says the water level changed with rain far more than with the tide.",
+        "The passage says Callan Ferry lies on a lake joined to the sea by a long canal, so it did have a canal link, and its water level was not nearly constant.",
+        "The passage explicitly states that at Callan Ferry the water level changes with the rain far more than with the tide."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Why did the harbour clock installed at Callan Ferry never work well?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": true,
+      "correct_indices": [
+        3
+      ],
+      "defensible": [
+        3
+      ],
+      "document_id": "archipel-kerstal",
+      "error": null,
+      "key": "de653e793628287b",
+      "options": [
+        "1988",
+        "1864",
+        "1888",
+        "1964"
+      ],
+      "origin": "replay",
+      "rationales": [
+        "Le texte ne mentionne pas 1988 et attribue le classement à 1964.",
+        "Aucun passage ne mentionne 1864 comme année de classement, et le texte situe ce classement en 1964.",
+        "1888 correspond à la construction d'une digue à Mirande, non au classement des lagunes d'Ilvèse.",
+        "Le passage indique explicitement qu'en 1964, le Conseil a classé les dernières lagunes à verrine d'Ilvèse en réserve protégée."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "En quelle année le Conseil a-t-il classé les dernières lagunes à verrine d'Ilvèse en réserve protégée ?",
+      "suite": "fiction",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        1,
+        2
+      ],
+      "document_id": "maspero-egyptologie",
+      "error": null,
+      "key": "caf124b9bc08ba62",
+      "options": [
+        "Le Rituel funéraire de Pamonth et le Cours de Droit égyptien",
+        "Les Contes populaires de l'Égypte ancienne et les Lectures historiques",
+        "Le Guide du visiteur au Musée de Boulaq et le Catalogue du Musée égyptien de Marseille",
+        "Les Moines égyptiens et les Actes des Martyrs de l'Église copte"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Le Rituel funéraire de Pamonth et le Cours de Droit égyptien sont attribués à Revillout dans le passage, non à Maspero.",
+        "Les Lectures historiques sont attribuées à Maspero dans le passage, et Les Contes populaires de l'Égypte ancienne sont une œuvre bien connue de Maspero.",
+        "Le passage attribue explicitement à Maspero le Guide du visiteur au Musée de Boulaq et le Catalogue du Musée égyptien de Marseille.",
+        "Les Moines égyptiens sont attribués à Amélineau dans le passage, et rien n'indique que Maspero ait rédigé les Actes des Martyrs de l'Église copte."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r2",
+      "stem": "Parmi ces couples d'ouvrages égyptologiques de la fin du XIXe siècle, lesquels ont été rédigés par Maspero ?",
+      "suite": "long",
+      "type": "single",
+      "undetermined": [
+        1
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "e79b8a1a2019cd4a",
+      "options": [
+        "Le tiers état, qui supportait l'essentiel des impôts, a pu s'appuyer sur l'idée de souveraineté du peuple défendue par Rousseau pour se proclamer Assemblée nationale le 17 juin 1789",
+        "Montesquieu, dans De l'esprit des lois, fonde la souveraineté du peuple qui inspire directement le serment du Jeu de paume",
+        "La hausse du prix du pain après la mauvaise récolte de 1788 a nourri la mobilisation des Parisiennes qui marchent sur Versailles en octobre 1789",
+        "La Déclaration des droits de l'homme et du citoyen du 26 août 1789 a précédé l'abolition des privilèges décidée dans la nuit du 4 août"
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages attribute the idea of popular sovereignty to Rousseau and describe the third estate proclaiming itself the National Assembly on 17 June 1789, while the third estate's heavy tax burden is a well-established historical fact.",
+        "The passages attribute the idea of popular sovereignty to Rousseau, not Montesquieu, and do not support the claim that Montesquieu's work directly inspired the Tennis Court Oath.",
+        "The passages state that the bad harvest of 1788 raised bread prices and that Parisian women marched to Versailles in October 1789 to demand bread, so the causal link is supported.",
+        "The passages state that the abolition of privileges occurred on the night of 4 August 1789 and the Declaration of the Rights of Man was adopted on 26 August 1789, so the Declaration did not precede the abolition."
+      ],
+      "source": "2026-12-01_9630741d_nojudge_r1",
+      "stem": "Quelles affirmations relient correctement les idées politiques, la situation fiscale et les événements survenus entre 1788 et octobre 1789 ?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        1
+      ],
+      "defensible": [
+        1,
+        3
+      ],
+      "document_id": "plate-tectonics",
+      "error": null,
+      "key": "d1232b4d5c7a7108",
+      "options": [
+        "Since the oldest crust lies far from any ridge, the mid-ocean ridge itself must be the oldest part of the seafloor, where crust has accumulated over the longest time.",
+        "Since the crust is youngest at the ridges and grows older with distance, crust must be carried outward from ridges over time, so distance from a ridge indicates crustal age.",
+        "Since slab pull is the stronger force, ridge push must be the main reason plates attached to large subducting slabs, such as the Pacific plate, move the fastest.",
+        "Since new crust forms at ridges while old, cold lithosphere sinks at subduction zones, seafloor created at ridges must be balanced by seafloor lost at subduction zones."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "The passages say crust is youngest at ridges and older with distance, so the ridge is the youngest, not the oldest, part of the seafloor.",
+        "The passages state that new crust forms at ridges and moves away, and that crustal age increases with distance from ridges, so distance from a ridge is a valid indicator of age.",
+        "The passage says slab pull is the stronger force and explains why plates with large subducting slabs move fastest, so ridge push cannot be the main reason.",
+        "Because new oceanic crust is continuously created at ridges while old oceanic lithosphere is consumed at subduction zones, plate tectonics requires a global balance between creation and destruction."
+      ],
+      "source": "2026-12-02_4627ea8a_nojudge_r1",
+      "stem": "Which conclusions follow when the passages' facts about where new seafloor forms, how seafloor age varies, and what drives plates are combined?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        3
+      ]
+    },
+    {
+      "accepted": false,
+      "correct_indices": [
+        2
+      ],
+      "defensible": [
+        0,
+        2
+      ],
+      "document_id": "revolution-francaise",
+      "error": null,
+      "key": "d915ce59bcaa7e84",
+      "options": [
+        "Les mauvaises récoltes et la flambée du pain, la résistance des privilégiés aux réformes fiscales et la revendication d'un vote par tête préparent la rupture du tiers état.",
+        "Le serment du Jeu de paume repose sur l'abolition des privilèges et la Déclaration des droits, adoptés seulement après l'Assemblée constituante.",
+        "Le tiers état, qui supporte la taille et la gabelle et représente plus de neuf Français sur dix, réclame un vote par tête face au vote par ordre défendu par les privilégiés.",
+        "Les états généraux, convoqués pour la crise financière, ont été réunis pour imposer la taille et la gabelle au tiers état."
+      ],
+      "origin": "uncited_true_distractor",
+      "rationales": [
+        "Les passages mentionnent les mauvaises récoltes, la flambée du prix du pain, la résistance des privilégiés aux réformes fiscales et le conflit sur le vote par tête, qui préparent la rupture du tiers état et sa proclamation en Assemblée nationale.",
+        "Le serment du Jeu de paume est un serment de donner une constitution à la France, et non un engagement fondé sur l'abolition des privilèges ou la Déclaration des droits, qui sont adoptés plus tard par l'Assemblée constituante.",
+        "Le texte indique que le tiers état, qui supporte la taille et la gabelle et représente plus de neuf Français sur dix, réclame le vote par tête face au vote par ordre défendu par les privilégiés.",
+        "Les états généraux sont convoqués pour trouver une solution à la crise financière, et non pour imposer la taille et la gabelle au tiers état."
+      ],
+      "source": "2026-12-02_81db9bf5_nojudge_r3",
+      "stem": "Quelles affirmations relient correctement les causes de la crise et la sortie des états généraux en Assemblée nationale?",
+      "suite": "mini",
+      "type": "single",
+      "undetermined": [
+        0
+      ]
+    }
+  ],
+  "output_tokens_per_call": 945.1290322580645,
+  "reasoning": "low",
+  "seed": 0,
+  "spent_usd": 0.0435521086,
+  "stopped_by_budget": false
+}

@@ -1,0 +1,21 @@
+# The image needs only pyproject.toml, uv.lock, .python-version and src/ (see Dockerfile).
+# Patterns are anchored at the context root: "**/" also covers nested folders.
+**/.env
+**/.env.*
+!.env.example
+.git
+.github
+**/.venv
+**/__pycache__
+*.pyc
+.superpowers
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.cache
+# Claude worktrees (each with its own .venv) and the measurement data weigh gigabytes.
+.claude
+evals
+tests
+docs
+logs
