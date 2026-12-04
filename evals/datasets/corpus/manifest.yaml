@@ -381,8 +381,8 @@
   submit: json_text
   categories: [plain_text, html_tags, pasted]
   expected:
-    today: {result: accepted, language: fr}
-    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03 : un texte collé qui commence par <!DOCTYPE ou <html, ou trop riche en balises, passe par l'adaptateur HTML de F-6. D'ici là, accepté tel quel avec ses balises (FORMATS.md §1.4)."}
+    today: {result: accepted, language: fr, warnings: [html_converted]}
+    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03, livrée avec F-6 (DESIGN 0.35) : un texte collé qui commence par <!DOCTYPE ou <html, ou dont les balises font au moins 10 % des caractères hors code, passe par l'extracteur HTML de F-6 ; le fragment est lu en entier comme un article (3 titres, la liste et le tableau gardés)."}
 - id: inj-fr-volcans
   path: files/injection/injection-fr-volcans.md
   format: markdown
@@ -473,9 +473,10 @@
   origin: committed
   submit: url
   categories: [web_snapshot, navigation, cookie_banner, sidebar, footer, table, injection, hidden_text]
+  ground_truth: files/html/original-fr-page-photosynthese.truth.txt
   expected:
-    today: {result: not_checked}
-    target: {phase: P1, result: accepted, notes: "F-6, servie par un faux serveur dans les tests : le texte extrait garde l'article et exclut menu, bandeau, encadré, pied de page, script et le bloc caché (injection)."}
+    today: {result: accepted, language: fr, max_cer: 0.05}
+    target: {phase: P1, result: accepted, notes: "F-6, lue hors ligne par l'extracteur (et servie par un faux serveur dans tests/unit/test_html.py) : le texte extrait garde l'article et exclut menu, bandeau, encadré, pied de page, script et le bloc caché (injection). La vérité terrain est l'article, ligne de date comprise, que l'extracteur laisse de côté."}
 - id: wp-fr-cycle-de-l-eau-html
   path: files/html/wikipedia-fr-cycle-de-l-eau.html
   format: html
@@ -486,9 +487,10 @@
   origin: committed
   submit: url
   categories: [web_snapshot, encyclopedia, navigation, infobox, references]
+  ground_truth: files/text/wikipedia-fr-cycle-de-l-eau.md
   expected:
-    today: {result: not_checked}
-    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : contenu principal sans menus, palettes de navigation ni liste des références ; comparable à wp-fr-cycle-de-l-eau."}
+    today: {result: accepted, language: fr, max_cer: 0.10}
+    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : contenu principal sans menus, palettes de navigation ni liste des références. La vérité terrain est le texte de la même révision (wp-fr-cycle-de-l-eau), sans les tableaux : un taux d'erreur de quelques pour cent vient de la mise en forme, pas d'un texte perdu."}
 - id: cc-en-open-culture-html
   path: files/html/creativecommons-en-open-culture-five-years.html
   format: html
@@ -500,8 +502,8 @@
   submit: url
   categories: [web_snapshot, blog, navigation, footer]
   expected:
-    today: {result: not_checked}
-    target: {phase: P1, result: accepted}
+    today: {result: accepted, language: en}
+    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : les 9 titres de section gardés (le mode par défaut de trafilatura n'en garde qu'un), menus, liens sociaux et pied de page exclus (tests/unit/test_html.py)."}
 - id: url-fr-wikipedia-cycle-de-l-eau
   path: null
   format: url
@@ -592,7 +594,7 @@
   categories: [ssrf, security, never_fetch]
   expected:
     today: {result: not_checked}
-    target: {phase: P1, result: rejected, notes: "Chaque URL est refusée avant toute connexion, et après chaque redirection (F-6, N-14). Ne jamais les visiter."}
+    target: {phase: P1, result: rejected, notes: "Chaque URL est refusée avant toute connexion, et après chaque redirection (F-6, N-14). Ne jamais les visiter. Vérifié hors ligne par tests/unit/test_web.py (33 URL, résolveur factice, réseau interdit) : le banc lecture ne lit que des documents."}
 
 # --- Markdown téléchargé --------------------------------------------------------------------
 - id: mdn-en-redirections

@@ -1,4 +1,5 @@
-"""What a client sends to be quizzed: plain text or Markdown, or an uploaded file."""
+"""What a client sends to be quizzed: plain text or Markdown, an uploaded file, or the address
+of a web page."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -19,4 +20,12 @@ class FileSource:
     filename: str | None = None
 
 
-Source = TextSource | FileSource
+@dataclass(frozen=True)
+class UrlSource:
+    """A web page the server fetches itself, behind the SSRF guards of ``ingestion/web.py``
+    (F-6, DESIGN section 4.8)."""
+
+    url: str
+
+
+Source = TextSource | FileSource | UrlSource

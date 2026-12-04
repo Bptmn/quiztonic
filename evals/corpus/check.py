@@ -5,9 +5,11 @@
 Each document submitted as JSON text or Markdown, or as an upload, is turned into the source
 the API would build (``TextSource`` for the JSON route, ``FileSource`` for an upload, whose
 format the ingestion reads from its content), then goes through ``ingest()`` with the default
-limits. The warnings come from the service's own ``report_warnings``. The outcome (accepted
-or the HTTP problem, warnings, skipped and damaged pages, language, page count) is compared
-with ``expected.today``; an entry marked ``not_checked`` is run and reported without being
+limits. A saved web page (``submit: url`` with a file) is read by ``ingest_page`` as the page
+the fetcher would have received from its ``source_url`` (F-6); live addresses are not fetched.
+The warnings come from the service's own ``report_warnings``. The outcome (accepted or the
+HTTP problem, warnings, skipped and damaged pages, language, page count) is compared with
+``expected.today``; an entry marked ``not_checked`` is run and reported without being
 compared. When an accepted document has a ground truth (a ``*.truth.txt`` or a source text:
 the whole text; a ``*.truth.json``: one text per page), the character error rate of the text
 read against it is reported, and checked against ``expected.today.max_cer`` when set. PDFs
@@ -35,9 +37,11 @@ if __package__ in (None, ""):  # run by path under ``python -I``: import this re
 from evals.corpus.manifest import CORPUS_DIR, REPO_ROOT, Entry, load_manifest
 from evals.ocr import cer
 from quiztonic.config import Limits
+from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
-from quiztonic.ingestion.sources import FileSource, Source, TextSource, ingest
+from quiztonic.ingestion.sources import FileSource, Source, TextSource, ingest, ingest_page
+from quiztonic.ingestion.web import WebPage
 from quiztonic.service import report_warnings
 
 REPORT_PATH = CORPUS_DIR / "results" / "ingestion_check.md"
@@ -125,18 +129,26 @@ def truth_text(entry: Entry) -> str | None:
     return None  # another layout, such as the study fixtures' lines per page
 
 
+def read(entry: Entry) -> Document | None:
+    """The document the API would read for this entry, or None if it is not submitted today."""
+    if entry.submit == "url":  # a saved page, read as the fetcher would have received it
+        url = entry.source_url or entry.file().as_uri()
+        return ingest_page(WebPage(url=url, body=entry.file().read_bytes()), Limits())
+    source = source_for(entry)
+    return None if source is None else ingest(source, Limits())
+
+
 def observe(entry: Entry) -> Observed:
-    if entry.path is None or entry.submit in ("url", "none"):
+    if entry.path is None or entry.submit == "none":
         return Observed("skipped")
     if not entry.file().exists():
         return Observed("missing")
-    source = source_for(entry)
-    if source is None:
-        return Observed("skipped")
     try:
-        document = ingest(source, Limits())
+        document = read(entry)
     except QuizTonicError as exc:
         return Observed("rejected", http=exc.status, code=exc.code)
+    if document is None:
+        return Observed("skipped")
     warnings = report_warnings(QuizOptions(), document)
     stats = document.stats
     truth = truth_text(entry)

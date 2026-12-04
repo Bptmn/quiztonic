@@ -423,6 +423,7 @@ def precheck(
                 quote=document.text[char_start:char_end],
                 origin=passage.origin,
                 supports_options=list(candidate_citation.supports_options),
+                url=document.url,
             )
         )
 

@@ -1,0 +1,32 @@
+# La photosynthèse
+
+Fiche de révision — niveau seconde — mise à jour le 3 mars
+
+La photosynthèse est le processus par lequel les plantes, les algues et certaines bactéries fabriquent de la matière organique à partir de matière minérale, en utilisant l'énergie de la lumière. Elle a lieu dans les chloroplastes, de petits organites présents dans les cellules des feuilles, qui contiennent un pigment vert : la chlorophylle.
+
+## L'équation bilan
+
+La plante prélève du dioxyde de carbone dans l'air et de l'eau dans le sol. Grâce à l'énergie lumineuse, elle produit du glucose et rejette du dioxygène :
+
+6 CO2 + 6 H2O → C6H12O6 + 6 O2
+
+Le dioxygène que nous respirons provient donc, pour l'essentiel, de la photosynthèse des végétaux terrestres et du phytoplancton des océans.
+
+## Deux grandes étapes
+
+1. La phase photochimique, qui dépend directement de la lumière, se déroule dans les membranes des thylakoïdes. L'eau y est décomposée, ce qui libère le dioxygène, et l'énergie lumineuse est convertie en énergie chimique (ATP et NADPH).
+2. La phase non photochimique, ou cycle de Calvin, se déroule dans le stroma du chloroplaste. Elle utilise l'ATP et le NADPH pour fixer le dioxyde de carbone et fabriquer des glucides.
+
+## Les facteurs qui la limitent
+
+| Facteur | Effet quand il augmente | Limite |
+|---|---|---|
+| Intensité lumineuse | la photosynthèse s'accélère | palier de saturation |
+| Concentration en CO2 | la photosynthèse s'accélère | palier, puis autre facteur limitant |
+| Température | accélère jusqu'à un optimum | au-delà de 35 °C environ, les enzymes se dégradent |
+
+## À retenir
+
+- La photosynthèse transforme de la matière minérale en matière organique grâce à la lumière.
+- Elle se déroule dans les chloroplastes et rejette du dioxygène.
+- La phase photochimique libère le dioxygène ; le cycle de Calvin fixe le CO2.
