@@ -1,0 +1,3746 @@
+{
+ "source": "2026-12-03_dev_4627ea8a_nojudge_r1_guess-originals",
+ "critic_model": "openai/gpt-oss-120b",
+ "author_model": "anthropic/claude-haiku-5.5",
+ "spent_usd": 0.026218325000000004,
+ "by_task": {
+  "guess_critic": {
+   "cost_usd": 0.026218325000000004,
+   "input_tokens": 80642,
+   "output_tokens": 67695,
+   "calls": 104
+  }
+ },
+ "items": [
+  {
+   "index": 0,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-01",
+   "type": "multiple",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Debt remained after 1783; no clergy tax fully repaid it"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Privileged opposed reforms; did not give up exemptions"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 4.188884292030707,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 1,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.00312491704244,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 2,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-03",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Great Fear started mid‑late July, not early July"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Bastille was a prison, not an open royal palace"
+     }
+    ],
+    "answer": [
+     2,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 3.8561327499337494,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 3,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Sovereignty principle declared earlier, not on 4 august"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Royal family moved later, not decided that night"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Declaration adopted 26 august, not 4 august"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.166691750055179,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 4,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-05",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Civil Constitution made bishops subject to state, not independent"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Priests were elected by citizens, not appointed by king"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "It reduced papal authority, not placed priests under pope"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.9944307080004364,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 5,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "War declared in April 1792, not August 1792"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Declaration occurred 1792, not June 1791"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Declaration occurred 1792, not July 1791"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.3577868749853224,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 6,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Law of suspects was repealed after Thermidor, not reinforced."
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Does not address institutions; mismatches stem's focus on attitude toward them."
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Committee already existed; not created post‑Robespierre."
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.89248516689986,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 7,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Constitution kept, not suppressed, the Council of Ancients"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Sieyès did not restore monarchy; not a cause for military turn"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Bonaparte won in Italy 1796‑1797, not defeated"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.442679167026654,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 8,
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-09",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Women did not gain voting rights in 1791"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 4.16655449999962,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 9,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Wegener didn't measure movement; ages of crust show continents moved"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Wegener didn't use earthquake depths; breakup dating not recent"
+     },
+     {
+      "index": 3,
+      "cue": "implausible",
+      "reason": "Pacific plate size not Wegener's proof; exact quake prediction unrealistic"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.642882166081108,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 10,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-02",
+   "type": "multiple",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "addresses plate forces, not seafloor property"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "states youngest crust far from ridge, opposite of spreading"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.4155442499322817,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 11,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-04",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Ridge push is weaker than slab pull"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Describes mantle convection, not gravity forces"
+     }
+    ],
+    "answer": [
+     2,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 3.9974873330211267,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 12,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": null,
+   "seconds": 60.00234254205134,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 13,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Describes sliding motion, not convergent uplift"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Mentions ocean trench, not continental collision"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Talks about volcanic arcs, not crustal crumpling"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 1.954234499949962,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 14,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.00179170793854,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 15,
+   "document": "mini-en-plate-tectonics",
+   "question": "q-09",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "implausible",
+      "reason": "Tsunamis cannot systematically age islands with distance"
+     },
+     {
+      "index": 1,
+      "cue": "logic",
+      "reason": "Reverses cause; says later formation with distance"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Hawaiian islands are not formed by subduction collisions"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 3.0779254579683766,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 16,
+   "document": "mini-fr-photosynthese",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Plants absorb CO₂, not O₂, for photosynthesis"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "O₂ and glucose are products, not inputs"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Glucose is produced, not taken from environment"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.872905916068703,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 17,
+   "document": "mini-fr-photosynthese",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Grana are chloroplast structures, not transport vessels."
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Xylem transports water, not sugars."
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Stomates are leaf pores, not vascular tissue."
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.9095706249354407,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 18,
+   "document": "mini-fr-photosynthese",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Keeps stomata open, causing high water loss, opposite of goal"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Cactus uses CAM, not a C4 carbon‑concentrating mechanism"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Opens stomata by day, increasing water loss, contrary to strategy"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 4.233606667025015,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 19,
+   "document": "mini-fr-photosynthese",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Describes O2 release, not CO2 release at night"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Light‑dependent reaction, impossible in darkness"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Calvin cycle fixes CO2, does not emit it"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.033386665978469,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 20,
+   "document": "mini-fr-photosynthese",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "logic",
+      "reason": "claims respiration releases O2, which is false"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "mitochondria do not produce O2 from CO2"
+     },
+     {
+      "index": 3,
+      "cue": "logic",
+      "reason": "states respiration stops at night, which is incorrect"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.0748312500072643,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 21,
+   "document": "mini-fr-photosynthese",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Respiration continues at night, not both processes stop"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Photosynthesis requires light, cannot dominate at night"
+     },
+     {
+      "index": 3,
+      "cue": "implausible",
+      "reason": "Chloroplasts cannot replace mitochondria biologically"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.3763751670485362,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 22,
+   "document": "mini-en-vaccines",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.00260637502652,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 23,
+   "document": "mini-en-vaccines",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Not a specific boy's name"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "He was the physician, not the inoculated boy"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Unrelated scientist, not the inoculated boy"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 1.3157290420494974,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 24,
+   "document": "mini-en-vaccines",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Threshold for R0=4 is far above 25%"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "95% exceeds 1‑1/4 = 75%"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "50% corresponds to R0=2, not 4"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.48793308401946,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 25,
+   "document": "mini-en-vaccines",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Incorrect herd immunity % and vaccine lasts decades, contrary to stem"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Herd immunity % too high for R0=8"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Vaccine durability contradicts yearly reformulation required by stem"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.17851741600316,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 26,
+   "document": "mini-en-vaccines",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Not a trial phase; describes post‑approval monitoring"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Phase 1 uses small groups, not thousands"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Phase 2 enrolls hundreds, not thousands"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 1.7750171250663698,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 27,
+   "document": "fiction-fr-archipel-kerstal",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.00253275001887,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 28,
+   "document": "fiction-fr-archipel-kerstal",
+   "question": "q-06",
+   "type": "multiple",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Capital relocation cannot cause lagoon salinity change"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Talks about flowering season, not salinity/history conclusion"
+     }
+    ],
+    "answer": [
+     1,
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.7859451660187915,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 29,
+   "document": "fiction-fr-archipel-kerstal",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.00279275001958,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 30,
+   "document": "fiction-fr-archipel-kerstal",
+   "question": "q-09",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Effect on ovens unrelated to dike"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Legal classification not a direct dike effect"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Ban on glass sale unrelated to dike"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.6423640829743817,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 31,
+   "document": "fiction-en-halvren-tide-clock",
+   "question": "q-03",
+   "type": "multiple",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "logic",
+      "reason": "Pipe slow filters waves, not lifts float only by waves"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Rainfall still affects lake level; float wouldn't ignore it"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.446002166951075,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 32,
+   "document": "fiction-en-halvren-tide-clock",
+   "question": "q-05",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Describes pipe size, not replacement material"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Irrelevant oak frame, not a copper replacement"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Mentions thickness, not material used"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.565736124990508,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 33,
+   "document": "fiction-en-halvren-tide-clock",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Walls thinned contradicts 'twice as thick'"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Tin‑lead alloy not more brittle than copper"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Metal alloy does not let water seep"
+     }
+    ],
+    "answer": [
+     0,
+     2,
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.747105000074953,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 34,
+   "document": "fiction-en-halvren-tide-clock",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "logic",
+      "reason": "states opposite relationship to actual lake/tide dynamics"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "focuses on gear ratio, not water registration"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "attributes failure to wave motion, not float/pipe level sensing"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 3.4231016249395907,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 35,
+   "document": "fiction-en-halvren-tide-clock",
+   "question": "q-10",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "implausible",
+      "reason": "Tide tables a year ahead unrealistic"
+     }
+    ],
+    "answer": [
+     0,
+     3
+    ],
+    "answer_cue": "guess"
+   },
+   "seconds": 2.0436134589836,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 36,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Mariette was archaeologist, not founder of French Egyptology"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Maspero was later director, not founder"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "de Rougé contributed, but not considered founder"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.5683482920285314,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 37,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-05",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Eugène Ledrain not known as Maspero's student or Egyptologist"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "William Berend not recognized as Maspero's pupil in Egyptology"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 4.713046333985403,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 38,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Museum, not a school"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Journal, not an institution"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Excavation, not a school"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.8733231659280136,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 39,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Focuses on temple consolidation, not excavation purpose"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Describes administrative setup, not excavation goal"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Mariette never aimed to found a Greco‑Roman museum in Alexandria"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.9986894589383155,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 40,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-09",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Egyptologists study ancient Egypt, not modern folklore"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Arabists would not visit ancient Theban sites"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.31986820907332,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 41,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-12",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Omm-el-Gaab is early dynastic, not a Middle Empire site."
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "No pyramids exist at Abydos necropolis."
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Deir-el-Bahari is unrelated to Omm-el-Gaab."
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.5395971249090508,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 42,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-13",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Loret's discoveries were in late 1800s, not 1907‑1909"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "His major tomb finds occurred after 1889"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.897281709010713,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 43,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-15",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Describes relocation to Athens, not name or status change"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Claims no change, contradicts question asking for a change"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Dissolution precludes a new name, illogical for name change"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 3.8381898750085384,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 44,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-18",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Loret directed IFAO 1909‑1910, not 1915"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Lefébure never led the Cairo institute"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Guieysse not known as Egyptologist or director"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.9364471250446513,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 45,
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-20",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "A thesis is not a direct field contribution."
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Egyptologists did not abandon excavations after 1867."
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Founding a school in Algiers is not a direct Egyptian field action."
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.7714392920024693,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 46,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Focuses on cost reduction, not hierarchy"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Claims flattering, opposite of known intent"
+     },
+     {
+      "index": 3,
+      "cue": "absolute",
+      "reason": "States equal rank, an overstated claim"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.669206209015101,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 47,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Focuses on appointing commissioners, not on staying in common hall"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Talks about rallying nobility, unrelated to the reason for staying"
+     },
+     {
+      "index": 3,
+      "cue": "logic",
+      "reason": "Suggests seeking separate verification, opposite of staying together"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.9651860418962315,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 48,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "absolute",
+      "reason": "Claims all cases shift to mixed commission, overly sweeping"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Nobility unlikely to accept project without any reservation"
+     },
+     {
+      "index": 3,
+      "cue": "absolute",
+      "reason": "States king arbitrates every dispute, eliminating verification entirely"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.449164874968119,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 49,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-10",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.00273908302188,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 50,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-13",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.0027369169984,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 51,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-14",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Mounier was a deputy, not a military commander"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Broglie was not in command of Paris troops during that insurrection"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Lally‑Tolendal was a deputy, not a military commander"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 5.744652083027177,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 52,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-16",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Describes receiving a green cockade, not addressing illegal armed status."
+     },
+     {
+      "index": 2,
+      "cue": "implausible",
+      "reason": "Chartreux monastery not a place to take up arms."
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Suggests enrollment, not punishment for unauthorized armed person."
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 4.28532520798035,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 53,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-18",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "They never obtained permission from Sombreuil"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "The bridge was not bombed"
+     }
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.0847677079727873,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 54,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-19",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "\"chambre des communes\" not a French revolutionary term"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "\"convention royale\" never existed in 1789"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Assembly had already left the name \"états généraux\""
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 4.000026709050871,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 55,
+   "document": "long-fr-thiers-revolution",
+   "question": "q-20",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Focuses on nobles, not why revolution is considered complete"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Mentions Bailly, irrelevant to revolution's completion"
+     },
+     {
+      "index": 3,
+      "cue": "logic",
+      "reason": "Suggests king alone controls force, contradicts revolution's success"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 2.454927582992241,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 56,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-01",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Hipparchus worked mainly at Rhodes, not Alexandria under the Ptolemies"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Day and night are equal at the vernal equinox"
+     }
+    ],
+    "answer": [
+     0,
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 3.5056188330054283,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 57,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.005112707964145,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 58,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "focuses on support, not earth's shape"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "concludes moon light, irrelevant to earth shape"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "claims same sunset time, contradicts premise"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.910692624980584,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 59,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Claims star motions clearly favor spinning sphere, contradicting equal explanation"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Claims star motions clearly favor stationary earth, contradicting equal explanation"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Suggests earth spins, opposite of premise that earth kept stationary"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.203071624971926,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 60,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-05",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Irrelevant to Earth's rotation"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Stars' relative change not observed then"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Doesn't address rotation argument"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 4.2277929589618,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 61,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Venus epicycle not Earth‑centered in Ptolemy's model"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Venus does not orbit Earth with Sun's yearly period"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Ptolemy used geocentric, not Sun‑centered, system"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 4.308897000038996,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 62,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Describes Earth's position, not point M's role"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Mentions sun as fixed center, unrelated to M"
+     },
+     {
+      "index": 3,
+      "cue": "implausible",
+      "reason": "Mars never stops permanently in the model"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 1.5860650419490412,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 63,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-08",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Ptolemy's scheme was not openly doubted for centuries"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Analogy of boat motion does not address daily star turning"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Pythagoras did not prove heliocentrism"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.140742124989629,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 64,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-09",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.0036892920034,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 65,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-13",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Frederick I died in 1533, before 1576"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Christian IV began reign in 1588, after 1576"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Eric XIV was a Swedish, not Danish, king"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 1.389365459093824,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 66,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-14",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Galileo born Pisa 1564, not Florence 1576"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Father Vincenzo was a musician, not a painter"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.4883600829634815,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 67,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-18",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "No historical link of Pope's view to ambassador Niccolini"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Footnote detail does not explain perceived attack on Pope"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Dialogue did not drop Pope's view; both systems are presented"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.670012457994744,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 68,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-19",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "No historical record of Pope-supplied closing arguments"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Bellarmine never acquitted Galileo in 1616"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Urban VIII did not sign a specific decree banning the Dialogue"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.462594541022554,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 69,
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-20",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Focuses on Holy Office, not Sister Maria Celeste's help"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Mentions Pope, unrelated to sister's assistance"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Involves ambassador's wife, not the sister"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.5395594580331817,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 70,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Force not parallel to v; magnetic force ⟂ v and B"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Force not along B; magnetic force ⟂ B"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Force direction not opposite; forces add same direction"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 4.1663938330020756,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 71,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Mutual inductance is symmetric; swapping circuits does not change sign"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Coils with linked flux have non‑zero mutual inductance"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Same winding sense yields positive, not negative, mutual inductance"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.528879083925858,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 72,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-03",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Gradient is normal, not parallel, to level surfaces"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Gradient maps scalar to vector, not vector to scalar"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 4.703344832989387,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 73,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "A is a potential, not the source in ∇×B = μ0J"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Electric field E does not generate B in magnetostatics"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Charge density ρ is not in the magnetostatic curl equation"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 1.9806421250104904,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 74,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-05",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Denominator should be a, not a²"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Factor is 2π, not 4π"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Both factor and a power are incorrect"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.847915665945038,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 75,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Known formula includes factor 2 in denominator, not 1"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Correct expression lacks π factor"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Correct expression lacks π factor"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.896516416920349,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 76,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-09",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "logic",
+      "reason": "Inside field grows, not decreases as 1/r"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Magnetic field varies linearly, not quadratically"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Field is not constant inside a uniformly current-filled cylinder"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.3945499169640243,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 77,
+   "document": "hal-fr-magnetostatique",
+   "question": "q-10",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "implausible",
+      "reason": "linear increase contradicts known 1/r decay of vector potential"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "outside infinite solenoid magnetic field is zero, not μ0 n I"
+     }
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.851679207989946,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 78,
+   "document": "hal-fr-pensee-economique",
+   "question": "q-04",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Copernic died 1543, not 1564"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Galilée born 1564, not 1473"
+     }
+    ],
+    "answer": [
+     1,
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.02090116601903,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 79,
+   "document": "hal-fr-pensee-economique",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Reverses physiocrats' land focus and British value theory"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Physiocrats emphasize land, not commerce"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Physiocrats base wealth on land, not labor"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.4213040840113536,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 80,
+   "document": "mdn-fr-redirections",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Redirect codes are 3xx, not starting with 5"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "200 OK is not a redirect and lacks a URL"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Describes a manual request, not a response element"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 1.7979157919762656,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 81,
+   "document": "mdn-fr-redirections",
+   "question": "q-02",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "303 See Other is a temporary redirect"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "302 Found is a temporary redirect"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 4.242373334011063,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 82,
+   "document": "mdn-fr-redirections",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "300 is not a redirection status preserving request method"
+     },
+     {
+      "index": 1,
+      "cue": "logic",
+      "reason": "301 converts POST to GET, violating method preservation"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "304 indicates Not Modified, not a redirect"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.2897169169737026,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 83,
+   "document": "mdn-fr-redirections",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "302 signals temporary redirect, not cache validation"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "300 is a multiple‑choice redirect, unrelated to unchanged resource"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "307 indicates temporary redirect, not \"not modified\""
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 1.865335667040199,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 84,
+   "document": "mdn-fr-redirections",
+   "question": "q-05",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Meta refresh always triggers after delay, not conditional"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "304 is Not Modified, not a redirect"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "300 lists choices, not an automatic conditional redirect"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 2.866004458977841,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 85,
+   "document": "mdn-fr-redirections",
+   "question": "q-06",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Propose une méthode, not a justification for redirects"
+     }
+    ],
+    "answer": [
+     1,
+     2,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.269362958963029,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 86,
+   "document": "mdn-fr-redirections",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.0042436249787,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 87,
+   "document": "mdn-fr-redirections",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Redirect is handled by mod_alias, not mod_rewrite"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "permanent implies 301, not default 302"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "doesn't describe effect of 'permanent' keyword"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.3477399999974295,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 88,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.00402791693341,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 89,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-02",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Mediated-access data typically requires request, not direct download"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Open-access data is freely downloadable, not manager contact"
+     }
+    ],
+    "answer": [
+     1,
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.4854579580714926,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 90,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Licensing terms apply to whole dataset, not each layer"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Participating institutes are project-level metadata, not per‑layer"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Geographical coverage describes area, not individual layer"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 1.954268041998148,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 91,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Licence terms relate to usage rights, not migration tracking"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Identifier field is for IDs, not for recording history"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Embedding history in each file hinders scalable collection management"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.145619957940653,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 92,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-05",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Irrelevant claim about element count, not about content rules"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Unrelated to namespaces, not a reason for rules/vocabularies"
+     }
+    ],
+    "answer": [
+     2,
+     3
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.6155110839754343,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 93,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Not a metadata collection method"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Describes extraction, not automatic capture"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Involves human entry, contrary to description"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "stem_echo"
+   },
+   "seconds": 2.3596033750800416,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 94,
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "No shared reference; each file must be edited individually"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Separate files still need per‑file edits to change reference"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Reference embedded in each file, not a single editable record"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.4530166670447215,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 95,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Enquête is data collection, not meaning‑making"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Pré‑enquête precedes data, not analysis"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Corpus is the data set, not the analysis phase"
+     }
+    ],
+    "answer": [
+     0,
+     1,
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.3656649999320507,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 96,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-02",
+   "type": "multiple",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Research must question preconceptions, not accept them unexamined"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Social science does not merely copy immediate reality"
+     }
+    ],
+    "answer": [
+     1,
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.884128874982707,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 97,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.00253508402966,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 98,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-05",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Variable is not a single indicator; it is a broader construct."
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Hypothesis is not a proven result; it is provisional."
+     }
+    ],
+    "answer": [
+     1,
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.7435554169351235,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 99,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Qualitative focus, not numeric relationship analysis"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Qualitative interviews, unrelated to statistical linking"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Describes exclusivity, not an approach for linking variables"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 2.0067922089947388,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 100,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": null,
+   "seconds": 60.00393979100045,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 101,
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Suggests postponing interpretation, not addressing contradictory observations"
+     },
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Reflects confirmation bias, contrary to scientific principles"
+     },
+     {
+      "index": 3,
+      "cue": "logic",
+      "reason": "Ignores contradictory data, illogical for rigorous analysis"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 2.613996083033271,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 102,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-01",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "logic",
+      "reason": "Guide likely excludes defense/classified sectors, not details them"
+     },
+     {
+      "index": 1,
+      "cue": "logic",
+      "reason": "Scope probably not limited to software product developers only"
+     },
+     {
+      "index": 2,
+      "cue": "logic",
+      "reason": "Scope probably not limited to intellectual service providers only"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.5809499580645934,
+   "error": null,
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 103,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Small firms are frequently targeted by ransomware"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 3.5053796669235453,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 104,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Scenario alters data, not discloses it; confidentiality not primary"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Property affected is integrity, not confidentiality"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Wrong data category and property (availability vs integrity)"
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.694397040992044,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 105,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-05",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Suggests waiting for a flaw, not reducing risk"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Keeps abandoned dependency, increases risk"
+     }
+    ],
+    "answer": [
+     2,
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.2698097499087453,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 106,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Keeping production data in dev is insecure best‑practice violation"
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Commit signing does not address data access security"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Retaining production copy, even for one dev, is discouraged"
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.6694039999274537,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 107,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.004936125013046,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 108,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-08",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "general_knowledge",
+      "reason": "Giving all developers admin rights increases risk, not recommended."
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "More high‑privilege admin accounts raise, not lower, risk."
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "Permanent unchecked technical accounts violate least‑privilege principle."
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 1.4303479170193896,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 109,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-09",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.003557624993846,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 110,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-10",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Does not reduce risk; suggests poor data handling."
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "Entrusts all security to provider, opposite of risk mitigation."
+     }
+    ],
+    "answer": [
+     1,
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.684205500059761,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 111,
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-11",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "implausible",
+      "reason": "Technical/legal strategic details are too sensitive for a widely shared pitch deck."
+     },
+     {
+      "index": 1,
+      "cue": "implausible",
+      "reason": "Personal data of the team should not be disclosed publicly."
+     },
+     {
+      "index": 3,
+      "cue": "implausible",
+      "reason": "Detailed financial projections are overly sensitive for early broad distribution."
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.573356583947316,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 112,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-01",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Stem mentions link with DGAFP, not DGAFP alone"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Stem mentions link with DITP, not DITP alone"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "DGFiP handles finances, not AI guide"
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 7.8151106250006706,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 113,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-02",
+   "type": "single",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Guides are typically non‑binding, not regulatory texts"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "Stem implies interministerial scope, option says ministry‑specific"
+     },
+     {
+      "index": 3,
+      "cue": "general_knowledge",
+      "reason": "A guide is not a law passed by Parliament"
+     }
+    ],
+    "answer": [
+     0
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 3.263198917033151,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 114,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-03",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "absolute",
+      "reason": "Claims always cites sources despite no internet or docs."
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Offline model cannot auto‑update knowledge per request."
+     },
+     {
+      "index": 3,
+      "cue": "absolute",
+      "reason": "States model always reliable without verification, unrealistic."
+     }
+    ],
+    "answer": [
+     1
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.588643499999307,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 115,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-04",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Image generation tools are a function, not a security category."
+     },
+     {
+      "index": 1,
+      "cue": "stem_mismatch",
+      "reason": "Free commercial tools are a type, not the top security choice."
+     },
+     {
+      "index": 3,
+      "cue": "logic",
+      "reason": "Paid tools are less secure than explicitly approved public tools."
+     }
+    ],
+    "answer": [
+     2
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.7777555839857087,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 116,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-05",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "general_knowledge",
+      "reason": "Best practice forbids unsupervised automatic email sending"
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Content should be verified before publishing"
+     }
+    ],
+    "answer": [
+     0,
+     3
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 3.029060374945402,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 117,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-06",
+   "type": "single",
+   "difficulty": "hard",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "Regulation requires written disclosure, not just oral mention."
+     },
+     {
+      "index": 1,
+      "cue": "logic",
+      "reason": "Claims no trace needed despite human oversight, contradicting traceability rules."
+     },
+     {
+      "index": 2,
+      "cue": "general_knowledge",
+      "reason": "Disregards mandatory AI disclosure known in policy."
+     }
+    ],
+    "answer": [
+     3
+    ],
+    "answer_cue": "only_left"
+   },
+   "seconds": 2.7663580420194194,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 118,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-07",
+   "type": "single",
+   "difficulty": "easy",
+   "critique": null,
+   "seconds": 60.0039577500429,
+   "error": "TimeoutError",
+   "flagged": false,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 119,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-09",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 0,
+      "cue": "stem_mismatch",
+      "reason": "describes tool usage, not a verification step"
+     },
+     {
+      "index": 2,
+      "cue": "stem_mismatch",
+      "reason": "suggests removal, not a verification check"
+     }
+    ],
+    "answer": [
+     1,
+     3
+    ],
+    "answer_cue": "most_specific"
+   },
+   "seconds": 2.801000792067498,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  },
+  {
+   "index": 120,
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-12",
+   "type": "multiple",
+   "difficulty": "medium",
+   "critique": {
+    "eliminable": [
+     {
+      "index": 1,
+      "cue": "logic",
+      "reason": "advocates no proofreading, opposite of precaution"
+     },
+     {
+      "index": 3,
+      "cue": "stem_mismatch",
+      "reason": "focuses on AI input, not pre‑diffusion check"
+     }
+    ],
+    "answer": [
+     0,
+     2
+    ],
+    "answer_cue": "knowledge"
+   },
+   "seconds": 3.552517500007525,
+   "error": null,
+   "flagged": true,
+   "revision": {},
+   "revised": false
+  }
+ ]
+}

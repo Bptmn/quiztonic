@@ -8,6 +8,7 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r1` | 1.0.0 | dev | `4627ea8a` | `1127b8ba` | 98.9% | 33.8% | 88.6% | - | 0.0028 | 111 |  |
 | 2026-12-03 | `2026-12-03_dev_4627ea8a_nojudge_r2` | 1.0.0 | dev | `4627ea8a` | `1127b8ba` | 95.6% | 34.7% | 88.5% | - | 0.0029 | 115 |  |
 | 2026-12-04 | `2026-12-04_dev_6d19ee12_nojudge` | 1.2.0 | dev | `6d19ee12` | `679515f4`* | 100.0% | 20.8% | 92.7% | - | 0.0023 | 90 |  |
+| 2026-12-04 | `2026-12-04_dev_73ad1c02_nojudge` | 1.2.0 | dev | `73ad1c02` | `679515f4` | 97.3% | 36.3% | 90.9% | - | 0.0029 | 109 |  |
 
 \* modifications non commitées au moment du run.
 

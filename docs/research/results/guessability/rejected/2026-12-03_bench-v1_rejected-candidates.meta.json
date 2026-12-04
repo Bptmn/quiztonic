@@ -1,0 +1,3816 @@
+[
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 3,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-en-plate-tectonics",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-en-plate-tectonics",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-en-plate-tectonics",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-04",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-04",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-en-vaccines",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mini-en-vaccines",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-01",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-06",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-06",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-14",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-17",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-21",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-21",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-07",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-07",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-12",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-13",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-19",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-21",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-01",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-04",
+  "attempt": 2,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "distractors_only",
+  "codes": [
+   "distractors_plausible"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-12",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-15",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-16",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-20",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mdn-fr-redirections",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mdn-fr-redirections",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mdn-fr-redirections",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "mdn-fr-redirections",
+  "slot": "s-04",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-03",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-02",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-03",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "fiction-fr-glaciers-valdessie",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-droit-notarial",
+  "slot": "s-12",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-02",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-11",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-11",
+  "attempt": 3,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-grossesse-troubles",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-cinetique-chimique",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-cinetique-chimique",
+  "slot": "s-05",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-cinetique-chimique",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-cinetique-chimique",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-01",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-05",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-06",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-financement-organisations",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-belle-epoque",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-belle-epoque",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "halshs-fr-belle-epoque",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-optimisation",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-optimisation",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-optimisation",
+  "slot": "s-12",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-optimisation",
+  "slot": "s-12",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-10",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "dumas-fr-lambert-memoire",
+  "slot": "s-11",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-taln-amr",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "hal-fr-taln-amr",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-si-vaccin",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-04",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "datagouv-fr-programme-maternelle",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "zenodo-en-model-cards",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "acl-en-bert",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "acl-en-bert",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-05",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-05",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-14",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-16",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-16",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-17",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-18",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "nist-en-sp1270",
+  "slot": "s-19",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "ec-fr-etat-union-2026",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "ec-fr-etat-union-2026",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "ec-fr-etat-union-2026",
+  "slot": "s-02",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "ec-fr-etat-union-2026",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "distractors_only",
+  "codes": [
+   "distractors_plausible"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "ec-fr-etat-union-2026",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "ec-fr-etat-union-2026",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_full_4627ea8a_nojudge",
+  "document": "insee-fr-micro-entrepreneurs",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-11",
+  "attempt": 2,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-11",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-en-plate-tectonics",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-en-plate-tectonics",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-en-vaccines",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mini-en-vaccines",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "difficulty_matches",
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "precheck",
+  "codes": [
+   "difficulty_matches",
+   "distractors_plausible",
+   "faithfulness",
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-09",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-11",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-01",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-07",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-09",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "faithfulness",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-15",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-16",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-19",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-19",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-20",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-20",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-07",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-07",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-11",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-13",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-18",
+  "attempt": 2,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-18",
+  "attempt": 3,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-21",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-20",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-20",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "distractors_only",
+  "codes": [
+   "distractors_plausible"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "distractors_only",
+  "codes": [
+   "distractors_plausible"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-07",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-07",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mdn-fr-redirections",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mdn-fr-redirections",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "mdn-fr-redirections",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_exact",
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-05",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-12",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-12",
+  "attempt": 3,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "distractors_only",
+  "codes": [
+   "distractors_plausible"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-03",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-07",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r1",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-revolution-francaise",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-en-plate-tectonics",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-fr-photosynthese",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "precheck",
+  "codes": [
+   "self_contained"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-en-vaccines",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mini-en-vaccines",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "fiction-fr-archipel-kerstal",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "fiction-en-halvren-tide-clock",
+  "slot": "s-10",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-04",
+  "attempt": 2,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-06",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-15",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-19",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-maspero-egyptologie",
+  "slot": "s-20",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-03",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-10",
+  "attempt": 2,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-15",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-15",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-18",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-19",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-fr-thiers-revolution",
+  "slot": "s-19",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-10",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-10",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-10",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-11",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-12",
+  "attempt": 1,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-12",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-12",
+  "attempt": 3,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-18",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-19",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-20",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-20",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "long-en-ball-great-astronomers",
+  "slot": "s-20",
+  "attempt": 3,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-05",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-magnetostatique",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "key_contested",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-05",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "hal-fr-pensee-economique",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mdn-fr-redirections",
+  "slot": "s-01",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mdn-fr-redirections",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "distractors_only",
+  "codes": [
+   "distractors_plausible"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mdn-fr-redirections",
+  "slot": "s-04",
+  "attempt": 3,
+  "category": "undetermined_and_difficulty",
+  "codes": [
+   "difficulty_matches",
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mdn-fr-redirections",
+  "slot": "s-06",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mdn-fr-redirections",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "mdn-fr-redirections",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-08",
+  "attempt": 3,
+  "category": "key_contested",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "zenodo-en-metadata-guide",
+  "slot": "s-09",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "halshs-fr-sociologie-recherche",
+  "slot": "s-08",
+  "attempt": 2,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-02",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-02",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-02",
+  "attempt": 3,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "anssi-fr-cybersecurite-startups",
+  "slot": "s-13",
+  "attempt": 1,
+  "category": "difficulty_only",
+  "codes": [
+   "difficulty_matches"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-03",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-04",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "key_invalid"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-07",
+  "attempt": 1,
+  "category": "precheck",
+  "codes": [
+   "citation_not_found"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-07",
+  "attempt": 2,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-08",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "key_exact"
+  ]
+ },
+ {
+  "run": "2026-12-03_dev_4627ea8a_nojudge_r2",
+  "document": "dinum-fr-guide-ia-agents",
+  "slot": "s-11",
+  "attempt": 1,
+  "category": "undetermined_only",
+  "codes": [
+   "distractors_plausible",
+   "key_exact"
+  ]
+ }
+]
