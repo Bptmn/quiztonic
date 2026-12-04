@@ -8,6 +8,7 @@ from quiztonic.config import Limits
 from quiztonic.domain.document import Document, DocumentStats, Page
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer
 from quiztonic.ingestion.language import detect_language
+from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
 from quiztonic.ingestion.pdf import (
     PdfPage,
@@ -117,7 +118,10 @@ def ingest(source: Source, limits: Limits) -> Document:
         return _ingest_pdf(source, limits)
 
     markdown = source.format == "markdown"
-    text = normalize_text(source.text, keep_line_breaks=markdown)
+    if markdown:
+        text = normalize_text(source.text, keep_line_breaks=True)
+    else:
+        text = normalize_text(mark_text_line_breaks(source.text))
     _check_length(text, limits)
 
     sections = split_markdown_sections(text) if markdown else single_section(text)
