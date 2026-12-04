@@ -9,6 +9,10 @@ are not measuring the same text; ``--update`` records the new state once it is u
 
 Each run also pins the text it read (:class:`IngestionPin`): ``compare`` refuses two runs whose
 texts differ, so runs on either side of an ingestion change cannot be compared by mistake.
+
+OCR (F-35) runs in the service, not here: the fingerprint of a PDF names the pages the service
+would send to OCR (``ocr_pages``), and a run's pin marks those pages with the OCR model, since
+that model writes their text.
 """
 
 import hashlib
@@ -28,6 +32,7 @@ from evals.bench.manifest import (
 )
 from quiztonic.config import Settings
 from quiztonic.domain.errors import QuizTonicError
+from quiztonic.ingestion.pdf import extract_pdf_pages, select_ocr_pages
 from quiztonic.ingestion.sources import PdfSource, Source, TextSource, ingest
 
 
@@ -39,11 +44,26 @@ def source_of(bench: Benchmark, file: BenchFile) -> Source:
     return TextSource(text=text, format="markdown" if file.format == "markdown" else "plain")
 
 
-def fingerprint(bench: Benchmark, file: BenchFile, settings: Settings) -> dict[str, Any]:
+def ocr_route(source: Source, settings: Settings) -> list[int] | str:
+    """The pages the service sends to OCR (empty for text), or the error code that stops it."""
+    if not isinstance(source, PdfSource):
+        return []
     try:
-        document = ingest(source_of(bench, file), settings.limits)
+        pages = extract_pdf_pages(source.data, settings.limits)
+        return select_ocr_pages(pages, settings.limits.max_ocr_pages)
     except QuizTonicError as exc:
-        return {"error": exc.code}
+        return exc.code
+
+
+def fingerprint(bench: Benchmark, file: BenchFile, settings: Settings) -> dict[str, Any]:
+    """What the ingestion extracts without OCR, plus the pages OCR would read (when any)."""
+    source = source_of(bench, file)
+    route = ocr_route(source, settings)
+    ocr = {"ocr_pages": route} if route else {}
+    try:
+        document = ingest(source, settings.limits)
+    except QuizTonicError as exc:
+        return {"error": exc.code, **ocr}
     stats = document.stats
     return {
         "language": document.language,
@@ -54,6 +74,7 @@ def fingerprint(bench: Benchmark, file: BenchFile, settings: Settings) -> dict[s
         "skipped_pages": list(stats.skipped_pages),
         "damaged_pages": list(stats.damaged_pages),
         "text_sha256": hashlib.sha256(document.text.encode("utf-8")).hexdigest(),
+        **ocr,
     }
 
 
@@ -64,6 +85,8 @@ class IngestionPin(BaseModel):
     configuration a comparison may study, while the extracted text is the benchmark's input.
     ``texts`` maps each document id to the ``text_sha256`` of its main file (the one a run
     reads, also in ``ingestion.json``), or to ``error:<code>`` when the ingestion refuses it.
+    When OCR is on and reads pages of the file, ``+ocr:<model>:<pages>`` follows: the OCR model
+    writes the text of those pages, so runs with another OCR model, or without OCR, differ.
     """
 
     sha256: str
@@ -83,7 +106,11 @@ def run_pin(
     texts = {}
     for document in documents:
         result = fingerprint(bench, document.main, settings)
-        texts[document.id] = result.get("text_sha256") or f"error:{result['error']}"
+        value = result.get("text_sha256") or f"error:{result['error']}"
+        route = result.get("ocr_pages")
+        if settings.ocr.enabled and isinstance(route, list) and route:
+            value += f"+ocr:{settings.models.ocr}:{','.join(map(str, route))}"
+        texts[document.id] = value
     return IngestionPin(sha256=texts_digest(texts), texts=texts)
 
 

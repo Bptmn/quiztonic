@@ -25,7 +25,7 @@ _PROBLEMS: dict[int | str, dict[str, Any]] = {
     for status, description in {
         400: "The JSON body (or the options field) is not valid JSON.",
         401: "Missing or invalid API key.",
-        413: "Payload, page count or document length above the limits.",
+        413: "Payload, page count, pages to read by OCR or document length above the limits.",
         415: "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes).",
         422: "Invalid request, unusable document or no valid question.",
         503: "Model provider unavailable or credit limit reached.",

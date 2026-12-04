@@ -1,0 +1,81 @@
+import struct
+import zlib
+from pathlib import Path
+
+import numpy as np
+import pypdfium2 as pdfium
+import pytest
+
+from quiztonic.ingestion.render import encode_png, render_page_png
+
+FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
+
+
+def decode_png(data: bytes) -> np.ndarray:
+    """Decode the 8-bit grayscale PNG that ``encode_png`` writes (filter Up on every row)."""
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    chunks: dict[bytes, bytes] = {}
+    position = 8
+    while position < len(data):
+        (length,) = struct.unpack(">I", data[position : position + 4])
+        tag = data[position + 4 : position + 8]
+        body = data[position + 8 : position + 8 + length]
+        (crc,) = struct.unpack(">I", data[position + 8 + length : position + 12 + length])
+        assert crc == zlib.crc32(tag + body) & 0xFFFFFFFF
+        chunks[tag] = chunks.get(tag, b"") + body
+        position += 12 + length
+    width, height, depth, color, _, _, _ = struct.unpack(">IIBBBBB", chunks[b"IHDR"])
+    assert (depth, color) == (8, 0)  # 8-bit grayscale
+    rows = np.frombuffer(zlib.decompress(chunks[b"IDAT"]), dtype=np.uint8).reshape(height, -1)
+    assert (rows[:, 0] == 2).all() and rows.shape[1] == width + 1
+    return np.cumsum(rows[:, 1:], axis=0, dtype=np.uint8)  # undo "minus the row above"
+
+
+def test_encode_png_round_trips_a_grayscale_image():
+    rng = np.random.default_rng(7)
+    image = rng.integers(0, 256, size=(37, 53), dtype=np.uint8)
+    assert np.array_equal(decode_png(encode_png(image)), image)
+
+
+def test_encode_png_rejects_anything_but_2d_bytes():
+    with pytest.raises(ValueError, match="2-D array of uint8"):
+        encode_png(np.zeros((4, 4, 3), dtype=np.uint8))
+    with pytest.raises(ValueError, match="2-D array of uint8"):
+        encode_png(np.zeros((4, 4), dtype=np.float32))
+
+
+def _page(name: str, index: int) -> tuple[pdfium.PdfDocument, pdfium.PdfPage]:
+    pdf = pdfium.PdfDocument(FIXTURES / name)
+    return pdf, pdf[index]
+
+
+def test_page_is_rendered_at_the_requested_resolution():
+    pdf, page = _page("drawn.pdf", 2)  # an A4 page covered by an image
+    try:
+        pixels = decode_png(render_page_png(page, 150))
+    finally:
+        page.close()
+        pdf.close()
+    assert pixels.shape == (1754, 1240) or pixels.shape == (1754, 1241)
+    assert pixels.min() < 128  # something dark is drawn
+
+
+def test_large_pages_are_rendered_smaller():
+    pdf, page = _page("drawn.pdf", 2)
+    try:
+        pixels = decode_png(render_page_png(page, 300, max_side_px=1000))
+    finally:
+        page.close()
+        pdf.close()
+    assert 990 <= max(pixels.shape) <= 1000
+
+
+def test_page_is_rendered_as_displayed_with_its_rotation():
+    pdf, page = _page("rotated.pdf", 0)  # /Rotate 90: an A4 page shown in landscape
+    try:
+        pixels = decode_png(render_page_png(page, 72))
+    finally:
+        page.close()
+        pdf.close()
+    height, width = pixels.shape
+    assert width > height

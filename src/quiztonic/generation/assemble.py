@@ -75,6 +75,20 @@ def _first_attempt_failed(result: SlotResult) -> bool:
     return result.attempts > 1 or (result.attempts == 1 and result.status == "failed")
 
 
+def _models_used(ctx: GenerationContext) -> dict[str, str]:
+    """The model of each task; the OCR model only when some page went through OCR."""
+    models = {
+        "generation": ctx.models.generation.model_id,
+        "verification": ctx.models.verification.model_id,
+        "blind": ctx.models.blind.model_id,
+        "embeddings": ctx.embeddings_model_id,
+    }
+    stats = ctx.document.stats
+    if ctx.models.ocr is not None and (stats.ocr_pages or stats.ocr_failed_pages):
+        models["ocr"] = ctx.models.ocr.model_id
+    return models
+
+
 def assemble(
     ctx: GenerationContext,
     results: Sequence[SlotResult],
@@ -154,17 +168,14 @@ def assemble(
         coverage=coverage,
         cost=cost,
         latency_ms=latency_ms,
-        models={
-            "generation": ctx.models.generation.model_id,
-            "verification": ctx.models.verification.model_id,
-            "blind": ctx.models.blind.model_id,
-            "embeddings": ctx.embeddings_model_id,
-        },
+        models=_models_used(ctx),
         seed=seed,
         partial_reason=partial_reason,
         warnings=warnings,
         skipped_pages=ctx.document.stats.skipped_pages,
         damaged_pages=ctx.document.stats.damaged_pages,
+        ocr_pages=ctx.document.stats.ocr_pages,
+        ocr_failed_pages=ctx.document.stats.ocr_failed_pages,
         request_id=request_id,
         trace_id=trace_id,
     )

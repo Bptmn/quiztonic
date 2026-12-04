@@ -68,6 +68,28 @@ def _reasoning_error(task: str, model_id: str, row: dict[str, Any], effort: str)
     return None
 
 
+def _ocr_errors(settings: Settings, chat_by_id: dict[Any, dict[str, Any]]) -> list[str]:
+    """The OCR model must exist, give structured output and read images (F-25, F-35)."""
+    model_id = settings.models.ocr
+    row = chat_by_id.get(model_id)
+    if row is None:
+        return [f"ocr model {model_id!r} not found in the OpenRouter catalog"]
+    errors: list[str] = []
+    if "structured_outputs" not in (row.get("supported_parameters") or []):
+        errors.append(f"ocr model {model_id!r} does not support structured_outputs")
+    architecture = row.get("architecture")
+    modalities = architecture.get("input_modalities") if isinstance(architecture, dict) else None
+    if not isinstance(modalities, list) or "image" not in modalities:
+        errors.append(
+            f"ocr model {model_id!r} does not accept image input; choose a vision model or set "
+            "QUIZTONIC_OCR__ENABLED=false"
+        )
+    effort = settings.reasoning.ocr
+    if effort is not None and (message := _reasoning_error("ocr", model_id, row, effort)):
+        errors.append(message)
+    return errors
+
+
 async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> CatalogCheck:
     """Verify every configured model exists with the capabilities it needs.
 
@@ -98,6 +120,8 @@ async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> Catalo
             errors.append(f"{task} model {model_id!r} does not support structured_outputs")
         if effort is not None and (message := _reasoning_error(task, model_id, row, effort)):
             errors.append(message)
+    if settings.ocr.enabled:
+        errors.extend(_ocr_errors(settings, chat_by_id))
 
     price: float | None = None
     embedding_row = next(

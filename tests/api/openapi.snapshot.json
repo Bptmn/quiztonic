@@ -235,6 +235,20 @@
             "title": "Models",
             "type": "object"
           },
+          "ocr_failed_pages": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ocr Failed Pages",
+            "type": "array"
+          },
+          "ocr_pages": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Ocr Pages",
+            "type": "array"
+          },
           "partial_reason": {
             "anyOf": [
               {
@@ -317,6 +331,8 @@
           "warnings",
           "skipped_pages",
           "damaged_pages",
+          "ocr_pages",
+          "ocr_failed_pages",
           "request_id",
           "trace_id"
         ],
@@ -749,7 +765,7 @@
                 }
               }
             },
-            "description": "Payload, page count or document length above the limits."
+            "description": "Payload, page count, pages to read by OCR or document length above the limits."
           },
           "415": {
             "content": {
@@ -843,7 +859,7 @@
                 }
               }
             },
-            "description": "Payload, page count or document length above the limits."
+            "description": "Payload, page count, pages to read by OCR or document length above the limits."
           },
           "415": {
             "content": {

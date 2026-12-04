@@ -201,6 +201,7 @@ def test_trace_metadata_carries_reasoning_settings(settings: Settings) -> None:
         "verification": "low",
         "judge": None,
         "blind": "low",
+        "ocr": None,
     }
 
 
@@ -251,6 +252,8 @@ async def test_ingestion_and_indexing_runs_summarize_their_outputs(settings: Set
         "pages": 0,
         "skipped_pages": [],
         "damaged_pages": [],
+        "ocr_pages": [],
+        "ocr_failed_pages": [],
         "sections": len(document.sections),
         "passages": len(document.passages),
         "language": "fr",

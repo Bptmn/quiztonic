@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from quiztonic.config import Limits
-from quiztonic.domain.document import Document, DocumentStats, Page
+from quiztonic.domain.document import Document, DocumentStats, OcrTranscripts, Page, TextOrigin
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
@@ -54,66 +54,131 @@ _NO_TEXT_ADVICE = (
 )
 
 
-def _no_text_layer(pages: list[PdfPage], text: str | None, limits: Limits) -> PdfNoTextLayer:
-    """The 422 that names the pages without usable text, their likely cause and what to do."""
-    kept = [n for n, page in enumerate(pages, start=1) if page.text is not None]
-    if text is None:
-        intro = f"None of the {len(pages)} pages of the PDF has a usable text layer."
+def _no_text_layer(
+    pages: list[PdfPage],
+    text: str,
+    kept: list[int],
+    limits: Limits,
+    ocr: OcrTranscripts | None,
+    unread: list[PdfPage],
+) -> PdfNoTextLayer:
+    """The 422 that names the pages without usable text, their likely cause and what to do.
+
+    ``kept`` are the pages whose text was read; ``unread`` holds, for each page, the page when
+    its cause is worth naming, else a page without skip reason (``describe_skipped_pages``).
+    """
+    usable = "a usable text layer" if ocr is None else "readable text"
+    if not kept:
+        intro = f"None of the {len(pages)} pages of the PDF has {usable}."
     else:
         verb = "has" if len(kept) == 1 else "have"
         intro = (
-            f"Only {pages_phrase(kept)} of {len(pages)} {verb} a usable text layer "
+            f"Only {pages_phrase(kept)} of {len(pages)} {verb} {usable} "
             f"({len(text)} characters, below the minimum of {limits.min_chars})."
         )
-    return PdfNoTextLayer(f"{intro} {describe_skipped_pages(pages)} {_NO_TEXT_ADVICE}")
+    parts = [intro]
+    if ocr is not None:
+        if ocr.texts:
+            parts.append(f"OCR read {pages_phrase(sorted(ocr.texts))}.")
+        if ocr.empty:
+            parts.append(f"OCR found no readable text on {pages_phrase(sorted(ocr.empty))}.")
+        if ocr.failed:
+            parts.append(
+                f"OCR failed or ran out of time on {pages_phrase(sorted(ocr.failed))}; "
+                "a new request may read them."
+            )
+    if skipped := describe_skipped_pages(unread):
+        parts.append(skipped)
+    parts.append(_NO_TEXT_ADVICE)
+    return PdfNoTextLayer(" ".join(parts))
 
 
-def _ingest_pdf(source: PdfSource, limits: Limits) -> Document:
-    raw_pages = extract_pdf_pages(source.data, limits)
-    skipped = [number for number, page in enumerate(raw_pages, start=1) if page.text is None]
-    if len(skipped) == len(raw_pages):
-        raise _no_text_layer(raw_pages, None, limits)
+def build_pdf_document(
+    pages: list[PdfPage],
+    fingerprint: str,
+    limits: Limits,
+    ocr: OcrTranscripts | None = None,
+) -> Document:
+    """Join the pages read into a ``Document``: text layer, or OCR transcript (F-35).
 
+    A page with an OCR transcript takes it, normalized like plain text (``mark_text_line_breaks``
+    then ``normalize_text``), with ``origin="ocr"``. A page OCR did not read keeps its text
+    layer when it has one (damaged or poor, but better than nothing), else is skipped.
+    """
+    transcripts = ocr or OcrTranscripts()
     parts: list[str] = []
-    pages: list[Page] = []
+    spans: list[Page] = []
     offset = 0
-    for number, raw in enumerate(raw_pages, start=1):
-        if raw.text is None:
+    skipped: list[int] = []
+    for number, raw in enumerate(pages, start=1):
+        page_text = ""
+        origin: TextOrigin = "text_layer"
+        if number in transcripts.texts:
+            page_text = normalize_text(mark_text_line_breaks(transcripts.texts[number])).strip()
+            origin = "ocr"
+        if not page_text and raw.text is not None:
+            page_text, origin = normalize_text(raw.text), "text_layer"
+        if not page_text:
+            skipped.append(number)
             continue
-        page_text = normalize_text(raw.text)
         if parts:
             offset += len(_PAGE_SEPARATOR)
-        pages.append(
-            Page(number=number, start=offset, end=offset + len(page_text), origin="text_layer")
-        )
+        spans.append(Page(number=number, start=offset, end=offset + len(page_text), origin=origin))
         parts.append(page_text)
         offset += len(page_text)
     text = _PAGE_SEPARATOR.join(parts)
-    # Too short because pages hold their content outside the text layer (not merely blank):
-    # say which pages and why, rather than a bare "document too short".
-    if len(text) < limits.min_chars and any(
-        page.skip_reason not in (None, "no_text") for page in raw_pages
-    ):
-        raise _no_text_layer(raw_pages, text, limits)
+    kept = [span.number for span in spans]
+    read_by_ocr = [span.number for span in spans if span.origin == "ocr"]
+
+    # The cause of a skipped page is worth naming unless OCR looked at it and found no text.
+    unread = [
+        page if n in skipped and n not in transcripts.empty else PdfPage(text="")
+        for n, page in enumerate(pages, start=1)
+    ]
+    # No text at all, or too little because pages holding content outside the text layer were
+    # not read (not merely blank, nor found empty by OCR): say which pages and why.
+    not_read = any(page.skip_reason not in (None, "no_text") for page in unread)
+    lost = any(n in transcripts.failed for n in skipped)  # OCR failed, no text layer to keep
+    if not text or (len(text) < limits.min_chars and (not_read or lost)):
+        raise _no_text_layer(pages, text, kept, limits, ocr, unread)
     _check_length(text, limits)
 
     sections = single_section(text)
-    damaged = [n for n, page in enumerate(raw_pages, start=1) if page.damaged]
     return Document(
         text=text,
         source_type="pdf",
-        pages=pages,
+        pages=spans,
         sections=sections,
-        passages=build_passages(text, sections, pages),
+        passages=build_passages(text, sections, spans),
         language=detect_language(text),
-        fingerprint=hashlib.sha256(source.data).hexdigest(),
+        fingerprint=fingerprint,
         stats=DocumentStats(
-            pages=len(raw_pages), chars=len(text), skipped_pages=skipped, damaged_pages=damaged
+            pages=len(pages),
+            chars=len(text),
+            skipped_pages=skipped,
+            damaged_pages=[
+                span.number
+                for span in spans
+                if span.origin == "text_layer" and pages[span.number - 1].damaged
+            ],
+            ocr_pages=read_by_ocr,
+            ocr_failed_pages=sorted(transcripts.failed),
         ),
     )
 
 
+def pdf_fingerprint(source: PdfSource) -> str:
+    return hashlib.sha256(source.data).hexdigest()
+
+
+def _ingest_pdf(source: PdfSource, limits: Limits) -> Document:
+    """The PDF's text layer alone, without OCR (pages without usable text are skipped)."""
+    pages = extract_pdf_pages(source.data, limits)
+    return build_pdf_document(pages, pdf_fingerprint(source), limits)
+
+
 def ingest(source: Source, limits: Limits) -> Document:
+    """Ingest without OCR: offline, free and deterministic (the service adds OCR, F-35)."""
     if isinstance(source, PdfSource):
         return _ingest_pdf(source, limits)
 

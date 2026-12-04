@@ -1,5 +1,7 @@
 """Ingested document: normalized text with page, section and passage spans."""
 
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -43,6 +45,23 @@ class DocumentStats(_Frozen):
     skipped_pages: list[int]
     # Kept pages whose text layer lost characters (glyphs without a Unicode value).
     damaged_pages: list[int] = Field(default_factory=list)
+    # Pages whose text comes from OCR, and pages whose OCR failed or ran out of time (F-35).
+    ocr_pages: list[int] = Field(default_factory=list)
+    ocr_failed_pages: list[int] = Field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class OcrTranscripts:
+    """What the OCR of a PDF's pages returned, by page number (DESIGN section 4.2).
+
+    ``texts`` holds the raw transcription of each page the model read text on; ``empty`` the
+    pages it found no readable text on; ``failed`` the pages whose call failed or ran out of
+    time. A page sent to OCR is in exactly one of the three.
+    """
+
+    texts: Mapping[int, str] = field(default_factory=dict)
+    empty: frozenset[int] = frozenset()
+    failed: frozenset[int] = frozenset()
 
 
 class Document(_Frozen):

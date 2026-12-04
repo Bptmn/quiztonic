@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import Any, Literal, cast
 
 import httpx
+import numpy as np
 import structlog
 from langchain_core.caches import BaseCache
 from langchain_core.callbacks import BaseCallbackHandler
@@ -34,8 +35,10 @@ from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.generation.generator import DIFFICULTY_DEFINITIONS, DIFFICULTY_RUBRIC
 from quiztonic.generation.schemas import BlindSolution, CandidateQuestion, Verification
+from quiztonic.ingestion.render import encode_png
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
 from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.ocr import OCR_TEMPERATURE, PageTranscription, ocr_messages
 from quiztonic.llm.port import ModelOutputError, ModelSet, T
 from quiztonic.llm.prompts import render
 from quiztonic.llm.upstream import is_credit_limit
@@ -190,6 +193,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         ),
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
         blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
+        ocr=build(settings.models.ocr, OCR_TEMPERATURE, reasoning.ocr),
     )
 
 
@@ -291,6 +295,8 @@ def _smoke_messages() -> dict[str, tuple[type[BaseModel], list[BaseMessage]]]:
         "verification": (Verification, render("verification", **verification)),
         "judge": (Verification, render("judge", **verification)),
         "blind": (BlindSolution, blind),
+        # A blank page: the model should answer has_text=false.
+        "ocr": (PageTranscription, ocr_messages(encode_png(np.full((64, 48), 255, np.uint8)))),
     }
 
 
@@ -309,6 +315,7 @@ async def _smoke() -> None:
         ("verification", models.verification),
         ("judge", models.judge),
         ("blind", models.blind),
+        ("ocr", models.ocr),
     ):
         schema, messages = cases[task]
         print((await smoke_model(task, model, schema, messages)).line())

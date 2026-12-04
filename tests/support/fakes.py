@@ -1,11 +1,13 @@
 """Test doubles shared across test modules."""
 
+import asyncio
 import hashlib
 import math
 import re
 from collections.abc import Callable, Sequence
 from typing import Self
 
+from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.embeddings import Embeddings
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
@@ -13,6 +15,7 @@ from pydantic import BaseModel
 from quiztonic.domain.options import QuestionType
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.ocr import PageTranscription
 from quiztonic.llm.port import T
 
 DIMENSIONS = 64
@@ -143,3 +146,80 @@ def candidate_from_prompt(
         explanation=quote,
         citations=[CandidateCitation(passage_id=passage_id, quote=quote, supports_options=indices)],
     )
+
+
+_PAGE_TAG = re.compile(r"page:(\d+)")
+VisionScript = Callable[[int], PageTranscription | Exception]
+
+
+def page_tag(tags: Sequence[str]) -> int:
+    """Return ``n`` from the ``page:n`` tag of an OCR call."""
+    for tag in tags:
+        if match := _PAGE_TAG.fullmatch(tag):
+            return int(match.group(1))
+    raise AssertionError(f"no page tag in {list(tags)}")
+
+
+def transcribe(texts: dict[int, str]) -> VisionScript:
+    """A vision script that reads ``texts[page]``, and no text on any other page."""
+
+    def script(page: int) -> PageTranscription:
+        text = texts.get(page, "")
+        return PageTranscription(text=text, has_text=bool(text))
+
+    return script
+
+
+class ScriptedVisionModel:
+    """``VisionModel`` double: the script decides each page's transcription from its number.
+
+    Like the OpenRouter adapter, a call is bounded by ``timeout_s`` (``delay_s`` simulates a
+    slow page) and reports its cost to the ``CostTracker`` passed as a callback.
+    """
+
+    def __init__(
+        self,
+        model_id: str,
+        script: VisionScript,
+        *,
+        delay_s: Callable[[int], float] = lambda page: 0.0,
+        cost_usd: float = 0.0005,
+    ) -> None:
+        self.model_id = model_id
+        self._script = script
+        self._delay_s = delay_s
+        self._cost_usd = cost_usd
+        self.calls: list[int] = []
+        self.messages: list[Sequence[BaseMessage]] = []
+        self.tags: list[list[str]] = []
+        self.running = 0
+        self.max_running = 0
+
+    async def ainvoke(
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
+        callbacks: Sequence[BaseCallbackHandler] = (),
+    ) -> T:
+        page = page_tag(tags)
+        self.calls.append(page)
+        self.messages.append(messages)
+        self.tags.append(list(tags))
+        self.running += 1
+        self.max_running = max(self.max_running, self.running)
+        try:
+            async with asyncio.timeout(timeout_s):
+                await asyncio.sleep(self._delay_s(page))
+        finally:
+            self.running -= 1
+        outcome = self._script(page)
+        if isinstance(outcome, Exception):
+            raise outcome
+        for callback in callbacks:
+            if isinstance(callback, CostTracker):
+                callback.record("ocr", self._cost_usd, 1500, 300)
+        assert isinstance(outcome, schema)
+        return outcome

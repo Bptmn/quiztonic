@@ -31,6 +31,9 @@ class ModelSettings(BaseModel):
     # Blind check of undetermined options (DESIGN section 9.3): a third family, unlike both the
     # generator and the verifier (evals/results/UNDETERMINED.md).
     blind: str = "deepseek/deepseek-v4-flash-0731"
+    # OCR of PDF pages without a usable text layer (DESIGN section 4.2, C-35): any family, as
+    # long as the model reads images (checked against the catalog at startup).
+    ocr: str = "google/gemini-3.1-flash-lite"
 
 
 def family_errors(models: ModelSettings) -> list[str]:
@@ -67,8 +70,9 @@ class ReasoningSettings(BaseModel):
     verification: ReasoningEffort | None = None
     judge: ReasoningEffort | None = None
     blind: ReasoningEffort | None = "low"
+    ocr: ReasoningEffort | None = None
 
-    @field_validator("generation", "verification", "judge", "blind", mode="before")
+    @field_validator("generation", "verification", "judge", "blind", "ocr", mode="before")
     @classmethod
     def _blank_means_unset(cls, value: object) -> object:
         """An empty variable (``QUIZTONIC_REASONING__X=``) keeps the model's default."""
@@ -82,6 +86,9 @@ class Limits(BaseModel):
     max_pages: int = Field(default=100, ge=1)
     max_chars: int = Field(default=250_000, ge=1)
     min_chars: int = Field(default=500, ge=0)
+    # Pages sent to OCR in one request (F-35): above it, pages without a usable text layer get
+    # a 413 before any spend (DESIGN section 4.6).
+    max_ocr_pages: int = Field(default=30, ge=1)
 
     @model_validator(mode="after")
     def _min_below_max(self) -> Self:
@@ -98,6 +105,19 @@ class GenerationSettings(BaseModel):
     min_attempt_s: float = Field(default=15, ge=0)
     llm_timeout_s: float = Field(default=60, gt=0)
     blind_timeout_s: float = Field(default=60, gt=0)
+
+
+class OcrSettings(BaseModel):
+    """OCR of PDF pages without a usable text layer by a vision model (DESIGN section 4.2).
+
+    ``budget_s`` bounds the whole OCR phase inside the request deadline: a page still running
+    when it runs out is reported in ``ocr_failed_pages`` and the quiz is made from the rest.
+    """
+
+    enabled: bool = True
+    budget_s: float = Field(default=25, gt=0)
+    max_concurrency: int = Field(default=10, ge=1)
+    dpi: int = Field(default=150, ge=50, le=300)
 
 
 class Settings(BaseSettings):
@@ -120,6 +140,7 @@ class Settings(BaseSettings):
     openrouter_zdr: bool = False
     generation: GenerationSettings = Field(default_factory=GenerationSettings)
     limits: Limits = Field(default_factory=Limits)
+    ocr: OcrSettings = Field(default_factory=OcrSettings)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     demo_enabled: bool = True
     log_format: LogFormat = "auto"
