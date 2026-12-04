@@ -26,6 +26,7 @@ import quiztonic.wiring as wiring_module
 from evals.runner import _Evaluator, load_manifest
 from quiztonic.config import Settings
 from tests.graph.test_graph import always_pass
+from tests.support.cli import patch_measure_settings
 from tests.support.service import CostedEmbeddings, TracedModel, build_service
 from tests.support.tracing import capture_runs
 
@@ -42,9 +43,8 @@ async def model_calls() -> None:
 
 @pytest.fixture(autouse=True)
 def quiet(monkeypatch: pytest.MonkeyPatch, settings: Settings) -> None:
-    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    patch_measure_settings(monkeypatch, lambda: settings)
     monkeypatch.setattr(logging_module, "configure_logging", lambda: None)
-    monkeypatch.setattr(cli_module, "_eval_settings", lambda: settings)
 
 
 QUALITY_RUN = ["quality", "run", "--tier", "smoke", "--budget-usd", "0.2"]

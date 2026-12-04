@@ -1,8 +1,8 @@
 """Spend controls of the measurement commands: the judge is opt-in, model calls are replayed.
 
-The LLM judge costs about 0.024 $ a question, several times the generation: ``eval``,
-``benchmark`` and ``bench run`` call it only with ``--judge`` (DESIGN C-30). The response cache
-(DESIGN C-30) is on by default for these three commands and off everywhere else, the API
+The LLM judge costs about 0.024 $ a question, several times the generation: ``quality run``
+calls it only with ``--judge`` (DESIGN C-30). The response cache (DESIGN C-30) is on by default
+for ``quality run``, ``baseline`` and ``baseline-judge``, and off everywhere else, the API
 included: ``--no-cache`` calls every model afresh.
 """
 

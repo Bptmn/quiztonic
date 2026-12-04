@@ -32,6 +32,7 @@ from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.ingestion.sources import TextSource, ingest
 from quiztonic.llm.port import ModelOutputError
 from quiztonic.retrieval.index import PassageIndex
+from tests.support.cli import patch_measure_settings
 from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
 from tests.support.service import CostedEmbeddings, CostedModel
 
@@ -263,8 +264,7 @@ def test_blind_cli_refuses_a_solver_of_the_generator_or_verifier_family(
 
     source = tmp_path / "run.json"
     source.write_text("{}")
-    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
-    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    patch_measure_settings(monkeypatch, _settings)
     settings = _settings()
     for model in (settings.models.generation, settings.models.verification):
         family = model.split("/", 1)[0]

@@ -40,6 +40,7 @@ from quiztonic.generation.verifier import build_verification_messages, gather_ev
 from quiztonic.ingestion.sources import TextSource, ingest
 from quiztonic.llm.port import ModelOutputError
 from quiztonic.retrieval.index import PassageIndex
+from tests.support.cli import patch_measure_settings
 from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel, prompt_passages
 from tests.support.service import CostedEmbeddings, CostedModel
 
@@ -716,8 +717,7 @@ def test_replay_cli_prints_an_unknown_agreement(
     source.write_text("{}")
     monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
     monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
-    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
-    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    patch_measure_settings(monkeypatch, _settings)
     result = CliRunner().invoke(
         cli_module.app,
         ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"],
@@ -1029,8 +1029,7 @@ def test_replay_cli_passes_the_plant_options(
     source.write_text("{}")
     monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
     monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
-    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
-    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    patch_measure_settings(monkeypatch, _settings)
     base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
     result = CliRunner().invoke(cli_module.app, base)
     assert result.exit_code == 0, result.output
@@ -1101,7 +1100,7 @@ async def test_replay_item_renders_a_planted_true_distractor_as_single() -> None
 
 def test_cli_defect_kinds_match_the_evals() -> None:
     from evals.replay import DEFECT_KINDS
-    from quiztonic.cli import DefectKind
+    from quiztonic.cli.measure.replays import DefectKind
 
     assert tuple(kind.value for kind in DefectKind) == DEFECT_KINDS
 
@@ -1316,8 +1315,7 @@ def test_replay_cli_passes_the_evidence_options(
     source.write_text("{}")
     monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
     monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
-    monkeypatch.setattr(cli_module, "_eval_settings", _settings)
-    monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
+    patch_measure_settings(monkeypatch, _settings)
     base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
     runner = CliRunner()
     assert runner.invoke(cli_module.app, base).exit_code == 0

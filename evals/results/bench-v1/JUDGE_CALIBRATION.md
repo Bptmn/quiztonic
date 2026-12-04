@@ -212,4 +212,4 @@ Options utiles : `--reasoning low|medium|high`, `--model <autre juge>` (refusé 
 ## Fichiers
 
 - Rapports : `components/2026-12-04_judge-calibration_dev_google-gemini-4-hydrogen_03b91c2fe417.{json,md}`, `…_dev_google-gemini-4-hydrogen@low_03b91c2fe417.{json,md}`, `…_test_google-gemini-4-hydrogen_03b91c2fe417.{json,md}`.
-- Code : `evals/bench/judge_calibration.py`, `evals/judge.py`, commande `judge-calibrate` et `judge-report` dans `src/quiztonic/cli_bench.py`, tests `tests/unit/test_judge_calibration.py`.
+- Code : `evals/bench/judge_calibration.py`, `evals/judge.py`, commande `judge-calibrate` et `judge-report` dans `src/quiztonic/cli/measure/judge.py`, tests `tests/unit/test_judge_calibration.py`.

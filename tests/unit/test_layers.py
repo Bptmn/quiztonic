@@ -33,24 +33,17 @@ ALLOWED: dict[str, frozenset[str]] = {
     # The composition root: builds the real dependencies for the API and the CLI.
     "wiring": BASE | {"llm", "retrieval", "service"},
     "api": BASE | {"service", "wiring"},
-    "cli": BASE | {"cli_bench", "cli_costs", "cli_tracing", "service", "wiring"},
-    "cli_tracing": BASE,
-    "cli_costs": BASE,
-    "cli_bench": BASE | {"cli", "cli_costs", "cli_tracing", "service", "wiring"},
-}
-
-# The measurement commands still reach into the packages they measure. They are to leave the
-# product's command line (project review, decision 2); each entry goes with them.
-KNOWN_EXCEPTIONS = {
-    ("cli", "generation"),  # replay-verifier reads the verifier's EVIDENCE_K
-    ("cli_bench", "ingestion"),  # bench commands re-read documents
-    ("cli_bench", "llm"),  # judge calibration builds its own models and cost tracker
-    ("cli_costs", "llm"),  # the response cache's spending summary
+    # The product's command line adds the measurement commands when evals/ is there.
+    "cli": BASE | {"cli.measure"},
+    # The quality and reading benches, replays and checks measure the internals they reach
+    # into; the installed package leaves them out (DESIGN section 2).
+    "cli.measure": BASE | {"cli", "generation", "ingestion", "llm", "wiring"},
 }
 
 
 def _unit(parts: tuple[str, ...]) -> str:
-    """The layer a module belongs to: its top-level name, observability split in two."""
+    """The layer a module belongs to: its top-level name, with observability split in two and
+    the measurement commands apart from the product's command line."""
     names = list(parts)
     if names and names[-1] == "__init__":
         names.pop()
@@ -58,6 +51,8 @@ def _unit(parts: tuple[str, ...]) -> str:
         return "__init__"
     if names[0] == "observability" and len(names) > 1:
         return f"observability.{names[1]}"
+    if names[:2] == ["cli", "measure"]:
+        return "cli.measure"
     return names[0]
 
 
@@ -96,11 +91,12 @@ def test_every_module_has_a_layer() -> None:
 
 def test_imports_follow_the_dependency_rule() -> None:
     edges = _imports()
-    violations = {edge for edge in edges if edge[1] not in ALLOWED.get(edge[0], frozenset())}
-    new = {edge: edges[edge] for edge in violations - KNOWN_EXCEPTIONS}
-    assert not new, f"imports against DESIGN section 2: {new}"
-    fixed = KNOWN_EXCEPTIONS - violations
-    assert not fixed, f"no longer needed, remove from KNOWN_EXCEPTIONS: {sorted(fixed)}"
+    violations = {
+        edge: places
+        for edge, places in edges.items()
+        if edge[1] not in ALLOWED.get(edge[0], frozenset())
+    }
+    assert not violations, f"imports against DESIGN section 2: {violations}"
 
 
 def test_the_rule_catches_a_forbidden_import() -> None:
@@ -108,3 +104,6 @@ def test_the_rule_catches_a_forbidden_import() -> None:
     assert "llm" not in ALLOWED["domain"]
     assert _unit(("observability", "tracing")) == "observability.tracing"
     assert _unit(("api", "routes")) == "api" and _unit(("__init__",)) == "__init__"
+    assert _unit(("cli", "tracing")) == "cli" and _unit(("cli", "measure", "ocr")) == "cli.measure"
+    # The product (the API, the service) never reaches the measurement commands.
+    assert all("cli.measure" not in ALLOWED[unit] for unit in ALLOWED if unit != "cli")
