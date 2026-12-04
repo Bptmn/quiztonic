@@ -8,6 +8,7 @@ import typer
 from pydantic import ValidationError
 
 from quiztonic.api.auth import generate_api_key, hash_api_key
+from quiztonic.cli_costs import CacheFlag, JudgeFlag, cache_summary, response_cache
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.observability.logging import configure_logging
 
@@ -84,15 +85,14 @@ def eval_command(
     no_langsmith: Annotated[
         bool, typer.Option("--no-langsmith", help="Do not send a LangSmith experiment.")
     ] = False,
-    no_judge: Annotated[
-        bool, typer.Option("--no-judge", help="Skip the LLM judge (cheaper tuning runs).")
-    ] = False,
+    judge: JudgeFlag = False,
     repeat: Annotated[
         int,
         typer.Option(
             min=1, help="Run the suite N times and add a mean/min/max summary (measures noise)."
         ),
     ] = 1,
+    use_cache: CacheFlag = True,
 ) -> None:
     """Run an evaluation suite against the real models (costs a few cents)."""
     # The ``evals`` package lives at the repository root, outside the installed package.
@@ -108,6 +108,7 @@ def eval_command(
     except FileNotFoundError:
         raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
     configure_logging()
+    cache = response_cache(use_cache)
     try:
         report_path = asyncio.run(
             run_eval(
@@ -115,8 +116,9 @@ def eval_command(
                 out,
                 _eval_settings(),
                 use_langsmith=not no_langsmith,
-                use_judge=not no_judge,
+                use_judge=judge,
                 repeat=repeat,
+                cache=cache,
             )
         )
     except CatalogCheckFailed as exc:
@@ -125,6 +127,7 @@ def eval_command(
             typer.echo(f"  - {error}", err=True)
         raise typer.Exit(code=1) from None
     typer.echo(f"Report written: {report_path} (and the .json next to it)")
+    typer.echo(cache_summary(cache))
 
 
 @app.command("benchmark")
@@ -143,7 +146,7 @@ def benchmark_command(
             min=0, help="New runs per candidate (measures noise); 0 decides from --prior only."
         ),
     ] = 1,
-    no_judge: Annotated[bool, typer.Option("--no-judge", help="Skip the LLM judge.")] = False,
+    judge: JudgeFlag = False,
     no_langsmith: Annotated[
         bool, typer.Option("--no-langsmith", help="Do not send LangSmith experiments.")
     ] = False,
@@ -164,6 +167,7 @@ def benchmark_command(
     out: Annotated[Path, typer.Option(help="Directory of the benchmark reports.")] = Path(
         "evals/benchmark"
     ),
+    use_cache: CacheFlag = True,
 ) -> None:
     """Benchmark candidate models for one task under a spend cap (costs real money)."""
     if budget_usd <= 0:
@@ -182,6 +186,7 @@ def benchmark_command(
     except FileNotFoundError:
         raise typer.BadParameter(f"unknown suite {suite!r}", param_hint="--suite") from None
     configure_logging()
+    cache = response_cache(use_cache)
     report = asyncio.run(
         benchmark_module.run_benchmark(
             suite=suite,
@@ -190,12 +195,13 @@ def benchmark_command(
             settings=_eval_settings(),
             repeat=repeat,
             budget_usd=budget_usd,
-            use_judge=not no_judge,
+            use_judge=judge,
             use_langsmith=not no_langsmith,
             reference_paths=reference,
             prior_paths=prior,
             results_dir=Path("evals/results"),
             out_dir=out,
+            cache=cache,
         )
     )
     stem = benchmark_module.benchmark_stem(report)
@@ -205,6 +211,7 @@ def benchmark_command(
         f"Decision: {decision.choice}, provisional={decision.provisional}, "
         f"meets_cost_target={decision.meets_cost_target}"
     )
+    typer.echo(cache_summary(cache))
 
 
 @app.command("replay-verifier")

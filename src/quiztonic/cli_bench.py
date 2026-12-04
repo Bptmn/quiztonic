@@ -15,6 +15,7 @@ from typing import Annotated
 
 import typer
 
+from quiztonic.cli_costs import CacheFlag, cache_summary, response_cache
 from quiztonic.config import ReasoningEffort
 
 bench_app = typer.Typer(
@@ -143,6 +144,7 @@ def run_command(
     no_langsmith: Annotated[
         bool, typer.Option("--no-langsmith", help="Do not send a LangSmith experiment.")
     ] = False,
+    use_cache: CacheFlag = True,
 ) -> None:
     """Run a tier against the real models and record it (paid: estimate first)."""
     bench = _bench(dataset)
@@ -152,6 +154,7 @@ def run_command(
     from quiztonic.observability.logging import configure_logging
 
     configure_logging()
+    cache = response_cache(use_cache)
     try:
         written = asyncio.run(
             run_tier(
@@ -163,6 +166,7 @@ def run_command(
                 use_langsmith=not no_langsmith,
                 repeat=repeat,
                 reason=reason,
+                cache=cache,
             )
         )
     except (BudgetExceeded, SplitReadRefused) as exc:
@@ -175,6 +179,7 @@ def run_command(
         raise typer.Exit(code=1) from None
     for path in written:
         typer.echo(f"Run written: {path} (and the .json next to it)")
+    typer.echo(cache_summary(cache))
 
 
 @bench_app.command("compare")

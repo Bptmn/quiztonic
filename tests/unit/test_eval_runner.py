@@ -247,7 +247,9 @@ async def test_run_suite_without_judge_skips_judging(
     stem = f"2026-11-27_{report.config_hash}_nojudge"
     assert {p.name for p in out.iterdir()} == {f"{stem}.json", f"{stem}.md"}
     markdown = (out / f"{stem}.md").read_text(encoding="utf-8")
-    assert "Juge non exécuté (--no-judge)" in markdown
+    assert "Juge non exécuté : désactivé par défaut" in markdown
+    assert "> **Juge non exécuté" in markdown  # the banner says so too, not the calibration
+    assert "Cache des réponses | non utilisé" in markdown
 
 
 async def test_run_suite_with_judge_is_not_marked_skipped(
@@ -257,11 +259,14 @@ async def test_run_suite_with_judge_is_not_marked_skipped(
     assert report.judge_skipped is False
 
 
-def test_eval_cli_no_judge_flag_disables_the_judge(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_eval_cli_judge_is_opt_in_and_cache_on_by_default(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     from typer.testing import CliRunner
 
     import evals.runner as runner_module
     import quiztonic.cli as cli_module
+    from quiztonic.llm.cache import ResponseCache
 
     captured: dict[str, Any] = {}
 
@@ -273,16 +278,23 @@ def test_eval_cli_no_judge_flag_disables_the_judge(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(cli_module, "_eval_settings", lambda: object())
     monkeypatch.setattr(cli_module, "configure_logging", lambda: None)
 
-    result = CliRunner().invoke(
-        cli_module.app, ["eval", "--suite", "mini", "--no-judge", "--no-langsmith"]
-    )
-    assert result.exit_code == 0, result.output
-    assert captured["use_judge"] is False and captured["use_langsmith"] is False
-
-    captured.clear()
     result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--no-langsmith"])
     assert result.exit_code == 0, result.output
-    assert captured["use_judge"] is True
+    assert captured["use_judge"] is False and captured["use_langsmith"] is False
+    assert isinstance(captured["cache"], ResponseCache)
+    assert "Response cache: 0/0 model calls" in result.output
+
+    for args, judge in ((["--judge"], True), (["--no-judge"], False)):  # --no-judge: a no-op
+        captured.clear()
+        result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", *args])
+        assert result.exit_code == 0, result.output
+        assert captured["use_judge"] is judge
+
+    captured.clear()
+    result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--no-cache"])
+    assert result.exit_code == 0, result.output
+    assert captured["cache"] is None
+    assert "Response cache: off" in result.output
 
 
 def test_config_hash_follows_the_difficulty_rubric(
@@ -483,7 +495,7 @@ async def test_repeat_writes_one_report_per_run_and_a_summary(
     import quiztonic.wiring as wiring_module
 
     monkeypatch.setattr(runner_module, "run_suite", fake_run_suite)
-    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings: FakeContext())
+    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings, **_: FakeContext())
 
     out = tmp_path / "results"
     path = await runner_module.run_eval(
@@ -607,7 +619,7 @@ async def test_run_eval_aborts_when_the_catalog_check_fails(
             return None
 
     monkeypatch.setattr(runner_module, "run_suite", fake_run_suite)
-    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings: FakeContext())
+    monkeypatch.setattr(wiring_module, "open_wiring", lambda settings, **_: FakeContext())
 
     with pytest.raises(runner_module.CatalogCheckFailed) as caught:
         await runner_module.run_eval(
