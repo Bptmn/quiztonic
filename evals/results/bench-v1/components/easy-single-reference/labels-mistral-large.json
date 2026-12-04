@@ -1,0 +1,2016 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "mistralai/mistral-large-2512",
+ "labels": {
+  "es-0001": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Louis XVI règne depuis 1774. Les autres années correspondent à des événements différents de la Révolution française."
+  },
+  "es-0002": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que Montesquieu a publié De l'esprit des lois en 1748 et défend la séparation des pouvoirs. Les autres philosophes ne sont pas associés à cette œuvre dans le texte."
+  },
+  "es-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les députés du tiers état se proclament Assemblée nationale le 17 juin 1789. Les autres dates correspondent à d'autres événements."
+  },
+  "es-0004": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La prise de la Bastille le 14 juillet 1789 est décrite comme l'événement devenu le symbole de la Révolution française. Les autres options ne correspondent pas à cet événement."
+  },
+  "es-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la Déclaration des droits de l'homme et du citoyen proclame que les hommes naissent et demeurent libres et égaux en droits. Les autres options ne correspondent pas à ce texte."
+  },
+  "es-0006": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'en 1790, la Constituante divise le royaume en quatre-vingt-trois départements dotés d'une administration uniforme. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0007": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le calendrier révolutionnaire prend pour point de départ le 22 septembre 1792. Les autres dates ne correspondent pas à ce point de départ."
+  },
+  "es-0008": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que la Convention décrète en septembre 1793 que la terreur est à l'ordre du jour. Les autres assemblées ne sont pas associées à cette décision."
+  },
+  "es-0009": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la Constitution de l'an III établit le Directoire, un régime dirigé par cinq directeurs et deux assemblées. Les autres options ne correspondent pas à ce régime."
+  },
+  "es-0010": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la Révolution française a adopté le système métrique en 1795. Les autres années ne correspondent pas à cette adoption."
+  },
+  "es-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que les géologues ont rejeté l'hypothèse de Wegener parce qu'il ne pouvait pas expliquer la force nécessaire pour déplacer les continents. Les autres options ne sont pas mentionnées ou sont contredites par le texte."
+  },
+  "es-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la nouvelle croûte océanique se forme aux dorsales médio-océaniques. Les autres options sont soit non mentionnées, soit contredites par le texte."
+  },
+  "es-0013": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la croûte océanique a une épaisseur moyenne d'environ 7 kilomètres. Les autres valeurs sont soit trop grandes, soit trop petites par rapport à cette indication."
+  },
+  "es-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme que le *slab pull* est généralement considéré comme la force la plus forte. Les autres forces sont mentionnées mais ne sont pas décrites comme dominantes."
+  },
+  "es-0015": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit explicitement qu'à une frontière divergente, deux plaques s'éloignent et du magma monte pour créer une nouvelle croûte. Les autres types de frontières ne correspondent pas à cette description."
+  },
+  "es-0016": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'à une frontière transformante, la croûte n'est ni créée ni détruite. Les autres options sont contredites par cette description."
+  },
+  "es-0017": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que la plaque Pacifique est la plus grande de toutes les plaques lithosphériques. Les autres plaques mentionnées ne sont pas décrites comme étant les plus grandes."
+  },
+  "es-0018": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme que 90 % des séismes mondiaux se produisent le long de la ceinture de feu. Les autres pourcentages ne sont pas mentionnés ou sont inférieurs à cette valeur."
+  },
+  "es-0019": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la croûte océanique la plus ancienne a environ 180 millions d'années. Les autres valeurs ne correspondent pas à cette indication."
+  },
+  "es-0020": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la tectonique des plaques concentre des ressources minérales comme le cuivre et l'or le long des anciennes frontières de plaques. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "es-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que la photosynthèse libère du dioxygène. Le dioxyde de carbone est utilisé, pas libéré. Le méthane et l'azote ne sont pas mentionnés comme produits de la photosynthèse."
+  },
+  "es-0022": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la photosynthèse se déroule dans les chloroplastes à l'intérieur des cellules des feuilles. Les cellules de garde, les vaisseaux du xylème et les stomates ne sont pas des organites où se déroule la photosynthèse."
+  },
+  "es-0023": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique explicitement que le dioxygène libéré provient de l'eau. Le NADPH, le dioxyde de carbone et la chlorophylle ne sont pas la source du dioxygène libéré."
+  },
+  "es-0024": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que l'enzyme Rubisco fixe le dioxyde de carbone dans le cycle de Calvin. Les autres enzymes citées (amylase, NADPH déshydrogénase, synthase de l'ATP) ne sont pas impliquées dans cette fixation."
+  },
+  "es-0025": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La méthode la plus ancienne pour mesurer la photosynthèse utilise l'élodée, une plante d'aquarium. Les autres plantes citées (canne à sucre, cactus, maïs) ne sont pas mentionnées dans ce contexte."
+  },
+  "es-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'une plante cultivée convertit environ un à deux pour cent de l'énergie solaire reçue en biomasse. Les autres proportions sont incorrectes."
+  },
+  "es-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les mitochondries sont le siège de la respiration cellulaire. Les autres organites (vacuoles, chloroplastes, noyau cellulaire) ne sont pas associés à la respiration cellulaire."
+  },
+  "es-0028": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document attribue à Joseph Priestley la démonstration qu'une plante peut renouveler l'air vicié par la combustion d'une bougie. Les autres scientifiques cités ne sont pas associés à cette découverte."
+  },
+  "es-0029": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que les lymphocytes B produisent des anticorps. Les autres cellules mentionnées (T auxiliaires, T cytotoxiques, neutrophiles) ont des rôles différents et ne produisent pas d'anticorps."
+  },
+  "es-0030": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation explique que la dose de rappel renforce la mémoire immunitaire et augmente souvent le niveau de protection. Les autres options sont soit contradictoires, soit non mentionnées dans le document."
+  },
+  "es-0031": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit les vaccins inactivés comme contenant des pathogènes tués par la chaleur ou des produits chimiques, les rendant incapables de se multiplier. Les autres types de vaccins ne correspondent pas à cette description."
+  },
+  "es-0032": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que les vaccins anatoxines (toxoid vaccines) sont fabriqués à partir de toxines chimiquement inactivées et sont utilisés contre le tétanos et la diphtérie. Les autres options ne correspondent pas à cette définition."
+  },
+  "es-0033": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique qu'un adjuvant stimule le système immunitaire pour qu'une plus petite quantité d'antigène suffise à produire une réponse forte. Les autres options décrivent des rôles qui ne correspondent pas à celui d'un adjuvant."
+  },
+  "es-0034": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation définit explicitement l'immunité collective (herd immunity) comme la protection indirecte obtenue lorsque une proportion suffisante de la population est immunisée. Les autres termes ne correspondent pas à cette définition."
+  },
+  "es-0035": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les essais de phase 1 impliquent un petit nombre de volontaires et se concentrent principalement sur la sécurité. Les autres options décrivent des objectifs correspondant à d'autres phases d'essais."
+  },
+  "es-0036": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation explique que le virus de la grippe mute en continu (dérive antigénique), ce qui nécessite une mise à jour annuelle du vaccin. Les autres options sont soit fausses, soit non mentionnées dans le document."
+  },
+  "es-0037": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que le texte est publié sous CC0. Les autres licences (BY-NC, BY-SA, GNU GPL) ne sont pas mentionnées."
+  },
+  "es-0038": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'archipel, ses habitants et tous les faits décrits sont inventés. Les autres options (chronique historique, témoignages réels, relevés géographiques) sont contredites par cette affirmation."
+  },
+  "es-0039": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que la petite île de Ténu abrite une trentaine d'habitants. Les autres chiffres (dizaine, centaine, vingtaine) ne correspondent pas à cette information."
+  },
+  "es-0040": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le climat de l'archipel est dominé par le courant de Vaskel. Les autres courants (Mirande, Ténu, Grise-Mer) ne sont pas décrits comme déterminants pour le climat."
+  },
+  "es-0041": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la verrine ne survit que si la salinité dépasse trente-huit grammes par litre. Les autres seuils (vingt-huit, quarante-huit, cinquante-huit) sont incorrects."
+  },
+  "es-0042": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document répète que la verrine exige une salinité dépassant trente-huit grammes par litre. Les autres options (vingt-cinq, cinquante, trente-huit milligrammes) sont incorrectes ou mal exprimées (milligrammes au lieu de grammes)."
+  },
+  "es-0043": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit que la teinte laiteuse du verre de brume adoucit la flamme sans en réduire la portée. Les autres effets (aucun effet, flamme plus vive, réduction de la portée) sont contredits par cette description."
+  },
+  "es-0044": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique qu'après deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre. Les autres valeurs (douze, soixante-deux, quatre-vingt-dix) ne correspondent pas."
+  },
+  "es-0045": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les gardiens des marées peuvent interdire la récolte si la salinité descend sous quarante grammes par litre. Les autres seuils (vingt, soixante, cent) sont incorrects."
+  },
+  "es-0046": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que le Conseil a classé les lagunes en réserve protégée en 1964. Les autres années (1888, 1975, 1988) ne correspondent pas à cette information."
+  },
+  "es-0047": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que le prix a été remporté en 1771 par Mara Telloway. Les autres années mentionnées (1764, 1772, 1859) correspondent à d'autres événements ou périodes."
+  },
+  "es-0048": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le prix offert par la Brelwick Guild of Pilots a été remporté en 1771. Les autres années ne correspondent pas à cet événement."
+  },
+  "es-0049": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que le prix pour une machine montrant l'état de la marée a été remporté en 1771. La formulation de la question ne change pas ce fait."
+  },
+  "es-0050": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que la petite aiguille rouge reste au niveau le plus haut atteint pendant la journée grâce au cliquet. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0051": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La petite aiguille rouge enregistre le niveau d'eau le plus haut atteint pendant la journée, comme indiqué dans le document. Les autres options sont incorrectes ou non mentionnées."
+  },
+  "es-0052": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les pilotes remettent manuellement l'aiguille rouge à sa position de départ chaque matin à six heures. Les autres options sont fausses ou non mentionnées."
+  },
+  "es-0053": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Le passage décisif est : 'Within three years the copper had turned green and brittle, because the river water at Brelwick is brackish'.",
+   "rationale": "Le document indique que le cuivre est devenu vert et cassant à cause de l'eau saumâtre de la rivière. Les autres raisons ne sont pas mentionnées ou sont incorrectes."
+  },
+  "es-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que le cuivre a été remplacé par un alliage d'étain et de plomb appelé pewterine, choisi pour sa résistance à l'eau saumâtre. Les autres matériaux ne sont pas mentionnés ou sont incorrects."
+  },
+  "es-0055": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les tables de marée imprimées pouvaient être emportées à bord des navires, contrairement aux horloges en pewterine. Les autres options sont incorrectes ou non mentionnées."
+  },
+  "es-0056": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que l'horloge de Brelwick a été retirée de la salle des pilotes en 1859 et placée au musée. Les autres années ne correspondent pas à cet événement."
+  },
+  "es-0057": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Champollion le Jeune (1790-1832) est le fondateur de l'égyptologie. Les autres égyptologues mentionnés (Emmanuel de Rougé, Gaston Maspero, Mariette Pacha) ne sont pas décrits comme les fondateurs. Leurs dates de vie ou périodes d'activité ne correspondent pas à la question."
+  },
+  "es-0058": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que Maspero a été nommé répétiteur en 1869. Les autres années proposées (1867, 1868, 1871) ne correspondent pas à cette information."
+  },
+  "es-0059": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que l'ouvrage « Histoire ancienne des peuples de l'Orient » a été publié en 1875. Les autres années (1869, 1873, 1878) ne sont pas correctes pour cet ouvrage."
+  },
+  "es-0060": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique qu'Edwin Wilbour a passé les vingt dernières années de sa vie alternativement en Égypte et en France. Les autres propositions (Bonn et Turin, Italie et Suède, Suède et Allemagne) ne sont pas mentionnées dans le document."
+  },
+  "es-0061": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Édouard Revillout a édité la Revue égyptologique de 1880 jusqu'à sa mort en 1912. Les autres publications (Zeitschrift für Aegyptische Sprache, Mélanges d'archéologie égyptienne et assyrienne, Recueil de travaux) ne sont pas dirigées par Revillout selon le texte."
+  },
+  "es-0062": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que c'est Gaston Maspero qui a proposé en 1873 de créer une école au Caire. Les autres personnes (Xavier Charmes, Auguste Mariette, Jules Ferry) ne sont pas associées à cette proposition dans le document."
+  },
+  "es-0063": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Gaston Maspero a été nommé Directeur général des fouilles d'Égypte le 8 février 1881. Les autres fonctions (Directeur de l'École des hautes études de Paris, Directeur général des fouilles d'Égypte n'est pas la même chose que Conservateur du musée gréco-romain d'Alexandrie) ne correspondent pas à cette nomination."
+  },
+  "es-0064": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que le financement du dégagement du Sphinx de Gizéh en 1886 provient d'une souscription lancée en France par le Journal des Débats. Les autres options (gouvernement égyptien, Mission archéologique du Caire, Institut égyptien) ne sont pas mentionnées comme sources de financement."
+  },
+  "es-0065": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que M. Urbain Bouriant a été remplacé par M. Chassinat comme directeur de l'École française d'Égypte le 1er décembre 1886. Les autres personnes (Victor Loret, Grébaut, Georges Daressy) ne correspondent pas à cette information."
+  },
+  "es-0066": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que les Lectures historiques de Maspero ont été publiées en 1888 comme livre de vulgarisation. Les autres ouvrages (Guide du visiteur au Musée de Boulaq, Catalogue du Musée égyptien de Marseille, Les Moines égyptiens) ne correspondent pas à cette description."
+  },
+  "es-0067": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que M. Jacques de Morgan a succédé à M. Grébaut à la tête du Service des antiquités. Les autres personnes (Clément de Rome, Maspero, Bouriant) ne sont pas mentionnées comme successeurs dans ce contexte."
+  },
+  "es-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que M. Amélineau a découvert les hypogées des rois des Ire, IIe et IIIe dynasties à Abydos en 1895. Les autres égyptologues (Pétrie, de Morgan, Maspero) ne sont pas associés à cette découverte dans le document."
+  },
+  "es-0069": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Victor Loret a découvert les hypogées de Thoutmôsis Ier et de Thoutmôsis III à Thèbes. Les autres sites (Deir-el-Bahari, Saqqarah, Édfou) ne sont pas mentionnés pour cette découverte."
+  },
+  "es-0070": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que M. Loret a fondé les Annales du Service des Antiquités en 1899. Les autres personnes (Barsanti, Barraize, Legrain) ne sont pas mentionnées comme fondateurs."
+  },
+  "es-0071": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Chassinat a succédé à Bouriant comme directeur de l'Institut français d'Archéologie orientale du Caire après sa mise à la retraite. Les autres personnes (Clédat, Guilmant, Gauthier) ne sont pas mentionnées comme successeurs."
+  },
+  "es-0072": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le Musée du Caire a été transféré du site de Gizéh vers le nouvel édifice du Kasr-en-Nil en 1902. Les autres années (1897, 1907, 1912) ne correspondent pas à cette information."
+  },
+  "es-0073": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que M. Daressy a publié en 1900 le premier volume de la série du Catalogue général des Antiquités égyptiennes du Musée du Caire, intitulé « Les Momies royales de Deir-el-Baharî ». Les autres titres (Les Cercueils du Moyen Empire, Les Papyrus byzantins, Le Papyrus de Ménandre) ne correspondent pas à ce premier volume."
+  },
+  "es-0074": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Georges Foucart est directeur de l'Institut archéologique du Caire depuis janvier 1915. Les autres fonctions (Directeur de l'Institut d'archéologie orientale, Enseignant à l'École des hautes études, Professeur à la Faculté des lettres de Bordeaux) ne correspondent pas à cette information."
+  },
+  "es-0075": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que M. Sottas a conçu en 1913 une thèse sur « la Préservation de la propriété funéraire dans l'ancienne Égypte ». Les autres sujets (Les décrets royaux de l'ancien Empire égyptien, L'armée byzantine d'Égypte, La fortification dans la haute antiquité égyptienne) ne correspondent pas à cette thèse."
+  },
+  "es-0076": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Jouguet a rédigé en 1910 une thèse sur « la Vie municipale en Égypte ». Les autres sujets (La religion égyptienne, L'art copte, L'armée ptolémaïque) ne correspondent pas à cette thèse."
+  },
+  "es-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que Necker a accusé un déficit de 56 millions dans son mémoire. Les autres options ne correspondent pas à ce chiffre."
+  },
+  "es-0078": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la noblesse a voté la vérification séparée à la majorité de 188 voix contre 114. Les autres options ne correspondent pas à ce score."
+  },
+  "es-0079": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que la noblesse a pris un arrêté déclarant que pour cette session, la vérification se ferait séparément. Les autres options ne correspondent pas à cette décision."
+  },
+  "es-0080": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que le clergé a accepté le projet de conciliation purement et simplement, sans modification. Les autres ordres n'ont pas réagi de cette manière."
+  },
+  "es-0081": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les communes se sont constituées en Assemblée nationale le 17 juin, après une longue discussion. Les autres propositions ne correspondent pas à ce titre."
+  },
+  "es-0082": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la réunion du clergé avec les communes a été votée à la majorité de 149 voix contre 115. Les autres options ne correspondent pas à ce vote."
+  },
+  "es-0083": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les députés se sont rendus à la salle du jeu de paume après la fermeture de la salle des états. Les autres lieux ne correspondent pas à cette information."
+  },
+  "es-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le roi a maintenu tous les droits féodaux, tant utiles qu'honorifiques, comme propriétés inviolables. Les autres options ne correspondent pas à cette déclaration."
+  },
+  "es-0085": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Bailly a répondu au marquis de Brézé qu'il allait prendre les ordres de l'assemblée, ce qui montre une opposition à l'ordre du roi. Les autres options ne correspondent pas à cette réponse."
+  },
+  "es-0086": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Bailly a répondu « La famille est complète » et a parlé de la régénération du royaume. Les autres réponses ne correspondent pas à cette déclaration."
+  },
+  "es-0087": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les cahiers de doléances avaient unanimement prescrit le gouvernement monarchique et l'hérédité de mâle en mâle. Les autres options ne correspondent pas à ce principe."
+  },
+  "es-0088": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le jardin du Palais-Royal était le lieu des rassemblements les plus fréquents, entouré de riches magasins et dépendant du palais du duc d'Orléans. Les autres lieux ne correspondent pas à cette description."
+  },
+  "es-0089": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le 11 juillet, il y avait 80 membres de la noblesse présents. Les autres chiffres ne correspondent pas à cette information."
+  },
+  "es-0090": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le renvoi de Necker a déclenché la colère des Parisiens. Les autres ministres ne sont pas mentionnés comme ayant provoqué cette réaction."
+  },
+  "es-0091": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la cocarde parisienne, rouge et bleue, devait remplacer la cocarde verte. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0092": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Lafayette a été nommé vice-président de l'assemblée pour soulager l'archevêque de Vienne. Les autres rôles ne correspondent pas à cette nomination."
+  },
+  "es-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que M. de Sombreuil était le commandant de l'Hôtel des Invalides. Les autres options ne correspondent pas à cette information."
+  },
+  "es-0094": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Delaunay était le gouverneur de la Bastille tué lors de la prise de la forteresse. Les autres noms ne correspondent pas à cette information."
+  },
+  "es-0095": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Mirabeau a arrêté la députation avec une diatribe virulente contre la cour. Les autres options ne correspondent pas à cette action."
+  },
+  "es-0096": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Lafayette a été proclamé commandant de la milice parisienne après que son buste envoyé par l'Amérique a été montré. Les autres options ne correspondent pas à cette nomination."
+  },
+  "es-0097": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation mentionne explicitement Hipparchus comme l'auteur du catalogue.",
+   "rationale": "Le document attribue explicitement à Hipparchus la compilation du premier catalogue des étoiles fixes. Ptolemy est mentionné comme ayant travaillé à Alexandrie, mais pas comme l'auteur de ce catalogue. Les Babyloniens et les Chinois sont cités pour leurs observations, mais pas pour un catalogue des étoiles fixes."
+  },
+  "es-0098": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Les deux citations confirment que la raison était l'idée de perfection du mouvement circulaire.",
+   "rationale": "Le document indique clairement que la croyance en le mouvement circulaire des corps célestes était due à l'idée que ce mouvement était 'parfait', et que les corps célestes ne pouvaient avoir d'autres mouvements. Aucune mention d'expériences, d'instruments de mesure ou de précision d'enregistrement n'est faite pour justifier cette croyance."
+  },
+  "es-0099": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 1.",
+   "rationale": "Le document précise que les observateurs à l'ouest d'Alexandrie ont enregistré un début d'éclipse plus tôt, et que plus ils étaient à l'ouest, plus l'heure enregistrée était précoce. Cela contredit les autres options proposées."
+  },
+  "es-0100": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme que les étoiles étaient fixées à l'intérieur d'un globe tournant autour de la Terre.",
+   "rationale": "Ptolemy a conclu que les étoiles étaient des points lumineux fixés à l'intérieur d'un immense globe en rotation centré sur la Terre. Les autres options ne correspondent pas à la description donnée dans le document."
+  },
+  "es-0101": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme que la Terre est stationnaire au centre de la sphère céleste.",
+   "rationale": "Le document indique clairement que Ptolemy a adopté la doctrine d'une Terre stationnaire au centre de la sphère céleste. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0102": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 0.",
+   "rationale": "Le document précise que, selon Ptolemy, la Terre se trouve au centre de la sphère céleste. Les autres options ne correspondent pas à cette affirmation."
+  },
+  "es-0103": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation décrit précisément le modèle de l'option 1.",
+   "rationale": "Le document décrit le modèle de Ptolemy où Mars tourne autour d'un petit cercle (épicycle) dont le centre est lui-même porté sur la circonférence d'un cercle plus grand (déférent). Cela correspond à l'option 1."
+  },
+  "es-0104": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 3.",
+   "rationale": "Le document indique que Copernicus a résolu de se consacrer à la science après avoir abandonné l'idée de devenir médecin. Les autres options ne sont pas mentionnées ou contredites par le texte."
+  },
+  "es-0105": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme que Copernicus a conclu que les corps célestes devaient être vastes.",
+   "rationale": "Copernicus a déduit que les étoiles et autres corps célestes devaient être des objets immenses, en raison de la taille nécessaire de la sphère céleste. Les autres options ne correspondent pas à cette conclusion."
+  },
+  "es-0106": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'âge de treize ans.",
+   "rationale": "Le document précise que Tycho Brahe avait environ treize ans lorsqu'il est entré à l'Université de Copenhague. Les autres âges ne correspondent pas à cette information."
+  },
+  "es-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme que Tycho a utilisé une paire de compas en premier.",
+   "rationale": "Le document indique que le premier instrument utilisé par Tycho Brahe était une simple paire de compas. Les autres instruments ne sont pas mentionnés comme ayant été utilisés avant le cross-staff."
+  },
+  "es-0108": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 0.",
+   "rationale": "Le document précise que l'étoile nouvelle est apparue dans la constellation de Cassiopée. Les autres constellations ne sont pas mentionnées en lien avec cet événement."
+  },
+  "es-0109": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme que l'île offerte était Hven.",
+   "rationale": "Le document indique que le roi du Danemark a offert à Tycho Brahe l'île de Hven. Les autres îles ne sont pas mentionnées dans ce contexte."
+  },
+  "es-0110": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Les deux citations confirment l'âge de dix-sept ans et l'étude de la médecine.",
+   "rationale": "Le document précise que Galileo avait dix-sept ans lorsqu'il a été inscrit à l'Université de Pise pour étudier la médecine. Les autres options ne correspondent pas à cette information."
+  },
+  "es-0111": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 1.",
+   "rationale": "Le document décrit l'expérience de Galileo où un corps lourd et un corps léger tombent côte à côte et atteignent le sol en même temps. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0112": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 1.",
+   "rationale": "Le document précise que le télescope de Galileo permettait de voir un objet à cinquante miles comme s'il était à cinq miles. Les autres distances ne correspondent pas à cette affirmation."
+  },
+  "es-0113": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 2.",
+   "rationale": "Le document indique que Polissena, l'aînée des filles de Galileo, a pris le nom de Sœur Maria Celeste en entrant au couvent. Les autres noms ne correspondent pas à cette information."
+  },
+  "es-0114": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 3.",
+   "rationale": "Le document précise que Galileo a observé Saturne comme s'il était composé de trois corps : un grand globe central et un plus petit de chaque côté. Les autres options ne correspondent pas à cette observation."
+  },
+  "es-0115": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 1.",
+   "rationale": "Le document indique que le Maître du Palais Sacré a ordonné la saisie de tous les exemplaires du livre de Galileo en Italie. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "es-0116": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "La citation confirme directement l'option 1.",
+   "rationale": "Le document précise que Galileo est mort le 8 janvier 1643. Les autres années ne correspondent pas à cette information."
+  },
+  "es-0117": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La formule de Lorentz est explicitement donnée dans le document comme F⃗ = q(E⃗ + ⃗v ∧ B⃗). L'option 0 mentionne la formule de Coulomb, qui n'est pas la force totale. L'option 2 est une somme incorrecte des champs. L'option 3 attribue la force de Laplace à une expression incorrecte."
+  },
+  "es-0118": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que l'unité du champ d'induction magnétique dans le Système international est le Tesla (T). Les autres unités (Gauss, Henry, Weber) ne correspondent pas à cette définition."
+  },
+  "es-0119": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le théorème d'Ampère sous forme intégrale est donné par C(contour orienté) B⃗ · d⃗l = μ0 Σ I(algébrique enlacé). Les autres options ne correspondent pas à cette définition."
+  },
+  "es-0120": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le gradient d'un champ scalaire f pointe vers les valeurs croissantes de f, là où f augmente le plus vite, et est orthogonal aux lignes f = cste. Les autres options contredisent cette définition."
+  },
+  "es-0121": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la divergence du champ magnétique B⃗ est toujours nulle. Les autres options ne correspondent pas à cette affirmation."
+  },
+  "es-0122": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "L'expression exacte est donnée dans la correction de l'exercice 1.",
+   "rationale": "Le document ne fournit pas directement l'expression du champ magnétique pour un fil infini, mais la correction de l'exercice 1 montre que B⃗ = μ0I / (2πa). Les autres options ne correspondent pas à cette expression."
+  },
+  "es-0123": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La correction de l'exercice 2 indique explicitement que la force magnétique résultante sur le cadre est vers la gauche et que le cadre est attiré par le fil infini. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0124": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que pour une distribution axiale de courant, le champ B⃗ est orthoradial et porté par ⃗eθ. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0125": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La correction de l'exercice 4 montre que B⃗_int = μ0Ir / (2πR²) ⃗eθ pour r ≤ R. Les autres options ne correspondent pas à cette expression."
+  },
+  "es-0126": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La correction de l'exercice 5 indique que le champ magnétique à l'intérieur d'un solénoïde infini est B⃗_int = μ0nI⃗ez. Les autres options ne correspondent pas à cette expression."
+  },
+  "es-0127": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement le volume horaire du cours « Histoire de la pensée économique I » comme étant de 27 heures. Les autres options (18, 36, 45 heures) ne sont pas mentionnées et ne correspondent pas à cette information."
+  },
+  "es-0128": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que « Les sciences se séparent de la philosophie au XVIIème siècle ». Les autres siècles proposés (XIIIᵉ, XVIIIᵉ, XVᵉ) ne sont pas mentionnés ou contredisent cette affirmation."
+  },
+  "es-0129": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement Colbert (1619-1683) comme « le principal artisan de la politique mercantiliste ». Les autres économistes (Juan de Mariana, Boisguillebert, Vauban) ne sont pas présentés comme tels."
+  },
+  "es-0130": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document associe François Quesnay aux physiocrates et mentionne explicitement « La tableau économique de Quesnay » comme un précurseur de la présentation macroéconomique. Les autres options (John Law, Turgot, Vincent de Gournay) ne sont pas liées à cette réalisation."
+  },
+  "es-0131": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que JB Say est né en 1767. Les autres dates proposées (1813, 1806, 1801) ne correspondent pas à cette information."
+  },
+  "es-0132": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document associe Proudhon au mouvement anarchiste « Ni dieux ni maîtres » et à la notion de crédit gratuit. Les autres économistes (Charles Fourier, Karl Marx, Robert Owen) ne sont pas liés à ces concepts dans le document."
+  },
+  "es-0133": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement « L'optimum de Pareto » et associe Pareto (1848-1923) à cette notion. Les autres économistes (Knut Wicksell, Alfred Marshall, Eugen von Böhm-Bawerk) ne sont pas liés à cette loi ou optimum dans le passage cité."
+  },
+  "es-0134": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que « En 1936, Keynes publie la théorie générale et toute la LSE est devenue keynésienne ». Les autres économistes (Nicholas Kaldor, John Hicks, Friedrich Hayek) ne sont pas associés à cette publication dans le document."
+  },
+  "es-0135": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La redirection en HTTP est déclenchée par le serveur avec une réponse spéciale de redirection. L'URL de destination est transmise dans l'en-tête Location. L'option 0 correspond exactement à cette description. Les autres options mentionnent des en-têtes incorrects ou des acteurs incorrects (navigateur ou client)."
+  },
+  "es-0136": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le code 308 Permanent Redirect garantit que la méthode et le corps de la requête restent inchangés, et est utilisé pour la réorganisation d'un site avec des liens ou opérations non-GET. La citation donnée confirme cela. Les autres codes ne répondent pas à ces critères."
+  },
+  "es-0137": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le code 304 (Not Modified) indique que la copie mise en cache localement est encore valide et peut être utilisée. Les autres codes ne correspondent pas à cette description. Les citations confirment que le 304 est utilisé pour rafraîchir le cache."
+  },
+  "es-0138": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'attribut content dans une redirection HTML avec l'élément meta doit toujours être mis à 0 pour une meilleure accessibilité. La citation le précise clairement. Les autres valeurs ne sont pas conformes."
+  },
+  "es-0139": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Pour rendre un site accessible depuis example.com et www.example.com, des redirections vers www.example.com sont mises en place pour les pages de example.com. La citation confirme cette pratique. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0140": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le code 303 (See Other) est utilisé pour éviter qu'un rechargement de page ne rejoue une requête non sécurisée (PUT, POST ou DELETE). La citation confirme que le serveur peut retourner ce code pour une URL contenant les bonnes informations."
+  },
+  "es-0141": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les directives Redirect et RedirectMatch du module mod_alias d'Apache renvoient par défaut un code d'état 302 (redirection temporaire). La citation le précise clairement. Les autres codes ne sont pas conformes."
+  },
+  "es-0142": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Dans Nginx, la directive rewrite permet d'appliquer une redirection à un dossier ou à un sous-ensemble de pages uniquement. La citation confirme cette utilisation. Les autres directives ne correspondent pas à ce cas d'usage."
+  },
+  "es-0143": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que les métadonnées peuvent décrire des objets physiques (exemples donnés) ainsi que des objets numériques. L'option 0 reprend cette idée. Les options 1 et 2 sont fausses car elles excluent respectivement les objets numériques ou physiques. L'option 3 est fausse car elle exclut les fichiers stockés."
+  },
+  "es-0144": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que pour accéder aux données non librement disponibles, il faut les métadonnées de contact du gestionnaire des données. L'option 3 est donc vraie. Les autres options ne sont pas mentionnées comme nécessaires pour cet accès."
+  },
+  "es-0145": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit clairement que le niveau 'collection' décrit l'objectif, la couverture géographique, les instituts participants et la licence. L'option 1 est donc vraie. Les autres options correspondent à d'autres niveaux (échantillon, composant, jeu de données)."
+  },
+  "es-0146": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement les métadonnées de citation comme contenant les informations nécessaires pour citer un jeu de données (créateurs, année, titre, etc.). L'option 1 est donc vraie. Les autres types de métadonnées ne sont pas décrits comme remplissant cette fonction."
+  },
+  "es-0147": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que spécifier des règles de contenu et des vocabulaires contrôlés améliore la précision et la lisibilité machine des métadonnées, ce qui améliore la découvrabilité. L'option 2 est donc vraie. Les autres options sont fausses ou non mentionnées."
+  },
+  "es-0148": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que Darwin Core est le standard pour l'information sur la biodiversité. L'option 0 est donc vraie. Les autres standards sont associés à d'autres domaines (phénotypage, géographie)."
+  },
+  "es-0149": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document donne l'exemple des appareils photo numériques qui génèrent des métadonnées (localisation, date) au moment de la prise de vue. L'option 1 est donc vraie. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0150": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que stocker les métadonnées dans un fichier séparé augmente le risque de séparation entre les données et les métadonnées lors du déplacement des fichiers. L'option 3 est donc vraie. Les autres options sont fausses ou non mentionnées."
+  },
+  "es-0151": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique explicitement que les trois grandes phases sont la pré-enquête, l'enquête et l'analyse. Les autres options proposent des combinaisons incorrectes ou des termes non mentionnés dans ce contexte."
+  },
+  "es-0152": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que Durkheim utilise le terme 'prénotions' pour désigner les représentations préalables du monde social. Les autres options ne correspondent pas à cette définition."
+  },
+  "es-0153": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation définit le corpus comme l'ensemble délimité des matériaux empiriques retenus pour analyser un objet de recherche et répondre à une problématique. Les autres options sont soit incorrectes, soit hors sujet."
+  },
+  "es-0154": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation mentionne explicitement que l'un des trois grands objectifs de la pré-enquête est la définition et la délimitation de l'objet d'étude. Les autres options ne sont pas mentionnées comme objectifs de cette phase."
+  },
+  "es-0155": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation définit une hypothèse comme une proposition provisoire formulée pour apporter une réponse possible à une question de recherche. Les autres options ne correspondent pas à cette définition."
+  },
+  "es-0156": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "comment": "La citation ne couvre pas la distinction entre variable et indicateur, ce qui rend l'option 2 partiellement vraie ailleurs dans le document.",
+   "rationale": "La citation définit une variable comme une caractéristique susceptible de prendre différentes valeurs. L'option 2 décrit un indicateur, et les autres options ne correspondent pas à la définition donnée."
+  },
+  "es-0157": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation liste le questionnaire comme l'une des techniques de collecte de données. Les autres options ne sont pas mentionnées dans la liste proposée par le document."
+  },
+  "es-0158": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que les résultats inattendus et les observations contradictoires doivent être examinés dans le cadre de l'exploitation des données. Les autres options sont soit incorrectes, soit contraires à la démarche scientifique décrite."
+  },
+  "es-0159": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement que les petites ou jeunes entreprises sont la catégorie la plus affectée par les rançongiciels selon l'ANSSI. Les autres options ne sont pas mentionnées comme étant les plus touchées."
+  },
+  "es-0160": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'objectif est de protéger les informations sensibles en confidentialité, disponibilité et intégrité. Les autres options ne correspondent pas à ce qui est décrit."
+  },
+  "es-0161": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande une durée courte de verrouillage automatique de 5 minutes maximum. Les autres durées ne sont pas mentionnées ou sont contradictoires."
+  },
+  "es-0162": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique qu'il faut générer une SBOM à chaque build et l'analyser avec un outil de Software Composition Analysis. Les autres options ne correspondent pas à cette recommandation."
+  },
+  "es-0163": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document souligne le risque d'exposition des secrets en cas de compromission de l'environnement de développement. Les autres options ne sont pas mentionnées comme risques."
+  },
+  "es-0164": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande de ne pas transmettre d'informations sensibles comme les clés API aux outils d'IA. Les autres options ne correspondent pas à cette recommandation."
+  },
+  "es-0165": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement de publier un fichier security.txt sur le site Internet de l'entreprise. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "es-0166": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande de limiter la coexistence de versions différentes en production. Les autres options ne sont pas mentionnées ou sont contradictoires."
+  },
+  "es-0167": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement le guide « Recommandations pour l'hébergement des SI sensibles dans le cloud » comme référence pour choisir un hébergement adapté."
+  },
+  "es-0168": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts, ce qui correspond au principe du moindre privilège."
+  },
+  "es-0169": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit MonAideCyber comme un service de l'ANSSI offrant un diagnostic cyber personnalisé, rapide et gratuit. Les autres options ne correspondent pas à cette description."
+  },
+  "es-0170": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la DGSI partage régulièrement des « flashs ingérences » pour sensibiliser aux risques. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "es-0171": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'édito du ministre indique clairement que l'IA ne remplacera pas les agents et doit leur redonner du temps. La standardisation du service n'est pas mentionnée comme objectif premier. Le traitement des données hors des serveurs contrôlés est explicitement rejeté."
+  },
+  "es-0172": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le guide précise que les chartes ministérielles ou métiers s'appliquent en priorité et complètent les principes généraux. Aucune mention de validation par les représentants du personnel, de restriction à l'Éducation nationale ou de priorité absolue des principes généraux."
+  },
+  "es-0173": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les outils développés ou déployés par l'État sont le premier choix pour les usages professionnels. Les autres options sont soit déconseillées, soit soumises à des restrictions strictes."
+  },
+  "es-0174": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le guide recommande d'utiliser en priorité les outils mis à disposition par l'administration pour répondre aux exigences de sécurité. Les outils commerciaux ne sont pas prioritaires et leur usage est restreint. L'option 0 est fausse car elle suggère un recours systématique aux outils commerciaux."
+  },
+  "es-0175": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le guide mentionne explicitement que la mention obligatoire pour un contenu produit par l'IA est « Généré partiellement par intelligence artificielle ». Les autres options ne sont pas soutenues par le document."
+  },
+  "es-0176": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'IA peut reproduire involontairement du contenu protégé par le droit d'auteur. Les autres risques ne sont pas mentionnés."
+  },
+  "es-0177": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement la démarche des Cafés IA pour échanger entre collègues sur les usages de l'IA. Les autres noms ne sont pas mentionnés."
+  },
+  "es-0178": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le guide indique que la FAQ doit être mise à jour à chaque évolution du règlement. Les autres options ne sont pas soutenues par le document."
+  },
+  "es-0179": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document déconseille explicitement d'utiliser Transcripts pour des réunions portant sur des données classifiées ou à diffusion restreinte. Les autres options ne sont pas mentionnées comme des restrictions."
+  },
+  "es-0180": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le guide précise qu'une note produite par l'IA ne doit pas être utilisée comme fondement direct d'une décision sans retour au texte source et validation humaine. Les autres options sont contraires aux recommandations du document."
+  },
+  "es-0181": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Camille doit vérifier que les écarts ne résultent pas de décalages calendaires plutôt que de dérives. Les autres options ne sont pas soutenues par le document."
+  },
+  "es-0182": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement l'utilisation d'un assistant IA interministériel pour documenter une procédure technique. Les autres outils ne sont pas cités dans ce contexte."
+  }
+ },
+ "model": "mistralai/mistral-large-2512",
+ "reasoning": null,
+ "prompt_version": "e5f45a30ce1b",
+ "documents": 16,
+ "failed": {},
+ "spent_usd": 0.1163263,
+ "stopped_by_budget": false,
+ "note": "Three documents first answered 429 (busy shared pool); retried alone until labelled; spent_usd sums the four passes."
+}
