@@ -21,6 +21,11 @@ import pytest
 from quiztonic.api.app import create_app
 from quiztonic.config import Settings
 
+# Tests build their own Settings, read when each one is created: a QUIZTONIC_* or OPENROUTER_*
+# variable exported in the developer's shell would override them (environment first).
+for name in [name for name in os.environ if name.startswith(("QUIZTONIC_", "OPENROUTER_"))]:
+    del os.environ[name]
+
 
 @pytest.fixture
 def settings() -> Settings:

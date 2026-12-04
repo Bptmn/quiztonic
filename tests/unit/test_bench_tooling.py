@@ -496,7 +496,7 @@ def test_history_and_reference(bench: Benchmark, tmp_path: Path) -> None:
 def test_estimate_uses_the_last_run_of_the_same_configuration(
     bench: Benchmark, tmp_path: Path
 ) -> None:
-    settings = Settings(openrouter_api_key="unused-offline", api_key_hashes=[])
+    settings = Settings(_env_file=None, openrouter_api_key="unused-offline", api_key_hashes=[])
     results = tmp_path / "results"
     default = estimate(bench, "dev", judge=False, settings=settings, results_dir=results)
     assert default.questions == 8
