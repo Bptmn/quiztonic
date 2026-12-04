@@ -1,6 +1,7 @@
 """PDF text-layer extraction with pypdfium2, page by page (DESIGN section 4.2)."""
 
 import re
+import threading
 import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
@@ -16,10 +17,13 @@ from quiztonic.domain.errors import (
     TooManyPages,
     UnsupportedMediaType,
 )
-from quiztonic.ingestion.layout import mark_line_breaks, read_lines
+from quiztonic.ingestion.layout import HYPHEN_MARKERS, mark_line_breaks, read_lines
 from quiztonic.ingestion.render import render_page_png
 
 MIN_PAGE_CHARS = 50
+# PDFium is not thread-safe, not even across different documents (pypdfium2 docs): two uploads
+# ingested at once in worker threads must never call it together, or the process can crash.
+_PDFIUM_LOCK = threading.Lock()
 # A text layer is damaged when at least this share of its visible characters are glyphs
 # without a Unicode value (control characters, U+FFFD, or the "(cid:N)" some producers write),
 # as when a font lacks its ToUnicode table: normalization drops them, so accented letters
@@ -53,7 +57,7 @@ _VOWELS = frozenset("aeiouyàâäéèêëîïôöùûüÿœæ")
 _PDF_SIGNATURE = b"%PDF-"
 # PDFium marks a generated hyphen (word cut at a line end) with U+0002 or U+FFFE and drops
 # the line break; removing the marker rejoins the word.
-_HYPHEN_MARKERS = str.maketrans("", "", "\x02￾")
+_HYPHEN_MARKERS = str.maketrans("", "", HYPHEN_MARKERS)
 
 SkipReason = Literal["vector_text", "image", "figure", "no_text"]
 # Pages skipped for these reasons have their content outside the text layer: only OCR reads it.
@@ -145,6 +149,11 @@ def extract_pdf_pages(
             f"The PDF is {len(data)} bytes, above the maximum of {max_bytes} bytes "
             f"({limits.max_file_mb} MB)."
         )
+    with _PDFIUM_LOCK:
+        return _extract_locked(data, limits, ocr_side_px)
+
+
+def _extract_locked(data: bytes, limits: Limits, ocr_side_px: int | None) -> list[PdfPage]:
     try:
         pdf = pdfium.PdfDocument(data)
     except pdfium.PdfiumError as error:

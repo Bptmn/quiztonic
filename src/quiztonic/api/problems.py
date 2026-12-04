@@ -4,16 +4,18 @@ from typing import cast
 
 import structlog
 from fastapi import FastAPI, Request
-from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from quiztonic.domain.errors import InvalidRequest, QuizTonicError
+from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, QuizTonicError
 
 logger = structlog.get_logger(__name__)
 
 _MAX_VALIDATION_ITEMS = 5
+# Problem codes for the other HTTP errors Starlette raises itself, such as the multipart parser's
+# limits (too many fields, a form part over 1 MiB). Any other status gets ``http_error``.
+_HTTP_ERROR_CODES = {400: InvalidRequest.code, 413: PayloadTooLarge.code}
 
 
 def _request_id(request: Request) -> str:
@@ -90,15 +92,21 @@ async def _http_exception(request: Request, exc: Exception) -> Response:
             request_id,
             dict(exc.headers or {}),
         )
-    return await http_exception_handler(request, exc)
+    # Starlette's own messages (e.g. "Too many fields"), never the submitted content.
+    code = _HTTP_ERROR_CODES.get(exc.status_code, "http_error")
+    return problem_response(
+        exc.status_code, code, str(exc.detail), request_id, dict(exc.headers or {})
+    )
 
 
 async def _unhandled(request: Request, exc: Exception) -> Response:
     request_id = _request_id(request)
-    logger.exception("unhandled_exception", request_id=request_id)
-    # Runs in ServerErrorMiddleware, outside RequestContextMiddleware: set the headers here.
+    trace_id = getattr(request.state, "trace_id", None)
+    # Runs in ServerErrorMiddleware, outside RequestContextMiddleware, whose contextvars are
+    # already cleared: bind both ids and set the headers here.
+    logger.exception("unhandled_exception", request_id=request_id, trace_id=trace_id)
     headers = {"X-Request-ID": request_id}
-    if trace_id := getattr(request.state, "trace_id", None):
+    if trace_id:
         headers["X-Trace-ID"] = str(trace_id)
     return problem_response(
         500, "internal_error", "An unexpected error occurred.", request_id, headers=headers
