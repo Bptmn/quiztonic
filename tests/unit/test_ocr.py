@@ -188,6 +188,7 @@ async def test_only_transient_provider_failures_are_retried(error: UpstreamUnava
     model = ScriptedVisionModel("vendor/vision", lambda page: error)
     run = await transcribe_pages(model, {1: b"png"}, budget_s=5, max_concurrency=1)
     assert run.transcripts.failed == {1} and len(model.calls) == calls
+    assert set(model.temperatures) == {OCR_TEMPERATURE}  # the same request, sent again
 
 
 def _sent_image(model: ScriptedVisionModel, call: int) -> np.ndarray:

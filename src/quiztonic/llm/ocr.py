@@ -187,8 +187,10 @@ async def transcribe_pages(
             retried += 1
             if turned and first is not None:
                 image = rotate_png(image, first.rotation)
+            # A bad answer is asked again a little hotter; a call the provider lost, as it was.
+            hotter = problem is not None and problem != UpstreamUnavailable.code
             second, second_problem, _ = await attempt(
-                number, image, RETRY_TEMPERATURE if problem else OCR_TEMPERATURE
+                number, image, RETRY_TEMPERATURE if hotter else OCR_TEMPERATURE
             )
             # The upright image wins when its reading is usable and now upright; else a usable
             # first reading stays.
