@@ -75,15 +75,14 @@ def test_eval_sends_no_run_without_langsmith(fake_eval: dict[str, Any], flag: li
         result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", *flag])
     assert result.exit_code == 0, result.output
     assert client.created == []
-    assert fake_eval["use_langsmith"] is False  # and no experiment upload
+    assert fake_eval == {"use_judge": True, "repeat": 1}
 
 
-def test_eval_with_langsmith_traces_and_uploads(fake_eval: dict[str, Any]) -> None:
+def test_eval_with_langsmith_traces(fake_eval: dict[str, Any]) -> None:
     with capture_runs(from_env=True) as client:
         result = CliRunner().invoke(cli_module.app, ["eval", "--suite", "mini", "--langsmith"])
     assert result.exit_code == 0, result.output
     assert len(client.created) == CALLS
-    assert fake_eval["use_langsmith"] is True
 
 
 def test_langsmith_without_a_key_is_refused(fake_eval: dict[str, Any]) -> None:
@@ -96,7 +95,6 @@ def test_langsmith_without_a_key_is_refused(fake_eval: dict[str, Any]) -> None:
 
 def test_bench_subcommands_send_no_run_without_langsmith(monkeypatch: pytest.MonkeyPatch) -> None:
     async def run_tier(*args: Any, **kwargs: Any) -> list[Path]:
-        assert kwargs["use_langsmith"] is False
         await model_calls()
         return []
 

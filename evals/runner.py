@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-import os
 import time
 import uuid
 from collections.abc import Iterator
@@ -16,11 +15,10 @@ import yaml
 from langchain_core.embeddings import Embeddings
 from langchain_core.runnables import RunnableConfig
 from langchain_core.runnables.config import var_child_runnable_config
-from langsmith import Client, traceable
+from langsmith import traceable
 from pydantic import BaseModel, ConfigDict
 
 from evals.judge import CRITERIA, judge_question
-from evals.langsmith_experiment import run_experiment
 from evals.metrics import deterministic_metrics
 from evals.report import (
     AttemptRow,
@@ -347,7 +345,6 @@ async def run_suite(
     embeddings: TrackableEmbeddings,
     datasets_dir: Path = DATASETS_DIR,
     today: date | None = None,
-    langsmith_client: Client | None = None,
     run: int | None = None,
 ) -> SuiteReport:
     """Evaluate every document of ``suite`` sequentially and write ``<date>_<hash>.{json,md}``.
@@ -364,18 +361,7 @@ async def run_suite(
         suite_dir=datasets_dir / suite,
     )
     digest = config_hash(settings)
-    if langsmith_client is not None:
-        done = await run_experiment(
-            name=f"{suite}-{digest}",
-            suite=suite,
-            manifest_bytes=_manifest_path(suite, datasets_dir).read_bytes(),
-            entries=entries,
-            evaluate=evaluate,
-            client=langsmith_client,
-        )
-        documents = [done[entry.id] for entry in entries]
-    else:
-        documents = [await evaluate(entry) for entry in entries]
+    documents = [await evaluate(entry) for entry in entries]
 
     day = today or date.today()
     report = build_report(
@@ -397,7 +383,6 @@ async def evaluate_configuration(
     out_dir: Path,
     settings: Settings,
     *,
-    use_langsmith: bool,
     use_judge: bool = True,
     repeat: int = 1,
 ) -> list[SuiteReport]:
@@ -408,11 +393,6 @@ async def evaluate_configuration(
     """
     from quiztonic.wiring import open_wiring
 
-    client: Client | None = None
-    if use_langsmith and os.environ.get("LANGSMITH_API_KEY"):
-        client = Client()
-    else:
-        logger.info("langsmith_experiment_skipped", reason="disabled or LANGSMITH_API_KEY unset")
     reports: list[SuiteReport] = []
     async with open_wiring(settings) as wiring:
         check = await wiring.catalog.current()
@@ -428,7 +408,6 @@ async def evaluate_configuration(
                     out_dir,
                     settings=settings,
                     embeddings=wiring.embeddings,
-                    langsmith_client=client,
                     run=k if repeat > 1 else None,
                 )
             )
@@ -445,7 +424,6 @@ async def run_eval(
     out_dir: Path,
     settings: Settings,
     *,
-    use_langsmith: bool,
     use_judge: bool = True,
     repeat: int = 1,
 ) -> Path:
@@ -454,7 +432,7 @@ async def run_eval(
     Returns the Markdown report path; with ``repeat > 1``, the Markdown summary of the runs.
     """
     reports = await evaluate_configuration(
-        suite, out_dir, settings, use_langsmith=use_langsmith, use_judge=use_judge, repeat=repeat
+        suite, out_dir, settings, use_judge=use_judge, repeat=repeat
     )
     if repeat == 1:
         return out_dir / f"{report_stem(reports[0])}.md"

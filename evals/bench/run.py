@@ -407,17 +407,11 @@ async def run_tier(
     *,
     budget_usd: float,
     use_judge: bool,
-    use_langsmith: bool,
     repeat: int = 1,
     reason: str | None = None,
     results_dir: Path = RESULTS_DIR,
 ) -> list[Path]:
     """Run ``tier`` ``repeat`` times with the real services; returns the Markdown reports."""
-    import os
-
-    from langsmith import Client
-
-    from evals.langsmith_experiment import run_experiment
     from evals.runner import CatalogCheckFailed, _Evaluator
     from quiztonic.wiring import open_wiring
 
@@ -432,7 +426,6 @@ async def run_tier(
     entries = [entry_for(bench, d) for d in documents]
     commit, dirty = git_state()
     sealed = (bench.folder / "SHA256SUMS").exists()
-    client = Client() if use_langsmith and os.environ.get("LANGSMITH_API_KEY") else None
     written: list[Path] = []
     spent_total = 0.0
     async with open_wiring(settings) as wiring:
@@ -468,36 +461,24 @@ async def run_tier(
             )
             reports: list[DocumentReport] = []
             stopped = False
-            if client is not None:
-                done = await run_experiment(
-                    name=f"{bench.name}-{tier}-{pins.config_hash}",
-                    suite=f"{bench.name}-{tier}",
-                    manifest_bytes=bench.manifest_path.read_bytes() + tier.encode(),
-                    entries=entries,
-                    evaluate=evaluate,
-                    client=client,
+            spent = 0.0
+            for entry in entries:
+                if spent_total + spent >= budget_usd:
+                    stopped = True
+                    logger.warning("bench_stopped_for_budget", spent=spent, tier=tier)
+                    break
+                started = time.monotonic()
+                report = await evaluate(entry)
+                reports.append(report)
+                spent += sum(report.cost_by_task.values()) + report.judge_cost_usd
+                logger.info(
+                    "bench_document_done",
+                    document=entry.id,
+                    delivered=report.delivered,
+                    requested=report.requested,
+                    seconds=round(time.monotonic() - started, 1),
+                    spent_usd=round(spent_total + spent, 4),
                 )
-                reports = [done[e.id] for e in entries]
-                spent = sum(sum(r.cost_by_task.values()) + r.judge_cost_usd for r in reports)
-            else:
-                spent = 0.0
-                for entry in entries:
-                    if spent_total + spent >= budget_usd:
-                        stopped = True
-                        logger.warning("bench_stopped_for_budget", spent=spent, tier=tier)
-                        break
-                    started = time.monotonic()
-                    report = await evaluate(entry)
-                    reports.append(report)
-                    spent += sum(report.cost_by_task.values()) + report.judge_cost_usd
-                    logger.info(
-                        "bench_document_done",
-                        document=entry.id,
-                        delivered=report.delivered,
-                        requested=report.requested,
-                        seconds=round(time.monotonic() - started, 1),
-                        spent_usd=round(spent_total + spent, 4),
-                    )
             spent_total += spent
             suite = build_report(
                 suite=f"{bench.name}:{tier}",

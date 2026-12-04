@@ -160,7 +160,6 @@ def run_command(
                     _eval_settings(),
                     budget_usd=budget_usd,
                     use_judge=judge,
-                    use_langsmith=langsmith,
                     repeat=repeat,
                     reason=reason,
                 )

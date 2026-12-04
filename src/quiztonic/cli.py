@@ -116,7 +116,6 @@ def eval_command(
                     suite,
                     out,
                     _eval_settings(),
-                    use_langsmith=langsmith,
                     use_judge=not no_judge,
                     repeat=repeat,
                 )
@@ -192,7 +191,6 @@ def benchmark_command(
                 repeat=repeat,
                 budget_usd=budget_usd,
                 use_judge=not no_judge,
-                use_langsmith=langsmith,
                 reference_paths=reference,
                 prior_paths=prior,
                 results_dir=Path("evals/results"),
