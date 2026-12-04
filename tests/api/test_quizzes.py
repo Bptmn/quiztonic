@@ -54,6 +54,21 @@ async def test_lone_surrogate_in_json_text_is_not_a_server_error(
     assert r.status_code == 200, r.text
 
 
+async def test_lone_surrogate_echoed_in_an_error_detail_is_not_a_server_error(
+    api_client: httpx.AsyncClient,
+) -> None:
+    # The focus_empty detail names the requested sections, as sent: "\ud800" cannot be encoded.
+    body = _markdown_body(count=1)
+    body["options"]["focus"] = {"sections": ["Chapitre\ud800"]}
+    raw = json.dumps(body)  # escapes the lone surrogate as "\\ud800", as in the test above
+    assert "\\ud800" in raw
+    r = await api_client.post(
+        "/v1/quizzes", content=raw, headers={**AUTH, "Content-Type": "application/json"}
+    )
+    assert r.status_code == 422, r.text
+    assert r.json()["code"] == "focus_empty" and "Chapitre\ufffd" in r.json()["detail"]
+
+
 async def test_quiz_from_plain_text(api_client: httpx.AsyncClient) -> None:
     body = _markdown_body(count=1)
     body["source"]["type"] = "text"

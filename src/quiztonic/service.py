@@ -410,9 +410,13 @@ class QuizService:
         language, check_language = quiz_language(options, document)
         warnings = report_warnings(options, document)
 
-        # Indexing calls the embeddings provider: it counts against the deadline too (N-8).
+        # Indexing calls the embeddings provider: it counts against the deadline too (N-8), and
+        # must leave time for one attempt (min_attempt_s). Ending later, it would start a graph
+        # in which no attempt can run: a 422 "no question" blaming the document for the
+        # provider's slowness, where the right answer is this 503.
+        budget = deadline.remaining() - settings.generation.min_attempt_s
         try:
-            async with asyncio.timeout(max(deadline.remaining(), 0.0)):
+            async with asyncio.timeout(max(budget, 0.0)):
                 index = await _build_index(
                     document, cast("Embeddings", self._embeddings.with_tracker(tracker))
                 )

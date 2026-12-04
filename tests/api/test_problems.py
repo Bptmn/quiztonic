@@ -88,6 +88,23 @@ async def test_unhandled_exception_is_generic_500(tclient: httpx.AsyncClient) ->
     assert errors[0]["log_level"] == "error"
 
 
+async def test_unhandled_exception_is_logged_once_and_stays_inside_the_app() -> None:
+    # Starlette's ServerErrorMiddleware re-raises after its handler: uvicorn then logged the
+    # same error a second time, as multiline plain text in the middle of the JSON log.
+    s = Settings(
+        _env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=[hash_api_key(KEY)]
+    )
+    transport = httpx.ASGITransport(app=_build(s))  # raises whatever escapes the app
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        with structlog.testing.capture_logs() as logs:
+            r = await c.get("/crash")
+    assert r.status_code == 500 and r.json()["code"] == "internal_error"
+    assert r.headers["x-request-id"] == r.json()["instance"]
+    assert [e["event"] for e in logs if e["log_level"] == "error"] == ["unhandled_exception"]
+    [access] = [e for e in logs if e["event"] == "request"]
+    assert access["status"] == 500
+
+
 async def test_validation_error_does_not_echo_input(tclient: httpx.AsyncClient) -> None:
     r = await tclient.post("/echo", json={"n": "DOCUMENT-TEXT-SECRET"})
     assert r.status_code == 422

@@ -54,9 +54,15 @@ def test_classify_upstream_error(status: int, expected: type[Exception]) -> None
     ("message", "expected"),
     [
         ('{"error": {"code": 403, "message": "Key limit exceeded"}}', CreditLimitReached),
+        ("Key limit exceeded (total limit)", CreditLimitReached),
         ("Insufficient credits for this request", CreditLimitReached),
         ("Your input was flagged by the moderation of the provider", UpstreamUnavailable),
         ("", UpstreamUnavailable),
+        # "limit" or "credit" alone is not a spent key (review of 2026-11-27).
+        ("Rate limit exceeded for this provider", UpstreamUnavailable),
+        ("The prompt is over the context length limit of this model", UpstreamUnavailable),
+        ("Access to this model is limited to approved accounts", UpstreamUnavailable),
+        ("Credit card verification required for this provider", UpstreamUnavailable),
     ],
 )
 def test_classify_403_is_a_credit_limit_only_when_the_message_says_so(

@@ -1,12 +1,18 @@
 import asyncio
+import time
 import uuid
 from collections.abc import Sequence
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+import httpx
 import pytest
-from langchain_core.messages import BaseMessage
+import respx
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from pydantic import SecretStr
 
 import quiztonic.service as service_module
 from quiztonic.config import ReasoningSettings, Settings
@@ -18,10 +24,11 @@ from quiztonic.ingestion.sources import FileSource, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.observability.tracing import graph_config, trace_metadata
+from quiztonic.retrieval.embeddings import EMBEDDINGS_URL, OpenRouterEmbeddings
 from quiztonic.service import QuizService
 from tests.graph.conftest import SECTIONS, markdown_course
 from tests.graph.test_graph import always_pass, always_valid, slot_number
-from tests.support.fakes import FakeEmbeddings
+from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
 from tests.support.service import CostedEmbeddings, CostedModel, build_service
 from tests.support.tracing import capture_runs
 
@@ -129,6 +136,59 @@ async def test_indexing_slower_than_the_deadline_is_an_upstream_error(settings: 
         await asyncio.wait_for(generate(service), timeout=5)
 
 
+@respx.mock
+async def test_embeddings_retries_during_indexing_stop_at_the_deadline(
+    settings: Settings,
+) -> None:
+    # Tracker item "embeddings-deadline": the real adapter retries a 503 after 0.5 s, then 1 s;
+    # the deadline (0.3 s) cuts the first wait, and the answer is a 503 within the deadline.
+    settings = settings.model_copy(
+        update={
+            "generation": settings.generation.model_copy(
+                update={"deadline_s": 0.3, "min_attempt_s": 0}
+            )
+        }
+    )
+    route = respx.post(EMBEDDINGS_URL).mock(return_value=httpx.Response(503, text="down"))
+    async with httpx.AsyncClient() as client:
+        embeddings = OpenRouterEmbeddings(
+            model="m/embed",
+            api_key=SecretStr("sk-or-test"),
+            client=client,
+            cost_tracker=None,
+            provider={},
+        )
+        service = build_service(settings, embeddings=embeddings)  # type: ignore[arg-type]
+        started = time.monotonic()
+        with pytest.raises(UpstreamUnavailable, match="deadline"):
+            await generate(service)
+    assert time.monotonic() - started < 1.0  # not 0.5 + 1 s of retries, nor more
+    assert route.call_count == 1
+
+
+async def test_indexing_that_leaves_no_time_to_generate_is_an_upstream_error(
+    settings: Settings,
+) -> None:
+    # Indexing ends with less than min_attempt_s left: no attempt could start, and a 422
+    # "no question" would blame the document for the provider's slowness.
+    settings = settings.model_copy(
+        update={
+            "generation": settings.generation.model_copy(
+                update={"deadline_s": 0.6, "min_attempt_s": 0.4}
+            )
+        }
+    )
+
+    class SlowEmbeddings(CostedEmbeddings):
+        async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+            await asyncio.sleep(0.3)
+            return await super().aembed_documents(texts)
+
+    service = build_service(settings, embeddings=SlowEmbeddings())
+    with pytest.raises(UpstreamUnavailable, match="deadline"):
+        await asyncio.wait_for(generate(service), timeout=5)
+
+
 async def test_a_timeout_escaping_the_graph_is_not_taken_for_the_deadline(
     settings: Settings,
 ) -> None:
@@ -152,6 +212,69 @@ async def test_an_incomplete_cost_is_flagged_in_the_report(settings: Settings) -
     complete = (await generate(build_service(settings))).report
     assert complete.cost.complete and "cost_incomplete" not in complete.warnings
     report = (await generate(build_service(settings, embeddings=UnpricedEmbeddings()))).report
+    assert report.cost.complete is False and "cost_incomplete" in report.warnings
+
+
+class _MeteredChat(BaseChatModel):
+    """A LangChain chat model billed 0.01 $ a call: the request's CostTracker sees it start."""
+
+    delay_s: float = 0.0
+
+    @property
+    def _llm_type(self) -> str:
+        return "metered-chat"
+
+    def _generate(self, messages: list[BaseMessage], *args: Any, **kwargs: Any) -> ChatResult:
+        raise NotImplementedError
+
+    async def _agenerate(
+        self, messages: list[BaseMessage], *args: Any, **kwargs: Any
+    ) -> ChatResult:
+        await asyncio.sleep(self.delay_s)
+        message = AIMessage(content="ok", response_metadata={"cost": 0.01})
+        return ChatResult(generations=[ChatGeneration(message=message)])
+
+
+class CutShortGenerator(ScriptedStructuredModel):
+    """Calls a LangChain chat model under its timeout, as the OpenRouter adapter does; the first
+    call of slot 1 hangs and is cut short, so it is billed but never reports a cost."""
+
+    def __init__(self) -> None:
+        super().__init__("test/generator", always_valid)
+        self._hung = False
+
+    async def ainvoke(  # type: ignore[override]
+        self, messages: Sequence[BaseMessage], schema: type[T], *, timeout_s: float, tags: Any
+    ) -> T:
+        hang = slot_number(tags) == 1 and not self._hung
+        self._hung = self._hung or hang
+        async with asyncio.timeout(timeout_s):
+            await _MeteredChat(delay_s=10.0 if hang else 0.0).ainvoke(
+                "question", config={"tags": list(tags)}
+            )
+        return await super().ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)
+
+
+async def test_a_call_cut_short_in_the_graph_flags_the_quiz_cost(settings: Settings) -> None:
+    # Review line 109: the cut call reaches the report, through the graph's own callbacks.
+    settings = settings.model_copy(
+        update={"generation": settings.generation.model_copy(update={"llm_timeout_s": 0.05})}
+    )
+    verifier = ScriptedStructuredModel("test/verifier", always_pass)
+    service = QuizService(
+        settings=settings,
+        models=ModelSet(
+            generation=CutShortGenerator(),
+            verification=verifier,
+            judge=verifier,
+            blind=verifier,
+        ),
+        embeddings=FakeEmbeddings(),
+    )
+    report = (await generate(service)).report
+    assert report.delivered == 2 and report.rejections == {"timeout": 1}
+    assert report.cost.by_task["generation"].calls == 3  # the cut call is counted
+    assert report.cost.by_task["generation"].cost_usd == pytest.approx(0.02)
     assert report.cost.complete is False and "cost_incomplete" in report.warnings
 
 

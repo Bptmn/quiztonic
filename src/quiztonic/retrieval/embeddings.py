@@ -17,7 +17,7 @@ from pydantic import SecretStr
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.llm.cache import EmbeddingsEntry, ResponseCache
 from quiztonic.llm.costs import CostTracker
-from quiztonic.llm.upstream import is_credit_limit
+from quiztonic.llm.upstream import error_message, is_credit_limit
 
 EMBEDDINGS_URL = "https://openrouter.ai/api/v1/embeddings"
 RETRY_BACKOFF_S = (0.5, 1.0)  # one delay per retry: 2 retries after the first attempt
@@ -119,7 +119,7 @@ class OpenRouterEmbeddings(Embeddings):
             return response
         detail = f"Embeddings model {self._model} returned HTTP {status}."
         # The body is read only to tell a credit limit apart; it never reaches the error.
-        if is_credit_limit(status, response.text):
+        if is_credit_limit(status, error_message(response.text)):
             raise CreditLimitReached(detail)
         if status in _RETRYABLE_STATUSES or status >= 500:
             raise _Transient(UpstreamUnavailable(detail))

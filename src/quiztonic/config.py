@@ -3,7 +3,15 @@
 import re
 from typing import Annotated, Literal, Self
 
-from pydantic import AliasChoices, BaseModel, Field, SecretStr, field_validator, model_validator
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    SecretStr,
+    field_validator,
+    model_validator,
+)
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 from quiztonic.observability.logging import LogFormat
@@ -23,7 +31,20 @@ def _split_commas(value: object) -> object:
     return value
 
 
-class ModelSettings(BaseModel):
+class _NestedSettings(BaseModel):
+    """A group of settings read from ``QUIZTONIC_<GROUP>__<NAME>`` (DESIGN section 13).
+
+    An unknown name fails at startup (``QUIZTONIC_MODELS__GENERATON``) instead of leaving the
+    default in use without a word. pydantic-settings passes every variable under a known group to
+    that group's model, so ``extra="forbid"`` here is what catches it; a misspelled group name
+    (``QUIZTONIC_MODLES__GENERATION``) matches no field and stays ignored, as pydantic-settings
+    documents for any unknown top-level name.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class ModelSettings(_NestedSettings):
     generation: str = "anthropic/claude-haiku-5.5"
     verification: str = "openai/gpt-oss-120b"
     embeddings: str = "openai/text-embedding-3-small"
@@ -60,7 +81,7 @@ def family_errors(models: ModelSettings) -> list[str]:
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"]
 
 
-class ReasoningSettings(BaseModel):
+class ReasoningSettings(_NestedSettings):
     """Per-task OpenRouter reasoning effort; unset keeps the model's own default.
 
     The blind solver defaults to ``low``, the effort measured in evals/results/UNDETERMINED.md.
@@ -81,7 +102,7 @@ class ReasoningSettings(BaseModel):
         return value
 
 
-class Limits(BaseModel):
+class Limits(_NestedSettings):
     max_file_mb: int = Field(default=20, ge=1)
     max_pages: int = Field(default=100, ge=1)
     max_chars: int = Field(default=250_000, ge=1)
@@ -103,7 +124,7 @@ class Limits(BaseModel):
         return self
 
 
-class GenerationSettings(BaseModel):
+class GenerationSettings(_NestedSettings):
     deadline_s: float = Field(default=120, gt=0)
     attempt_budget_factor: float = Field(default=2.0, gt=0)
     max_regenerations: int = Field(default=2, ge=0)
@@ -126,7 +147,7 @@ class GenerationSettings(BaseModel):
     key_length_check: bool = False
 
 
-class OcrSettings(BaseModel):
+class OcrSettings(_NestedSettings):
     """OCR of PDF pages without a usable text layer by a vision model (DESIGN section 4.2).
 
     ``budget_s`` bounds the whole OCR phase inside the request deadline: a page still running
@@ -145,7 +166,7 @@ class OcrSettings(BaseModel):
     max_output_tokens: int = Field(default=8000, ge=256)
 
 
-class WebSettings(BaseModel):
+class WebSettings(_NestedSettings):
     """Web pages fetched by address (F-6, DESIGN section 4.8).
 
     ``max_mb`` bounds the body, counted after decompression; ``timeout_s`` the whole fetch
