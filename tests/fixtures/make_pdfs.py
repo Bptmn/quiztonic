@@ -47,6 +47,60 @@ PAGES: list[list[str]] = [
 ]
 
 
+# A course outline: a heading, a wrapped paragraph, then a list whose items, sub-items and short
+# lines must keep their line breaks. Each entry is (indent, hanging indent, text, space before).
+STRUCTURED: list[tuple[int, int, str, int]] = [
+    (
+        0,
+        0,
+        "Ce cours présente les grandes étapes de la biologie cellulaire, depuis la découverte "
+        "de la cellule au microscope jusqu'aux méthodes actuelles de séquençage. Chaque "
+        "chapitre se termine par un court résumé.",
+        0,
+    ),
+    (0, 0, "Chapitre 1 La cellule", 10),
+    (0, 0, "1) La membrane et ses fonctions", 0),
+    (
+        0,
+        14,
+        "2) Le noyau, qui contient l'information génétique de la cellule et la transmet à "
+        "chaque division, entouré d'une double enveloppe percée de pores",
+        0,
+    ),
+    (14, 0, "- Les mitochondries produisent l'énergie de la cellule", 0),
+    (28, 0, "o La respiration cellulaire", 0),
+    (28, 0, "o La fermentation", 0),
+    (0, 0, "La division cellulaire", 0),
+    (0, 0, "Elle permet la croissance des tissus.", 0),
+]
+STRUCTURED_WIDTH = 450
+
+
+def _wrap(text: str, width: float) -> list[str]:
+    """Greedy filling, as a word processor does: a line ends when the next word does not fit."""
+    lines: list[str] = []
+    for word in text.split():
+        candidate = f"{lines[-1]} {word}" if lines else word
+        if lines and pdfmetrics.stringWidth(candidate, FONT, FONT_SIZE) <= width:
+            lines[-1] = candidate
+        else:
+            lines.append(word)
+    return lines
+
+
+def _write_structured(canvas: Canvas) -> None:
+    canvas.setFont(FONT, 16)
+    canvas.drawString(LEFT, TOP, "Plan du cours")
+    canvas.setFont(FONT, FONT_SIZE)
+    y = TOP - 28
+    for indent, hanging, text, space_before in STRUCTURED:
+        y -= space_before
+        for number, line in enumerate(_wrap(text, STRUCTURED_WIDTH - indent - hanging)):
+            canvas.drawString(LEFT + indent + (hanging if number else 0), y, line)
+            y -= LEADING
+    canvas.showPage()
+
+
 def _canvas(target: str | io.BytesIO, **kwargs: str) -> Canvas:
     canvas = Canvas(target, pageCompression=0, **kwargs)
     canvas.setTitle("QuizTonic test fixture")
@@ -166,6 +220,11 @@ def main() -> None:
     _write_glyph_shapes(canvas)
     _write_scan(canvas)
     _write_figure(canvas)
+    canvas.save()
+
+    # Line breaks that carry structure (list items, short lines) among wrapped lines.
+    canvas = _canvas(str(OUT / "structured.pdf"))
+    _write_structured(canvas)
     canvas.save()
 
     # Fonts without their ToUnicode map: accented letters come out as control characters.

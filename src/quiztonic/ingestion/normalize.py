@@ -11,6 +11,13 @@ _SINGLE_NEWLINE = re.compile(r"(?<!\n)\n(?!\n)")
 _SPACES = re.compile(r" {2,}")
 _LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 
+# Unicode's own line and paragraph separators mark the breaks that carry structure (list items,
+# headings, paragraphs of a PDF page, DESIGN section 4.3): they survive the joining of wrapped
+# lines and become "\n" and "\n\n".
+LINE_BREAK = "\u2028"
+PARAGRAPH_BREAK = "\u2029"
+_SEPARATORS = str.maketrans({LINE_BREAK: "\n", PARAGRAPH_BREAK: "\n\n"})
+
 
 def _is_control(char: str) -> bool:
     return unicodedata.category(char) == "Cc" and char not in "\n\t"
@@ -20,7 +27,8 @@ def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
     """Normalize ``raw`` so that quotes can later be matched against it exactly.
 
     ``keep_line_breaks`` preserves single newlines (Markdown, where line
-    structure carries headings, lists and code).
+    structure carries headings, lists and code). Without it, a single newline is a wrapped line
+    and becomes a space; ``LINE_BREAK`` and ``PARAGRAPH_BREAK`` are kept in both modes.
     """
     # A JSON "\ud800" escape yields a lone surrogate, which no UTF-8 encoder accepts.
     text = _LONE_SURROGATE.sub("\ufffd", raw)
@@ -34,6 +42,9 @@ def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
     text = _BLANK_LINES.sub("\n\n", text)
     if not keep_line_breaks:
         text = _SINGLE_NEWLINE.sub(" ", text)
+    text = text.translate(_SEPARATORS)
+    text = _SPACES_AROUND_NEWLINE.sub("\n", text)
+    text = _BLANK_LINES.sub("\n\n", text)
     return _SPACES.sub(" ", text)
 
 
