@@ -34,7 +34,7 @@ Par où commencer, selon ce que vous cherchez. Les documents sont en français ;
 | Dossier | Contenu |
 |---|---|
 | [review/](review/) | Revue complète du projet du 2026-12-04 : constats, corrections, décisions |
-| [research/](research/) | Études (formats d'entrée, OCR libre, stratégie de benchmark, devinabilité, leviers de coût…) ; chaque fichier commence par une ligne d'état |
+| [research/](research/) | Études (formats d'entrée, OCR libre, stratégie de benchmark, devinabilité, leviers de coût, phase qualité des questions faciles…) ; chaque fichier commence par une ligne d'état |
 | [MVP.md](MVP.md) | Bilan du MVP au 2026-11-27 et premières mesures (historique) |
 | [superpowers/](superpowers/) | Plans et spécifications de chantiers déjà livrés (archivés, à ne pas réexécuter) |
 
