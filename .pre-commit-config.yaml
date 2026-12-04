@@ -1,11 +1,20 @@
+# Installed by `make install` (pre-commit install); run on every commit, before CI sees it.
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+  # ruff from uv.lock, so the hook and `make lint` never disagree on the version.
+  - repo: local
     hooks:
       - id: ruff
-        args: [--fix]
+        name: ruff check --fix
+        entry: uv run --locked ruff check --fix
+        language: system
+        types_or: [python, pyi]
       - id: ruff-format
+        name: ruff format
+        entry: uv run --locked ruff format
+        language: system
+        types_or: [python, pyi]
+  # Same gitleaks as CI (GITLEAKS_VERSION in .github/workflows/ci.yml); pinned by commit SHA.
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.0
+    rev: 6eaad039603a4de39fddd1cf5f727391efe9974e # frozen: v8.30.0
     hooks:
       - id: gitleaks

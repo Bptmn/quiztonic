@@ -1,8 +1,8 @@
 # Gitleaks configuration: the default rules plus one narrow exception.
 #
-# CI runs gitleaks 8.24.3 (pinned by gitleaks-action v2) and pre-commit runs
-# 8.30.0. Rule allowlists ([[rules.allowlists]]) work in both versions; the
-# global [[allowlists]] table needs 8.25 or later, so it is not used here.
+# CI (GITLEAKS_VERSION) and the pre-commit hook both run gitleaks 8.30.0.
+# Exceptions stay narrow: one rule allowlist ([[rules.allowlists]]) per false
+# positive, never a global [[allowlists]] table.
 
 [extend]
 useDefault = true
