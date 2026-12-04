@@ -5,7 +5,7 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.26 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.next (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.26 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.37 (comment).
 - **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
 - **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Le seuil du vérifieur reste à trancher. Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
@@ -16,7 +16,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.26 | Quiz depuis une page web, par son adresse (F-6) |
-| [DESIGN.md](../DESIGN.md) | 0.next | Robustesse : aucun appel de modèle après l'échéance, contrôle de doublons au mieux, réglage imbriqué inconnu refusé au démarrage (0.next, C-new) |
+| [DESIGN.md](../DESIGN.md) | 0.37 | Robustesse : aucun appel de modèle après l'échéance, contrôle de doublons au mieux, réglage imbriqué inconnu refusé au démarrage (0.37, C-44) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
