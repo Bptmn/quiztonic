@@ -5,7 +5,7 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.24 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.33 (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.25 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.34 (comment).
 - **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
 - **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Le seuil du vérifieur reste à trancher. Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
@@ -15,8 +15,8 @@
 
 | Document | Version | Dernier changement |
 |---|---|---|
-| [PRD.md](../PRD.md) | 0.24 | Fichiers Word et PowerPoint en upload (F-39) |
-| [DESIGN.md](../DESIGN.md) | 0.33 | Fichiers Word et PowerPoint, contrôles d'archive avant toute lecture (0.33, C-40) |
+| [PRD.md](../PRD.md) | 0.25 | Images de texte en upload (F-36) |
+| [DESIGN.md](../DESIGN.md) | 0.34 | Images de texte lues par OCR, une image valant une page (0.34, C-41) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -33,9 +33,9 @@ L'historique détaillé est en fin de chaque document.
   - cache des consignes de génération, actif par défaut, et génération groupée des premières questions en option (DESIGN 0.29, C-38) ;
   - fichiers Markdown et texte envoyés en upload, format reconnu à son contenu ; un format reconnu mais pas lu reçoit un refus qui le nomme et liste les formats acceptés (F-40, DESIGN 0.31) ;
   - profils de requête du banc qualité : `--profile easy-single` ne demande que des questions faciles à une seule bonne réponse, et l'outil refuse de comparer ou de rejouer ensemble des runs de profils différents (DESIGN 0.32, C-39) ;
-  - fichiers Word et PowerPoint, lus après des contrôles d'archive contre les fichiers piégés ; une slide vaut une page et les citations donnent son numéro ; une slide qui ne montre que des images est lue par OCR (F-39, DESIGN 0.33).
+  - fichiers Word et PowerPoint, lus après des contrôles d'archive contre les fichiers piégés ; une slide vaut une page et les citations donnent son numéro ; une slide qui ne montre que des images est lue par OCR (F-39, DESIGN 0.33) ;
+  - images de texte PNG, JPEG et WebP (photo de cours, capture d'écran, page scannée), lues par OCR comme une page PDF, environ 0,0013 € par image (F-36, DESIGN 0.34).
 - **Pas encore** :
-  - images de texte (F-36) ;
   - pages web par URL (F-6) ;
   - flashcards (F-29) ;
   - instance publique (question Q-1, itération 3) ;

@@ -59,11 +59,12 @@ Elle part du PRD (F-1, F-2, F-4, F-5, F-6, F-30, F-35, F-36, F-39, F-40, F-41, N
 
 | Cas | Pourquoi | Aujourd'hui | Cible |
 |---|---|---|---|
-| PNG, JPEG, WebP : photo de cours, capture d'écran, page scannée isolée | F-36, une image vaut une page | 415 | P1 OCR |
-| Image sans texte | F-36 | 415 | P1 422 `no_text_detected` |
-| HEIC (photo d'iPhone) | F-36 | 415 | P1 415 qui demande un JPEG |
-| GIF, TIFF, BMP | Hors liste blanche (DESIGN §4.7) | 415 | 415 |
-| Image de plus de 50 Mpx | N-14, plafond de pixels | 415 | P1 413 `payload_too_large` |
+| PNG, JPEG, WebP : photo de cours, capture d'écran, page scannée isolée | F-36, une image vaut une page | 422 `no_text_detected` sans OCR (banc lecture) ; lue par OCR dans le service | P1 OCR |
+| Image sans texte | F-36 | 422 `no_text_detected` | P1 422 `no_text_detected` |
+| HEIC (photo d'iPhone) | F-36 | 415 qui demande un JPEG | P1 415 qui demande un JPEG |
+| GIF, TIFF, BMP | Hors liste blanche (DESIGN §4.7) | 415 qui demande un PNG ou un JPEG | 415 |
+| Image de plus de 50 Mpx | N-14, plafond de pixels | 413 `payload_too_large` | P1 413 `payload_too_large` |
+| PNG tronqué | N-14, fichier abîmé | 422 `document_unreadable` | P1 refus |
 
 ### 1.5 DOCX et PPTX (F-39)
 
@@ -255,6 +256,8 @@ Les 5 PDF dégradés synthétiques (copieur, penché, basse résolution, couché
 Depuis F-40 (DESIGN 0.31, 2026-12-04), les uploads passent par la détection du format : les trois fichiers texte en UTF-16 ou avec BOM sont acceptés et lus avec exactement le texte de leur source (CER 0 %, plafond `max_cer: 0.0`), le fichier vide reçoit une 422 `document_too_short`, et les autres refus gardent leur 415, avec un message qui nomme le format. Le contrôle donne aussi le CER du texte lu contre la vérité terrain de chaque document accepté qui en a une.
 
 Depuis F-39 (DESIGN 0.33, 2026-12-04), les DOCX et PPTX sont lus : les 7 fichiers réels sous les plafonds et les 4 générés lisibles sont acceptés, et les trois vérités terrain DOCX et PPTX sont retrouvées à l'identique (CER 0 %). Les fichiers piégés reçoivent un code précis : 422 `document_unreadable` pour l'entité XML externe, l'expansion d'entités, l'archive imbriquée, le chemin en `..` et le DOCX tronqué ; 413 pour les archives au-delà des plafonds ; 415 pour les macros et le XLSX. La relation externe, l'objet OLE et le texte masqué sont lus sans suivre la relation, sans ouvrir l'objet et sans le texte masqué : ces trois fixtures courtes reçoivent la 422 `document_too_short`. Ces cibles sont décidées par l'implémentation (2026-12-04), à confirmer par Baptiste.
+
+Depuis F-36 (DESIGN 0.34, 2026-12-04), les images PNG, JPEG et WebP sont lues par OCR dans le service. Le banc lecture n'a pas de modèle : ses 28 images lisibles (19 pages Wikisource, 3 images Commons, 6 générées) reçoivent la 422 `no_text_detected` qu'un serveur sans OCR renverrait, l'image de 67 Mpx la 413 et le PNG tronqué la 422 `document_unreadable`. Leur lecture par le modèle est mesurée à part, par `quiztonic ocr-check --set images` (payant, environ 0,04 $ : [OCR.md](../../results/OCR.md)) : texte courant lu à 0,6 % d'erreurs, comme les mêmes pages en PDF.
 
 Constats utiles pour la suite :
 

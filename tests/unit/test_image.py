@@ -83,11 +83,11 @@ def test_only_the_listed_decoders_open_a_picture() -> None:
         decode(encoded(Image.new("L", (64, 64), 0), "PNG")[:60], formats=UPLOAD_FORMATS, what="x")
 
 
-def test_large_pictures_shrink_to_the_page_side_small_ones_keep_their_size() -> None:
+def test_pictures_are_scaled_to_the_page_side_like_a_rendered_pdf_page() -> None:
     big = decode(encoded(Image.new("L", (3000, 1500), 90), "PNG"), formats=UPLOAD_FORMATS, what="x")
     assert decode_png(picture_png(big, 1754)).shape == (877, 1754)
-    small = decode(encoded(Image.new("L", (300, 200), 90), "PNG"), formats=UPLOAD_FORMATS, what="x")
-    assert decode_png(picture_png(small, 1754)).shape == (200, 300)
+    small = decode(encoded(Image.new("L", (200, 300), 90), "PNG"), formats=UPLOAD_FORMATS, what="x")
+    assert decode_png(picture_png(small, 1754)).shape == (1754, 1169)
 
 
 def test_composed_page_lays_each_picture_region_in_its_box_on_white() -> None:
@@ -123,3 +123,40 @@ def test_a_jpeg_is_reduced_to_the_smallest_scale_that_covers_the_size_asked() ->
     )
     reduce_jpeg(flat, (100, 100))
     assert flat.size == (4000, 3000)  # a PNG decodes whole
+
+
+# --- an uploaded image of text (F-36) ---------------------------------------------------------
+
+
+def test_an_image_is_one_page_without_text_and_carries_its_ocr_page() -> None:
+    from quiztonic.config import Limits
+    from quiztonic.ingestion.image import read_image
+
+    photo = encoded(Image.new("RGB", (4000, 3000), (240, 240, 240)), "JPEG", quality=80)
+    [page] = read_image(photo, Limits())
+    assert page.text is None and page.skip_reason == "image" and page.image is None
+    [page] = read_image(photo, Limits(), ocr_side_px=1754)
+    assert decode_png(page.image or b"").shape == (1316, 1754)  # the page side
+
+
+def test_image_upload_limits_and_damage() -> None:
+    from quiztonic.config import Limits
+    from quiztonic.domain.errors import DocumentUnreadable
+    from quiztonic.ingestion.image import read_image
+
+    png = encoded(Image.new("L", (64, 64), 0), "PNG")
+    with pytest.raises(PayloadTooLarge, match="above the maximum of 1048576 bytes"):
+        read_image(png + bytes(1024 * 1024), Limits(max_file_mb=1))
+    with pytest.raises(PayloadTooLarge, match="The image is above the maximum of 50 million"):
+        read_image(png_header_only(8000, 7000), Limits(), ocr_side_px=1754)
+    with pytest.raises(DocumentUnreadable, match="could not be decoded"):
+        read_image(png[:50], Limits(), ocr_side_px=1754)
+
+
+def test_without_ocr_an_image_is_422_no_text_detected() -> None:
+    from quiztonic.config import Limits
+    from quiztonic.domain.errors import NoTextDetected
+    from quiztonic.ingestion.sources import FileSource, ingest
+
+    with pytest.raises(NoTextDetected, match="only OCR reads it, and OCR is not enabled"):
+        ingest(FileSource(data=encoded(Image.new("L", (64, 64), 255), "WEBP")), Limits())

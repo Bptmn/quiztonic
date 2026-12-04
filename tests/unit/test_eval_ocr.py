@@ -1,11 +1,14 @@
 """OCR measurement (``evals/ocr.py``): scoring, cases and the product path, offline."""
 
+import base64
+import io
 import random
 import re
 from pathlib import Path
 
 import pypdfium2 as pdfium
 import pytest
+from PIL import Image
 
 from evals.ocr import (
     OcrCase,
@@ -24,6 +27,7 @@ from evals.ocr import (
 from quiztonic.config import Limits, Settings
 from quiztonic.ingestion.pdf import extract_pdf_pages
 from quiztonic.llm.ocr import PageTranscription
+from quiztonic.png import decode_png
 from tests.support.fakes import ScriptedVisionModel, transcribe
 from tests.support.service import build_service
 
@@ -76,6 +80,7 @@ def test_cer_is_the_distance_over_the_truth_length():
 
 def test_case_sets_are_validated():
     assert parse_sets(["latency", "wikisource"]) == ["wikisource", "latency"]
+    assert parse_sets(["latency", "images"]) == ["images", "latency"]
     with pytest.raises(ValueError, match="unknown case set 'scans'"):
         parse_sets(["scans"])
 
@@ -105,7 +110,7 @@ def case(truth: dict[int, str] | None = None) -> OcrCase:
         set="synthetic",
         language="fr",
         categories=("pdf",),
-        pdf=DRAWN,
+        data=DRAWN,
         truth=truth if truth is not None else TRUTH,
     )
 
@@ -140,6 +145,37 @@ async def test_ocr_check_scores_the_text_the_product_would_use(settings: Setting
     assert stats.cost_per_ocr_page == pytest.approx(0.0005)
     markdown = report_to_markdown(report)
     assert "Scans générés" in markdown and "| drawn | 4 | failed |" in markdown
+
+
+async def test_an_image_case_is_its_one_page_at_the_page_side(settings: Settings):
+    # F-36: an image upload is read as it is sent, scaled to the page side like a PDF page.
+    buffer = io.BytesIO()
+    Image.new("RGB", (900, 1200), "white").save(buffer, "JPEG")
+    photo = OcrCase(
+        id="photo",
+        set="images",
+        language="fr",
+        categories=("image", "ocr_truth"),
+        data=buffer.getvalue(),
+        truth={1: TRUTH[2]},
+        file_format="image",
+    )
+    model = ScriptedVisionModel("vendor/vision", transcribe({1: TRUTH[2]}))
+    report = await run_ocr_check(
+        [photo], settings=settings, model=model, budget_usd=1.0, sets=["images"]
+    )
+    [page] = report.pages
+    assert page.status == "read" and page.cer == 0.0 and report.cases[0].ocr_pages == 1
+    [image] = [
+        part["image_url"]["url"]
+        for message in model.messages[0]
+        if isinstance(message.content, list)
+        for part in message.content
+        if isinstance(part, dict) and part.get("type") == "image_url"
+    ]
+    png = base64.b64decode(image.split(",", 1)[1])
+    assert decode_png(png).shape == (1754, 1316)
+    assert "Images de pages Wikisource, texte courant" in report_to_markdown(report)
 
 
 async def test_ocr_check_stops_at_the_budget(settings: Settings):

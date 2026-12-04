@@ -1,4 +1,4 @@
-"""``quiztonic ocr-check``: the OCR of the reading bench's scanned pages, measured (DESIGN 4.2)."""
+"""``quiztonic ocr-check``: OCR of the reading bench's scans and images, measured (DESIGN 4.2)."""
 
 import asyncio
 from enum import StrEnum
@@ -23,6 +23,7 @@ class OcrCaseSet(StrEnum):
 
     wikisource = "wikisource"
     synthetic = "synthetic"
+    images = "images"
     latency = "latency"
 
 
@@ -59,7 +60,8 @@ def ocr_check_command(
     ),
     langsmith: LangSmithFlag = False,
 ) -> None:
-    """Measure the OCR of PDF pages: error rate, cost and latency (costs real money)."""
+    """Measure the OCR of PDF pages and images: error rate, cost and latency (costs real
+    money)."""
     if budget_usd <= 0:
         raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
     import_evals()

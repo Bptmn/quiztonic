@@ -128,6 +128,64 @@ async def test_pdf_with_too_many_pages_for_ocr_is_413(
     assert model.calls == []
 
 
+def _photo_jpeg() -> bytes:
+    import io
+
+    from PIL import Image
+
+    buffer = io.BytesIO()
+    Image.new("RGB", (1200, 900), (250, 250, 245)).save(buffer, "JPEG", quality=90)
+    return buffer.getvalue()
+
+
+async def test_image_is_read_by_ocr_as_its_one_page(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    text = "Les stomates sont de petites ouvertures sur la face inférieure des feuilles. " * 8
+    model = ScriptedVisionModel("vendor/vision", transcribe({1: text}))
+    async with make_client(api_settings, build_service(api_settings, ocr=model)) as client:
+        r = await client.post(
+            "/v1/quizzes/from-file",
+            # The declared type and the name do not matter: the content is a JPEG.
+            files={"file": ("photo.png", _photo_jpeg(), "application/octet-stream")},
+            data={"options": json.dumps({"count": 2, "seed": 5})},
+            headers=AUTH,
+        )
+    assert r.status_code == 200, r.text
+    report = r.json()["report"]
+    assert model.calls == [1] and report["ocr_pages"] == [1]
+    assert report["cost"]["by_task"]["ocr"]["calls"] == 1
+    citations = [c for q in r.json()["quiz"]["questions"] for c in q["citations"]]
+    assert citations and all(c["page"] == 1 and c["origin"] == "ocr" for c in citations)
+
+
+async def test_image_without_ocr_or_without_text_is_422_no_text_detected(
+    api_settings: Settings, make_client: Callable[..., Any]
+) -> None:
+    async with make_client(api_settings, build_service(api_settings)) as client:
+        no_ocr = await client.post(
+            "/v1/quizzes/from-file", files={"file": ("photo.jpg", _photo_jpeg())}, headers=AUTH
+        )
+    assert no_ocr.status_code == 422 and no_ocr.json()["code"] == "no_text_detected"
+    assert "OCR is not enabled" in no_ocr.json()["detail"]
+    model = ScriptedVisionModel("vendor/vision", transcribe({}))
+    async with make_client(api_settings, build_service(api_settings, ocr=model)) as client:
+        empty = await client.post(
+            "/v1/quizzes/from-file", files={"file": ("photo.jpg", _photo_jpeg())}, headers=AUTH
+        )
+    assert empty.status_code == 422 and empty.json()["code"] == "no_text_detected"
+    assert empty.json()["detail"].startswith("OCR found no readable text in the image.")
+
+
+async def test_damaged_image_is_422_document_unreadable(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("photo.jpg", _photo_jpeg()[:400])},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "document_unreadable"
+
+
 async def test_spreadsheet_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
     from evals.corpus.ooxml import xlsx
 

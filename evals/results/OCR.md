@@ -1,6 +1,6 @@
-# OCR des pages PDF sans texte : choix du modèle et mesures (2026-12-04)
+# OCR des pages PDF sans texte et des images : choix du modèle et mesures (2026-12-04)
 
-> **État au 2026-12-04** : à jour — décrit l'OCR en production (DESIGN C-36) : modèle, qualité, coût par page, plafonds. Le point 3 reste à faire : aucune référence du banc qualité n'a encore été mesurée sur le texte lu avec l'OCR.
+> **État au 2026-12-04** : à jour — décrit l'OCR en production (DESIGN C-36, et C-41 pour les images envoyées) : modèle, qualité, coût par page, plafonds. Le point 3 reste à faire : aucune référence du banc qualité n'a encore été mesurée sur le texte lu avec l'OCR.
 
 ## En bref
 
@@ -12,6 +12,7 @@
 - **Quiz complets.** Quatre PDF à pages scannées ou vectorisées ont donné chacun 10 questions sur 10, toutes leurs citations des pages OCRisées se résolvent. Sur 30 pages scannées, le quiz coûte 0,065 $, dont 0,043 $ d'OCR (66 %) ; sur 1 à 4 pages, l'OCR pèse 6 à 20 % du coût.
 - **Un piège trouvé et corrigé.** Sans limite de longueur, le modèle se mettait parfois à répéter sans fin les points de suite d'une table des matières (« Préface ........ 7 »). Deux pages sur 19 n'ont jamais rendu de réponse et ont pu être facturées jusqu'au bout. Le prompt demande maintenant d'écrire ces points « ... », et chaque page est limitée à 8 000 jetons écrits. Les deux pages passent maintenant en moins de 2 s.
 - **Plus robuste, d'après l'étude des outils open source.** Une transcription coupée, vide alors que la page porte du texte, ou qui boucle est maintenant refusée et relue une fois ; une page que le modèle voit couchée est remise à l'endroit et relue ; si plus de la moitié des pages qui portent du texte sont perdues, la requête échoue avec un message clair au lieu de livrer un quiz sur un bout du document. Mesuré à nouveau : même qualité, aucun échec, deux pages relues à l'endroit, pour 0,0001 $ de plus par page.
+- **Images envoyées (F-36, section dédiée plus bas).** Une photo ou une capture PNG, JPEG ou WebP se lit comme une page PDF : 0,6 % d'erreurs sur le texte courant, 0,0015 $ par image. Une petite image est agrandie à 1 754 pixels : gardée à sa taille, une page dactylographiée dense perdait un tiers de son texte.
 - **Taille des images : 1 754 pixels sur le plus grand côté** (une page A4 à 150 dpi), quel que soit le format du papier. 1 288 pixels, la taille d'un outil open source de référence, ne coûte pas moins avec Gemini et lit moins bien une page de formules.
 
 ### Ce que Baptiste doit décider
@@ -127,6 +128,33 @@ Quatre PDF, 10 questions demandées, génération `anthropic/claude-haiku-5.5`, 
 
 Aucune page en échec, aucun avertissement. La latence vient surtout de la génération et de la vérification, pas de l'OCR.
 
+## Images envoyées (F-36)
+
+Une image PNG, JPEG ou WebP envoyée passe par la même chaîne qu'une page PDF sans texte : une image vaut une page, lue par le même modèle avec le même prompt. Le jeu `images` d'`ocr-check` envoie 28 images du corpus telles qu'un utilisateur les enverrait :
+
+- les 19 pages Wikisource en JPEG, sans PDF autour (décodées et mises à la taille par Pillow, pas rendues par PDFium) ;
+- trois conversions de ces pages : WebP, PNG en niveaux de gris, et une photo enregistrée couchée avec son orientation EXIF, comme le fait un téléphone ;
+- deux captures d'écran générées (un cours de Python, un texte qui contient une injection) et une page blanche ;
+- trois images de Wikimedia Commons sans vérité de référence (deux tableaux noirs écrits à la main, une capture de page Wikipédia), mesurées seulement en temps et en coût.
+
+Résultat (rapport `2026-12-04_ocr_google-gemini-3.1-flash-lite_1754px_p6a881e_images-2`, dépense 0,039 $) :
+
+| Groupe | Images | Erreurs (CER) | Images ≤ 3 % | Coût par image | Durée médiane |
+|---|---|---|---|---|---|
+| Pages Wikisource et leurs conversions, texte courant | 16 | 0,6 % | 16/16 | 0,0015 $ | 2,0 s |
+| Pages Wikisource, formules, tableaux, figure | 6 | 5,2 % | 1/6 | 0,0016 $ | 2,5 s |
+| Captures d'écran | 2 | 0,0 % | 2/2 | 0,0014 $ | 2,4 s |
+
+- **Comme en PDF.** Les mêmes pages, enveloppées dans un PDF, donnaient 0,6 % sur le texte courant et 4,5 % sur les formules et tableaux (l'écart sur les formules vient d'une page de calcul différentiel déjà instable, 4,5 % à 11,7 % selon la taille, voir C-36).
+- **Photo couchée** : remise droite par l'orientation EXIF avant l'OCR, lue à 0,4 %, comme la page droite. **WebP et PNG gris** : lus comme le JPEG d'origine.
+- **Page blanche** : le modèle répond qu'il n'y a pas de texte ; le produit renvoie alors une 422 `no_text_detected`.
+- **Tableaux noirs** : les formules manuscrites d'un cours de cryptographie sont lues (environ 300 caractères) ; le tableau en espagnol ne porte que « TECNOLOGIA 2 », trop court pour un quiz (422 `document_too_short`).
+- **Aucun échec, aucune seconde chance** : 2 s par image en médiane, loin du budget de 25 s de l'OCR.
+
+**Taille de l'image : agrandie à 1 754 pixels, pas gardée telle quelle.** La première version gardait une image plus petite que 1 754 pixels à sa taille, pour ne pas payer de jetons d'image sans détail en plus. Sur une page dactylographiée dense (1 280 × 1 663 pixels, une liste d'errata de 6 500 caractères), le modèle a sauté un tiers du texte, en silence, et exactement de la même façon sur trois relectures (température 0 : le modèle est déterministe). La même page passée en PDF est lue en entier, rendue à 1 663 pixels (0,7 %) comme à 1 754 (0,9 %) : ce n'est donc pas la taille elle-même, mais la page est fragile et la chaîne a été mesurée à 1 754 pixels. Agrandie à 1 754 pixels, l'image est lue à 0,8 %, et deux autres petites images s'améliorent ou restent égales (un poème de Baudelaire passe de 5,3 % à 1,7 %). Gemini facture une image au même prix quelle que soit sa taille : l'agrandir ne coûte rien (0,0015 $ par image dans les deux versions). Rapport de la première version : `…_images` ; relectures et contrôle en PDF à 1 663 pixels : non versionnés, 0,017 $.
+
+**Limite.** Une omission silencieuse reste possible sur une page dense, quelle que soit la taille : rien ne la détecte aujourd'hui, ni pour une image ni pour une page PDF. Comparer la longueur de la transcription à la quantité d'encre de la page serait une piste (suite possible).
+
 ## Limites
 
 - **Peu de pages réelles difficiles.** Les 19 pages de Wikisource sont des imprimés propres. Les scans difficiles (travers, basse résolution, photo) sont générés à partir de pages nettes : ils testent la robustesse aux défauts d'image, pas une vraie photo de cours manuscrite ou mal éclairée. L'écriture manuscrite n'est pas mesurée.
@@ -141,7 +169,7 @@ Aucune page en échec, aucun avertissement. La latence vient surtout de la gén�
 - Donner dans le rapport de génération l'état de chaque page (lue par le texte, lue par OCR, relue, perdue, et pourquoi) : recommandation R4 de l'étude open source.
 - Durcir les balises qui entourent les passages dans les prompts de génération et de vérification, avec un identifiant tiré de l'empreinte du texte (R1, point 7) : demande un run `smoke` puis un run `dev` du benchmark (environ 0,6 $).
 - Trouver de vrais PDF à couche texte ratée (marques `(cid:N)`, bruit de scan) sous licence ouverte, pour calibrer les deux détecteurs sur autre chose que des exemples construits.
-- Images de texte en entrée (F-36) : même chaîne, une image valant une page.
+- Détecter une transcription anormalement courte pour la quantité d'encre de la page (omission silencieuse d'un bloc, vue sur une image dense, F-36).
 
 ## Reproduire
 
@@ -151,6 +179,7 @@ LANGSMITH_TRACING=false uv run --env-file .env quiztonic ocr-check --budget-usd 
 LANGSMITH_TRACING=false uv run --env-file .env quiztonic ocr-check --budget-usd 0.09 --side-px 1288
 LANGSMITH_TRACING=false uv run --env-file .env quiztonic ocr-check --budget-usd 0.06 --set latency
 LANGSMITH_TRACING=false uv run --env-file .env quiztonic ocr-check --budget-usd 0.05 --model anthropic/claude-haiku-5.5
+LANGSMITH_TRACING=false uv run --env-file .env quiztonic ocr-check --budget-usd 0.10 --set images
 ```
 
 Rapports bruts, une page par ligne avec sa transcription : `evals/results/ocr/`.
