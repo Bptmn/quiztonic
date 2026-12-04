@@ -3,6 +3,7 @@
 from collections.abc import Sequence
 from typing import Self
 
+from langchain_core.runnables import RunnableLambda
 from langchain_core.runnables.config import var_child_runnable_config
 
 from quiztonic.config import Settings
@@ -37,6 +38,23 @@ class CostedModel(ScriptedStructuredModel):
         return result
 
 
+class TracedModel(CostedModel):
+    """Scripted model called through a LangChain runnable, as the OpenRouter adapter calls
+    ``ChatOpenRouter``: LangSmith records one run per call, nested wherever the call happens."""
+
+    async def ainvoke(
+        self, messages: Sequence[object], schema: type[T], *, timeout_s: float, tags: Sequence[str]
+    ) -> T:
+        scripted = super()
+
+        async def call(_: object) -> T:
+            return await scripted.ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)
+
+        runnable = RunnableLambda(call, name=self.model_id)
+        result: T = await runnable.ainvoke(list(messages), config={"tags": list(tags)})
+        return result
+
+
 class CostedEmbeddings(FakeEmbeddings):
     """Fake embeddings that record one embeddings call per batch on the request's tracker."""
 
@@ -58,15 +76,18 @@ def build_service(
     gen: Script = always_valid,
     ver: Script = always_pass,
     blind: Script = blind_none_defensible,
+    traced: bool = False,
 ) -> QuizService:
-    verifier = CostedModel("test/verifier", ver, "verification")
+    """``traced=True`` routes each model call through a LangChain runnable (``TracedModel``)."""
+    model = TracedModel if traced else CostedModel
+    verifier = model("test/verifier", ver, "verification")
     return QuizService(
         settings=settings,
         models=ModelSet(
-            generation=CostedModel("test/generator", gen, "generation"),
+            generation=model("test/generator", gen, "generation"),
             verification=verifier,
             judge=verifier,
-            blind=CostedModel("test/blind", blind, "blind"),
+            blind=model("test/blind", blind, "blind"),
         ),
         embeddings=CostedEmbeddings(),
     )

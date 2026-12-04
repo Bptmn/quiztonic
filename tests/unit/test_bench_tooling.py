@@ -698,7 +698,7 @@ async def test_run_tier_records_a_run_with_its_pins(
 
     monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
     results = tmp_path / "results"
-    common: dict[str, Any] = {"use_judge": False, "use_langsmith": False, "results_dir": results}
+    common: dict[str, Any] = {"use_judge": False, "results_dir": results}
 
     written = await run_tier(fresh, "smoke", settings, budget_usd=0.5, **common)
 

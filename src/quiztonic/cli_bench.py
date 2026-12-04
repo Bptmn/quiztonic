@@ -15,6 +15,7 @@ from typing import Annotated
 
 import typer
 
+from quiztonic.cli_tracing import LangSmithFlag, command_tracing
 from quiztonic.config import ReasoningEffort
 
 bench_app = typer.Typer(
@@ -140,9 +141,7 @@ def run_command(
     reason: Annotated[
         str | None, typer.Option(help="Milestone that justifies reading the test split.")
     ] = None,
-    no_langsmith: Annotated[
-        bool, typer.Option("--no-langsmith", help="Do not send a LangSmith experiment.")
-    ] = False,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Run a tier against the real models and record it (paid: estimate first)."""
     bench = _bench(dataset)
@@ -153,18 +152,18 @@ def run_command(
 
     configure_logging()
     try:
-        written = asyncio.run(
-            run_tier(
-                bench,
-                tier,
-                _eval_settings(),
-                budget_usd=budget_usd,
-                use_judge=judge,
-                use_langsmith=not no_langsmith,
-                repeat=repeat,
-                reason=reason,
+        with command_tracing(langsmith):  # one trace per document when on
+            written = asyncio.run(
+                run_tier(
+                    bench,
+                    tier,
+                    _eval_settings(),
+                    budget_usd=budget_usd,
+                    use_judge=judge,
+                    repeat=repeat,
+                    reason=reason,
+                )
             )
-        )
     except (BudgetExceeded, SplitReadRefused) as exc:
         typer.echo(f"Refused: {exc}", err=True)
         raise typer.Exit(code=2) from None
@@ -357,6 +356,7 @@ def annotate_llm_command(
     retry_wait_s: Annotated[
         float, typer.Option(min=0.0, help="Wait before a retry, times the attempt number.")
     ] = 30.0,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Label the items with a model, one call per whole document (paid: estimate first)."""
     if budget_usd <= 0:
@@ -410,7 +410,9 @@ def annotate_llm_command(
                 retry_wait_s=retry_wait_s,
             )
 
-    run = asyncio.run(_run())
+    inputs = {"model": model, "dataset": dataset, "items": items.name}
+    with command_tracing(langsmith, root="bench annotate-llm", inputs=inputs):
+        run = asyncio.run(_run())
     out.write_text(run.to_json(), encoding="utf-8")
     typer.echo(
         f"Labels written: {out} ({len(run.labels)}/{len(drawn)} items, "
@@ -482,6 +484,7 @@ def belebele_command(
         typer.Option(help="Report folder (default: evals/results/<dataset>/components)."),
     ] = None,
     concurrency: Annotated[int, typer.Option(min=1, help="Parallel verifications.")] = 10,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Verify the Belebele sample, clean and with a wrong key (paid: ~0.0004 $ a verification)."""
     if budget_usd <= 0:
@@ -541,7 +544,9 @@ def belebele_command(
                 out_dir=folder,
             )
 
-    report = asyncio.run(_run())
+    inputs = {"model": settings.models.verification, "dataset": dataset}
+    with command_tracing(langsmith, root="bench belebele", inputs=inputs):
+        report = asyncio.run(_run())
     clean, planted = report.counts["clean"]["all"], report.counts["wrong_key"]["all"]
     typer.echo(f"Report written: {folder / report_stem(report)}.md (and the .json next to it)")
     typer.echo(
@@ -628,6 +633,7 @@ def judge_calibrate_command(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Show the sample and its estimate, call nothing.")
     ] = False,
+    langsmith: LangSmithFlag = False,
 ) -> None:
     """Judge the verifier reference items and planted defects, score against the labels (paid)."""
     if split not in ("dev", "test"):
@@ -769,7 +775,10 @@ def judge_calibrate_command(
             )
             return write_reports(report, folder)
 
-    typer.echo(f"Report written: {asyncio.run(_run())} (and the .json next to it)")
+    inputs = {"model": settings.models.judge, "dataset": dataset, "split": split}
+    with command_tracing(langsmith, root="bench judge-calibrate", inputs=inputs):
+        written = asyncio.run(_run())
+    typer.echo(f"Report written: {written} (and the .json next to it)")
 
 
 @bench_app.command("judge-report")
