@@ -1,0 +1,1243 @@
+{
+  "day": "2026-12-04",
+  "model": "openai/gpt-5.4-nano",
+  "reasoning": "none",
+  "prompt": "e6b946a4af75",
+  "max_output_tokens": 8000,
+  "dpi": 150,
+  "budget_s": 25.0,
+  "max_concurrency": 10,
+  "sets": [
+    "wikisource",
+    "synthetic"
+  ],
+  "budget_usd": 0.08,
+  "spent_usd": 0.06609782,
+  "stopped_by_budget": false,
+  "cases": [
+    {
+      "case": "ws-fr-encyclopedie-t1-p097",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.12089558294974267,
+      "ocr_s": 14.774877459043637,
+      "cost_usd": 0.00343705,
+      "error": null
+    },
+    {
+      "case": "ws-fr-encyclopedie-t1-p007",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.11177233303897083,
+      "ocr_s": 10.1928940420039,
+      "cost_usd": 0.0022862,
+      "error": null
+    },
+    {
+      "case": "ws-fr-verne-tdm-p014",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.1554628750309348,
+      "ocr_s": 6.061888874974102,
+      "cost_usd": 0.0015087,
+      "error": null
+    },
+    {
+      "case": "ws-fr-lavoisier-p077",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.0697950420435518,
+      "ocr_s": 3.527008416946046,
+      "cost_usd": 0.00109405,
+      "error": null
+    },
+    {
+      "case": "ws-fr-rdm-1870-t90-p722",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.08717683295253664,
+      "ocr_s": 4.313535000081174,
+      "cost_usd": 0.0012587,
+      "error": null
+    },
+    {
+      "case": "ws-fr-baudelaire-1861-p324",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.032757333014160395,
+      "ocr_s": 5.563370249932632,
+      "cost_usd": 0.00155715,
+      "error": null
+    },
+    {
+      "case": "ws-fr-poincare-meca-celeste-p034",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.13118600007146597,
+      "ocr_s": 4.514903333969414,
+      "cost_usd": 0.0014168,
+      "error": null
+    },
+    {
+      "case": "ws-fr-hoff-chimie-physique-p008",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.04955558304209262,
+      "ocr_s": 3.754218832938932,
+      "cost_usd": 0.0012537,
+      "error": null
+    },
+    {
+      "case": "ws-fr-sarthe-t1-p460",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.14648741704877466,
+      "ocr_s": 5.4163090829970315,
+      "cost_usd": 0.0014358,
+      "error": null
+    },
+    {
+      "case": "ws-en-eb1911-v01-p100",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.1131285410374403,
+      "ocr_s": 14.496266750036739,
+      "cost_usd": 0.00323195,
+      "error": null
+    },
+    {
+      "case": "ws-en-eb1911-v01-p945",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.06582212494686246,
+      "ocr_s": 2.2676216670079157,
+      "cost_usd": 0.00077675,
+      "error": null
+    },
+    {
+      "case": "ws-en-origin-1859-p144",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.06862170901149511,
+      "ocr_s": 3.9745668339310214,
+      "cost_usd": 0.0012726,
+      "error": null
+    },
+    {
+      "case": "ws-en-psm-v01-p071",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.10774704196956009,
+      "ocr_s": 5.5535955829545856,
+      "cost_usd": 0.00144205,
+      "error": null
+    },
+    {
+      "case": "ws-en-leaves-of-grass-1855-p019",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.21287612488958985,
+      "ocr_s": 4.105037000030279,
+      "cost_usd": 0.00118905,
+      "error": null
+    },
+    {
+      "case": "ws-en-calculus-made-easy-p029",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.07908466598019004,
+      "ocr_s": 3.5819716670084745,
+      "cost_usd": 0.0010899,
+      "error": null
+    },
+    {
+      "case": "ws-en-granville-calculus-p053",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.18549541698303074,
+      "ocr_s": 1.4343688340159133,
+      "cost_usd": 0.00073055,
+      "error": null
+    },
+    {
+      "case": "ws-en-federalist-dawson-p197",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.17815270798746496,
+      "ocr_s": 4.006086417008191,
+      "cost_usd": 0.0011975,
+      "error": null
+    },
+    {
+      "case": "ws-en-wealth-of-nations-v1-p015",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.18084283301141113,
+      "ocr_s": 4.936808750033379,
+      "cost_usd": 0.00130965,
+      "error": null
+    },
+    {
+      "case": "ws-en-hr-rep-94-1476-errata-p001",
+      "set": "wikisource",
+      "pages": 1,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.06751845893450081,
+      "ocr_s": 14.063220499898307,
+      "cost_usd": 0.0034688,
+      "error": null
+    },
+    {
+      "case": "gen-fr-pdf-scan-copier",
+      "set": "synthetic",
+      "pages": 4,
+      "ocr_pages": 4,
+      "failed": 0,
+      "render_s": 0.21727837494108826,
+      "ocr_s": 5.494896457996219,
+      "cost_usd": 0.0054817500000000005,
+      "error": null
+    },
+    {
+      "case": "gen-fr-pdf-scan-skewed",
+      "set": "synthetic",
+      "pages": 4,
+      "ocr_pages": 4,
+      "failed": 0,
+      "render_s": 0.19287525000981987,
+      "ocr_s": 6.1746866250177845,
+      "cost_usd": 0.00588175,
+      "error": null
+    },
+    {
+      "case": "gen-en-pdf-scan-low-dpi",
+      "set": "synthetic",
+      "pages": 4,
+      "ocr_pages": 4,
+      "failed": 0,
+      "render_s": 0.17257366597186774,
+      "ocr_s": 5.255250582937151,
+      "cost_usd": 0.0048955000000000005,
+      "error": null
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "pages": 4,
+      "ocr_pages": 4,
+      "failed": 0,
+      "render_s": 0.19477466598618776,
+      "ocr_s": 6.789115041960031,
+      "cost_usd": 0.00519925,
+      "error": null
+    },
+    {
+      "case": "gen-fr-pdf-phone-photo",
+      "set": "synthetic",
+      "pages": 3,
+      "ocr_pages": 3,
+      "failed": 0,
+      "render_s": 0.13064674998167902,
+      "ocr_s": 4.487835417035967,
+      "cost_usd": 0.00352495,
+      "error": null
+    },
+    {
+      "case": "gen-fr-pdf-wikisource-sandwich",
+      "set": "synthetic",
+      "pages": 3,
+      "ocr_pages": 3,
+      "failed": 0,
+      "render_s": 0.35554658295586705,
+      "ocr_s": 7.692469249945134,
+      "cost_usd": 0.0047598499999999995,
+      "error": null
+    },
+    {
+      "case": "gen-mixed-pdf-text-and-scan",
+      "set": "synthetic",
+      "pages": 3,
+      "ocr_pages": 1,
+      "failed": 0,
+      "render_s": 0.16606795799452811,
+      "ocr_s": 4.893887375015765,
+      "cost_usd": 0.00099807,
+      "error": null
+    },
+    {
+      "case": "vector-fr-revolution-francaise",
+      "set": "synthetic",
+      "pages": 3,
+      "ocr_pages": 3,
+      "failed": 0,
+      "render_s": 0.19269054103642702,
+      "ocr_s": 5.302802165970206,
+      "cost_usd": 0.00439975,
+      "error": null
+    }
+  ],
+  "pages": [
+    {
+      "case": "ws-fr-encyclopedie-t1-p097",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "two_columns",
+        "table",
+        "old_print"
+      ],
+      "status": "read",
+      "cer": 0.06271062271062271,
+      "distance": 428,
+      "truth_chars": 6825,
+      "duration_s": 14.77177616697736,
+      "cost_usd": 0.00343705,
+      "text": "38\n\nA B R\n\nabroger toutes ces monnoies de compte, on se fert des caracteres suívans.\n\nLivres de gros.\n\nRíffdales\nFlorins d'or.\n\nFlorins.\nSons de gros.\nSous communs.\n\nDeníers de gros.\n\nAbréviations pour les Poids.\n\nSchipponţ, poids de trois cens livres. Schipţ. Lipfont, poids de quinze livres. Quintal, poids de cent livres.\nLa livre de deux marcs ou 16 onces. Saut ou Pierre, poids de huit livres. ABREUVER un vaisseau, c'est y jetter de l'eau, après qu'il est achevé de contruire, & l'en remplir entre le franchord & le lerrage pour éprouver s'il est bien étanché, & s'il n'y a pas de voie d'eau. (Z)\n\nABREUVER, est aussi le même qu'arrofer; on le dit particulierement des prés où l'on fait d'abord vermir l'eau d'une riviere, d'une source, ou d'un ruiffeau dans une grande rigole ou canal fiitê à la partie fupérieure des terres, & divise ensuite par les ramications de petits canaux dans toute l'étenduë d'un pré. Cette maniere d'abreuver les prairies établie en Provènce & en Languedoc les rend extrémement fertiles lorsqu'ellẽ est faite à propos. La trop grande quantité d'eau, si elle y fejournoit, rendroit les prés marécageux. (K)\n\nAbreuver un cheval, c'est-à-dire le faire boire; ce qu'il faut avoir soin de faire deux fois par jour. (V)\n* ABREUVE R. Les Verífieurs difenst d'une lamiere pourchque de verrins qu'ils mettent sur le bois, qu'elle l'abreuve.\n\n* ABREUVOIR ou GOUTT IERE, défaut des arbres qui vient d'une altération des fibres lign¿ques qui s'est produite anciennement, & n'a pas occasionné quelque cicatrice qui ait changé la forme extérieure de l'arbre. L'abreuvoir a la même cause que la gélívuire. Voyez l'article GELIVURE.\n\nABREUVOIR, i. m. On appelle ainsi un lieu choisi & formé en pente au bord de l'eau, pour y mener boire ou baigner les chevaux. Les abreuvoirs font ordinairement pavés & bordés en barriere. On dit : mener, ce cheval à l'abreuvoir ou à l'eau. (V)\n\nABREUVOIR, lieu où les oiseaux vont boire : on dit prendre les oiseaux à l'abeuvoir. Pour rétablir à cette chasse, il faut choisir un endroit fréquenté par les petits oiseaux, & où il y ait quelque ruisseau le long duquel on cherche l'endroit le plus commode pour y faire un petit abreuvoir de la longueur d'un filet. & darge environ d'un pied ou d'un piéé demi: on couvre l'eau des deux côtés de l'abreuvoir, de joncs, de chaume ou d'herbes, afin que les oiseaux ióient obligés de boire à l'endroit que l'on a destiné pour l'abreuvoir : on attend qu'ils soient défeinde pour boire; & quand on en voit une quantité, on les enveloppe du filet en tirant une ficelle qui répont à ce filet, & que tient le chaffleur qui est caché ; ou bien l'on couvre l'abreuvoir de petits brins de bois enduits de giũ, & les oiseaux venant se poser sur ces baguettes pour boire plus commodément, se trouvent pris.\n\nL'heure la plus convenable pour tendre à l'abreuvoir, est depuis dix heures du matin jusqu'à onze , & depuis deux heures jusq'à trois aprés midi , & enfin une heure & demie avant le coucher du soleil : alors les oiseaux y viennent en foule,parce que l'heure les présle de se retirer.\n\nA B R\n\nRemarquez que plus la chaleur est grande, meilleure est cette châle.\n\nABREVOIRS, terme de Maconnerie ou d'Archí. fort de petits tranchées faites avec le marteau de Tailleur de Pierres, ou avec la hachete de Maçon, dans les joints & lits des pierres, afın que le mortier ou coulis qu'on met dans ces joints, s'accroche avec les pierres & les lie. Vignole de Daylier, p. 343.(P)\n\nABREX, mot qui se trouve dans une inscription Latine découverte à Langres en 1673, & qui a fait penser à M. Mahudel que Bellorix, dont il est parlé dans cette inscription , étoit un homme d'autorité chez les Langrois, & même qu'il avoit été un de leurs Rois; car il prétend que le mot abrex marque qu'il avoit appliqué la royauté, soit qu'elle fut annuelle & élective chez ces peuples comme parmi quelques autres des Gaules, soit qu'elle fut perpétuelle sans laberno de celui qu'on avoit élu; car si ce n'eût pas été de son propre mouvement qu'il eût renoncé à cette dignité, mais qu'il l'eût quittée après l'expiration du terme, on avoit dit errex , & non pas abrex. Nous ne donnons ceci d'aprés les Mémoires de l'A- cadémie des Belles-Lettres, que comme une conjecture ingénieuse qui n'est pas dénuëe de vraisemblance. (G)\n\nABRI, s. m. C'est enfin qu'on appelle un endroit où l'on peut mouiller à couvert du vent. Ce port eft à l'abri des vents de l'ouest & de nord-ouest. L'anse où nous mouillames est sans aucun abri. Le vent renforçant, nous fûmes nous mettre à l'abri de l'île. Mouiller à l'abri d'une terre.\n\nABRI fe dit aussi du côté du pont où l'on est moins expofé au vent. (Z)\n\nABRICOTIER, 1. m. arbre à fleur en rofe, dont le pitftil devient un fruit à noyau. La fleur est composée de plusieurs feuilles diposées en rofe : le piftil fort du caye lève, & devient un fruit charnu présent rond, aplati sur les côtés & filonné dans sa longueur; ce fruit renferme un noyau offux & aplati, dans lequel il y a une semence. Tournefort, Ing. rei herb. Voyez PLANTE. (I)\n\nABRICOT, est. On en fait des compotes & des confitures fraîches & liquides : son amande sert à faire de la pâte & du ratafîan. Il se multiplie par son noyau, & se greffe sur prunier & sur amandier. On distingue l'abricotier en précoce ou abrip tion, en abricot en épaloitier , à pleins vent. Les abricots violets font les plus beaux & les meilleurs.\n\nLa place la plus convenable aux abricotiers est le plein vent : mais toutes les expofitions en espaliers leur sont bonnes, & ils aiment mieux une terre légere & fablonneuse, qu'une terre plus graffe. (K)\n\n* Compote d'abricots verts. Prenez des abricots verts; remplissez un chaudron d'eau à demi; jettez-y des cendres de bois neuf ou gravélées; faites faire à cette vessive sépt ou huit bouillons; mettez-y vos abricots; remuez-les avec l'écumoire. Quand vous vous appercevrez qu'ils quittent le noyau, mettezles dans de l'eau froide , maniez-les, nettoyez & pafsez dans d'autre eau claire. Faites bouillir de l'eau, dans une poële; jettez-y vos abricots que vous tirerez de l'eau claire. Quand ils feront cuits, vous ferez fondre dans une poële une quantité de sucre clarifié, proportionnée à celle des abricots : cependant vous laisserez égoutter vos abricots entre des serviettes; puis des tirez de la pour les jeter dans le sucre; vous les y laisserez bouillir doucement; bientôt ils verdiront : alors pontez le bouillon; remuez, écûmez, laissez refroidir, & servez.\n\nCompote d'abricots mûrs. Ouvrez vos abricots par la moitié, faites-les cuire en sirop; cafez les noyaux; pilez les amandes ; mettez une demi-livre de sucre pour une douzaine d'abricots dans une poële. Faites fondre ; arrangez vos moitiés d'abricots dans ve filu-"
+    },
+    {
+      "case": "ws-fr-encyclopedie-t1-p007",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "old_print"
+      ],
+      "status": "read",
+      "cer": 0.216481529320589,
+      "distance": 838,
+      "truth_chars": 3871,
+      "duration_s": 10.186872916063294,
+      "cost_usd": 0.0022862,
+      "text": "DISCOURS PRÉLIMINAIRE\nDES'EDIT'EURS.\n\nENCYCLOPÉDIE que nous préférons au Public, est, comme son titre l'annonce, l'Ouvrage d'une société de Gens de Lettres. Nous troirions pouvoir affurer, si nous n'eitions pas du nombre, qu'ils font tous avantageusement connus, ou dignes de l'être. Mais fans vouloir prévenir un jugement qu'il n'appartient qu'aux Savans de porter, il est au moins de notre devoir d'écarter avant toutes chotes l'objection la plus capable de nuire au succès d'une si grande entreprise. Nous déclarons donc, que nous n'avons point eu la témérité de nous charger seuls d'un poids si supérieur à nos forces; & que notre fonction d'Editeurs consiste principalement à mettre en ordre des matériaux dont la partie la plus considérable nous a été ancienement fournie. Nous avons fait essentielle ment la même déclaration aussi du Prospéctus ; mais elle n'auroit peut-être du se trouver à la même déclara i n dans le corrtis du Prospéctus; nous aurions peut-être du se trouver à la même déclara i n dans le corrtis du Prospéctus; nous avons peut-être du se trouver à la même déclara i n dans le cottt i t du Prospéctus; mais elle auroit peut-être du se trouver à la même déclaration i n dans le cottt i t du Prospectus; nous l'avons peut-être du se trouver à la même déclaration i n dans le cottt i t du Prospéctus ; nous auroit peut-être du se trouver à la même déclaration i n dans le cottt i t du Prospéctus; nous l'avons peut-être du se trouver à la même déclaration i n dans le cottt i t du Prospéctus; mais elle auroit peut-être du se trouver à la même déclaration i n dans le cottt i t du Prospéctus.\nPar ce préclaution nous fussions apparemment répondu d'avance à une foule de gens de mondaine, & de manonde, ô d quelques gens de Lettres, qui nous ont demandé comment deux personnes pouvoient maîter de toutes les Sciences & de tous les Arts, & qui néanmoins avoient jetté dans doute les yeux sur le Prospectus, puisqu'ils ont bien voulu l'honorer de leurs éloges. Ainsi le seul moyen d'empêcher fans retour leur objection de reparoître, c'est d'employer, comme nous faisons ici, les premières lignes de notre Ouvrage à la détrui re. Ce début est donc uniquement deftiné à ceux de nos Lecteurs qui ne jugeront pas à propos d'aller plus loin : nous devons aux autres un détail beaucoup plus étendu sur l'exécution de l'Encyclopédie; ils le trouveront dans la suite de ce Discours, avec les noms de chacun de nos collèges, mais ce détail si important par la nature & par la matière, demande à être précédé de quelques refteixions philosophiques.\n\nL'Ouvrage dont nous donnons aujourd'hui le premier volume, a deux objets : comme Encyclopédie, il doit exposer, autant qu'il est possible, l'ordre & l'enchaînement des connoissances humaines : comme Dictionnaire raisonnè des Sciences, des Arts & des Métiers, il doit contenir sur chaque Science & sur chaque Art, soit libéral; soit mécanique, les principes généraux qui en font la base, & les détails les plus essentiels qui en font le corps & la substance. Ces deux points de vue, d'Encyclopédie & de Dictionnaire raisonnè, formeront donc le plan de la division de notre Discours préliminaire. Nous allons les envisager, les suivre l'un après l'autre, & rendre compte des moyens par lesquels on a tâché de satisfaire à ce double objet.\n\nPour peu qu'on ait réfléchi sur la liaison que les découvertes ont entre elles, il est facile d'apercevoir que les Sciences & les Arts se prêtent mutuellement des secours, & qu'il y a par conséquent une chaîne qui les unit. Mais s'il est trouver difficile de réduire à un petit nombre de regles ou de notions générales, chaque Science ou chaque Art en particulier, il ne est pas moins de renfermer en un système qui soit un, les branches infiniment variées de la science humaine.\n\nLe premier pas que nous ayons à faire dans cette recherche, est d'examiner, qu'on nouspermette ce terme, la généalogie & la filiation de nos connoissances, les causes qui ont dû les faire naître, & les caracteres qui les distinguent; en un mot, de remonter jusqu'à l'origine & la génération de nos idées. Indépendamment des secours que nous tirerons de cet examen, pour l'énumeration encyclopédique des Sciences & des Arts, il ne s'auroitêtre déplacé à la tête d'un ouvrage tel que celui-ci.\nOn peut diviser toutes nos connoissances en directes & en recherches. Les directes fontcell e que nous même tout que trouve ... immédiatement sans aucune opération de notre volonté, qui trouvant ouvert es, si on peut parler ainsi, toutes les portes de notre ame, y entrent sans Ce Prospectus a été publié au mois de Novembre 1750.\nTome I."
+    },
+    {
+      "case": "ws-fr-verne-tdm-p014",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "novel"
+      ],
+      "status": "read",
+      "cer": 0.013108614232209739,
+      "distance": 28,
+      "truth_chars": 2136,
+      "duration_s": 6.0588866249891,
+      "cost_usd": 0.0015087,
+      "text": "10 LE TOUR DU MONDE\n\nd'armes dans la maison, aucun ustensile de chasse ou de guerre. Tout y dénotait les habitudes les plus pacifiques.\n\nAprès avoir examiné cette demeure en détail, Passepartout se frotta les mains, sa large figure s'épanouit, et il répéta joyeusement :\n\n« Cela me va ! voilà mon affaire ! Nous nous entendrons parfaitement, Mr. Fogg et moi ! Un homme casanier et régulier ! Une véritable mécanique ! En bien, je ne suis pas fâché de servir une mécanique ! »\n\nIII\n\nOU S'ENGAGE UNE CONVERSATION QUI POURRA COUTER CHER A PHILEAS FOGG.\n\nPhileas Fogg avait quitté sa maison de Saville-row à onze heures et demie, et, après avoir placé cinq cent soixante-quinze fois son pied droit devant son pied gauche et cinq cent soixante-seize fois son pied gauche devant son pied droit, il arriva au Reform-Club, vaste édifice, élevé dans Pall-Mall, qui n'a pas coûté moins de trois millions à bâtir.\n\nPhileas Fogg se rendit aussitôt à la salle à manger, dont les neuf fenêtres s'ouvraient sur un beau jardin aux arbres déjà dorés par l'automne. Là, il prit place à la table habituelle où son couvert l'attendait. Son déjeuner se composait d'un hors-d'œuvre, d'un poisson bouilli relevé d'une « reading sauce » de premier choix, d'un roastbeef écarlate agrémente de condiments « mushroom », d'un gâteau farci de tiges de rhubarbe et de groseilles vertes, d'un morceau de chester, — le tout arrosé de quelques tasses de cet excellent thé, spécialement recueilli pour l'office du Reform-Club.\n\nA midi quarante-sept, ce gentleman se leva et se dirigea vers le grand salon, somptueuse pièce, ornée de peintures richement encadrées. Là, un domestique lui remit le Times non coupé, dont Phileas Fogg opéra le laborieux déplia ge avec une sûreté de main qui dénotait une grande habitude de cette difficile opération. La lecture de ce journal occupa Phileas Fogg jusqu'à trois heures quarante-cinq, et celle du Standard — qui lui succéda — dura jusqu'au dîner. Ce repas s'accomplit dans les mêmes conditions que le déjeuner, avec adjonction de « royal british sauce ».\n\nA six heures moins vingt, le gentleman reparut dans le grand salon et s'absorba dans la lecture du Morning-Chronicle."
+    },
+    {
+      "case": "ws-fr-lavoisier-p077",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "old_print",
+        "running_head"
+      ],
+      "status": "read",
+      "cer": 0.024074074074074074,
+      "distance": 26,
+      "truth_chars": 1080,
+      "duration_s": 3.5249450829578564,
+      "cost_usd": 0.00109405,
+      "text": "ANALYSE DE L'ATMOSPHERE. 33\n\nCHAPITRE II.\n\nAnalyse de l'air de l'atmosphere : sa résolution en deux fluides élástiques, l'un respirable, l'autre non-respirable.\n\nT ELLE est donc à priori la constitution de notre atmosphère ; elle doit être formée de la réunion de toutes les substancses susceptibles de demeurer dans l'état élastique au degré habituel de température & de pression que nous éprouvons. Ces fluides forment une mâsse de matière à peu près homogène, depuis la surface de la terre jusqu'à la plus grande hauteur à laquelle on soit encore parvenu, & dont la densite decroît en raison inverse des poids dont elle est chargée ; mais comme je l'ai dit, il est possible que cette première couche soit recouverte d'une ou de plusieurs autres de fluides très-differens.\n\nIl nous reste maintenant à déterminer quel est le nombre & quelle est la nature des fluides élastiques qui composent cette couche inférieuere que nous habitons ; & c'est sur quoi l'experience va nous éclairer. La Chimie moderne a fait à cet égard un grand pas ; & les détails dans lesquels je vais entrer seront con- C"
+    },
+    {
+      "case": "ws-fr-rdm-1870-t90-p722",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "dense",
+        "periodical"
+      ],
+      "status": "read",
+      "cer": 0.010897435897435897,
+      "distance": 17,
+      "truth_chars": 1560,
+      "duration_s": 4.312111167004332,
+      "cost_usd": 0.0012587,
+      "text": "LA\n\nREUNION DE L'ALSACE\n\nA LA FRANCE\n\nI.\n\nDepuis plus de trois mois, l'Alsace est occupée, saccagée, bom-bardée par un ennemi tel qu'elle n'en vit point depuis les ravageurs de la guerre de trente ans. L'Alsace n'en résiste pas moins avec une constance calme, inébranlable, à l'odieuse invasion (dont la France est le théâtre, et qui émeut à si juste titre le monde civilisé. C'est que l'Alsace est française, et que elle partage la résolution de la mère-patrie dans cette crise suprême où il s'agit non plus seule-ment, pour un peuple, de la défense de son territoire, mais en-core de l'honneur de sa race et de son nom devant l'histoire et la postérité. Ce n'est point d'aujourd'hui que l'Alsace nous donne l'exemple du dévouement et le gage d'une participation complète au sort de la France. La fidélité au pays fut, en d'autres temps dif-ficiles, la loi inviolable de cette noble province, loi sacrée à laquelle on se refuse de croire que puissent faillir des cœurs bien nés, mais dont l'exacte observation ne mérite pas moins la reconnaissance publique. Ne dites donc plus : « Notre Alsace ! » L'Alsace nous ap-partient par droit de famille, par le lien de l'affection, par la com-munauté des destinées; elle nous appartient aussi par la loi du sol et par la foi des traités. La réunion de l'Alsace à la France, vers le milieu du xviiie siècle, ne fut pas une conquête, elle fut le réta-blissement d'un ancien ordre de choses interrompu par les révolu-tions du moyen âge, et l'on verra de quel assentiment fut ac-compagnée cette restitution de l'ordre naturel de la géographie"
+    },
+    {
+      "case": "ws-fr-baudelaire-1861-p324",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "poetry"
+      ],
+      "status": "read",
+      "cer": 0.05783132530120482,
+      "distance": 24,
+      "truth_chars": 415,
+      "duration_s": 5.5627089170739055,
+      "cost_usd": 0.00155715,
+      "text": "TABLE\n\nAr lecteur. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1\n\nSPLEN ET IDÉAL\n\nI. — BÉNÉDICTION. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 II. — L'ALBATROS. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 III. — ÉLÉVATION. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 IV. — CORRESPONDANCES. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17 V. — J'aime le souvenir de ces époques nues. . . . . . . . . . . . . . . . . . . 19 VI. — Les PHARES. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 VII. — La Muse malade. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24 VIII. — La Muse véneale. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26 IX. — Le mauvais Moine. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28 X. — L'ENNEMI. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30 XI. — Le Guignon. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32 XII. — La Vie antérieure. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34 XIII. — Bonheurs en voyage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54 XIV. — L'Homme et la Mer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56 XV. — Don Juan aux enfers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58"
+    },
+    {
+      "case": "ws-fr-poincare-meca-celeste-p034",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "formulas"
+      ],
+      "status": "read",
+      "cer": 0.09967845659163987,
+      "distance": 155,
+      "truth_chars": 1555,
+      "duration_s": 4.513552541960962,
+      "cost_usd": 0.0014168,
+      "text": "22\nCHAPITRE I.\n\nCas particulier du Problème des trois Corps.\n\n9. Revenons au cas particulier du Problème des trois Corps dont il a été question plus haut.\nDeux masses égales, la première à l − μ, la seconde à μ, décrivent deux circonférences concentriques autour de leur centre de gravité commun supposé fixe. La distance constante de ces deux masses est prise pour unité de longueur, de telle façon que les rayons des deux circonférences soient respectivement μ et 1 − μ, que le moyen mouvement soit égal à l'unité.\nSupposons maintenant que dans le plan de ces deux circonférences se meuve une troisième masse, infiniment petite et attirée par les deux premières.\n\nNous prendrons pour origine O le centre commun des deux circonférences, et nous pourront rapporter la position de la troisième masse, soit à deux axes rectangulaires fixes Ox1 et Ox2, soit à deux axes mobiles Oξ et Oη définis comme au n° 2. Le moyen mouvement des deux premières masses étant égal à 1, nous pouvons supposer que l'angle de Oξ et de Ox1 (c'est-à-dire la longueur de la masse μ), est égal à t.\nComme la constante de Gauss est supposée égale à 1, la fonction des forces se réduit à\n\n$V=\\frac{m_1\\mu}{r_1}+\\frac{m_2(1-\\mu)}{r_2}$,\n\nen appelant m3 la masse infiniment petite du troisième corps, r1 la distance des deux corps m1, μ, et r2 la distance du corps m1 au corps de masse 1 − μ, de telle façon que\n\n$r_1^2=r_3^2+(ξ+\\mu-1)^2=[x_2-(1-\\mu)\\sin t]^2+[x_1-(1-\\mu)\\cos t]^2$,\n$r_2^2=\\gamma_2^2+(ξ+\\mu)^2=[x_3+\\mu\\sin t]^2+[x_1+\\mu\\cos t]^2$.\n\nL'équation des forces vives s'écrit alors\n\n$\\frac{y_1^2}{2\\,m_1}+\\frac{y_2^2}{2\\,m_1}-V=\\text{const.}$\n\nConvenons d'appeler — m1 R le premier membre de cette équa-"
+    },
+    {
+      "case": "ws-fr-hoff-chimie-physique-p008",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "science"
+      ],
+      "status": "read",
+      "cer": 0.016138673042438732,
+      "distance": 27,
+      "truth_chars": 1673,
+      "duration_s": 3.7532384999794886,
+      "cost_usd": 0.0012537,
+      "text": "INTRODUCTION\n\n—\n\nMe proposant de faire pendant ces quelques jours une série de leçons sur divers chapitres de la chimie physique, j'utiliserai comme introduction à ces leçons la séance actuelle que vous nommez l'Éducational Conférence.\nJe vous dirai d'abord qu'un de nos meilleurs historiens de la chimie moderne, Liebendurg, dans son Développement de la chimie pendant les vingt dernières années, fait ressortir que ce qui caractérise l'évolution de la science chimique pendant ces quinze ou vingt années, c'est la poussée de plus en plus vigoureuse de la chimie physique, ou, comme d'autres l'appellent, de la chimie générale.\nLaissez-moi vous exposer brièvement la marche ascendante de cette chi-mie physique et son état actuel; permettez que pour cela je m'appuie, en partie au moins, sur mon expérience et mes souvenirs personnels.\n\nLorsque, il y a de cela environ trente ans, j'entrevoyais la chimie pour la première fois, que jeune étudiant de l'Université de Bonn, je m'essayais à celle science sous la direction immédiate d'un de ses plus célèbres repré-sentants, de Kekulé, la chimie était, selon l'arrêt de notre maître, parve-nue à un point mort et n'avait la perspective d'aucun progrès.\nL'existence des atomes, bien que simple déduction indirecte des phéno-mènes chimiques, paraissait solidement établie, appuyée qu'elle était par la conception de la molécule, qui résulte principalement de considérations d'ordre physique. Les détails des relations réciproques des atomes dans la molécule étaient connus, ou tout au moins leur connaissance pour les corps nouveaux ou plus compliqués n'était qu'une question de temps. Ainsi la formule de l'alcool méthylique\n\nH.\n\nH —> C: — O — H\nII >"
+    },
+    {
+      "case": "ws-fr-sarthe-t1-p460",
+      "set": "wikisource",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "table",
+        "statistics"
+      ],
+      "status": "read",
+      "cer": 0.09516943042537851,
+      "distance": 132,
+      "truth_chars": 1387,
+      "duration_s": 5.414434832986444,
+      "cost_usd": 0.0014358,
+      "text": "ÉTAT DES PAROISSES\n\nDU DIOCÈSE DU MANS ET DE LA PROVINCE DU MAINE,\n\nAVEC L'INDICATION\n\nDES DÉPARTEMENTS DONT ELLES FONT ACTUELLEMENT PARTIE (1).\n\nArcidiaconés. | Doyennés. | PAROISSES. | Elections. | Départements.\n\n(Cruifix ( le ).\nGourdaine ( N.-D. de ).\nS.-Benoît.\nS.-Hilaire.\nS.-Pavin-de-la-Cité.\nS.-Pierre-de-la-Cour, ou le Grand-S.-Pierre. S.-Pierre-le-Réitéré.\n\nCouture ( la ). Magdeleine ( la ). Pré ( N.-D. du ). S.-Germain.\nS.-Gilles.\nS.-Jean-de-la-Chéverie. S.-Nicolas.\nS.-Ouen-des-Fossés. S.-Vincent.)\n\nVille. (3)\n\nFaubourgs (4)\n\nMans (le). (2)\n\nle Mans.\n\nSarthe.\n\nAigné.\nAlonnes.\nArnage, succurs. de Pontl. Bazoge ( la ).\nChangé.\nChapelle S.-Aubin ( la ). Chauffour.\nCoëffort.\nCoulaine.s.\nCoulan.s.\nDegré.\nEtival-lès-le-Mans.\nFay.\nFillé.\n\n(1) Le diocèse du Mans offrant, comme nous l'avons dit au PRÉCIS, p. XLII, la plus grande extension territoriale du Maine, nous en donnons la division dans ce tableau, en faisant observer que la plupart des paroisses qui dépendaient de l'élection de Domfront et d'Alençon, n'appartenaient point à la Province, sous les rapports civils.\n\n(2) La ville du Mans n'a plus que quatre de ses seize paroisses , savoir : S.-Julien ou la Cathédrale, et la Couture, de 1.re classe ; S.-Benoît et le Pré, de 2.e classe.\n\n(3, 4, 5.) La Ville, les Faubourgs et la Quinte ou Banlieue du Mans, n'appartenaient à aucun Doyenné ni Archidiaconé : ils étaient dans la directe du Chapître de la Cathédrale du Mans."
+    },
+    {
+      "case": "ws-en-eb1911-v01-p100",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "two_columns",
+        "encyclopedia"
+      ],
+      "status": "read",
+      "cer": 0.03946406820950061,
+      "distance": 324,
+      "truth_chars": 8210,
+      "duration_s": 14.49391904193908,
+      "cost_usd": 0.00323195,
+      "text": "ABOUKIR—ABRAHAM\n69\nTreub, van Oppenraag and Vlaming, The Right to Life of the Unborn was that of an orthodox popularizer, and in no sense epoch-Child (New York, 1903); L. Hochheimer, Crimes and Criminal making. His dramas are negligible. His more serious novels,\nProcedure (New York, 1897); A. A. Tardeui, Édude medico-légal sur\na mortement (Paris, 1904); F. Berolzheimer, System der Rechts-und\nVissen-schaftsphilosophie (Munich, 1904).\nABOUKIR, a village on the Mediterranean coast of Egypt, 141⁄2 m. N.E. of Alexandria by rail, containing a castle used as a state prison by Mehemet Ali. Near the village are many remains of ancient buildings, Egyptian, Greek and Roman. About 2 m. S.E. of the village are ruins supposed to mark the site of Canopus. A little farther east the Canopic branch of the Nile (now dry) entered the Mediterranean.\nStretching eastward as far as the Rosetta mouth of the Nile is the spacious bay of Aboukir, where on the 1st of August 1798 Nelson fought the battle of the Nile, often referred to as the battle of Aboukir. The latter title is applied more properly to an engagement between the French expeditionary army and the Turks fought on the 25th of July 1799. Near Aboukir, on the 8th of March 1801, the British army commanded by Sir R. Abercromby landed from its transports in the face of a strenuous opposition from a French force entrenched on the beach. (See FRENCH REVOLUTIONARY WARS.)\nABOUT, EDMOND FRANÇOIS VALENTIN (1828—1885), French novelist, publicist and journalist, was born on the 14th of February 1828, at Dieuze, in Lorraine. The boy's school career was brilliant. In 1848 he entered the École Normale, taking the second place in the annual competition for admission, Taine being first. Among his college contemporaries were Taine, Francisque, Sarcey, Challemel-Lacour and the ill-starred Prévost-Paradol. Of them all About was, according to Sarcey, the most highly vitalized, exuberant, brilliant and \"undisciplined.\" At the end of his college career he joined the French school in Athens, but if we may believe his own `account, it had never been his intention to follow the professional career, for which the École Normale was a preparation, and in 1853 he returned to France and frankly gave himself to literature and journalism. A book on Greece, La Grèce contemporaine (1855), which did not spare Greek susceptibilities, had an immediate success. In Tolla (1855) About was charged with drawing too freely on an earlier Italian novel, Vittoria Savelli (Paris, 1841). This caused a strong prejudice against him, and he was the object of numerous attacks, to which the was ready enough to retaliate. The Lettres d'un bon jeune homme, written to the Figaro under the signature of Valentin de Quévilly, provoked more animosities. During the next few years, with indefatigable energy, and generally with full public recognition, he wrote novels, stories, a play—which failed,—a book-pamphlet on the Roman question, many pamphlets on other subjects of the day, newspaper articles innumerable, some art criticisms, rejoinders to the attacks of his enemies, and popular manuals of political economy, L'A B C du travailleur (1868), Le progrès (1864). About's attitude towards the empire was that of a candid friend. He believed in its improbability, greeted the liberal ministry of Émile Ollivier at the beginning of 1870 with delight and welcomed the Franco-German War. That day of enthusiasm had a terrible morrow. For his own personal part he lost the loved home near Saverne in Alsace, which he had purchased in 1858 out of the fruits of his earlier literary successes. With the fall of the empire he became a republican, and, always an inveterate anti-clerical, he threw himself with ardour into the battle against the conservative reaction which made the had during the first years of the republic. From 1872 onwards for some five or six years his paper, the XIXe Siècle, of which he was the heart and soul, became a power in the land. But the republicans never quite forgave the tardiness of his conversion, and no place rewarded his later zeal. On the 23rd January 1884 he was elected a member of the French Academy, but died on the 16th of January 1885, before taking his seat. His journalism—of which specimens in his earlier and later manners will be found in the two series of Lettres d'un bon jeune homme à sa cousine Madeleine (1861 and 1863), and the posthumous collection, Le dix-neuvième siècle (1892)—was of its nature ephemeral. So were the pamphlets, great and small. His political economy\nModelon (1863), L'infame (1867), the three that form the trilogy of the vie Jeilie Roche (1866), and Le roman d'un brave homme (1880)—a kind of counterblast to the view of the French workman presented in Zola's Assommoir—contain striking and amusing scenes, no doubt, but scenes which are often suggestive of the stage, while description, dissertation, explanation etc. frequently take the place of life. His best work after all is to be found in the books that are almost wholly farcical, Le nez d'un maître (1862); Le roi des montagnes (1856); L'homme à l'oreille cassée (1862); Trente et quarante (1858); Le cas de M. Guérin (1862). Here his most genuine wit, his sprightliness, his vivacity, the fancy that was in him, have free play.\n\" You will never be more than a little Voltaire,\" said one of his masters when he was a lad at school. It was a true prophecy.\n(£. T. M.)\nABRABANEL, ISAAC, called also ABRAVANEL, ABARBANEL (1437-1508), Jewish statesman, philosopher, theologian and commentator, was born at Lisbon of an ancient family which claimed descent from the royal house of David. Like many of the Spanish Jews he united scholarly tastes with political ability. He held a high place in the favour of King Alphonse V., who entrusted him with the management of important state affairs. On the death of Alphonso in 1481, his counsellors and favourites were harshly treated by his successor John, and Abrabanel was compelled to flee to Spain, where he held for eight years (1484-1492) the post of a minister of state under Ferdinand and Isabella. When the Jews were banished from Spain in 1492, no exception was made in Abrabanel's favour. He afterwards resided at Naples, Corfu and Monopoli, and in 1503 removed to Venice, where he held office as a minister of state till his death in 1508. His repute as a commentator on the Scriptures is still high; in the 17th and 18th centuries he was much read by Christians such as Buxtorf. Abrabanel often quotes Christian authorities, though he opposed Christian exegesis of Messianic passages. He was one of the first to see that for Biblical exegesis it was necessary to reconstruct the social environment of olden times, and he skilfully applied his practical knowledge of statecraft to the elucidation of the books of Samuel and Kings.\nABRACADABRA, a word analogous to Abracidas (a.v.), used as a magical formula by the Gnostics of the sect of Basilides in invoking the aid of beneficent spirits against disease and misfortune. It is found on Abraks stones which were worn as amulets. Subsequently its use spread beyond the Gnostics, and in modern times it is applied contemptuously (e g. by the early opponents of the evolution theory) to a conception or hypothesis which purports to be a simple solution of apparently insoluble phenomena. The Gnostic physician Serenus Sammonicus gave precise instructions as to its mystical use in averting or curing agues and fevers generally. The paper on which the word was written had to be folded in the form of a cross, suspended from the neck by a strip of linen so as to rest on the pit of the stomach, worn in this way for nine days, and then, before sunrise, cast behind the wearer into a stream running to the east. The letters were usually arranged as a triangle in one of the following ways:—\nABRACADABRA\nABRACADABR\nABRACADAB\nABRACADA\nABRACAD\nABRACA\nABRAC\nABRA\nABR\nAB\nA\n\nABRABRA\nBRACADABR\nARCADAB\nACADA\nCAD\nA\n\nABRAHAM, or ABRAM (Hebrew for \"father is high \"), the ancestor of the Israelites, the first of the great Biblical patriarchs. His life as narrated in the book of Genesis reflects the traditions of different ages. It is the latest writer (P) who men-"
+    },
+    {
+      "case": "ws-en-eb1911-v01-p945",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "figure",
+        "captions"
+      ],
+      "status": "read",
+      "cer": 0.24347826086956523,
+      "distance": 28,
+      "truth_chars": 115,
+      "duration_s": 2.265372334048152,
+      "cost_usd": 0.00077675,
+      "text": "PLATE II.\n\nAMPHITHEATRE\n\nINTERIOR OF THE AMPHITHEATRE AT POMPEII. Photo, Brogi.\n\nINTERIOR OF THE AMPHITHEATRE AT POZZUOLI (PUTEOLI). Photo, Brogi."
+    },
+    {
+      "case": "ws-en-origin-1859-p144",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "book"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 1900,
+      "duration_s": 3.9731677080271766,
+      "cost_usd": 0.0012726,
+      "text": "132\nLAWS OF VARIATION.\nCHAP. V.\n\nthis system being functionally disturbed in the parents, I chiefly attribute the varying or plastic condition of the offspring. The male and female sexual elements seem to be affected before that union takes place which is to form a new being. In the case of \"sporting\" plants, the bud, which in its earliest condition does not apparently differ essentially from an ovule, is alone affected. But why, because the reproductive system is disturbed, this or that part should vary more or less, we are profoundly ignorant. Nevertheless, we can here and there dimly catch a faint ray of light, and we may feel sure that there must be some cause for each deviation of structure, however slight.\n\nHow much direct effect difference of climate, food, &c., produces on any being is extremely doubtful. My impression is, that the effect is extremely small in the case of animals, but perhaps rather more in that of plants. We may, at least, safely conclude that such influences cannot have produced the many striking and complex co-adaptations of structure between one organic being and another, which we see everywhere throughout nature. Some little influence may be attributed to climate, food, &c.: thus, E. Forbes speaks confidently that shells at their southern limit, and when living in shallow water, are more brightly coloured than those of the same species further north or from greater depths. Gould believes that birds of the same species are more brightly coloured under a clear atmosphere, than when living on islands or near the coast. So with insects, Wollaston is convinced that residence near the sea affects their colours. Moquin-Tandon gives a list of plants which when growing near the sea-shore have their leaves in some degree fleshy, though not elsewhere fleshy. Several other such cases could be given.\n\nThe fact of varieties of one species, when they range"
+    },
+    {
+      "case": "ws-en-psm-v01-p071",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "periodical"
+      ],
+      "status": "read",
+      "cer": 0.005069708491761723,
+      "distance": 12,
+      "truth_chars": 2367,
+      "duration_s": 5.551960417069495,
+      "cost_usd": 0.00144205,
+      "text": "THE UNITY OF THE HUMAN SPECIES. 61 of aluminium to the pint, or about 75 grains to the ounce, and is sold in a fluid and solid state. Slightly diluted, the former will disinfect secretions in the utensils of a sick-room; and, exposed in a saucer in its concentrated form, I have found it to remove even the smell which is given off by a newly-painted room. In its powdered state it may be sprinkled in cellars, larders, dust-bins, ash-pits, stables, piggeries, poultry-houses, and wherever a smell is continually arising. In the deodorization of sewage, while being pumped over the garden, one gallon of the fluid, or three pounds of the powder, will suffice for 150 gallons of sewage.\n\nAs regards the disinfection of clothing in the laundry, Mrs. Mere-dith, the patroness of the Discharged Female Prisoners' Aid Society, lately wrote to the Standard newspaper as under:\n\n\"The articles taken in for the wash are fairly sprinkled with chloralum-pow-der; they are then packed in sacks, in which they remain for about two hours, when they arrive at the wash-house. They are then unpacked and shaken singly. After this they are put in a large tank, where a great quantity of water flows over and through them. In this way they rest for at least twelve hours. They are then wrung out, and undergo the ordinary process of washing. It is highly satisfactory to add that not the least deterioration of texture or color results.\"\n\nAt the wash-houses referred to by this lady, a great number of women are employed, and nothing but the washing of the sick is carried on.\n\nTHE NATURAL HISTORY OF MAN.\n\nA COURSE OF LECTURES AT THE IMPERIAL ASYLUM OF VINCENNES.\n\nBy A. DE QUATREFAGES, MEMBER OF THE INSTITUTE OF FRANCE, PROFESSOR AT THE MUSEUM, etc.\n\nTRANSLATED BY ELIZA A. YOUMANS.\n\nI.—The Unity of the Human Species.\n\nGENTLEMEN: Each of my fellow-laborers in science comes here to lecture to you; they each select the subject which habitually occupies them. Some tell you of the heavens, the earth, the waters; from others you get the history of vegetables and animals. As I am Professor of the Natural History of Man at the Museum, I ask myself why I should not speak to you of man.\n\nThere is evidently as much interest for us in our own species as in the history of animals, even of those most useful to us. Indeed, at this time, the mind is drawn toward this study by an irresistible move-"
+    },
+    {
+      "case": "ws-en-leaves-of-grass-1855-p019",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "poetry",
+        "long_lines"
+      ],
+      "status": "read",
+      "cer": 0.0036603221083455345,
+      "distance": 5,
+      "truth_chars": 1366,
+      "duration_s": 4.10317799996119,
+      "cost_usd": 0.00118905,
+      "text": "Leaves of Grass.\n\n----------\n\nCelebrate myself, And what I assume you shall assume, For every atom belonging to me as good belongs to you.\n\nI loafe and invite my soul, I lean and loafe at my ease ..... observing a spear of summer grass.\n\nHouses and rooms are full of perfumes ..... the shelves are crowded with perfumes, I breathe the fragracnce myself, and know it and like it, The distillation would intoxicate me also, but I shall not let it.\n\nThe atmosphere is not a perfume ..... it has no taste of the distillation ..... it is odorless, It is for my mouth forever ..... I am in love with it, I will go to the bank by the wood and become undisguised and naked, I am mad for it to be in contact with me.\n\nThe smoke of my own breath, Echos, ripples, and buzzed whispers ..... loveroot, silkhthread, crotch and vine, My respiration and inspiration ..... the beating of my heart ..... the passing of blood and air through my lungs,\n\nThe sniff of green leaves and dry leaves, and of the shore and darkcolored searocks, and of hay in the barn, The sound of the belched words of my voice ..... words loosed to the eddies of the wind,\n\nA few light kisses ..... a few embraces ..... a reaching around of arms, The play of shine and shade on the trees as the supple boughs wag, The delight alone or in the rush of the streets, or along the fields and hillsides, The feeling of health ..... the full-noon trill ..... the song of me rising from bed and meeting the sun."
+    },
+    {
+      "case": "ws-en-calculus-made-easy-p029",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "formulas"
+      ],
+      "status": "read",
+      "cer": 0.0017482517482517483,
+      "distance": 2,
+      "truth_chars": 1144,
+      "duration_s": 3.5806292080087587,
+      "cost_usd": 0.0010899,
+      "text": "CHAPTER III.\n\nON RELATIVE GROWINGS.\n\nAll through the calculus we are dealing with quantities that are growing, and with rates of growth. We classify all quantities into two classes: constants and variables. Those which we regard as of fixed value, and call constants, we generally denote algebraically by letters from the beginning of the alphabet, such as a, b, or c; while those which we consider as capable of growing, or (as mathematicians say) of \"varying,\" we denote by letters from the end of the alphabet, such as x, y, z, u, v, w, or sometimes t.\n\nMoreover, we are usually dealing with more than one variable at once, and thinking of the way in which one variable depends on the other: for instance, we think of the way in which the height reached by a projecitle depends on the time of attaining that height. Or we are asked to consider a rectangle of given area, and to enquire how any increase in the length of it will compel a corresponding decrease in the breadth of it. Or we think of the way in which any variation in the slope of a ladder will cause the height that it reaches, to vary.\n\nSuppose we have got two such variables that"
+    },
+    {
+      "case": "ws-en-granville-calculus-p053",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "formulas",
+        "dense"
+      ],
+      "status": "read",
+      "cer": 0.9919828968466061,
+      "distance": 1856,
+      "truth_chars": 1871,
+      "duration_s": 1.4324004580266774,
+      "cost_usd": 0.00073055,
+      "text": "DIFFERENTIATION"
+    },
+    {
+      "case": "ws-en-federalist-dawson-p197",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "footnotes"
+      ],
+      "status": "read",
+      "cer": 0.00619514713474445,
+      "distance": 12,
+      "truth_chars": 1937,
+      "duration_s": 4.004273457918316,
+      "cost_usd": 0.0011975,
+      "text": "The Federalist. 53\n\n\"Lics, it enjoys the internal happiness of each; and with \"respect to its external situation, it is possessed, by \"means of the Association, of all the advantages of \"large Monarchies.\"\n\nI have thought it proper to quote at length these in-teresting passages, because they contain a luminous abridgment of the principal arguments in favor of the Union, and must effectually remove the false impres-sions, which a misapplication of other parts of the work was calculated to make. They have, at the same time, an intimate connection with the more immediate design of this Paper; which is, to illustrate the tendency of the Union to repress domestic faction and insurrection.\n\nA distinction, more subtle than accurate, has been raised between a Confederacy and a consolidation of the States. The essential characteristic of the first is said to be, the restriction of its authority to the members in their collective capacities, without reaching to the indi-viduals of whom they are composed. It is contended, that the National Council ought to have no concern with any object of internal administration. An exact equality of suffrage between the members has also been insisted upon as a leading feature of a Confederate Government. These positions are, in the main, arbitra-ry; they are supported neither by principle nor prece-dent. It has indeed happened, that Governments of this kind have generally operated in the manner which the distinction, taken notice of, supposes to be inherent in their nature; but there have been in most of them ex-tensive exceptions to the practice, which serve to prove, as far as example will go, that there is no absolute rule on the subject. And it will be clearly shown, in the course of this investigation, that as far as the principle contended for has prevailed, it has been the cause of in-curable disorder and imbecility in the Government.\n\nThe definition of a Confederate Republic seems sim-"
+    },
+    {
+      "case": "ws-en-wealth-of-nations-v1-p015",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "one_column",
+        "book"
+      ],
+      "status": "read",
+      "cer": 0.026402640264026403,
+      "distance": 32,
+      "truth_chars": 1212,
+      "duration_s": 4.935353541048244,
+      "cost_usd": 0.00130965,
+      "text": "CONTENTS\n\nVOLUME ONE\n\nPREFACE . . . . . . . . . . . . . . . . 7\nINTRODUCTORY SKETCH OF THE HISTORY OF POLITICAL ECONOMY . 9 INTRODUCTION AND PLAN OF THE WORK . . . . . . . . . . 39\n\nBOOK I\n\nOf the Causes of Improvement in the Productive Powers of Labor, and of the Order according to which its Produce is naturally distributed among the different Ranks of the People\n\nCHAP. I. Of the Division of Labor . . . . . . . . . . . 43 II. Of the Principle which gives occasion to the Division of Labor . . . . . . . . . . . . 55 III. That the Division of Labor is limited by the Extent of the Market . . . . . . . . . . . . . 60 IV. Of the Origin and Use of Money . . . . . . . . . . 66 V. Of the real and nominal Price of Commodities, or of their Price in Labor, and their Price in Money . . . . . . 75 VI. Of the component Parts of the Price of Commodities . . 98 VII. Of the natural and market Price of Commodities . . . 107 VIII. Of the Wages of Labor . . . . . . . . . . . . 120 IX. Of the Profits of Stock . . . . . . . . . . . . 151 X. Of Wages and Profit in the different Employments of Labor and Stock . . . . . . . . . . . . . . . . 165 PART I. Inequalities arising from the Nature of the Employments themselves . . . . . . . . . . . . 166 PART II. Inequalities occasioned by the Policy of Europe . 192 XI. Of the Rent of Land . . . . . . . . . . . . . 226 PART I. Of the Produce of Land which always affords Rent . . . . . . . . . . . . . . . . . 229 PART II. Of the Produce of Land which sometimes does, and sometimes does not, afford Rent . . . . . . . . 250 (5)\n\nDigitized by Microsoft®"
+    },
+    {
+      "case": "ws-en-hr-rep-94-1476-errata-p001",
+      "set": "wikisource",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "ocr_truth",
+        "image",
+        "scan",
+        "typescript",
+        "government"
+      ],
+      "status": "read",
+      "cer": 0.012099862153469138,
+      "distance": 79,
+      "truth_chars": 6529,
+      "duration_s": 14.061388792004436,
+      "cost_usd": 0.0034688,
+      "text": "Annualment\n\nfrom the Copyright Office, Library of Congress, Washington, D.C. 20559\n\n— — — — — —\n\nCORRECTION OF ERRORS IN PRINTED HOUSE\nREPORT ON S. 22\n\nCORRECTION OF ERRORS IN PRINTED HOUSE\nREPORT on S. 22 (H.R. No. 94-14676, SEPT.\n8, 1976)\n\nPage 2: In the definition of \"derivative work\", following the word \"fictionalization\" at the end of the 2d line, add: \"motion picture version, sound recording, art reproduction, abridgment,\".\n\nPage 3: In the definition of \"pictorial, graphic, and sculptural works\", delete \"the\" at the beginning of the 8th line.\n\nPage 4: In the definition of \"work made forhire\", in the 11th left of clause (2) of § 101 the word \"works\" should read \"work\".\n\nPage 4: Delete the last 2 lines at the bottom of the page.\n\nPage 5: Delete the first 6 lines at the top of the page.\n\nPage 10: In § 111, in the 14th line of subsection (c) (4) the phrase \"the signal or such foreign station\" should read \"the signal of such foreign station\".\n\nPage 10: In § 111, in the 12th line of subsection (d) (1), the word \"Royalty\" should be inserted between the words \"Copyright\" and \"Commission\".\n\nPage 11: Following the 1st line at the top of the page insert the following: \"suchlicense (C) or (D), a total royalty fee for the period covered by the\".\n\nPage 14: In the 11th line, the phrase \"performance and display\" should read \"performance or display\".\nIn the 15th line, the word \"as\" should be inserted at the begining of the line and the phrase \"year on which\" should read \"year in which\".\n\nPage 15: In § 112, in the last line, the last word \"programs\" should read \"program.\"\n\nPage 15: In § 114, in the 12th line of subsection (b), the word \"copyright\" should read \"copyrighted\".\n\nPage 20: In § 118, in the 4th and 5th lines of subsection (d)(3), delete the repeated phrase \"of section 110,\" and in the 4th line from the bottom of the page the phrase \"body of institution\" should read \"body or institution\".\n\nPage 21: In the 4th line from the bottom of the page, \"voluntary\" should read \"voluntarily\".\n\nPage 22: In § 203, following the 7th line of subsection (a) (1), insert \"such author may be exercised as a unit by the\".\n\nPage 24: In § 301, in the 3d line of subsection (b)(1), the phrase \"medium or expression or other\" read \"medium or expression\".\n\nPage 25: In § 304 (a), in the 3d line, the phrase \"Provided, That in the case\" should read \"Provided, That in the case\", and in the 5th line, the phrase \"the proprietor thereof, of\" should read \"the proprietor thereof, or\", and in the 7th line the phrase \"employer of whom\" should read \"employer for whom\".\n\nPage 26: In the 11th line, the word \"of\" should be inserted between \"term\" and \"copyright\".\n\nPage 29: In § 405, in the 2d line of subsection (a) the word \"described\" should read \"prescribed\", and in the 2d line of subsection (c) the word \"obligation\" should read \"obligation\".\n\nPage 29: In the 2d line from the bottom of the page, the word \"provision\" should read \"provisions\".\n\nPage 36: In § 507, in the 1st line of subsection (c), the word \"proceedings\" should read \"proceedings\", and in the 2d line of subsection (b) the word \"the\" should be inserted between the words \"after\" and \"claim\".\n\nPage 37: In § 601(b), at the end of the 4th line of clause (6), insert \"or\".\n\nPage 99: In § 704, in the 4th line of subsection (b), \"work\" should read \"works\".\n\nPage 40: In § 706, in the 1st line of subsection (b), \"reproduction\" should read \"reproductions\".\n\nPage 41: In § 710, in the 5th line, \"work\" should read \"works\".\n\nPage 41: In § 801, in the 1st line of subsection (b), \"purpose\" should read \"purposes\".\n\nPage 45: In SEC. 106, in the 3d line, delete the\" between \"off\" and \"title\".\n\nPage 45: In SEC. 119, in the 2d line, \"1976\" should read \"1977\".\n\nPage 46: In Sec. 113, at the end of subclause (B) or subsection (a) (1), add the word \"and\".\n\nPage 50: In the 4th line of the 7th full paragraph, the phrase \"during the 95th Congress\" should read \"during the first session of the 95th Congress\".\n\nPage 51: In the 4th line of the 4th full paragraph, the phrase \"or copyrightable technology\" should read \"of copyrightable subject matter at the present stage of communications technology\".\n\nPage 52: At the end of the page, insert \"be regarded as fixed and should\".\n\nPage 54: In the 8th line of the 2d full paragraph, \"work\" should read \"works\".\n\nPage 55: In the 7th line of the 1st full paragraph, \"statute\" should read \"statue\".\n\nPage 56: In the 11th line of the 3d full paragraph, \"fixation\" should read \"fixations\".\n\nPage 59: In the 14th line of the 1st paragraph, delete \"is that the public should not be required to pay a \"double subsidy,\" and substitute \"in this situation, and the basicaly different policy considerations\".\n\nPage 61: In the 5th line from the bottom of the page, \"works\" should read \"work\".\n\nPage 62: In the 2d line of the 5th paragraph, headed Public distribution, the phrase \"right of publications\" should read \"right of publication\".\n\nPage 63: In the 2d line of the 1st full paragraph, the phrase \"works records on film,\" should read \"the works recorded on film,\".\n\nPage 68: In the 1st and 2d lines of the 1st paragraph, the phrase \"the minimum standards of educational fair use\" should read \"the minimum and not the maximum standards educational fair use\".\n\nPage 72: In the 2d line of the 2d full paragraph, \"will\" should read \"will\".\n\nPage 73: In the 16th line of the 1st full paragraph, \"section 70\" should read \"section 710\".\n\nPage 75: In the 1st full paragraph, beginning \"isolated, spontaneous . . .\", in the 7th line the phrase \"production or distribution\" should read \"reproduction or distribution\", and in the 9th line the word \"advantages\" should read \"advantage\".\n\nPage 76: In the 2d and 3d lines of the 1st full paragraph, the phrase \"contribution to copyrighted collection\" should read \"contribution to a copyrighted collection\".\n\nPage 77: In the 5th line of the 4th full paragraph, the word \"materials\" should read \"material\".\n\nPage 80: In the 2d line on the page, the word \"reviews\" should read \"viewers\".\n\nPage 81: In the 11th line on the page, the phrase \"burden or proving\" should read \"burden of proving\".\n\nPage 84: In the 10th line from the bottom of the page, the reference to \"section 1103 (3)\" should read \"section 1103(2)\".\n\nPage 88: In the 6th and 7th lines of the 3d full paragraph, delete \"In addition to an installation charge, the subscribers-\".\n\nPage 90: In the 1st line of the 3d full paragraph, the phrase \"their transmission\" should read \"the retransmission\".\n\nPage 91: In the last line of the 3d full paragraph, the reference to \"Section 11,\" should read \"section 111,\"."
+    },
+    {
+      "case": "gen-fr-pdf-scan-copier",
+      "set": "synthetic",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "copier"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2741,
+      "duration_s": 5.4933892079861835,
+      "cost_usd": 0.00148825,
+      "text": "La photosynthèse\nTexte original rédigé pour QuizTonic, mis à disposition sous licence CC0.\n\nUn processus à la base de la vie\n\nLa photosynthèse est le processus par lequel les plantes vertes, les algues et certaines bactéries transforment l'énergie lumineuse en énergie chimique. Elle utilise le dioxyde de carbone de l'air et l'eau pour fabriquer des sucres, principalement du glucose, et elle libère du dioxygène. Son bilan global s'écrit : six molécules de dioxyde de carbone et six molécules d'eau, en présence de lumière, donnent une molécule de glucose et six molécules de dioxygène.\n\nLes organismes qui réalisent la photosynthèse sont dits autotrophes, car ils fabriquent eux-mêmes leur matière organique à partir de substances minérales. Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres êtres vivants. La photosynthèse se trouve donc à la base de presque toutes les chaînes alimentaires. Elle est aussi à l'origine du dioxygène de l'atmosphère : il y a environ deux milliards et demi d'années, les cyanobactéries ont commencé à en libérer en grande quantité, ce qui a profondément transformé la composition de l'air et permis l'apparition de la respiration aérobie.\n\nOù se déroule la photosynthèse\n\nChez les plantes, la photosynthèse a lieu surtout dans les feuilles. Leur surface est protégée par une cuticule cireuse et par l'épiderme, percé de petits orifices appelés stomates. Ces pores s'ouvrent et se ferment grâce à deux cellules de garde. Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau, c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater. L'eau est absorbée par les racines, puis elle monte jusqu'aux feuilles dans des vaisseaux appelés xylème. Les sucres fabriqués sont distribués aux autres organes par un autre ensemble de vaisseaux, le phloème.\n\nÀ l'intérieur des cellules des feuilles, la photosynthèse se déroule dans des organites appelés chloroplastes. Un chloroplaste est entouré d'une double membrane. Il contient un liquide, le stroma, et des empilements de petits sacs aplatis, les thylakoïdes, regroupés en piles nommées grana. Les membranes des thylakoïdes contiennent la chlorophylle, le pigment qui donne aux feuilles leur couleur verte. La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes. D'autres pigments, comme les caroténoïdes, absorbent d'autres longueurs d'onde et protègent la cellule d'un excès de lumière. On les voit apparaître à l'automne, lorsque la chlorophylle se dégrade et que les feuilles jaunissent ou deviennent orange."
+    },
+    {
+      "case": "gen-fr-pdf-scan-copier",
+      "set": "synthetic",
+      "page": 2,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "copier"
+      ],
+      "status": "read",
+      "cer": 0.0011843663639952626,
+      "distance": 3,
+      "truth_chars": 2533,
+      "duration_s": 5.021444457932375,
+      "cost_usd": 0.00139075,
+      "text": "Les deux grandes étapes\n\nLa photosynthèse se décompose en deux étapes qui se déroulent dans des compartiments différents du chloroplaste.\n\nLa première étape, appelée phase claire ou phase photchimique, a lieu dans les membranes des thylakoïdes et dépend directement de la lumière. La chlorophylle capte l'énergie lumineuse. Cette énergie sert à casser des molécules d'eau, un phénomène appelé photolyse de l'eau, qui libère du dioxygène. Le dioxygène rejette par les plantes provient donc de l'eau, et non du dioxyde de carbone, comme l'ont montré des expériences utilisant de l'eau marquée par un isotope de l'oxygène. La phase claire produit aussi deux molécules riches en énergie ou en pouvoir réducteur : l'ATP, qui est la monnaie énergétique de la cellule, et le NADPH.\n\nLa seconde étape, appelée phase sombre ou cycle de Calvin, se déroule dans le stroma. Elle ne nécessite pas directement de lumière, mais elle utilise l'ATP et le NADPH produits par la phase claire. Au cours de ce cycle, le dioxyde de carbone est fixé sur une molécule à cinq atomes de carbone par une enzyme appelée Rubisco. Cette enzyme est probablement la protéine la plus abondante sur la Terre. Une série de réactions transforme ensuite le carbone fixé en sucres. Le terme de phase sombre est un peu trompeur, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.\n\nLes facteurs qui influencent la photosynthèse\n\nPlusieurs facteurs limitent la vitesse de la photosynthèse. L'intensité lumineuse joue un rôle essentiel : lorsque la lumière augmente, la photosynthèse s'accélère, jusqu'à un palier au-delà duquel d'autres facteurs deviennent limitants. La concentration en dioxyde de carbone agit de la même façon. L'atmosphère en contient actuellement environ quatre cent vingt parties par million, et dans une serre, les horticulteurs enrichissent parfois l'air en dioxyde de carbone pour augmenter les rendements.\n\nLa température influence les enzymes impliquées, comme la Rubisco. Pour la plupart des plantes des régions tempérées, l'optimum se situe entre vingt et trente degrés Celsius ; à haute température, les enzymes se dénaturent et la photosynthèse chute. La disponibilité de l'eau compte aussi, puisqu'en cas de sécheresse, la plante ferme ses stomates, ce qui réduit l'entrée de dioxyde de carbone et ralentit la photosynthèse.\n\nLes plantes ont développé des adaptations à des milieux difficiles. Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de"
+    },
+    {
+      "case": "gen-fr-pdf-scan-copier",
+      "set": "synthetic",
+      "page": 3,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "copier"
+      ],
+      "status": "read",
+      "cer": 0.0003837298541826554,
+      "distance": 1,
+      "truth_chars": 2606,
+      "duration_s": 5.1682932920521125,
+      "cost_usd": 0.0014095,
+      "text": "carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.\nLes plantes dites CAM, comme les cactus, ouvrent leurs stomates la nuit pour stocker le dioxyde de carbone et les referment le jour, afin d'économiser l'eau.\n\nComment mesure-t-on la photosynthèse ?\n\nLes chercheurs disposent de plusieurs méthodes pour suivre l'activité photosynthétique. La plus ancienne consiste à mesurer le dégagement de dioxygène d'une plante aquatique : en plaçant un brin d'élodée, une plante d'aquarium, sous un entonnoir immergé et éclairé, on voit des bulles de gaz monter, dont le nombre par minute augmente quand on approche la lampe. On peut aussi mesurer la quantité de dioxyde de carbone absorbée par une feuille grâce à un analyseur de gaz, ou la masse de matière sèche produite par un champ sur une saison. Une autre technique mesure la fluorescence de la chlorophylle, une faible lumière rouge réémise par les feuilles, dont l'intensité change selon l'efficacité avec laquelle la lumière absorbée est utilisée.\n\nÀ l'échelle de la planète, les satellites observent la couleur de la végétation et de l'océan pour estimer la production primaire, c'est-à-dire la quantité de matière organique fabriquée par les êtres photosynthétiques. Ces mesures montrent que les forêts tropicales et le phytoplancton des océans sont parmi les plus gros contributeurs. Elles révèlent aussi la saisonnalité : dans l'hémisphère nord, la quantité de dioxyde de carbone de l'atmosphère diminue légèrement chaque été, quand la végétation est la plus active, puis augmente de nouveau en hiver.\n\nLe rendement de la photosynthèse reste modeste. Une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse. Cette limite intéresse les chercheurs qui tentent d'améliorer les cultures, par exemple en modifiant la Rubisco ou en introduisant des voies de type C4 dans le riz.\n\nPhotosynthèse et respiration\n\nLa photosynthèse et la respiration cellulaire sont deux processus complémentaires. La respiration consomme du dioxygène et des sucres pour libérer de l'énergie, et elle rejette du dioxyde de carbone et de l'eau, c'est-à-dire presque exactement l'inverse de la photosynthèse. Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue. Les mitochondries sont le siège de la respiration, alors que les chloroplastes sont celui de la photosynthèse. Les cellules animales possèdent des mitochondries mais pas de chloroplastes.\n\nImportance pour l'environnement et les humains"
+    },
+    {
+      "case": "gen-fr-pdf-scan-copier",
+      "set": "synthetic",
+      "page": 4,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "copier"
+      ],
+      "status": "read",
+      "cer": 0.0016189962223421479,
+      "distance": 3,
+      "truth_chars": 1853,
+      "duration_s": 4.481223915936425,
+      "cost_usd": 0.00119325,
+      "text": "La photosynthèse joue un rôle central dans le cycle du carbone. Chaque année, les êtres photosynthétiques absorbent plusieurs dizaines de milliards de tonnes de carbone. Les forêts et les océans, où le phytoplancton réalise environ la moitié de la photosynthèse mondiale, constituent de grands puits de carbone, c'est-à-dire des réservoirs qui absorbent plus de carbone qu'ils n'en rejettent. La déforestation réduit cette capacité et libère le carbone stocké dans les arbres.\n\nLes combustibles fossiles, comme le charbon, le pétrole et le gaz naturel, sont aussi des produits de la photosynthèse : ils résultent de la transformation, pendant des millions d'années, de matière organique issue d'êtres vivants du passé. Leur combustion libère rapidement le carbone qui avait été fixé il y a très longtemps, ce qui augmente la teneur de l'atmosphère en dioxyde de carbone et contribue au réchauffement climatique.\n\nUn peu d'histoire\n\nAu dix-septième siècle, le médecin flamand Jan Baptist van Helmont planta un jeune saule dans un pot contenant une masse de terre connue. Après cinq ans, l'arbre avait gagné environ soixante-quatre kilogrammes alors que la terre n'avait presque pas perdu de masse. Van Helmont en conclut, de façon partiellement erronée, que l'arbre s'était construit à partir de l'eau. En 1771, le chimiste britannique Joseph Priestley montra qu'une plante pouvait renouveler l'air vicié par la combustion d'une bougie. Quelques années plus tard, le médecin néerlandais Jan Ingenhousz établit que cet effet n'apparaît qu'à la lumière et seulement avec les parties vertes de la plante. Au dix-neuvième siècle, on comprend que la plante absorbe le dioxyde de carbone et que l'amidon s'accumule dans ses feuilles. Le biochimiste Melvin Calvin reçut le prix Nobel de chimie en 1961 pour avoir décrit les réactions qui portent aujourd'hui son nom."
+    },
+    {
+      "case": "gen-fr-pdf-scan-skewed",
+      "set": "synthetic",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "skewed"
+      ],
+      "status": "read",
+      "cer": 0.22171774498675748,
+      "distance": 586,
+      "truth_chars": 2643,
+      "duration_s": 6.173398084007204,
+      "cost_usd": 0.00164075,
+      "text": "La Révolution française (1789-1799)\n\nTexte original rédigé pour QuizTonic, mis à disposition sous licence CCO.\n\nLes origines de la crise\n\nÀ la fin du dix-huitième siècle, la France est une monarchie absolue dirigée par Louis XVI, qui règne depuis 1774. La société est divisée en trois ordres : le premier ordre, la noblesse le deuxième et le tiers état, qui forment le premier ordre, la noblesse le deuxième et le tiers état, qui forment le premier ordre, la noblesse le deuxième et le tiers état, qui forme le premier ordre, la noblesse le deuxième et le tiers état, qui forme le premier ordre, la noblesse le deuxième et le tiers état, qui\nLa société est divisée en trois ordres : le premier ordre, la noblesse le deuxième et le tiers état, qui\né\n\nLes deux premiers ordres regroupent plus de neuf Français sur dix, le troisième bénéficiant de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs. Cette inégalité nourrit un profond ressentiment.\n\nLe royaume traverse également une grave crise financière. La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État. Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés. Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire. Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.\n\nLes idées des Lumières jouent aussi un rôle important. Montesquieu défend la séparation des pouvoirs dans De l'esprit des lois, publié en 1748. Rousseau développe l'idée de souveraineté du peuple dans Du contrat social, paru en 1762. Voltaire critique l'intolérance religieuse et l'arbitraire. Ces auteurs sont plus dans les salons, les cafés et les loges maçonniques, et ils habitent une partie de l'opinion à remettre en cause l'Ancien Régime.\n\nDe la réunion des états généraux à la prise de la Bastille\n\nPour trouver une solution à la crise financière, Louis XVI convoque les états généraux, une assemblée des représentants des trois ordres qui ne s'était plus réunie depuis 1614. Les élections ont lieu au printemps 1789, et les électeurs rédigent des cahiers de doléances dans lesquels ils exposent leurs plaintes et leurs souhaits. Les états généraux s'ouvrent à Versailles le 5 mai 1789. Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame, désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame\n\nSelon le texte, le tiers état réclame le vote par tête, qui lui serait favorable puisqu'il compte autant de députés un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.\n\nLe 17 juin 1789, les députés du tiers état se proclament Assemblée nationale, affirmant qu'ils représentent la nation. Trois jours plus tard, le 20 juin, trouvant leur salle fermée, ils se réunissent dans la salle du jeu de paume et jurent de"
+    },
+    {
+      "case": "gen-fr-pdf-scan-skewed",
+      "set": "synthetic",
+      "page": 2,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "skewed"
+      ],
+      "status": "read",
+      "cer": 0.00741897696212417,
+      "distance": 19,
+      "truth_chars": 2561,
+      "duration_s": 5.952633916051127,
+      "cost_usd": 0.00151075,
+      "text": "ne pas se séparer avant d'avoir donné une constitution à la France. C'est le serment du Jeu de paume. Le roi finit par céder et ordonne aux autres ordres de rejoindre l'Assemblée, qui se proclame Assemblée nationale constituante le 9 juillet.\n\nCependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne. Le 14 juillet 1789, une foule qui s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal. La Bastille tombe après quelques heures de combat. Cet événement, devenu le symbole de la Révolution, est commémoré chaque année par la fête nationale française.\n\nDans les campagnes, la peur de complots aristocratiques provoque à la fin de juillet un mouvement de panique collective appelé la Grande Peur. Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.\n\nLa fin de l'Ancien Régime\n\nDans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal. Quelques semaines plus tard, le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen, inspirée par les idées des Lumières. Le texte proclame que les hommes naissent et demeurent libres et égaux en droits, et il affirme les droits naturels à la liberté, à la propriété, à la sûreté et à la résistance à l'oppression. Il reconnaît aussi la liberté d'opinion et d'expression, et le principe de la souveraineté de la nation.\n\nLes 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles. Elles ramènent la famille royale à Paris, au palais des Tuileries. Le roi se trouve désormais sous la surveillance de la capitale.\n\nL'Assemblée constituante poursuit son travail de réorganisation. En 1790, elle divise le royaume en quatre-vingt-trois départements, dotés d'une administration uniforme. En novembre 1789, elle met les biens de l'Église à la disposition de la nation, et elle émet des assignats, d'abord garantis par la disposition de biens. La Constitution civile du clergé, votée en juillet 1790, fait é l ire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État. Le pape la condamne, et le clergé se divise entre prêtres qui prêtent serment à la Constitution, dits jureurs, et prêtres réfractaires, qui refusent. Cette querelle religieuse affaiblit durablement le soutien au nouveau régime dans certaines régions de l'ouest.\n\nLa monarchie constitutionnelle et la fuite à Varennes"
+    },
+    {
+      "case": "gen-fr-pdf-scan-skewed",
+      "set": "synthetic",
+      "page": 3,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "skewed"
+      ],
+      "status": "read",
+      "cer": 0.026136363636363635,
+      "distance": 69,
+      "truth_chars": 2640,
+      "duration_s": 5.078406458022073,
+      "cost_usd": 0.0014645,
+      "text": "La Constitution de 1791 instaure une monarchie constitutionnelle. Le pouvoir législatif appartient à une assemblée élue, tandis que le roi conserve le pouvoir exécutif et un droit de veto suspensif. Le suffrage reste censitaire : seuls les citoyens qui paient un certain montant d'impôt, dits citoyens actifs, peuvent voter.\n\nDans la nuit du 20 au 21 juin 1791, Louis XVI tente de s'enfuir de Paris avec sa famille pour rejoindre les troupes loyales à la frontière. Il est reconnu et arrêté à Varennes, puis ramené à Paris. Cette fuite détruit la confiance que beaucoup de Français plaçaient en lui, car elle prouve qu'il n'adhère pas à la Révolution. Après la fusillade du Champ-de-Mars, en juillet 1791, le fossé se creuse entre les modérés et les républicains.\n\nLa première République et la Terreur\n\nEn avril 1792, la France déclare la guerre à l'Autriche. Les premiers combats sont défavorables, et la patrie est proclamée en danger. Le 10 août 1792, des Parisiens, aidés par les fédérés venus de province, prennent d'assaut le palais des Tuileries, et la monarchie est suspendue. Le 20 septembre 1792, l'armée française remporte la victoire de Valmy contre les Prussiens, et le lendemain, la Convention nationale, élue au suffrage universel masculin, abolit la royauté. La République est proclamée, et le calendrier révolutionnaire prend pour point de départ le 22 septembre 1792.\n\nLouis XVI est jugé par la Convention, reconnu coupable de trahison et guillotiné le 21 janvier 1793 sur la place de la Concorde. Cette exécution provoque l'hostilité des monarchies européennes, qui forment une coalition contre la France. À l'intérieur, une insurrection éclate en Vendée au printemps 1793, à la suite de la levée de trois cent mille hommes décidée par la Convention.\n\nFace à ces dangers, la Convention crée en avril 1793 le Comité de salut public, qui concentre peu à peu le pouvoir exécutif. Robespierre en devient l'une des figures dominantes à partir de l'été 1793. En septembre 1793, la Convention décrète que la terreur est à l'ordre du jour. La loi des suspects permet d'arrêter toute personne soupçonnée d'hostilité à la Révolution, et le Tribunal prononce de nombreuses condamnations à mort. On estime révolutionnaire à environ seize mille personnes sont guillotinées entre 1793 et 1794, et que le nombre total de victimes de la Terreur est beaucoup plus élevé si l'on compte les morts en prison et les exécutions dans les provinces. La Convention fixe également un prix maximum pour les denrées, c'est la loi du Maximum, afin de lutter contre la vie chère.\n\nLa chute de Robespierre et le Directoire"
+    },
+    {
+      "case": "gen-fr-pdf-scan-skewed",
+      "set": "synthetic",
+      "page": 4,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "skewed"
+      ],
+      "status": "read",
+      "cer": 0.00749063670411985,
+      "distance": 14,
+      "truth_chars": 1869,
+      "duration_s": 4.398934124968946,
+      "cost_usd": 0.00126575,
+      "text": "La Terreur s'achève avec la chute de Robespierre. Le 9 thermidor an II, soit le 27 juillet 1794, des députés qui craignent d'être à leur tour visés le font arrêter. Il est guillotiné le lendemain, avec ses proches. La Convention thermidorienne démantèle alors les institutions de la Terreur.\n\nLa Constitution de l'an III, adoptée en 1795, établit le Directoire, un régime par cinq directeurs et par deux assemblées, le Conseil des Cinq-Cents et le Conseil des Anciens. Le Directoire, instable, doit affronter des difficultés financières, des complots royalistes et jacobins, et la poursuite de la guerre. Il s'appuie de plus en plus sur l'armée. Un jeune général, Napoléon Bonaparte, s'illustre en Italie en 1796 et 1797, puis en Égypte.\n\nLe coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, met fin au Directoire. Bonaparte renverse le régime avec l'aide de son frère Lucien et de l'abbé Sieyès, et il devient Premier consul. Cette date marque traditionnellement la fin de la Révolution française.\n\nL'héritage de la Révolution\n\nLa Révolution a profondément transformé la France. Elle a mis fin à la société d'ordres et aux privilèges, proclamé l'égalité devant la loi et affirmé la souveraineté de la nation. Elle a créé un système administratif uniforme fondé sur les départements, et elle a adopté le système métrique en 1795 pour unifier les poids et mesures. Elle a aussi laissé des questions ouvertes, comme la place des femmes, que des figures telles qu'Olympe de Gouges, ou défendue la Déclaration des droits de la femme et de la citoyenne en 1791, ont défendue sans obtenir le droit de vote, ou l'abolition de l'esclavage, décrétée par la Convention le 4 février 1794, rétablie par Bonaparte en 1802, puis définitivement abolie en 1848. Ses principes de liberté et d'égalité continuent d'inspirer de nombreux textes constitutionnels dans le monde."
+    },
+    {
+      "case": "gen-en-pdf-scan-low-dpi",
+      "set": "synthetic",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "low_resolution"
+      ],
+      "status": "read",
+      "cer": 0.0011001100110011,
+      "distance": 3,
+      "truth_chars": 2727,
+      "duration_s": 5.253594291978516,
+      "cost_usd": 0.00134825,
+      "text": "How Vaccines Work\nOriginal text written for QuizTonic and released under CCO.\n\nThe immune system in brief\n\nThe human body protects itself against infections with the immune system, a network of cells, tissues and molecules. It has two main branches. The innate immune system reacts within minutes or hours and in the same way to most invaders. It includes physical barriers such as the skin, as well as cells such as neutrophils and macrophages that engulf microbes, and it triggers inflammation and fever. The adaptive immune system reacts more slowly, taking days to build a response the first time it meets a pathogen, but it is highly specific and it has memory.\n\nThe adaptive response relies on lymphocytes, a type of white blood cell. B' cells produce antibodies, which are proteins that bind to a specific part of a pathogen called an antigen. Antibodies can neutralise viruses, mark bacteria for destruction and activate other defences. T cells come in several types: helper T cells coordinate the response, while cytotoxic T cells find and destroy the body's own cells once they are infected. After an infection, most of these cells die, but a few long-lived memory B cells and memory T cells remain. If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick. This is the principle that vaccines exploit.\n\nThe principle of vaccination\n\nA vaccine trains the adaptive immune system without causing the disease. It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells. If the person later meets the real pathogen, the immune system is already prepared. The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks. The secondary response, after a second exposure, is faster and much larger. This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.\n\nThe idea has a long history. In 1796, the English physician Edward Jenner noticed that milkmaids who had caught cowpox seemed to be protected from smallpox. He inoculated a boy named James Phipps with material from a cowpox sore, and later showed that the boy did not develop smallpox when exposed to it. The word vaccine comes from the Latin vacca, meaning cow. In the 1880s, Louis Pasteur developed vaccines against chicken cholera, anthrax and rabies, and he extended the principle to other diseases. Smallpox was eventually eradicated through a global vaccination campaign the World Health Organization declared it eliminated in 1980, and it remains the only human"
+    },
+    {
+      "case": "gen-en-pdf-scan-low-dpi",
+      "set": "synthetic",
+      "page": 2,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "low_resolution"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2329,
+      "duration_s": 4.254807458957657,
+      "cost_usd": 0.0012995,
+      "text": "disease eradicated so far.\n\nTypes of vaccines\n\nThere are several technologies, which differ in what they present to the immune system.\n\nLive attenuated vaccines contain a living version of the pathogen that has been weakened so that it multiplies only slightly and does not cause illness in healthy people. Examples are the vaccines against measles, mumps and rubella, and against yellow fever. They usually produce a strong and long-lasting immunity, but they are generally not given to people with a severely weakened immune system, and they need careful storage.\n\nInactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply. The polio injection and the hepatitis A vaccine are examples. They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.\n\nSubunit, recombinant and conjugate vaccines contain only a piece of the pathogen, such as a protein or a sugar, and not the whole organism. The hepatitis B vaccine, made of a protein produced by yeast cells, is a recombinant vaccine. Conjugate vaccines link a sugar from the surface of a bacterium to a protein, because sugars alone do not trigger a good memory response in young children. They are used against bacteria such as Haemophilus influenzae type b and pneumococcus.\n\nToxoid vaccines are made from toxins that have been chemically inactivated. The vaccines against tetanus and diphtheria belong to this group: they teach the body to neutralise the toxin released by the bacterium, which is what actually causes the disease.\n\nMessenger RNA vaccines, which were used on a large scale against COVID-19 from 2020, work differently. They deliver a small piece of genetic instructions, wrapped in tiny lipid particles, to a person's cells. The cells use these instructions to produce a single viral protein, for example the spike protein of the coronavirus, which the immune system then recognises. The messenger RNA does not enter the cell nucleus, does not change the person's DNA, and is quickly broken down by the body. Viral vector vaccines use a harmless virus to carry the genetic instructions for an antigen into cells, and they follow a similar logic.\n\nAdjuvants and ingredients\n\nMany non-living vaccines contain an adjuvant, a substance that stimulates the"
+    },
+    {
+      "case": "gen-en-pdf-scan-low-dpi",
+      "set": "synthetic",
+      "page": 3,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "low_resolution"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2675,
+      "duration_s": 4.538487083045766,
+      "cost_usd": 0.001317,
+      "text": "immune system so that a smaller amount of antigen is enough to produce a strong response. The most common adjuvants are aluminium salts, which have been used for decades. A vaccine may also contain stabilisers that protect the antigen during storage, and traces of the substances used in its manufacture. Each ingredient is tested for safety, and its quantity is very small.\n\nHerd immunity\n\nVaccination protects the person who receives it, but it also protects others. When a high enough share of a population is immune, an infection can no longer spread easily, because most contacts of an infected person are protected. This indirect protection is called herd immunity, or community immunity. It is particularly important for people who cannot be vaccinated, such as newborn babies or patients with a weakened immune system.\n\nThe proportion of people who must be immune depends on how contagious the disease is. This is measured by the basic reproduction number, written R0, which is the average number of people that one infected person infects in a fully susceptible population. Measles is one of the most contagious diseases, with an R0 of 12 to 18, so about 95 percent of the population needs to be immune to stop its spread. A simple rule says that the threshold is one minus one divided by R0. For a disease with an R0 of 4, for example, the threshold is 75 percent. When vaccination coverage falls below the threshold, outbreaks can return, which has happened with measles in several countries.\n\nSafety and side effects\n\nBefore a vaccine is licensed, it goes through several phases of clinical trials. Phase 1 trials involve a small number of volunteers and look mainly at safety. Phase 2 trials involve hundreds of people and test the immune response and the dose. Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or with another vaccine, and they measure how well the vaccine prevents disease. After approval, safety monitoring continues: health agencies collect reports of adverse events and analyse them in order to detect very rare problems.\n\nCommon side effects are mild and short-lived. They include pain or redness at the injection site, a low fever, tiredness and muscle aches, and they usually show that the immune system is responding. Serious allergic reactions are very rare, at around one case per million doses for many vaccines, and they occur within minutes, which is why people are asked to wait after the injection. A large body of studies has found no link between vaccines and autism. The claim originated in a 1998 paper that was later retracted because of serious ethical and methodological flaws."
+    },
+    {
+      "case": "gen-en-pdf-scan-low-dpi",
+      "set": "synthetic",
+      "page": 4,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "low_resolution"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 1172,
+      "duration_s": 2.9939914169954136,
+      "cost_usd": 0.00093075,
+      "text": "Why some vaccines need updates\n\nSome pathogens change over time, so their vaccines must be updated. The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine, which is why people are advised to get a flu shot every year. By contrast, the measles virus changes very little, and the vaccine provides protection for decades. Vaccines against COVID-19 have also been updated to match new variants of the coronavirus.\n\nImpact on public health\n\nVaccination is one of the most effective public health measures ever introduced. Smallpox has been eradicated, and polio has been reduced by more than 99 percent since 1988, to a handful of cases each year in a few countries. The World Health Organization estimates that vaccination against diseases such as diphtheria, tetanus, whooping cough and measles prevents between three and five million deaths every year. Maintaining high coverage, ensuring cold storage and delivery in poor regions, and answering public concerns with clear information remain the main challenges."
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 1,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 1.0609665427509294,
+      "distance": 2854,
+      "truth_chars": 2690,
+      "duration_s": 6.787819707999006,
+      "cost_usd": 0.00175575,
+      "text": "Plate Tectonics: How the Earth's Surface Moves under CC0.\n\nOriginal text written for QuizT o n ia and released under CC0.\n\nFrom continental drift to a globe theory\n\nGerman geologist Alfred Wegener proposed that the continents had once been joined and then moved apart. He called this the idea of continental drift, which later became known as plate tectonics theory. He suggested that the continents move because they were once part of a larger land mass and that they slowly move due to forces within Earth's crust. Most of the forces that cause the continents to move have been discovered by observations and experiments.\n\nFrom 1912 to acceptance\n\nWegener's continental drift idea was presented in 1912. While the theory was not accepted immediately, it helped spark further research. When Wegener's idea was paired with evidence from seafloor spreading, plate tectonics became a widely accepted explanation for how Earth's surface moves.\n\nEvidence for plate tectonics\n\nThe discovery of seafloor spreading was one of the biggest breakthroughs. During the 1950s and 1960s, scientists mapped the ocean floor and found new features. They noticed that seafloor ridges were spreading and that new oceanic crust was being formed. The seafloor was also found to be moving away from the ridges.\n\nIn addition, scientists discovered that Earth's magnetic field preserves a record of Earth's history. By studying the magnetic stripes on the ocean floor, they were able to determine the age of the seafloor. These findings supported the idea that new crust forms at mid-ocean ridges and moves away, eventually being subducted at trenches.\n\nConclusion\n\nPlate tectonics explains earthquakes, volcanoes, mountain building, and how continents change over time. It also helps scientists understand Earth's history and how the planet evolves.\n\nThe Iron Core of the Earth\n\nThe evidence for plate tectonics was further strengthened by the study of Earth's interior. Scientists know that Earth has a layered structure, including the crust, mantle, and core. The core is believed to be composed primarily of iron and nickel. The inner core is solid, while the outer core is liquid. The motion of the liquid outer core helps generate Earth's magnetic field.\n\nHow continents move and why it matters\n\nContinental drift and plate tectonics affect the location of natural hazards such as earthquakes and volcanoes. They also shape the geography of our planet, including the formation of mountains and ocean basins. Understanding these processes helps scientists predict and respond to natural disasters more effectively.\n\nLithosphere and plate boundaries\n\nThe lithosphere is the rigid outer layer of Earth that includes the crust and upper mantle. It is broken into large plates that move relative to each other. There are three main types of plate boundaries: divergent, convergent, and transform.\n\nAt divergent boundaries, plates move apart and new crust forms. At convergent boundaries, plates collide, and one plate may subduct beneath another. At transform boundaries, plates slide past each other, causing earthquakes.\n\nThe role of gravity and heat\n\nThe movement of plates is driven by heat from inside Earth. Hot material rises, cool material sinks, and this process helps convection currents within the mantle. These forces, along with gravity, contribute to plate motion.\n\nMagnetic stripes and the age of the seafloor\n\nThe magnetic stripes on the seafloor provide important evidence for seafloor spreading. As magma rises at mid-ocean ridges and cools, magnetic minerals in the new crust align with Earth's magnetic field. When the field reverses, the pattern of magnetic stripes changes, allowing scientists to date the seafloor and track its movement.\n\nSeafloor spreading and subduction\n\nAs new crust forms at mid-ocean ridges, it spreads outward. Eventually, the crust reaches older regions where it may sink at subduction zones. This recycling helps maintain Earth's surface and explains the distribution of deep ocean trenches.\n\nThe bottom line\n\nPlate tectonics is the modern scientific theory that describes the movement of Earth's plates and the processes shaping the planet's surface. It is supported by many lines of evidence, including seafloor spreading, magnetic stripes, and the observation of plate boundaries."
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 2,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.7859304084720121,
+      "distance": 2078,
+      "truth_chars": 2644,
+      "duration_s": 3.1597085419343784,
+      "cost_usd": 0.0009145,
+      "text": "Vers las directrices y las leyes apropiadas que se aplican a todos los estudiantes en el sistema escolar, no hay margen para la arbitrariedad.\n\nAdemás, que ningún estudiante tiene que ser humillado, ignorado o excluido.\n\nPor favor, respeten las reglas y las leyes de este sistema escolar. Si tienen alguna pregunta, por favor hablen con su docente o con la administración.\n\nAtentamente,\n\nCualquier estudiante que incumpla las reglas y las leyes apropiadas que se aplican a todos los estudiantes en el sistema escolar recibirá una sanción según lo establecido.\n\nAdemás, se les recuerda que deben comportarse con respeto hacia los demás y hacia sus docentes.\n\nAsimismo, se les recuerda que es su responsabilidad estudiar y cumplir con sus tareas.\n\nGracias por su atención y cooperación.\n\nVaya con cuidado a todas sus clases.\n\nAtentamente,\n\nFirma: ____________\n\nNombre: ____________\n\nFecha: ____________"
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 3,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.7669571807502842,
+      "distance": 2024,
+      "truth_chars": 2639,
+      "duration_s": 5.4062780829845,
+      "cost_usd": 0.001467,
+      "text": "At the intersection of the Eurasian plate of north-east Asia with the North American plate, two subduction zones are formed.\nAt the outset in the stage called earlier Pacific plate would have subducted under the Eurasian plate to form a trench. Then, as the Pacific Plate moves, it subducts and forms another trench; the entire process is called a stage.\n\nThe first stage is always called a stage and is initiated at the beginning of the stage. The second stage is called the \"newer\" stage.\nThe first stage is initiated when the Pacific Plate subducts under the Eurasian plate. The second stage begins when the Eurasian plate subducts under the Pacific Plate.\n\nThe Pacific Plate is subducting under the Eurasian plate, and then the Pacific Plate is now being subducted under the Eurasian plate.\n\nThe first stage is initiated at the intersection of the Eurasian plate and the North American plate. Then, as the Pacific Plate moves, it subducts and forms another trench.\n\nThe second stage is initiated when the Eurasian plate subducts under the Pacific Plate and forms a new trench.\n\nAt the intersection of the Eurasian plate and the North American plate, the first stage begins. The second stage follows.\n\nEurasia plate\nAs the Eurasian plate is pushed under the Pacific plate, the Eurasian plate is being lifted and pushed under the Pacific plate.\n\nAt the intersection of the Eurasian plate and the North American plate, a trench is formed. Then, as the Pacific Plate moves, it subducts and forms another trench.\n\nThe Pacific Plate is subducting under the Eurasian plate to form a trench; and then the Pacific Plate is being subducted under the Eurasian plate.\n\nThe second stage is initiated when the Eurasian plate is subducting under the Pacific Plate.\n\nPacific plate\nThe Pacific plate is being subducted under the Eurasian plate.\n\nFor the second stage, the Eurasian plate is being subducted under the Pacific plate.\n\nIn the new stage, the Pacific plate will subduct under the Eurasian plate.\n\nOverall, the second stage is initiated when the Eurasian plate subducts under the Pacific plate.\n\nThe second stage is initiated at the intersection of the Eurasian plate and the North American plate.\n\nChapter 4\nThe first stage of the formation of the trench is called a stage. The stage begins when the Pacific Plate subducts under the Eurasian Plate. The second stage begins when the Eurasian Plate subducts under the Pacific Plate.\n\nThe trench is formed by the subduction of the Pacific Plate under the Eurasian Plate.\n\nThe second stage begins when the Eurasian Plate subducts under the Pacific Plate.\n\nIn general, the formation of the trench is a stage.\n\nConclusion\nThe intersection of the Eurasian plate and the North American plate forms a trench. The Pacific plate subducts under the Eurasian plate, and then the Eurasian plate subducts under the Pacific plate. This forms multiple trenches over time."
+    },
+    {
+      "case": "gen-en-pdf-scan-sideways",
+      "set": "synthetic",
+      "page": 4,
+      "language": "en",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "sideways",
+        "upside_down"
+      ],
+      "status": "read",
+      "cer": 0.817047817047817,
+      "distance": 1179,
+      "truth_chars": 1443,
+      "duration_s": 3.2550768749788404,
+      "cost_usd": 0.001062,
+      "text": "What become the older tectonoics explains the distribution of mounains, oceans, and the quality of the volcanic record. It is thought that the Earth is divided into tectonic plates, which are constantly moving. This movement happens due to convection currents in the mantle, causing plates to collide, separate, or slide past each other.\n\nWhy is the Earth still quaking, earth-quaking, and earthquakes often happen in certain areas? Some faults are active, and stress accumulates between plates, leading to sudden releases of energy in the form of earthquakes.\n\nVolcanic eruptions occur where magma rises toward the surface. This can happen at plate boundaries or hot spots.\n\nThe Big Island of Hawaii is still young and actively developing.\n\nEvidence supporting the plate tectonics theory is continuously found. Modern technologies make it possible to measure and observe plate movement directly, with GPS and other methods.\n\nThe seafloor spreading hypothesis suggests that new oceanic crust is created at mid-ocean ridges and moves away. This creates a pattern of magnetic stripes on the ocean floor.\n\nThere are also other lines of evidence, including the fact that volcanoes and earthquakes tend to occur in belts near plate boundaries.\n\nAnother piece of evidence is the presence of fossil records, which show that continents were once connected. In addition, mountain ranges and rock structures match up across oceans.\n\nPlate tectonics helps explain the distribution of mountains, ocean basins, and earthquakes.\n\nThe Earth's crust is made up of several large plates.\n\nThe boundaries between plates are zones where earthquakes and volcanoes are common."
+    },
+    {
+      "case": "gen-fr-pdf-phone-photo",
+      "set": "synthetic",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "phone_photo",
+        "perspective",
+        "uneven_light"
+      ],
+      "status": "read",
+      "cer": 0.0013726835964310226,
+      "distance": 2,
+      "truth_chars": 1457,
+      "duration_s": 4.486202540923841,
+      "cost_usd": 0.00131165,
+      "text": "Les listes en Python\n\nTexte original rédigé pour le corpus de test de QuizTonic, mis à disposition sous licence CCO.\n\nUne liste est une collection ordonnée et modifiable d'éléments. C'est la structure de données la plus utilisée en Python : elle sert à garder des mesures, des noms, des lignes d'un fichier ou les résultats d'un calcul.\n\nCréer une liste\n\nOn écrit une liste entre crochets, en séparant les éléments par des virgules. Une liste peut être vide, et ses éléments peuvent être de types différents, même si l'usage recommande de ne mélanger les types que lorsque c'est utile.\n\nnotes = [12, 15.5, 9, 18] prenoms = [\"Amina\", \"Lucas\", \"Inès\"] vide = [] mixte = [3, \"trois\", 3.0]\n\nLa fonction len() renvoie le nombre d'éléments : len(notes) vaut 4. La fonction list() transforme un autre itérable en liste, par exemple list(\"abc\") donne ['a', 'b', 'c'].\n\nAccéder aux éléments\n\nLes indices\n\nChaque élément a un indice, qui commence à 0. Le premier élément de notes est donc notes[0], qui vaut 12. Les indices négatifs comptent depuis la fin : notes[-1] est le dernier élément, 18.\n\nDemander un indice qui n'existe pas, comme notes[10], lève une exception IndexError.\n\nLes tranches\n\nUne tranche extrait une sous-liste avec la syntaxe liste[début:fin]. L'élément d'indice fin est exclu.\n\n| Expression | Résultat | Explication | | notes[1:3] | [15.5, 9] | indices 1 et 2 | | notes[:2] | [12, 15.5] | depuis-le début | | notes[2:] | [9, 18] | jusqu'à la fin | | notes[::-1] | [18, 9, 15.5, 12] | liste inversée |"
+    },
+    {
+      "case": "gen-fr-pdf-phone-photo",
+      "set": "synthetic",
+      "page": 2,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "phone_photo",
+        "perspective",
+        "uneven_light"
+      ],
+      "status": "read",
+      "cer": 0.003629764065335753,
+      "distance": 6,
+      "truth_chars": 1653,
+      "duration_s": 4.485756416921504,
+      "cost_usd": 0.00134165,
+      "text": "Modifier une liste\n\nUne liste est mutable : on peut la modifier sans en créer une nouvelle. Les méthodes les plus courantes sont les suivantes :\n\n1. append(x) ajoute x à la fin de la liste ;\n2. insert(i, x) insère x à l'indice i ;\n3. remove(x) retire la première occurrence de x, et lève ValueError si x est absent ;\n4. pop() retire et renvoie le dernier élément, ou celui de l'indice donné ;\n5. sort() trie la liste sur place, alors que la fonction sorted() renvoie une nouvelle liste triée.\n\nprenoms.append(\"Noé\") # ['Amina', 'Lucas', 'Inès', 'Noé'] prenoms.insert(0, \"Zoé\") # Zoé passe en tête derner = prenoms.pop() # dernier vaut 'Noé' prenoms.sort() # ordre alphabétique\n\nAttention : sort() renvoie None. Écrire prenoms = prenoms.sort() remplace donc la liste par None, une erreur fréquente chez les débutants.\n\nParcourir une liste\n\nLa boucle for parcourt les éléments dans l'ordre. Pour obtenir l'indice en même temps que l'élément, on utilise enumerate().\n\nfor i, rang, prenom in enumerate(prenoms, start=1):\nprint(rang, prenom)\n\nLes listes en compréhension\n\nUne liste en compréhension construit une liste en une seule expression. Elle est souvent plus lisible qu'une boucle qui appelle append().\n\ncarres = [n n for n in range(1, 6)] # [1, 4, 9, 16, 25] admis = [n for n in notes if n >= 10] # [12, 15.5, 18]\n\nCopier une liste\n\nL'affectation b = a ne copie pas la liste : a et b désignent alors le même objet, et modifier l'un modifie l'autre. Pour obtenir une copie indépendante, on écrit a.copy() , list(a) ou a[:] . Ces trois écritures font une copie superficielle : si la liste contient d'autres listes, celles-ci restent partagées, et il faut alors copy.deepcopy()."
+    },
+    {
+      "case": "gen-fr-pdf-phone-photo",
+      "set": "synthetic",
+      "page": 3,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "scan",
+        "phone_photo",
+        "perspective",
+        "uneven_light"
+      ],
+      "status": "read",
+      "cer": 0.00546448087431694,
+      "distance": 2,
+      "truth_chars": 366,
+      "duration_s": 2.334277082933113,
+      "cost_usd": 0.00087165,
+      "text": "L'Écriture | Nouvel objet ? | Sous-listes partagées ? | b = a | non | oui | b = a.copy() | oui | oui | b = copy.deepcopy(a) | oui | non |\n\nÀ retenir\n\nLes indices commencent à 0 et les indices négatifs partent de la fin. Une tranche exclut l'élément de l'indice de fin. sort() modifie la liste et renvoie None ; sorted() renvoie une nouvelle liste. b = a ne copie pas : il faut copy() ou deepcopy()."
+    },
+    {
+      "case": "gen-fr-pdf-wikisource-sandwich",
+      "set": "synthetic",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "scan",
+        "real_scan",
+        "existing_ocr_layer",
+        "bad_ocr",
+        "ocr_truth"
+      ],
+      "status": "read",
+      "cer": 0.015917602996254682,
+      "distance": 34,
+      "truth_chars": 2136,
+      "duration_s": 5.015022541047074,
+      "cost_usd": 0.0015037,
+      "text": "10 LE TOUR DU MONDE\n\nd'armes dans la maison, aucun ustensile de chasse ou de guerre. Tout y dénotait les habitudes les plus pacifiques.\n\nAprès avoir examiné cette demeure en détail, Passepartout se frotta les mains, sa large figure s'épanouit, et il répéta joyeusement :\n\n« Cela me va ! voilà mon affaire ! Nous nous entendrons parfaitement, Mr. Fogg et moi ! Un homme casanier et régulier ! Une véritable mécanique ! En bien, je ne suis pas fâché de servir une mécanique ! »\n\nIII\n\nOU S'ENGAGE UNE CONVERSATION QUI POURRA COUTER CHER A PHILEAS FOGG.\n\nPhileas Fogg avait quitté sa maison de Saville-row à onze heures et demie, et, après avoir placé cinq cent soixante-quinze fois son pied droit devant son pied gauche et cinq cent soixante-seize fois son pied gauche devant son pied droit, il arriva au Reform-Club, vaste édifice, élevé dans Pall-Mall, qui n'a pas coûté moins de trois millions à bâtir.\n\nPhileas Fogg se rendit aussitôt à la salle à manger, dont les neuf fenêtres s'ouvraient sur un beau jardin aux arbres déjà dorés par l'automne. Là, il prit place à la table habituelle où son couvert l'attendait. Son déjeuner se composait d'un hors-d'œuvre, d'un poisson bouilli relevé d'une « reading sauce » de pre- mier choix, d'un roastbeef écarlate agrémenté de condiments « mushroom », d'un gâteau farci de tiges de rhubarbe et de groseilles vertes, d'un morceau de chester, — le tout arrosé de quelques tasses de cet excellent thé, spécialement recueilli pour l'office du Reform-Club.\n\nA midi quarante-sept, ce gentleman se leva et se dirigea vers le grand salon, somptueuse pièce, ornée de peintures richement encadrées. Là, un domestique lui remit le Times non coupé, dont Phileas Fogg opéra le laborieux dépliage avec une sûreté de main qui dénotait une grande habitude de cette difficile opé- ration. La lecture de ce journal occupa Phileas Fogg jusqu'à trois heures quarante-cinq, et celle du Standard — qui lui succéda — dura jusqu'au dîner.\nCe repas s'accomplit dans les mêmes conditions que le déjeuner, avec adjon- ction de « royal british sauce ».\n\nA six heures moins vingt, le gentleman reparut dans le grand salon et s'ab- sorba dans la lecture du Morning-Chronicle."
+    },
+    {
+      "case": "gen-fr-pdf-wikisource-sandwich",
+      "set": "synthetic",
+      "page": 2,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "scan",
+        "real_scan",
+        "existing_ocr_layer",
+        "bad_ocr",
+        "ocr_truth"
+      ],
+      "status": "read",
+      "cer": 0.032033066391113404,
+      "distance": 124,
+      "truth_chars": 3871,
+      "duration_s": 7.68806533399038,
+      "cost_usd": 0.0019987,
+      "text": "DISCOURS PRÉLIMINAIRE\nDES ÉDITЕURS.\n\nENCYCLOPÉDIE que nous préférons au Public, est, comme son titre l'annonce, Ouvrage d'une société de Gens de Lettres. Nous croi*rons pouvoir assurer, si nous n'étions pas du nombre, qu'ils font tous avantageusement connus, ou dignes de l'être. Mais sans vouloir prévenir un jugement qu'il n'appartient qu'aux Savans de porter, il est au moins de notre devoir d'écarter avant toutes choses l'objection la plus capable de nuire au succès d'une si grande entreprise. Nous déclarons donc, que nous n'avons point eu la témérité de nous charger seuls d'un poids si supérieur à nos forces; & que notre fonction d'Editeurs consiste principalement à mettre en ordre des matériaux dont la partie la plus considérable nous a été heureusement fournie. Nous avons fait, expressément la même déclaration iin dans le cours du Prospectus; mais elle auroit peut-être dû se trouver à la même place. Par cette précaution nous échissions apparemment répondu d'avance à une foule de gens du monde, & de certains gens de Lettres, qui nous ont demandé comment deux personnes pouvoient na-i-ter de toutes les Sciences & de tous les Arts, & qui néanmoins avoient jeté dans doute les yeux sur le Prospectus, puisqu'ils ont bien voulu l'honorer de leurs éloges. Ainsi le seul moyen d'empêcher sans retour leur objection de reparoître, c'est d'employer, comme nous faisons ici, les premières lignes de notre Ouvrage à la détruire. Ce début est donc uniquement deftiné à ceux de nos Lecteurs qui ne jugeront pas à propos d'aller plus loin; nous devons aux autres un détail beaucoup plus étendu sur l'exécution de l'Encyclopédie; ils le trouveront dans la suite de ce Discours, avec les noms de chacun de nos collè-gues, mais ce détail si important par la nature & par la matière, demande à être précédé de quelques reflexions philosophiques.\n\nL'Ouvrage dont nous donnons aujourd'hui le premier volume, a deux objets : comme Encyclopédie, il doit exposer, autant qu'il est possible, l'ordre & l'enchaînement des connoissances humaines : comme Dictionnaire raisonné des Sciences, des Arts & des Métiers, il doit contenir sur chaque Science & sur chaque Art, soit libéral, soit mécanique, les principes généraux qui en font la base, & les détails les plus essentiels qui en font le corps & la substance. Ces deux points de vue, d'Encyclopédie & de Dictionnaire raisonnè, formeront donc le plan de la division de notre Discours préliminaire. Nous allons les envisager, les livre l'un après l'autre, & rendre compte des moyens par lesquels on a tâché de satisfaire à ce double objet.\n\nPour peu qu'on ait réfléchi sur la liaison que les découvertes ont entre elles, il est facile de s'apercevoir que les Sciences & les Arts se prêtent mutuellement des secours, & qu'il y a par conséquent une chaîne qui les unit. Mais s'il est trouvé difficile de réduire à un petit nombre de règles ou de notions générales, chaque Science ou chaque Art en particulier, il ne sert pas moins de renfermer en un système qui soit un, les branches infiniment variées de la science humaine.\n\nLe premier pas que nous ayons à faire dans cette recherche, est d'examiner, qu'on nouspermette ce terme, la généalogie & la filiation de nos connoissances, les causes qui ont dû les faire naître, & les caracteres qui les distinguent ; en un mot, de remonter jusqu'à l'origine & la génération de nos idées. Indépendamment des secours que nous tirerons de cet examen, pour l'énumération encyclopédique des Sciences & des Arts, il ne sçauroitêtre déplacé à la tête d'un ouvrage tel que celui-ci.\n\nOn peut diviser toutes nos connoissances en directes & en recherches. Les directes font celles que nous avons immédiatement sans aucune opération de notre volonté, qui trouvent ouvertes, si on peut parler ainsi, toutes les portes de notre âme, y entrent sans Ce Prospectus a été publié au mois de Novembre 1750.\nTome 1."
+    },
+    {
+      "case": "gen-fr-pdf-wikisource-sandwich",
+      "set": "synthetic",
+      "page": 3,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "scan",
+        "real_scan",
+        "existing_ocr_layer",
+        "bad_ocr",
+        "ocr_truth"
+      ],
+      "status": "read",
+      "cer": 0.01217948717948718,
+      "distance": 19,
+      "truth_chars": 1560,
+      "duration_s": 4.421852125087753,
+      "cost_usd": 0.00125745,
+      "text": "LA\n\nREUNION DE L'ALSACE\n\nA LA FRANCE\n\nI.\n\nDepuis plus de trois mois, l'Alsace est occupée, saccagée, bom-bardée par un ennemi tel qu'elle n'en vit point depuis les ravageurs de la guerre de trente ans. L'Alsace n'en résiste pas moins avec une constance calme, inébranlable, à l'odieuse invasion (dont la France est le théâtre, et qui émût à si juste titre le monde civilisé. C'est que l'Alsace est française, et que elle partage la résolution de la mère-patrie dans cette crise suprême où il s'agit non plus seule-ment, pour un peuple, de la défense de son territoire, mais en-core de l'honneur de sa race et de son nom devant l'histoire et la postérité. Ce n'est point d'aujourd'hui que l'Alsace nous donne l'exemple du dévouement et le gage d'une participation complète au sort de la France. La fidélité au pays fut, en d'autres temps dif-ficiles, la loi inviolable de cette noble province, loi sacrée à laquelle on se refuse de croire que puissent faillir des cœurs bien nés, mais dont l'exacte observation ne mérite pas moins la reconnaissance publique. Ne dites donc plus : « Notre Alsace ! » L'Alsace nous ap-partient par droit de famille, par le lien de l'affection, par la com-munauté des destinées; elle nous appartient aussi par la loi du sol et par la foi des traités. La réunion de l'Alsace à la France, vers le milieu du xviiie siècle, ne fut pas une conquête, elle fut le réta-blissement d'un ancien ordre de choses interrompu par les révolu-tions du moyen âge, et l'on verra de quel assentiment fut ac-compagnée cette restitution de l'ordre naturel de la géographie"
+    },
+    {
+      "case": "gen-mixed-pdf-text-and-scan",
+      "set": "synthetic",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "mixed_pages",
+        "scan",
+        "native"
+      ],
+      "status": "text_layer",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2741,
+      "duration_s": null,
+      "cost_usd": null,
+      "text": "La photosynthèse\nTexte original rédigé pour QuizTonic, mis à disposition sous licence CC0.\n\nUn processus à la base de la vie\n\nLa photosynthèse est le processus par lequel les plantes vertes, les algues et certaines bactéries transforment l'énergie lumineuse en énergie chimique. Elle utilise le dioxyde de carbone de l'air et l'eau pour fabriquer des sucres, principalement du glucose, et elle libère du dioxygène. Son bilan global s'écrit : six molécules de dioxyde de carbone et six molécules d'eau, en présence de lumière, donnent une molécule de glucose et six molécules de dioxygène.\n\nLes organismes qui réalisent la photosynthèse sont dits autotrophes, car ils fabriquent eux-mêmes leur matière organique à partir de substances minérales. Les animaux et les champignons sont hétérotrophes : ils dépendent de la matière organique produite par d'autres êtres vivants. La photosynthèse se trouve donc à la base de presque toutes les chaînes alimentaires. Elle est aussi à l'origine du dioxygène de l'atmosphère : il y a environ deux milliards et demi d'années, les cyanobactéries ont commencé à en libérer en grande quantité, ce qui a profondément transformé la composition de l'air et permis l'apparition de la respiration aérobie.\n\nOù se déroule la photosynthèse\n\nChez les plantes, la photosynthèse a lieu surtout dans les feuilles. Leur surface est protégée par une cuticule cireuse et par l'épiderme, percé de petits orifices appelés stomates. Ces pores s'ouvrent et se ferment grâce à deux cellules de garde. Ils laissent entrer le dioxyde de carbone et sortir le dioxygène, mais aussi la vapeur d'eau, c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater. L'eau est absorbée par les racines, puis elle monte jusqu'aux feuilles dans des vaisseaux appelés xylème. Les sucres fabriqués sont distribués aux autres organes par un autre ensemble de vaisseaux, le phloème.\n\nÀ l'intérieur des cellules des feuilles, la photosynthèse se déroule dans des organites appelés chloroplastes. Un chloroplaste est entouré d'une double membrane. Il contient un liquide, le stroma, et des empilements de petits sacs aplatis, les thylakoïdes, regroupés en piles nommées grana. Les membranes des thylakoïdes contiennent la chlorophylle, le pigment qui donne aux feuilles leur couleur verte. La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes. D'autres pigments, comme les caroténoïdes, absorbent d'autres longueurs d'onde et protègent la cellule d'un excès de lumière. On les voit apparaître à l'automne, lorsque la chlorophylle se dégrade et que les feuilles jaunissent ou deviennent orange."
+    },
+    {
+      "case": "gen-mixed-pdf-text-and-scan",
+      "set": "synthetic",
+      "page": 2,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "mixed_pages",
+        "scan",
+        "native"
+      ],
+      "status": "text_layer",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2533,
+      "duration_s": null,
+      "cost_usd": null,
+      "text": "Les deux grandes étapes\n\nLa photosynthèse se décompose en deux étapes qui se déroulent dans des compartiments différents du chloroplaste.\n\nLa première étape, appelée phase claire ou phase photochimique, a lieu dans les membranes des thylakoïdes et dépend directement de la lumière. La chlorophylle capte l'énergie lumineuse. Cette énergie sert à casser des molécules d'eau, un phénomène appelé photolyse de l'eau, qui libère du dioxygène. Le dioxygène rejeté par les plantes provient donc de l'eau, et non du dioxyde de carbone, comme l'ont montré des expériences utilisant de l'eau marquée par un isotope de l'oxygène. La phase claire produit aussi deux molécules riches en énergie ou en pouvoir réducteur : l'ATP, qui est la monnaie énergétique de la cellule, et le NADPH.\n\nLa seconde étape, appelée phase sombre ou cycle de Calvin, se déroule dans le stroma. Elle ne nécessite pas directement de lumière, mais elle utilise l'ATP et le NADPH produits par la phase claire. Au cours de ce cycle, le dioxyde de carbone est fixé sur une molécule à cinq atomes de carbone par une enzyme appelée Rubisco. Cette enzyme est probablement la protéine la plus abondante sur la Terre. Une série de réactions transforme ensuite le carbone fixé en sucres. Le terme de phase sombre est un peu trompeur, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.\n\nLes facteurs qui influencent la photosynthèse\n\nPlusieurs facteurs limitent la vitesse de la photosynthèse. L'intensité lumineuse joue un rôle essentiel : lorsque la lumière augmente, la photosynthèse s'accélère, jusqu'à un palier au-delà duquel d'autres facteurs deviennent limitants. La concentration en dioxyde de carbone agit de la même façon. L'atmosphère en contient actuellement environ quatre cent vingt parties par million, et dans une serre, les horticulteurs enrichissent parfois l'air en dioxyde de carbone pour augmenter les rendements.\n\nLa température influence les enzymes impliquées, comme la Rubisco. Pour la plupart des plantes des régions tempérées, l'optimum se situe entre vingt et trente degrés Celsius ; à haute température, les enzymes se dénaturent et la photosynthèse chute. La disponibilité de l'eau compte aussi, puisqu'en cas de sécheresse, la plante ferme ses stomates, ce qui réduit l'entrée de dioxyde de carbone et ralentit la photosynthèse.\n\nLes plantes ont développé des adaptations à des milieux difficiles. Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de"
+    },
+    {
+      "case": "gen-mixed-pdf-text-and-scan",
+      "set": "synthetic",
+      "page": 3,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "mixed_pages",
+        "scan",
+        "native"
+      ],
+      "status": "read",
+      "cer": 0.012640449438202247,
+      "distance": 27,
+      "truth_chars": 2136,
+      "duration_s": 4.892038666992448,
+      "cost_usd": 0.00099807,
+      "text": "10\nLE TOUR DU MONDE\n\nd'armes dans la maison, aucun ustensile de chasse ou de guerre. Tout y dénotait les habitudes les plus pacifiques.\n\nAprès avoir examiné cette demeure en détail, Passepartout se frotta les mains, sa large figure s'épanouit, et il répéta joyeusement :\n\n« Cela me va ! voilà mon affaire ! Nous nous entendrons parfaitement, Mr. Fogg et moi ! Un homme casanier et régulier ! Une véritable mécanique ! En bien, je ne suis pas fâché de servir une mécanique ! »\n\nIII\n\nOU S'ENGAGE UNE CONVERSATION QUI POURRA COUTER CHER A PHILEAS FOGG.\n\nPhileas Fogg avait quitté sa maison de Saville-row à onze heures et demie, et, après avoir placé cinq cent soixante-quinze fois son pied droit devant son pied gauche et cinq cent soixante-seize fois son pied gauche devant son pied droit, il arriva au Reform-Club, vaste édifice, élevé dans Pall-Mall, qui n'a pas coûté moins de trois millions à bâtir.\n\nPhileas Fogg se rendit aussitôt à la salle à manger, dont les neuf fenêtres s'ouvraient sur un beau jardin aux arbres déjà dorés par l'automne. Là, il prit place à la table habituelle où son couvert l'attendait. Son déjeuner se composait d'un hors-d'œuvre, d'un poisson bouilli relevé d'une « reading sauce » de premier choix, d'un roastbeef écarlate agrémenté de condiments « mushroom », d'un gâteau farci de tiges de rhubarbe et de groseilles vertes, d'un morceau de chester, — le tout arrosé de quelques tasses de cet excellent thé, spécialement recueilli pour l'office du Reform-Club.\n\nA midi quarante-sept, ce gentleman se leva et se dirigea vers le grand salon, somptueuse pièce, ornée de peintures richement encadrées. Là, un domestique lui remit le Times non coupé, dont Phileas Fogg opéra le laborieux dépliage avec une sûreté de main qui dénotait une grande habitude de cette difficile opération. La lecture de ce journal occupa Phileas Fogg jusqu'à trois heures quarante-cinq, et celle du Standard — qui lui succéda — dura jusqu'au dîner.\nCe repas s'accomplit dans les mêmes conditions que le déjeuner, avec adjontion de « royal british sauce ».\n\nA six heures moins vingt, le gentleman reparut dans le grand salon et s'absorba dans la lecture du Morning-Chronicle."
+    },
+    {
+      "case": "vector-fr-revolution-francaise",
+      "set": "synthetic",
+      "page": 1,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "vector_text"
+      ],
+      "status": "read",
+      "cer": 0.0,
+      "distance": 0,
+      "truth_chars": 2643,
+      "duration_s": 5.2461399579187855,
+      "cost_usd": 0.001472,
+      "text": "La Révolution française (1789-1799)\n\nTexte original rédigé pour QuizTonic, mis à disposition sous licence CC0.\n\nLes origines de la crise\n\nÀ la fin du dix-huitième siècle, la France est une monarchie absolue dirigée par Louis XVI, qui règne depuis 1774. La société est divisée en trois ordres : le clergé forme le premier ordre, la noblesse le deuxième et le tiers état, qui regroupe plus de neuf Français sur dix, le troisième. Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs. Cette inégalité nourrit un profond ressentiment.\n\nLe royaume traverse également une grave crise financière. La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État. Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés. Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire. Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.\n\nLes idées des Lumières jouent aussi un rôle important. Montesquieu défend la séparation des pouvoirs dans De l'esprit des lois, publié en 1748. Rousseau développe l'idée de souveraineté du peuple dans Du contrat social, paru en 1762. Voltaire critique l'intolérance religieuse et l'arbitraire. Ces auteurs sont lus dans les salons, les cafés et les loges maçonniques, et ils habituent une partie de l'opinion à remettre en cause l'Ancien Régime.\n\nDe la réunion des états généraux à la prise de la Bastille\n\nPour trouver une solution à la crise financière, Louis XVI convoque les états généraux, une assemblée des représentants des trois ordres qui ne s'était plus réunie depuis 1614. Les élections ont lieu au printemps 1789, et les électeurs rédigent des cahiers de doléances dans lesquels ils exposent leurs plaintes et leurs souhaits. Les états généraux s'ouvrent à Versailles le 5 mai 1789. Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.\n\nLe 17 juin 1789, les députés du tiers état se proclament Assemblée nationale, affirmant qu'ils représentent la nation. Trois jours plus tard, le 20 juin, trouvant leur salle fermée, ils se réunissent dans la salle du Jeu de paume et jurent de"
+    },
+    {
+      "case": "vector-fr-revolution-francaise",
+      "set": "synthetic",
+      "page": 2,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "vector_text"
+      ],
+      "status": "read",
+      "cer": 0.0003904724716907458,
+      "distance": 1,
+      "truth_chars": 2561,
+      "duration_s": 5.2791542910272256,
+      "cost_usd": 0.0014545,
+      "text": "ne pas se séparer avant d'avoir donné une constitution à la France. C'est le serment du Jeu de paume. Le roi finit par céder et ordonne aux autres ordres de rejoindre l'Assemblée, qui se proclame Assemblée nationale constituante le 9 juillet.\n\nCependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne. Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal. La Bastille tombe après quelques heures de combat. Cet événement, devenu le symbole de la Révolution, est commémoré chaque année par la fête nationale française.\n\nDans les campagnes, la peur de complots aristocratiques provoque à la fin de juillet un mouvement de panique collective appelé la Grande Peur. Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.\n\nLa fin de l'Ancien Régime\n\nDans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal. Quelques semaines plus tard, le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen, inspirée par les idées des Lumières. Le texte proclame que les hommes naissent et demeurent libres et égaux en droits, et il affirme les droits naturels à la liberté, à la propriété, à la sûreté et à la résistance à l'oppression. Il reconnaît aussi la liberté d'opinion et d'expression, et le principe de la souveraineté de la nation.\n\nLes 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles. Elles ramènent la famille royale à Paris, au palais des Tuileries. Le roi se trouve désormais sous la surveillance de la capitale.\n\nL'Assemblée constituante poursuit son travail de réorganisation. En 1790, elle divise le royaume en quatre-ving-trois départements, dotés d'une administration uniforme. En novembre 1789, elle met les biens de l'Église à la disposition de la nation, et elle émet des assignats, d'abord garantis par la vente de ces biens. La Constitution civile du clergé, votée en juillet 1790, fait élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État. Le pape la condamne, et le clergé se divise entre prêtres qui prêtent serment à la Constitution, dits jureurs, et prêtres réfractaires, qui refusent. Cette querelle religieuse affaiblit durablement le soutien au nouveau régime dans certaines régions de l'ouest.\n\nLa monarchie constitutionnelle et la fuite à Varennes"
+    },
+    {
+      "case": "vector-fr-revolution-francaise",
+      "set": "synthetic",
+      "page": 3,
+      "language": "fr",
+      "categories": [
+        "pdf",
+        "synthetic",
+        "vector_text"
+      ],
+      "status": "read",
+      "cer": 0.0003787878787878788,
+      "distance": 1,
+      "truth_chars": 2640,
+      "duration_s": 5.30106279195752,
+      "cost_usd": 0.00147325,
+      "text": "La Constitution de 1791 instaure une monarchie constitutionnelle. Le pouvoir législatif appartient à une assemblée élue, tandis que le roi conserve le pouvoir exécutif et un droit de veto suspensif. Le suffrage reste censitaire : seuls les citoyens qui paient un certain montant d'impôt, dits citoyens actifs, peuvent voter.\n\nDans la nuit du 20 au 21 juin 1791, Louis XVI tente de s'enfuir de Paris avec sa famille pour rejoindre les troupes loyales à la frontière. Il est reconnu et arrêté à Varennes, puis ramené à Paris. Cette fuite détruit la confiance que beaucoup de Français plaçaient en lui, car elle prouve qu'il n'adhère pas à la Révolution. Après la fusillade du Champ-de-Mars, en juillet 1791, le fossé se creuse entre les modérés et les républicains.\n\nLa première République et la Terreur\n\nEn avril 1792, la France déclare la guerre à l'Autriche. Les premiers combats sont défavorables, et la patrie est proclamée en danger. Le 10 août 1792, des Parisiens, aidés par les fédérés venus de province, prennent d'assaut le palais des Tuileries, et la monarchie est suspendue. Le 20 septembre 1792, l'armée française remporte la victoire de Valmy contre les Prussiens, et le lendemain, la Convention nationale, élue au suffrage universel masculin, abolit la royauté. La République est proclamée, et le calendrier révolutionnaire prend pour point de départ le 22 septembre 1792.\n\nLouis XVI est jugé par la Convention, reconnu coupable de traison et guillotiné le 21 janvier 1793 sur la place de la Révolution, aujourd'hui place de la Concorde. Cette exécution provoque l'hostilité des monarchies européennes, qui forment une coalition contre la France. À l'intérieur, une insurrection éclate en Vendée au printemps 1793, à la suite de la levée de trois cent mille hommes décidée par la Convention.\n\nFace à ces dangers, la Convention crée en avril 1793 le Comité de salut public, qui concentre peu à peu le pouvoir exécutif. Robespierre en devient l'une des figures dominantes à partir de l'été 1793. En septembre 1793, la Convention décrète que la terreur est à l'ordre du jour. La loi des suspects permet d'arrêter toute personne soupçonnée d'hostilité à la Révolution, et le Tribunal révolutionnaire prononce de nombreuses condamnations à mort. On estime qu'environ seize mille personnes sont guillotinées entre 1793 et 1794, et que le nombre total de victimes de la Terreur est beaucoup plus élevé si l'on compte les morts en prison et les exécutions dans les provinces. La Convention fixe également un prix maximum pour les denrées, c'est la loi du Maximum, afin de lutter contre la vie chère.\n\nLa chute de Robespierre et le Directoire"
+    }
+  ]
+}

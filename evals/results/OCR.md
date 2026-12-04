@@ -3,7 +3,7 @@
 ## En bref
 
 - **Ce qui change pour le produit.** Un PDF scanné, ou dont certaines pages n'ont pas de texte exploitable (texte dessiné en formes, image, couche OCR ratée), donne maintenant un quiz. Avant, ces pages étaient ignorées, et un PDF entièrement scanné finissait en erreur 422. Les pages qui ont déjà un bon texte ne passent jamais par l'OCR : elles ne coûtent rien de plus.
-- **Modèle retenu : Gemini 3.1 Flash Lite** (`google/gemini-3.1-flash-lite`), le seul des cinq modèles essayés à n'avoir raté aucune page.
+- **Modèle retenu : Gemini 3.1 Flash Lite** (`google/gemini-3.1-flash-lite`), le seul des cinq modèles essayés qui lit toutes les pages, couchées ou photographiées comprises, sans échec ni page de texte courant au-dessus de 3 % d'erreurs.
 - **Qualité.** Sur 13 pages de livres anciens imprimés, relues par les bénévoles de Wikisource, il se trompe sur 0,6 % des caractères, et toutes les pages restent sous l'objectif de 3 %. Les pages à formules, tableaux ou légendes de figures montent à 4 %, surtout parce que leur mise en forme diffère de la relecture de référence, pas parce que des mots sont faux. Sur 28 pages de cours scannées artificiellement (photocopie, page de travers, basse résolution, page couchée ou à l'envers, photo de téléphone), l'erreur est de 0,2 %.
 - **Coût : environ 0,0014 $ par page**, soit environ 0,04 $ pour les 30 pages du plafond. C'est trois fois l'estimation de l'étude des formats (0,0005 $), faite sur des pages synthétiques peu remplies : sur une vraie page de livre, le modèle écrit beaucoup plus de texte, et c'est le texte écrit qui coûte.
 - **Temps : 2 à 3 s par page, environ 12 s pour 30 pages**, rendu des images compris, avec 10 pages lues en même temps. Cela tient largement dans le budget de 25 s réservé à l'OCR, sur les 120 s d'une requête.
@@ -43,7 +43,7 @@ Même prompt (`ocr.md`, version `e6b946a4af75`), même plafond de 8 000 jetons, 
 | `anthropic/claude-haiku-5.5` | 0,10 / 0,50 | 11,5 % ; 0,3 % sur les pages lues | 3,7 % | 0,9 % ; 0,2 % sur les pages lues | 2 (la même image deux fois) | 0,0010 $ | 3,6 s | 0,043 $ |
 | `mistralai/mistral-small-2603` | 0,15 / 0,60 | 1,2 % (10/13) | 5,4 % | 2,9 % (26/28) | 0 | 0,0007 $ | 3,8 s | 0,033 $ |
 | `qwen/qwen3-vl-30b-a3b-instruct` | 0,15 / 0,60 | 70 % ; 0,3 % sur les pages lues | 76 % | 46 % | 22 | 0,0007 $ | 17 s | 0,017 $ |
-| `openai/gpt-5.4-nano` (sans raisonnement) | 0,20 / 1,25 | en cours | en cours | en cours | en cours | en cours | en cours | en coursENT |
+| `openai/gpt-5.4-nano` (sans raisonnement) | 0,20 / 1,25 | 4,2 % (10/13) | 20 % | 14 % (22/28) | 0 | 0,0015 $ | 4,9 s | 0,066 $ |
 
 Ce que montre chaque modèle :
 
@@ -51,7 +51,7 @@ Ce que montre chaque modèle :
 - **Claude Haiku 5.5** est aussi exact sur ce qu'il lit et moins cher, mais la page 7 du tome 1 de l'Encyclopédie (et la même image dans le PDF « sandwich ») s'arrête à chaque essai sur une erreur du fournisseur après environ 500 jetons. Il met aussi 6 à 12 s sur chaque page couchée.
 - **Mistral Small** est le moins cher, mais il lit mal une page couchée (61 % d'erreurs) et la troisième page de la photo de téléphone (10 %), et trois pages de texte courant dépassent 3 %.
 - **Qwen3-VL 30B** est exact sur ce qu'il lit, mais le fournisseur qui le sert est trop lent : la moitié des pages dépassent le budget de 25 s. Il est hors jeu pour une API synchrone.
-- **GPT-5.4 nano** : mesure en cours au moment de l'écriture, à compléter.
+- **GPT-5.4 nano**, sans raisonnement, ne rate aucune page mais lit mal : les quatre pages couchées ou à l'envers sont illisibles (77 à 106 % d'erreurs), une page de calcul différentiel est presque entièrement fausse, et une page de l'Encyclopédie dépasse 20 %. Il coûte autant que Gemini et met deux fois plus de temps.
 
 Le moteur `mistral-ocr` du plugin PDF d'OpenRouter reste le témoin de l'étude des formats (environ 0,002 $ par page, C-24) ; il n'a pas été relancé ici.
 
