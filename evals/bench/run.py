@@ -1,7 +1,7 @@
-"""Paid tier: generate on a benchmark tier, record the run with every pin, keep the history.
+"""Quality bench, paid tier: generate on a tier, record the run with its pins, keep the history.
 
 A run evaluates the documents of a tier (``smoke``, ``dev``, ``test`` or ``full``) with the
-real models, exactly like ``quiztonic eval``, and writes
+real models, through the per-document evaluator of ``evals.runner``, and writes
 ``evals/results/<bench>/runs/<date>_<tier>_<config>[_nojudge][_rK].{json,md}``. The JSON holds
 the suite report and the pins that make the run comparable: benchmark version, manifest SHA-256,
 core digest, the text the ingestion extracted from each document, git commit, models,
@@ -372,8 +372,8 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
         f"# Historique du benchmark {bench_name}",
         "",
         "Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` par "
-        "`quiztonic bench run` (ne pas éditer à la main). « Réf. » marque les runs de "
-        "référence. Comparer deux runs : `quiztonic bench compare`.",
+        "`quiztonic quality run` (ne pas éditer à la main). « Réf. » marque les runs de "
+        "référence. Comparer deux runs : `quiztonic quality compare`.",
         "",
         "| Date | Run | Version | Niveau | Config | Commit | Livraison | Rejet 1er essai | "
         "Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |",

@@ -182,7 +182,7 @@ def check_ingestion(runs: list[BenchRun]) -> tuple[str | None, int]:
             f"the runs read different text: the ingestion changed between them for "
             f"{len(changed)} document(s) ({', '.join(changed[:5])}{more}). Compare runs on the "
             "same side of an ingestion change: a baseline recorded before it needs a new run "
-            "on the current code (make bench-check shows what moved)"
+            "on the current code (make reading-bench-check shows what moved)"
         )
     unpinned = len(runs) - len(pins)
     return (digests.pop() if digests and not unpinned else None), unpinned

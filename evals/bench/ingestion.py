@@ -138,7 +138,7 @@ def compare(
         if before is None:
             differences.append((path, "new file, not recorded"))
         elif after is None:
-            differences.append((path, "recorded but not on disk (download it: make bench-fetch)"))
+            differences.append((path, "recorded but not on disk (download it: make quality-fetch)"))
         elif before != after:
             keys = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
             changes = ", ".join(f"{k}: {before.get(k)} → {after.get(k)}" for k in keys)
