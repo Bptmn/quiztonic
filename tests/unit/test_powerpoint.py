@@ -7,7 +7,12 @@ from pptx.util import Inches
 
 from evals.corpus.ooxml import pptx as corpus_pptx
 from quiztonic.config import Limits
-from quiztonic.domain.errors import DocumentUnreadable, NoTextDetected, TooManyPages
+from quiztonic.domain.errors import (
+    DocumentUnreadable,
+    NoTextDetected,
+    PayloadTooLarge,
+    TooManyPages,
+)
 from quiztonic.ingestion.sources import FileSource, ingest
 from tests.support.office import (
     add_placeholder,
@@ -124,3 +129,95 @@ def test_damaged_deck_is_unreadable() -> None:
     data, _ = corpus_pptx("notes_tables")
     with pytest.raises(DocumentUnreadable):
         read(rezip(data, {"ppt/slides/slide2.xml": b"<p:sld"}))
+
+
+# --- the page OCR reads for a slide of pictures (F-35, F-39) ----------------------------------
+
+
+def _picture(color_left: int = 0, color_right: int = 0, size: tuple[int, int] = (60, 30)) -> bytes:
+    from PIL import Image
+
+    image = Image.new("L", size, color_right)
+    image.paste(color_left, (0, 0, size[0] // 2, size[1]))
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+def _ocr_pages(prs: object, **limits: int) -> list[object]:
+    from quiztonic.ingestion.powerpoint import read_pptx
+
+    return read_pptx(save(prs), Limits(**limits), ocr_side_px=1754)  # type: ignore[arg-type]
+
+
+def _page(image: bytes | None) -> object:
+    from quiztonic.png import decode_png
+
+    assert image is not None
+    return decode_png(image)
+
+
+def test_picture_slide_carries_a_page_of_the_slide_shape_with_its_picture_in_place() -> None:
+    prs = presentation()  # 10 x 7.5 in: 1,754 x 1,316 px, 175.4 px per inch
+    text_box(slide_with(prs, "Introduction"), SENTENCE)
+    picture = slide_with(prs, layout=6)
+    picture.shapes.add_picture(io.BytesIO(_picture()), Inches(1), Inches(1), Inches(2), Inches(1))
+    first, second = _ocr_pages(prs)
+    assert first.image is None  # a slide with text keeps its text
+    page = _page(second.image)
+    assert page.shape == (1316, 1754)
+    assert page[180:345, 180:345].max() == 0  # the picture, stretched to 2 x 1 in
+    assert page[:170].min() == 255 and page[360:].min() == 255 and page[:, 540:].min() == 255
+
+
+def test_group_child_space_and_crop_place_the_picture_as_shown() -> None:
+    prs = presentation()
+    slide = slide_with(prs, layout=6)
+    group = slide.shapes.add_group_shape()
+    group.shapes.add_picture(io.BytesIO(_picture()), Inches(1), Inches(1), Inches(1), Inches(1))
+    group.width = Inches(2)  # the child space now maps 1 in to 2 in across
+    cropped = slide_with(prs, layout=6)
+    shape = cropped.shapes.add_picture(
+        io.BytesIO(_picture(color_left=0, color_right=255)),
+        Inches(5),
+        Inches(5),
+        Inches(2),
+        Inches(1),
+    )
+    shape.crop_left = 0.5  # only the white half is shown
+    grouped, crop = (_page(p.image) for p in _ocr_pages(prs))
+    assert grouped[180:345, 180:520].max() == 0 and grouped[180:345, 540:].min() == 255
+    assert crop.min() == 255
+
+
+def test_pictures_no_allowed_decoder_reads_leave_the_slide_skipped() -> None:
+    from PIL import Image
+
+    buffer = io.BytesIO()
+    Image.new("L", (40, 40), 0).save(buffer, "TIFF")
+    prs = presentation()
+    text_box(slide_with(prs, "Introduction"), SENTENCE * 3)
+    slide_with(prs, layout=6).shapes.add_picture(
+        io.BytesIO(buffer.getvalue()), Inches(1), Inches(1)
+    )
+    pages = _ocr_pages(prs, min_chars=10)
+    assert pages[1].skip_reason == "image" and pages[1].image is None
+
+
+def test_more_picture_slides_than_the_ocr_cap_is_413_before_any_picture_is_decoded() -> None:
+    import warnings
+
+    from PIL import Image
+
+    from tests.unit.test_image import png_header_only
+
+    prs = presentation()
+    with warnings.catch_warnings():  # python-pptx reads the picture size with Pillow too
+        warnings.simplefilter("ignore", Image.DecompressionBombWarning)
+        for _ in range(3):
+            slide = slide_with(prs, layout=6)
+            slide.shapes.add_picture(io.BytesIO(png_header_only(9000, 9000)), Inches(1), Inches(1))
+    with pytest.raises(TooManyPages, match=r"3 slides of the presentation \(1-3\) show only"):
+        _ocr_pages(prs, max_ocr_pages=2)
+    with pytest.raises(PayloadTooLarge, match="A picture of slide 1 is above the maximum"):
+        _ocr_pages(prs)

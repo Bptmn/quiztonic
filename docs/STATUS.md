@@ -31,9 +31,9 @@ L'historique détaillé est en fin de chaque document.
   - rapport de coût qui signale un coût incomplet ou estimé (F-26, revue du 2026-12-04) ;
   - cache des consignes de génération, actif par défaut, et génération groupée des premières questions en option (DESIGN 0.29, C-38) ;
   - fichiers Markdown et texte envoyés en upload, format reconnu à son contenu ; un format reconnu mais pas lu reçoit un refus qui le nomme et liste les formats acceptés (F-40, DESIGN 0.31) ;
-  - fichiers Word et PowerPoint, lus après des contrôles d'archive contre les fichiers piégés ; une slide vaut une page et les citations donnent son numéro (F-39, DESIGN 0.33).
+  - fichiers Word et PowerPoint, lus après des contrôles d'archive contre les fichiers piégés ; une slide vaut une page et les citations donnent son numéro ; une slide qui ne montre que des images est lue par OCR (F-39, DESIGN 0.33).
 - **Pas encore** :
-  - images de texte (F-36), et lecture par OCR des slides qui ne montrent qu'une image : elles sont ignorées et signalées pour l'instant ;
+  - images de texte (F-36) ;
   - pages web par URL (F-6) ;
   - flashcards (F-29) ;
   - instance publique (question Q-1, itération 3) ;
@@ -72,7 +72,6 @@ Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/result
 
 - **Marquer la prochaine mesure `dev` comme référence** (voir plus haut).
 - **Ce qu'est une question « difficile »** : près de la moitié des questions refusées sont des questions difficiles jugées trop simples, soit 11 à 13 % du coût. Rien n'est réglé avant de l'avoir défini ([COST_LEVERS.md](research/COST_LEVERS.md), point 2).
-- **Lire les images (F-36) et les slides qui ne montrent qu'une image** : il faut déclarer la bibliothèque d'images Pillow (licence MIT), déjà installée parce que la lecture des PowerPoint en dépend. Accord demandé à Baptiste.
 - **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :
   - sortir les commandes de mesure du paquet vers `evals/` (point 2, deuxième temps) ;

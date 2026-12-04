@@ -32,13 +32,15 @@ from quiztonic.generation.verifier import (
     build_verification_messages,
     gather_evidence,
 )
-from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.detect import detect_file
 from quiztonic.ingestion.sources import (
+    PAGED_FORMATS,
     FileSource,
     Source,
-    build_pdf_document,
+    build_paged_document,
     file_fingerprint,
     ingest,
+    read_pages,
 )
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
@@ -677,10 +679,17 @@ def _read_as_recorded(
         )
     if reading is not None and reading.ocr is not None:
         if not isinstance(source, FileSource):
-            raise ValueError(f"{document_id}: OCR transcripts recorded for a file that is no PDF")
-        pages = extract_pdf_pages(source.data, limits)
+            raise ValueError(f"{document_id}: OCR transcripts recorded for a text source")
+        file_format = detect_file(source.data, source.filename, limits).format
+        if file_format not in PAGED_FORMATS:
+            raise ValueError(
+                f"{document_id}: OCR transcripts recorded for a file that has no pages"
+            )
+        pages, paged = read_pages(source, file_format, limits)
         transcripts = reading.ocr.transcripts()
-        document = build_pdf_document(pages, file_fingerprint(source), limits, transcripts)
+        document = build_paged_document(
+            pages, file_fingerprint(source), limits, transcripts, paged=paged
+        )
     else:
         document = ingest(source, limits)
     if reading is not None and text_sha256(document.text) != reading.text_sha256:

@@ -181,7 +181,7 @@ async def test_text_upload_is_read_as_text_without_ocr(settings: Settings) -> No
     assert [s.title for s in document.sections] == ["Photosynthèse", "Stomates"]
 
 
-async def test_word_and_powerpoint_uploads_never_call_the_vision_model(settings: Settings) -> None:
+def _deck_with_a_picture_slide() -> FileSource:
     import io
 
     from pptx.util import Inches
@@ -193,8 +193,51 @@ async def test_word_and_powerpoint_uploads_never_call_the_vision_model(settings:
         text_box(slide_with(prs, "Photosynthèse"), text * 2)
     picture = slide_with(prs, layout=6)
     picture.shapes.add_picture(io.BytesIO(png_bytes()), Inches(1), Inches(1))
+    return FileSource(data=save(prs), filename="cours.pptx")
+
+
+async def test_picture_slides_are_read_by_ocr_like_pdf_pages(settings: Settings) -> None:
+    from quiztonic.png import decode_png
+
+    model = vision({4: OCR_TEXTS[2]})
+    seen = []
+    result = await build_service(settings, ocr=model).generate(
+        _deck_with_a_picture_slide(),
+        QuizOptions(count=2, seed=5),
+        request_id="req_test",
+        trace_id=uuid.uuid7(),
+        api_key_id="abcd1234",
+        on_document=lambda document, transcripts: seen.append((document, transcripts)),
+    )
+    assert model.calls == [4]  # the slides with text are never sent
+    assert result.report.ocr_pages == [4] and result.report.skipped_pages == []
+    [(document, transcripts)] = seen
+    assert document.source_type == "pptx" and transcripts is not None and 4 in transcripts.texts
+    assert [p.origin for p in document.pages] == ["text_layer"] * 3 + ["ocr"]
+    # The page sent is the slide's shape (4:3), 1,754 px long, like a rendered PDF page.
+    content = model.messages[0][1].content
+    assert isinstance(content, list)
+    url = next(
+        part["image_url"]["url"]
+        for part in content
+        if isinstance(part, dict) and part.get("type") == "image_url"
+    )
+    import base64
+
+    pixels = decode_png(base64.b64decode(url.split(",", 1)[1]))
+    assert pixels.shape == (1316, 1754)
+
+
+async def test_word_uploads_and_slides_without_ocr_never_call_the_vision_model(
+    settings: Settings,
+) -> None:
+    from evals.corpus.ooxml import docx
+
     model = vision()
-    result = await generate(build_service(settings, ocr=model), FileSource(data=save(prs)))
-    # Slide pictures are not read yet (F-36): the picture slide is reported as skipped.
+    data, _ = docx("titre_styles")
+    await generate(build_service(settings, ocr=model), FileSource(data=data), count=1)
+    assert model.calls == []
+    no_ocr = settings.model_copy(update={"ocr": settings.ocr.model_copy(update={"enabled": False})})
+    result = await generate(build_service(no_ocr, ocr=model), _deck_with_a_picture_slide())
     assert model.calls == [] and "ocr" not in result.report.cost.by_task
     assert result.report.skipped_pages == [4] and "pages_skipped" in result.report.warnings

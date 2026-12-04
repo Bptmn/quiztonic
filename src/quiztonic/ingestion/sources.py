@@ -9,7 +9,7 @@ from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, QuizTonic
 from quiztonic.domain.sources import FileSource as FileSource
 from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
-from quiztonic.ingestion.detect import detect_file
+from quiztonic.ingestion.detect import FileFormat, detect_file
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
@@ -219,6 +219,26 @@ def _ingest_pptx(source: FileSource, limits: Limits) -> Document:
     """A PowerPoint file, one page per slide (F-39); slides without text are skipped."""
     pages = read_pptx(source.data, limits)
     return build_paged_document(pages, file_fingerprint(source), limits, paged=SLIDES)
+
+
+# The upload formats read page by page, whose pages without text OCR can read (F-35, F-39).
+PAGED_FORMATS: dict[FileFormat, PagedFormat] = {"pdf": PDF, "pptx": SLIDES}
+
+
+def read_pages(
+    source: FileSource,
+    file_format: FileFormat,
+    limits: Limits,
+    *,
+    ocr_side_px: int | None = None,
+) -> tuple[list[PdfPage], PagedFormat]:
+    """The pages of a PDF or a presentation; with ``ocr_side_px``, those OCR should read also
+    carry their page image (``extract_pdf_pages``, ``read_pptx``)."""
+    if file_format == "pdf":
+        return extract_pdf_pages(source.data, limits, ocr_side_px=ocr_side_px), PDF
+    if file_format == "pptx":
+        return read_pptx(source.data, limits, ocr_side_px=ocr_side_px), SLIDES
+    raise ValueError(f"{file_format} is not read page by page")
 
 
 def ingest(source: Source, limits: Limits) -> Document:

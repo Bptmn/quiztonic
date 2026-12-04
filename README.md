@@ -65,7 +65,7 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
      -F 'options={"count": 5, "focus": {"pages": {"from": 1, "to": 3}}}'
    ```
 
-   Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (image, Excel, OpenDocument, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme et liste les formats acceptés. Une présentation est lue slide par slide, et les citations donnent le numéro de la slide ; une slide qui ne montre qu'une image est ignorée pour l'instant et signalée dans le rapport.
+   Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (image, Excel, OpenDocument, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme et liste les formats acceptés. Une présentation est lue slide par slide, et les citations donnent le numéro de la slide ; une slide qui ne montre que des images est lue par OCR, comme une page PDF scannée.
 
    La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith ; il figure aussi sur les réponses d'erreur dès que la génération a commencé.
    Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4). Un champ inconnu dans la requête est refusé (422 `validation_error`), un corps qui n'est pas du JSON aussi (400 `invalid_request`).
@@ -132,7 +132,7 @@ Depuis le 2026-12-04, les mesures coûtent moins cher : `quiztonic quality run` 
 
 QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le contenu du document transite néanmoins par des tiers :
 
-- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings, et OCR, qui reçoit l'image des pages PDF sans texte exploitable).
+- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings, et OCR, qui reçoit l'image des pages PDF sans texte exploitable et des slides qui ne montrent que des images).
   QuizTonic envoie par défaut la politique `data_collection: deny` (les fournisseurs qui conservent ou entraînent sur les données sont exclus) ;
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
 - **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,

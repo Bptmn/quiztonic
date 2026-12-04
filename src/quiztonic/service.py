@@ -35,14 +35,16 @@ from quiztonic.generation.runtime import (
     ResultCollector,
     SlotResult,
 )
-from quiztonic.ingestion.detect import detect_file
-from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
+from quiztonic.ingestion.detect import FileFormat, detect_file
+from quiztonic.ingestion.pdf import expected_text_pages
 from quiztonic.ingestion.sources import (
+    PAGED_FORMATS,
     FileSource,
     Source,
-    build_pdf_document,
+    build_paged_document,
     file_fingerprint,
     ingest,
+    read_pages,
 )
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import OcrRun, transcribe_pages
@@ -173,29 +175,34 @@ async def _ingest(
     deadline: Deadline,
     on_document: DocumentHook | None = None,
 ) -> Document:
-    """Ingest ``source``; a PDF's pages without a usable text layer go through OCR (F-35).
+    """Ingest ``source``; the pages without usable text of a PDF or a presentation go through
+    OCR (F-35, F-39).
 
     An upload's format comes from its content (``detect_file``, in a thread: it decodes a text
     file); a Markdown or plain-text file is read as the same text sent as JSON (F-40), a Word
-    or PowerPoint file by its adapter (F-39). OCR runs on a PDF when it is enabled and a vision
-    model is wired: the pages to read are chosen and rendered in a thread, transcribed in
-    parallel, then joined with the text layer.
+    or PowerPoint file by its adapter (F-39). OCR runs on a PDF or a presentation when it is
+    enabled and a vision model is wired: the pages to read are chosen and drawn in a thread (a
+    PDF page rendered, a slide's pictures laid out), transcribed in parallel, then joined with
+    the text read.
     """
     limits = settings.limits
-    pdf = False
+    file_format: FileFormat = "text"  # a JSON source; an upload's format is read below
     if isinstance(source, FileSource):
         detected = await anyio.to_thread.run_sync(detect_file, source.data, source.filename, limits)
         source = detected.text_source() or source
-        pdf = detected.format == "pdf"
+        file_format = detected.format
     if not (
-        pdf and isinstance(source, FileSource) and settings.ocr.enabled and ocr_model is not None
+        isinstance(source, FileSource)
+        and file_format in PAGED_FORMATS
+        and settings.ocr.enabled
+        and ocr_model is not None
     ):
         document = await anyio.to_thread.run_sync(ingest, source, limits)
         if on_document is not None:
             on_document(document, None)
         return document
-    pages = await anyio.to_thread.run_sync(
-        partial(extract_pdf_pages, source.data, limits, ocr_side_px=settings.ocr.side_px)
+    pages, paged = await anyio.to_thread.run_sync(
+        partial(read_pages, source, file_format, limits, ocr_side_px=settings.ocr.side_px)
     )
     images = {n: page.image for n, page in enumerate(pages, start=1) if page.image is not None}
     transcripts = None
@@ -210,7 +217,14 @@ async def _ingest(
         )
         transcripts = run.transcripts
     document = await anyio.to_thread.run_sync(
-        build_pdf_document, pages, file_fingerprint(source), limits, transcripts
+        partial(
+            build_paged_document,
+            pages,
+            file_fingerprint(source),
+            limits,
+            transcripts,
+            paged=paged,
+        )
     )
     if on_document is not None:
         on_document(document, transcripts)
