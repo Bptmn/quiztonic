@@ -205,3 +205,19 @@ def test_cli_hash_key_plain_prints_only_the_key_then_its_hash() -> None:
     assert result.exit_code == 0
     key, digest = result.output.splitlines()
     assert key.startswith("qt_") and hash_api_key(key) == digest
+
+
+async def test_multipart_parser_limits_answer_a_400_problem(tclient: httpx.AsyncClient) -> None:
+    # Starlette's form parser raises its own HTTPException: still RFC 9457, never plain JSON.
+    too_many_fields = {f"field{i}": "x" for i in range(1001)}
+    r = await tclient.post(
+        "/v1/quizzes/from-file",
+        headers={"Authorization": f"Bearer {KEY}"},
+        data=too_many_fields,
+        files={"file": ("doc.pdf", b"%PDF-1.4")},
+    )
+    assert r.status_code == 400
+    assert r.headers["content-type"].startswith("application/problem+json")
+    body = r.json()
+    assert body["code"] == "invalid_request" and "fields" in body["detail"]
+    assert body["instance"] == r.headers["x-request-id"]

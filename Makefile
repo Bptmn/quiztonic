@@ -11,8 +11,13 @@
 # never trace unless given --langsmith (ARGS=--langsmith): traces cost a monthly quota.
 ENV_FILE := $(if $(wildcard .env),--env-file .env)
 
+# --locked: never rewrite uv.lock behind your back (several sessions share the checkout).
 install:
-	uv sync
+	uv sync --locked
+
+# Everything CI checks besides gitleaks and the Docker image: run it before any push.
+.PHONY: check
+check: lint typecheck test
 
 lint:
 	uv run ruff check .

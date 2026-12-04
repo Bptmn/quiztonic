@@ -22,7 +22,7 @@ from langsmith.run_helpers import get_current_run_tree
 
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
-from quiztonic.domain.errors import QuizTonicError
+from quiztonic.domain.errors import QuizTonicError, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import CostBreakdown, QuizResult
 from quiztonic.generation.assemble import assemble
@@ -163,9 +163,9 @@ async def _ingest(
     source: Source,
     settings: Settings,
     *,
-    ocr_model: VisionModel | None = None,
-    tracker: CostTracker | None = None,
-    deadline: Deadline | None = None,
+    ocr_model: VisionModel | None,
+    tracker: CostTracker,
+    deadline: Deadline,
 ) -> Document:
     """Ingest ``source``; a PDF's pages without a usable text layer go through OCR (F-35).
 
@@ -184,9 +184,9 @@ async def _ingest(
         run = await _ocr(
             ocr_model,
             images,
-            budget_s=_ocr_budget(settings, deadline or Deadline(settings.generation.deadline_s)),
+            budget_s=_ocr_budget(settings, deadline),
             max_concurrency=settings.ocr.max_concurrency,
-            tracker=tracker or CostTracker(),
+            tracker=tracker,
             expect_text=expected_text_pages(pages),
         )
         transcripts = run.transcripts
@@ -205,26 +205,33 @@ async def _build_index(document: Document, embeddings: Embeddings) -> PassageInd
     return await PassageIndex.build(document, embeddings)
 
 
-def _target_language(
-    options: QuizOptions, document: Document
-) -> tuple[Literal["fr", "en"], bool, list[str]]:
-    """Return the quiz language, whether stems can be language-checked, and warnings."""
-    warnings: list[str] = []
-    if document.stats.skipped_pages:
-        warnings.append("pages_skipped")
-    if document.stats.damaged_pages:
-        warnings.append("text_layer_damaged")
-    if document.stats.ocr_failed_pages:
-        warnings.append("pages_ocr_failed")
-    doc_language = document.language
+def quiz_language(options: QuizOptions, document: Document) -> tuple[Literal["fr", "en"], bool]:
+    """The quiz language, and whether the stems can be checked against the document language.
+
+    The requested language wins; else the document's; a document in another language gets an
+    English quiz whose stems are not language-checked.
+    """
+    checkable = document.language != "other"
     if options.language is not None:
-        language = options.language
-    elif doc_language != "other":
-        language = doc_language
-    else:
-        language = "en"
+        return options.language, checkable
+    return (document.language if document.language != "other" else "en"), checkable
+
+
+def report_warnings(options: QuizOptions, document: Document) -> list[str]:
+    """The report's warnings about how the document was read (DESIGN section 12.3)."""
+    stats = document.stats
+    warnings = [
+        code
+        for code, present in (
+            ("pages_skipped", stats.skipped_pages),
+            ("text_layer_damaged", stats.damaged_pages),
+            ("pages_ocr_failed", stats.ocr_failed_pages),
+        )
+        if present
+    ]
+    if options.language is None and document.language == "other":
         warnings.append("language_unsupported")
-    return language, doc_language != "other", warnings
+    return warnings
 
 
 class QuizService:
@@ -326,11 +333,19 @@ class QuizService:
                     seed=seed,
                 )
             )
-        language, check_language, warnings = _target_language(options, document)
+        language, check_language = quiz_language(options, document)
+        warnings = report_warnings(options, document)
 
-        index = await _build_index(
-            document, cast("Embeddings", self._embeddings.with_tracker(tracker))
-        )
+        # Indexing calls the embeddings provider: it counts against the deadline too (N-8).
+        try:
+            async with asyncio.timeout(max(deadline.remaining(), 0.0)):
+                index = await _build_index(
+                    document, cast("Embeddings", self._embeddings.with_tracker(tracker))
+                )
+        except TimeoutError:
+            raise UpstreamUnavailable(
+                "The embeddings provider did not index the document before the deadline."
+            ) from None
         focus = focus_passages(document, options.focus)
         ctx = GenerationContext(
             document=document,
@@ -352,8 +367,9 @@ class QuizService:
         )
 
         results: list[SlotResult] = []
+        hard_stop = asyncio.timeout(max(deadline.remaining(), 0.0) + HARD_TIMEOUT_MARGIN_S)
         try:
-            async with asyncio.timeout(max(deadline.remaining(), 0.0) + HARD_TIMEOUT_MARGIN_S):
+            async with hard_stop:
                 state = await self._graph.ainvoke(
                     {},
                     graph_config(
@@ -363,6 +379,8 @@ class QuizService:
                 )
             results = list(state.get("results", []))
         except TimeoutError:
+            if not hard_stop.expired():
+                raise  # a timeout the graph should have handled: a bug, not the deadline
             # Safety net: the questions accepted so far are in the collector.
             logger.warning("graph_hard_timeout", trace_id=trace_id)
 

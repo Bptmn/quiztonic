@@ -6,6 +6,7 @@ from typing import Any
 
 import httpx
 import pytest
+import structlog
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
@@ -279,10 +280,14 @@ async def test_server_error_of_a_quiz_route_carries_the_trace_id(
     app = create_app(api_settings, service=build_service(api_settings, gen=bug))
     transport = httpx.ASGITransport(app=app, raise_app_exceptions=False)  # read the 500
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
-        r = await client.post("/v1/quizzes", json=_markdown_body(), headers=AUTH)
+        with structlog.testing.capture_logs() as logs:
+            r = await client.post("/v1/quizzes", json=_markdown_body(), headers=AUTH)
     assert r.status_code == 500 and r.json()["code"] == "internal_error"
     assert uuid.UUID(r.headers["x-trace-id"]).version == 7
     assert r.headers["x-request-id"] == r.json()["instance"]
+    error = next(e for e in logs if e["event"] == "unhandled_exception")
+    assert error["trace_id"] == r.headers["x-trace-id"]
+    assert error["request_id"] == r.headers["x-request-id"]
 
 
 async def test_validation_error_has_no_trace_id(api_client: httpx.AsyncClient) -> None:

@@ -75,6 +75,8 @@ def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> Qu
 # The finish reasons of a complete answer, as OpenRouter normalizes them: any other one
 # (``length``, ``content_filter``, ``error``) means the output was cut or broken.
 COMPLETE_FINISH_REASONS = frozenset({"stop", "tool_calls"})
+# One call of the --smoke diagnostic: generous, since it reports the duration instead of failing.
+SMOKE_TIMEOUT_S = 90
 
 
 class OpenRouterStructuredModel:
@@ -283,7 +285,7 @@ async def smoke_model(
     parsed_type: str | None = None
     try:
         parsed = await model.ainvoke(
-            messages, schema, timeout_s=90, tags=[f"task:{task}"], callbacks=[tracker]
+            messages, schema, timeout_s=SMOKE_TIMEOUT_S, tags=[f"task:{task}"], callbacks=[tracker]
         )
         parsed_type = type(parsed).__name__
     except Exception as exc:

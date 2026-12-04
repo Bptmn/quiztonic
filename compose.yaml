@@ -3,4 +3,6 @@ services:
     build: .
     env_file: .env
     ports:
-      - "8000:8000"
+      # Local machine only: the API spends the OpenRouter credit of its key. To serve other
+      # machines, put a reverse proxy with TLS in front rather than binding 0.0.0.0.
+      - "127.0.0.1:8000:8000"

@@ -1,7 +1,6 @@
 """OCR runner (``llm/ocr.py``): parallel pages under one time budget, failures by page."""
 
 import base64
-import time
 
 import numpy as np
 import pytest
@@ -53,10 +52,8 @@ async def test_every_page_is_transcribed_with_its_cost():
 
 async def test_pages_run_in_parallel_up_to_the_concurrency_limit():
     model = ScriptedVisionModel("vendor/vision", transcribe({}), delay_s=lambda page: 0.05)
-    started = time.monotonic()
     await transcribe_pages(model, IMAGES, budget_s=5, max_concurrency=2)
-    assert model.max_running == 2
-    assert time.monotonic() - started < 0.2 * 1.5  # two waves of 0.05 s, not four
+    assert model.max_running == 2 and sorted(model.calls) == [1, 2, 3, 4]
 
 
 async def test_a_page_still_running_when_the_budget_runs_out_is_failed():
@@ -65,9 +62,8 @@ async def test_a_page_still_running_when_the_budget_runs_out_is_failed():
         transcribe(dict.fromkeys(IMAGES, "Texte")),
         delay_s=lambda page: 5.0 if page == 3 else 0.0,
     )
-    started = time.monotonic()
     run = await transcribe_pages(model, IMAGES, budget_s=0.2, max_concurrency=10)
-    assert time.monotonic() - started < 1.0
+    assert model.interrupted == [3]  # cut at the budget, not awaited for 5 s
     assert run.transcripts.failed == {3}
     assert sorted(run.transcripts.texts) == [1, 2, 4]
 
@@ -105,10 +101,9 @@ async def test_a_credit_limit_stops_the_whole_ocr():
     model = ScriptedVisionModel(
         "vendor/vision", script, delay_s=lambda page: 0.0 if page == 1 else 2.0
     )
-    started = time.monotonic()
     with pytest.raises(CreditLimitReached):
         await transcribe_pages(model, IMAGES, budget_s=5, max_concurrency=10)
-    assert time.monotonic() - started < 1.0  # the other pages were cancelled
+    assert sorted(model.interrupted) == [2, 3, 4]  # the other pages were cancelled
 
 
 async def test_programming_errors_are_not_swallowed():

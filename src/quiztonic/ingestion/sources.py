@@ -161,10 +161,9 @@ def build_pdf_document(
     # No text at all, or too little because pages holding content outside the text layer were
     # not read (not merely blank, nor found empty by OCR): say which pages and why.
     not_read = any(page.skip_reason not in (None, "no_text") for page in unread)
-    lost = any(n in transcripts.failed for n in skipped)  # OCR failed, no text layer to keep
-    if not text or (len(text) < limits.min_chars and (not_read or lost)):
+    lost_pages = [n for n in skipped if n in transcripts.failed]  # OCR failed, no text layer
+    if not text or (len(text) < limits.min_chars and (not_read or lost_pages)):
         raise _no_text_layer(pages, text, kept, limits, ocr, unread)
-    lost_pages = [n for n in skipped if n in transcripts.failed]
     if len(lost_pages) > MAX_LOST_PAGE_SHARE * (len(kept) + len(lost_pages)):
         raise _too_many_lost(pages, kept, lost_pages)
     _check_length(text, limits)

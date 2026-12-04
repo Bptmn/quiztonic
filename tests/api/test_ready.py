@@ -4,6 +4,7 @@ from typing import Any
 import httpx
 import pytest
 import respx
+import structlog
 
 from quiztonic.api.app import create_app
 from quiztonic.api.readiness import CatalogMonitor
@@ -40,9 +41,13 @@ async def test_ready_reflects_catalog(
     )
     monitor = CatalogMonitor(checks, clock=clock)
     async with make_client(api_settings, service, monitor) as client:
-        r = await client.get("/v1/ready")
+        with structlog.testing.capture_logs() as logs:
+            r = await client.get("/v1/ready")
         assert r.status_code == 503 and r.json()["code"] == "upstream_unavailable"
-        assert "catalog down" in r.json()["detail"] and "model x missing" in r.json()["detail"]
+        # The public page does not list the configured models; the server log does.
+        assert "model x" not in r.json()["detail"]
+        failures = [e for e in logs if e["event"] == "catalog_check_failed"]
+        assert failures[0]["errors"] == ["catalog down", "model x missing"]
 
         clock.now = 30  # within 60 s: no new check
         assert (await client.get("/v1/ready")).status_code == 503

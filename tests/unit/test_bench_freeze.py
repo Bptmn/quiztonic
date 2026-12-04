@@ -171,7 +171,7 @@ def test_recorded_ingestion_matches_today_for_committed_files(bench: Benchmark) 
     ``uv run quiztonic reading check --update`` and say so in the PR.
     """
     recorded = json.loads(recorded_path(bench).read_text(encoding="utf-8"))
-    settings = Settings(openrouter_api_key="unused-offline", api_key_hashes=[])
+    settings = Settings(_env_file=None, openrouter_api_key="unused-offline", api_key_hashes=[])
     now = current(bench, settings)
     committed = {
         f.path

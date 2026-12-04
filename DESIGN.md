@@ -541,7 +541,7 @@ Au démarrage, le catalogue `GET /api/v1/models` (public) est chargé une fois. 
 - le générateur et le vérifieur ont des préfixes de fournisseur différents, et le solveur à l'aveugle (`blind`) un préfixe différent des deux, sauf `QUIZTONIC_ALLOW_SAME_FAMILY=true` (dérogation consignée dans le rapport) ;
 - l'effort de raisonnement demandé (`QUIZTONIC_REASONING__<TÂCHE>`) fait partie de ceux que le modèle annonce.
 
-Si OpenRouter est injoignable au démarrage, l'application démarre mais `/v1/ready` renvoie 503 jusqu'à ce que la validation réussisse.
+Si OpenRouter est injoignable au démarrage, l'application démarre mais `/v1/ready` renvoie 503 jusqu'à ce que la validation réussisse. Cette route est publique : sa réponse dit seulement que le contrôle échoue, et les raisons (identifiants de modèles, erreur du fournisseur) vont dans le journal du serveur (`catalog_check_failed`), que `make demo` affiche en cas d'échec.
 
 ### 10.4 Politique de données (N-26)
 

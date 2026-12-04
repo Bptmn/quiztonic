@@ -2,17 +2,12 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
-
+from quiztonic.domain.base import FrozenModel
 from quiztonic.domain.document import TextOrigin
 from quiztonic.domain.options import Difficulty, QuestionType
 
 
-class _Frozen(BaseModel):
-    model_config = ConfigDict(frozen=True)
-
-
-class Citation(_Frozen):
+class Citation(FrozenModel):
     passage_id: str
     page: int | None
     char_start: int
@@ -22,7 +17,7 @@ class Citation(_Frozen):
     supports_options: list[int]
 
 
-class Question(_Frozen):
+class Question(FrozenModel):
     id: str
     type: QuestionType
     difficulty: Difficulty
@@ -33,6 +28,6 @@ class Question(_Frozen):
     citations: list[Citation]
 
 
-class Quiz(_Frozen):
+class Quiz(FrozenModel):
     language: Literal["fr", "en"]
     questions: list[Question]
