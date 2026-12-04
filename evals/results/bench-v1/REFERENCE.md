@@ -1,6 +1,6 @@
 # Référence du benchmark v1 (2026-12-03)
 
-> **État au 2026-12-04** : dépassé — ces chiffres ne servent plus de base de comparaison : la lecture des PDF a changé deux fois depuis (structure des lignes, puis OCR), et aucun run enregistré, `243cce92_nojudge-3` compris, n'est une référence valide pour le code actuel. Le prochain run `dev` marqué « Réf. » dans [`HISTORY.md`](HISTORY.md) la remplacera ; la description de la référence d'annotation reste valable.
+> **État au 2026-12-04** : dépassé — ces chiffres ne servent plus de base de comparaison : la lecture des PDF a changé deux fois depuis (structure des lignes, puis OCR). La référence `dev` actuelle est [`runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marquée « Réf. » dans [`HISTORY.md`](HISTORY.md) (encadré ci-dessous). La description de la référence d'annotation et les ordres de grandeur du bruit (§2) restent valables.
 
 Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 questions demandées), avec la configuration par défaut `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. Le juge n'a pas tourné : il n'est pas encore calibré.
 

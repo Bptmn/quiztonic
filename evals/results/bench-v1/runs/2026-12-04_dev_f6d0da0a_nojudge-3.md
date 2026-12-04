@@ -23,6 +23,7 @@
 
   (Comparaison appariée sur les 16 documents ; les valeurs sont des moyennes par document, d'où 97,7 % au lieu de 97,8 %.)
 - **Pourquoi la latence touche le délai** : 8 appels de modèle ont dépassé leur délai, contre 2 dans le run de la PR #20. C'est la lenteur du fournisseur ce jour-là : le contenu et les réglages sont les mêmes.
+- **Réutilisable par les rejeux** : ce run garde sa lecture de chaque document, OCR compris. Les mesures bon marché qui rejouent les questions enregistrées (vérifieur, contrôle à l'aveugle, test de réponse) peuvent donc partir de lui. Elles refusent le run de la PR #20, fait avant que les runs ne gardent leur lecture.
 - **Pour comparer ensuite** : prendre ce run comme référence, et de préférence les deux runs ensemble (`--baseline …_nojudge-2.json --baseline …_nojudge-3.json`). Ce sont deux échantillons de la même configuration sur le même texte, ce qui réduit le bruit.
 
 ## Épinglage
