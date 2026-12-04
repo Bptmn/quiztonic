@@ -67,7 +67,6 @@ def judge_calibrate_command(
     bench = load_bench(dataset)
     from collections import Counter
 
-    from evals.bench.ingestion import source_of
     from evals.bench.judge_calibration import (
         COMPONENT,
         DEFAULT_CALL_USD,
@@ -79,9 +78,9 @@ def judge_calibrate_command(
         select_items,
         write_reports,
     )
-    from evals.replay import read_report
+    from evals.replay import read_report, recorded_documents
+    from evals.runner import DATASETS_DIR
     from quiztonic.config import model_family
-    from quiztonic.ingestion.sources import ingest
     from quiztonic.llm.costs import CostTracker
 
     settings = offline_settings() if dry_run else eval_settings()
@@ -111,11 +110,10 @@ def judge_calibrate_command(
     if len(runs) != 1:
         raise typer.BadParameter(f"the reference items come from several runs: {sorted(runs)}")
     run_path = Path("evals/results") / dataset / "runs" / f"{runs.pop()}.json"
-    pool = build_pool(items, labels, read_report(run_path))
-    documents = {
-        doc_id: ingest(source_of(bench, bench.manifest.document(doc_id).main), settings.limits)
-        for doc_id in sorted({c.document_id for c in pool if c.split == split})
-    }
+    run = read_report(run_path)
+    pool = build_pool(items, labels, run)
+    doc_ids = sorted({c.document_id for c in pool if c.split == split})
+    documents = recorded_documents([run], doc_ids, dataset, settings, DATASETS_DIR)
     plant: dict[PlantedKind, int] = {
         "wrong_key": wrong_key,
         "true_distractor": true_distractor,

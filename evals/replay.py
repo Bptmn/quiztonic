@@ -9,7 +9,7 @@ import re
 import statistics
 import time
 from collections import Counter
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import Awaitable, Callable, Iterable, Sequence
 from datetime import date
 from pathlib import Path
 from typing import Any, Literal, cast, get_args
@@ -17,9 +17,9 @@ from typing import Any, Literal, cast, get_args
 from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
 
-from evals.report import SuiteReport, _pct, _table
+from evals.report import DocumentReport, SuiteReport, _pct, _table, text_sha256
 from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
-from quiztonic.config import Settings
+from quiztonic.config import Limits, Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import Difficulty, QuestionType
@@ -32,7 +32,14 @@ from quiztonic.generation.verifier import (
     build_verification_messages,
     gather_evidence,
 )
-from quiztonic.ingestion.sources import ingest
+from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.sources import (
+    PdfSource,
+    Source,
+    build_pdf_document,
+    ingest,
+    pdf_fingerprint,
+)
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
@@ -621,21 +628,67 @@ def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, Su
     return stems, reports
 
 
-def ingest_documents(
-    document_ids: Sequence[str], suite: str, settings: Settings, datasets_dir: Path
+def recorded_documents(
+    reports: Sequence[SuiteReport],
+    document_ids: Iterable[str],
+    suite: str,
+    settings: Settings,
+    datasets_dir: Path,
 ) -> dict[str, Document]:
-    """Re-ingest the manifest documents (``ValueError`` for an id the manifest lacks)."""
+    """The documents ``document_ids`` read as the runs ``reports`` read them.
+
+    A run that kept its reading (``DocumentReport.reading``) gets the same text: the PDF pages OCR
+    read take the recorded transcripts, and the text must hash to the recorded SHA-256, so a
+    change of the ingestion since the run is refused instead of replayed on other passages. An
+    earlier run is read again with today's ingestion, without OCR, and refused when OCR read
+    pages of the document. ``ValueError`` for a document refused, or that the manifest lacks.
+    """
     entries = {entry.id: entry for entry in load_manifest(suite, datasets_dir)}
     unique = list(dict.fromkeys(document_ids))
     unknown = sorted(set(unique) - entries.keys())
     if unknown:
         raise ValueError(f"documents absent from the {suite!r} manifest: {', '.join(unknown)}")
+    folder = datasets_dir / suite_folder(suite)
     return {
-        document_id: ingest(
-            source_for(entries[document_id], datasets_dir / suite_folder(suite)), settings.limits
+        document_id: _read_as_recorded(
+            document_id,
+            source_for(entries[document_id], folder),
+            [run for report in reports for run in report.documents if run.id == document_id],
+            settings.limits,
         )
         for document_id in unique
     }
+
+
+def _read_as_recorded(
+    document_id: str, source: Source, runs: Sequence[DocumentReport], limits: Limits
+) -> Document:
+    readings = {run.reading.text_sha256: run.reading for run in runs if run.reading is not None}
+    if len(readings) > 1:
+        raise ValueError(
+            f"{document_id}: the runs read different texts of it (another ingestion or OCR "
+            "model); replay them separately"
+        )
+    reading = next(iter(readings.values()), None)
+    if reading is None and any("ocr" in run.cost_by_task for run in runs):
+        raise ValueError(
+            f"{document_id}: OCR read pages of it in a run made before runs kept their reading "
+            "(the OCR text is lost); replay a newer run"
+        )
+    if reading is not None and reading.ocr is not None:
+        if not isinstance(source, PdfSource):
+            raise ValueError(f"{document_id}: OCR transcripts recorded for a file that is no PDF")
+        pages = extract_pdf_pages(source.data, limits)
+        transcripts = reading.ocr.transcripts()
+        document = build_pdf_document(pages, pdf_fingerprint(source), limits, transcripts)
+    else:
+        document = ingest(source, limits)
+    if reading is not None and text_sha256(document.text) != reading.text_sha256:
+        raise ValueError(
+            f"{document_id}: today's ingestion reads another text than the run did; replay it "
+            "with the code of the run, or replay a newer run"
+        )
+    return document
 
 
 async def run_replay(
@@ -667,8 +720,12 @@ async def run_replay(
     """
     stems, reports = read_reports(sources)
     recorded = extract_replay_items(reports)
-    documents = ingest_documents(
-        [item.document_id for item in recorded], suite, settings, datasets_dir
+    documents = recorded_documents(
+        [report for _, report in reports],
+        [item.document_id for item in recorded],
+        suite,
+        settings,
+        datasets_dir,
     )
     _check_cited_passages(recorded, documents)
     items = (

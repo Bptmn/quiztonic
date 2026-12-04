@@ -453,8 +453,8 @@ def blind_solve_command(
     from collections import Counter
 
     from evals.blind import items_from_replay, items_from_runs, run_blind, unique_items
-    from evals.key_rules import group_runs, load_replays
-    from evals.replay import ingest_documents
+    from evals.key_rules import group_runs, load_replays, replay_sources
+    from evals.replay import read_reports, recorded_documents
     from evals.runner import DATASETS_DIR
     from quiztonic.config import model_family
 
@@ -469,8 +469,12 @@ def blind_solve_command(
         )
     grouped = group_runs(runs)
     items = [item for reports in grouped.values() for item in items_from_runs(reports)]
+    # The runs behind every item, by suite: the documents are read as these runs read them.
+    suite_runs = {suite: [run for _, run in reports] for suite, reports in grouped.items()}
     for _, report, replayed in load_replays(replays, results_dir, base, DATASETS_DIR):
         items += items_from_replay(report, replayed, [k.value for k in all_planted or []])
+        _, sources = read_reports(replay_sources(report, results_dir))
+        suite_runs.setdefault(report.suite, []).extend(run for _, run in sources)
     items = unique_items(items)
     counts = Counter(f"{item.suite}/{item.origin}" for item in items)
     typer.echo(
@@ -482,7 +486,8 @@ def blind_solve_command(
     documents = {}
     for suite in dict.fromkeys(item.suite for item in items):
         ids = [item.document_id for item in items if item.suite == suite]
-        for document_id, document in ingest_documents(ids, suite, base, DATASETS_DIR).items():
+        read = recorded_documents(suite_runs.get(suite, []), ids, suite, base, DATASETS_DIR)
+        for document_id, document in read.items():
             documents[(suite, document_id)] = document
     settings = base.model_copy(
         update={

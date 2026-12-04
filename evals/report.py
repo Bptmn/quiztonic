@@ -1,5 +1,6 @@
 """Run report: per-document results, aggregation and Markdown rendering (DESIGN C-25)."""
 
+import hashlib
 from collections import Counter
 from collections.abc import Sequence
 from datetime import date
@@ -9,6 +10,7 @@ import numpy as np
 from pydantic import BaseModel
 
 from evals.judge import CRITERIA
+from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.llm.cache import CacheStats
 
 JUDGE_NOTE = (
@@ -61,6 +63,45 @@ class SlotRecord(BaseModel):
     history: list[AttemptRow]
 
 
+class OcrRecord(BaseModel):
+    """The raw OCR transcripts of a run's PDF pages, by page number (``OcrTranscripts``)."""
+
+    texts: dict[int, str] = {}
+    empty: list[int] = []
+    failed: list[int] = []
+
+    def transcripts(self) -> OcrTranscripts:
+        return OcrTranscripts(
+            texts=dict(self.texts), empty=frozenset(self.empty), failed=frozenset(self.failed)
+        )
+
+
+class DocumentReading(BaseModel):
+    """How a run read a document, so that a replay reads the same text (``evals.replay``).
+
+    The text itself is not stored: the file is in the benchmark, and only the pages OCR read
+    depend on a model. ``text_sha256`` fingerprints the text the questions were made from.
+    """
+
+    text_sha256: str
+    ocr: OcrRecord | None = None  # set when OCR read pages of the PDF
+
+    @classmethod
+    def of(cls, document: Document, ocr: OcrTranscripts | None) -> DocumentReading:
+        record = None
+        if ocr is not None:
+            record = OcrRecord(
+                texts=dict(sorted(ocr.texts.items())),
+                empty=sorted(ocr.empty),
+                failed=sorted(ocr.failed),
+            )
+        return cls(text_sha256=text_sha256(document.text), ocr=record)
+
+
+def text_sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 class DocumentReport(BaseModel):
     id: str
     language: str
@@ -85,6 +126,7 @@ class DocumentReport(BaseModel):
     questions: list[dict[str, Any]] = []
     usage_by_task: dict[str, dict[str, float]] = {}
     cache: CacheStats | None = None  # calls replayed from the response cache (DESIGN C-30)
+    reading: DocumentReading | None = None  # None: failed, or run before readings were kept
 
 
 class Totals(BaseModel):

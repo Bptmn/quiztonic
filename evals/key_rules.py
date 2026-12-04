@@ -41,9 +41,9 @@ from evals.replay import (
     ReplayOutcome,
     ReplayReport,
     extract_replay_items,
-    ingest_documents,
     plant_defects,
     read_reports,
+    recorded_documents,
 )
 from evals.report import AttemptRow, SlotRecord, SuiteReport, _pct, _table
 from quiztonic.config import Settings
@@ -502,8 +502,12 @@ def replay_items(
     if not kinds:
         candidates_lists = [recorded]
     else:
-        docs = documents or ingest_documents(
-            [item.document_id for item in recorded], report.suite, settings, datasets_dir
+        docs = documents or recorded_documents(
+            [run for _, run in reports],
+            [item.document_id for item in recorded],
+            report.suite,
+            settings,
+            datasets_dir,
         )
         candidates_lists = [
             plant_defects(
@@ -858,7 +862,15 @@ def load_replays(
             docs = documents.setdefault(report.suite, {})
             missing = {item.document_id for item in extract_replay_items(runs)} - docs.keys()
             if missing:
-                docs.update(ingest_documents(sorted(missing), report.suite, settings, datasets_dir))
+                docs.update(
+                    recorded_documents(
+                        [run for _, run in runs],
+                        sorted(missing),
+                        report.suite,
+                        settings,
+                        datasets_dir,
+                    )
+                )
         items = replay_items(report, results_dir, settings, datasets_dir, docs)
         loaded.append((path.stem, report, items))
     return loaded

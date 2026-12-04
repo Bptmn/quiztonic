@@ -4,8 +4,9 @@ annotate-llm (paid), under ``quiztonic quality``.
 
 import asyncio
 import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
@@ -18,8 +19,25 @@ from quiztonic.cli.measure.common import (
 )
 from quiztonic.cli.measure.quality import quality_app
 from quiztonic.cli.tracing import LangSmithFlag, command_tracing
-from quiztonic.config import ReasoningEffort
+from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.observability.logging import configure_logging
+
+
+def _texts_as_read(dataset: str, drawn: Sequence[Any], settings: Settings) -> dict[str, str]:
+    """The text of each item's document as its run read it (``evals.replay.recorded_documents``):
+    the citation offsets of an item point into that text, OCR pages included."""
+    import_evals()
+    from evals.bench.manifest import RESULTS_DIR
+    from evals.replay import read_report, recorded_documents
+    from evals.runner import DATASETS_DIR
+
+    runs = [
+        read_report(RESULTS_DIR / dataset / "runs" / f"{stem}.json")
+        for stem in sorted({item.run for item in drawn})
+    ]
+    ids = sorted({item.document for item in drawn})
+    read = recorded_documents(runs, ids, dataset, settings, DATASETS_DIR)
+    return {doc_id: document.text for doc_id, document in read.items()}
 
 
 @quality_app.command("annotate-items")
@@ -81,8 +99,6 @@ def annotate_page_command(
         items_from_jsonl,
         load_selection,
     )
-    from evals.bench.ingestion import source_of
-    from quiztonic.ingestion.sources import ingest
 
     drawn = items_from_jsonl(items.read_text(encoding="utf-8"))
     if annotator is not None:
@@ -95,11 +111,7 @@ def annotate_page_command(
         if focus is None or focus.annotator != annotator:
             raise typer.BadParameter(f"no focus for {annotator!r} on these items")
         drawn = focus_items(drawn, focus, seed=seed)
-    settings = offline_settings()
-    texts = {}
-    for doc_id in sorted({i.document for i in drawn}):
-        document = bench.manifest.document(doc_id)
-        texts[doc_id] = ingest(source_of(bench, document.main), settings.limits).text
+    texts = _texts_as_read(dataset, drawn, offline_settings())
     out.write_text(build_page(bench.name, drawn, texts), encoding="utf-8")
     typer.echo(f"Annotation page written: {out}")
 
@@ -167,10 +179,8 @@ def annotate_llm_command(
     bench = load_bench(dataset)
     from evals.bench.annotate import items_from_jsonl
     from evals.bench.annotate_llm import AnnotationRun, run_annotation
-    from evals.bench.ingestion import source_of
     from evals.candidates import Candidate, apply_candidate
     from quiztonic.config import model_family
-    from quiztonic.ingestion.sources import ingest
 
     base = eval_settings()
     family = model_family(model)
@@ -180,10 +190,7 @@ def annotate_llm_command(
             param_hint="--model",
         )
     drawn = items_from_jsonl(items.read_text(encoding="utf-8"))
-    texts = {}
-    for doc_id in sorted({i.document for i in drawn}):
-        document = bench.manifest.document(doc_id)
-        texts[doc_id] = ingest(source_of(bench, document.main), base.limits).text
+    texts = _texts_as_read(dataset, drawn, base)
     # The annotator takes the verification slot of the wiring: same client, cost tracking.
     settings = apply_candidate(base, "verification", Candidate(model=model, reasoning=reasoning))
     configure_logging()

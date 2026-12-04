@@ -21,7 +21,7 @@ from langsmith import traceable
 from langsmith.run_helpers import get_current_run_tree
 
 from quiztonic.config import Settings
-from quiztonic.domain.document import Document
+from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.domain.errors import QuizTonicError, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import CostBreakdown, QuizResult
@@ -54,6 +54,10 @@ logger = structlog.get_logger("quiztonic.service")
 
 # Margin of the hard stop over the cooperative deadline (DESIGN section 7.4).
 HARD_TIMEOUT_MARGIN_S = 5.0
+
+
+# The document as read, with the OCR transcripts of its pages when OCR ran (None otherwise).
+DocumentHook = Callable[[Document, OcrTranscripts | None], None]
 
 
 def _summarize_inputs(inputs: dict[str, Any]) -> dict[str, Any]:
@@ -166,6 +170,7 @@ async def _ingest(
     ocr_model: VisionModel | None,
     tracker: CostTracker,
     deadline: Deadline,
+    on_document: DocumentHook | None = None,
 ) -> Document:
     """Ingest ``source``; a PDF's pages without a usable text layer go through OCR (F-35).
 
@@ -174,7 +179,10 @@ async def _ingest(
     """
     limits = settings.limits
     if not (isinstance(source, PdfSource) and settings.ocr.enabled and ocr_model is not None):
-        return await anyio.to_thread.run_sync(ingest, source, limits)
+        document = await anyio.to_thread.run_sync(ingest, source, limits)
+        if on_document is not None:
+            on_document(document, None)
+        return document
     pages = await anyio.to_thread.run_sync(
         partial(extract_pdf_pages, source.data, limits, ocr_side_px=settings.ocr.side_px)
     )
@@ -190,9 +198,12 @@ async def _ingest(
             expect_text=expected_text_pages(pages),
         )
         transcripts = run.transcripts
-    return await anyio.to_thread.run_sync(
+    document = await anyio.to_thread.run_sync(
         build_pdf_document, pages, pdf_fingerprint(source), limits, transcripts
     )
+    if on_document is not None:
+        on_document(document, transcripts)
+    return document
 
 
 @traceable(
@@ -252,7 +263,11 @@ class QuizService:
         trace_id: UUID,
         api_key_id: str,
         on_slots: Callable[[Sequence[SlotResult]], None] | None = None,
+        on_document: DocumentHook | None = None,
     ) -> QuizResult:
+        """Make a quiz from ``source``. The two hooks serve the evaluation, never the API:
+        ``on_slots`` receives each slot's results, ``on_document`` the document as read, with
+        the OCR transcripts of its pages when OCR ran, so that a replay reads the same text."""
         started = time.monotonic()
         deadline = Deadline(self._settings.generation.deadline_s)
         seed = options.seed if options.seed is not None else secrets.randbelow(2**31)
@@ -271,6 +286,7 @@ class QuizService:
                 deadline=deadline,
                 started=started,
                 on_slots=on_slots,
+                on_document=on_document,
                 langsmith_extra={
                     "run_id": trace_id,
                     "metadata": {
@@ -314,11 +330,17 @@ class QuizService:
         deadline: Deadline,
         started: float,
         on_slots: Callable[[Sequence[SlotResult]], None] | None = None,
+        on_document: DocumentHook | None = None,
     ) -> QuizResult:
         settings = self._settings
         seed = cast("int", options.seed)
         document = await _ingest(
-            source, settings, ocr_model=self._models.ocr, tracker=tracker, deadline=deadline
+            source,
+            settings,
+            ocr_model=self._models.ocr,
+            tracker=tracker,
+            deadline=deadline,
+            on_document=on_document,
         )
         run = get_current_run_tree()  # None when tracing is off
         if run is not None:
