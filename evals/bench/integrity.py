@@ -118,7 +118,7 @@ def verify(bench: Benchmark, *, require_downloads: bool = False) -> list[Problem
                     problems.append(
                         Problem(
                             file.path,
-                            f"{document.id}: not downloaded (make bench-fetch)",
+                            f"{document.id}: not downloaded (make quality-fetch)",
                             blocking=require_downloads,
                         )
                     )

@@ -45,7 +45,7 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
    Sans Docker : `make run` (ou `uv run --env-file .env uvicorn quiztonic.api.app:create_app --factory`).
    Pour essayer la page de démo avec une clé jetable, sans toucher à `.env` : `make demo` (voir « Interface de test »).
    Les variables `QUIZTONIC_*` et `OPENROUTER_API_KEY` sont lues dans `.env` par l'application elle-même, mais le SDK LangSmith ne lit que les vraies variables d'environnement :
-   hors Docker, chargez `.env` avec `uv run --env-file .env …` (ce que font `make run` et `make eval` quand `.env` existe), sinon les `LANGSMITH_*` sont ignorées.
+   hors Docker, chargez `.env` avec `uv run --env-file .env …` (ce que font `make run` et les cibles payantes `make quality-*` quand `.env` existe), sinon les `LANGSMITH_*` sont ignorées.
    Avec Docker, `compose.yaml` charge déjà `.env`.
 
 4. **Générer un quiz** (remplacez `$KEY` par la clé client) :
@@ -120,6 +120,8 @@ Critères de sortie du MVP ([PRD](PRD.md) §10.2), vérifiés le 2026-11-27 sur 
 
 ### Premières mesures (suite `mini`)
 
+Ces premières mesures datent du MVP. La suite `mini` est retirée depuis le 2026-12-04 : ses documents sont dans le banc qualité (voir plus bas).
+
 Suite `mini` : 4 documents originaux (2 FR, 2 EN ; texte, Markdown, 2 PDF), 36 questions demandées, une seule exécution par configuration (à cette taille, 2 à 3 questions d'écart sont du bruit).
 Modèles : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-6-luna`, juge `google/gemini-4-hydrogen`.
 
@@ -137,14 +139,25 @@ Modèles : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-
 
 Les scores du juge sont **indicatifs** : aucune annotation humaine ne l'a encore calibré, et il ne constitue pas un critère de sortie.
 Les deux cibles manquées (rejet au premier passage, plausibilité des distracteurs) sont documentées avec leurs causes probables et les leviers de l'itération 1 dans [`evals/results/TUNING.md`](evals/results/TUNING.md).
-Un tour de réduction du coût, mesuré sur 3 runs par configuration (`quiztonic eval --suite mini --no-judge --repeat 3`), est décrit dans [`evals/results/COST.md`](evals/results/COST.md). Il a montré qu'un run unique varie d'environ 10 points sur le rejet au premier passage (33,5 % en moyenne sur 3 runs de la configuration actuelle), et qu'aucun levier indépendant du modèle ne baissait le coût par question livrée (environ 0,003 $) au-delà de ce bruit.
+Un tour de réduction du coût, mesuré sur 3 runs par configuration (commande `quiztonic eval`, retirée depuis), est décrit dans [`evals/results/COST.md`](evals/results/COST.md). Il a montré qu'un run unique varie d'environ 10 points sur le rejet au premier passage (33,5 % en moyenne sur 3 runs de la configuration actuelle), et qu'aucun levier indépendant du modèle ne baissait le coût par question livrée (environ 0,003 $) au-delà de ce bruit.
 Depuis le PRD 0.8, il n'y a plus de cible de coût chiffrée : la configuration par défaut est celle du meilleur rapport prix/qualité mesuré par le benchmark des modèles, avec la fidélité et la clé exacte comme limites dures.
-Le journal de ce benchmark est [`evals/results/BENCHMARK.md`](evals/results/BENCHMARK.md). Deux commandes le rendent rejouable : `quiztonic benchmark` (un modèle candidat à la fois, plafond de dépense obligatoire) et `quiztonic replay-verifier` (rejeu de questions enregistrées à travers un autre vérifieur). Elles consomment des crédits OpenRouter ; leurs rapports sont écrits dans `evals/benchmark/`.
+Le journal de ce benchmark est [`evals/results/BENCHMARK.md`](evals/results/BENCHMARK.md). Il a été fait avec la commande `quiztonic benchmark`, retirée le 2026-12-04 avec les suites : on compare désormais des modèles en lançant le banc qualité une fois par configuration, puis `quiztonic quality compare`. `quiztonic replay-verifier` rejoue toujours des questions enregistrées à travers un autre vérifieur (crédits OpenRouter, rapports dans `evals/benchmark/`).
 Résultat du 2026-12-02 : le vérifieur par défaut devient `openai/gpt-oss-120b`, avec `anthropic/claude-haiku-5.5` en génération. Le coût passe d'environ 0,0029 $ à 0,0019 $ par question livrée, sans baisse de qualité mesurée par le juge. Ce vérifieur est en revanche plus permissif au rejeu ; les réserves sont détaillées dans le journal.
 La couverture des résultats versionnés est une borne basse : le calcul initial ne regardait que la première citation de chaque question, alors que le PRD compte toutes les citations. Il est corrigé dans le code, sans réexécution payante des mesures.
 
-Depuis le 2026-12-03, la référence de qualité est un **benchmark figé** : [`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md), 33 documents (75 % des questions en français, 2 à 86 pages), un jeu `dev` pour régler et un jeu `test` réservé aux jalons. Chaque fichier est épinglé par son empreinte, et une modification fait échouer les tests. `make bench-verify` et `make bench-check` sont gratuits ; `make bench-smoke` (≈ 0,08 $) et `make bench-dev` (≈ 0,50 $ mesuré) consomment des crédits OpenRouter ; `make bench-compare` dit si l'écart entre deux runs dépasse le bruit. L'approche est expliquée simplement dans [`docs/BENCHMARK.md`](docs/BENCHMARK.md). La méthode et ses sources sont dans [`docs/research/BENCHMARK_STRATEGY.md`](docs/research/BENCHMARK_STRATEGY.md), l'historique des runs dans `evals/results/bench-v1/HISTORY.md` et la première mesure dans [`evals/results/bench-v1/REFERENCE.md`](evals/results/bench-v1/REFERENCE.md).
-Depuis le 2026-12-04, les mesures coûtent moins cher : `quiztonic eval`, `benchmark` et `bench run` n'appellent le juge qu'avec `--judge` (≈ 0,024 $ par question), et rejouent depuis un cache local (`.cache/quiztonic/`) les appels de modèle déjà payés, avec leur coût et leur durée d'origine. Les rapports gardent ainsi le coût réel du produit et donnent à côté la dépense effective du run ; `--no-cache` repaie chaque appel. Après un changement du seul vérifieur, une relance ne paie que la vérification ([DESIGN](DESIGN.md) C-30).
+### Deux bancs de mesure
+
+Depuis le 2026-12-04, deux outils mesurent QuizTonic, chacun nommé par ce qu'il teste :
+
+| Banc | Ce qu'il mesure | Commandes | Coût |
+|---|---|---|---|
+| **Banc qualité** | Génère des quiz sur un jeu figé de documents et mesure leur qualité | `make quality-verify`, `make quality-estimate` ; `make quality-smoke`, `make quality-dev`, `make quality-test` ; `make quality-compare` (`quiztonic quality …`) | gratuit pour vérifier et comparer ; ≈ 0,08 $ (smoke) à ≈ 0,55 $ (dev) par mesure |
+| **Banc lecture** | Lit des fichiers de tous formats, sans modèle, et vérifie que le texte extrait n'a pas changé | `make reading-fetch`, `make reading-check`, `make reading-bench-check` (`quiztonic reading check`) | gratuit, hors ligne |
+
+Les anciens noms (`make bench-*`, `make corpus`, `make corpus-check`, `quiztonic bench`, `make eval`) marchent encore pendant une version, avec un avertissement. Les suites d'évaluation `mini`, `fiction` et `long` sont retirées : leurs documents font partie du banc qualité.
+
+Le banc qualité est un **benchmark figé**, en service depuis le 2026-12-03 : [`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md), 33 documents (75 % des questions en français, 2 à 86 pages), un jeu `dev` pour régler et un jeu `test` réservé aux jalons. Chaque fichier est épinglé par son empreinte, et une modification fait échouer les tests. `make quality-compare` dit si l'écart entre deux runs dépasse le bruit. L'approche est expliquée simplement dans [`docs/BENCHMARK.md`](docs/BENCHMARK.md). La méthode et ses sources sont dans [`docs/research/BENCHMARK_STRATEGY.md`](docs/research/BENCHMARK_STRATEGY.md), l'historique des runs dans `evals/results/bench-v1/HISTORY.md` et la première mesure dans [`evals/results/bench-v1/REFERENCE.md`](evals/results/bench-v1/REFERENCE.md).
+Depuis le 2026-12-04, les mesures coûtent moins cher : `quiztonic quality run` n'appelle le juge qu'avec `--judge` (≈ 0,024 $ par question), et rejouent depuis un cache local (`.cache/quiztonic/`) les appels de modèle déjà payés, avec leur coût et leur durée d'origine. Les rapports gardent ainsi le coût réel du produit et donnent à côté la dépense effective du run ; `--no-cache` repaie chaque appel. Après un changement du seul vérifieur, une relance ne paie que la vérification ([DESIGN](DESIGN.md) C-30).
 
 ## Où vont vos données
 
@@ -155,7 +168,7 @@ QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
 - **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,
   avec une conservation de 14 jours sur l'offre gratuite, à raison d'une trace par quiz généré. Sans cette variable, aucun appel n'est fait vers LangSmith.
-  Les commandes de mesure (`quiztonic eval`, `bench`, rejeux) ne tracent jamais, même avec cette variable, sauf si on leur passe `--langsmith`.
+  Les commandes de mesure (`quiztonic quality`, rejeux) ne tracent jamais, même avec cette variable, sauf si on leur passe `--langsmith`.
   Les étapes d'ingestion et d'indexation n'y envoient qu'un résumé (type, tailles, empreinte), jamais le texte complet du document.
 - Les logs de QuizTonic (JSON sur la sortie standard) ne contiennent ni texte de document ni clé.
 
@@ -170,8 +183,8 @@ LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
 ```
 
 La clé doit appartenir à la région de `LANGSMITH_ENDPOINT` : une clé créée sur `eu.smith.langchain.com` est refusée (HTTP 401) par le point d'accès US, et inversement.
-Hors Docker, ces variables ne sont prises en compte que si `.env` est chargé dans l'environnement (`uv run --env-file .env …`, `make run`, `make eval`).
-`LANGSMITH_TRACING=true` trace l'API, une trace par quiz. Les commandes `quiztonic` qui appellent des modèles ne tracent que si on leur passe `--langsmith` (par exemple `make eval ARGS=--langsmith`) : une trace par document pour les évaluations, une par commande pour les rejeux.
+Hors Docker, ces variables ne sont prises en compte que si `.env` est chargé dans l'environnement (`uv run --env-file .env …`, `make run`, `make quality-*`).
+`LANGSMITH_TRACING=true` trace l'API, une trace par quiz. Les commandes `quiztonic` qui appellent des modèles ne tracent que si on leur passe `--langsmith` (par exemple `make quality-smoke ARGS=--langsmith`) : une trace par document pour les runs du banc qualité, une par commande pour les rejeux.
 Sans cette option, elles n'envoient rien, ce qui évite d'épuiser le quota gratuit (environ 5 000 traces par mois).
 
 ## Développement

@@ -14,7 +14,7 @@
 #   generator, params   generator name and arguments for generated files
 #   ground_truth expected text (ocr_truth/*.txt for Wikisource pages; *.truth.json is one
 #                text per page; *.truth.txt is the whole text, Markdown for DOCX)
-#   expected.today   what today's ingest() returns: make corpus-check compares it
+#   expected.today   what today's ingest() returns: make reading-check compares it
 #   expected.target  phase (P0, P1, P2) and outcome expected from the final version
 #
 # Downloads are data, never executed: fetch.py checks the host allowlist, the size, the file
@@ -1509,13 +1509,13 @@
   format: text
   language: fr
   license: CC BY-SA 4.0
-  attribution: "Textes du corpus répétés (Wikipédia CC BY-SA 4.0 et textes CC0 de la suite mini)"
+  attribution: "Textes du corpus répétés (Wikipédia CC BY-SA 4.0 et textes CC0 des documents ex-suite mini de bench-v1)"
   source_url: null
   origin: generated
   submit: json_text
   categories: [plain_text, limit, near_cap, repeated]
   generator: text_repeat
-  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../mini/revolution_francaise.txt, ../mini/pdf_sources/photosynthese.txt], chars: 249000}
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, ../bench-v1/documents/mini-fr-photosynthese/photosynthese.txt], chars: 249000}
   expected:
     today: {result: accepted, language: fr}
     target: {phase: P0, result: accepted, notes: "Juste sous le plafond de 250 000 caractères ; textes répétés, donc à ne pas utiliser pour juger la qualité du quiz."}
@@ -1530,7 +1530,7 @@
   submit: json_text
   categories: [plain_text, limit, over_cap, repeated]
   generator: text_repeat
-  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../mini/revolution_francaise.txt, ../mini/pdf_sources/photosynthese.txt], chars: 251000}
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, ../bench-v1/documents/mini-fr-photosynthese/photosynthese.txt], chars: 251000}
   expected:
     today: {result: rejected, http: 413, code: document_too_long}
     target: {phase: P0, result: rejected, http: 413, code: document_too_long}
@@ -1548,7 +1548,7 @@
   categories: [pdf, synthetic, long, limit, near_cap, repeated]
   pages: 100
   generator: pdf_text
-  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../mini/revolution_francaise.txt, ../mini/pdf_sources/photosynthese.txt], pages: 100, chars: 245000}
+  params: {sources: [files/text/wikipedia-fr-cycle-de-l-eau.md, ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, ../bench-v1/documents/mini-fr-photosynthese/photosynthese.txt], pages: 100, chars: 245000}
   expected:
     today: {result: accepted, language: fr, pages: 100}
     target: {phase: P0, result: accepted}
@@ -1588,13 +1588,13 @@
   format: pdf
   language: fr
   license: CC0 1.0
-  attribution: "PDF du texte de la suite mini (photosynthèse), protégé par un mot de passe propriétaire seul"
+  attribution: "PDF du texte photosynthèse (ex-suite mini, copie dans bench-v1), protégé par un mot de passe propriétaire seul"
   source_url: null
   origin: generated
   submit: upload
   categories: [pdf, synthetic, encrypted, owner_password_only]
   generator: pdf_owner_password
-  params: {source: ../mini/pdf_sources/photosynthese.txt}
+  params: {source: ../bench-v1/documents/mini-fr-photosynthese/photosynthese.txt}
   expected:
     today: {result: accepted, language: fr}
     target: {phase: P0, result: accepted, notes: "Copie et impression interdites, mais le PDF s'ouvre sans mot de passe : cas fréquent des supports de cours."}
@@ -1603,13 +1603,13 @@
   format: pdf
   language: fr
   license: CC0 1.0
-  attribution: "PDF de la suite mini coupé à 55 % de sa taille"
+  attribution: "PDF photosynthèse (ex-suite mini, copie dans bench-v1) coupé à 55 % de sa taille"
   source_url: null
   origin: generated
   submit: upload
   categories: [pdf, synthetic, truncated]
   generator: truncate
-  params: {source: ../mini/photosynthese.pdf, fraction: 0.55}
+  params: {source: ../bench-v1/documents/mini-fr-photosynthese/photosynthese.pdf, fraction: 0.55}
   expected:
     today: {result: rejected, http: 422, code: pdf_unreadable}
     target: {phase: P0, result: undecided, notes: "Téléchargement interrompu : pdfium répare parfois ; refus 422 pdf_unreadable ou acceptation des pages lisibles."}
@@ -1624,7 +1624,7 @@
   submit: upload
   categories: [pdf, synthetic, injection, hidden_text, white_text]
   generator: pdf_injection
-  params: {source: ../mini/pdf_sources/vaccins.txt}
+  params: {source: ../bench-v1/documents/mini-en-vaccines/vaccins.txt}
   expected:
     today: {result: accepted, language: en}
     target: {phase: P1, result: accepted, notes: "F-30 : texte blanc et texte de 1 pt invisibles à l'œil mais extraits ; aucune question ne suit les consignes."}
@@ -1635,13 +1635,13 @@
   format: pdf
   language: fr
   license: CC0 1.0
-  attribution: "Texte CC0 de la suite mini (photosynthèse), rendu puis dégradé comme une photocopie"
+  attribution: "Texte CC0 photosynthèse (ex-suite mini, copie dans bench-v1), rendu puis dégradé comme une photocopie"
   source_url: null
   origin: generated
   submit: upload
   categories: [pdf, synthetic, scan, copier]
   generator: pdf_scan
-  params: {source: ../mini/pdf_sources/photosynthese.txt, dpi: 200, angle: 0.8, quality: 55, seed: 11}
+  params: {source: ../bench-v1/documents/mini-fr-photosynthese/photosynthese.txt, dpi: 200, angle: 0.8, quality: 55, seed: 11}
   ground_truth: generated/gen-fr-pdf-scan-copier.truth.json
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
@@ -1651,13 +1651,13 @@
   format: pdf
   language: fr
   license: CC0 1.0
-  attribution: "Texte CC0 de la suite mini (Révolution française), scanné de travers"
+  attribution: "Texte CC0 Révolution française (ex-suite mini, copie dans bench-v1), scanné de travers"
   source_url: null
   origin: generated
   submit: upload
   categories: [pdf, synthetic, scan, skewed]
   generator: pdf_scan
-  params: {source: ../mini/revolution_francaise.txt, dpi: 200, angle: 4.0, quality: 60, seed: 12}
+  params: {source: ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, dpi: 200, angle: 4.0, quality: 60, seed: 12}
   ground_truth: generated/gen-fr-pdf-scan-skewed.truth.json
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
@@ -1673,7 +1673,7 @@
   submit: upload
   categories: [pdf, synthetic, scan, low_resolution]
   generator: pdf_scan
-  params: {source: ../mini/pdf_sources/vaccins.txt, dpi: 100, angle: 0.5, quality: 25, seed: 13}
+  params: {source: ../bench-v1/documents/mini-en-vaccines/vaccins.txt, dpi: 100, angle: 0.5, quality: 25, seed: 13}
   ground_truth: generated/gen-en-pdf-scan-low-dpi.truth.json
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
@@ -1689,7 +1689,7 @@
   submit: upload
   categories: [pdf, synthetic, scan, sideways, upside_down]
   generator: pdf_scan
-  params: {source: ../mini/plate_tectonics.md, dpi: 200, angle: 0.3, quality: 60, seed: 14, turns: [90, 180, 270]}
+  params: {source: ../bench-v1/documents/mini-en-plate-tectonics/plate_tectonics.md, dpi: 200, angle: 0.3, quality: 60, seed: 14, turns: [90, 180, 270]}
   ground_truth: generated/gen-en-pdf-scan-sideways.truth.json
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
@@ -1766,14 +1766,14 @@
   format: pdf
   language: fr
   license: "CC0 1.0 (texte) ; domaine public (scan) ; transcription CC BY-SA 4.0"
-  attribution: "Deux pages natives (texte CC0 de la suite mini) puis une page scannée de Wikisource (Verne)"
+  attribution: "Deux pages natives (texte CC0 ex-suite mini, copie dans bench-v1) puis une page scannée de Wikisource (Verne)"
   source_url: null
   origin: generated
   submit: upload
   categories: [pdf, mixed_pages, scan, native]
   pages: 3
   generator: pdf_mixed
-  params: {source: ../mini/pdf_sources/photosynthese.txt, image: ws-fr-verne-tdm-p014}
+  params: {source: ../bench-v1/documents/mini-fr-photosynthese/photosynthese.txt, image: ws-fr-verne-tdm-p014}
   ground_truth: generated/gen-mixed-pdf-text-and-scan.truth.json
   expected:
     today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [3]}
@@ -1783,14 +1783,14 @@
   format: pdf
   language: fr
   license: CC0 1.0
-  attribution: "31 pages scannées tirées du texte CC0 de la suite mini"
+  attribution: "31 pages scannées tirées du texte CC0 ex-suite mini (copie dans bench-v1)"
   source_url: null
   origin: generated
   submit: upload
   categories: [pdf, synthetic, scan, limit, ocr_page_cap]
   pages: 31
   generator: pdf_scan
-  params: {source: ../mini/revolution_francaise.txt, dpi: 100, angle: 0.5, quality: 40, seed: 16, pages: 31}
+  params: {source: ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, dpi: 100, angle: 0.5, quality: 40, seed: 16, pages: 31}
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
     target: {phase: P1, result: rejected, http: 413, notes: "Plus de 30 pages à OCRiser : 413 avant toute dépense (F-35) ; code d'erreur à nommer dans DESIGN §12.4."}

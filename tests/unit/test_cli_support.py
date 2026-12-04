@@ -8,12 +8,13 @@ from tests.support.cli import command_names, option_names, plain
 
 
 def test_command_names_follow_the_click_tree() -> None:
-    assert {"bench", "hash-key"} <= command_names(app)
-    assert {"run", "compare", "check"} <= command_names(app, "bench")
+    assert {"quality", "reading", "hash-key"} <= command_names(app)
+    assert {"run", "compare"} <= command_names(app, "quality")
+    assert command_names(app, "reading") == {"check"}
 
 
 def test_option_names_include_the_negative_forms() -> None:
-    assert {"--dataset", "--update", "--no-update"} <= option_names(app, "bench", "check")
+    assert {"--dataset", "--update", "--no-update"} <= option_names(app, "reading", "check")
     assert option_names(app, "hash-key") == {"--plain"}
 
 

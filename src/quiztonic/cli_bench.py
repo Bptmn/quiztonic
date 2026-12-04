@@ -1,11 +1,19 @@
-"""``quiztonic bench``: the frozen benchmark (evals/bench, DESIGN C-25).
+"""``quiztonic quality`` and ``quiztonic reading``: the two measurement benches (DESIGN C-25, C-37).
 
-Free commands: verify, fetch, check, estimate, compare, reference, annotate-items,
+``quality`` is the quality bench, the frozen ``evals/datasets/bench-v1`` that generates quizzes
+and measures them. Free commands: verify, fetch, estimate, compare, reference, annotate-items,
 annotate-page, agreement, belebele-sample, belebele-labels, judge-report, baseline-compare,
 baseline --dry-run. Paid: run, belebele, annotate-llm, judge-calibrate, baseline,
 baseline-judge. Building a new version only: build-variants, record, seal, pack.
-The ``evals`` package lives at the repository root, outside the installed package, so every
-command imports it from the current directory.
+
+``reading`` is the reading bench, files only and no model: ``reading check`` compares today's
+ingestion of the quality bench's files with the recorded fingerprints. The multi-format corpus
+half of the reading bench runs from the Makefile (``make reading-fetch``, ``make
+reading-check``), under ``python -I``.
+
+``quiztonic bench`` is the former name of ``quality`` (with ``check``), kept as a hidden,
+deprecated alias for one version. The ``evals`` package lives at the repository root, outside
+the installed package, so every command imports it from the current directory.
 """
 
 import asyncio
@@ -20,8 +28,13 @@ from quiztonic.cli_costs import CacheFlag, cache_summary, response_cache
 from quiztonic.cli_tracing import LangSmithFlag, command_tracing
 from quiztonic.config import ReasoningEffort
 
-bench_app = typer.Typer(
-    help="Frozen benchmark: verify, run, compare, annotate.", no_args_is_help=True
+quality_app = typer.Typer(
+    help="Quality bench (frozen bench-v1): generate quizzes and measure them.",
+    no_args_is_help=True,
+)
+reading_app = typer.Typer(
+    help="Reading bench: how files are read, no model (corpus: make reading-check).",
+    no_args_is_help=True,
 )
 
 DatasetOption = Annotated[
@@ -46,7 +59,7 @@ def _bench(name: str):  # type: ignore[no-untyped-def]  # evals is imported at r
     return bench
 
 
-@bench_app.command("verify")
+@quality_app.command("verify")
 def verify_command(
     dataset: DatasetOption = "bench-v1",
     require_downloads: Annotated[
@@ -70,7 +83,7 @@ def verify_command(
         raise typer.Exit(code=1)
 
 
-@bench_app.command("fetch")
+@quality_app.command("fetch")
 def fetch_command(
     dataset: DatasetOption = "bench-v1",
     release: Annotated[
@@ -88,12 +101,13 @@ def fetch_command(
         raise typer.Exit(code=1)
 
 
-@bench_app.command("check")
+@reading_app.command("check")
+@quality_app.command("check", hidden=True)  # `quiztonic bench check` before C-37
 def check_command(
     dataset: DatasetOption = "bench-v1",
     update: Annotated[bool, typer.Option(help="Record the current fingerprints.")] = False,
 ) -> None:
-    """Compare today's ingestion of every runnable file with the recorded one (free)."""
+    """Compare today's ingestion of the quality bench's files with the recorded one (free)."""
     bench = _bench(dataset)
     from evals.bench import ingestion
     from quiztonic.cli import _offline_settings
@@ -113,7 +127,7 @@ def check_command(
         raise typer.Exit(code=1)
 
 
-@bench_app.command("estimate")
+@quality_app.command("estimate")
 def estimate_command(
     tier: TierOption,
     dataset: DatasetOption = "bench-v1",
@@ -133,7 +147,7 @@ def estimate_command(
     )
 
 
-@bench_app.command("run")
+@quality_app.command("run")
 def run_command(
     tier: TierOption,
     budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap for the whole command.")],
@@ -182,7 +196,7 @@ def run_command(
     typer.echo(cache_summary(cache))
 
 
-@bench_app.command("compare")
+@quality_app.command("compare")
 def compare_command(
     baseline: Annotated[list[Path], typer.Option(help="Run JSON of the baseline (repeatable).")],
     candidate: Annotated[list[Path], typer.Option(help="Run JSON of the candidate (repeatable).")],
@@ -218,7 +232,7 @@ def compare_command(
         raise typer.Exit(code=1)
 
 
-@bench_app.command("reference")
+@quality_app.command("reference")
 def reference_command(
     run: Annotated[str, typer.Argument(help="Run name (file stem) to mark as a reference.")],
     dataset: DatasetOption = "bench-v1",
@@ -231,7 +245,7 @@ def reference_command(
     typer.echo(f"{run} marked as a reference")
 
 
-@bench_app.command("annotate-items")
+@quality_app.command("annotate-items")
 def annotate_items_command(
     runs: Annotated[list[Path], typer.Option("--run", help="Run JSON to draw from (repeatable).")],
     out: Annotated[Path, typer.Option(help="JSONL file of the drawn items.")],
@@ -271,7 +285,7 @@ def annotate_items_command(
     )
 
 
-@bench_app.command("annotate-page")
+@quality_app.command("annotate-page")
 def annotate_page_command(
     items: Annotated[Path, typer.Option(help="JSONL items from annotate-items.")],
     out: Annotated[Path, typer.Option(help="HTML page to open locally (never commit it).")],
@@ -314,7 +328,7 @@ def annotate_page_command(
     typer.echo(f"Annotation page written: {out}")
 
 
-@bench_app.command("agreement")
+@quality_app.command("agreement")
 def agreement_command(
     items: Annotated[Path, typer.Option(help="JSONL items from annotate-items.")],
     labels: Annotated[
@@ -352,7 +366,7 @@ def agreement_command(
         )
 
 
-@bench_app.command("annotate-llm")
+@quality_app.command("annotate-llm")
 def annotate_llm_command(
     items: Annotated[Path, typer.Option(help="JSONL items from annotate-items.")],
     model: Annotated[str, typer.Option(help="Annotator model (another family than the others).")],
@@ -378,7 +392,7 @@ def annotate_llm_command(
     from evals.bench.annotate import items_from_jsonl
     from evals.bench.annotate_llm import AnnotationRun, run_annotation
     from evals.bench.ingestion import source_of
-    from evals.benchmark import Candidate, apply_candidate
+    from evals.candidates import Candidate, apply_candidate
     from quiztonic.cli import _eval_settings
     from quiztonic.config import model_family
     from quiztonic.ingestion.sources import ingest
@@ -433,7 +447,7 @@ def annotate_llm_command(
     )
 
 
-@bench_app.command("belebele-sample")
+@quality_app.command("belebele-sample")
 def belebele_sample_command(
     source_dir: Annotated[
         Path, typer.Option(help="Folder with the downloaded fra_Latn.jsonl and eng_Latn.jsonl.")
@@ -478,7 +492,7 @@ def belebele_sample_command(
     typer.echo(f"{len(items)} items ({pairs} per language) written: {out}")
 
 
-@bench_app.command("belebele")
+@quality_app.command("belebele")
 def belebele_command(
     budget_usd: Annotated[float, typer.Option(min=0.0, help="Spend cap for the whole command.")],
     dataset: DatasetOption = "bench-v1",
@@ -512,7 +526,7 @@ def belebele_command(
         run_belebele,
     )
     from evals.bench.manifest import sha256_file
-    from evals.benchmark import Candidate, apply_candidate
+    from evals.candidates import Candidate, apply_candidate
     from quiztonic.cli import _eval_settings
     from quiztonic.observability.logging import configure_logging
 
@@ -570,7 +584,7 @@ def belebele_command(
     )
 
 
-@bench_app.command("belebele-labels")
+@quality_app.command("belebele-labels")
 def belebele_labels_command(
     labels: Annotated[Path, typer.Option(help="Label file (page format) on the Belebele items.")],
     dataset: DatasetOption = "bench-v1",
@@ -610,7 +624,7 @@ def belebele_labels_command(
     )
 
 
-@bench_app.command("judge-calibrate")
+@quality_app.command("judge-calibrate")
 def judge_calibrate_command(
     split: Annotated[str, typer.Option(help="Reference split: dev (tuning) or test (report).")],
     dataset: DatasetOption = "bench-v1",
@@ -794,7 +808,7 @@ def judge_calibrate_command(
     typer.echo(f"Report written: {written} (and the .json next to it)")
 
 
-@bench_app.command("judge-report")
+@quality_app.command("judge-report")
 def judge_report_command(
     reports: Annotated[
         list[Path], typer.Option("--report", help="JSON of judge-calibrate (repeatable).")
@@ -820,7 +834,7 @@ BaselineModels = Annotated[
 ]
 
 
-@bench_app.command("baseline")
+@quality_app.command("baseline")
 def baseline_command(
     budget_usd: Annotated[
         float, typer.Option(min=0.0, help="Spend cap for the generation of every arm.")
@@ -909,7 +923,7 @@ def baseline_command(
     typer.echo(cache_summary(cache))
 
 
-@bench_app.command("baseline-judge")
+@quality_app.command("baseline-judge")
 def baseline_judge_command(
     source: Annotated[
         Path, typer.Option("--from", help="Run JSON: a baseline or a recorded QuizTonic run.")
@@ -978,7 +992,7 @@ def baseline_judge_command(
     typer.echo(cache_summary(cache))
 
 
-@bench_app.command("baseline-compare")
+@quality_app.command("baseline-compare")
 def baseline_compare_command(
     runs: Annotated[
         list[Path], typer.Option("--run", help="Run JSON, QuizTonic or baseline (repeatable).")
@@ -1018,7 +1032,7 @@ def baseline_compare_command(
         typer.echo(markdown)
 
 
-@bench_app.command("build-variants")
+@quality_app.command("build-variants")
 def build_variants_command(dataset: DatasetOption) -> None:
     """New version only: generate the format variants and record their hashes."""
     bench = _bench(dataset)
@@ -1030,7 +1044,7 @@ def build_variants_command(dataset: DatasetOption) -> None:
     typer.echo(f"{len(written)} files generated, {len(updated)} hashes recorded")
 
 
-@bench_app.command("record")
+@quality_app.command("record")
 def record_command(dataset: DatasetOption) -> None:
     """New version only: write the SHA-256 and size of every present file in the manifest."""
     bench = _bench(dataset)
@@ -1039,7 +1053,7 @@ def record_command(dataset: DatasetOption) -> None:
     typer.echo(f"{len(record(bench))} hashes recorded")
 
 
-@bench_app.command("seal")
+@quality_app.command("seal")
 def seal_command(dataset: DatasetOption) -> None:
     """New version only: write SHA256SUMS and print the digests to pin in the freeze test."""
     bench = _bench(dataset)
@@ -1051,7 +1065,7 @@ def seal_command(dataset: DatasetOption) -> None:
     typer.echo("Pin both in tests/unit/test_bench_freeze.py and add the CHANGELOG entry.")
 
 
-@bench_app.command("pack")
+@quality_app.command("pack")
 def pack_command(
     out: Annotated[Path, typer.Option(help="Directory of the release archive.")],
     dataset: DatasetOption = "bench-v1",

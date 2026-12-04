@@ -1,5 +1,7 @@
 # Corpus de test de QuizTonic
 
+> Depuis le 2026-12-04, ce corpus forme le **banc lecture** avec le contrôle du texte des fichiers du banc qualité (`make reading-bench-check`) : il vérifie comment les fichiers sont lus, sans modèle (DESIGN §15.2, C-37). Les commandes s'appellent `make reading-fetch` et `make reading-check` ; les anciens noms `make corpus` et `make corpus-check` restent des alias pendant une version.
+
 | | |
 |---|---|
 | **Date** | 2026-12-03 |
@@ -86,7 +88,7 @@ SRT et VTT (horodatage comme localisation), EPUB (chapitre), ODT et ODP (mêmes 
 
 ### 1.8 Négatifs et sécurité (N-14, F-2, F-4)
 
-Tous générés en local, sans téléchargement : XLSX (415), fichiers tronqués (PDF, DOCX, PNG), PDF chiffré (422 `pdf_unreadable`), `.docm` et `.pptm` avec un `vbaProject.bin` inoffensif (415), archives au-delà des plafonds (2 000 entrées, 100 Mo décompressés, taux de 100 par entrée), archive imbriquée, chemins en `..` ou absolus, relation externe, objet OLE, entité XML externe et expansion d'entités bornée, fichier de plus de 20 Mo (413), PDF de plus de 100 pages (413), fichier vide, ancien format OLE (`.doc`), RTF, SVG et HTML en upload. Les gros fichiers ne sont pas commités : `make corpus` les produit à la demande.
+Tous générés en local, sans téléchargement : XLSX (415), fichiers tronqués (PDF, DOCX, PNG), PDF chiffré (422 `pdf_unreadable`), `.docm` et `.pptm` avec un `vbaProject.bin` inoffensif (415), archives au-delà des plafonds (2 000 entrées, 100 Mo décompressés, taux de 100 par entrée), archive imbriquée, chemins en `..` ou absolus, relation externe, objet OLE, entité XML externe et expansion d'entités bornée, fichier de plus de 20 Mo (413), PDF de plus de 100 pages (413), fichier vide, ancien format OLE (`.doc`), RTF, SVG et HTML en upload. Les gros fichiers ne sont pas commités : `make reading-fetch` les produit à la demande.
 
 ### 1.9 Langues (F-5)
 
@@ -108,9 +110,9 @@ evals/datasets/corpus/
 ├── manifest.yaml      157 entrées : fichier, licence, source, cas couverts, résultat attendu
 ├── files/             textes, injections, instantanés HTML, liste SSRF (commités, 0,4 Mo)
 ├── ocr_truth/         19 transcriptions relues de Wikisource (vérité terrain OCR)
-├── results/           ingestion_check.md, écrit par make corpus-check
-├── downloads/<id>/    ignoré par git : 62 fichiers, 39 Mo, rempli par make corpus
-└── generated/         ignoré par git : 61 fichiers et leurs vérités, 45 Mo, rempli par make corpus
+├── results/           ingestion_check.md, écrit par make reading-check
+├── downloads/<id>/    ignoré par git : 62 fichiers, 39 Mo, rempli par make reading-fetch
+└── generated/         ignoré par git : 61 fichiers et leurs vérités, 45 Mo, rempli par make reading-fetch
 
 evals/corpus/          scripts, sans dépendance nouvelle
 ├── manifest.py        modèle Pydantic du manifeste (clés inconnues refusées), chemins communs
@@ -130,7 +132,7 @@ evals/corpus/          scripts, sans dépendance nouvelle
 
 Les téléchargements ne sont pas commités : leurs licences le permettent, mais 39 Mo de binaires resteraient pour toujours dans l'historique. Le script et l'empreinte remplissent le critère de N-1 (« téléchargeable par script avec empreinte de contrôle »).
 
-**Le manifeste.** Son en-tête décrit chaque champ. `expected.today` est le résultat de l'ingestion actuelle, vérifié par `make corpus-check`. `expected.target` donne la phase (P0, P1, P2) et le comportement attendu de la version finale ; il n'est pas encore vérifié par du code. `categories` porte les cas couverts (`scan`, `tables`, `injection`…).
+**Le manifeste.** Son en-tête décrit chaque champ. `expected.today` est le résultat de l'ingestion actuelle, vérifié par `make reading-check`. `expected.target` donne la phase (P0, P1, P2) et le comportement attendu de la version finale ; il n'est pas encore vérifié par du code. `categories` porte les cas couverts (`scan`, `tables`, `injection`…).
 
 **Les vérités terrain** (43 entrées) :
 
@@ -144,13 +146,13 @@ Les téléchargements ne sont pas commités : leurs licences le permettent, mais
 Télécharger puis générer tout le corpus (idempotent : un fichier déjà présent et intact n'est pas retéléchargé) :
 
 ```bash
-make corpus
+make reading-fetch
 ```
 
 Passer tout le corpus dans l'ingestion actuelle, comparer au manifeste et réécrire `results/ingestion_check.md` (sans réseau ni LLM) :
 
 ```bash
-make corpus-check
+make reading-check
 ```
 
 Une seule entrée, sans l'audit des pages :
@@ -163,7 +165,7 @@ Autres options : `fetch.py --only <id>` (une entrée), `--force` (retélécharge
 
 `make test` vérifie le manifeste sans rien télécharger (`tests/unit/test_corpus.py`) : licences de la liste blanche, hôtes autorisés, empreintes, budget de taille, générateurs, vérités propres, liste SSRF, cas d'archive, et passage des textes commités dans `ingest()`.
 
-**Ajouter un document.** Lire la licence sur la page source et noter l'attribution et l'URL. Ajouter l'entrée avec `sha256: null`, puis lancer `fetch.py --only <id> --record`. Remplir `expected.today` d'après `check.py --only <id>`, et `expected.target` d'après le PRD et DESIGN. Finir par `make corpus-check` et `make test`.
+**Ajouter un document.** Lire la licence sur la page source et noter l'attribution et l'URL. Ajouter l'entrée avec `sha256: null`, puis lancer `fetch.py --only <id> --record`. Remplir `expected.today` d'après `check.py --only <id>`, et `expected.target` d'après le PRD et DESIGN. Finir par `make reading-check` et `make test`.
 
 ## 4. Couverture
 
@@ -248,7 +250,7 @@ Les 5 PDF dégradés synthétiques (copieur, penché, basse résolution, couché
 
 ## 7. Contrôle d'ingestion d'aujourd'hui
 
-`make corpus-check` : **147 entrées conformes au manifeste, aucun écart**, 10 non vérifiables aujourd'hui (6 URL, 3 instantanés HTML, la liste SSRF : aucune route ne les lit encore). Le détail par document est dans [results/ingestion_check.md](results/ingestion_check.md).
+`make reading-check` : **147 entrées conformes au manifeste, aucun écart**, 10 non vérifiables aujourd'hui (6 URL, 3 instantanés HTML, la liste SSRF : aucune route ne les lit encore). Le détail par document est dans [results/ingestion_check.md](results/ingestion_check.md).
 
 Constats utiles pour la suite :
 
@@ -282,7 +284,7 @@ Constats utiles pour la suite :
 
 ## 9. Sécurité
 
-- **Aucun appel payant ni LLM.** Le contrôle appelle `ingest()` en local ; `make corpus` et `make corpus-check` ne chargent pas `.env`.
+- **Aucun appel payant ni LLM.** Le contrôle appelle `ingest()` en local ; `make reading-fetch` et `make reading-check` ne chargent pas `.env`.
 - **Téléchargements bornés.** HTTPS vers une liste d'hôtes vérifiée à chaque redirection, 20 Mo par fichier et 200 Mo par passage, signature comparée au format déclaré (un exécutable renommé en `.pdf` est refusé), empreinte SHA-256 figée, requêtes séquentielles, User-Agent sans nom ni email, rien derrière une connexion.
 - **Fichiers traités comme des données.** Scripts lancés avec `python -I`, un dossier par téléchargement, jamais ouverts dans un logiciel qui exécute des macros.
 - **Fichiers hostiles inertes.** Le `vbaProject.bin` des `.docm` et `.pptm` n'est qu'un en-tête OLE vide. L'entité XXE vise un fichier qui n'existe pas. L'expansion d'entités plafonne à 100 000 caractères. Les archives montent au plus à 104 Mio décompressés. Les relations externes visent des adresses privées ou de métadonnées cloud : un parseur ne doit jamais les suivre. L'archive à chemins en `..` ne doit pas être extraite avec un outil naïf.
@@ -290,12 +292,12 @@ Constats utiles pour la suite :
 
 ## 10. Propositions pour le PRD (non appliquées)
 
-**Q-4, composition du corpus.** Réponse proposée : le corpus est ce dossier, et le jeu d'évaluation de N-1 en est un sous-ensemble nommé. Les textes courts sous CC0, CC BY et CC BY-SA sont commités avec leur attribution (`LICENSE.md`) ; les binaires sont téléchargés par `make corpus`, avec empreinte SHA-256, depuis des sources aux licences vérifiées. Rien n'empêche de les redistribuer, mais leur taille les garde hors de git. La Licence Ouverte 1.0 est acceptée depuis le 2026-12-03 (§5).
+**Q-4, composition du corpus.** Réponse proposée : le corpus est ce dossier, et le jeu d'évaluation de N-1 en est un sous-ensemble nommé. Les textes courts sous CC0, CC BY et CC BY-SA sont commités avec leur attribution (`LICENSE.md`) ; les binaires sont téléchargés par `make reading-fetch`, avec empreinte SHA-256, depuis des sources aux licences vérifiées. Rien n'empêche de les redistribuer, mais leur taille les garde hors de git. La Licence Ouverte 1.0 est acceptée depuis le 2026-12-03 (§5).
 
 **N-1, ajustements proposés :**
 
 1. Remplacer OpenStax par les sources réellement utilisées (Wikipédia, Wikisource, Zenodo, HAL et DUMAS, data.gouv.fr, NIST), car les PDF d'OpenStax dépassent le plafond de 20 Mo.
-2. Ajouter au critère : un résultat attendu par document (aujourd'hui et cible), vérifié sans coût par `make corpus-check`.
+2. Ajouter au critère : un résultat attendu par document (aujourd'hui et cible), vérifié sans coût par `make reading-check`.
 3. Fixer le jeu d'évaluation à ces 13 documents, couverts par le corpus :
 
 | Document | Format | Langue | Taille | Cas |
