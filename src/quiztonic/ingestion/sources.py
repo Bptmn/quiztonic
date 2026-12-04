@@ -1,12 +1,13 @@
 """Ingestion entry point: raw source to normalized, segmented ``Document``."""
 
 import hashlib
-from dataclasses import dataclass
-from typing import Literal
 
 from quiztonic.config import Limits
 from quiztonic.domain.document import Document, DocumentStats, OcrTranscripts, Page, TextOrigin
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer
+from quiztonic.domain.sources import PdfSource as PdfSource
+from quiztonic.domain.sources import Source as Source
+from quiztonic.domain.sources import TextSource as TextSource
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
@@ -17,22 +18,6 @@ from quiztonic.ingestion.pdf import (
     pages_phrase,
 )
 from quiztonic.ingestion.segment import build_passages, single_section, split_markdown_sections
-
-
-@dataclass(frozen=True)
-class TextSource:
-    text: str
-    format: Literal["plain", "markdown"]
-
-
-@dataclass(frozen=True)
-class PdfSource:
-    data: bytes
-    filename: str | None = None
-
-
-Source = TextSource | PdfSource
-
 
 _PAGE_SEPARATOR = "\n\n"
 

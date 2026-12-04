@@ -7,9 +7,9 @@ from functools import partial
 
 import httpx
 
-from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.config import Settings
 from quiztonic.llm.cache import ResponseCache
+from quiztonic.llm.catalog import CatalogMonitor as CatalogMonitor  # the API's readiness type
 from quiztonic.llm.catalog import check_catalog
 from quiztonic.llm.openrouter import build_model_set, provider_preferences
 from quiztonic.llm.port import ModelSet

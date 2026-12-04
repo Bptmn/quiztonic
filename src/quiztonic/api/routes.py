@@ -13,7 +13,7 @@ from quiztonic.api.schemas import Problem, QuizFromTextRequest
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
-from quiztonic.ingestion.sources import PdfSource, TextSource
+from quiztonic.domain.sources import PdfSource, TextSource
 
 router = APIRouter()
 

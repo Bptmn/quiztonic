@@ -6,7 +6,6 @@ import numpy as np
 import pytest
 
 from quiztonic.domain.errors import CreditLimitReached, UpstreamUnavailable
-from quiztonic.ingestion.render import decode_png, encode_png
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import (
     OCR_TEMPERATURE,
@@ -18,6 +17,7 @@ from quiztonic.llm.ocr import (
     transcribe_pages,
 )
 from quiztonic.llm.port import ModelOutputError
+from quiztonic.png import decode_png, encode_png
 from tests.support.fakes import ScriptedVisionModel, transcribe
 
 IMAGES = {page: b"\x89PNG-page-%d" % page for page in (1, 2, 3, 4)}

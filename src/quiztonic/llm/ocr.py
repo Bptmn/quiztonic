@@ -27,9 +27,9 @@ from pydantic import BaseModel, Field
 
 from quiztonic.domain.document import OcrTranscripts
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
-from quiztonic.ingestion.render import rotate_png
 from quiztonic.llm.port import ModelOutputError, VisionModel
 from quiztonic.llm.prompts import render
+from quiztonic.png import rotate_png
 
 logger = structlog.get_logger("quiztonic.ocr")
 

@@ -1,4 +1,4 @@
-from quiztonic.api.auth import generate_api_key, hash_api_key, key_id, verify_api_key
+from quiztonic.domain.api_keys import generate_api_key, hash_api_key, key_id, verify_api_key
 
 
 def test_hash_and_verify_roundtrip() -> None:

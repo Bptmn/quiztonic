@@ -8,10 +8,10 @@ from typing import Annotated
 
 from fastapi import Depends, Request
 
-from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.config import Settings
 from quiztonic.domain.errors import UpstreamUnavailable
 from quiztonic.service import QuizService
+from quiztonic.wiring import CatalogMonitor
 
 
 async def get_settings(request: Request) -> Settings:

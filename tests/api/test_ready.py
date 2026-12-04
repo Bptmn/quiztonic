@@ -7,9 +7,8 @@ import respx
 import structlog
 
 from quiztonic.api.app import create_app
-from quiztonic.api.readiness import CatalogMonitor
 from quiztonic.config import Settings
-from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, CatalogCheck
+from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, CatalogCheck, CatalogMonitor
 from quiztonic.llm.costs import CostTracker
 from quiztonic.retrieval.embeddings import EMBEDDINGS_URL
 from quiztonic.service import QuizService
