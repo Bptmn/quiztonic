@@ -1,0 +1,1682 @@
+{
+ "pins": {
+  "bench": "bench-v1",
+  "version": "1.2.0",
+  "manifest_sha256": "c9233c107604dd491c317c9e302e7cdb9966f60c0c62a2b573e5c9c3bc23a32a",
+  "sums_sha256": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
+  "core_sha256": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
+  "commit": "f1881641c94b5b65cffe37f0560302f35c639152",
+  "dirty": true,
+  "tier": "smoke",
+  "documents": [
+   "mini-fr-revolution-francaise",
+   "mini-en-vaccines",
+   "fiction-fr-archipel-kerstal"
+  ],
+  "config_hash": "e8401df7",
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "8d6bcde1eb30",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "6984f819d42d"
+  },
+  "seed": 12,
+  "judge": false,
+  "started_at": "2026-12-04T18:39:55+00:00",
+  "reason": null,
+  "ingestion": {
+   "sha256": "9666e3fa54d5dab4f6a9b28bab4dc345817671e9e4caa5933f941906f9255598",
+   "texts": {
+    "mini-fr-revolution-francaise": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+    "mini-en-vaccines": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+    "fiction-fr-archipel-kerstal": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320"
+   }
+  },
+  "profile": "easy-single"
+ },
+ "budget_usd": 0.12,
+ "spent_usd": 0.0391744418,
+ "stopped_for_budget": false,
+ "report": {
+  "suite": "bench-v1:smoke",
+  "date": "2026-12-04",
+  "config_hash": "e8401df7",
+  "judge_calibrated": true,
+  "judge_note": "Juge calibré pour la clé exacte et la fidélité des citations seulement (evals/results/bench-v1/JUDGE_CALIBRATION.md) : les distracteurs plausibles, la justesse de difficulté et l'autonomie de l'énoncé restent indicatifs et ne sont pas un critère de sortie.",
+  "judge_skipped": true,
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "8d6bcde1eb30",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "6984f819d42d"
+  },
+  "documents": [
+   {
+    "id": "mini-fr-revolution-francaise",
+    "language": "fr",
+    "format": "text",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 14,
+    "regenerations": 4,
+    "replacements": 0,
+    "first_pass_rejections": 2,
+    "rejections": {
+     "citation_not_found": 1,
+     "distractors_plausible": 2,
+     "timeout": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00010797999999999998,
+     "generation": 0.01215099,
+     "verification": 0.0038326119999999996,
+     "blind": 0.0005891068
+    },
+    "latency_s": 91.452,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.8,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.2,
+     "cost_usd": 0.0166806888,
+     "latency_s": 91.452,
+     "cost_per_delivered_usd": 0.00166806888,
+     "correct_first_option_rate": 0.1,
+     "correct_longest_option_rate": 0.3
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Où les députés du tiers état se réunissent-ils le 20 juin 1789 après avoir trouvé la salle de leurs séances fermée ?",
+         "options": [
+          "Dans la salle du Jeu de paume",
+          "Dans la cathédrale Notre-Dame de Versailles",
+          "Dans le palais des Tuileries",
+          "Dans l'hôtel de ville de Paris"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Trouvant leur salle fermée, les députés du tiers état se réunissent dans la salle du Jeu de paume, où ils prêtent le serment du Jeu de paume.",
+         "citations": [
+          {
+           "passage_id": "p-0003",
+           "quote": "Trois jours plus tard, le 20 juin, trouvant leur salle fermée, ils se réunissent dans la salle du Jeu de paume et jurent de ne pas se séparer avant d'avoir donné une constitution à la France.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "distractors_plausible",
+          "detail": "Option 1 (cathédrale Notre-Dame de Versailles) is implausible/trivially false because such a cathedral does not exist, making it an absurd distractor."
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "single",
+         "stem": "Lors de l'ouverture des états généraux à Versailles, un désaccord porte sur le mode de vote. Quel est le mode de vote réclamé par le tiers état, qui lui serait favorable ?",
+         "options": [
+          "Un vote par tête",
+          "Un vote par ordre",
+          "Un vote à la majorité des deux tiers",
+          "Un vote par correspondance"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Le tiers état réclame un vote par tête, car il compte autant de députés que les deux autres ordres réunis ; les privilégiés défendent au contraire le vote par ordre.",
+         "citations": [
+          {
+           "passage_id": "p-0003",
+           "quote": "Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "distractors_plausible",
+          "detail": "Option 3 (vote by correspondence) is not a historically plausible alternative for the 1789 Estates‑General voting dispute, making it an implausible distractor."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "single",
+         "stem": "Comment appelle-t-on les membres du clergé qui acceptent de prêter serment à la Constitution civile du clergé ?",
+         "options": [
+          "Jureurs",
+          "Prêtres réfractaires",
+          "Citoyens actifs",
+          "Assignats"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Le texte indique que le clergé se divise entre les prêtres qui prêtent serment à la Constitution, appelés jureurs, et les prêtres réfractaires, qui refusent ce serment.",
+         "citations": [
+          {
+           "passage_id": "p-0006",
+           "quote": "Le clergé se divise entre prêtres qui prêtent serment à la Constitution, dits jureurs, et prêtres réfractaires, qui refusent.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "citation_not_found",
+          "detail": "quote not found in passage p-0006"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quels ordres de la société française de la fin du dix-huitième siècle bénéficient de privilèges fiscaux ?",
+      "options": [
+       "le clergé et le tiers état",
+       "le clergé et la noblesse",
+       "le tiers état et la noblesse",
+       "le tiers état et le clergé"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le clergé et la noblesse forment les deux premiers ordres, qui bénéficient de privilèges, notamment fiscaux, tandis que le tiers état supporte l'essentiel des impôts.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 428,
+        "char_end": 497,
+        "quote": "Les deux premiers ordres bénéficient de privilèges, notamment fiscaux",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel auteur des Lumières défend la séparation des pouvoirs dans son ouvrage De l'esprit des lois ?",
+      "options": [
+       "Necker",
+       "Montesquieu",
+       "Voltaire",
+       "Rousseau"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "C'est Montesquieu qui défend la séparation des pouvoirs dans De l'esprit des lois, publié en 1748. Rousseau traite de la souveraineté du peuple, Voltaire critique l'intolérance religieuse et Necker est un ministre chargé de réformer la fiscalité.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1321,
+        "char_end": 1409,
+        "quote": "Montesquieu défend la séparation des pouvoirs dans De l'esprit des lois, publié en 1748.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Lors de l'ouverture des états généraux à Versailles en 1789, le tiers état s'oppose aux deux autres ordres sur la manière de compter les voix. Quel mode de scrutin le tiers état réclame-t-il ?",
+      "options": [
+       "Un vote à main levée",
+       "Un vote par tête",
+       "Un vote par bailliage",
+       "Un vote par ordre"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le tiers état réclame un vote par tête, car il compte autant de députés que les deux autres ordres réunis ; les privilégiés défendent au contraire le vote par ordre.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2161,
+        "char_end": 2409,
+        "quote": "Un désaccord apparaît immédiatement sur le mode de vote : le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis, tandis que les privilégiés défendent le vote par ordre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle forteresse, symbole de l'arbitraire royal et prise par une foule le 14 juillet 1789, est devenue le symbole de la Révolution ?",
+      "options": [
+       "La prison du Temple",
+       "Le château de Versailles",
+       "Les Invalides",
+       "La Bastille"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La Bastille, forteresse servant de prison d'État et symbolisant l'arbitraire royal, est prise le 14 juillet 1789 et devient le symbole de la Révolution.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3031,
+        "char_end": 3196,
+        "quote": "Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "En quelle date l'Assemblée constituante a-t-elle adopté la Déclaration des droits de l'homme et du citoyen ?",
+      "options": [
+       "Le 6 octobre 1789",
+       "Le 5 octobre 1789",
+       "Le 4 août 1789",
+       "Le 26 août 1789"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La Déclaration des droits de l'homme et du citoyen a été adoptée le 26 août 1789, quelques semaines après l'abolition des privilèges. Les autres dates correspondent à d'autres événements : l'abolition des privilèges dans la nuit du 4 août et la marche sur Versailles les 5 et 6 octobre.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3737,
+        "char_end": 3878,
+        "quote": "Quelques semaines plus tard, le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen, inspirée par les idées des Lumières.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "À qui appartient le pouvoir législatif selon la Constitution de 1791 ?",
+      "options": [
+       "À une assemblée élue",
+       "Aux citoyens actifs",
+       "Au roi",
+       "Aux prêtres jureurs"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La Constitution de 1791 confie le pouvoir législatif à une assemblée élue, tandis que le roi garde le pouvoir exécutif et un droit de veto suspensif.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 5290,
+        "char_end": 5422,
+        "quote": "Le pouvoir législatif appartient à une assemblée élue, tandis que le roi conserve le pouvoir exécutif et un droit de veto suspensif.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "À quelle date la monarchie est-elle suspendue lorsque des Parisiens, aidés des fédérés venus de province, prennent d'assaut le palais des Tuileries pendant la Révolution ?",
+      "options": [
+       "Le 22 septembre 1792",
+       "Le 20 juin 1791",
+       "Le 10 août 1792",
+       "Le 20 septembre 1792"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le texte indique que c'est le 10 août 1792, lors de la prise d'assaut du palais des Tuileries par des Parisiens et les fédérés, que la monarchie est suspendue. Les autres dates correspondent à la fuite du roi à Varennes, à la victoire de Valmy et au point de départ du calendrier révolutionnaire.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 6162,
+        "char_end": 6308,
+        "quote": "Le 10 août 1792, des Parisiens, aidés par les fédérés venus de province, prennent d'assaut le palais des Tuileries, et la monarchie est suspendue.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "En quel mois et quelle année Louis XVI a-t-il été guillotiné sur la place de la Révolution ?",
+      "options": [
+       "Septembre 1793",
+       "Juillet 1794",
+       "Avril 1793",
+       "Janvier 1793"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Louis XVI, reconnu coupable de trahison par la Convention, a été guillotiné le 21 janvier 1793. Les autres dates du texte correspondent à d'autres événements : juillet 1794 à la chute de Robespierre, avril 1793 à la création du Comité de salut public, septembre 1793 au décret sur la terreur.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": null,
+        "char_start": 6649,
+        "char_end": 6774,
+        "quote": "reconnu coupable de trahison et guillotiné le 21 janvier 1793 sur la place de la Révolution, aujourd'hui place de la Concorde",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle institution, établie par la Constitution de l'an III en 1795, était dirigée par cinq directeurs ?",
+      "options": [
+       "Le Conseil des Anciens",
+       "Le Directoire",
+       "Le poste de Premier consul",
+       "Le Conseil des Cinq-Cents"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La Constitution de l'an III établit le Directoire, un régime dirigé par cinq directeurs. Les deux conseils sont des assemblées, et le Premier consul est le poste que Bonaparte obtient après le coup d'État de brumaire.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": null,
+        "char_start": 8166,
+        "char_end": 8348,
+        "quote": "La Constitution de l'an III, adoptée en 1795, établit le Directoire, un régime dirigé par cinq directeurs et par deux assemblées, le Conseil des Cinq-Cents et le Conseil des Anciens.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "En quelle année la Convention a-t-elle décrété l'abolition de l'esclavage, selon le texte sur l'héritage de la Révolution ?",
+      "options": [
+       "1802",
+       "1848",
+       "1791",
+       "1794"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La Convention a décrété l'abolition de l'esclavage le 4 février 1794. Les autres années correspondent à la Déclaration des droits de la femme, au rétablissement de l'esclavage par Bonaparte et à l'abolition définitive de 1848.",
+      "citations": [
+       {
+        "passage_id": "p-0011",
+        "page": null,
+        "char_start": 9494,
+        "char_end": 9634,
+        "quote": "l'abolition de l'esclavage, décrétée par la Convention le 4 février 1794, rétablie par Bonaparte en 1802, puis définitivement abolie en 1848",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 5399.0,
+      "output_tokens": 0.0,
+      "calls": 24.0,
+      "cost_usd": 0.00010797999999999998
+     },
+     "generation": {
+      "input_tokens": 51911.0,
+      "output_tokens": 14591.0,
+      "calls": 14.0,
+      "cost_usd": 0.01215099
+     },
+     "verification": {
+      "input_tokens": 24563.0,
+      "output_tokens": 11056.0,
+      "calls": 13.0,
+      "cost_usd": 0.0038326119999999996
+     },
+     "blind": {
+      "input_tokens": 3074.0,
+      "output_tokens": 936.0,
+      "calls": 2.0,
+      "cost_usd": 0.0005891068
+     }
+    },
+    "cache": {
+     "calls": 29,
+     "hits": 0,
+     "embedding_calls": 24,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0000575,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+     "ocr": null
+    }
+   },
+   {
+    "id": "mini-en-vaccines",
+    "language": "en",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 8,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 10,
+    "regenerations": 2,
+    "replacements": 0,
+    "first_pass_rejections": 2,
+    "rejections": {
+     "timeout": 2
+    },
+    "cost_by_task": {
+     "embeddings": 0.00006400000000000001,
+     "generation": 0.00647914,
+     "verification": 0.0027907220000000003,
+     "blind": 0.00022871
+    },
+    "latency_s": 74.529,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.25,
+     "cost_usd": 0.009562572,
+     "latency_s": 74.529,
+     "cost_per_delivered_usd": 0.0011953215,
+     "correct_first_option_rate": 0.125,
+     "correct_longest_option_rate": 0.125
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "In the adaptive immune system, which cells remain alive for a long time after an infection and allow a faster, stronger response if the same pathogen returns?",
+      "options": [
+       "Neutrophils and macrophages",
+       "Memory B cells and memory T cells",
+       "Helper T cells and cytotoxic T cells",
+       "Antibodies bound to antigens"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "After an infection most lymphocytes die, but a few long-lived memory B cells and memory T cells remain, recognising the pathogen quickly if it reappears.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1102,
+        "char_end": 1209,
+        "quote": "After an infection, most of these cells die, but a few long-lived memory B cells and memory T cells remain.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "What does a vaccine present to the body so that its immune system is prepared for a later infection?",
+      "options": [
+       "Memory cells taken from an infected person",
+       "Antigens, or the instructions to make them",
+       "The real pathogen, which the body meets first",
+       "Antibodies already made and ready to act"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "A vaccine presents the body with antigens, or with the instructions to make them, so the body produces antibodies and memory cells before it meets the real pathogen.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1516,
+        "char_end": 1645,
+        "quote": "It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Which vaccine type is made from pathogens that have been killed by heat or chemicals, so they cannot multiply?",
+      "options": [
+       "Vaccines developed by Pasteur",
+       "Live attenuated vaccines",
+       "Smallpox vaccines",
+       "Inactivated vaccines"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Inactivated vaccines contain pathogens killed by heat or chemicals, so they cannot multiply. Live attenuated vaccines contain weakened living pathogens instead.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3302,
+        "char_end": 3423,
+        "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Which vaccine type is made from toxins that have been chemically inactivated, as used for tetanus and diphtheria?",
+      "options": [
+       "Subunit vaccines",
+       "Recombinant vaccines",
+       "Conjugate vaccines",
+       "Toxoid vaccines"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Toxoid vaccines are made from toxins that have been chemically inactivated; the tetanus and diphtheria vaccines belong to this group, teaching the body to neutralise the toxin.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4081,
+        "char_end": 4336,
+        "quote": "Toxoid vaccines are made from toxins that have been chemically inactivated. The vaccines against tetanus and diphtheria belong to this group: they teach the body to neutralise the toxin released by the bacterium, which is what actually causes the disease.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Which substance is the most common adjuvant used in many non-living vaccines to strengthen the immune response?",
+      "options": [
+       "Harmless viruses",
+       "Aluminium salts",
+       "Lipid particles",
+       "Stabilisers"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "The passage states that the most common adjuvants in non-living vaccines are aluminium salts, which have been used for decades. The other substances are mentioned for different roles: lipid particles wrap messenger RNA, stabilisers protect the antigen during storage, and harmless viruses carry genetic instructions in viral vector vaccines.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 5164,
+        "char_end": 5244,
+        "quote": "The most common adjuvants are aluminium salts, which have been used for decades.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "What is the name of the measure that gives the average number of people one infected person infects in a fully susceptible population?",
+      "options": [
+       "Basic reproduction number",
+       "Immunity threshold",
+       "Herd immunity",
+       "Vaccination coverage"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "The passage defines the basic reproduction number, written R0, as the average number of people one infected person infects in a fully susceptible population. Herd immunity is the indirect protection that results from enough people being immune, the immunity threshold is the share needed to stop spread, and vaccination coverage is the share of people vaccinated.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 5988,
+        "char_end": 6156,
+        "quote": "This is measured by the basic reproduction number, written R0, which is the average number of people that one infected person infects in a fully susceptible population.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "In the clinical trial phases a vaccine passes through before licensing, which phase involves thousands or tens of thousands of participants and measures how well the vaccine prevents disease?",
+      "options": [
+       "Post-approval safety monitoring",
+       "Phase 1 trials",
+       "Phase 2 trials",
+       "Phase 3 trials"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or another vaccine, and they measure how well the vaccine prevents disease. Phase 1 trials use a small number of volunteers and focus mainly on safety, and Phase 2 trials involve hundreds of people and test immune response and dose.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 6849,
+        "char_end": 7030,
+        "quote": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or with another vaccine, and they measure how well the vaccine prevents disease.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Which vaccine-preventable disease is said to have been eradicated worldwide?",
+      "options": [
+       "Influenza",
+       "Polio",
+       "Measles",
+       "Smallpox"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "The passages state that smallpox has been eradicated, while polio has only been reduced by more than 99 percent, measles protection lasts for decades, and influenza requires yearly updates.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 8439,
+        "char_end": 8530,
+        "quote": "Smallpox has been eradicated, and polio has been reduced by more than 99 percent since 1988",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 3200.0,
+      "output_tokens": 0.0,
+      "calls": 19.0,
+      "cost_usd": 0.00006400000000000001
+     },
+     "generation": {
+      "input_tokens": 35697.0,
+      "output_tokens": 5697.0,
+      "calls": 10.0,
+      "cost_usd": 0.00647914
+     },
+     "verification": {
+      "input_tokens": 13180.0,
+      "output_tokens": 7844.0,
+      "calls": 10.0,
+      "cost_usd": 0.0027907220000000003
+     },
+     "blind": {
+      "input_tokens": 1195.0,
+      "output_tokens": 493.0,
+      "calls": 1.0,
+      "cost_usd": 0.00022871
+     }
+    },
+    "cache": {
+     "calls": 21,
+     "hits": 0,
+     "embedding_calls": 19,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00003622,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+     "ocr": null
+    }
+   },
+   {
+    "id": "fiction-fr-archipel-kerstal",
+    "language": "fr",
+    "format": "markdown",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 12,
+    "regenerations": 2,
+    "replacements": 0,
+    "first_pass_rejections": 2,
+    "rejections": {
+     "duplicate": 1,
+     "timeout": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00007464,
+     "generation": 0.00916752,
+     "verification": 0.003548821,
+     "blind": 0.00026502
+    },
+    "latency_s": 82.338,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.6,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.2,
+     "cost_usd": 0.013056001000000001,
+     "latency_s": 82.338,
+     "cost_per_delivered_usd": 0.0013056001000000001,
+     "correct_first_option_rate": 0.4,
+     "correct_longest_option_rate": 0.4
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Quelle île de l'archipel de Kerstal est la plus vaste et couvre à elle seule près d'un tiers des terres émergées de l'archipel ?",
+         "options": [
+          "Ilvèse",
+          "Mirande",
+          "Calbe",
+          "Port-Hélice"
+         ],
+         "correct_indices": [
+          1
+         ],
+         "explanation": "Mirande est la plus vaste des îles de l'archipel de Kerstal et couvre à elle seule près d'un tiers des terres émergées.",
+         "citations": [
+          {
+           "passage_id": "p-0002",
+           "quote": "Mirande, la plus vaste, couvre à elle seule près d'un tiers des terres émergées.",
+           "supports_options": [
+            1
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "duplicate",
+          "detail": "too similar to a question already accepted"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Sous quelle licence le texte « L'archipel de Kerstal » est-il publié ?",
+      "options": [
+       "GPL",
+       "CC BY-NC",
+       "CC0",
+       "CC BY-SA"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le texte indique qu'il est publié sous CC0, licence qui est donc la bonne réponse. Les autres licences citées ne correspondent pas à celle indiquée.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 26,
+        "char_end": 81,
+        "quote": "Texte original écrit pour QuizTonic et publié sous CC0.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel est le statut de l'archipel de Kerstal, de ses habitants et des faits qui le décrivent ?",
+      "options": [
+       "Il est réel, mais ses habitants sont inventés",
+       "Il est inventé, ainsi que ses habitants et ses faits",
+       "Il est réel et ses faits sont tirés d'archives",
+       "Il est réel et ses habitants sont documentés"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le texte précise que l'archipel, ses habitants et tous les faits décrits sont inventés. Les autres options affirment au contraire que l'archipel ou ses habitants sont réels, ce que le texte contredit.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 82,
+        "char_end": 152,
+        "quote": "L'archipel, ses habitants et tous les faits décrits ici sont inventés.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle île de l'archipel de Kerstal n'abrite qu'un phare et une trentaine d'habitants ?",
+      "options": [
+       "Calbe",
+       "Orne-Haute",
+       "Ténu",
+       "Sarnes"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Ténu est la petite île de l'archipel de Kerstal qui n'abrite qu'un phare et une trentaine d'habitants.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 304,
+        "char_end": 471,
+        "quote": "Du nord vers le sud, on trouve Orne-Haute, Ilvèse, Mirande, Calbe, Port-Hélice, Sarnes et la petite île de Ténu, qui n'abrite qu'un phare et une trentaine d'habitants.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle est l'île la plus vaste de l'archipel de Kerstal ?",
+      "options": [
+       "Mirande",
+       "Orne-Haute",
+       "Calbe",
+       "Ilvèse"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Mirande est la plus vaste des îles de l'archipel : elle couvre à elle seule près d'un tiers des terres émergées.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 472,
+        "char_end": 552,
+        "quote": "Mirande, la plus vaste, couvre à elle seule près d'un tiers des terres émergées.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Comment nomme-t-on la cendre blanche obtenue en faisant brûler la verrine séchée ?",
+      "options": [
+       "cendre de lune",
+       "tiges translucides",
+       "verre de brume",
+       "sable fin des plages de Calbe"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Une fois séchées puis brûlées, les tiges de verrine donnent une cendre blanche appelée « cendre de lune ». Le « verre de brume » désigne le verre obtenu en la mélangeant au sable, et non la cendre elle-même.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1859,
+        "char_end": 1985,
+        "quote": "Une fois séchées puis brûlées dans des fours de terre, les tiges de verrine donnent une cendre blanche, la « cendre de lune ».",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Comment les marchands étrangers ont-ils baptisé le produit laiteux fabriqué à partir de la cendre de tiges de verrine mélangée au sable fin de Calbe ?",
+      "options": [
+       "Le sable de Calbe",
+       "Le verre de brume",
+       "La verrine",
+       "La cendre de lune"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le texte indique que la cendre de verrine, mélangée au sable fin des plages de Calbe, donne un verre légèrement laiteux que les marchands étrangers ont appelé « verre de brume ». Les autres termes désignent la cendre elle-même, la plante ou l'ingrédient de sable.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1986,
+        "char_end": 2150,
+        "quote": "Mélangée au sable fin des plages de Calbe, cette cendre permet de fabriquer un verre légèrement laiteux, que les marchands étrangers ont baptisé « verre de brume ».",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle localité de l'archipel est devenue sa première capitale après l'arrivée des premiers colons ?",
+      "options": [
+       "Sélande",
+       "Orvade",
+       "Calbe",
+       "Port-Hélice"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Les colons débarqués en 1612 ont fait de Port-Hélice la première capitale de l'archipel, grâce à son port profond et à la proximité des lagunes à verrine. Calbe, Orvade et Sélande sont cités dans le texte pour d'autres rôles : des fours à verre, la ville d'origine sur le continent et un port destinataire du verre de brume.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 2534,
+        "char_end": 2731,
+        "quote": "Port-Hélice devient la première capitale de l'archipel, parce que son port profond peut accueillir les navires d'Orvade et que les lagunes à verrine les plus étendues se trouvent alors à proximité.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "En quelle année le gouvernement de l'archipel quitte-t-il Port-Hélice pour Mirande, qui devient alors la nouvelle capitale ?",
+      "options": [
+       "1752",
+       "1750",
+       "1743",
+       "1744"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Le gouvernement de l'archipel quitte Port-Hélice pour Mirande en 1752, date à laquelle Mirande devient la nouvelle capitale. Les autres années citées correspondent à d'autres événements : le changement de courant en 1743, le début de l'installation des verriers en 1744 et la fin de cette installation en 1750.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3632,
+        "char_end": 3748,
+        "quote": "En 1752, le gouvernement de l'archipel quitte à son tour Port-Hélice pour Mirande, qui devient la nouvelle capitale.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Combien de gardiens de phare l'île de Mirande envoie-t-elle au Conseil des Douze Phares pour la représenter ?",
+      "options": [
+       "Trois",
+       "Quatre",
+       "Un",
+       "Douze"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Le texte indique que Mirande compte trois gardiens de phare au sein du Conseil, en proportion de ses feux. Un gardien seul correspond à Ténu, quatre est la durée en années du mandat du président, et douze figure dans le nom du Conseil.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4023,
+        "char_end": 4061,
+        "quote": "Mirande en compte trois, Ténu un seul.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ]
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Que décide le Conseil en 1964 au sujet des dernières lagunes à verrine d'Ilvèse ?",
+      "options": [
+       "Vendre le verre pour l'éclairage",
+       "Les classer en réserve protégée",
+       "Interdire la récolte pendant onze ans",
+       "Construire une digue pour agrandir le port"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée. Les autres actions appartiennent à d'autres événements du texte : l'interdiction de la récolte relève des gardiens des marées après 1888, la digue a été construite pour le port de Mirande, et la vente pour l'éclairage concerne un usage passé.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4961,
+        "char_end": 5049,
+        "quote": "En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ]
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 3732.0,
+      "output_tokens": 0.0,
+      "calls": 24.0,
+      "cost_usd": 0.00007464
+     },
+     "generation": {
+      "input_tokens": 42766.0,
+      "output_tokens": 16372.0,
+      "calls": 12.0,
+      "cost_usd": 0.00916752
+     },
+     "verification": {
+      "input_tokens": 20300.0,
+      "output_tokens": 10340.0,
+      "calls": 12.0,
+      "cost_usd": 0.003548821
+     },
+     "blind": {
+      "input_tokens": 997.0,
+      "output_tokens": 448.0,
+      "calls": 1.0,
+      "cost_usd": 0.00026502
+     }
+    },
+    "cache": {
+     "calls": 25,
+     "hits": 0,
+     "embedding_calls": 24,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000031099999999999983,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320",
+     "ocr": null
+    }
+   }
+  ],
+  "totals": {
+   "requested": 28,
+   "delivered": 28,
+   "delivery_rate": 1.0,
+   "attempts": 36,
+   "regenerations": 8,
+   "replacements": 0,
+   "first_pass_rejections": 6,
+   "rejections": {
+    "citation_not_found": 1,
+    "distractors_plausible": 2,
+    "duplicate": 1,
+    "timeout": 4
+   },
+   "cost_by_task": {
+    "blind": 0.0010828368,
+    "embeddings": 0.00024662,
+    "generation": 0.02779765,
+    "verification": 0.010172155
+   },
+   "first_pass_by_difficulty": {
+    "easy": {
+     "slots": 28,
+     "rejected": 6
+    }
+   },
+   "rejections_by_difficulty": {
+    "easy": {
+     "citation_not_found": 1,
+     "distractors_plausible": 2,
+     "duplicate": 1,
+     "timeout": 4
+    }
+   },
+   "cost_per_delivered_usd": 0.0014035450642857143,
+   "tokens_by_task": {
+    "blind": {
+     "calls": 4.0,
+     "cost_usd": 0.0010828368,
+     "input_tokens": 5266.0,
+     "output_tokens": 1877.0
+    },
+    "embeddings": {
+     "calls": 67.0,
+     "cost_usd": 0.00024662,
+     "input_tokens": 12331.0,
+     "output_tokens": 0.0
+    },
+    "generation": {
+     "calls": 36.0,
+     "cost_usd": 0.02779765,
+     "input_tokens": 130374.0,
+     "output_tokens": 36660.0
+    },
+    "verification": {
+     "calls": 35.0,
+     "cost_usd": 0.010172155,
+     "input_tokens": 58043.0,
+     "output_tokens": 29240.0
+    }
+   }
+  },
+  "averages": {
+   "citations_valid": 1.0,
+   "correct_first_option_rate": 0.20833333333333334,
+   "correct_longest_option_rate": 0.27499999999999997,
+   "cost_per_delivered_usd": 0.0013896634933333334,
+   "cost_usd": 0.013099753933333333,
+   "coverage": 0.7999999999999999,
+   "delivery_rate": 1.0,
+   "first_pass_rejection_rate": 0.21666666666666667,
+   "latency_s": 82.773
+  },
+  "judge_averages": {},
+  "latency_p50_s": 82.338,
+  "latency_p95_s": 90.5406,
+  "generation_cost_usd": 0.0392992618,
+  "judge_cost_usd": 0.0,
+  "total_cost_usd": 0.0392992618,
+  "cache": {
+   "calls": 75,
+   "hits": 0,
+   "embedding_calls": 67,
+   "embedding_hits": 3,
+   "replayed_usd": 0.00012482,
+   "replayed_unknown": 0
+  }
+ }
+}

@@ -1,0 +1,1003 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "mistralai/mistral-large-2512",
+ "labels": {
+  "esl-0011": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que les géologues ont rejeté l'hypothèse de Wegener parce qu'il ne pouvait pas expliquer la force nécessaire pour déplacer les continents à travers la roche solide du plancher océanique. Les autres options ne correspondent pas à cette explication."
+  },
+  "esl-0012": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Harry Hess a proposé l'hypothèse de l'expansion des fonds océaniques en 1960. Les autres options ne correspondent pas à cette date exacte."
+  },
+  "esl-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la lithosphère a une épaisseur d'environ 100 kilomètres. Les autres valeurs correspondent à d'autres couches ou sont incorrectes."
+  },
+  "esl-0014": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme que le *slab pull* est généralement considéré comme la force la plus forte. Les autres options sont mentionnées mais ne sont pas décrites comme dominantes."
+  },
+  "esl-0015": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'Islande se situe sur la dorsale médio-atlantique, où deux plaques s'écartent. Les autres options sont incorrectes ou hors sujet."
+  },
+  "esl-0016": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que la plaque Nazca plonge sous l'Amérique du Sud pour former les Andes. Les autres plaques ne sont pas associées à cette zone."
+  },
+  "esl-0017": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la lithosphère est divisée en sept plaques majeures. Les autres nombres sont incorrects."
+  },
+  "esl-0018": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que 90 % des séismes mondiaux se produisent le long de la ceinture de feu. Les autres pourcentages sont incorrects."
+  },
+  "esl-0019": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les sismologues utilisent la zone de Wadati-Benioff pour tracer le chemin d'une plaque descendante dans le manteau. Les autres options ne correspondent pas à cette utilisation."
+  },
+  "esl-0020": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les ressources minérales comme le cuivre et l'or se concentrent le long d'anciennes frontières tectoniques. Les autres options ne correspondent pas à cette explication."
+  },
+  "esl-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que les animaux et les champignons sont hétérotrophes. Les plantes vertes, les algues et les cyanobactéries sont autotrophes. Les options mélangent ces catégories."
+  },
+  "esl-0022": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que les membranes des thylakoïdes contiennent la chlorophylle. Les autres options ne correspondent pas à cette description."
+  },
+  "esl-0023": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La photolyse de l'eau libère du dioxygène selon le document. Les autres gaz ne sont pas mentionnés dans ce contexte."
+  },
+  "esl-0024": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document nomme la Rubisco comme l'enzyme qui fixe le dioxyde de carbone. Les autres options sont des molécules ou structures différentes."
+  },
+  "esl-0025": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L'expérience ancienne utilise l'élodée pour observer le dégagement de dioxygène. Les autres plantes sont citées pour d'autres adaptations."
+  },
+  "esl-0026": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Les forêts tropicales et le phytoplancton des océans sont identifiés comme les plus gros contributeurs. Les autres options ne correspondent pas à des milieux."
+  },
+  "esl-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le jour, la photosynthèse l'emporte et la plante rejette du dioxygène. Les autres options ne correspondent pas à ce rejet."
+  },
+  "esl-0028": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Melvin Calvin a reçu le prix Nobel de chimie en 1961. Les autres années ne correspondent pas."
+  },
+  "esl-0037": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que le texte est publié sous licence CC0. Aucune mention de GPL, CC BY-NC ou CC BY-SA n'est faite."
+  },
+  "esl-0038": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'archipel, ses habitants et tous les faits décrits sont inventés. Aucune mention d'une réalité historique ou documentaire n'est faite."
+  },
+  "esl-0039": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document liste les îles et indique que Ténu n'abrite qu'un phare et une trentaine d'habitants. Les autres îles ne correspondent pas à cette description."
+  },
+  "esl-0040": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document affirme que Mirande est la plus vaste île, couvrant près d'un tiers des terres émergées. Aucune autre île n'est décrite comme plus vaste."
+  },
+  "esl-0041": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que la cendre blanche obtenue en brûlant les tiges de verrine séchées est appelée « cendre de lune ». Les autres termes ne correspondent pas à cette description."
+  },
+  "esl-0042": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le matériau laiteux obtenu en mélangeant la cendre de lune au sable fin est appelé « verre de brume » par les marchands étrangers. Les autres termes ne correspondent pas."
+  },
+  "esl-0043": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Port-Hélice devient la première capitale de l'archipel en raison de son port profond et de la proximité des lagunes à verrine. Aucune mention de Sélande ou Orvade comme capitale n'est faite."
+  },
+  "esl-0044": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que le gouvernement quitte Port-Hélice pour Mirande en 1752. Les autres années ne correspondent pas."
+  },
+  "esl-0045": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Mirande envoie trois gardiens de phare au Conseil des Douze Phares, tandis que Ténu en envoie un seul. Les autres nombres ne correspondent pas."
+  },
+  "esl-0046": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée en 1964. Aucune mention des autres options n'est faite."
+  },
+  "esl-0047": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique clairement que Mara Telloway, veuve d'un horloger, a remporté le prix en 1771. Les autres options ne sont pas mentionnées ou sont contredites par le texte."
+  },
+  "esl-0048": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que l'horloge des marées Halvren a été installée au printemps 1772. Les autres années ne correspondent pas à cette installation."
+  },
+  "esl-0049": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la roue lente possède exactement quatre fois plus de dents que la roue grimpante. Les autres propositions sont donc fausses ou non mentionnées."
+  },
+  "esl-0050": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la roue lente porte l'aiguille principale du cadran indiquant la hauteur de l'eau en pieds. Les autres options ne correspondent pas à cette description."
+  },
+  "esl-0051": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que le cliquet permet à la roue mémoire de tourner uniquement vers l'avant, maintenant ainsi la petite aiguille rouge au niveau le plus élevé atteint dans la journée."
+  },
+  "esl-0052": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne que le cuivre est devenu vert et cassant en raison de l'eau saumâtre de la rivière à Brelwick. Les autres raisons ne sont pas évoquées ou sont contredites."
+  },
+  "esl-0053": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Telloway a remplacé les pièces en cuivre par un alliage d'étain et de plomb appelé pewterine en 1776. Les autres matériaux ne sont pas mentionnés."
+  },
+  "esl-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que le pewterine est un matériau mou, ce qui a nécessité de doubler l'épaisseur de la chambre à flotteur. Les autres raisons ne sont pas mentionnées ou sont contredites."
+  },
+  "esl-0055": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le port de Callan Ferry se trouve sur un lac relié à la mer par un long canal, et que son niveau d'eau varie davantage avec la pluie qu'avec la marée."
+  },
+  "esl-0056": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que l'horloge de Brelwick a été retirée de la salle des pilotes en 1859 et est maintenant conservée au musée de la ville."
+  },
+  "esl-0076": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La date de l'ouverture des états-généraux est explicitement mentionnée dans la citation comme étant le 5 mai 1789. Les autres dates correspondent à des événements différents (procession solennelle, séance royale, prise de la Bastille)."
+  },
+  "esl-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique clairement que le tiers-état déclarait former une « assemblée de citoyens réunis par une autorité légitime ». Les autres options ne correspondent pas à cette définition ou sont contredites par le texte."
+  },
+  "esl-0078": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que c'est le député Target qui conduit la députation des communes vers la salle du clergé. Les autres noms (Louis XVI, Bailly, Mirabeau) ne sont pas mentionnés dans ce contexte."
+  },
+  "esl-0079": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que « Le clergé accepta le projet purement et simplement ». Les autres ordres (noblesse, communes) ou la noblesse elle-même n'ont pas accepté le projet de cette manière."
+  },
+  "esl-0080": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation mentionne explicitement que c'est le député Legrand qui proposa le titre d'« assemblée nationale ». Les autres députés (Bailly, Mounier, Mirabeau) ne sont pas associés à cette proposition dans le texte."
+  },
+  "esl-0081": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que la réunion du clergé aux communes a été votée à la majorité de 149 voix sur 115. Les autres options ne correspondent pas à ce résultat."
+  },
+  "esl-0082": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique clairement que c'est Mounier qui propose aux députés de s'engager par serment. Les autres noms (Lafayette, Martin d'Auch, Duport) ne sont pas mentionnés dans ce contexte."
+  },
+  "esl-0083": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que Mirabeau se lève pour prendre la parole après l'ordre du roi de se séparer. Les autres options (archevêque de Vienne, Bailly, Necker) ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0084": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que Mirabeau propose de décréter l'inviolabilité de chaque député. Les autres orateurs (Barnave, d'Espréménil, Sieyès) ne sont pas associés à cette proposition dans le texte."
+  },
+  "esl-0085": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que Bailly a conservé la présidence de l'assemblée malgré les tentatives pour la lui disputer. Les autres options (duc de Luxembourg, Mounier, Mirabeau) ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0086": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que Mounier était le membre le plus laborieux et le plus influent du comité chargé de mesurer l'étendue des travaux de la constitution. Les autres options (Louis XVI, Lally-Tolendal, Sieyès) ne correspondent pas à cette description."
+  },
+  "esl-0087": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que quelques soldats des gardes-françaises ont été enfermés à l'Abbaye après que la discipline s'est relâchée. Les autres lieux (Palais-Royal, Versailles, Hôtel-de-ville) ne sont pas mentionnés dans ce contexte."
+  },
+  "esl-0088": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que le maréchal de Broglie avait reçu le commandement général des régiments approchant de Paris. Le baron de Besenval avait reçu un commandement particulier, mais pas général. Les autres options (marquis de Clermont-Tonnerre, Louis XVI) ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0089": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation décrit explicitement Camille Desmoulins montant sur une table au Palais-Royal, montrant des pistolets et arrachant une feuille d'arbre pour en faire une cocarde. Les autres options (Necker, prince de Lambesc, Mirabeau) ne correspondent pas à cette description."
+  },
+  "esl-0090": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que le prévôt Flesselles promettait 12 000 fusils pour le jour même. Les autres options (50 000 fusils, 12 000 piques, 48 000 fusils) ne correspondent pas à cette promesse."
+  },
+  "esl-0091": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que M. de Lafayette a été nommé vice-président pour soulager l'archevêque de Vienne. Les autres options (M. de Clermont-Tonnerre, M. Mounier, M. de Virieu) ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0092": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que le commandant de l'Hôtel des Invalides dit devoir demander des ordres à Versailles avant de laisser entrer la foule. Les autres options (Champ-de-Mars, Hôtel-de-Ville, Bastille) ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que Delaunay était le commandant de la Bastille pendant l'attaque. Les autres options (Besenval, Moreau de Saint-Méry, Flesselles) ne correspondent pas à ce rôle."
+  },
+  "esl-0094": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation précise que Bailly a été nommé successeur de Flesselles avec le titre de maire de Paris. Les autres options (duc d'Aumont, Lally-Tolendal, Lafayette) ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0095": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La citation indique que le buste montré par Moreau de Saint-Méry était celui du marquis de Lafayette, qui fut proclamé commandant de la milice parisienne. Les autres options (Moreau de Saint-Méry, famille de Polignac, comte d'Artois) ne correspondent pas à cette description."
+  },
+  "esl-0141": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que pour l'accès médiatisé aux données de recherche, il faut les métadonnées de contact du gestionnaire de données, et non un lien de téléchargement direct (réservé à l'accès ouvert). Les autres options ne sont pas mentionnées comme nécessaires pour cet accès."
+  },
+  "esl-0142": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que pour l'accès médiatisé, les métadonnées doivent fournir les informations de contact du gestionnaire de données. Les autres options ne sont pas requises pour cet accès selon le texte."
+  },
+  "esl-0143": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit clairement que les métadonnées au niveau 'dataset' décrivent des objets individuels, comme les mesures de sol d'une année spécifique dans un essai à long terme. Les autres niveaux ne correspondent pas à cette description."
+  },
+  "esl-0144": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document associe explicitement les métadonnées de provenance aux origines et au traitement des données. Les autres types de métadonnées ne couvrent pas cette définition."
+  },
+  "esl-0145": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande explicitement d'utiliser le profil W3CDTF de la norme ISO 8601 comme schéma d'encodage pour l'élément date du Dublin Core. Les autres options ne sont pas mentionnées comme standards pour cet élément."
+  },
+  "esl-0146": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit la norme ISO 19115 comme un standard international pour l'information géographique. Les autres options sont des standards spécifiques à d'autres domaines (phénotypage, biodiversité, génétique)."
+  },
+  "esl-0147": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document donne l'exemple des appareils photo numériques, qui enregistrent automatiquement des métadonnées de provenance comme la localisation, l'heure et la date au moment de la prise de vue. Les autres options ne sont pas générées automatiquement à ce moment-là."
+  },
+  "esl-0148": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document explique que les modifications au niveau de la collection sont faciles à réaliser dans une base de données, car les jeux de données d'une collection sont simplement marqués et pointés vers un enregistrement au niveau de la collection. Les autres approches ne permettent pas cette facilité."
+  },
+  "esl-0157": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique explicitement que l'ANSSI a traité 4386 événements de sécurité en 2024. Les autres chiffres correspondent soit à des incidents (1361), soit au nombre total d'atteintes aux systèmes d'information (17 100), soit à un sous-ensemble spécifique (56)."
+  },
+  "esl-0158": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document définit la disponibilité comme la propriété visant à ce que les informations restent accessibles sans difficultés pour ceux qui en ont besoin. La criticité, la confidentialité et l'intégrité sont également mentionnées mais ne correspondent pas à la définition donnée dans la question."
+  },
+  "esl-0159": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement 'Indisponibilité de l'outil de travail et impact sur la production' comme un risque lié à un poste de travail compromis. Les autres options sont également des risques, mais ne correspondent pas exactement à la formulation de la question."
+  },
+  "esl-0160": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement les référentiels HDS pour les données de santé et RGPD pour les données personnelles comme exemples de sources de référence pour les exigences techniques. Les autres options ne sont pas citées ou ne correspondent pas aux exemples donnés."
+  },
+  "esl-0161": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que l'environnement de développement centralise des données sensibles, notamment le code source qui dévoile des savoir-faire de l'entreprise et les données d'identification. Les autres options ne sont pas soutenues par le texte."
+  },
+  "esl-0162": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement 'Outil de gestion des composants logiciels tiers (SCA/SBOM)' comme l'outil permettant de suivre les bibliothèques externes intégrées au logiciel. Les autres outils mentionnés ont des fonctions différentes."
+  },
+  "esl-0163": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit la démarche d'Infrastructure as Code (IaC) comme permettant d'automatiser tout ou partie des déploiements dans le Cloud. Les autres options ne correspondent pas à cette définition."
+  },
+  "esl-0164": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande de disposer d'un outil de supervision centralisé, même minimaliste comme un SIEM, pour centraliser la détection des incidents de sécurité liés au produit. Les autres options ne sont pas soutenues par le texte."
+  },
+  "esl-0165": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document cite explicitement le guide « Recommandations pour l'hébergement des SI sensibles dans le cloud » comme une ressource pour les start-up. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0166": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document recommande d'instaurer une revue des rôles et des droits d'accès idéalement au moins une fois tous les six mois. Les autres fréquences ne sont pas mentionnées ou ne correspondent pas à la recommandation."
+  },
+  "esl-0167": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit MonAideCyber comme un service de l'ANSSI offrant un diagnostic cyber personnalisé, rapide et gratuit, assorti de mesures de sécurité priorisées. Les autres options ne correspondent pas à cette description."
+  },
+  "esl-0168": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que la Mission French Tech est rattachée à la Direction Générale des Entreprises. Les autres options ne sont pas soutenues par le texte."
+  },
+  "esl-0169": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que le guide a été rédigé par la DINUM, en lien avec la DITP et la DGAFP. L'option 0 (DITP) et 2 (DGAFP) sont mentionnées comme partenaires, mais pas comme rédacteurs principaux. L'option 3 (Ministère de l'Action et des Comptes publics) n'est pas cité comme auteur du guide."
+  },
+  "esl-0170": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document mentionne explicitement que l'IA peut inventer des informations et les présenter comme vraies (hallucinations). Les autres options ne sont pas évoquées comme limites principales."
+  },
+  "esl-0171": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Visio assure la transcription automatique et le résumé des réunions en visioconférence. Les autres outils cités ont des fonctions différentes."
+  },
+  "esl-0172": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le premier principe fondamental cité dans le document est que l'agent public reste responsable de ses productions et décisions. Les autres options contredisent ce principe ou ne sont pas mentionnées."
+  },
+  "esl-0173": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que la mention obligatoire pour un contenu généré par IA est « Généré partiellement par intelligence artificielle ». Les autres options ne correspondent pas à cette exigence."
+  },
+  "esl-0174": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document décrit explicitement ce type de biais comme un stéréotype de genre. Les autres options ne correspondent pas à la description donnée."
+  },
+  "esl-0175": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que si le besoin est complexe, il faut laisser l'IA aider à clarifier la demande en posant des questions. Les autres options ne correspondent pas à cette règle."
+  },
+  "esl-0176": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Marc utilise un règlement interne sur le télétravail pour créer une FAQ. Les autres options ne sont pas mentionnées dans ce contexte."
+  },
+  "esl-0177": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Fanny, qui prépare l'ordre du jour, doit procéder à la hiérarchisation finale des sujets. Les autres options ne sont pas mentionnées."
+  },
+  "esl-0178": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise qu'avant d'utiliser une note produite par l'IA comme fondement d'une décision, il faut la faire valider par un retour au texte source et une validation humaine. Les autres options contredisent cette précaution."
+  },
+  "esl-0179": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document indique que Martine doit préparer des retours pour douze collaborateurs. Les autres options ne correspondent pas à ce nombre."
+  },
+  "esl-0180": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "Le document précise que Sébastien est chef de projet numérique à la DNUM des ministères sociaux. Les autres options ne correspondent pas à cette information."
+  }
+ },
+ "model": "mistralai/mistral-large-2512",
+ "reasoning": null,
+ "prompt_version": "e5f45a30ce1b",
+ "documents": 8,
+ "failed": {},
+ "spent_usd": 0.052549399999999996,
+ "stopped_by_budget": false
+}

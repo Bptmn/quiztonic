@@ -22,6 +22,8 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_smoke-easy-single_f6d0da0a_nojudge` | 1.2.0 | smoke | easy-single | `f6d0da0a` | `63d50cde` | 100.0% | 17.5% | 82.5% | - | 0.0012 | 23 | 17% |  |
 | 2026-12-04 | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` | 1.2.0 | dev | easy-single | `f6d0da0a` | `edbc78d7` | 100.0% | 10.8% | 89.6% | - | 0.0011 | 48 | 30% | oui |
 | 2026-12-04 | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2` | 1.2.0 | dev | easy-single | `f6d0da0a` | `edbc78d7` | 100.0% | 16.2% | 91.2% | - | 0.0010 | 44 | 0% |  |
+| 2026-12-04 | `2026-12-04_smoke-easy-single_e8401df7_nojudge` | 1.2.0 | smoke | easy-single | `e8401df7` | `f1881641`* | 100.0% | 21.7% | 80.0% | - | 0.0014 | 91 | 0% |  |
+| 2026-12-04 | `2026-12-04_dev-easy-single_e8401df7_nojudge` | 1.2.0 | dev | easy-single | `e8401df7` | `f1881641`* | 98.9% | 16.2% | 86.3% | - | 0.0014 | 120 | 14% |  |
 
 \* modifications non commitées au moment du run.
 
