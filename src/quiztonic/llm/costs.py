@@ -1,5 +1,6 @@
 """Per-request cost tracking fed by LangChain callbacks and the embeddings adapter."""
 
+from collections import Counter
 from typing import Any
 from uuid import UUID
 
@@ -37,6 +38,11 @@ class CostTracker(AsyncCallbackHandler):
     """Aggregates cost and token usage by task for one request.
 
     ``record`` is synchronous (no ``await``), so concurrent asyncio tasks can call it safely.
+
+    A call that started but never ended nor failed was cut by a timeout or a cancellation:
+    LangChain sends neither callback then (its ``agenerate`` awaits a cancelled ``gather``). The
+    provider may still bill it, at a price nobody returns, so ``breakdown`` counts it with an
+    unknown cost and the total is not complete (F-26: never a silent zero).
     """
 
     def __init__(self) -> None:
@@ -47,6 +53,7 @@ class CostTracker(AsyncCallbackHandler):
         self._calls: dict[str, int] = {}
         self._provider_billed = 0.0
         self._complete = True
+        self._estimated: set[str] = set()
 
     def record(
         self,
@@ -60,8 +67,9 @@ class CostTracker(AsyncCallbackHandler):
     ) -> None:
         """Add one call. An unknown cost (``None``) makes the breakdown incomplete.
 
-        ``estimated`` costs count as known: the total stays complete. ``provider_billed_usd`` is
-        the part of ``cost_usd`` that the model provider bills directly (BYOK).
+        ``estimated`` costs (tokens times the catalog price) count as known: the total stays
+        complete, and the task is flagged as estimated. ``provider_billed_usd`` is the part of
+        ``cost_usd`` that the model provider bills directly (BYOK).
         """
         self._calls[task] = self._calls.get(task, 0) + 1
         self._input_tokens[task] = self._input_tokens.get(task, 0) + input_tokens
@@ -72,20 +80,25 @@ class CostTracker(AsyncCallbackHandler):
         else:
             self._cost[task] += cost_usd
             self._provider_billed += provider_billed_usd
+            if estimated:
+                self._estimated.add(task)
 
     def breakdown(self) -> CostBreakdown:
+        cut = Counter(self._tasks_by_run.values())  # started, never ended nor failed
+        tasks = [*self._calls, *(task for task in cut if task not in self._calls)]
         by_task = {
             task: TaskUsage(
-                cost_usd=self._cost[task],
-                input_tokens=self._input_tokens[task],
-                output_tokens=self._output_tokens[task],
-                calls=calls,
+                cost_usd=self._cost.get(task, 0.0),
+                input_tokens=self._input_tokens.get(task, 0),
+                output_tokens=self._output_tokens.get(task, 0),
+                calls=self._calls.get(task, 0) + cut[task],
+                estimated=task in self._estimated,
             )
-            for task, calls in self._calls.items()
+            for task in tasks
         }
         return CostBreakdown(
             total_usd=sum(self._cost.values()),
-            complete=self._complete,
+            complete=self._complete and not cut,
             by_task=by_task,
             provider_billed_usd=self._provider_billed,
         )

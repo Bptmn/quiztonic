@@ -15,6 +15,8 @@ Deux petits glossaires plus anciens existent aussi : [PRD §14.1](../PRD.md) et 
 
 - **Cache des réponses** : fichier local (`.cache/quiztonic/llm.sqlite`, dans le dépôt principal) qui garde les réponses des appels de modèle déjà payés par les mesures, pour les rejouer à l'identique, avec leur coût et leur durée d'origine. L'API ne s'en sert jamais. `--no-cache` le contourne.
   *Où : DESIGN §11.1, §15, C-30 ; [EXPLOITATION.md §8](EXPLOITATION.md).*
+- **Cache des consignes** (cache du prompt, `QUIZTONIC_GENERATION__PROMPT_CACHE`) : à ne pas confondre avec le cache des réponses. Les consignes de rédaction, identiques pour toutes les questions d'un document, sont marquées pour que le fournisseur les garde en mémoire ; Anthropic les facture alors dix fois moins cher à partir de la deuxième question. Actif par défaut, dans l'API comme dans les mesures : environ 15 % de moins sur le coût par question.
+  *Où : DESIGN §8.1, C-38 ; [COST_LEVERS.md](research/COST_LEVERS.md).*
 - **Catalogue des modèles** : la liste publique des modèles d'OpenRouter, avec leurs capacités et leurs prix. Au démarrage, QuizTonic y vérifie chaque modèle configuré : qu'il existe, qu'il rend une réponse structurée, que le modèle d'OCR lit les images, que l'effort de raisonnement demandé existe. Tant que ce contrôle échoue, `/v1/ready` répond 503.
   *Où : DESIGN §10.3 ; PRD F-25.*
 - **CER** (taux d'erreur par caractère) : part des caractères qu'une transcription OCR a de faux, par rapport à une transcription faite à la main. Cible de la v1 : 3 % au plus sur des pages imprimées lisibles ; le modèle d'OCR par défaut est mesuré à 0,6 %.
@@ -52,6 +54,8 @@ Deux petits glossaires plus anciens existent aussi : [PRD §14.1](../PRD.md) et 
 
 - **Famille de modèles** : le fournisseur d'un modèle, lu avant le `/` de son identifiant (`anthropic` pour `anthropic/claude-haiku-5.5`). Le vérifieur doit être d'une autre famille que le générateur, et le contrôle à l'aveugle d'une famille différente des deux : deux modèles d'une même famille risquent de partager les mêmes angles morts. Sinon la configuration est refusée, sauf dérogation `QUIZTONIC_ALLOW_SAME_FAMILY=true`.
   *Où : PRD D7, F-25 ; DESIGN §10.3.*
+- **Génération groupée** (`QUIZTONIC_GENERATION__BATCH_SIZE`) : option, désactivée par défaut, qui fait écrire les premières questions par groupes de slots voisins, en un appel par groupe. Chaque question garde ses pré-contrôles et sa vérification ; les régénérations et les remplacements restent une question par appel.
+  *Où : DESIGN §8.1, C-38 ; [COST_LEVERS.md](research/COST_LEVERS.md).*
 - **Fan-out et `Send`** (LangGraph) : lancer plusieurs copies d'une même étape en parallèle. Le graphe envoie un `Send("solve_slot", …)` par slot : chaque question est générée et vérifiée de son côté, et l'étape suivante (`replan`) attend qu'elles aient toutes fini.
   *Où : DESIGN §7.1.*
 

@@ -18,17 +18,32 @@ from quiztonic.domain.sources import PdfSource, TextSource
 router = APIRouter()
 
 _CHUNK_BYTES = 1024 * 1024
-_PROBLEMS: dict[int | str, dict[str, Any]] = {
-    status: {"model": Problem, "description": description}
-    for status, description in {
-        400: "The JSON body (or the options field) is not valid JSON.",
-        401: "Missing or invalid API key.",
-        413: "Payload, page count, pages to read by OCR or document length above the limits.",
-        415: "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes).",
-        422: "Invalid request, unusable document or no valid question.",
-        503: "Model provider unavailable or credit limit reached.",
-    }.items()
+_COMMON_PROBLEMS = {
+    401: "Missing or invalid API key.",
+    422: "Invalid request, unusable document or no valid question.",
+    503: "Model provider unavailable or credit limit reached.",
 }
+
+
+def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
+    return {code: {"model": Problem, "description": text} for code, text in descriptions.items()}
+
+
+_TEXT_PROBLEMS = _problems(
+    {
+        400: "The JSON body is not valid JSON.",
+        413: "Payload or document length above the limits.",
+        **_COMMON_PROBLEMS,
+    }
+)
+_FILE_PROBLEMS = _problems(
+    {
+        400: "The options field is not valid JSON, or the multipart form is malformed.",
+        413: "File size, page count, pages to read by OCR or document length above the limits.",
+        415: "The file is not a PDF (send plain text or Markdown as JSON to POST /v1/quizzes).",
+        **_COMMON_PROBLEMS,
+    }
+)
 
 ApiKeyId = Annotated[str, Depends(require_api_key)]
 
@@ -53,7 +68,7 @@ async def ready(catalog: CatalogDep) -> dict[str, str]:
     return {"status": "ready"}
 
 
-@router.post("/quizzes", responses=_PROBLEMS)
+@router.post("/quizzes", responses=_TEXT_PROBLEMS)
 async def create_quiz(
     body: QuizFromTextRequest,
     request: Request,
@@ -67,7 +82,7 @@ async def create_quiz(
     return await _generate(service, source, body.options, request, api_key_id)
 
 
-@router.post("/quizzes/from-file", responses=_PROBLEMS)
+@router.post("/quizzes/from-file", responses=_FILE_PROBLEMS)
 async def create_quiz_from_file(
     request: Request,
     service: ServiceDep,

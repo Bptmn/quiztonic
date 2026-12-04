@@ -119,7 +119,9 @@ _NOT_HASHED = {"ocr"}
 def config_hash(settings: Settings) -> str:
     """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
 
-    The reasoning settings join the payload only when at least one is set.
+    The reasoning settings join the payload only when at least one is set, and the cost levers
+    of DESIGN C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
+    default since DESIGN 0.29, whose generation prompt changed anyway.
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -129,6 +131,14 @@ def config_hash(settings: Settings) -> str:
     reasoning = settings.reasoning.model_dump(exclude=_NOT_HASHED)
     if any(value is not None for value in reasoning.values()):
         payload["reasoning"] = reasoning  # absent when unset, so earlier hashes stay valid
+    generation = settings.generation
+    if generation.prompt_cache or generation.batch_size > 1:  # DESIGN C-38
+        payload["cost_levers"] = {
+            "prompt_cache": generation.prompt_cache,
+            "batch_size": generation.batch_size,
+        }
+        if generation.batch_size > 1:
+            payload["prompts"].append(f"generation_batch={prompt_version('generation_batch')}")
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
 

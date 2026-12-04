@@ -1,0 +1,39 @@
+# Dependency updates, one grouped pull request per ecosystem and per week, into feat/mvp (the
+# default branch). A release must be a week old before it is proposed: most malicious versions
+# are found and pulled within days. Review a uv.lock update like code: a new package needs a
+# permissive licence (CLAUDE.md, "Secrets, git and dependencies").
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    commit-message:
+      prefix: build
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build

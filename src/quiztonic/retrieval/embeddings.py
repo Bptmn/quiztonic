@@ -152,16 +152,17 @@ class OpenRouterEmbeddings(Embeddings):
     def _record(self, usage: dict[str, Any]) -> None:
         if self._tracker is None:
             return
-        tokens = int(usage.get("prompt_tokens") or 0)
+        raw_tokens = usage.get("prompt_tokens")
+        tokens = int(raw_tokens) if isinstance(raw_tokens, int | float) else 0
         cost = usage.get("cost")
         estimated = False
         if isinstance(cost, int | float):
             cost_usd: float | None = float(cost)
-        elif (price := self._price()) is not None:
+        elif isinstance(raw_tokens, int | float) and (price := self._price()) is not None:
             cost_usd = tokens * price
             estimated = True
         else:
-            cost_usd = None
+            cost_usd = None  # no cost and no token count: unknown, never an estimated zero
         self._tracker.record("embeddings", cost_usd, tokens, 0, estimated=estimated)
 
 

@@ -13,6 +13,7 @@ whole wave is done and either fans out replacements for the slots that failed or
 that LangGraph runs them on the event loop; ``dispatch`` and ``finalize`` only use the state.
 """
 
+import asyncio
 import operator
 from typing import Annotated, Literal, TypedDict
 
@@ -22,6 +23,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import Send, TimeoutPolicy
 
 from quiztonic.config import GenerationSettings
+from quiztonic.generation.generator import batch_groups, generate_batch
 from quiztonic.generation.nodes import (
     SlotState,
     accept,
@@ -37,6 +39,7 @@ from quiztonic.generation.nodes import (
 )
 from quiztonic.generation.planner import Slot, pick_replacement_zone, plan_slots, slot_id
 from quiztonic.generation.runtime import GenerationContext, SlotResult
+from quiztonic.generation.schemas import CandidateQuestion
 
 # Backstop margin of the LLM nodes' run timeout over the adapter's own call timeout.
 NODE_TIMEOUT_MARGIN_S = 15.0
@@ -53,7 +56,24 @@ async def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizSta
     slots = plan_slots(
         ctx.zones, ctx.options.difficulty_counts(), ctx.options.type_counts(), ctx.rng
     )
+    if ctx.settings.batch_size > 1:
+        start_batches(ctx, slots)
     return {"slots_pending": slots, "wave": 0}
+
+
+def _consume_error(task: asyncio.Task[dict[str, CandidateQuestion]]) -> None:
+    # A batch nobody awaited (deadline, budget) must not log "exception never retrieved".
+    if not task.cancelled():
+        task.exception()
+
+
+def start_batches(ctx: GenerationContext, slots: list[Slot]) -> None:
+    """Start one batch call per group of slots; each slot awaits its group's task (C-38)."""
+    for group in batch_groups(slots, ctx.settings.batch_size):
+        task = asyncio.create_task(generate_batch(ctx, group))
+        task.add_done_callback(_consume_error)
+        for slot in group:
+            ctx.first_candidates[slot.id] = task
 
 
 def dispatch(state: QuizState) -> list[Send] | Literal["finalize"]:

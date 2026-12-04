@@ -66,7 +66,7 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 
 ## Secrets, git and dependencies
 
-- **`.env` holds real keys.** Never read, print, copy or edit it. Commands that need it load it themselves: `make run`, `make quality-*`, `uv run --env-file .env …`.
+- **`.env` holds real keys.** Never read, print, copy or edit it; `.claude/settings.json` denies Claude's file tools on it. Commands that need it load it themselves: `make run`, `make quality-*`, `uv run --env-file .env …`.
 - **Several Claude sessions can share this checkout.**
   - Stage files one by one, never with `git add -A` or `git add .`.
   - Leave alone the files another session is changing.
@@ -107,6 +107,7 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 **Graph** (`generation/graph.py`)
 - The parent graph runs `plan`, then one `Send("solve_slot")` per slot, then `replan` (replacement waves), then finalize.
 - `solve_slot` is a subgraph: generate → deterministic prechecks (`checks.py`) → LLM verification (`verifier.py`) → blind check of undetermined options (`blind_check`, C-26) → accept, or regeneration on failure.
+- With `QUIZTONIC_GENERATION__BATCH_SIZE` > 1 (default 1), `plan` writes the first attempts of the initial wave in one call per group of neighbouring slots; each slot still runs its own checks and verification. The generation system prompt is identical for every slot of a document, so it carries a prompt-cache breakpoint (`PROMPT_CACHE`, on by default; C-38).
 - The plan (`planner.py`) is deterministic and seeded: N equal-size zones for N questions. This is what guarantees coverage, and it does not use retrieval.
 - Objects that cannot be serialized (document, index, models, budget, deadline, collector) live in the LangGraph runtime context (`GenerationContext`, passed through `context_schema`), not in the state.
 - The collector records each question as soon as it is accepted, so a deadline yields a partial quiz without losing accepted questions.

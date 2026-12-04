@@ -5,8 +5,9 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.22 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.28 (comment), plus une version « 0.next » qui résume la revue du 2026-12-04, en cours de fusion.
+- **Documents de référence** : [PRD](../PRD.md) 0.22 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.30 (comment).
 - **Aucune mesure de référence n'est valide pour le code actuel.** L'OCR (DESIGN 0.27) a changé le texte lu de trois documents du banc qualité. La prochaine mesure `dev` doit être marquée comme référence.
+- **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
 - **Le travail en cours n'est pas écrit ici**, il serait périmé en une heure. Il est dans les pull requests ouvertes (`gh pr list`), les branches `claude/*` et le tableau de suivi de la session de coordination.
 
 ## Versions
@@ -14,7 +15,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.22 | Questions tranchées séparées des questions ouvertes |
-| [DESIGN.md](../DESIGN.md) | 0.28 | Suites d'évaluation retirées ; deux bancs de mesure, qualité et lecture |
+| [DESIGN.md](../DESIGN.md) | 0.30 | Revue complète du projet (0.30), après les leviers de coût (0.29) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.0.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` |
 
 L'historique détaillé est en fin de chaque document.
@@ -27,7 +28,8 @@ L'historique détaillé est en fin de chaque document.
   - page de test `/demo` ;
   - OCR des pages PDF sans texte exploitable (F-35, DESIGN 0.27) ;
   - banc qualité figé et banc lecture (F-38, DESIGN 0.28) ;
-  - rapport de coût qui signale un coût incomplet ou estimé (F-26, revue du 2026-12-04).
+  - rapport de coût qui signale un coût incomplet ou estimé (F-26, revue du 2026-12-04) ;
+  - cache des consignes de génération, actif par défaut, et génération groupée des premières questions en option (DESIGN 0.29, C-38).
 - **Pas encore** :
   - images de texte (F-36), Word et PowerPoint (F-39) ;
   - flashcards (F-29) ;
@@ -45,6 +47,11 @@ L'historique détaillé est en fin de chaque document.
 | Embeddings | `openai/text-embedding-3-small` | Recherche de passages et détection des doublons |
 | Juge | `google/gemini-4-hydrogen` | Mesures seulement, jamais l'API |
 
+Réglages de coût (DESIGN §8.1, C-38) :
+
+- **cache des consignes** actif (`QUIZTONIC_GENERATION__PROMPT_CACHE=true`) : les longues consignes de rédaction, identiques pour toutes les questions d'un document, sont facturées dix fois moins cher par Anthropic à partir de la deuxième question ;
+- **génération groupée** en option, désactivée (`QUIZTONIC_GENERATION__BATCH_SIZE=1`, une question par appel). À 2, environ 6 % de moins encore, un gain qui reste dans le bruit des mesures ; à 4, trop lent.
+
 Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages).
 
 ## Mesures de référence
@@ -55,13 +62,14 @@ Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages)
 | `dev` | aucun en propre ; `2026-12-03_full_4627ea8a_nojudge` couvre `dev` et `test` | **Non** : antérieur à l'OCR, qui a changé le texte lu de `dinum-fr-guide-ia-agents` |
 | `test` | même run (`full`) | **Non** : même raison, pour `hal-fr-graphes-connaissances` et `zenodo-en-model-cards` |
 
-En attendant, comparer à une mesure fraîche du même code, et marquer la prochaine mesure `dev` comme référence (`quiztonic quality reference`).
+Les deux runs `dev` de la configuration actuelle (`f6d0da0a`, leviers de coût) lisent bien le texte avec l'OCR, mais ils ont été faits avant que les runs n'enregistrent leur lecture : les rejeux refusent `2026-12-04_dev_f6d0da0a_nojudge-2`. La prochaine mesure `dev` (environ 0,50 €) sera marquée comme référence (`quiztonic quality reference`) ; en attendant, comparer à une mesure fraîche du même code.
 Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-v1/HISTORY.md) ; la procédure est dans le skill `.claude/skills/benchmark`.
 
 ## Décisions en attente
 
-- **Bloquer la lecture de `.env` par Claude** dans `.claude/settings.json` : à faire par Baptiste, ou à demander directement dans une session. Ajouter `"deny": ["Read(./.env)", "Read(./.env.*)"]` sous `permissions` (revue du 2026-12-04, point 6).
 - **Marquer la prochaine mesure `dev` comme référence** (voir plus haut).
+- **Ce qu'est une question « difficile »** : près de la moitié des questions refusées sont des questions difficiles jugées trop simples, soit 11 à 13 % du coût. Rien n'est réglé avant de l'avoir défini ([COST_LEVERS.md](research/COST_LEVERS.md), point 2).
+- **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :
   - sortir les commandes de mesure du paquet vers `evals/` (point 2, deuxième temps) ;
   - mesurer la couverture des tests (point 8).

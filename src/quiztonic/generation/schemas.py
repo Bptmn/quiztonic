@@ -20,6 +20,12 @@ class CandidateQuestion(BaseModel):
     citations: list[CandidateCitation]
 
 
+class CandidateBatch(BaseModel):
+    """Batch generation (DESIGN C-38): one question per slot of the request, in slot order."""
+
+    questions: list[CandidateQuestion]
+
+
 class OptionVerdict(BaseModel):
     index: int
     status: Literal["correct", "incorrect", "not_determinable"]
