@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), 0.36 (C-43, le levier du §4.6) et 0.next (C-new, les indicateurs du §4.8), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
+| **Base** | PRD 0.23 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), 0.36 (C-43, le levier du §4.6) et 0.38 (C-45, les indicateurs du §4.8), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` ; références `dev` : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
 | **Dépense** | 1,21 $ (1,04 €) : test rapide `easy-single` 0,03 $, mesure de départ 0,62 $ (détail au §4.1), puis le vérifieur sur nos questions refusées et le premier levier 0,40 $ (§4.5, §4.6), la mesure de l'écho 0,06 $ (§4.7) et les indicateurs de la définition 0,10 $ (§4.8) ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
