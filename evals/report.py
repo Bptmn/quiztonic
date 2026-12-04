@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 from pydantic import BaseModel
 
+from evals.anchoring import ANCHORED, question_anchoring
 from evals.judge import CRITERIA
 from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.llm.cache import CacheStats
@@ -141,6 +142,8 @@ class Totals(BaseModel):
     cost_by_task: dict[str, float]
     first_pass_by_difficulty: dict[str, dict[str, int]] = {}
     rejections_by_difficulty: dict[str, dict[str, int]] = {}
+    # Delivered questions whose correct options' words are in a cited quote (evals.anchoring)
+    anchoring_by_difficulty: dict[str, dict[str, int]] = {}
     cost_per_delivered_usd: float | None = None
     tokens_by_task: dict[str, dict[str, float]] = {}
 
@@ -209,6 +212,27 @@ def _by_difficulty(documents: Sequence[DocumentReport]) -> tuple[dict[str, dict[
     )
 
 
+def anchoring_by_difficulty(documents: Sequence[DocumentReport]) -> dict[str, dict[str, int]]:
+    """Delivered questions and those anchored (score >= ``ANCHORED``), keyed by difficulty."""
+    counts: dict[str, Counter[str]] = {}
+    for question in (q for d in documents for q in d.questions):
+        if not question.get("options") or not question.get("correct_indices"):
+            continue
+        score = question_anchoring(
+            question["options"],
+            question["correct_indices"],
+            [(c["quote"], c.get("supports_options", [])) for c in question.get("citations", [])],
+        )
+        found = counts.setdefault(question.get("difficulty", "?"), Counter())
+        found["questions"] += 1
+        found["anchored"] += score >= ANCHORED
+        found["fully_anchored"] += score == 1.0
+    return {
+        k: {name: counts[k][name] for name in ("questions", "anchored", "fully_anchored")}
+        for k in sorted(counts, key=_difficulty_order)
+    }
+
+
 def build_report(
     *,
     suite: str,
@@ -270,6 +294,7 @@ def build_report(
             cost_by_task=dict(sorted(cost_by_task.items())),
             first_pass_by_difficulty=first_pass_by_difficulty,
             rejections_by_difficulty=rejections_by_difficulty,
+            anchoring_by_difficulty=anchoring_by_difficulty(documents),
             cost_per_delivered_usd=generation_cost / delivered if delivered else None,
             tokens_by_task={
                 t: dict(sorted(tokens_by_task[t].items())) for t in sorted(tokens_by_task)
@@ -496,6 +521,30 @@ def to_markdown(report: SuiteReport) -> str:
         )
     else:
         lines += ["Aucun rejet.", ""]
+
+    lines += ["## Ancrage des bonnes réponses par difficulté", ""]
+    if totals.anchoring_by_difficulty:
+        lines += [
+            "Une question est ancrée quand au moins la moitié des mots porteurs de sa bonne "
+            "réponse figurent dans une de ses citations ; entièrement ancrée quand tous y "
+            "figurent. Une question facile devrait l'être : elle reprend une phrase citée. Une "
+            "question moyenne reformule, et l'est moins (QUALITY_PHASE §2.3).",
+            "",
+        ]
+        lines += _table(
+            ["Difficulté", "Questions", "Ancrées", "Entièrement ancrées"],
+            [
+                [
+                    d,
+                    str(c["questions"]),
+                    f"{c['anchored']} ({_pct(c['anchored'] / c['questions'])})",
+                    f"{c['fully_anchored']} ({_pct(c['fully_anchored'] / c['questions'])})",
+                ]
+                for d, c in totals.anchoring_by_difficulty.items()
+            ],
+        )
+    else:
+        lines += ["Aucune question livrée.", ""]
 
     lines += _single_answer_position_section(report.documents)
 

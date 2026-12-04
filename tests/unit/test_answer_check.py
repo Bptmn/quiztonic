@@ -11,6 +11,7 @@ from pydantic import BaseModel
 from typer.testing import CliRunner
 
 from evals.answer import (
+    DEFAULT_CONDITIONS,
     Answer,
     AnswerItem,
     AnswerOutcome,
@@ -250,6 +251,15 @@ def test_answer_stem_follows_the_replay_naming() -> None:
     assert "@high" in answer_stem(TODAY, "m", "high", ["a"])
 
 
+def test_answer_stem_suffixes_conditions_other_than_the_default_ones() -> None:
+    default = answer_stem(TODAY, "m", None, ["a"])
+    assert answer_stem(TODAY, "m", None, ["a"], ["single_passage", "options_only"]) == default
+    sentence = answer_stem(TODAY, "m", None, ["a"], ["cited_sentence"])
+    assert sentence == f"{default}_cited-sentence"
+    both = answer_stem(TODAY, "m", None, ["a"], ["cited_sentence", "options_only"])
+    assert both == f"{default}_options-only+cited-sentence"
+
+
 # --- run_answer_check ------------------------------------------------------------------------
 
 
@@ -276,6 +286,7 @@ async def _run(
         timeout_s=5.0,
         out_dir=tmp_path / "out",
         seed=kwargs.pop("seed", 0),
+        conditions=kwargs.pop("conditions", DEFAULT_CONDITIONS),
         today=TODAY,
         datasets_dir=datasets,
     )
@@ -560,3 +571,98 @@ async def test_answer_check_interleaves_single_passage_calls_and_warns(
     assert first_sp < len(order) - 2  # not all pushed to the end
     assert "devinabilité" in answer_to_markdown(report)
     assert "tous les appels ont été jugés" in answer_to_markdown(report)
+
+
+async def test_run_answer_check_cited_sentence_condition_sends_the_quotes_only(
+    tmp_path: Path, datasets: Path
+) -> None:
+    prompts: list[str] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        prompts.append(str(messages[-1].content))
+        return Answer(chosen_indices=[0])
+
+    easy = _question(1)
+    easy["citations"][0]["quote"] = "The sentence that states it."
+    hard = _question(2, difficulty="hard", passages=("p-0001", "p-0002"))
+    hard["citations"][1]["quote"] = "Another sentence."
+    report = await _run(
+        tmp_path, datasets, script, [easy, hard], conditions=["cited_sentence"], concurrency=1
+    )
+    assert [o.condition for o in report.outcomes] == ["cited_sentence", "cited_sentence"]
+    assert report.conditions == ["cited_sentence"]
+    passages = sorted(prompt.split("Passages:")[-1].strip() for prompt in prompts)
+    assert passages == [
+        '<passage id="p-0001">The sentence that states it.</passage>',
+        '<passage id="p-0001">secret quote</passage>\n\n'
+        '<passage id="p-0002">Another sentence.</passage>',
+    ]
+    assert all("secret explanation" not in prompt for prompt in prompts)
+    m = report.metrics
+    assert m.options_only.total == 0 and m.single_passage_calls.total == 0
+    assert m.cited_sentence.total == 2
+    assert set(m.cited_sentence_by_difficulty) == {"easy", "hard"}
+    files = sorted(p.name for p in (tmp_path / "out").iterdir())
+    assert all(name.split(".")[0].endswith("_cited-sentence") for name in files)
+    md = answer_to_markdown(report)
+    assert "Phrase citée seule" in md and "Options seules" not in md and "Un seul passage" not in md
+
+
+async def test_run_answer_check_default_report_has_no_cited_sentence_section(
+    tmp_path: Path, datasets: Path
+) -> None:
+    report = await _run(tmp_path, datasets, _answering, [_question(1)])
+    assert report.conditions == list(DEFAULT_CONDITIONS)
+    md = answer_to_markdown(report)
+    assert "Options seules" in md and "Phrase citée seule" not in md
+    assert report.metrics.cited_sentence.total == 0
+
+
+async def test_run_answer_check_rejects_unknown_conditions_before_spending(
+    tmp_path: Path, datasets: Path
+) -> None:
+    model = _model(_answering)
+    for conditions in ([], ["everything"]):
+        with pytest.raises(ValueError, match="conditions"):
+            await _run(tmp_path, datasets, _answering, [_question(1)], model=model,
+                       conditions=conditions)  # fmt: skip
+    assert model.calls == []
+
+
+def test_extract_answer_items_keeps_distinct_quotes_in_citation_order() -> None:
+    question = _question(1, passages=("p-0001", "p-0002", "p-0001"))
+    question["citations"][1]["quote"] = "second"
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="h",
+        models={},
+        prompt_versions={},
+        documents=[
+            DocumentReport(
+                id="course-fr", language="fr", format="markdown", requested=1,
+                questions=[question],
+            )
+        ],
+    )  # fmt: skip
+    (item,) = extract_answer_items([("run-a", report)])
+    assert item.cited_quotes == [("p-0001", "secret quote"), ("p-0002", "second")]
+
+
+def test_answer_check_cli_passes_the_conditions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    base = ["answer-check", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
+    calls: dict[str, Any] = {}
+    app = _patched_cli(monkeypatch, ok=True, calls=calls)
+    result = CliRunner().invoke(app, [*base, "--condition", "cited_sentence"])
+    assert result.exit_code == 0, result.output
+    assert calls["run"]["conditions"] == ["cited_sentence"]
+    result = CliRunner().invoke(app, base)
+    assert result.exit_code == 0, result.output
+    assert calls["run"]["conditions"] == list(DEFAULT_CONDITIONS)
+    assert CliRunner().invoke(app, [*base, "--condition", "nope"]).exit_code == 2

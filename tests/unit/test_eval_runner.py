@@ -387,3 +387,61 @@ def test_config_hash_follows_the_distractor_levers_only_when_one_is_on(
     both.generation.easy_distractors = both.generation.key_length_check = True
     assert config_hash(explicit_off) == base  # earlier hashes stay valid
     assert len({base, config_hash(rule), config_hash(check), config_hash(both)}) == 4
+
+
+def test_report_counts_anchored_questions_by_difficulty() -> None:
+    from evals.report import DocumentReport
+
+    def question(difficulty: str, key: str, quote: str) -> dict[str, Any]:
+        return {
+            "type": "single",
+            "difficulty": difficulty,
+            "options": [key, "Autre réponse", "Troisième", "Quatrième"],
+            "correct_indices": [0],
+            "citations": [{"quote": quote, "supports_options": [0]}],
+        }
+
+    document = DocumentReport(
+        id="d",
+        language="fr",
+        format="text",
+        requested=4,
+        delivered=4,
+        questions=[
+            question("easy", "Louis XVI", "Louis XVI règne depuis 1774."),
+            question("easy", "Le roi Louis XVI", "Louis XVI règne depuis 1774."),
+            question("easy", "Necker", "Louis XVI règne depuis 1774."),
+            question("medium", "Le souverain", "Louis XVI règne depuis 1774."),
+        ],
+    )
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[document],
+        judge_skipped=True,
+    )
+    assert report.totals.anchoring_by_difficulty == {
+        "easy": {"questions": 3, "anchored": 2, "fully_anchored": 1},
+        "medium": {"questions": 1, "anchored": 0, "fully_anchored": 0},
+    }
+    markdown = to_markdown(report)
+    assert "## Ancrage des bonnes réponses par difficulté" in markdown
+    assert "| easy | 3 | 2 (66.7 %) | 1 (33.3 %) |" in markdown
+
+
+def test_report_reads_runs_recorded_before_anchoring() -> None:
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[],
+        judge_skipped=True,
+    )
+    data = report.model_dump(mode="json")
+    del data["totals"]["anchoring_by_difficulty"]
+    assert SuiteReport.model_validate(data).totals.anchoring_by_difficulty == {}
