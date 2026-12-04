@@ -2,8 +2,10 @@
 
 The declared ``Content-Type`` is ignored and the file name never decides the format: it only
 tells Markdown from plain text, and lets a text file in. Known signatures come first, so that a
-format QuizTonic recognizes but does not read (RTF, XML or SVG, HTML, subtitles, archives,
-images) gets a 415 that names it; text comes last, for ``.md`` and ``.txt`` files only (F-40).
+format QuizTonic recognizes but does not read (RTF, XML or SVG, HTML, subtitles, other
+archives, images) gets a 415 that names it; a ZIP file is a Word or PowerPoint file only when
+its declared content types say so (F-39); text comes last, for ``.md`` and ``.txt`` files only
+(F-40).
 """
 
 import re
@@ -11,16 +13,18 @@ from dataclasses import dataclass
 from pathlib import PurePath
 from typing import Literal
 
+from quiztonic.config import Limits
 from quiztonic.domain.errors import UnsupportedMediaType
 from quiztonic.domain.sources import TextSource
+from quiztonic.ingestion.ooxml import UnreadPackage, office_format
 from quiztonic.ingestion.segment import has_atx_heading
 
-FileFormat = Literal["pdf", "markdown", "text"]
+FileFormat = Literal["pdf", "docx", "pptx", "markdown", "text"]
 
 ACCEPTED_FORMATS = (
-    "Accepted files: PDF, Markdown (.md) and plain text (.txt), the text in UTF-8 or in "
-    "UTF-16 with a byte order mark; plain text or Markdown can also be sent as JSON to "
-    "POST /v1/quizzes."
+    "Accepted files: PDF, Word (.docx), PowerPoint (.pptx), Markdown (.md) and plain text "
+    "(.txt), the text in UTF-8 or in UTF-16 with a byte order mark; plain text or Markdown can "
+    "also be sent as JSON to POST /v1/quizzes."
 )
 
 MARKDOWN_EXTENSIONS = frozenset({".md", ".markdown"})
@@ -33,8 +37,7 @@ _SNIFF_BYTES = 4096
 
 # (prefix, description) of binary formats recognized but not read, checked in order.
 _BINARY_SIGNATURES: tuple[tuple[bytes, str], ...] = (
-    (b"PK\x03\x04", "a ZIP archive (such as a Word, PowerPoint or OpenDocument file)"),
-    (b"PK\x05\x06", "a ZIP archive"),
+    (b"PK\x05\x06", "an empty ZIP archive"),
     (
         b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",
         "an old Microsoft Office document (.doc, .ppt or .xls)",
@@ -59,7 +62,8 @@ class DetectedFile:
     text: str | None = None
 
     def text_source(self) -> TextSource | None:
-        """The text an upload carries, as the JSON route would build it (None for a PDF)."""
+        """The text an upload carries, as the JSON route would build it (None for a file read
+        by its own adapter: PDF, Word, PowerPoint)."""
         if self.text is None:
             return None
         return TextSource(
@@ -145,17 +149,27 @@ def _looks_like_text(data: bytes) -> bool:
     return True
 
 
-def detect_file(data: bytes, filename: str | None) -> DetectedFile:
+def detect_file(data: bytes, filename: str | None, limits: Limits | None = None) -> DetectedFile:
     """The format of an upload from its content, its decoded text for a text file; else 415.
 
-    Order (DESIGN section 4.7): the PDF signature; binary formats recognized but not read
-    (archives, old Office files, images); text formats recognized but not read (RTF, XML or
-    SVG, HTML, WebVTT, SRT), after a BOM and leading blanks; then text, only for a file named
+    Order (DESIGN section 4.7): the PDF signature; a ZIP file, Word or PowerPoint by its
+    declared content types (``office_format``: other packages are a 415 that names them, a ZIP
+    that does not open is a 422, too many entries a 413); binary formats recognized but not
+    read (old Office files, images); text formats recognized but not read (RTF, XML or SVG,
+    HTML, WebVTT, SRT), after a BOM and leading blanks; then text, only for a file named
     ``.md``, ``.markdown`` or ``.txt``. A text file is Markdown when its name says so or when
     it has ATX headings (``# Title``), plain text otherwise.
     """
     if data.startswith(b"%PDF-"):
         return DetectedFile("pdf")
+    if data.startswith(b"PK\x03\x04"):
+        try:
+            return DetectedFile(office_format(data, limits or Limits()))
+        except UnreadPackage as unread:
+            advice = f": {unread.advice}" if unread.advice else ""
+            raise _refuse(
+                f"The file is {unread.what}, which this endpoint does not read{advice}."
+            ) from None
     if (binary := _binary_format(data)) is not None:
         raise _refuse(f"The file is {binary}, which this endpoint does not read.")
     if (known := _text_format(_text_head(data))) is not None:

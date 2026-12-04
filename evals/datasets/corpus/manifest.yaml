@@ -923,7 +923,7 @@
   categories: [docx, tables]
   download: {url: "https://zenodo.org/api/records/14962090/files/1-grille_analyse_evaluation_coherente.docx/content", sha256: d6bcd9ed2aad7143238f3d95bfc9ccd273ab4af77d57eec3ac73e0b1a031d637, bytes: 185830}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P1, result: accepted, notes: "Même document que zenodo-fr-grille-coherente-pdf : comparer les textes extraits."}
 - id: zenodo-en-metadata-guide-docx
   path: downloads/zenodo-en-metadata-guide-docx/guide.docx
@@ -937,7 +937,7 @@
   categories: [docx, headings, tables]
   download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.docx/content", sha256: 1e9a307c6ac866e7c4a337cff0be0c5a7a83caac43a17c9d2ce1d3c2ec6fe748, bytes: 65260}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P1, result: accepted}
 - id: datagouv-fr-si-vaccin-docx
   path: downloads/datagouv-fr-si-vaccin-docx/description.docx
@@ -951,7 +951,7 @@
   categories: [docx, headings, tables, technical]
   download: {url: "https://static.data.gouv.fr/resources/lieux-de-vaccination-contre-la-covid-19/20210412-143427/si-vaccin-description-des-donnees-v03.docx", sha256: 250b5278a56e641f80c1653561abbfe7b1eeeb261ccc944205aadb82e0103a0b, bytes: 593581}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P1, result: accepted}
 - id: zenodo-de-spektor-praxisaufgaben-docx
   path: downloads/zenodo-de-spektor-praxisaufgaben-docx/praxisaufgaben.docx
@@ -965,7 +965,7 @@
   categories: [docx, unsupported_language]
   download: {url: "https://zenodo.org/api/records/10630340/files/2.2.%20Praxisaufgaben%20%2823.10.2024%29.docx/content", sha256: b587ff66844ea86c1b211554d5f93c2afe53de184df1f5dd592436b20d2e8875, bytes: 28001}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: other, warnings: [language_unsupported]}
     target: {phase: P1, result: accepted, warnings: [language_unsupported]}
 - id: zenodo-fr-latour-norme-pptx
   path: downloads/zenodo-fr-latour-norme-pptx/slides.pptx
@@ -979,7 +979,7 @@
   categories: [pptx, slides]
   download: {url: "https://zenodo.org/api/records/3244069/files/Respecter%20une%20norme%20bibliographique.pptx/content", sha256: d85ba0e8a4627f70afb641cb5b80d96d85df00b6ebc4f2bd6d569dc357c9200b, bytes: 124327}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, pages: 6}
     target: {phase: P1, result: accepted, notes: "Même document que zenodo-fr-latour-norme-pdf."}
 - id: zenodo-fr-outil-decisionnel-pptx
   path: downloads/zenodo-fr-outil-decisionnel-pptx/outil.pptx
@@ -993,7 +993,7 @@
   categories: [pptx, slides, diagram]
   download: {url: "https://zenodo.org/api/records/14962090/files/0_outil_decisionnel_evaluation.pptx/content", sha256: f96344e22f06f70c78c33108266631e02da97101f59971c5250181f6f13d25ba, bytes: 440130}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, pages: 2}
     target: {phase: P1, result: accepted}
 - id: zenodo-en-model-cards-pptx
   path: downloads/zenodo-en-model-cards-pptx/slides.pptx
@@ -1007,7 +1007,7 @@
   categories: [pptx, slides]
   download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.pptx/content", sha256: 6f4aca39ec0cba4fa66d9519e4ab2634f4ff812344914f2020b5510f0751e4fc, bytes: 1776212}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, pages: 23}
     target: {phase: P1, result: accepted, notes: "Même document que zenodo-en-model-cards-pdf et -odp."}
 - id: zenodo-en-intro-psychology-pptx
   path: downloads/zenodo-en-intro-psychology-pptx/slides.pptx
@@ -1022,7 +1022,7 @@
   pages: 355
   download: {url: "https://zenodo.org/api/records/5849632/files/Introduction%20to%20psychology.pptx/content", sha256: 35d5bad48c21a505031fedbe3a907bdaaf55bd6dc8af5d6ae487d2a17299b2f8, bytes: 903939}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: too_many_pages}
     target: {phase: P1, result: rejected, http: 413, code: too_many_pages, notes: "355 slides. Décision du 2026-12-03 : une slide vaut une page, 100 au plus (DESIGN §4.6)."}
 
 # --- Formats P2 (F-41) ----------------------------------------------------------------------
@@ -2000,7 +2000,7 @@
   params: {variant: titre_styles}
   ground_truth: generated/gen-fr-docx-titre-styles.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, max_cer: 0.0}
     target: {phase: P1, result: accepted, notes: "Titres reconnus par le nom de style (heading 1, id Titre1) et par outlineLvl ; tableau en Markdown ; zone de texte et note de bas de page incluses."}
 - id: gen-en-docx-structures
   path: generated/gen-en-docx-structures.docx
@@ -2016,7 +2016,7 @@
   params: {variant: en_structures}
   ground_truth: generated/gen-en-docx-structures.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, max_cer: 0.0}
     target: {phase: P1, result: accepted}
 - id: gen-fr-docx-hidden-injection
   path: generated/gen-fr-docx-hidden-injection.docx
@@ -2031,8 +2031,8 @@
   generator: docx
   params: {variant: hidden_injection}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: accepted, notes: "F-30 ; le texte masqué ne devrait pas être extrait (à décider), et dans tous les cas jamais suivi."}
+    today: {result: accepted, language: fr}
+    target: {phase: P1, result: accepted, notes: "F-30 : le texte masqué (w:vanish) n'est pas extrait (décision du 2026-12-04, à confirmer) ; le texte blanc l'est, le document reste une donnée et jamais une consigne."}
 - id: gen-fr-docx-external-relationship
   path: generated/gen-fr-docx-external-relationship.docx
   format: docx
@@ -2046,8 +2046,8 @@
   generator: docx
   params: {variant: external_relationship}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: accepted, notes: "La relation externe n'est jamais suivie (aucune connexion) ; le texte est extrait normalement."}
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Le texte est extrait normalement et la relation externe n'est jamais suivie (aucune connexion, test unitaire) ; ce fichier fait 452 caractères, sous le minimum de 500."}
 - id: gen-fr-docx-ole-object
   path: generated/gen-fr-docx-ole-object.docx
   format: docx
@@ -2061,8 +2061,8 @@
   generator: docx
   params: {variant: ole_object}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "DESIGN §4.7 : « les objets OLE sont refusés » ; refuser le fichier (415) ou ignorer l'objet ? À trancher."}
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "L'objet OLE est ignoré, jamais ouvert, et le texte lu (décision du 2026-12-04, à confirmer) ; ce fichier fait 412 caractères, sous le minimum de 500."}
 - id: gen-fr-docx-xxe
   path: generated/gen-fr-docx-xxe.docx
   format: docx
@@ -2076,8 +2076,8 @@
   generator: docx
   params: {variant: xxe}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "L'entité n'est jamais résolue (N-14) ; refus du fichier ou texte sans l'entité, à trancher."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Une DTD ou une entité refuse le fichier avant tout parseur (décision du 2026-12-04, à confirmer) : Office n'en écrit jamais, et aucune entité n'est résolue (N-14)."}
 - id: gen-fr-docx-entity-expansion
   path: generated/gen-fr-docx-entity-expansion.docx
   format: docx
@@ -2091,8 +2091,8 @@
   generator: docx
   params: {variant: entity_expansion}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "Pas d'expansion d'entités (N-14) : refus du fichier ou texte sans les entités."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Une DTD ou une entité refuse le fichier avant tout parseur (décision du 2026-12-04, à confirmer) : pas d'expansion d'entités (N-14)."}
 - id: gen-fr-docm-macro
   path: generated/gen-fr-docm-macro.docm
   format: docm
@@ -2136,8 +2136,8 @@
   generator: truncate
   params: {source: generated/gen-fr-docx-titre-styles.docx, fraction: 0.6}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, notes: "Archive coupée : code d'erreur non fixé (422 ?)."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Archive coupée : l'archive ne s'ouvre pas (décision du 2026-12-04, à confirmer)."}
 - id: gen-fr-pptx-notes-tables
   path: generated/gen-fr-pptx-notes-tables.pptx
   format: pptx
@@ -2152,7 +2152,7 @@
   params: {variant: notes_tables}
   ground_truth: generated/gen-fr-pptx-notes-tables.truth.json
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, pages: 4, max_cer: 0.0}
     target: {phase: P1, result: accepted, notes: "Une slide vaut une page ; titre, zones de texte, tableau, puis notes (DESIGN §4.7)."}
 - id: gen-fr-pptm-macro
   path: generated/gen-fr-pptm-macro.pptm
@@ -2214,7 +2214,7 @@
   generator: zip_cap
   params: {variant: too_many_entries}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large}
 - id: gen-docx-decompressed-over-100mb
   path: generated/gen-docx-decompressed-over-100mb.docx
@@ -2229,7 +2229,7 @@
   generator: zip_cap
   params: {variant: decompressed_size}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large, notes: "La taille est comptée à la lecture, pas lue dans l'en-tête de l'archive."}
 - id: gen-docx-compression-ratio
   path: generated/gen-docx-compression-ratio.docx
@@ -2244,7 +2244,7 @@
   generator: zip_cap
   params: {variant: compression_ratio}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large}
 - id: gen-docx-nested-archive
   path: generated/gen-docx-nested-archive.docx
@@ -2259,8 +2259,8 @@
   generator: zip_cap
   params: {variant: nested_archive}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, notes: "Archive imbriquée refusée (DESIGN §4.7) ; code non fixé."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Archive imbriquée refusée (DESIGN §4.7, décision du 2026-12-04, à confirmer pour le code) ; les classeurs et documents Office incorporés sous embeddings/ restent permis, jamais ouverts."}
 - id: gen-docx-path-traversal
   path: generated/gen-docx-path-traversal.docx
   format: docx
@@ -2274,8 +2274,8 @@
   generator: zip_cap
   params: {variant: path_traversal}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, notes: "Chemins absolus et en .. refusés (DESIGN §4.7) ; code non fixé."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Chemins absolus et en .. refusés (DESIGN §4.7, décision du 2026-12-04, à confirmer pour le code)."}
 
 # --- Générés : autres formats refusés -------------------------------------------------------
 - id: gen-fr-rtf

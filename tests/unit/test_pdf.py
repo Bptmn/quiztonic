@@ -186,7 +186,7 @@ def test_pdf_errors(name, exc):
 
 def test_non_pdf_bytes_rejected_with_the_accepted_formats():
     with pytest.raises(UnsupportedMediaType) as error:
-        ingest(FileSource(data=b"PK\x03\x04docx..."), Limits())
+        ingest(FileSource(data=b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + bytes(64)), Limits())
     assert "PDF" in error.value.detail
     assert "plain text or Markdown" in error.value.detail
     assert "POST /v1/quizzes" in error.value.detail

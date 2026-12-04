@@ -123,6 +123,8 @@ DOMAIN_ERRORS = [
     ("DocumentTooShort", "document_too_short", 422),
     ("PdfNoTextLayer", "pdf_no_text_layer", 422),
     ("PdfUnreadable", "pdf_unreadable", 422),
+    ("DocumentUnreadable", "document_unreadable", 422),
+    ("NoTextDetected", "no_text_detected", 422),
     ("FocusEmpty", "focus_empty", 422),
     ("NoValidQuestion", "no_valid_question", 422),
     ("UpstreamUnavailable", "upstream_unavailable", 503),

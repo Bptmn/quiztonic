@@ -1,6 +1,6 @@
 # QuizTonic
 
-QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, texte ou Markdown).
+QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, Word, PowerPoint, texte ou Markdown).
 
 Chaque question cite le passage du document qui la justifie. Un second modèle, d'une autre famille, revérifie les réponses avant livraison.
 Quand ce vérifieur ne peut pas trancher sur une mauvaise réponse, un troisième modèle, qui ne connaît pas la bonne réponse, s'assure qu'aucune autre option n'est défendable ([DESIGN](DESIGN.md) §9.3).
@@ -58,14 +58,14 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
      -d '{"source": {"type": "markdown", "text": "# Photosynthèse\n..."},
           "options": {"count": 5, "difficulty": {"easy": 2, "medium": 2, "hard": 1}}}'
 
-   # Depuis un fichier : PDF, Markdown (.md) ou texte (.txt)
+   # Depuis un fichier : PDF, Word (.docx), PowerPoint (.pptx), Markdown (.md) ou texte (.txt)
    curl -X POST http://localhost:8000/v1/quizzes/from-file \
      -H "Authorization: Bearer $KEY" \
      -F "file=@cours.pdf;type=application/pdf" \
      -F 'options={"count": 5, "focus": {"pages": {"from": 1, "to": 3}}}'
    ```
 
-   Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (Word, PowerPoint, image, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme et liste les formats acceptés.
+   Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (image, Excel, OpenDocument, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme et liste les formats acceptés. Une présentation est lue slide par slide, et les citations donnent le numéro de la slide ; une slide qui ne montre que des images est lue par OCR, comme une page PDF scannée.
 
    La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith ; il figure aussi sur les réponses d'erreur dès que la génération a commencé.
    Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4). Un champ inconnu dans la requête est refusé (422 `validation_error`), un corps qui n'est pas du JSON aussi (400 `invalid_request`).
@@ -101,7 +101,7 @@ Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://local
 ### Utiliser la page
 
 1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
-2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`), que la page lit et envoie en JSON à `POST /v1/quizzes`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum).
+2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), un document **Word** (`.docx`), une présentation **PowerPoint** (`.pptx`), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`). La page l'envoie tel quel à `POST /v1/quizzes/from-file`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum).
 3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
 
 Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, avertissements avec les pages PDF concernées, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.
@@ -132,7 +132,7 @@ Depuis le 2026-12-04, les mesures coûtent moins cher : `quiztonic quality run` 
 
 QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le contenu du document transite néanmoins par des tiers :
 
-- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings, et OCR, qui reçoit l'image des pages PDF sans texte exploitable).
+- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings, et OCR, qui reçoit l'image des pages PDF sans texte exploitable et des slides qui ne montrent que des images).
   QuizTonic envoie par défaut la politique `data_collection: deny` (les fournisseurs qui conservent ou entraînent sur les données sont exclus) ;
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
 - **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,

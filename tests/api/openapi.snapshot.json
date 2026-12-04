@@ -29,7 +29,7 @@
         "properties": {
           "file": {
             "contentMediaType": "application/octet-stream",
-            "description": "The document: a PDF, or a Markdown (.md) or plain-text (.txt) file in UTF-8 or in UTF-16 with a byte order mark. The format is read from the content.",
+            "description": "The document: a PDF, a Word (.docx) or PowerPoint (.pptx) file, or a Markdown (.md) or plain-text (.txt) file in UTF-8 or in UTF-16 with a byte order mark. The format is read from the content.",
             "title": "File",
             "type": "string"
           },
@@ -803,7 +803,7 @@
     },
     "/v1/quizzes/from-file": {
       "post": {
-        "description": "Generate a quiz from an uploaded file: PDF, Markdown or plain text.",
+        "description": "Generate a quiz from an uploaded file: PDF, Word, PowerPoint, Markdown or plain text.",
         "operationId": "create_quiz_from_file_v1_quizzes_from_file_post",
         "requestBody": {
           "content": {
@@ -854,7 +854,7 @@
                 }
               }
             },
-            "description": "File size, page count, pages to read by OCR or document length above the limits."
+            "description": "File size, page or slide count, pages to read by OCR, Word or PowerPoint archive or document length above the limits."
           },
           "415": {
             "content": {
@@ -864,7 +864,7 @@
                 }
               }
             },
-            "description": "The file format is not accepted; the message names it and lists the accepted formats (PDF, Markdown, plain text)."
+            "description": "The file format is not accepted; the message names it and lists the accepted formats (PDF, Word, PowerPoint, Markdown, plain text)."
           },
           "422": {
             "content": {

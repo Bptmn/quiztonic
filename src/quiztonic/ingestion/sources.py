@@ -1,24 +1,30 @@
 """Ingestion entry point: raw source to normalized, segmented ``Document``."""
 
 import hashlib
+from typing import Literal
 
 from quiztonic.config import Limits
 from quiztonic.domain.document import Document, DocumentStats, OcrTranscripts, Page, TextOrigin
-from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer
+from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, QuizTonicError
 from quiztonic.domain.sources import FileSource as FileSource
 from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
-from quiztonic.ingestion.detect import detect_file
+from quiztonic.ingestion.detect import FileFormat, detect_file
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
 from quiztonic.ingestion.normalize import normalize_text
 from quiztonic.ingestion.pdf import (
+    PDF,
+    SLIDES,
+    PagedFormat,
     PdfPage,
     describe_skipped_pages,
     extract_pdf_pages,
     pages_phrase,
 )
+from quiztonic.ingestion.powerpoint import read_pptx
 from quiztonic.ingestion.segment import build_passages, single_section, split_markdown_sections
+from quiztonic.ingestion.word import read_docx
 
 _PAGE_SEPARATOR = "\n\n"
 
@@ -34,12 +40,6 @@ def _check_length(text: str, limits: Limits) -> None:
         )
 
 
-_NO_TEXT_ADVICE = (
-    "Send a PDF exported with its text layer, or the text itself as plain text or Markdown "
-    "to POST /v1/quizzes."
-)
-
-
 def _no_text_layer(
     pages: list[PdfPage],
     text: str,
@@ -47,36 +47,38 @@ def _no_text_layer(
     limits: Limits,
     ocr: OcrTranscripts | None,
     unread: list[PdfPage],
-) -> PdfNoTextLayer:
+    paged: PagedFormat,
+) -> QuizTonicError:
     """The 422 that names the pages without usable text, their likely cause and what to do.
 
     ``kept`` are the pages whose text was read; ``unread`` holds, for each page, the page when
     its cause is worth naming, else a page without skip reason (``describe_skipped_pages``).
     """
-    usable = "a usable text layer" if ocr is None else "readable text"
+    usable = paged.usable[0] if ocr is None else paged.usable[1]
+    unit = paged.unit
     if not kept:
-        intro = f"None of the {len(pages)} pages of the PDF has {usable}."
+        intro = f"None of the {len(pages)} {unit}s of {paged.whole} has {usable}."
     else:
         verb = "has" if len(kept) == 1 else "have"
         intro = (
-            f"Only {pages_phrase(kept)} of {len(pages)} {verb} {usable} "
+            f"Only {pages_phrase(kept, unit)} of {len(pages)} {verb} {usable} "
             f"({len(text)} characters, below the minimum of {limits.min_chars})."
         )
     parts = [intro]
     if ocr is not None:
         if ocr.texts:
-            parts.append(f"OCR read {pages_phrase(sorted(ocr.texts))}.")
+            parts.append(f"OCR read {pages_phrase(sorted(ocr.texts), unit)}.")
         if ocr.empty:
-            parts.append(f"OCR found no readable text on {pages_phrase(sorted(ocr.empty))}.")
+            parts.append(f"OCR found no readable text on {pages_phrase(sorted(ocr.empty), unit)}.")
         if ocr.failed:
             parts.append(
-                f"OCR failed or ran out of time on {pages_phrase(sorted(ocr.failed))}; "
+                f"OCR failed or ran out of time on {pages_phrase(sorted(ocr.failed), unit)}; "
                 "a new request may read them."
             )
-    if skipped := describe_skipped_pages(unread):
+    if skipped := describe_skipped_pages(unread, paged):
         parts.append(skipped)
-    parts.append(_NO_TEXT_ADVICE)
-    return PdfNoTextLayer(" ".join(parts))
+    parts.append(paged.advice)
+    return paged.no_text_error(" ".join(parts))
 
 
 # A request fails rather than make a quiz from the rest when OCR lost (failed, with no text
@@ -85,15 +87,14 @@ def _no_text_layer(
 MAX_LOST_PAGE_SHARE = 0.5
 
 
-def _too_many_lost(pages: list[PdfPage], kept: list[int], lost: list[int]) -> PdfNoTextLayer:
+def _too_many_lost(kept: list[int], lost: list[int], paged: PagedFormat) -> QuizTonicError:
     with_text = len(kept) + len(lost)
-    return PdfNoTextLayer(
-        f"OCR failed or ran out of time on {pages_phrase(lost)}, {len(lost)} of the "
-        f"{with_text} pages of the PDF that hold text: a quiz made from the rest "
-        f"({pages_phrase(kept)}) would miss most of the document. A new request may read them; "
-        "or send fewer "
-        "pages at a time, a PDF exported with its text layer, or the text itself as plain "
-        "text or Markdown to POST /v1/quizzes."
+    unit = paged.unit
+    return paged.no_text_error(
+        f"OCR failed or ran out of time on {pages_phrase(lost, unit)}, {len(lost)} of the "
+        f"{with_text} {unit}s of {paged.whole} that hold text: a quiz made from the rest "
+        f"({pages_phrase(kept, unit)}) would miss most of the document. A new request may read "
+        f"them; {paged.retry_advice}"
     )
 
 
@@ -108,7 +109,22 @@ def build_pdf_document(
     limits: Limits,
     ocr: OcrTranscripts | None = None,
 ) -> Document:
+    """Join the pages of a PDF into a ``Document`` (``build_paged_document``)."""
+    return build_paged_document(pages, fingerprint, limits, ocr, paged=PDF)
+
+
+def build_paged_document(
+    pages: list[PdfPage],
+    fingerprint: str,
+    limits: Limits,
+    ocr: OcrTranscripts | None = None,
+    *,
+    paged: PagedFormat,
+) -> Document:
     """Join the pages read into a ``Document``: text layer, or OCR transcript (F-35).
+
+    A page is a PDF page or a presentation slide (``paged``, which names them in messages and
+    sets ``source_type``); a slide's "text layer" is the text of its shapes.
 
     A page with an OCR transcript takes it, normalized like plain text (``mark_text_line_breaks``
     then ``normalize_text``), with ``origin="ocr"``. A page OCR did not read keeps its text
@@ -149,15 +165,15 @@ def build_pdf_document(
     not_read = any(page.skip_reason not in (None, "no_text") for page in unread)
     lost_pages = [n for n in skipped if n in transcripts.failed]  # OCR failed, no text layer
     if not text or (len(text) < limits.min_chars and (not_read or lost_pages)):
-        raise _no_text_layer(pages, text, kept, limits, ocr, unread)
+        raise _no_text_layer(pages, text, kept, limits, ocr, unread, paged)
     if len(lost_pages) > MAX_LOST_PAGE_SHARE * (len(kept) + len(lost_pages)):
-        raise _too_many_lost(pages, kept, lost_pages)
+        raise _too_many_lost(kept, lost_pages, paged)
     _check_length(text, limits)
 
     sections = single_section(text)
     return Document(
         text=text,
-        source_type="pdf",
+        source_type=paged.source_type,
         pages=spans,
         sections=sections,
         passages=build_passages(text, sections, spans),
@@ -188,38 +204,93 @@ def _ingest_pdf(source: FileSource, limits: Limits) -> Document:
     return build_pdf_document(pages, file_fingerprint(source), limits)
 
 
+def _ingest_docx(source: FileSource, limits: Limits) -> Document:
+    """A Word file, read as Markdown: its headings make the sections, without pages (F-39)."""
+    return _text_document(
+        read_docx(source.data, limits),
+        markdown=True,
+        source_type="docx",
+        fingerprint=file_fingerprint(source),
+        limits=limits,
+    )
+
+
+def _ingest_pptx(source: FileSource, limits: Limits) -> Document:
+    """A PowerPoint file, one page per slide (F-39); slides without text are skipped."""
+    pages = read_pptx(source.data, limits)
+    return build_paged_document(pages, file_fingerprint(source), limits, paged=SLIDES)
+
+
+# The upload formats read page by page, whose pages without text OCR can read (F-35, F-39).
+PAGED_FORMATS: dict[FileFormat, PagedFormat] = {"pdf": PDF, "pptx": SLIDES}
+
+
+def read_pages(
+    source: FileSource,
+    file_format: FileFormat,
+    limits: Limits,
+    *,
+    ocr_side_px: int | None = None,
+) -> tuple[list[PdfPage], PagedFormat]:
+    """The pages of a PDF or a presentation; with ``ocr_side_px``, those OCR should read also
+    carry their page image (``extract_pdf_pages``, ``read_pptx``)."""
+    if file_format == "pdf":
+        return extract_pdf_pages(source.data, limits, ocr_side_px=ocr_side_px), PDF
+    if file_format == "pptx":
+        return read_pptx(source.data, limits, ocr_side_px=ocr_side_px), SLIDES
+    raise ValueError(f"{file_format} is not read page by page")
+
+
 def ingest(source: Source, limits: Limits) -> Document:
     """Ingest without OCR: offline, free and deterministic (the service adds OCR, F-35).
 
     An upload's format comes from its content (``detect_file``): a Markdown or plain-text file
-    is read exactly as the same text sent as JSON (F-40).
+    is read exactly as the same text sent as JSON (F-40); a Word or PowerPoint file by its
+    adapter (F-39).
     """
     if isinstance(source, FileSource):
-        detected = detect_file(source.data, source.filename)
+        detected = detect_file(source.data, source.filename, limits)
         text_source = detected.text_source()
-        if text_source is None:
-            return _ingest_pdf(source, limits)
+        if text_source is None:  # a file read by its own adapter
+            adapters = {"pdf": _ingest_pdf, "docx": _ingest_docx, "pptx": _ingest_pptx}
+            return adapters[detected.format](source, limits)
         source = text_source
     return _ingest_text(source, limits)
 
 
 def _ingest_text(source: TextSource, limits: Limits) -> Document:
-    markdown = source.format == "markdown"
+    return _text_document(
+        source.text,
+        markdown=source.format == "markdown",
+        source_type=source.format if source.format == "markdown" else "text",
+        # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
+        fingerprint=hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest(),
+        limits=limits,
+    )
+
+
+def _text_document(
+    raw: str,
+    *,
+    markdown: bool,
+    source_type: Literal["text", "markdown", "docx"],
+    fingerprint: str,
+    limits: Limits,
+) -> Document:
     if markdown:
-        text = normalize_text(source.text, keep_line_breaks=True)
+        text = normalize_text(raw, keep_line_breaks=True)
     else:
-        text = normalize_text(mark_text_line_breaks(source.text))
+        text = normalize_text(mark_text_line_breaks(raw))
     _check_length(text, limits)
 
     sections = split_markdown_sections(text) if markdown else single_section(text)
     return Document(
         text=text,
-        source_type="markdown" if markdown else "text",
+        source_type=source_type,
         pages=[],
         sections=sections,
         passages=build_passages(text, sections, pages=[]),
         language=detect_language(text),
-        # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
-        fingerprint=hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest(),
+        fingerprint=fingerprint,
         stats=DocumentStats(pages=0, chars=len(text), skipped_pages=[]),
     )

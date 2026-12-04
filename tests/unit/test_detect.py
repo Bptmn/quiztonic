@@ -82,7 +82,7 @@ def test_known_text_formats_are_refused_even_named_txt(data: bytes, named: str) 
 @pytest.mark.parametrize(
     ("data", "named"),
     [
-        (b"PK\x03\x04" + b"\x00" * 30, "ZIP archive"),
+        (b"PK\x05\x06" + b"\x00" * 18, "empty ZIP archive"),
         (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1" + b"\x00" * 30, "old Microsoft Office"),
         (b"\x89PNG\r\n\x1a\n" + b"\x00" * 30, "PNG image"),
         (b"\xff\xd8\xff\xe0" + b"\x00" * 30, "JPEG image"),

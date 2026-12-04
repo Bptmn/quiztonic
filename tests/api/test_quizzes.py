@@ -17,6 +17,7 @@ from quiztonic.observability.logging import configure_logging
 from tests.api.conftest import API_KEY, AUTH
 from tests.graph.conftest import SECTIONS, markdown_course
 from tests.support.fakes import ScriptedVisionModel, transcribe
+from tests.support.office import docx_bytes, para, presentation, save, slide_with, text_box
 from tests.support.service import build_service
 
 MD = markdown_course(SECTIONS)
@@ -127,14 +128,68 @@ async def test_pdf_with_too_many_pages_for_ocr_is_413(
     assert model.calls == []
 
 
-async def test_docx_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
+async def test_spreadsheet_renamed_pdf_is_415(api_client: httpx.AsyncClient) -> None:
+    from evals.corpus.ooxml import xlsx
+
     r = await api_client.post(
         "/v1/quizzes/from-file",
-        files={"file": ("cours.pdf", b"PK\x03\x04" + b"0" * 64, "application/pdf")},
+        files={"file": ("cours.pdf", xlsx(), "application/pdf")},
         headers=AUTH,
     )
     assert r.status_code == 415 and r.json()["code"] == "unsupported_media_type"
+    assert "Excel spreadsheet" in r.json()["detail"]
     assert "POST /v1/quizzes" in r.json()["detail"]  # where plain text and Markdown go
+
+
+async def test_broken_zip_is_422_document_unreadable(api_client: httpx.AsyncClient) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.docx", b"PK\x03\x04" + b"0" * 64, "application/octet-stream")},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "document_unreadable"
+
+
+def _course_docx() -> bytes:
+    body = "".join(para(title, "Heading1") + para(text) for title, text in SECTIONS)
+    return docx_bytes(body)
+
+
+def _course_pptx() -> bytes:
+    prs = presentation()
+    for title, text in SECTIONS:
+        text_box(slide_with(prs, title), text)
+    return save(prs)
+
+
+async def test_quiz_from_word_file_cites_sections_without_pages(
+    api_client: httpx.AsyncClient,
+) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.docx", _course_docx(), "application/octet-stream")},
+        data={"options": json.dumps({"count": 2, "seed": 5})},
+        headers=AUTH,
+    )
+    assert r.status_code == 200, r.text
+    citations = [c for q in r.json()["quiz"]["questions"] for c in q["citations"]]
+    assert citations and all(c["page"] is None for c in citations)
+
+
+async def test_quiz_from_powerpoint_file_cites_slide_numbers(
+    api_client: httpx.AsyncClient,
+) -> None:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": ("cours.pptx", _course_pptx(), "application/octet-stream")},
+        data={"options": json.dumps({"count": 2, "seed": 5})},
+        headers=AUTH,
+    )
+    assert r.status_code == 200, r.text
+    citations = [c for q in r.json()["quiz"]["questions"] for c in q["citations"]]
+    pages = {c["page"] for c in citations}
+    assert pages and pages <= set(range(1, len(SECTIONS) + 1))
+    assert all(c["origin"] == "text_layer" for c in citations)
 
 
 @pytest.mark.parametrize(
