@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Date** | 2026-12-04 |
-| **Base** | PRD 0.22 (F-10, F-13, N-3, N-7), DESIGN 0.next (C-new), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` |
+| **Base** | PRD 0.22 (F-10, F-13, N-3, N-7), DESIGN 0.32 (C-39), banc qualité `bench-v1` 1.2.0, configuration actuelle `f6d0da0a` |
 | **Ordre de développement** | décidé le 2026-12-04 : les formats d'abord, puis la qualité pas à pas, en commençant par les questions faciles à une seule bonne réponse |
 | **Dépense** | 0,028 $ (0,02 €) : un test rapide `easy-single`, juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |

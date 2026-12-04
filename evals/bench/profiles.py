@@ -1,4 +1,4 @@
-"""Run-level request profiles of the quality bench (DESIGN C-new).
+"""Run-level request profiles of the quality bench (DESIGN C-39).
 
 The frozen manifest fixes the request options of each document: count, difficulty and type
 mix, focus, seed. Most documents mix 20 to 30 % easy questions with about 30 % ``multiple``

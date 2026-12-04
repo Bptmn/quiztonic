@@ -62,7 +62,7 @@ uv run quiztonic quality reference <run-stem>     # mark a reference in the hist
 - Component commands on the reference run write to `evals/results/bench-v1/components/` (`--out`).
 - Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
 
-## Request profiles (DESIGN C-new)
+## Request profiles (DESIGN C-39)
 
 The frozen manifest fixes each document's options: 20–30 % easy questions and about 30 % `multiple` on most documents. A **request profile** overrides the difficulty and type mix of every document for a whole run, without touching the frozen folder (`evals/bench/profiles.py`):
 
