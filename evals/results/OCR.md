@@ -71,7 +71,7 @@ Avec la version `e6b946a4af75` du prompt, les deux pages sont lues en 1,6 et 1,7
 
 ## Robustesse (seconde version, après l'étude des outils open source)
 
-L'étude des outils d'ingestion open source (`docs/research/INGESTION_OSS.md`, recommandations R1 et R2, et la section sur olmOCR) proposait plusieurs garde-fous. Ce qui a été repris, en idée seulement, sans code tiers ni dépendance :
+L'étude des outils d'ingestion open source ([`docs/research/INGESTION_OSS.md`](../../docs/research/INGESTION_OSS.md), recommandations R1 et R2, et la section 3.11 sur olmOCR) proposait plusieurs garde-fous. Ce qui a été repris, en idée seulement, sans code tiers ni dépendance :
 
 - **Refuser une transcription suspecte** : réponse coupée (raison de fin autre que `stop`), vide alors que l'audit de la page voyait du texte, ou qui répète la même ligne ou le même groupe de caractères en boucle.
 - **Une seule seconde chance** par page, dans le même budget de 25 s : température 0,3 après une mauvaise réponse, même température après une panne passagère du fournisseur (429, 5xx, pas de réponse) ; jamais après une autre erreur 4xx, qui se reproduirait.
@@ -98,7 +98,7 @@ Mesures, même jeu de 47 pages, Gemini 3.1 Flash Lite, prompt `6a881ea02aa2` (av
 - **Compter le seuil d'échec sur les seules pages OCRisées** : un cours de 40 pages dont deux figures n'ont pas été lues échouerait. Le seuil porte sur les pages qui portent du texte.
 - **Un seuil d'envoi à l'OCR plus haut que celui de l'avertissement** : l'OCR lit à 0,6 % d'erreurs, mieux qu'une couche qui a perdu 1 % de ses caractères ; un seul seuil de 1 % suffit, et aucune page du corpus n'en approche.
 - **La langue dans l'en-tête** : la langue est détectée sur tout le texte du document ; une langue par page ne servirait à rien.
-- **Encadrer le texte des pages par une balise tirée de son empreinte** (R7) : le prompt d'OCR ne contient pas de texte à encadrer (la page est une image). Durcir les balises des prompts de génération et de vérification change ce que lisent ces modèles et demande une mesure du benchmark : c'est une suite.
+- **Encadrer le texte des pages par une balise tirée de son empreinte** (R1, point 7) : le prompt d'OCR ne contient pas de texte à encadrer (la page est une image). Durcir les balises des prompts de génération et de vérification change ce que lisent ces modèles et demande une mesure du benchmark : c'est une suite.
 - **Une liste d'état par page dans le rapport** (R4) : hors de ce chantier, laissée en suite.
 
 ## Latence sur 30 pages
@@ -137,7 +137,7 @@ Aucune page en échec, aucun avertissement. La latence vient surtout de la gén�
 ## Suites possibles
 
 - Donner dans le rapport de génération l'état de chaque page (lue par le texte, lue par OCR, relue, perdue, et pourquoi) : recommandation R4 de l'étude open source.
-- Durcir les balises qui entourent les passages dans les prompts de génération et de vérification, avec un identifiant tiré de l'empreinte du texte (R7) : demande un run `smoke` puis un run `dev` du benchmark (environ 0,6 $).
+- Durcir les balises qui entourent les passages dans les prompts de génération et de vérification, avec un identifiant tiré de l'empreinte du texte (R1, point 7) : demande un run `smoke` puis un run `dev` du benchmark (environ 0,6 $).
 - Trouver de vrais PDF à couche texte ratée (marques `(cid:N)`, bruit de scan) sous licence ouverte, pour calibrer les deux détecteurs sur autre chose que des exemples construits.
 - Images de texte en entrée (F-36) : même chaîne, une image valant une page.
 

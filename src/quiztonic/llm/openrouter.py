@@ -100,13 +100,16 @@ class OpenRouterStructuredModel:
     ) -> None:
         self.model_id = model_id
         self._require_complete = require_complete
-        self._max_tokens = max_tokens
         self._api_key = api_key
         self._temperature = temperature
         self._provider = provider
         self._max_retries = max_retries
         self._reasoning_effort = reasoning_effort
         self._cache = cache
+        # Unset for most tasks (the provider's default). The OCR caps each page so a looping
+        # answer stops (C-36); the plain-LLM baseline of the benchmark asks for a whole quiz in
+        # one answer and sets it so the answer is not cut short.
+        self._max_tokens = max_tokens
         self._runnables: dict[type[Any], Runnable[Any, Any]] = {}
         # Clients at another temperature than the task's own (the OCR's retry), built lazily.
         self._other_temperatures: dict[tuple[type[Any], float], Runnable[Any, Any]] = {}

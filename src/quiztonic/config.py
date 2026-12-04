@@ -31,7 +31,7 @@ class ModelSettings(BaseModel):
     # Blind check of undetermined options (DESIGN section 9.3): a third family, unlike both the
     # generator and the verifier (evals/results/UNDETERMINED.md).
     blind: str = "deepseek/deepseek-v4-flash-0731"
-    # OCR of PDF pages without a usable text layer (DESIGN section 4.2, C-35): any family, as
+    # OCR of PDF pages without a usable text layer (DESIGN section 4.2, C-36): any family, as
     # long as the model reads images (checked against the catalog at startup).
     ocr: str = "google/gemini-3.1-flash-lite"
 
