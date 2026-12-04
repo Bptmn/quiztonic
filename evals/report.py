@@ -12,9 +12,27 @@ from pydantic import BaseModel
 from evals.judge import CRITERIA
 
 JUDGE_NOTE = (
-    "Juge non calibré : aucun jeu d'étiquettes humaines ne l'a encore validé, ses taux sont "
-    "indicatifs et ne constituent pas un critère de sortie."
+    "Juge non calibré : cette configuration du juge n'a pas été mesurée contre la référence "
+    "d'annotation, ses taux sont indicatifs et ne constituent pas un critère de sortie."
 )
+CALIBRATED_JUDGE_NOTE = (
+    "Juge calibré pour la clé exacte et la fidélité des citations seulement "
+    "(evals/results/bench-v1/JUDGE_CALIBRATION.md) : les distracteurs plausibles, la justesse de "
+    "difficulté et l'autonomie de l'énoncé restent indicatifs et ne sont pas un critère de sortie."
+)
+# The judge configuration measured against the bench-v1 reference on 2026-12-04 (model,
+# reasoning setting, judge.md version): PRD N-3 is met for key_exact and faithfulness only.
+CALIBRATED_JUDGE = ("google/gemini-4-hydrogen", None, "03b91c2fe417")
+
+
+def judge_is_calibrated(
+    models: dict[str, str],
+    reasoning: dict[str, str | None],
+    prompt_versions: dict[str, str],
+) -> bool:
+    """Whether the run's judge is the calibrated configuration (``CALIBRATED_JUDGE``)."""
+    configured = (models.get("judge"), reasoning.get("judge"), prompt_versions.get("judge"))
+    return configured == CALIBRATED_JUDGE
 
 
 DIFFICULTIES = ("easy", "medium", "hard")
@@ -173,12 +191,13 @@ def build_report(
     latencies = [d.latency_s for d in documents]
     generation_cost = sum(cost_by_task.values())
     judge_cost = sum(d.judge_cost_usd for d in documents)
+    calibrated = judge_is_calibrated(models, reasoning or {}, prompt_versions)
     return SuiteReport(
         suite=suite,
         date=day.isoformat(),
         config_hash=config_hash,
-        judge_calibrated=False,
-        judge_note=JUDGE_NOTE,
+        judge_calibrated=calibrated,
+        judge_note=CALIBRATED_JUDGE_NOTE if calibrated else JUDGE_NOTE,
         judge_skipped=judge_skipped,
         models=models,
         reasoning=reasoning or {},
@@ -293,7 +312,8 @@ def to_markdown(report: SuiteReport) -> str:
         ),
         "- Prompts : "
         + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.prompt_versions.items())),
-        f"- Juge calibré : {'oui' if report.judge_calibrated else 'non'}",
+        "- Juge calibré : "
+        + ("clé exacte et fidélité seulement" if report.judge_calibrated else "non"),
         "",
         "## Synthèse",
         "",
@@ -413,7 +433,12 @@ def to_markdown(report: SuiteReport) -> str:
 
     lines += _single_answer_position_section(report.documents)
 
-    lines += ["## Juge (non calibré)", ""]
+    lines += [
+        "## Juge (calibré : clé exacte, fidélité)"
+        if report.judge_calibrated
+        else "## Juge (non calibré)",
+        "",
+    ]
     if report.judge_skipped:
         lines += ["Juge non exécuté (--no-judge).", ""]
     elif report.judge_averages:

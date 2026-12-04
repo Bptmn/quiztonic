@@ -569,32 +569,39 @@ async def run_budgeted(
     tracker: CostTracker,
     budget_usd: float,
     concurrency: int,
+    reserve_in_flight: bool = False,
 ) -> bool:
     """Run ``run_one(0..count-1)`` concurrently under a spend cap; True when the cap stopped it.
 
     A job is launched while ``spent + mean cost per finished job`` fits the budget (no estimate
-    before the first one finished); in-flight jobs finish.
+    before the first one finished); in-flight jobs finish, so the spend can pass the cap by up to
+    ``concurrency`` jobs. ``reserve_in_flight`` also counts the jobs still running at the mean
+    cost, which keeps the spend under the cap once the first jobs have finished.
     """
     semaphore = asyncio.Semaphore(concurrency)
     finished = 0
+    running = 0
     stopped = False
 
     async def run(index: int) -> None:
-        nonlocal finished
+        nonlocal finished, running
         try:
             await run_one(index)
         finally:
             finished += 1
+            running -= 1
             semaphore.release()
 
     tasks: list[asyncio.Task[None]] = []
     for index in range(count):
         await semaphore.acquire()
         spent = tracker.breakdown().total_usd
-        if finished and spent + spent / finished > budget_usd:
+        pending = 1 + (running if reserve_in_flight else 0)
+        if finished and spent + pending * spent / finished > budget_usd:
             semaphore.release()
             stopped = True
             break
+        running += 1
         tasks.append(asyncio.create_task(run(index)))
     await asyncio.gather(*tasks)
     return stopped
