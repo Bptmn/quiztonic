@@ -1,0 +1,1922 @@
+{
+  "budget_usd": 0.08,
+  "calls": 181,
+  "cost_per_call_usd": 0.00012369203867403314,
+  "date": "2026-12-04",
+  "metrics": {
+    "by_difficulty": {
+      "easy": {
+        "accuracy": 0.9117647058823529,
+        "correct": 31,
+        "total": 34
+      },
+      "hard": {
+        "accuracy": 0.9615384615384616,
+        "correct": 25,
+        "total": 26
+      },
+      "medium": {
+        "accuracy": 0.9016393442622951,
+        "correct": 55,
+        "total": 61
+      }
+    },
+    "by_type": {
+      "multiple": {
+        "accuracy": 0.75,
+        "correct": 21,
+        "total": 28
+      },
+      "single": {
+        "accuracy": 0.967741935483871,
+        "correct": 90,
+        "total": 93
+      }
+    },
+    "errors": 0,
+    "options_only": {
+      "accuracy": 0.9173553719008265,
+      "correct": 111,
+      "total": 121
+    },
+    "single_longest": {
+      "longest": {
+        "accuracy": 1.0,
+        "correct": 16,
+        "total": 16
+      },
+      "not_longest": {
+        "accuracy": 0.961038961038961,
+        "correct": 74,
+        "total": 77
+      }
+    },
+    "single_passage_calls": {
+      "accuracy": 0.9,
+      "correct": 54,
+      "total": 60
+    },
+    "single_passage_fully_judged": 26,
+    "single_passage_questions": 26,
+    "single_passage_solved": 25
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 0,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 0,
+      "passage_id": "p-0002"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 1,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 2,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 0,
+      "passage_id": "p-0005"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 3,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 4,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 9,
+      "passage_id": "p-0002"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 5,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 6,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 9,
+      "passage_id": "p-0011"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 7,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 8,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 10,
+      "passage_id": "p-0003"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 9,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 10,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 10,
+      "passage_id": "p-0011"
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 11,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 12,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 10,
+      "passage_id": "p-0006"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 13,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 14,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 12,
+      "passage_id": "p-0007"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 15,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 16,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 12,
+      "passage_id": "p-0010"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 17,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 18,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 19,
+      "passage_id": "p-0009"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 19,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 20,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 19,
+      "passage_id": "p-0005"
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 21,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 22,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 20,
+      "passage_id": "p-0009"
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 23,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 24,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 20,
+      "passage_id": "p-0005"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 25,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 26,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 25,
+      "passage_id": "p-0006"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 27,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 28,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 25,
+      "passage_id": "p-0008"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 29,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 30,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": false,
+      "error": null,
+      "item_index": 28,
+      "passage_id": "p-0005"
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 31,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 32,
+      "passage_id": null
+    },
+    {
+      "chosen": [],
+      "condition": "single_passage",
+      "correct": false,
+      "error": null,
+      "item_index": 28,
+      "passage_id": "p-0003"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 33,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 34,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": false,
+      "error": null,
+      "item_index": 28,
+      "passage_id": "p-0002"
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 35,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 36,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 31,
+      "passage_id": "p-0002"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 37,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 38,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 31,
+      "passage_id": "p-0004"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 39,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        2
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 40,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 31,
+      "passage_id": "p-0003"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 41,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 42,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 34,
+      "passage_id": "p-0004"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 43,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 44,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 34,
+      "passage_id": "p-0002"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 45,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 46,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": false,
+      "error": null,
+      "item_index": 34,
+      "passage_id": "p-0003"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 47,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 48,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 37,
+      "passage_id": "p-0011"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 49,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 50,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 37,
+      "passage_id": "p-0019"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 51,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 52,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 44,
+      "passage_id": "p-0055"
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 53,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 54,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": false,
+      "error": null,
+      "item_index": 44,
+      "passage_id": "p-0056"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 55,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 56,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 48,
+      "passage_id": "p-0019"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 57,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 58,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 48,
+      "passage_id": "p-0018"
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 59,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 60,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 61,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": false,
+      "error": null,
+      "item_index": 59,
+      "passage_id": "p-0027"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 62,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 63,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 59,
+      "passage_id": "p-0028"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 64,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 65,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 59,
+      "passage_id": "p-0032"
+    },
+    {
+      "chosen": [
+        1,
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 66,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 67,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 68,
+      "passage_id": "p-0144"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 68,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 69,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 68,
+      "passage_id": "p-0137"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 70,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 71,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 70,
+      "passage_id": "p-0006"
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 72,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 73,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 70,
+      "passage_id": "p-0008"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 74,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 75,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 79,
+      "passage_id": "p-0008"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 76,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 77,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 79,
+      "passage_id": "p-0009"
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 78,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 79,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 82,
+      "passage_id": "p-0003"
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 80,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 81,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 82,
+      "passage_id": "p-0008"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 82,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 83,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 84,
+      "passage_id": "p-0011"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 84,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 85,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 84,
+      "passage_id": "p-0010"
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 86,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 87,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 91,
+      "passage_id": "p-0012"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 88,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 89,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 91,
+      "passage_id": "p-0024"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 90,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 91,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 91,
+      "passage_id": "p-0004"
+    },
+    {
+      "chosen": [
+        0,
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 92,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 93,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 94,
+      "passage_id": "p-0026"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 94,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 95,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 94,
+      "passage_id": "p-0024"
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 96,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 97,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 94,
+      "passage_id": "p-0025"
+    },
+    {
+      "chosen": [
+        0,
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 98,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 99,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 101,
+      "passage_id": "p-0021"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 100,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 101,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 101,
+      "passage_id": "p-0022"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 102,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 103,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 104,
+      "passage_id": "p-0009"
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 104,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 105,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 104,
+      "passage_id": "p-0010"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 106,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 107,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 106,
+      "passage_id": "p-0026"
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 108,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 109,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 106,
+      "passage_id": "p-0027"
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 110,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 111,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 114,
+      "passage_id": "p-0014"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 112,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 113,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 114,
+      "passage_id": "p-0041"
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 114,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 115,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 117,
+      "passage_id": "p-0034"
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 116,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 117,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 117,
+      "passage_id": "p-0035"
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 118,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 119,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "single_passage",
+      "correct": true,
+      "error": null,
+      "item_index": 117,
+      "passage_id": "p-0036"
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 120,
+      "passage_id": null
+    }
+  ],
+  "reasoning": null,
+  "seed": 1,
+  "sources": [
+    "2026-12-03_dev_4627ea8a_nojudge_r1_guess-revised"
+  ],
+  "spent_usd": 0.022388259,
+  "stopped_by_budget": false,
+  "suite": "bench-v1"
+}

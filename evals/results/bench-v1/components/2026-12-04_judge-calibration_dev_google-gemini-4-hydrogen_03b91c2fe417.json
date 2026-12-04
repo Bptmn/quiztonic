@@ -1,0 +1,2365 @@
+{
+ "date": "2026-12-04",
+ "dataset": "bench-v1",
+ "dataset_version": "1.2.0",
+ "reference": "référence LLM (Claude, arbitrée)",
+ "split": "dev",
+ "reason": null,
+ "model": "google/gemini-4-hydrogen",
+ "reasoning": null,
+ "prompt": "judge.md",
+ "prompt_version": "03b91c2fe417",
+ "seed": 0,
+ "clean": 14,
+ "plant": {
+  "wrong_key": 3,
+  "true_distractor": 3,
+  "wrong_passage": 5
+ },
+ "budget_usd": 0.7,
+ "spent_usd": 0.8062752399999998,
+ "stopped_by_budget": false,
+ "cost_per_call_usd": 0.02433595454545454,
+ "input_tokens_per_call": 2942.757575757576,
+ "output_tokens_per_call": 2656.242424242424,
+ "latency_p50_s": 15.407051666988991,
+ "latency_p95_s": 30.72247542536352,
+ "items": [
+  {
+   "id": "v1-h-0002",
+   "base": "v1-h-0002",
+   "document_id": "mdn-fr-redirections",
+   "split": "dev",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0002",
+    "document_id": "mdn-fr-redirections",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Parmi les situations suivantes, laquelle correspond à une redirection temporaire plutôt qu'à une redirection permanente ?",
+     "options": [
+      "Un site mis hors service pendant quelques heures pour des travaux de maintenance",
+      "Un site qui a changé d'adresse et dont les anciens marque-pages doivent continuer à fonctionner",
+      "Un fichier en cours de téléchargement qui affiche une page de progression",
+      "Un formulaire dont l'URL a été modifiée de façon définitive"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Les redirections temporaires servent pendant la maintenance d'un site ou pendant ses périodes d'indisponibilité. Les autres situations relèvent des redirections permanentes, qui préservent les liens et marque-pages existants après un changement d'URL.",
+     "citations": [
+      {
+       "passage_id": "p-0001",
+       "quote": "Redirections temporaires pendant la maintenance du site ou les périodes d'indisponibilité",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0068+true_distractor",
+   "base": "v1-l-0068",
+   "document_id": "halshs-fr-sociologie-recherche",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "true_distractor",
+   "replay": {
+    "source": "v1-l-0068",
+    "document_id": "halshs-fr-sociologie-recherche",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Parmi les affirmations suivantes sur les hypothèses de recherche et leurs traductions en variables et indicateurs, lesquelles sont exactes ?",
+     "options": [
+      "En démarche qualitative, l'hypothèse se réduit à une mesure chiffrée des variables étudiées.",
+      "Un indicateur fournit une donnée observable ou mesurable servant à éclairer un aspect du phénomène.",
+      "Une hypothèse est une réponse déjà démontrée, validée avant même le début de l'enquête.",
+      "Une variable désigne un trait pouvant prendre plusieurs valeurs différentes selon les cas observés."
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Une variable est une caractéristique susceptible de prendre différentes valeurs, et un indicateur est une information observable ou mesurable qui renseigne une dimension du phénomène. L'hypothèse, elle, est une proposition provisoire et non un résultat démontré, et en démarche qualitative elle prend la forme de propositions interprétatives.",
+     "citations": [
+      {
+       "passage_id": "p-0015",
+       "quote": "Une variable désigne une caractéristique susceptible de prendre différentes valeurs.",
+       "supports_options": [
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0015",
+       "quote": "Un indicateur correspond à une information observable ou mesurable utilisée pour renseigner une dimension du phénomène étudié.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "true_distractor",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0058",
+   "base": "v1-l-0058",
+   "document_id": "long-fr-maspero-egyptologie",
+   "split": "dev",
+   "confidence": "medium",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0058",
+    "document_id": "long-fr-maspero-egyptologie",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Parmi les premiers volumes des Mémoires de la Mission archéologique du Caire, quelles associations entre auteur et ouvrage sont correctes ?",
+     "options": [
+      "Loret : les Tombeaux de l'Ancien Amenhotep",
+      "Virey : les Hypogées royaux de Thèbes",
+      "Virey : l'Étude sur un parchemin rapporté de Thèbes",
+      "Bouriant : Deux jours de fouilles à Tell-el-Amama, l'Église copte du tombeau de Déga"
+     ],
+     "correct_indices": [
+      0,
+      2
+     ],
+     "explanation": "Les Tombeaux de l'Ancien Amenhotep sont dus à Loret, et l'Étude sur un parchemin rapporté de Thèbes à Virey. Les Hypogées royaux de Thèbes sont l'œuvre de Lefébure, et non de Virey ; les fouilles de Tell-el-Amama relèvent de Bouriant, ce qui est exact, mais la combinaison proposée ici reste à vérifier avec l'ouvrage correct du même auteur.",
+     "citations": [
+      {
+       "passage_id": "p-0024",
+       "quote": "de Loret, les _Tombeaux de l'Amxent Amenhotep_ et de l'_Amxent Khâmha",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0024",
+       "quote": "de Virey, l'_Étude sur un parchemin rapporté de Thèbes_",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "undetermined",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0090+true_distractor",
+   "base": "v1-l-0090",
+   "document_id": "long-en-ball-great-astronomers",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "true_distractor",
+   "replay": {
+    "source": "v1-l-0090",
+    "document_id": "long-en-ball-great-astronomers",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Which of the following accomplishments are credited to the astronomer Hipparchus in the history of astronomy?",
+     "options": [
+      "Compiled the earliest surviving catalogue of the principal fixed stars",
+      "Devised the method of calculation now known as trigonometry",
+      "Worked mainly at Alexandria under the Ptolemies",
+      "Was the first to recognize Mercury as a member of the planetary group"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Hipparchus compiled a catalogue of the principal fixed stars, the earliest such work handed down, and he invented the method of calculation that is now known as trigonometry. He lived and worked at Rhodes, not Alexandria, and recognizing Mercury as a planet is attributed to the early astronomers in general.",
+     "citations": [
+      {
+       "passage_id": "p-0003",
+       "quote": "He compiled a catalogue of the principal fixed stars, which is of special value to astronomers, as being the earliest work of its kind which has been handed down.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0004",
+       "quote": "It was for this purpose that he devised the indispensable method of calculation which we now know so well as trigonometry.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "true_distractor",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0097",
+   "base": "v1-h-0097",
+   "document_id": "dinum-fr-guide-ia-agents",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0097",
+    "document_id": "dinum-fr-guide-ia-agents",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel outil interministériel de l'État assure la transcription automatique et le résumé des réunions en visioconférence ?",
+     "options": [
+      "Assistant Transcripts",
+      "Assistant IA interministériel",
+      "Visio",
+      "ChatGPT (version gratuite)"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Visio, outil interministériel de l'État, assure la transcription automatique et le résumé des réunions en visioconférence. Assistant Transcripts enregistre les réunions en présentiel, l'Assistant IA interministériel sert à la rédaction, au résumé et à la reformulation, et la version gratuite de ChatGPT est un outil commercial à usage très limité.",
+     "citations": [
+      {
+       "passage_id": "p-0018",
+       "quote": "Visio (visio.numerique.gouv.fr) : transcription automatique et résumé de réunions en visioconférence ;",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0042",
+   "base": "v1-h-0042",
+   "document_id": "mini-fr-revolution-francaise",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0042",
+    "document_id": "mini-fr-revolution-francaise",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Lors de sa tentative de fuite hors de Paris dans la nuit du 20 au 21 juin 1791, en quel lieu Louis XVI est-il reconnu et arrêté ?",
+     "options": [
+      "Le Champ-de-Mars",
+      "Valmy",
+      "Varennes",
+      "Les Tuileries"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Louis XVI est reconnu et arrêté à Varennes, puis ramené à Paris, après sa tentative de fuite de juin 1791. Valmy est une victoire contre les Prussiens en 1792, les Tuileries sont prises d'assaut le 10 août 1792, et la fusillade du Champ-de-Mars a lieu en juillet 1791 sans lien avec l'arrestation.",
+     "citations": [
+      {
+       "passage_id": "p-0007",
+       "quote": "Il est reconnu et arrêté à Varennes, puis ramené à Paris.",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0084+wrong_key",
+   "base": "v1-l-0084",
+   "document_id": "long-fr-thiers-revolution",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_key",
+   "replay": {
+    "source": "v1-l-0084",
+    "document_id": "long-fr-thiers-revolution",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel député fut nommé vice-président de l'assemblée pour soulager l'archevêque de Vienne, dont l'âge ne lui permettait pas de siéger jour et nuit ?",
+     "options": [
+      "Lally-Tolendal",
+      "M. de Clermont-Tonnerre",
+      "Mounier",
+      "M. de Lafayette"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "L'assemblée nomma M. de Lafayette vice-président afin de soulager l'archevêque de Vienne, que son âge empêchait de siéger jour et nuit.",
+     "citations": [
+      {
+       "passage_id": "p-0077",
+       "quote": "nomme M. de Lafayette vice-président, pour soulager le respectable archevêque de Vienne, à qui son âge ne permettait pas de siéger jour et nuit.",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "wrong_key",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0080",
+   "base": "v1-h-0080",
+   "document_id": "mini-en-plate-tectonics",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0080",
+    "document_id": "mini-en-plate-tectonics",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Why do the oldest islands in the Hawaiian chain lie farthest from the currently active hotspot?",
+     "options": [
+      "Because the Pacific plate carries earlier volcanoes away from the hotspot as it moves, while new ones form over it",
+      "Because the hotspot plume slowly migrates across the seafloor, leaving older islands behind it",
+      "Because the islands sink under their own weight, so the oldest ones are pushed deepest below the ocean surface",
+      "Because the subduction of the plate beneath neighbouring islands destroys the youngest volcanoes first"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "The passage explains that the Pacific plate drifts northwest over a stationary hotspot, carrying older volcanoes away while new ones form, so islands get older with distance from the active hotspot. The other options invent mechanisms the passage does not describe.",
+     "citations": [
+      {
+       "passage_id": "p-0010",
+       "quote": "As the Pacific plate drifts northwest over the hotspot, it carries older volcanoes away and new ones form, which produces a chain of islands that become older with distance from the active hotspot.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0036+wrong_passage",
+   "base": "v1-l-0036",
+   "document_id": "zenodo-en-metadata-guide",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-l-0036",
+    "document_id": "zenodo-en-metadata-guide",
+    "difficulty": "easy",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "In agricultural field trials where soil samples are taken, which details must be documented in the metadata so that the soil data can later be reliably interpreted or compared with other data sets?",
+     "options": [
+      "The exact GPS coordinates of each sample location",
+      "The sampling depth at which each soil sample was taken",
+      "The crop yield measured at harvest time",
+      "The licence under which the soil data set is shared"
+     ],
+     "correct_indices": [
+      0,
+      1
+     ],
+     "explanation": "The passages state that without metadata on the exact sample location (GPS coordinates) and the sampling depth, soil data cannot be reliably interpreted or compared with other data sets. Crop yield is given as an example of what a data set describes, and licence information is needed for the rights of use, not for interpreting the samples.",
+     "citations": [
+      {
+       "passage_id": "p-0008",
+       "quote": "If important metadata such as the exact location of the samples (GPS coordinates), the sampling date, the sampling depth, the soil moisture at the time of sampling or the analysis methods used (e.g. potassium determination using the CAL method) are not documented, the data cannot be reliably interpreted later or compared with other data sets.",
+       "supports_options": [
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0061+wrong_passage",
+   "base": "v1-h-0061",
+   "document_id": "mini-fr-photosynthese",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0061",
+    "document_id": "mini-fr-photosynthese",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Une plante verte passe une nuit entière dans l'obscurité complète. Quel échange gazeux ses feuilles avec l'air faut-il attendre pendant cette nuit ?",
+     "options": [
+      "Elle fixe le dioxyde de carbone par le cycle de Calvin, grâce à l'ATP et au NADPH stockés",
+      "Elle absorbe du dioxyde de carbone et rejette du dioxygène, comme pendant le jour",
+      "Elle n'échange plus aucun gaz avec l'air, car toute son activité cellulaire s'arrête",
+      "Elle absorbe du dioxygène et rejette du dioxyde de carbone, par la respiration cellulaire"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "La nuit, la photosynthèse s'arrête, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH. Seule la respiration continue : elle consomme du dioxygène et rejette du dioxyde de carbone. Le rejet de dioxygène est donc propre au jour, et le cycle de Calvin ne peut pas tourner sans apport lumineux continu.",
+     "citations": [
+      {
+       "passage_id": "p-0010",
+       "quote": "Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue.",
+       "supports_options": [
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0006",
+       "quote": "Le terme de phase sombre est un peu trompeur, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.",
+       "supports_options": [
+        0,
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0053",
+   "base": "v1-l-0053",
+   "document_id": "long-en-ball-great-astronomers",
+   "split": "dev",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0053",
+    "document_id": "long-en-ball-great-astronomers",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Ptolemy held that the earth stays still while the great celestial sphere turns once every day. Why did he conclude that all the stars sit on one spherical surface rather than at varied distances?",
+     "options": [
+      "Stars at varied distances would each need a different time to complete a circuit, a mismatch he judged unlikely for a sphere spinning daily around a fixed earth.",
+      "Stars at a single common distance would have to move at unequal speeds, a mismatch he judged impossible for a sphere spinning daily around a fixed earth.",
+      "Stars at varied distances would all have to finish their circuits in the same time, a coincidence he judged very improbable for a sphere spinning daily around a fixed earth.",
+      "Stars at varied distances would have to be carried by a rotating earth, which he judged to be the only centre of a spinning sphere of unequal radii."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Ptolemy's stationary earth forced the celestial sphere to turn once a day, and the stars all completed their revolutions in the same time. He reasoned that if the stars were at very different distances, it would be wildly improbable for them all to share one period, so they must all lie on a single spherical surface. The other options reverse the period reasoning, assign the common distance the wrong consequence, or attribute a rotating earth to Ptolemy's system, which he rejected.",
+     "citations": [
+      {
+       "passage_id": "p-0033",
+       "quote": "If the stars had been at very varied distances, then it would be so wildly improbable that they should all accomplish their revolutions in the same time, that Ptolemy came to the conclusion that they must be all at the same distance, that is, that they must be all on the surface of a sphere.",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0032",
+       "quote": "the earth did not rotate, and that, therefore, notwithstanding the tremendous improbability of so mighty an object as the celestial sphere spinning round once in every twenty-four hours, there was no course open except to believe that this very improbable thing did really happen.",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0075",
+   "base": "v1-l-0075",
+   "document_id": "long-fr-maspero-egyptologie",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0075",
+    "document_id": "long-fr-maspero-egyptologie",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Chabas, qui travaillait en province à Chalon-sur-Saône parmi les égyptologues de la génération qui a suivi Champollion, quelle était son activité principale ?",
+     "options": [
+      "Décoder les écrits anciens",
+      "Explorer le sol et copier les inscriptions en Égypte",
+      "Établir la grammaire des documents thébains",
+      "Publier les travaux inachevés de son père"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Chabas s'est consacré surtout au déchiffrement des textes égyptiens depuis Chalon-sur-Saône. L'exploration du sol et la copie des inscriptions relèvent de Mariette, la grammaire des documents thébains d'Emmanuel de Rougé, et la publication des oeuvres de son père de Jacques de Rougé.",
+     "citations": [
+      {
+       "passage_id": "p-0002",
+       "quote": "Chabas en province, à Chalon-sur-Saône, où il s'était appliqué surtout au déchiffrement des textes",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0037+wrong_key",
+   "base": "v1-l-0037",
+   "document_id": "hal-fr-magnetostatique",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_key",
+   "replay": {
+    "source": "v1-l-0037",
+    "document_id": "hal-fr-magnetostatique",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Un conducteur cylindrique plein de rayon R est parcouru par un courant I réparti uniformément dans sa section. Comment le module du champ magnétique à l'intérieur du cylindre (r ≤ R) évolue-t-il en fonction de la distance r à l'axe ?",
+     "options": [
+      "Il reste constant quelle que soit la distance r à l'axe.",
+      "Il croît proportionnellement à la distance r à l'axe.",
+      "Il croît proportionnellement au carré de la distance r à l'axe.",
+      "Il décroît en raison inverse de la distance r à l'axe."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "À l'intérieur du cylindre, le théorème d'Ampère sur un contour circulaire de rayon r donne B = μ0 I r / (2π R²) : le champ est donc proportionnel à r et croît linéairement depuis l'axe jusqu'à la surface. La décroissance en 1/r correspond au champ à l'extérieur du cylindre.",
+     "citations": [
+      {
+       "passage_id": "p-0049",
+       "quote": "Donc : B⃗ int = μ0Ir 2πR2 ⃗eθ (65)",
+       "supports_options": [
+        1,
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0050",
+       "quote": "Donc : B⃗ ext = μ0I 2πr ⃗eθ (67)",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "wrong_key",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0029",
+   "base": "v1-h-0029",
+   "document_id": "dinum-fr-guide-ia-agents",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0029",
+    "document_id": "dinum-fr-guide-ia-agents",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Selon le guide d'usage de l'IA pour les agents publics de l'État, quel outil est présenté comme un assistant conversationnel sécurisé interministériel pour la rédaction, le résumé et la reformulation ?",
+     "options": [
+      "Assistant IA interministériel",
+      "Assistant Transcripts",
+      "Visio",
+      "Vibe"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "L'Assistant IA interministériel est décrit comme un assistant conversationnel sécurisé pour la rédaction, le résumé et la reformulation. Assistant Transcripts sert à enregistrer automatiquement les réunions en présentiel, Visio à transcrire et résumer les visioconférences, et Vibe est un outil commercial gratuit.",
+     "citations": [
+      {
+       "passage_id": "p-0018",
+       "quote": "Assistant IA interministériel (assistant.numerique.gouv.fr) : assistant conversationnel sécurisé pour la rédaction, le résumé et la reformulation",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0043",
+   "base": "v1-l-0043",
+   "document_id": "long-en-ball-great-astronomers",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0043",
+    "document_id": "long-en-ball-great-astronomers",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "When Tycho saw a brilliant new object in the sky in 1572 and wondered whether his own senses were deceiving him, why did he call over the servants who were with him?",
+     "options": [
+      "To check whether the object was a real sight and not a product of his own imagination",
+      "To identify which constellation the new object belonged to",
+      "To find out whether the object had been recorded in earlier years",
+      "To have them fetch instruments so they could measure its brightness"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Tycho suspected a hallucination, so he asked his servants whether they could also see the object. When they could, he became convinced it was a genuine celestial body rather than something created by his own mind.",
+     "citations": [
+      {
+       "passage_id": "p-0087",
+       "quote": "convinced that this marvellous object was no mere creation of the fancy, but a veritable celestial body",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0010",
+   "base": "v1-h-0010",
+   "document_id": "hal-fr-pensee-economique",
+   "split": "dev",
+   "confidence": "medium",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0010",
+    "document_id": "hal-fr-pensee-economique",
+    "difficulty": "medium",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Parmi les travaux et débats attribués aux économistes français du XIXe siècle dans ce document (école continentale et ingénieurs économistes), lesquels sont correctement associés à leur auteur ?",
+     "options": [
+      "La modélisation de la concurrence en duopole, due à Cournot",
+      "La liberté d'enseignement, défendue par Frédéric Passy",
+      "La défense de la colonisation, portée par Paul Leroy Beaulieu",
+      "La tarification optimale des chemins de fer, attribuée à Jean-Baptiste Say"
+     ],
+     "correct_indices": [
+      0,
+      1
+     ],
+     "explanation": "Le document rattache à Cournot la modélisation de la concurrence en duopole et cite Frédéric Passy pour la liberté d'enseignement. Paul Leroy Beaulieu est au contraire l'exception à l'opposition des économistes français à la colonisation. La tarification optimale des chemins de fer est listée parmi les travaux des ingénieurs économistes (Minart, Dupuit, Cournot), et non de Jean-Baptiste Say.",
+     "citations": [
+      {
+       "passage_id": "p-0011",
+       "quote": "Modélisation de la concurrence le duopole de",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0011",
+       "quote": "La liberté d'enseignement (Bastiat baccalauréat et socialisme), Frédéric Passy",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0011",
+       "quote": "L'opposition à la colonisation (à l'exception de Paul Leroy Beaulieu)",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0011",
+       "quote": "Minart, Dupuit (1804-1866), Cournot (1801-1877) Revue des troupes Faut-il construire le pont ? La tarification optimale (chemin de fer)",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "true",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0016",
+   "base": "v1-l-0016",
+   "document_id": "long-fr-maspero-egyptologie",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0016",
+    "document_id": "long-fr-maspero-egyptologie",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Mariette Pacha, actif en Égypte au XIXe siècle, a mis en place quelle institution chargée de la protection et de la gestion du patrimoine archéologique égyptien ?",
+     "options": [
+      "Le Musée égyptien du Louvre",
+      "Le ministère de l'Instruction publique",
+      "Le service des Antiquités",
+      "L'Exposition Universelle de Paris"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le texte indique que Mariette, qui explorait le sol égyptien et copiait les inscriptions, a fondé le service des Antiquités. Le Musée égyptien du Louvre est lié à Pierret, le ministère de l'Instruction publique à la réception du rapport de De Rougé, et l'Exposition Universelle à l'occasion de ce même rapport.",
+     "citations": [
+      {
+       "passage_id": "p-0002",
+       "quote": "où il avait fondé le service des Antiquités",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0038",
+   "base": "v1-h-0038",
+   "document_id": "dinum-fr-guide-ia-agents",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0038",
+    "document_id": "dinum-fr-guide-ia-agents",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel est le statut juridique du guide d'usage de l'IA destiné aux agents publics de l'État, selon le document lui-même ?",
+     "options": [
+      "Il n'a pas, en tant que tel, de portée réglementaire.",
+      "Il constitue une norme contraignante qui s'impose à toutes les administrations.",
+      "Il remplace les chartes ministérielles déjà existantes dans chaque administration.",
+      "Il ne peut être actualisé qu'après une décision du Premier ministre."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Le guide est un document de référence interministériel destiné à harmoniser les pratiques ; il n'a pas, en tant que tel, de portée réglementaire. Les autres options contredisent son rôle de référentiel généraliste complété par des chartes sectorielles ou sa mise à jour régulière.",
+     "citations": [
+      {
+       "passage_id": "p-0001",
+       "quote": "Il constitue un document de référence interministériel destiné à harmoniser les pratiques et à accompagner les agents ; il n'a pas, en tant que tel, de portée réglementaire.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0082",
+   "base": "v1-l-0082",
+   "document_id": "long-fr-thiers-revolution",
+   "split": "dev",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0082",
+    "document_id": "long-fr-thiers-revolution",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Après la mort du chef de la municipalité parisienne et le refus d'un haut noble de prendre le commandement de la milice bourgeoise, qui fut désigné pour devenir prévôt et commandant-général de cette milice à Paris ?",
+     "options": [
+      "Le duc d'Aumont",
+      "Flesselles",
+      "Lally-Tolendal",
+      "Bailly"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Après la mort de Flesselles et le refus du duc d'Aumont d'accepter le commandement, c'est Bailly qui fut désigné pour occuper la fonction de prévôt et de commandant-général. Flesselles est mort, le duc d'Aumont a refusé la charge, et Lally-Tolendal n'a pas reçu cette désignation.",
+     "citations": [
+      {
+       "passage_id": "p-0092",
+       "quote": "La mort de l'infortuné Flesselles, chef de la municipalité, et le refus du duc d'Aumont d'accepter le commandement de la milice bourgeoise, laissaient un prévôt et un commandant-général à nommer. Bailly fut désigné, et au milieu des plus vives acclamations il fut",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "no"
+  },
+  {
+   "id": "v1-l-0015",
+   "base": "v1-l-0015",
+   "document_id": "long-fr-maspero-egyptologie",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0015",
+    "document_id": "long-fr-maspero-egyptologie",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Quel mémoire de 1867 a fait connaître Gaston Maspero dès sa sortie de l'École normale ?",
+     "options": [
+      "Chapitre LXIV du Livre des Morts, édition critique",
+      "Essai sur l'inscription dédicatoire du Temple d'Abydos",
+      "Les Hypogées royaux de Thèbes, tome I, le Tombeau de Séti Ier",
+      "Hymnes au Soleil composant le XVe Chapitre du Rituel funéraire"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Maspero a été mis en lumière dès sa sortie de l'École normale par deux mémoires, dont l'Essai sur l'inscription dédicatoire du Temple d'Abydos publié en 1867. Les autres titres sont des travaux de Lefébure ou de Guieysse, publiés à d'autres dates.",
+     "citations": [
+      {
+       "passage_id": "p-0007",
+       "quote": "Mis en lumière dès sa sortie de l'École normale par deux Mémoires: _Essai sur l'inscription dédicatoire du Temple d'Abydos_ (1867)",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0002",
+   "base": "v1-l-0002",
+   "document_id": "long-fr-thiers-revolution",
+   "split": "dev",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0002",
+    "document_id": "long-fr-thiers-revolution",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Lorsque les députés se trouvent exclus de leur salle de réunion, quel lieu choisissent-ils pour poursuivre leur délibération ?",
+     "options": [
+      "Une salle de jeu de paume",
+      "Les jardins du château de Marly",
+      "L'hôtel de ville de Paris",
+      "Une église voisine de Versailles"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Après la fermeture de la salle des états, les députés se rendent dans une salle de jeu de paume, dont le propriétaire la cède volontiers. Les autres lieux ne sont mentionnés nulle part dans ce contexte.",
+     "citations": [
+      {
+       "passage_id": "p-0031",
+       "quote": "d'autres proposent la salle du jeu de paume; on s'y rend aussitôt; le maître la cède avec joie.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0012",
+   "base": "v1-l-0012",
+   "document_id": "long-en-ball-great-astronomers",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0012",
+    "document_id": "long-en-ball-great-astronomers",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "When Hipparchus compared the positions of the two equinoxes against the stars at different periods, what did he conclude about their motion?",
+     "options": [
+      "The equinoxes slowly shift against nearby stars, needing about 2,500 years for one full circuit",
+      "The equinoxes slowly shift against nearby stars, needing about 25,000 years for one full circuit",
+      "The equinoxes sweep around the sky once a year, matching the apparent yearly path of the sun",
+      "The equinoxes stay fixed against nearby stars, showing no movement over any measurable period"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Hipparchus found that each equinox moves relative to the stars near it, but so slowly that a complete circuit of the heavens takes about twenty-five thousand years. The other options contradict this slow drift or its stated timescale.",
+     "citations": [
+      {
+       "passage_id": "p-0007",
+       "quote": "he was led to the conclusion that\neach equinox was moving relatively to the stars, though that movement\nwas so slow that twenty five thousand years would necessarily elapse\nbefore a complete circuit of the heavens was accomplished.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0079+wrong_passage",
+   "base": "v1-h-0079",
+   "document_id": "mini-en-plate-tectonics",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0079",
+    "document_id": "mini-en-plate-tectonics",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Which of the following is the largest of the lithospheric plates?",
+     "options": [
+      "The Eurasian plate",
+      "The Pacific plate",
+      "The African plate",
+      "The North American plate"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passage states that the Pacific plate is the largest of all the plates, lying almost entirely beneath the ocean.",
+     "citations": [
+      {
+       "passage_id": "p-0010",
+       "quote": "The Pacific plate is the largest of all and lies almost entirely beneath the ocean, whereas the African plate contains both a large continent and a great deal of seafloor.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0104",
+   "base": "v1-l-0104",
+   "document_id": "halshs-fr-sociologie-recherche",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0104",
+    "document_id": "halshs-fr-sociologie-recherche",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Une équipe de recherche obtient des observations qui contredisent l'interprétation qu'elle avait formulée au départ. Un membre propose de les écarter afin de garder une hypothèse cohérente avec le cadre théorique. Quelle démarche correspond le mieux à la manière dont l'analyse doit traiter ces observations ?",
+     "options": [
+      "Reformuler la problématique de départ sans examiner les données, puisque la recherche doit surtout clore le questionnement initial et ne pas l'ouvrir",
+      "Écarter ces observations contraires, car une hypothèse cohérente avec le cadre théorique doit être conservée pour fonder l'interprétation finale",
+      "Conserver l'hypothèse initiale en ne retenant que les données qui la confirment, afin de produire une interprétation cohérente avec la question posée",
+      "Examiner ces observations contraires, puis confronter l'hypothèse à l'ensemble des résultats disponibles pour la nuancer, la reformuler ou la rejeter"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "L'analyse doit examiner les observations qui contredisent les premières interprétations, et les hypothèses peuvent être étayées, nuancées, reformulées ou rejetées en étant confrontées à l'ensemble des résultats. Les autres démarches écartent ou ignorent les contre-exemples, alors que la recherche ne clôt pas nécessairement un questionnement.",
+     "citations": [
+      {
+       "passage_id": "p-0021",
+       "quote": "examiner les résultats inattendus et les observations qui contredisent les premières interprétations.",
+       "supports_options": [
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0022",
+       "quote": "Leur examen ne consiste pas à rechercher uniquement des éléments qui les confirment, mais à confronter les propositions initiales à l'ensemble des résultats disponibles.",
+       "supports_options": [
+        3
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0006",
+   "base": "v1-h-0006",
+   "document_id": "fiction-en-halvren-tide-clock",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0006",
+    "document_id": "fiction-en-halvren-tide-clock",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "A tide clock built on the same float-and-pipe design as the Halvren clock is fitted at a harbour whose water level rises mainly with rain flowing through a lake, not with the sea tide. What would most likely happen to its readings?",
+     "options": [
+      "The float would rise with rain-swollen water, so the dial would show a height that is not driven by the tide",
+      "The ratchet would lock the main hand, so the dial would stay still regardless of the water level",
+      "The pipe would clog with brackish water, so the float would stop responding to any water at all",
+      "The red hand would reset to zero each hour, so the highest level reached would be lost"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "The float is lifted by river water entering through the pipe, and the pipe only averages the level of the water it is connected to. At a harbour where the level depends mainly on rainfall through a lake, the same mechanism would register that rain-driven rise as if it were tide height, so the readings would mislead pilots. The other options describe mechanical faults the passages never mention.",
+     "citations": [
+      {
+       "passage_id": "p-0002",
+       "quote": "As the tide rises, river water enters the chamber and lifts a hollow float.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0004",
+       "quote": "that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0096",
+   "base": "v1-h-0096",
+   "document_id": "fiction-en-halvren-tide-clock",
+   "split": "dev",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0096",
+    "document_id": "fiction-en-halvren-tide-clock",
+    "difficulty": "hard",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Which of the following statements about the Halvren tide clock's design and history are supported by the available information?",
+     "options": [
+      "The slow wheel turns a full circle for every four feet the water rises, so the dial reads in whole turns of feet.",
+      "The narrow pipe makes the float follow the river's average level, so the Callan Ferry clock failed because its rain-driven lake level misled it.",
+      "Softer pewterine forced the float chamber to be made thicker, which made the clock heavier and required a new oak frame.",
+      "The copper parts were replaced because storm waves cracked the pipe, so the pewterine pipe was made stronger against waves."
+     ],
+     "correct_indices": [
+      1,
+      2
+     ],
+     "explanation": "The narrow pipe averages out waves so the float tracks the mean river level; Callan Ferry's lake level follows rain more than tide, so the clock misreads the tide there. Pewterine resists brackish water but is soft, so the float chamber had to be made twice as thick, adding weight and requiring a new oak frame. The copper was replaced because brackish water corroded it, not because of wave damage, and a four-foot rise turns the slow wheel only a quarter circle.",
+     "citations": [
+      {
+       "passage_id": "p-0003",
+       "quote": "Pewterine resists brackish water far better than copper, but it is soft. The float chamber had to be made twice as thick, which made the clock heavier and required a new oak frame.",
+       "supports_options": [
+        2
+       ]
+      },
+      {
+       "passage_id": "p-0003",
+       "quote": "but the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0004",
+       "quote": "that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "undetermined",
+    "true",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0107+true_distractor",
+   "base": "v1-l-0107",
+   "document_id": "hal-fr-magnetostatique",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "true_distractor",
+   "replay": {
+    "source": "v1-l-0107",
+    "document_id": "hal-fr-magnetostatique",
+    "difficulty": "easy",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Parmi les affirmations suivantes sur les opérateurs différentiels vectoriels (gradient et divergence), lesquelles sont correctes ?",
+     "options": [
+      "La divergence transforme un champ vectoriel en champ scalaire.",
+      "Le gradient est parallèle aux surfaces où la fonction f est constante.",
+      "La divergence transforme un champ scalaire en champ vectoriel.",
+      "Le gradient transforme un champ scalaire en champ vectoriel."
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Le gradient est un opérateur qui transforme un champ scalaire en un champ vectoriel. La divergence, elle, construit un champ scalaire à partir d'un champ vectoriel. Le gradient est au contraire perpendiculaire aux surfaces où f est constante, et la divergence ne part pas d'un champ scalaire.",
+     "citations": [
+      {
+       "passage_id": "p-0019",
+       "quote": "Le gradient est un opérateur ⇒ il opère = il dérive, transforme un champ scalaire en un champ vectoriel.",
+       "supports_options": [
+        3
+       ]
+      },
+      {
+       "passage_id": "p-0022",
+       "quote": "L'opérateur divergence permet de construire un champ scalaire f(M) = divV⃗ à partir d'un champ vectoriel V⃗ (M).",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "true_distractor",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0095+wrong_key",
+   "base": "v1-l-0095",
+   "document_id": "long-en-ball-great-astronomers",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_key",
+   "replay": {
+    "source": "v1-l-0095",
+    "document_id": "long-en-ball-great-astronomers",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Which penalty was Galileo's imprisonment by the Holy Office meant to serve, according to the sentence read to him in 1633, beyond punishing him?",
+     "options": [
+      "It was meant to serve as a warning to others",
+      "It was meant to force him to publish a retraction of his book",
+      "It was meant to exile him permanently from Italy",
+      "It was meant to reward his earlier service to the Church"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The sentence stated that the punishment was imposed so that it would serve both as a punishment to Galileo and as a warning to others. The other options name outcomes the passages do not attribute to the sentence.",
+     "citations": [
+      {
+       "passage_id": "p-0147",
+       "quote": "At the same time it was necessary to mark, in some emphatic manner, the serious offence which had been committed, so that it might serve both as a punishment to Galileo and as a warning to others.",
+       "supports_options": [
+        0
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "key_exact"
+    ],
+    "defect": "wrong_key",
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0056+wrong_passage",
+   "base": "v1-h-0056",
+   "document_id": "mini-fr-revolution-francaise",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0056",
+    "document_id": "mini-fr-revolution-francaise",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Pourquoi le tiers état réclamait-il le vote par tête lors de l'ouverture des états généraux de 1789, alors qu'il supportait l'essentiel des impôts sous l'Ancien Régime ?",
+     "options": [
+      "Il comptait autant de députés que les deux autres ordres réunis, ce qui l'avantageait dans un vote par tête",
+      "Il était exempté de la taille et de la gabelle, ce qui l'avantageait dans un vote par tête",
+      "Il recevait la moitié des sièges du clergé et de la noblesse, ce qui l'avantageait dans un vote par tête",
+      "Il avait financé la guerre d'indépendance américaine, ce qui l'avantageait dans un vote par tête"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Le tiers état demandait le vote par tête parce qu'il disposait d'un nombre de députés égal à celui des deux autres ordres réunis : chaque député votant individuellement, il pouvait l'emporter, alors que le vote par ordre lui aurait donné un seul vote contre deux. Les autres propositions contredisent les passages, qui indiquent au contraire que le tiers état payait l'essentiel des impôts et ne disposait pas de ces avantages.",
+     "citations": [
+      {
+       "passage_id": "p-0004",
+       "quote": "le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0002",
+       "quote": "alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0009",
+   "base": "v1-l-0009",
+   "document_id": "zenodo-en-metadata-guide",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0009",
+    "document_id": "zenodo-en-metadata-guide",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "A research group holds 300 soil datasets grouped into one collection, and later needs to change the licence terms that apply to the whole collection. Which metadata arrangement lets this change be made by editing a single record?",
+     "options": [
+      "One database or spreadsheet holding the metadata for all datasets, with a collection-level record that each dataset is linked to",
+      "A collection reference written into the metadata inside each data file, such as a TIFF or PDF file",
+      "A separate XML or JSON metadata file for each data file, paired with it by a shared filename stem",
+      "A README text file stored in each dataset folder, describing that dataset's licence and location"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "In a database or spreadsheet, datasets in a collection are flagged and pointed to a collection-level record, so changing that one record updates the whole collection. Storing the collection reference inside each file, or in a separate file per dataset, forces every affected file to be edited, and a README per folder also requires editing each folder separately.",
+     "citations": [
+      {
+       "passage_id": "p-0026",
+       "quote": "Only one record (the collection-level record) in the database has to be changed for every dataset in that collection to be changed.",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0025",
+       "quote": "If you write a collection reference into each file and then decide to make a change to it, you have to edit every single affected file.",
+       "supports_options": [
+        1
+       ]
+      },
+      {
+       "passage_id": "p-0025",
+       "quote": "the data is still on the same storage medium, and you still have to open the same number of files to make queries or changes",
+       "supports_options": [
+        2
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-l-0097",
+   "base": "v1-l-0097",
+   "document_id": "long-fr-maspero-egyptologie",
+   "split": "dev",
+   "confidence": "low",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-l-0097",
+    "document_id": "long-fr-maspero-egyptologie",
+    "difficulty": "easy",
+    "type": "multiple",
+    "candidate": {
+     "type": "multiple",
+     "stem": "Parmi les affirmations suivantes sur les travaux de M. Maspero et des publications liées à son action en Égypte, lesquelles sont exactes ?",
+     "options": [
+      "Les Annales du Service des Antiquités ont été fondées en 1899 par M. Loret",
+      "Le traité Égypte (1912) a été publié dans la collection Ars una",
+      "Le musée d'Assiout a été créé en 1905 sous son administration",
+      "Les Causeries d'Égypte ont paru en 1916 après ses articles de vulgarisation"
+     ],
+     "correct_indices": [
+      0,
+      1
+     ],
+     "explanation": "Les Annales du Service des Antiquités ont été fondées en 1899 par M. Loret, et le traité Égypte (1912) a été composé pour la collection Ars una. Le musée d'Assiout date de 1911-1914 et les Causeries d'Égypte de 1906, ce qui rend les deux autres affirmations fausses.",
+     "citations": [
+      {
+       "passage_id": "p-0043",
+       "quote": "dans les _Annales du Service des Antiquités_, fondées en 1899 par M. Loret",
+       "supports_options": [
+        0
+       ]
+      },
+      {
+       "passage_id": "p-0044",
+       "quote": "enfin composa pour la collection _Ars una_ le traité _Égypte_ (1912)",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0101+wrong_passage",
+   "base": "v1-h-0101",
+   "document_id": "fiction-en-halvren-tide-clock",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "wrong_passage",
+   "replay": {
+    "source": "v1-h-0101",
+    "document_id": "fiction-en-halvren-tide-clock",
+    "difficulty": "hard",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Why did the Guild of Pilots keep printed tide tables in use alongside the Halvren tide clock by 1840, given that the clock was installed in the pilots' hall?",
+     "options": [
+      "The tables were more exact than the clock on stormy days, so the Guild stopped relying on the clock.",
+      "The tables could be carried on board ships, a use the fixed clock in the pilots' hall could not serve, even though they were less exact on stormy days.",
+      "The tables let people read the tide from the pilots' hall without walking down to the quay, which was the clock's original purpose.",
+      "The tables replaced the clock's pewterine float chamber, which had grown brittle in brackish water."
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The printed tables were less exact than the clock on stormy days, but they could be carried aboard ship, which the clock installed in the pilots' hall could not be. The clock's own purpose was the hall display, and the brittleness in brackish water belonged to the copper chamber, not the tables.",
+     "citations": [
+      {
+       "passage_id": "p-0003",
+       "quote": "These tables were less exact than the clock on stormy days, but they could be carried on board, which the clock obviously could not.",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": false,
+    "reference_codes": [
+     "faithfulness"
+    ],
+    "defect": "wrong_passage",
+    "neighbour_distance": 1.0
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  },
+  {
+   "id": "v1-h-0050",
+   "base": "v1-h-0050",
+   "document_id": "mini-en-vaccines",
+   "split": "dev",
+   "confidence": "high",
+   "kind": "natural",
+   "replay": {
+    "source": "v1-h-0050",
+    "document_id": "mini-en-vaccines",
+    "difficulty": "medium",
+    "type": "single",
+    "candidate": {
+     "type": "single",
+     "stem": "Which type of white blood cell locates and eliminates a host's own cells after a pathogen has invaded them?",
+     "options": [
+      "B cells",
+      "Cytotoxic T cells",
+      "Helper T cells",
+      "Neutrophils"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Cytotoxic T cells are the lymphocytes that seek out and kill the body's own cells once they are infected. B cells make antibodies, helper T cells coordinate the response, and neutrophils are innate cells that engulf microbes.",
+     "citations": [
+      {
+       "passage_id": "p-0001",
+       "quote": "cytotoxic T cells find and destroy the body's own cells once they are infected",
+       "supports_options": [
+        1
+       ]
+      }
+     ]
+    },
+    "reference_accepted": true,
+    "reference_codes": [],
+    "defect": null,
+    "neighbour_distance": null
+   },
+   "reference": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes"
+  }
+ ],
+ "outcomes": [
+  {
+   "item": "v1-h-0002",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 26.64708795794286
+  },
+  {
+   "item": "v1-l-0068+true_distractor",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 13.465296374983154
+  },
+  {
+   "item": "v1-l-0058",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 26.389146208995953
+  },
+  {
+   "item": "v1-l-0090+true_distractor",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "correct",
+    "incorrect",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 15.712164791999385
+  },
+  {
+   "item": "v1-h-0097",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 12.325000458047725
+  },
+  {
+   "item": "v1-h-0042",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 10.41860158299096
+  },
+  {
+   "item": "v1-l-0084+wrong_key",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 17.162336542038247
+  },
+  {
+   "item": "v1-h-0080",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 10.446197499986738
+  },
+  {
+   "item": "v1-l-0036+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 15.095114999916404
+  },
+  {
+   "item": "v1-h-0061+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 30.45727270899806
+  },
+  {
+   "item": "v1-l-0053",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 19.170263916021213
+  },
+  {
+   "item": "v1-l-0075",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 12.066205417038873
+  },
+  {
+   "item": "v1-l-0037+wrong_key",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 13.194870791980065
+  },
+  {
+   "item": "v1-h-0029",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 17.299995374982245
+  },
+  {
+   "item": "v1-l-0043",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 13.992061040946282
+  },
+  {
+   "item": "v1-h-0010",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": false
+   },
+   "options": [
+    "correct",
+    "correct",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 50.236379666952416
+  },
+  {
+   "item": "v1-l-0016",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 31.120279499911703
+  },
+  {
+   "item": "v1-h-0038",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": false
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 11.743328124983236
+  },
+  {
+   "item": "v1-l-0082",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 25.309997124946676
+  },
+  {
+   "item": "v1-l-0015",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 10.36843333300203
+  },
+  {
+   "item": "v1-l-0002",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 27.70577170792967
+  },
+  {
+   "item": "v1-l-0012",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 8.609382958034985
+  },
+  {
+   "item": "v1-h-0079+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 8.845034166006371
+  },
+  {
+   "item": "v1-l-0104",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 22.697238249937072
+  },
+  {
+   "item": "v1-h-0006",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 12.379488333011977
+  },
+  {
+   "item": "v1-h-0096",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": false
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "correct",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 15.407051666988991
+  },
+  {
+   "item": "v1-l-0107+true_distractor",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "correct"
+   ],
+   "error": null,
+   "latency_s": 13.142422167002223
+  },
+  {
+   "item": "v1-l-0095+wrong_key",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 17.004600833985023
+  },
+  {
+   "item": "v1-h-0056+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 18.114635250065476
+  },
+  {
+   "item": "v1-l-0009",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "incorrect",
+    "incorrect",
+    "not_determinable"
+   ],
+   "error": null,
+   "latency_s": 26.135795708047226
+  },
+  {
+   "item": "v1-l-0097",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "correct",
+    "correct",
+    "not_determinable",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 15.958571832976304
+  },
+  {
+   "item": "v1-h-0101+wrong_passage",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 15.36739516700618
+  },
+  {
+   "item": "v1-h-0050",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "options": [
+    "incorrect",
+    "correct",
+    "incorrect",
+    "incorrect"
+   ],
+   "error": null,
+   "latency_s": 8.572801916045137
+  }
+ ]
+}

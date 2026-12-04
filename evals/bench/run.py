@@ -35,9 +35,10 @@ logger = structlog.get_logger("evals.bench")
 
 # Spend per question when no earlier run of the same configuration exists: the reference
 # configuration measured about 0.002 $ to 0.003 $ per delivered question on 2026-12-02
-# (evals/results/BENCHMARK.md), rounded up for the long documents. The judge costs ~0.018 $.
+# (evals/results/BENCHMARK.md), rounded up for the long documents. The judge cost 0.024 $ a
+# question in its calibration (evals/results/bench-v1/JUDGE_CALIBRATION.md, 2026-12-04).
 DEFAULT_GENERATION_USD = 0.0035
-DEFAULT_JUDGE_USD = 0.018
+DEFAULT_JUDGE_USD = 0.024
 
 
 class BudgetExceeded(Exception):
@@ -342,7 +343,16 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
             + ("-" if cost is None else f"{cost:.4f}")
             + f" | {row['latency_p95_s']:.0f} | {'oui' if row.get('reference') else ''} |"
         )
-    lines += ["", "\\* modifications non commitées au moment du run.", ""]
+    lines += [
+        "",
+        "\\* modifications non commitées au moment du run.",
+        "",
+        "« Clé exacte (juge) » : taux de questions livrées dont le juge confirme la clé, selon la "
+        "définition du PRD §10.1 depuis le 2026-12-04 (avant, règle stricte : non comparable). "
+        "Le juge est calibré pour la clé exacte et la fidélité des citations seulement : "
+        "`evals/results/bench-v1/JUDGE_CALIBRATION.md`.",
+        "",
+    ]
     return "\n".join(lines)
 
 

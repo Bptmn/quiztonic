@@ -74,7 +74,7 @@ flowchart LR
 | **Complet** (33 documents) | Pour une nouvelle référence | ≈ 1,10 $ |
 | **Examen** (17 documents) | Aux grandes étapes seulement, avec une raison écrite | ≈ 0,55 $ |
 
-Le juge de qualité ajoute environ 0,02 $ par question, soit 7 $ pour le niveau complet : il ne tourne pas tant qu'il n'est pas calibré (section 5). Chaque commande payante exige un plafond de dépense et s'arrête quand il est atteint.
+Le juge de qualité ajoute environ 0,024 $ par question : 4,4 $ pour le jeu d'entraînement, 8,7 $ pour le niveau complet, soit environ 8 fois le coût de la génération. Il ne tourne donc pas par défaut (section 5). Chaque commande payante exige un plafond de dépense et s'arrête quand il est atteint.
 
 ## 5. La référence : qui dit qu'une question est bonne ?
 
@@ -100,6 +100,16 @@ D'où la **règle (b)**, adoptée le 2026-12-04 : dans ce cas, la question n'est
 - C'est une **référence de modèles**, pas une vérité humaine. Le score sur Belebele dit à quel point s'y fier, sur des textes courts.
 - **Biais de famille** : Claude juge des questions écrites par un autre modèle Claude. Mistral sert de contrepoids, mais une erreur partagée par les deux passerait. Et l'arbitre est lui aussi un Claude : le second avis désigne les cas discutables plus qu'il ne corrige Claude.
 - **Recommandation** : faire vérifier une dizaine de questions par une personne, plus tard, pour consolider. C'est facultatif ; la page d'annotation reste disponible.
+
+**Le juge, noté à son tour (2026-12-04).** Le juge est un modèle de Google qui note les questions livrées, pour l'évaluation seulement. On l'a comparé à cette référence, et à des erreurs glissées exprès dans de bonnes questions :
+
+- **Bonne réponse exacte** : fiable. Sur le jeu d'examen, il repère 8 questions fausses sur 8 et n'accuse à tort aucune des 22 bonnes.
+- **Citation qui prouve la réponse** : fiable, avec une réserve. Il repère les 11 citations décalées sur 11 et n'accuse à tort qu'une bonne question sur 45, mais presque tous ces défauts étaient grossiers.
+- **Mauvaises réponses plausibles, difficulté, énoncé compréhensible seul** : la référence ne couvre pas ces points. Les notes du juge restent indicatives.
+
+Le juge ne compte plus comme une erreur une mauvaise réponse seulement « impossible à trancher » : c'est la règle (b) du produit qui traite ce cas. Avec l'ancienne règle, il accusait à tort 15 à 20 % des bonnes questions. Détail : [`evals/results/bench-v1/JUDGE_CALIBRATION.md`](../evals/results/bench-v1/JUDGE_CALIBRATION.md).
+
+**Quand le lancer** : pas par défaut. On l'active (`--judge`) sur le jeu d'entraînement quand un changement peut toucher la justesse des réponses (modèle ou prompt de génération ou de vérification), et sur la mesure complète de référence d'une version.
 
 ## 6. Lire un résultat sans se tromper
 
@@ -133,10 +143,12 @@ D'où la **règle (b)**, adoptée le 2026-12-04 : dans ce cas, la question n'est
 | `quiztonic bench annotate-llm` | Annotation par un modèle d'une autre famille | ≈ 0,30 $ |
 | `quiztonic bench belebele-labels` | Score d'un annotateur sur Belebele | 0 $ |
 | `quiztonic bench agreement` | Accord entre annotateurs, qualité du vérifieur | 0 $ |
+| `quiztonic bench judge-calibrate` | Note le juge contre la référence et des erreurs plantées | ≈ 0,85 $ par jeu |
+| `quiztonic bench judge-report` | Réécrit le rapport lisible d'un calibrage du juge | 0 $ |
 
 ## 9. Résultats de référence (version 1)
 
-Configuration mesurée le 2026-12-03 : génération par Claude Haiku 5.5, vérification par gpt-oss-120b (OpenAI). Juge non calibré, donc non lancé.
+Configuration mesurée le 2026-12-03 : génération par Claude Haiku 5.5, vérification par gpt-oss-120b (OpenAI). Juge non lancé : il n'était pas encore calibré.
 
 | Mesure | Résultat |
 |---|---|
@@ -163,7 +175,8 @@ L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`
 
 | Décision | Recommandation | Coût |
 |---|---|---|
-| **Calibrage du juge** sur la référence | Le seuil à atteindre est fixé (PRD N-3 : au moins 8 défauts sur 10 attrapés, au moins 9 bonnes questions sur 10 gardées). | Environ 2 $ |
+| **Le juge dans le benchmark** | Pas par défaut ; l'activer sur le jeu d'entraînement quand un changement touche la justesse des réponses, et sur la mesure complète de référence d'une version (section 5). | ≈ 4,4 $ par jeu d'entraînement, ≈ 8,7 $ en complet |
+| **Vérifier les critères pédagogiques du juge** (mauvaises réponses plausibles, difficulté) | Réutiliser les étiquettes de l'étude de devinabilité pour les mauvaises réponses, et étiqueter un petit échantillon pour la difficulté, une fois la frontière facile/moyen tranchée. | ≈ 1,5 à 2 $, puis ≈ 1 à 1,5 $ |
 | **Facultatif** : une dizaine de questions vérifiées par une personne | Les prendre parmi les 14 en confiance basse. | 0 $, environ une demi-heure |
 
 ## 11. Limites connues
@@ -171,7 +184,7 @@ L'historique de toutes les mesures est dans [`evals/results/bench-v1/HISTORY.md`
 - **Des questions trop faciles à deviner** : sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5, quand le hasard en donne 1 sur 4 (38 % sur les textes aux faits inventés ; voir la section 9 pour l'ancien chiffre de 56 %).
 - **Le délai de 2 minutes par document** fait manquer quelques questions sur les longs documents.
 - **Le vérifieur refuse encore des bonnes questions** : avec la règle (b), il en garde 83 % sur l'échantillon de la référence, sous le seuil de 90 % du PRD. Les questions « Laquelle n'est pas… » ne sont plus produites : la génération les interdit et un contrôle automatique les refuse.
-- **Le juge de qualité n'est pas encore calibré** : ses notes ne sont pas publiées comme des mesures.
+- **Le juge n'est calibré que pour la bonne réponse et la citation** : ses notes sur les mauvaises réponses, la difficulté et l'énoncé ne sont pas publiées comme des mesures. Il est aussi cher : environ 8 fois le coût de la génération.
 - **La référence est faite par des modèles**, sans contrôle humain (section 5).
 - **Le fournisseur exact qui sert chaque modèle** n'est pas encore enregistré avec chaque mesure.
 

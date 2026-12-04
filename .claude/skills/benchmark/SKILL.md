@@ -36,7 +36,7 @@ If `bench-check` (or `test_recorded_ingestion_matches_today_for_committed_files`
 | `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.53 $ |
 | `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.04 $ (measured) |
 
-The judge adds ~0.018 $ per question and is not calibrated until the verifier labels exist (version 1.1.0): leave it off unless asked.
+The judge adds ~0.024 $ per question (~4.4 $ on `dev`, ~8.7 $ on `full`): leave it off unless asked. It is calibrated for `key_exact` (PRD §10.1 definition) and `faithfulness` only, for the pinned configuration (`CALIBRATED_JUDGE` in `evals/report.py`); the other three criteria are indicative. Turn it on for changes that can move answer correctness (generation or verification model or prompt) and for a version's `full` reference. Recalibrate with `bench judge-calibrate` (paid, ~0.85 $ a split; `test` needs `--reason`) after changing the judge model, reasoning or `judge.md`: see `evals/results/bench-v1/JUDGE_CALIBRATION.md`.
 
 ## Running and comparing
 
