@@ -2,6 +2,7 @@ import asyncio
 import uuid
 from collections.abc import Sequence
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -9,7 +10,7 @@ from langchain_core.messages import BaseMessage
 
 import quiztonic.service as service_module
 from quiztonic.config import ReasoningSettings, Settings
-from quiztonic.domain.errors import FocusEmpty
+from quiztonic.domain.errors import FocusEmpty, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
 from quiztonic.generation.runtime import SlotResult
@@ -21,7 +22,7 @@ from quiztonic.service import QuizService
 from tests.graph.conftest import SECTIONS, markdown_course
 from tests.graph.test_graph import always_pass, always_valid, slot_number
 from tests.support.fakes import FakeEmbeddings
-from tests.support.service import CostedModel, build_service
+from tests.support.service import CostedEmbeddings, CostedModel, build_service
 from tests.support.tracing import capture_runs
 
 MD = TextSource(text=markdown_course(SECTIONS), format="markdown")
@@ -110,6 +111,35 @@ async def test_service_falls_back_to_collector_on_hard_timeout(
     result = await generate(service, options=QuizOptions(count=3))
     assert result.report.delivered == 1 and result.report.requested == 3
     assert result.report.partial_reason == "deadline_exceeded"
+
+
+async def test_indexing_slower_than_the_deadline_is_an_upstream_error(settings: Settings) -> None:
+    # N-8: the deadline covers the whole request, the embeddings calls of indexing included.
+    settings = settings.model_copy(
+        update={"generation": settings.generation.model_copy(update={"deadline_s": 0.2})}
+    )
+
+    class StalledEmbeddings(CostedEmbeddings):
+        async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+            await asyncio.sleep(30)
+            return await super().aembed_documents(texts)
+
+    service = build_service(settings, embeddings=StalledEmbeddings())
+    with pytest.raises(UpstreamUnavailable, match="deadline"):
+        await asyncio.wait_for(generate(service), timeout=5)
+
+
+async def test_a_timeout_escaping_the_graph_is_not_taken_for_the_deadline(
+    settings: Settings,
+) -> None:
+    service = build_service(settings)
+
+    async def broken_graph(*args: Any, **kwargs: Any) -> Any:
+        raise TimeoutError("raised by a node, not by the hard stop")
+
+    service._graph = SimpleNamespace(ainvoke=broken_graph)  # type: ignore[assignment]
+    with pytest.raises(TimeoutError, match="raised by a node"):
+        await generate(service)
 
 
 async def test_service_warns_on_unsupported_language(settings: Settings) -> None:
