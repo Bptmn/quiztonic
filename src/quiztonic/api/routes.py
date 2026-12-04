@@ -9,11 +9,11 @@ from pydantic import ValidationError
 from quiztonic import __version__
 from quiztonic.api.auth import require_api_key
 from quiztonic.api.deps import CatalogDep, ServiceDep, SettingsDep
-from quiztonic.api.schemas import Problem, QuizFromTextRequest
+from quiztonic.api.schemas import Problem, QuizFromTextRequest, UrlSourceIn
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
-from quiztonic.domain.sources import FileSource, TextSource
+from quiztonic.domain.sources import FileSource, Source, TextSource, UrlSource
 
 router = APIRouter()
 
@@ -32,8 +32,14 @@ def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
 _TEXT_PROBLEMS = _problems(
     {
         400: "The JSON body is not valid JSON.",
-        413: "Payload or document length above the limits.",
+        413: "Payload, web page or document length above the limits.",
+        415: "The address leads to a file that is not a web page, such as a PDF to send to "
+        "POST /v1/quizzes/from-file.",
         **_COMMON_PROBLEMS,
+        422: "Invalid request, address refused (not a public web page), unusable document or "
+        "no valid question.",
+        502: "The web page could not be fetched.",
+        504: "The web page did not arrive in time.",
     }
 )
 _FILE_PROBLEMS = _problems(
@@ -77,10 +83,15 @@ async def create_quiz(
     service: ServiceDep,
     api_key_id: ApiKeyId,
 ) -> QuizResult:
-    """Generate a quiz from plain text or Markdown."""
-    source = TextSource(
-        text=body.source.text, format="markdown" if body.source.type == "markdown" else "plain"
-    )
+    """Generate a quiz from plain text, Markdown or the address of a public web page."""
+    source: Source
+    if isinstance(body.source, UrlSourceIn):
+        source = UrlSource(url=body.source.url)
+    else:
+        source = TextSource(
+            text=body.source.text,
+            format="markdown" if body.source.type == "markdown" else "plain",
+        )
     return await _generate(service, source, body.options, request, api_key_id)
 
 
@@ -112,7 +123,7 @@ async def create_quiz_from_file(
 
 async def _generate(
     service: ServiceDep,
-    source: TextSource | FileSource,
+    source: Source,
     options: QuizOptions,
     request: Request,
     api_key_id: str,

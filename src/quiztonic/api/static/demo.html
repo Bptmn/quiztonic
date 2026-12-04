@@ -63,7 +63,7 @@ label { font-weight: 600; font-size: 0.92rem; }
 .field { display: grid; gap: 0.35rem; }
 .row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
 .row > .field { flex: 1 1 10rem; min-width: 0; }
-input[type="password"], input[type="number"], select, textarea {
+input[type="password"], input[type="number"], input[type="url"], select, textarea {
   font: inherit;
   color: inherit;
   background: var(--bg);
@@ -174,7 +174,7 @@ details pre {
 <main>
   <header>
     <h1>QuizTonic · interface de test</h1>
-    <p class="muted">Envoie un PDF, un fichier Word ou PowerPoint, une image de texte, un fichier Markdown ou un texte à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
+    <p class="muted">Envoie un PDF, un fichier Word ou PowerPoint, une image de texte, un fichier Markdown, un texte ou l'adresse d'une page web à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
   </header>
 
   <form id="demo-form" class="card" novalidate>
@@ -190,6 +190,7 @@ details pre {
       <div class="tabs" role="radiogroup" aria-labelledby="mode-label">
         <label><input type="radio" name="mode" value="file" checked><span>Fichier</span></label>
         <label><input type="radio" name="mode" value="text"><span>Texte</span></label>
+        <label><input type="radio" name="mode" value="url"><span>Page web</span></label>
       </div>
     </div>
 
@@ -202,6 +203,12 @@ details pre {
     <div class="field" id="text-field" hidden>
       <label for="text">Texte ou Markdown</label>
       <textarea id="text" placeholder="Colle ici au moins quelques paragraphes (500 caractères minimum)."></textarea>
+    </div>
+
+    <div class="field" id="url-field" hidden>
+      <label for="url">Adresse d'une page web publique</label>
+      <input id="url" type="url" inputmode="url" placeholder="https://fr.wikipedia.org/wiki/Cycle_de_l'eau">
+      <p class="muted">Le serveur lit la page lui-même et n'en garde que le texte principal, sans menus ni pied de page. Les pages construites en JavaScript dans le navigateur ne sont pas lues : copie alors leur texte.</p>
     </div>
 
     <div class="row">
@@ -287,6 +294,7 @@ details pre {
     radio.addEventListener("change", () => {
       $("file-field").hidden = mode() !== "file";
       $("text-field").hidden = mode() !== "text";
+      $("url-field").hidden = mode() !== "url";
     });
   }
 
@@ -329,6 +337,13 @@ details pre {
       form.append("file", file);
       form.append("options", JSON.stringify(options));
       return fetch("/v1/quizzes/from-file", { method: "POST", headers, body: form });
+    }
+    if (mode() === "url") {
+      const url = $("url").value.trim();
+      if (!url) throw new Error("Donne l'adresse d'une page web, en https://.");
+      headers["Content-Type"] = "application/json";
+      const body = JSON.stringify({ source: { type: "url", url }, options });
+      return fetch("/v1/quizzes", { method: "POST", headers, body });
     }
     const text = $("text").value.trim();
     if (!text) throw new Error("Colle un texte à transformer en quiz.");
@@ -376,7 +391,8 @@ details pre {
       "div", {},
       el("p", { class: "cite-meta" },
         citation.page ? `Page ${citation.page}` : "Extrait",
-        `${citation.origin === "ocr" ? " (OCR)" : ""} · passage ${citation.passage_id} · justifie ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`),
+        `${citation.origin === "ocr" ? " (OCR)" : ""} · passage ${citation.passage_id} · justifie ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`,
+        ...(citation.url ? [" · ", el("a", { href: citation.url, target: "_blank", rel: "noopener noreferrer" }, "page web")] : [])),
       el("blockquote", {}, citation.quote),
     ));
     const answer = el("div", { class: "answer", hidden: "" },

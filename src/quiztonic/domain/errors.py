@@ -68,6 +68,14 @@ class DocumentUnreadable(QuizTonicError):
     status = 422
 
 
+class UrlNotAllowed(QuizTonicError):
+    """A web page address refused before any request: syntax, scheme, port, or a host that is
+    not on the public web (F-6). The message never says which address a name resolved to."""
+
+    code = "url_not_allowed"
+    status = 422
+
+
 class FocusEmpty(QuizTonicError):
     code = "focus_empty"
     status = 422
@@ -93,6 +101,20 @@ class UpstreamUnavailable(QuizTonicError):
         """Worth one more try: rate limit, provider error, timeout, or no HTTP answer at all."""
         status = self.upstream_status
         return status is None or status in (408, 429) or status >= 500
+
+
+class UrlFetchFailed(QuizTonicError):
+    """The web page could not be fetched: no answer, an HTTP error, too many redirects (F-6)."""
+
+    code = "url_fetch_failed"
+    status = 502
+
+
+class UrlTimeout(QuizTonicError):
+    """The web page did not arrive within the total time limit (F-6)."""
+
+    code = "url_timeout"
+    status = 504
 
 
 class CreditLimitReached(QuizTonicError):

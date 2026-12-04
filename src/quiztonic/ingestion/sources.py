@@ -9,7 +9,9 @@ from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, QuizTonic
 from quiztonic.domain.sources import FileSource as FileSource
 from quiztonic.domain.sources import Source as Source
 from quiztonic.domain.sources import TextSource as TextSource
+from quiztonic.domain.sources import UrlSource as UrlSource
 from quiztonic.ingestion.detect import FileFormat, detect_file
+from quiztonic.ingestion.html import decode_html, html_to_markdown, looks_like_html
 from quiztonic.ingestion.image import read_image
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
@@ -26,6 +28,7 @@ from quiztonic.ingestion.pdf import (
 )
 from quiztonic.ingestion.powerpoint import read_pptx
 from quiztonic.ingestion.segment import build_passages, single_section, split_markdown_sections
+from quiztonic.ingestion.web import WebPage
 from quiztonic.ingestion.word import read_docx
 
 _PAGE_SEPARATOR = "\n\n"
@@ -252,13 +255,40 @@ def read_pages(
     raise ValueError(f"{file_format} is not read page by page")
 
 
+_JAVASCRIPT_ADVICE = (
+    "The page holds little text once its menus, banners and footer are set aside. If it builds "
+    "its content with JavaScript in the browser, QuizTonic cannot read it: copy the page's text "
+    "and send it, or print the page to PDF and send the file."
+)
+
+
+def ingest_page(page: WebPage, limits: Limits) -> Document:
+    """A web page fetched by address (F-6): its main text as Markdown, whose headings make the
+    sections, without pages; the fingerprint is the SHA-256 of the page as received."""
+    markdown = html_to_markdown(decode_html(page.body, page.charset))
+    try:
+        return _text_document(
+            markdown,
+            markdown=True,
+            source_type="html",
+            fingerprint=hashlib.sha256(page.body).hexdigest(),
+            limits=limits,
+            url=page.url,
+        )
+    except DocumentTooShort as exc:
+        raise DocumentTooShort(f"{exc.detail} {_JAVASCRIPT_ADVICE}") from None
+
+
 def ingest(source: Source, limits: Limits) -> Document:
     """Ingest without OCR: offline, free and deterministic (the service adds OCR, F-35).
 
     An upload's format comes from its content (``detect_file``): a Markdown or plain-text file
     is read exactly as the same text sent as JSON (F-40); a Word or PowerPoint file by its
     adapter (F-39); an image, whose text only OCR reads, is a 422 ``no_text_detected`` (F-36).
+    A web page is fetched by the service (``PageFetcher``), then read by ``ingest_page``.
     """
+    if isinstance(source, UrlSource):
+        raise TypeError("a web page is fetched first (PageFetcher), then read by ingest_page")
     if isinstance(source, FileSource):
         detected = detect_file(source.data, source.filename, limits)
         text_source = detected.text_source()
@@ -273,12 +303,24 @@ def ingest(source: Source, limits: Limits) -> Document:
 
 
 def _ingest_text(source: TextSource, limits: Limits) -> Document:
+    """Text sent as JSON, or a text file (F-40). A text that is in fact HTML (DESIGN 4.7:
+    pasted from an editor or a page's source) goes through the extractor of web pages, and the
+    report warns ``html_converted``."""
+    # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
+    fingerprint = hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest()
+    if looks_like_html(source.text):
+        return _text_document(
+            html_to_markdown(source.text),
+            markdown=True,
+            source_type="html",
+            fingerprint=fingerprint,
+            limits=limits,
+        )
     return _text_document(
         source.text,
         markdown=source.format == "markdown",
         source_type=source.format if source.format == "markdown" else "text",
-        # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
-        fingerprint=hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest(),
+        fingerprint=fingerprint,
         limits=limits,
     )
 
@@ -287,9 +329,10 @@ def _text_document(
     raw: str,
     *,
     markdown: bool,
-    source_type: Literal["text", "markdown", "docx"],
+    source_type: Literal["text", "markdown", "docx", "html"],
     fingerprint: str,
     limits: Limits,
+    url: str | None = None,
 ) -> Document:
     if markdown:
         text = normalize_text(raw, keep_line_breaks=True)
@@ -307,4 +350,5 @@ def _text_document(
         language=detect_language(text),
         fingerprint=fingerprint,
         stats=DocumentStats(pages=0, chars=len(text), skipped_pages=[]),
+        url=url,
     )

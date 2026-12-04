@@ -1,6 +1,6 @@
 # QuizTonic
 
-QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, Word, PowerPoint, image, texte ou Markdown).
+QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, Word, PowerPoint, image, texte, Markdown ou page web).
 
 Chaque question cite le passage du document qui la justifie. Un second modèle, d'une autre famille, revérifie les réponses avant livraison.
 Quand ce vérifieur ne peut pas trancher sur une mauvaise réponse, un troisième modèle, qui ne connaît pas la bonne réponse, s'assure qu'aucune autre option n'est défendable ([DESIGN](DESIGN.md) §9.3).
@@ -58,6 +58,12 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
      -d '{"source": {"type": "markdown", "text": "# Photosynthèse\n..."},
           "options": {"count": 5, "difficulty": {"easy": 2, "medium": 2, "hard": 1}}}'
 
+   # Depuis une page web, par son adresse
+   curl -X POST http://localhost:8000/v1/quizzes \
+     -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
+     -d '{"source": {"type": "url", "url": "https://fr.wikipedia.org/wiki/Cycle_de_l%27eau"},
+          "options": {"count": 5}}'
+
    # Depuis un fichier : PDF, Word (.docx), PowerPoint (.pptx), image (.png, .jpg, .webp),
    # Markdown (.md) ou texte (.txt)
    curl -X POST http://localhost:8000/v1/quizzes/from-file \
@@ -67,6 +73,8 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
    ```
 
    Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (image GIF, TIFF, BMP ou HEIC, Excel, OpenDocument, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme, dit quoi envoyer à la place et liste les formats acceptés. Une présentation est lue slide par slide, et les citations donnent le numéro de la slide ; une slide qui ne montre que des images est lue par OCR, comme une page PDF scannée. Une image PNG, JPEG ou WebP (photo de cours, capture d'écran, page scannée) est lue par OCR comme une page ; une photo HEIC d'iPhone est à envoyer en JPEG.
+
+   Une page web est lue par le serveur lui-même : seul son texte principal est gardé (ni menu, ni bandeau, ni pied de page), et chaque citation donne l'adresse de la page. Seules les pages du web public sont lues, en HTML, 5 Mo et 10 secondes au plus ; une adresse qui mène à un PDF reçoit une erreur qui invite à l'envoyer en fichier. Une page construite par JavaScript dans le navigateur n'est pas lue : copiez son texte, ou imprimez-la en PDF. Un HTML collé dans le champ texte est converti de la même façon (avertissement `html_converted`).
 
    La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith ; il figure aussi sur les réponses d'erreur dès que la génération a commencé.
    Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4). Un champ inconnu dans la requête est refusé (422 `validation_error`), un corps qui n'est pas du JSON aussi (400 `invalid_request`).
@@ -102,7 +110,7 @@ Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://local
 ### Utiliser la page
 
 1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
-2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), un document **Word** (`.docx`), une présentation **PowerPoint** (`.pptx`), une **image** PNG, JPEG ou WebP (lue par OCR), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`). La page l'envoie tel quel à `POST /v1/quizzes/from-file`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum).
+2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), un document **Word** (`.docx`), une présentation **PowerPoint** (`.pptx`), une **image** PNG, JPEG ou WebP (lue par OCR), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`). La page l'envoie tel quel à `POST /v1/quizzes/from-file`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum), ou donner l'adresse d'une page web (onglet « Page web »).
 3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
 
 Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, avertissements avec les pages PDF concernées, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.
@@ -140,6 +148,7 @@ QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le
   avec une conservation de 14 jours sur l'offre gratuite, à raison d'une trace par quiz généré. Sans cette variable, aucun appel n'est fait vers LangSmith.
   Les commandes de mesure (`quiztonic quality`, rejeux) ne tracent jamais, même avec cette variable, sauf si on leur passe `--langsmith`.
   Les étapes d'ingestion et d'indexation n'y envoient qu'un résumé (type, tailles, empreinte), jamais le texte complet du document.
+- **Le site d'une page web** dont vous donnez l'adresse : le serveur QuizTonic la télécharge lui-même, en une requête, sans cookie ni identifiant. Les logs et les traces ne gardent que le nom du site, jamais le reste de l'adresse.
 - Les logs de QuizTonic (JSON sur la sortie standard) ne contiennent ni texte de document ni clé.
 
 ### Configurer LangSmith

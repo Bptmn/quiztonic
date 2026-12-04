@@ -6,6 +6,7 @@ from typing import Any
 
 import httpx
 import pytest
+import respx
 import structlog
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
@@ -13,6 +14,7 @@ from pydantic import BaseModel
 from quiztonic.api.app import create_app
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached
+from quiztonic.ingestion.web import PageFetcher
 from quiztonic.observability.logging import configure_logging
 from tests.api.conftest import API_KEY, AUTH
 from tests.graph.conftest import SECTIONS, markdown_course
@@ -234,6 +236,111 @@ async def test_quiz_from_word_file_cites_sections_without_pages(
     assert citations and all(c["page"] is None for c in citations)
 
 
+# --- a web page by address (F-6) -------------------------------------------------------------
+
+PAGE_URL = "https://cours.example.org/sciences"
+PAGE = (
+    "<!DOCTYPE html><html><head><title>Cours</title></head><body>"
+    "<nav><a href='/'>Accueil</a> <a href='/cours'>Tous les cours</a></nav><main><article>"
+    + "".join(f"<h2>{title}</h2><p>{body}</p>" for title, body in SECTIONS)
+    + "</article></main><footer>Mentions légales du site</footer></body></html>"
+).encode()
+
+
+async def _public_dns(host: str, port: int) -> list[str]:
+    if host != "cours.example.org":
+        raise OSError("no such name")
+    return ["93.184.215.14"]
+
+
+@pytest.fixture
+def web_client(api_settings: Settings, make_client: Callable[..., Any]) -> Callable[..., Any]:
+    def factory() -> Any:
+        fetcher = PageFetcher(api_settings.web, resolver=_public_dns)
+        return make_client(api_settings, build_service(api_settings, fetcher=fetcher))
+
+    return factory
+
+
+async def test_quiz_from_web_page_cites_its_address(web_client: Callable[..., Any]) -> None:
+    with respx.mock(using="httpcore") as web:
+        web.get(PAGE_URL).respond(200, headers={"Content-Type": "text/html"}, content=PAGE)
+        async with web_client() as client:
+            r = await client.post(
+                "/v1/quizzes",
+                json={"source": {"type": "url", "url": PAGE_URL}, "options": {"count": 2}},
+                headers=AUTH,
+            )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    citations = [c for q in body["quiz"]["questions"] for c in q["citations"]]
+    assert citations and all(c["url"] == PAGE_URL and c["page"] is None for c in citations)
+    assert "html_converted" not in body["report"]["warnings"]
+    quoted = " ".join(c["quote"] for c in citations)
+    assert "Accueil" not in quoted and "Mentions légales" not in quoted
+
+
+@pytest.mark.parametrize(
+    ("url", "route", "status", "code"),
+    [
+        ("http://127.0.0.1/admin", None, 422, "url_not_allowed"),
+        ("https://inconnu.example.org/", None, 422, "url_not_allowed"),
+        (PAGE_URL, (404, {"Content-Type": "text/html"}, b"absent"), 502, "url_fetch_failed"),
+        (PAGE_URL, (200, {"Content-Type": "application/pdf"}, b"%PDF-1.7"), 415, None),
+        (PAGE_URL, (200, {"Content-Type": "text/html"}, b"<html><body></body></html>"), 422, None),
+    ],
+    ids=["loopback", "unknown-name", "http-404", "pdf", "empty-page"],
+)
+async def test_web_page_problems(
+    web_client: Callable[..., Any],
+    url: str,
+    route: tuple[int, dict[str, str], bytes] | None,
+    status: int,
+    code: str | None,
+) -> None:
+    with respx.mock(using="httpcore", assert_all_called=False) as web:
+        if route is not None:
+            web.get(url).respond(route[0], headers=route[1], content=route[2])
+        async with web_client() as client:
+            r = await client.post(
+                "/v1/quizzes", json={"source": {"type": "url", "url": url}}, headers=AUTH
+            )
+    assert r.status_code == status, r.text
+    problem = r.json()
+    assert problem["code"] == (code or problem["code"])
+    assert "127.0.0.1" not in problem["detail"] or url.startswith("http://127.0.0.1")
+    if status == 415:
+        assert "/v1/quizzes/from-file" in problem["detail"]
+    if route is not None and route[2].startswith(b"<html>"):
+        assert problem["code"] == "document_too_short" and "JavaScript" in problem["detail"]
+
+
+async def test_web_source_needs_an_address_and_nothing_else(
+    api_client: httpx.AsyncClient,
+) -> None:
+    for source in [
+        {"type": "url"},
+        {"type": "url", "url": PAGE_URL, "text": "Bonjour"},
+        {"type": "url", "url": "https://exemple.org/" + "a" * 2048},
+    ]:
+        r = await api_client.post("/v1/quizzes", json={"source": source}, headers=AUTH)
+        assert r.status_code == 422 and r.json()["code"] == "validation_error", source
+
+
+async def test_pasted_html_is_converted_with_a_warning(api_client: httpx.AsyncClient) -> None:
+    text = PAGE.decode().replace("<!DOCTYPE html>", "")
+    r = await api_client.post(
+        "/v1/quizzes",
+        json={"source": {"type": "text", "text": text}, "options": {"count": 2}},
+        headers=AUTH,
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert "html_converted" in body["report"]["warnings"]
+    quoted = " ".join(c["quote"] for q in body["quiz"]["questions"] for c in q["citations"])
+    assert "<p>" not in quoted and "Accueil" not in quoted
+
+
 async def test_quiz_from_powerpoint_file_cites_slide_numbers(
     api_client: httpx.AsyncClient,
 ) -> None:
@@ -344,7 +451,9 @@ async def test_unknown_request_fields_are_422(
     target[field] = "SECRET-UNKNOWN-VALUE"
     r = await api_client.post("/v1/quizzes", json=body, headers=AUTH)
     assert r.status_code == 422 and r.json()["code"] == "validation_error"
-    assert ".".join(("body", *path, field)) in r.json()["detail"]
+    # The source is a union told apart by its type: the path names the kind it was read as.
+    located = ("source", "markdown") if path == ("source",) else path
+    assert ".".join(("body", *located, field)) in r.json()["detail"]
     assert "SECRET-UNKNOWN-VALUE" not in r.text
 
 

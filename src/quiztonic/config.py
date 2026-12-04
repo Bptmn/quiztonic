@@ -138,6 +138,21 @@ class OcrSettings(BaseModel):
     max_output_tokens: int = Field(default=8000, ge=256)
 
 
+class WebSettings(BaseModel):
+    """Web pages fetched by address (F-6, DESIGN section 4.8).
+
+    ``max_mb`` bounds the body, counted after decompression; ``timeout_s`` the whole fetch
+    (resolution, connections, redirects and body), not each read, so that a server sending one
+    byte a second cannot hold a request. ``enabled`` turns the URL source off, as on a server
+    whose outbound traffic does not go through an egress filter yet (DESIGN section 4.8).
+    """
+
+    enabled: bool = True
+    max_mb: int = Field(default=5, ge=1, le=20)
+    timeout_s: float = Field(default=10, gt=0, le=60)
+    max_redirects: int = Field(default=3, ge=0, le=10)
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="QUIZTONIC_",
@@ -159,6 +174,7 @@ class Settings(BaseSettings):
     generation: GenerationSettings = Field(default_factory=GenerationSettings)
     limits: Limits = Field(default_factory=Limits)
     ocr: OcrSettings = Field(default_factory=OcrSettings)
+    web: WebSettings = Field(default_factory=WebSettings)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     demo_enabled: bool = True
     log_format: LogFormat = "auto"

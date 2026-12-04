@@ -1,8 +1,8 @@
 """Request and error DTOs of the public API (the success response is ``QuizResult``)."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from quiztonic.domain.options import QuizOptions
 
@@ -14,11 +14,25 @@ class TextSourceIn(BaseModel):
     text: str
 
 
+class UrlSourceIn(BaseModel):
+    """A public web page, fetched by the server (F-6)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["url"]
+    url: str = Field(
+        max_length=2048,
+        description="Address of a public web page, starting with https:// or http://. Only its "
+        "main text is read, without menus, banners or footer; pages built by JavaScript in the "
+        "browser are not supported.",
+    )
+
+
 class QuizFromTextRequest(BaseModel):
     # Unknown fields are rejected with a 422 (N-14), at every level of the request.
     model_config = ConfigDict(extra="forbid")
 
-    source: TextSourceIn
+    source: Annotated[TextSourceIn | UrlSourceIn, Field(discriminator="type")]
     options: QuizOptions = QuizOptions()
 
 

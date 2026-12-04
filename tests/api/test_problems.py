@@ -125,10 +125,13 @@ DOMAIN_ERRORS = [
     ("PdfUnreadable", "pdf_unreadable", 422),
     ("DocumentUnreadable", "document_unreadable", 422),
     ("NoTextDetected", "no_text_detected", 422),
+    ("UrlNotAllowed", "url_not_allowed", 422),
     ("FocusEmpty", "focus_empty", 422),
     ("NoValidQuestion", "no_valid_question", 422),
+    ("UrlFetchFailed", "url_fetch_failed", 502),
     ("UpstreamUnavailable", "upstream_unavailable", 503),
     ("CreditLimitReached", "credit_limit_reached", 503),
+    ("UrlTimeout", "url_timeout", 504),
 ]
 
 

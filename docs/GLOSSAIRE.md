@@ -121,6 +121,8 @@ Deux petits glossaires plus anciens existent aussi : [PRD §14.1](../PRD.md) et 
   *Où : PRD §10.1, §10.3, N-3.*
 - **Slot** (créneau) : une question à produire dans le plan, avec sa zone, sa difficulté et son type. « Slot » et « créneau » désignent la même chose. Un slot enchaîne génération, pré-contrôles, vérification et régénérations ; s'il échoue pour de bon, un slot de remplacement prend sa place.
   *Où : DESIGN §6, §7.1, §7.2, §9.5.*
+- **SSRF** (*server-side request forgery*, requête interne forcée) : une adresse donnée par un client qui fait lire au serveur une machine de son propre réseau (service de métadonnées du cloud, base de données, page d'administration). QuizTonic ne lit une page web qu'après avoir vérifié que son adresse, et chaque redirection, mène au web public, et se connecte à l'adresse même qu'il a vérifiée ; un pare-feu de sortie s'y ajoutera avant l'ouverture publique.
+  *Où : DESIGN §4.8, C-42 ; PRD F-6, N-14.*
 - **Split** (jeu `dev`, jeu `test`) : le partage des documents du banc qualité en deux jeux. `dev`, le jeu d'entraînement (16 documents), sert aux réglages autant qu'on veut. `test`, le jeu d'examen (17 documents), ne se lit qu'aux grandes étapes, 3 fois au plus par version du banc, avec une raison écrite : sinon on finirait par régler QuizTonic pour lui.
   *Où : DESIGN §15.1, C-25 ; PRD N-1.*
 

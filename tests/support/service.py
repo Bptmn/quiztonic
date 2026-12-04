@@ -7,6 +7,7 @@ from langchain_core.runnables import RunnableLambda
 from langchain_core.runnables.config import var_child_runnable_config
 
 from quiztonic.config import Settings
+from quiztonic.ingestion.web import PageFetcher
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.service import QuizService
@@ -84,10 +85,12 @@ def build_service(
     traced: bool = False,
     ocr: ScriptedVisionModel | None = None,
     embeddings: CostedEmbeddings | None = None,
+    fetcher: PageFetcher | None = None,
 ) -> QuizService:
     """``traced=True`` routes each model call through a LangChain runnable (``TracedModel``).
 
-    Without ``ocr``, the service has no vision model and reads PDFs without OCR.
+    Without ``ocr``, the service has no vision model and reads PDFs without OCR. ``fetcher``
+    fetches web pages (a fake resolver, with respx in front of httpcore).
     """
     model = TracedModel if traced else CostedModel
     verifier = model("test/verifier", ver, "verification")
@@ -101,4 +104,5 @@ def build_service(
             ocr=ocr,
         ),
         embeddings=embeddings or CostedEmbeddings(),
+        fetcher=fetcher,
     )
