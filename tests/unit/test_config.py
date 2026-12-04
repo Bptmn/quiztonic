@@ -217,3 +217,54 @@ def test_log_format_defaults_to_auto_and_reads_env(monkeypatch: pytest.MonkeyPat
     monkeypatch.setenv("QUIZTONIC_LOG_FORMAT", "pretty")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "QUIZTONIC_MODELS__GENERATON",
+        "QUIZTONIC_REASONING__VERIFICATON",
+        "QUIZTONIC_GENERATION__DEADLINE",
+        "QUIZTONIC_LIMITS__MAX_FILE",
+        "QUIZTONIC_OCR__ENABLE",
+        "QUIZTONIC_WEB__TIMEOUT",
+    ],
+)
+def test_unknown_nested_setting_fails_at_startup(
+    monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    # A typo in a nested setting must not leave the API on the default value without a word.
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv(name, "secret-value-7f3a")
+    with pytest.raises(ValidationError) as info:
+        Settings(_env_file=None)
+    [error] = info.value.errors()
+    assert error["type"] == "extra_forbidden"
+    assert error["loc"] == tuple(name.removeprefix("QUIZTONIC_").lower().split("__"))
+    assert "secret-value-7f3a" not in str(info.value)
+
+
+def test_unknown_nested_setting_in_the_env_file_fails(tmp_path: Path) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        f"OPENROUTER_API_KEY=sk-or-test\nQUIZTONIC_API_KEY_HASHES={HASH_A}\n"
+        "QUIZTONIC_MODELS__GENERATON=mistralai/mistral-small-2603\n"
+    )
+    with pytest.raises(ValidationError, match="extra_forbidden|Extra inputs"):
+        Settings(_env_file=env_file)
+
+
+def test_env_example_holds_only_known_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Every line of .env.example, commented ones included, must name a real setting.
+    example = Path(__file__).parents[2] / ".env.example"
+    lines = [line.lstrip("# ").strip() for line in example.read_text().splitlines()]
+    assignments = dict(
+        line.split("=", 1) for line in lines if line.startswith("QUIZTONIC_") and "=" in line
+    )
+    assert "QUIZTONIC_MODELS__GENERATION" in assignments
+    for name, value in assignments.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    Settings(_env_file=None)
