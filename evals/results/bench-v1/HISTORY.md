@@ -1,6 +1,6 @@
 # Historique du benchmark bench-v1
 
-Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` par `quiztonic bench run` (ne pas éditer à la main). « Réf. » marque les runs de référence. Comparer deux runs : `quiztonic bench compare`.
+Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` par `quiztonic quality run` (ne pas éditer à la main). « Réf. » marque les runs de référence. Comparer deux runs : `quiztonic quality compare`.
 
 | Date | Run | Version | Niveau | Config | Commit | Livraison | Rejet 1er essai | Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -18,6 +18,7 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge` | 1.2.0 | dev | `5a5c6f66` | `9dccb956`* | 98.9% | 18.8% | 90.3% | - | 0.0019 | 98 | 13% |  |
 | 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-2` | 1.2.0 | dev | `f6d0da0a` | `8f838587` | 100.0% | 19.6% | 92.8% | - | 0.0020 | 106 | - |  |
 | 2026-12-04 | `2026-12-04_dev_5a5c6f66_nojudge-2` | 1.2.0 | dev | `5a5c6f66` | `8f838587`* | 100.0% | 23.8% | 88.6% | - | 0.0020 | 112 | - |  |
+| 2026-12-04 | `2026-12-04_dev_f6d0da0a_nojudge-3` | 1.2.0 | dev | `f6d0da0a` | `223b2af6` | 97.8% | 23.5% | 92.5% | - | 0.0021 | 120 | - | oui |
 
 \* modifications non commitées au moment du run.
 
