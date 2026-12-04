@@ -66,10 +66,18 @@ def candidate_exclusion(
         return f"même famille que le juge ({family}) : le juge ne doit pas noter son propre modèle"
     generator = model_family(overridden.models.generation)
     verifier = model_family(overridden.models.verification)
-    if generator == verifier and not settings.allow_same_family:
+    if settings.allow_same_family:
+        return None
+    if generator == verifier:
         return (
             f"la génération et la vérification partageraient la même famille ({generator}) : "
             "la règle de familles distinctes l'interdit"
+        )
+    blind = model_family(overridden.models.blind)
+    if blind in {generator, verifier}:
+        return (
+            f"même famille que le solveur à l'aveugle ({blind}) : la règle de familles distinctes "
+            "l'interdit (changez QUIZTONIC_MODELS__BLIND pour ce banc)"
         )
     return None
 

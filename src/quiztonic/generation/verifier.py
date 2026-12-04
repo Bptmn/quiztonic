@@ -27,7 +27,7 @@ def format_question(candidate: CandidateQuestion) -> str:
     return "\n".join(lines)
 
 
-async def gather_evidence(
+async def evidence_passage_ids(
     index: PassageIndex,
     document: Document,
     stem: str,
@@ -36,12 +36,23 @@ async def gather_evidence(
 ) -> list[str]:
     """Top-``k`` passages of the whole document for each "stem + option" query (§5.3).
 
-    Returns formatted passage blocks, deduplicated, in document order. All queries are
-    embedded in one call.
+    Returns passage ids, deduplicated, in document order. All queries are embedded in one call.
     """
     vectors = await index.embed_many([f"{stem} {option}" for option in options])
     found = {passage_id for vector in vectors for passage_id, _ in index.search(vector, k)}
-    return [format_passage(document, p.id) for p in document.passages if p.id in found]
+    return [p.id for p in document.passages if p.id in found]
+
+
+async def gather_evidence(
+    index: PassageIndex,
+    document: Document,
+    stem: str,
+    options: Sequence[str],
+    k: int = EVIDENCE_K,
+) -> list[str]:
+    """The evidence passages of ``evidence_passage_ids``, as formatted passage blocks."""
+    ids = await evidence_passage_ids(index, document, stem, options, k)
+    return [format_passage(document, pid) for pid in ids]
 
 
 def build_verification_messages(
@@ -70,18 +81,23 @@ async def verify_candidate(
     citations: Sequence[Citation],
     *,
     slot: Slot,
+    evidence_ids: Sequence[str] | None = None,
 ) -> Verification:
     """Ask the verification model to judge every option and the four criteria.
 
+    ``evidence_ids`` are the evidence passages when already gathered (``evidence_passage_ids``).
     Raises whatever the model raises; the graph turns it into a failed attempt.
     """
     cited_ids = list(dict.fromkeys(citation.passage_id for citation in citations))
-    evidence = await gather_evidence(ctx.index, ctx.document, candidate.stem, candidate.options)
+    if evidence_ids is None:
+        evidence_ids = await evidence_passage_ids(
+            ctx.index, ctx.document, candidate.stem, candidate.options
+        )
     messages = build_verification_messages(
         ctx.document,
         candidate,
         cited_ids,
-        evidence,
+        [format_passage(ctx.document, pid) for pid in evidence_ids],
         difficulty=slot.difficulty,
         question_type=slot.type,
     )
@@ -93,8 +109,18 @@ async def verify_candidate(
     )
 
 
-def aggregate(candidate: CandidateQuestion, verification: Verification) -> Outcome:
-    """Combine option verdicts and criteria; the key check is computed here, not by the LLM."""
+def aggregate(
+    candidate: CandidateQuestion, verification: Verification, *, strict: bool = False
+) -> Outcome:
+    """Combine option verdicts and criteria; the key check is computed here, not by the LLM.
+
+    The key passes when the options judged correct are exactly the declared key (rule (b), §9.3):
+    a distractor the verifier could not determine no longer rejects the question by itself, it is
+    returned in ``Outcome.undetermined`` for the blind check. A key option it could not determine
+    is not judged correct, so it still fails the key. ``strict`` is the rule before v0.18, kept
+    for the offline tools that compare with earlier reports: any undetermined option fails the
+    key and ``undetermined`` stays empty.
+    """
     indexes = [verdict.index for verdict in verification.options]
     if sorted(indexes) != [0, 1, 2, 3]:
         return Outcome(
@@ -111,7 +137,7 @@ def aggregate(candidate: CandidateQuestion, verification: Verification) -> Outco
     undetermined = {v.index for v in verification.options if v.status == "not_determinable"}
     expected = set(candidate.correct_indices)
     disagreeing = judged_correct ^ expected
-    if disagreeing or undetermined:
+    if disagreeing or (strict and undetermined):
         parts: list[str] = []
         if disagreeing:
             parts.append(f"verifier disagrees on options {sorted(disagreeing)}")
@@ -127,4 +153,5 @@ def aggregate(candidate: CandidateQuestion, verification: Verification) -> Outco
     for code, verdict in criteria:
         if not verdict.passed:
             failures.append(Failure(code, verdict.rationale))
-    return Outcome(accepted=not failures, failures=failures)
+    pending = () if strict or disagreeing else tuple(sorted(undetermined))
+    return Outcome(accepted=not failures, failures=failures, undetermined=pending)

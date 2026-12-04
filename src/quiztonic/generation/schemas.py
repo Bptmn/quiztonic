@@ -1,4 +1,4 @@
-"""Structured-output schemas for the generator and the verifier (strict: all fields required)."""
+"""Structured-output schemas of the generator, verifier and blind solver (all fields required)."""
 
 from typing import Literal
 
@@ -38,3 +38,15 @@ class Verification(BaseModel):
     distractors_plausible: CriterionVerdict
     difficulty_matches: CriterionVerdict
     self_contained: CriterionVerdict
+
+
+class BlindOption(BaseModel):
+    index: int
+    defensible: bool
+    rationale: str
+
+
+class BlindSolution(BaseModel):
+    """The blind solver's judgement of every option, indexed as shown (shuffled)."""
+
+    options: list[BlindOption]

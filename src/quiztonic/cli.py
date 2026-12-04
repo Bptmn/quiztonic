@@ -585,7 +585,6 @@ def blind_solve_command(
     sys.path.insert(0, str(Path.cwd()))
     from collections import Counter
 
-    from evals.benchmark import Candidate, apply_candidate
     from evals.blind import items_from_replay, items_from_runs, run_blind, unique_items
     from evals.key_rules import group_runs, load_replays
     from evals.replay import ingest_documents
@@ -618,7 +617,12 @@ def blind_solve_command(
         ids = [item.document_id for item in items if item.suite == suite]
         for document_id, document in ingest_documents(ids, suite, base, DATASETS_DIR).items():
             documents[(suite, document_id)] = document
-    settings = apply_candidate(base, "verification", Candidate(model=model, reasoning=reasoning))
+    settings = base.model_copy(
+        update={
+            "models": base.models.model_copy(update={"blind": model}),
+            "reasoning": base.reasoning.model_copy(update={"blind": reasoning}),
+        }
+    )
 
     async def _run() -> object:
         from quiztonic.wiring import open_wiring
@@ -633,12 +637,12 @@ def blind_solve_command(
             return await run_blind(
                 items=items,
                 documents=documents,
-                model=wiring.models.verification,
+                model=wiring.models.blind,
                 embeddings=wiring.embeddings,
                 reasoning=reasoning,
                 budget_usd=budget_usd,
                 concurrency=concurrency,
-                timeout_s=settings.generation.llm_timeout_s,
+                timeout_s=settings.generation.blind_timeout_s,
                 seed=seed,
                 out_dir=out,
             )

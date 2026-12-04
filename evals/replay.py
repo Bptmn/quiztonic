@@ -257,7 +257,7 @@ async def replay_item(
         )
         for verdict in verification.options
     ]
-    outcome = aggregate(candidate, verification)
+    outcome = aggregate(candidate, verification, strict=True)
     codes = sorted({failure.code for failure in outcome.failures})
     if INVALID_OUTPUT in codes:
         return ReplayOutcome(**identity, accepted=None, codes=[], error=INVALID_OUTPUT)

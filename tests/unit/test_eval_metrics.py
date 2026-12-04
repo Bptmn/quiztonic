@@ -8,7 +8,7 @@ from evals.judge import judge_question
 from evals.metrics import deterministic_metrics
 from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Citation, Question, Quiz
-from quiztonic.domain.report import CostBreakdown, GenerationReport, QuizResult
+from quiztonic.domain.report import BlindCheckReport, CostBreakdown, GenerationReport, QuizResult
 from quiztonic.generation.schemas import Verification
 from tests.graph.conftest import SECTIONS, ingest_markdown, markdown_course
 from tests.graph.test_graph import verdict
@@ -53,6 +53,7 @@ def _result(questions: list[Question], *, requested: int, first_pass: int) -> Qu
         replacements=0,
         first_pass_rejections=first_pass,
         rejections={},
+        blind_check=BlindCheckReport(checked=0, rejected=0, failed=0),
         coverage=0.75,
         cost=CostBreakdown(total_usd=0.042, complete=True, by_task={}),
         latency_ms=12_500,

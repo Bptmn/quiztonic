@@ -1,4 +1,4 @@
-"""Steps of the ``solve_slot`` subgraph and its ``can_retry`` router (DESIGN section 7.1).
+"""Steps of the ``solve_slot`` subgraph and its routers (DESIGN section 7.1).
 
 Every step that fails routes through ``can_retry`` (-> ``generate`` or ``give_up``). Expected
 model failures are caught inside the nodes; a node-level ``NodeTimeoutError`` (the backstop
@@ -11,6 +11,7 @@ event loop. ``run_prechecks`` and ``give_up`` only read immutable data and stay 
 """
 
 import operator
+import time
 from collections.abc import Awaitable, Callable
 from typing import Annotated, Literal, TypedDict
 
@@ -21,15 +22,17 @@ from langgraph.types import Command
 
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError
 from quiztonic.domain.quiz import Citation
+from quiztonic.generation.blind import blind_check as run_blind_check
 from quiztonic.generation.checks import AttemptRecord, Failure, FailureCode, precheck
 from quiztonic.generation.generator import generate_candidate
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.runtime import GenerationContext, SlotResult
 from quiztonic.generation.schemas import CandidateQuestion
-from quiztonic.generation.verifier import aggregate, verify_candidate
+from quiztonic.generation.verifier import aggregate, evidence_passage_ids, verify_candidate
 from quiztonic.llm.port import ModelOutputError
 
 SlotRoute = Literal["generate", "give_up"]
+VerifiedRoute = Literal["blind_check", "accept", "generate", "give_up"]
 _MODEL_ERRORS = (ModelOutputError, TimeoutError, QuizTonicError)
 
 logger = structlog.get_logger("quiztonic.generation")
@@ -40,10 +43,14 @@ class SlotState(TypedDict, total=False):
     attempt: int  # generation attempts started so far
     candidate: CandidateQuestion | None  # latest candidate, shown back on regeneration
     citations: list[Citation] | None  # citations resolved by the prechecks
+    evidence_ids: list[str]  # evidence passages the verifier saw, shown to the blind solver
+    undetermined: list[int]  # distractors the verifier left undetermined: blind check pending
     failures: list[Failure]  # every failure of every attempt, in order
     history: list[AttemptRecord]  # every failed attempt with its candidate, in order
     feedback: list[Failure]  # failures of the latest attempt, fed to the next generation
     upstream_errors: int  # upstream errors and model-call timeouts
+    blind_checks: int  # candidates sent to the blind solver
+    blind_failures: int  # blind calls that failed, timed out or returned unusable output
     step_ok: bool  # outcome of the latest step, drives routing
     results: Annotated[list[SlotResult], operator.add]
 
@@ -78,6 +85,13 @@ def proceed_or_retry(
         return next_step if state.get("step_ok") else await can_retry(state, runtime)
 
     return route
+
+
+async def after_verify(state: SlotState, runtime: Runtime[GenerationContext]) -> VerifiedRoute:
+    """Router after ``verify``: the blind check when a distractor stayed undetermined."""
+    if not state.get("step_ok"):
+        return await can_retry(state, runtime)
+    return "blind_check" if state.get("undetermined") else "accept"
 
 
 def _rejected(state: SlotState, failures: list[Failure]) -> SlotState:
@@ -179,19 +193,87 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
 
 
 async def verify(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
+    ctx = runtime.context
     candidate = _candidate(state)
     try:
+        evidence_ids = await evidence_passage_ids(
+            ctx.index, ctx.document, candidate.stem, candidate.options
+        )
         verification = await verify_candidate(
-            runtime.context, candidate, _citations(state), slot=state["slot"]
+            ctx, candidate, _citations(state), slot=state["slot"], evidence_ids=evidence_ids
         )
     except _MODEL_ERRORS as exc:
         return _model_call_failed(
-            state, runtime.context, exc, "verifier_output_invalid", attempt=state["attempt"]
+            state, ctx, exc, "verifier_output_invalid", attempt=state["attempt"]
         )
     outcome = aggregate(candidate, verification)
     if not outcome.accepted:
         return _rejected(state, outcome.failures)
-    return {"step_ok": True}
+    return {
+        "step_ok": True,
+        "evidence_ids": evidence_ids,
+        "undetermined": list(outcome.undetermined),
+    }
+
+
+def _blind_counts(state: SlotState, *, failed: bool) -> SlotState:
+    return {
+        "blind_checks": state.get("blind_checks", 0) + 1,
+        "blind_failures": state.get("blind_failures", 0) + int(failed),
+    }
+
+
+async def blind_check(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
+    """Rule (b): reject when the blind solver finds an option outside the key defensible.
+
+    A failed, timed-out or unusable blind call rejects the question too, like any model call
+    of the attempt: nothing confirms the undetermined distractor is wrong. Its candidate is
+    still kept in the slot history.
+    """
+    ctx = runtime.context
+    candidate = _candidate(state)
+    started = time.monotonic()
+    try:
+        verdict = await run_blind_check(
+            ctx,
+            candidate,
+            _citations(state),
+            state.get("evidence_ids", []),
+            slot=state["slot"],
+            attempt=state["attempt"],
+        )
+    except _MODEL_ERRORS as exc:
+        failed = _model_call_failed(
+            state, ctx, exc, "blind_output_invalid", attempt=state["attempt"]
+        )
+        record = failed["history"][-1]
+        failed["history"] = [
+            *failed["history"][:-1],
+            AttemptRecord(record.attempt, candidate, record.failures),
+        ]
+        _log_blind(state, started, outcome=record.failures[0].code)
+        return {**failed, **_blind_counts(state, failed=True)}
+    outside = [i for i in verdict.defensible if i not in candidate.correct_indices]
+    _log_blind(state, started, outcome="rejected" if outside else "accepted")
+    if outside:
+        reasons = " ".join(f"Option {i}: {verdict.rationales[i]}" for i in outside)
+        failure = Failure(
+            "blind_defensible", f"defensible options outside the key {outside}. {reasons}"
+        )
+        return {**_rejected(state, [failure]), **_blind_counts(state, failed=False)}
+    return {"step_ok": True, **_blind_counts(state, failed=False)}
+
+
+def _log_blind(state: SlotState, started: float, *, outcome: str) -> None:
+    """One line per blind call, to measure its latency and outcome; never any content."""
+    logger.info(
+        "blind_checked",
+        slot_id=state["slot"].id,
+        attempt=state["attempt"],
+        undetermined=state.get("undetermined", []),
+        outcome=outcome,
+        elapsed_ms=round((time.monotonic() - started) * 1000),
+    )
 
 
 def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResult:
@@ -201,6 +283,8 @@ def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResu
         attempts=state["attempt"],
         failures=[failure.code for failure in state.get("failures", [])],
         upstream_errors=state.get("upstream_errors", 0),
+        blind_checks=state.get("blind_checks", 0),
+        blind_failures=state.get("blind_failures", 0),
         history=state.get("history", []),
     )
     # One line per slot so a run can be diagnosed without a trace; codes only, never content.
@@ -215,6 +299,7 @@ def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResu
         attempts=result.attempts,
         failures=result.failures,
         upstream_errors=result.upstream_errors,
+        blind_checks=result.blind_checks,
     )
     return result
 
@@ -247,4 +332,6 @@ async def on_node_timeout(
     attempt = state["attempt"] + 1 if error.node == "generate" else state["attempt"]
     update = _call_failed(state, failure, attempt=attempt, upstream=True)
     update["attempt"] = attempt
+    if error.node == "blind_check":
+        update.update(_blind_counts(state, failed=True))
     return Command(update=update, goto=_retry_route(attempt, runtime.context))

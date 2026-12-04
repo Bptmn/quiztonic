@@ -274,9 +274,12 @@ def test_smoke_messages_render_with_the_shared_definitions() -> None:
     from quiztonic.llm.openrouter import _smoke_messages
 
     cases = _smoke_messages()
-    assert set(cases) == {"generation", "verification", "judge"}
+    assert set(cases) == {"generation", "verification", "judge", "blind"}
     assert DIFFICULTY_RUBRIC in str(cases["generation"][1][0].content)
-    for _, messages in cases.values():
+    assert "Correct indices" not in str(cases["blind"][1][-1].content)  # never the key
+    for task, (_, messages) in cases.items():
+        if task == "blind":
+            continue
         assert f"easy ({DIFFICULTY_DEFINITIONS['easy']})" in str(messages[-1].content) + str(
             messages[0].content
         )

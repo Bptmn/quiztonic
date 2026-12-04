@@ -30,6 +30,14 @@ class CostBreakdown(_Frozen):
     provider_billed_usd: float = 0.0
 
 
+class BlindCheckReport(_Frozen):
+    """Blind check of undetermined options (rule (b)): questions sent, and why it rejected some."""
+
+    checked: int  # candidates sent to the blind solver
+    rejected: int  # another option judged defensible (rejection code ``blind_defensible``)
+    failed: int  # call failed, timed out or returned unusable output (also a rejection)
+
+
 class GenerationReport(_Frozen):
     requested: int
     delivered: int
@@ -40,6 +48,7 @@ class GenerationReport(_Frozen):
     replacements: int
     first_pass_rejections: int
     rejections: dict[str, int]
+    blind_check: BlindCheckReport
     coverage: float
     cost: CostBreakdown
     latency_ms: int

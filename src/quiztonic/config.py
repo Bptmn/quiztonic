@@ -28,19 +28,47 @@ class ModelSettings(BaseModel):
     verification: str = "openai/gpt-oss-120b"
     embeddings: str = "openai/text-embedding-3-small"
     judge: str = "google/gemini-4-hydrogen"
+    # Blind check of undetermined options (DESIGN section 9.3): a third family, unlike both the
+    # generator and the verifier (evals/results/UNDETERMINED.md).
+    blind: str = "deepseek/deepseek-v4-flash-0731"
+
+
+def family_errors(models: ModelSettings) -> list[str]:
+    """Family clashes between the generation, verification and blind-check models (D7).
+
+    The blind solver judges the options the verifier could not determine, without the key: from
+    the generator's family it would share the blind spot that let it write the distractor, and
+    from the verifier's family the one that left the option undetermined.
+    """
+    generator = model_family(models.generation)
+    verifier = model_family(models.verification)
+    blind = model_family(models.blind)
+    errors: list[str] = []
+    if generator == verifier:
+        errors.append(f"generation and verification models share the same family ({generator!r})")
+    if blind in (generator, verifier):
+        errors.append(
+            f"the blind-check model must not share a family with the generation or "
+            f"verification model ({blind!r})"
+        )
+    return errors
 
 
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"]
 
 
 class ReasoningSettings(BaseModel):
-    """Per-task OpenRouter reasoning effort; unset keeps the model's own default."""
+    """Per-task OpenRouter reasoning effort; unset keeps the model's own default.
+
+    The blind solver defaults to ``low``, the effort measured in evals/results/UNDETERMINED.md.
+    """
 
     generation: ReasoningEffort | None = None
     verification: ReasoningEffort | None = None
     judge: ReasoningEffort | None = None
+    blind: ReasoningEffort | None = "low"
 
-    @field_validator("generation", "verification", "judge", mode="before")
+    @field_validator("generation", "verification", "judge", "blind", mode="before")
     @classmethod
     def _blank_means_unset(cls, value: object) -> object:
         """An empty variable (``QUIZTONIC_REASONING__X=``) keeps the model's default."""
@@ -69,6 +97,7 @@ class GenerationSettings(BaseModel):
     max_concurrency: int = Field(default=10, ge=1)
     min_attempt_s: float = Field(default=15, ge=0)
     llm_timeout_s: float = Field(default=60, gt=0)
+    blind_timeout_s: float = Field(default=60, gt=0)
 
 
 class Settings(BaseSettings):
@@ -114,11 +143,9 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _reject_same_family(self) -> Self:
-        generator = model_family(self.models.generation)
-        verifier = model_family(self.models.verification)
-        if generator == verifier and not self.allow_same_family:
+        if not self.allow_same_family and (errors := family_errors(self.models)):
             raise ValueError(
-                f"generation and verification models share the same family ({generator!r}); "
-                "use different families or set QUIZTONIC_ALLOW_SAME_FAMILY=true"
+                "; ".join(errors)
+                + "; use different families or set QUIZTONIC_ALLOW_SAME_FAMILY=true"
             )
         return self

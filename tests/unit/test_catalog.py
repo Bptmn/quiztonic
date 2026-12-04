@@ -4,10 +4,13 @@ import respx
 from quiztonic.config import Settings
 from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL, check_catalog, model_family
 
+_BLIND = "deepseek/blind"
+
 
 def _settings(
-    *, same_family: bool = False, reasoning: dict[str, str] | None = None, **models: str
+    *, same_family: bool = False, reasoning: dict[str, str | None] | None = None, **models: str
 ) -> Settings:
+    """Test settings; the blind model's reasoning is unset unless ``reasoning`` sets it."""
     payload: dict[str, object] = {
         "openrouter_api_key": "sk-test",
         "api_key_hashes": "0" * 64,
@@ -17,9 +20,10 @@ def _settings(
             "verification": "openai/ver",
             "embeddings": "openai/emb",
             "judge": "google/judge",
+            "blind": _BLIND,
             **models,
         },
-        "reasoning": reasoning or {},
+        "reasoning": {"blind": None, **(reasoning or {})},
     }
     return Settings.model_validate(payload)
 
@@ -47,6 +51,9 @@ def _reasoning_chat(
 
 
 def _mock(chat: list[dict[str, object]], emb: list[dict[str, object]]) -> None:
+    """Mock the catalog; the blind model is listed unless ``chat`` already has a row for it."""
+    if not any(row["id"] == _BLIND for row in chat):
+        chat = [*chat, _chat(_BLIND)]
     respx.get(MODELS_URL).mock(return_value=httpx.Response(200, json={"data": chat}))
     respx.get(EMBEDDING_MODELS_URL).mock(return_value=httpx.Response(200, json={"data": emb}))
 
@@ -133,7 +140,7 @@ async def test_catalog_http_error_status_yields_not_ok() -> None:
 _EFFORTS = ["max", "xhigh", "high", "medium", "low", "none"]
 
 
-async def _check(chat: list[dict[str, object]], **reasoning: str) -> list[str]:
+async def _check(chat: list[dict[str, object]], **reasoning: str | None) -> list[str]:
     _mock(chat, [{"id": "openai/emb", "pricing": {"prompt": "0.00000002"}}])
     async with httpx.AsyncClient() as client:
         return (await check_catalog(_settings(reasoning=reasoning), client)).errors
@@ -207,3 +214,32 @@ async def test_catalog_accepts_supported_effort_and_skips_check_when_unset() -> 
     ]
     assert await _check(chat, generation="low") == []
     assert await _check(chat) == []
+
+
+@respx.mock
+async def test_catalog_checks_the_blind_model_and_its_default_effort() -> None:
+    chat = [_chat("anthropic/gen"), _chat("openai/ver"), _chat("google/judge")]
+    _mock(chat, [{"id": "openai/emb", "pricing": {"prompt": "0.00000002"}}])
+    respx.get(MODELS_URL).mock(return_value=httpx.Response(200, json={"data": chat}))  # no row
+    async with httpx.AsyncClient() as client:
+        result = await check_catalog(_settings(), client)
+    assert result.errors == [f"blind model {_BLIND!r} not found in the OpenRouter catalog"]
+    # The default effort ``low`` (UNDETERMINED.md) is validated like any other.
+    assert await _check([*chat, _reasoning_chat(_BLIND, efforts=_EFFORTS)], blind="low") == []
+    assert await _check([*chat, _chat(_BLIND)], blind="low") == [
+        f"blind model {_BLIND!r} does not expose reasoning effort (QUIZTONIC_REASONING__BLIND)"
+    ]
+
+
+@respx.mock
+async def test_catalog_rejects_a_blind_model_of_the_generator_or_verifier_family() -> None:
+    for clash in ("anthropic/blind", "openai/blind"):
+        _mock(
+            [_chat("anthropic/gen"), _chat("openai/ver"), _chat("google/judge"), _chat(clash)],
+            [{"id": "openai/emb", "pricing": {"prompt": "0.00000002"}}],
+        )
+        settings = _settings(same_family=True, blind=clash)
+        settings.allow_same_family = False  # Settings rejects this at startup
+        async with httpx.AsyncClient() as client:
+            result = await check_catalog(settings, client)
+        assert len(result.errors) == 1 and "blind-check model" in result.errors[0]

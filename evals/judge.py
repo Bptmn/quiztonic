@@ -42,7 +42,7 @@ async def judge_question(
     verification = await model.ainvoke(
         messages, Verification, timeout_s=JUDGE_TIMEOUT_S, tags=["task:judge"]
     )
-    failed = {failure.code for failure in aggregate(candidate, verification).failures}
+    failed = {failure.code for failure in aggregate(candidate, verification, strict=True).failures}
     return {
         "faithfulness": verification.faithfulness.passed,
         "key_exact": not failed & {"key_exact", "verifier_output_invalid"},
