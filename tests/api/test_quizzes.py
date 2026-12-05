@@ -1,4 +1,5 @@
 import json
+import re
 import uuid
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -20,6 +21,7 @@ from tests.api.conftest import API_KEY, AUTH
 from tests.graph.conftest import SECTIONS, markdown_course
 from tests.support.fakes import ScriptedVisionModel, transcribe
 from tests.support.office import docx_bytes, para, presentation, save, slide_with, text_box
+from tests.support.open_formats import epub, frame, h, odp, odt, p, slide
 from tests.support.service import build_service
 
 MD = markdown_course(SECTIONS)
@@ -370,6 +372,53 @@ async def test_quiz_from_powerpoint_file_cites_slide_numbers(
     pages = {c["page"] for c in citations}
     assert pages and pages <= set(range(1, len(SECTIONS) + 1))
     assert all(c["origin"] == "text_layer" for c in citations)
+
+
+def _course_srt() -> bytes:
+    cues = [sentence.strip() + "." for _, text in SECTIONS for sentence in text.split(". ")]
+    return "".join(
+        f"{n}\n00:00:{n:02d},000 --> 00:00:{n:02d},900\n{cue}\n\n"
+        for n, cue in enumerate(cues, start=1)
+    ).encode()
+
+
+async def _citations(api_client: httpx.AsyncClient, name: str, data: bytes) -> list[Any]:
+    r = await api_client.post(
+        "/v1/quizzes/from-file",
+        files={"file": (name, data, "application/octet-stream")},
+        data={"options": json.dumps({"count": 2, "seed": 5})},
+        headers=AUTH,
+    )
+    assert r.status_code == 200, r.text
+    return [c for q in r.json()["quiz"]["questions"] for c in q["citations"]]
+
+
+async def test_quiz_from_subtitles_cites_when_in_the_video(api_client: httpx.AsyncClient) -> None:
+    citations = await _citations(api_client, "cours.srt", _course_srt())
+    assert citations and all(c["page"] is None and c["chapter"] is None for c in citations)
+    assert all(re.fullmatch(r"00:00:\d\d\.000", c["timestamp"]) for c in citations)
+
+
+async def test_quiz_from_epub_book_cites_its_chapters(api_client: httpx.AsyncClient) -> None:
+    book = epub(
+        {
+            f"ch{i}.xhtml": f"<h1>{title}</h1><p>{text}</p>"
+            for i, (title, text) in enumerate(SECTIONS)
+        }
+    )
+    citations = await _citations(api_client, "livre.epub", book)
+    titles = {title for title, _ in SECTIONS}
+    assert citations and all(c["chapter"] in titles and c["page"] is None for c in citations)
+    assert all(c["timestamp"] is None for c in citations)
+
+
+async def test_quiz_from_open_document_files(api_client: httpx.AsyncClient) -> None:
+    text = odt("".join(h(title) + p(body) for title, body in SECTIONS))
+    citations = await _citations(api_client, "cours.odt", text)
+    assert citations and all(c["page"] is None for c in citations)
+    slides = odp(*[slide(frame(p(title), "title"), frame(p(body))) for title, body in SECTIONS])
+    citations = await _citations(api_client, "cours.odp", slides)
+    assert {c["page"] for c in citations} <= set(range(1, len(SECTIONS) + 1))
 
 
 @pytest.mark.parametrize(

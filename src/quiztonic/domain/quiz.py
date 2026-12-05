@@ -17,6 +17,10 @@ class Citation(FrozenModel):
     supports_options: list[int]
     # The address of the web page the quote comes from (F-6); None for any other source.
     url: str | None = None
+    # Where the quote starts in the video, as HH:MM:SS.mmm, for a subtitle file; the title of
+    # the chapter it is in, for an EPUB book (F-41). None for any other source.
+    timestamp: str | None = None
+    chapter: str | None = None
 
 
 class Question(FrozenModel):

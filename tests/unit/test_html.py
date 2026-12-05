@@ -1,16 +1,36 @@
 """Main text of a web page or of pasted HTML, as Markdown (F-6, DESIGN sections 4.7 and 4.8)."""
 
+import random
 import socket
+from collections.abc import Callable
 from pathlib import Path
 
+import lxml.html
 import pytest
+from lxml import etree
 
 from evals.ocr import cer
 from quiztonic.config import Limits
-from quiztonic.domain.errors import DocumentTooShort
-from quiztonic.ingestion.html import decode_html, html_to_markdown, looks_like_html, tag_share
+from quiztonic.domain.errors import DocumentTooShort, PayloadTooLarge
+from quiztonic.ingestion.epub import book_markdown
+from quiztonic.ingestion.html import (
+    _CODEC_OF_LABEL,
+    _CODEC_OF_PYTHON_CODEC,
+    _codec,
+    _python_codec,
+    clean,
+    count_attributes,
+    count_visible,
+    decode_html,
+    guess_codec,
+    html_to_markdown,
+    looks_like_html,
+    parse_html,
+    tag_share,
+)
 from quiztonic.ingestion.sources import TextSource, ingest, ingest_page
 from quiztonic.ingestion.web import WebPage
+from tests.support.timing import assert_fast, assert_grows_linearly, best_time
 
 CORPUS = Path(__file__).parents[2] / "evals" / "datasets" / "corpus" / "files"
 PHOTOSYNTHESE = CORPUS / "html" / "original-fr-page-photosynthese.html"
@@ -161,7 +181,10 @@ def test_page_encoding(body: bytes, charset: str | None, expected: str) -> None:
     assert decode_html(body, charset).endswith(expected)
 
 
-@pytest.mark.parametrize("codec", ["zlib", "base64", "hex", "rot13", "bz2", "uu"])
+@pytest.mark.parametrize(
+    "codec",
+    ["zlib", "base64", "hex", "rot13", "bz2", "uu", "punycode", "utf-7", "unicode_escape", "idna"],
+)
 def test_a_codec_that_is_not_a_text_encoding_is_ignored(codec: str) -> None:
     body = "<html><body><article><p>Été</p></article></body></html>".encode()
     assert "<p>Été</p>" in decode_html(body, codec)  # the header charset
@@ -169,6 +192,65 @@ def test_a_codec_that_is_not_a_text_encoding_is_ignored(codec: str) -> None:
     assert "<p>Été</p>" in decode_html(meta)  # the <meta> charset
     article = "<p>" + "La photosynthèse fabrique du glucose à partir de lumière. " * 12 + "</p>"
     page = WebPage(url="https://exemple.org/", body=article.encode(), charset=codec)
+    assert "photosynthèse" in ingest_page(page, Limits()).text
+
+
+TURKISH = "Ğİ Şğış çalışma"  # noqa: RUF001 - the Turkish dotless i is the point
+THAI = "ภาษาไทยเป็นภาษาราชการของประเทศไทย"
+
+
+@pytest.mark.parametrize(
+    ("text", "codec", "labels"),
+    [
+        (TURKISH, "iso-8859-9", ["iso-8859-9", "latin5", "ISO_8859-9:1989", "iso8859_9"]),
+        (THAI, "tis-620", ["tis-620", "iso-8859-11", "windows-874", "tis_620"]),
+        ("Привет, мир", "mac-cyrillic", ["x-mac-cyrillic", "x-mac-ukrainian"]),
+        ("שלום עולם", "iso-8859-8", ["iso-8859-8-i", "logical"]),
+        ("한국어 문서", "euc-kr", ["euc-kr", "ks_c_5601-1987", "windows-949"]),
+        ("中文文档", "gb2312", ["gb2312", "gbk", "x-gbk", "chinese"]),
+        ("日本語の文書", "shift_jis", ["shift_jis", "sjis", "windows-31j"]),
+        ("Été", "utf-8", ["utf-8-sig", "unicode-1-1-utf-8", "utf_8"]),
+    ],
+    ids=["turkish", "thai", "mac-cyrillic", "hebrew-logical", "korean", "chinese", "japanese",
+         "utf-8"],
+)  # fmt: skip
+def test_every_label_of_the_whatwg_table_reads_its_text(
+    text: str, codec: str, labels: list[str]
+) -> None:
+    # The round-3 list of codecs left out iso-8859-9 and iso-8859-11: Turkish read as
+    # "ÐÝ Þðýþ çalýþma", Thai as Latin letters.
+    body = text.encode(codec) * 3
+    for label in labels:
+        assert decode_html(body, label) == text * 3, label  # the Content-Type charset
+        meta = f'<meta charset="{label}">'.encode()
+        assert decode_html(meta + body) == meta.decode() + text * 3, label
+
+
+@pytest.mark.parametrize(("text", "codec"), [(TURKISH, "iso-8859-9"), (THAI, "tis-620")])
+def test_turkish_and_thai_pages_without_a_charset_are_guessed_right(text: str, codec: str) -> None:
+    body = text.encode(codec) * 3
+    assert decode_html(body) == text * 3
+    assert body.decode(guess_codec(body)) == text * 3
+
+
+def test_each_python_codec_reads_as_its_labels_in_the_whatwg_table() -> None:
+    # A label outside the table goes through its Python codec: no two labels of the table that
+    # name the same Python codec may decode differently.
+    for label, codec in _CODEC_OF_LABEL.items():
+        python = _python_codec(label)
+        assert python is None or _CODEC_OF_PYTHON_CODEC[python] == codec, label
+    assert len(_CODEC_OF_LABEL) == 221  # the 228 labels of encodings.json, but 7 left out
+    for label in ("replacement", "iso-2022-kr", "hz-gb-2312", "iso-2022-cn", "x-user-defined"):
+        assert _codec(label) is None  # encodings that can hide markup, or have no Python codec
+
+
+@pytest.mark.parametrize("charset", ["utf\x008", "utf-8\x00", "\x00", "iso-8859-1\x00x"])
+def test_a_charset_holding_a_nul_byte_is_unknown_never_a_500(charset: str) -> None:
+    # codecs.lookup raises ValueError on a NUL, which round 3 did not catch.
+    assert _codec(charset) is None
+    assert decode_html("<p>Été</p>".encode(), charset) == "<p>Été</p>"
+    article = "<p>" + "La photosynthèse fabrique du glucose à partir de lumière. " * 12 + "</p>"
+    page = WebPage(url="https://exemple.org/", body=article.encode(), charset=charset)
     assert "photosynthèse" in ingest_page(page, Limits()).text
 
 
@@ -185,3 +267,206 @@ def test_html_the_extractor_cannot_read_is_422_never_500(monkeypatch: pytest.Mon
         ingest_page(page, Limits())
     with pytest.raises(DocumentUnreadable, match="The text could not be read as HTML"):
         ingest(TextSource(text=PASTED.read_text(encoding="utf-8"), format="plain"), Limits())
+
+
+@pytest.mark.parametrize(
+    ("html", "expected"),
+    [
+        (
+            "<p>avant <span hidden>caché</span>après<span style='display:none'>x</span> fin</p>",
+            "<p>avant après fin</p>",
+        ),
+        (
+            "<p>10<sup>3</sup> mètres, H<sub>2</sub>O, x<sup>n</sup>, "
+            "note<sup><a href='#n1'>[1]</a></sup>.</p>",
+            "<p>10^3 mètres, H2O, xn, note.</p>",
+        ),
+        (
+            "<p>a   b\n\n  c<b> gras </b>  d</p><p>  e\tf  </p>",
+            "<p>a b c<b> gras </b> d</p><p> e f </p>",
+        ),
+        ("<pre>a   b\n  c<sup>2</sup></pre>", "<pre>a   b\n  c2</pre>"),
+    ],
+    ids=["hidden", "superscripts", "spaces", "pre"],
+)
+def test_clean_drops_hidden_text_joins_superscripts_and_collapses_spaces(
+    html: str, expected: str
+) -> None:
+    root = clean(parse_html(html))
+    body = root.find("body")
+    assert body is not None
+    assert "".join(lxml.html.tostring(child, encoding="unicode") for child in body) == expected
+
+
+def _book_chapter(html: str) -> None:
+    book_markdown(html)
+
+
+def _cleaned(html: str) -> None:
+    clean(parse_html(html))
+
+
+# Hidden elements whose tail joins the text before them, superscripts to unwrap and runs of
+# white space: each cost a copy of the whole text gathered so far in lxml's drop_tree and
+# drop_tag, so that 20,000 of them took 8 s and a 5 MB page about four minutes.
+_HOSTILE = "<span hidden>x</span>y <sup>2</sup>\n  <i>z</i>"
+
+
+def _hostile_page(size: int) -> str:
+    return "<html><body><p>" + _HOSTILE * (size // len(_HOSTILE)) + "</p></body></html>"
+
+
+@pytest.mark.parametrize(
+    ("size", "read", "before"),
+    [
+        # an EPUB chapter at the book's 200,000 tags
+        (28_000 * len(_HOSTILE), _book_chapter, "about 16 s"),
+        (5_000_000, _cleaned, "about 4 minutes"),  # a web page at the 5 MB a fetch reads
+        (250_000, _cleaned, "0.6 s"),  # a pasted text of 250,000 characters
+    ],
+    ids=["epub-chapter", "url-body", "pasted-text"],
+)
+def test_hostile_markup_at_the_caps_is_cleaned_fast(
+    size: int, read: Callable[[str], None], before: str
+) -> None:
+    html = _hostile_page(size)
+    assert_fast(lambda: read(html), before=before)  # 0.03 to 0.8 s on a laptop of 2026
+
+
+def test_cleaning_hostile_markup_grows_linearly_with_its_size() -> None:
+    def prepare(size: int) -> Callable[[], object]:
+        root = parse_html(_hostile_page(size))
+        return lambda: clean(root)
+
+    assert_grows_linearly(prepare, 500_000)  # x4 here; x16 for the former clean
+
+
+def test_tags_with_many_attributes_are_413_before_the_parser() -> None:
+    # libxml2 checks each attribute against the tag's others: 200,000 on one tag took 35 s.
+    one_tag = "<p " + " ".join(f"a{i}=1" for i in range(200_000)) + ">texte</p>"
+    many_tags = "".join(f"<b {' '.join(f'a{i}' for i in range(40))}>x</b>" for _ in range(3_000))
+    for html in (one_tag, many_tags):
+        with pytest.raises(PayloadTooLarge, match="too many attributes"):
+            assert_fast(lambda: parse_html(html), before="35 s for the tag of 200,000")  # noqa: B023
+    with pytest.raises(PayloadTooLarge):  # a 413, not the 422 of an unreadable page
+        ingest(TextSource(text=f"<html><body>{one_tag}</body></html>", format="plain"), Limits())
+
+
+def test_pages_with_some_large_tags_and_attribute_text_in_scripts_are_read() -> None:
+    svg = "<svg " + " ".join(f'data-k{i}="v"' for i in range(500)) + "></svg>"
+    script = "<script>" + "".join(f"<b a{i}=1>" for i in range(100_000)) + "</script>"
+    assert count_attributes(f"<html><body>{svg * 10}{script}<p>texte</p></body></html>") == 5_000
+    style = "<style>" + "<p " + " a=1" * 100_000 + ">" + "</style>"
+    assert count_attributes(style + "<p a=1 b>texte</p>") == 2
+    assert count_attributes("") == 0
+
+
+_MANY = " ".join(f"a{i}" for i in range(200_000))
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        f"<!--<script>--><b {_MANY}>x</b>",
+        f'<!-- <a x=" --><b {_MANY}> <i x="">',
+        f'</x a="<script>"><b {_MANY}>x</b>',
+        f'<textarea><a x="</textarea><b {_MANY}>"',
+        f'<title><a x="</title><b {_MANY}>"',
+        f'<script><!--<script></script><a x="</script><b {_MANY}>"',
+        f"<?x <script> ?><b {_MANY}>",
+        f'<!DOCTYPE x "<script>"><b {_MANY}>',
+        f"<svg><![CDATA[<script>]]></svg><b {_MANY}>",
+    ],
+    ids=[
+        "comment",
+        "quote-in-comment",
+        "end-tag",
+        "textarea",
+        "title",
+        "script-escape",
+        "processing-instruction",
+        "doctype",
+        "cdata",
+    ],
+)
+def test_no_construct_hides_a_tag_of_many_attributes_from_the_count(html: str) -> None:
+    # A scanner of its own read these as raw text or quotes and missed the tag libxml2 builds:
+    # 35 s of parsing. The count is libxml2's own tokenizer, without the tree.
+    with pytest.raises(PayloadTooLarge, match="too many attributes"):
+        assert_fast(lambda: parse_html(html), before="35 s")
+
+
+_PIECES = [
+    "<!--",
+    "-->",
+    "--!>",
+    "<!-->",
+    "<script>",
+    "</script>",
+    "<style>",
+    "</style>",
+    "<textarea>",
+    "</textarea>",
+    "<title>",
+    "</title>",
+    "<noscript>",
+    "</noscript>",
+    "<xmp>",
+    "<plaintext>",
+    "<svg>",
+    "<![CDATA[",
+    "]]>",
+    "<?",
+    "<!DOCTYPE x ",
+    "</x ",
+    '"',
+    "'",
+    ">",
+    "<",
+    "=",
+    " ",
+    "<p>",
+    "texte",
+]
+
+
+def test_the_count_is_the_attributes_of_the_tree_libxml2_builds() -> None:
+    rng = random.Random(41)  # noqa: S311 - deterministic test RNG
+    for _ in range(300):
+        pieces = [rng.choice(_PIECES) for _ in range(rng.randint(1, 12))]
+        big = "<b " + " ".join(f"k{i}=v" for i in range(rng.randint(1, 60))) + ">"
+        pieces.insert(rng.randint(0, len(pieces)), big)
+        html = "".join(pieces)
+        try:
+            tree = lxml.html.document_fromstring(html)
+        except etree.ParserError:  # all of it swallowed: a comment never closed, for one
+            built = 0
+        else:
+            built = sum(len(element.attrib) for element in tree.iter())
+        assert count_attributes(html) == built, html
+
+
+def _nested_superscripts(depth: int) -> lxml.html.HtmlElement:
+    html = "<p>1" + "<sup>" * depth + "<i></i>x" * 50_000 + "</sup>" * depth + "</p>"
+    root = parse_html(html)
+    assert root is not None
+    return root
+
+
+def test_text_inside_many_nested_superscripts_costs_the_same_whatever_the_depth() -> None:
+    # Each text was added to every superscript open around it, number or not: 250 nested
+    # superscripts made each of 40,000 leaves cost 250 steps (0.75 s for 0.28 MB, about 13 s
+    # for 5 MB). The cost grew with the depth; it no longer does.
+    def prepare(depth: int) -> Callable[[], object]:
+        root = _nested_superscripts(depth)
+        return lambda: clean(root)
+
+    shallow, deep = best_time(lambda: prepare(30)), best_time(lambda: prepare(240))
+    assert deep / max(shallow, 1e-6) < 2.5, (shallow, deep)  # about 1 here, 4 to 6 before
+    root = clean(_nested_superscripts(250))
+    assert root.find(".//sup") is None
+
+
+def test_count_visible_counts_what_is_not_white_space() -> None:
+    assert count_visible(" a\tb\n c\u00a0d ") == 4
+    assert count_visible("") == 0

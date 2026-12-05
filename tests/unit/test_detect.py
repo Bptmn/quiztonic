@@ -68,15 +68,38 @@ def test_text_starting_like_a_bmp_header_is_still_text() -> None:
         (b"<svg xmlns='http://www.w3.org/2000/svg'><text>Bonjour</text></svg>", "XML or SVG"),
         (b"<!DOCTYPE html><html><body>Bonjour</body></html>", "HTML page"),
         (b"<HTML><body>Bonjour</body></HTML>", "HTML page"),
-        (b"WEBVTT\n\n00:00.000 --> 00:01.000\nBonjour", "subtitle"),
-        (b"1\n00:00:01,000 --> 00:00:02,000\nBonjour\n", "subtitle"),
         (b"\xef\xbb\xbf\n\n  {\\rtf1 Bonjour}", "RTF"),
         (b"\xff\xfe" + "\n<html><body>Bonjour</body></html>".encode("utf-16-le"), "HTML page"),
     ],
-    ids=["rtf", "xml", "svg", "html", "html-upper", "webvtt", "srt", "rtf-bom", "html-utf16"],
+    ids=["rtf", "xml", "svg", "html", "html-upper", "rtf-bom", "html-utf16"],
 )
 def test_known_text_formats_are_refused_even_named_txt(data: bytes, named: str) -> None:
     assert named in refused(data, "notes.txt")
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        b"WEBVTT\n\n00:00.000 --> 00:01.000\nBonjour",
+        b"WEBVTT",
+        b"\xef\xbb\xbf\n1\n00:00:01,000 --> 00:00:02,000\nBonjour\n",
+        b"\xff\xfe"
+        + "WEBVTT - titre\r\n\r\n00:01.000 --> 00:02.000\r\nBonjour".encode("utf-16-le"),
+    ],
+    ids=["webvtt", "webvtt-empty", "srt-bom", "webvtt-utf16"],
+)
+def test_subtitles_are_read_by_their_content_whatever_the_name(data: bytes) -> None:
+    for name in ("notes.txt", "video.srt", None):
+        detected = detect_file(data, name)
+        assert detected.format == "subtitles" and detected.text is not None
+        assert detected.text_source() is None  # read by its own adapter, not as text
+
+
+def test_subtitles_in_another_encoding_than_utf8_are_415() -> None:
+    srt = "1\n00:00:01,000 --> 00:00:02,000\nÉcole\n".encode("cp1252")
+    assert "save it as UTF-8" in refused(srt, "video.srt")
+    # "WEBVTTX" is not the signature: a .txt file that starts so is text.
+    assert detect_file(b"WEBVTTX notes", "notes.txt").format == "text"
 
 
 @pytest.mark.parametrize(

@@ -16,25 +16,25 @@ Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaqu
 | doc | 415 unsupported_media_type : 1 |
 | docm | 415 unsupported_media_type : 1 |
 | docx | 413 payload_too_large : 3, 415 unsupported_media_type : 1, 422 document_too_short : 2, 422 document_unreadable : 5, accepted : 7 |
-| epub | 415 unsupported_media_type : 3 |
+| epub | accepted : 3 |
 | gif | 415 unsupported_media_type : 1 |
 | heic | 415 unsupported_media_type : 1 |
 | html | accepted : 3 |
 | jpeg | 422 no_text_detected : 22 |
 | markdown | accepted : 8 |
-| odp | 415 unsupported_media_type : 2 |
-| odt | 415 unsupported_media_type : 5 |
+| odp | accepted : 2 |
+| odt | accepted : 5 |
 | pdf | 413 payload_too_large : 1, 413 too_many_pages : 1, 422 document_too_short : 4, 422 pdf_no_text_layer : 10, 422 pdf_unreadable : 3, accepted : 28 |
 | png | 413 payload_too_large : 1, 422 document_unreadable : 1, 422 no_text_detected : 5 |
 | pptm | 415 unsupported_media_type : 1 |
 | pptx | 413 too_many_pages : 1, accepted : 4 |
 | rtf | 415 unsupported_media_type : 1 |
-| srt | 415 unsupported_media_type : 2 |
+| srt | accepted : 2 |
 | svg | 415 unsupported_media_type : 1 |
 | text | 413 document_too_long : 1, 415 unsupported_media_type : 2, 422 document_too_short : 2, accepted : 8, skipped : 1 |
 | tiff | 415 unsupported_media_type : 1 |
 | url | skipped : 6 |
-| vtt | 415 unsupported_media_type : 2 |
+| vtt | accepted : 2 |
 | webp | 422 no_text_detected : 1 |
 | xlsx | 415 unsupported_media_type : 1 |
 | zip | 415 unsupported_media_type : 1 |
@@ -47,6 +47,8 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 |---|---|---|---|
 | `orig-fr-page-photosynthese-html` | html | 3.9 % | 5.0 % |
 | `wp-fr-cycle-de-l-eau-html` | html | 7.3 % | 10.0 % |
+| `commons-fr-esocast165-srt` | srt | 0.0 % | 0.0 % |
+| `commons-en-esocast165-srt` | srt | 0.0 % | 0.0 % |
 | `gen-fr-utf16le-bom-md` | markdown | 0.0 % | 0.0 % |
 | `gen-en-utf16be-bom-txt` | text | 0.0 % | 0.0 % |
 | `gen-fr-utf8-bom-md` | markdown | 0.0 % | 0.0 % |
@@ -55,6 +57,7 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `gen-fr-docx-titre-styles` | docx | 0.0 % | 0.0 % |
 | `gen-en-docx-structures` | docx | 0.0 % | 0.0 % |
 | `gen-fr-pptx-notes-tables` | pptx | 0.0 % | 0.0 % |
+| `gen-fr-vtt-from-srt` | vtt | 0.0 % | 0.0 % |
 
 ## Détail
 
@@ -128,19 +131,19 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `zenodo-fr-outil-decisionnel-pptx` | pptx | accepté | accepté, fr ; 2 p. ; 5982 car. | ok | P1 accepté |  |
 | `zenodo-en-model-cards-pptx` | pptx | accepté | accepté, en ; 23 p. ; 7873 car. | ok | P1 accepté |  |
 | `zenodo-en-intro-psychology-pptx` | pptx | 413 too_many_pages | 413 too_many_pages | ok | P1 413 too_many_pages |  |
-| `commons-fr-esocast165-srt` | srt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `commons-en-esocast165-srt` | srt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-en-webinar-vtt` | vtt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `datagouv-fr-programme-maternelle-epub` | epub | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-fr-laval-reussite-epub` | epub | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-en-oa-metadata-epub` | epub | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `datagouv-fr-programme-maternelle-odt` | odt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-en-metadata-guide-odt` | odt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-mixed-balli-video-odt` | odt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-fr-l2-deroule-odt` | odt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-en-open-syllabus-odt` | odt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-fr-l2-exercices-odp` | odp | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
-| `zenodo-en-model-cards-odp` | odp | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
+| `commons-fr-esocast165-srt` | srt | accepté | accepté, fr ; 7470 car. ; CER 0.0 % | ok | P2 accepté |  |
+| `commons-en-esocast165-srt` | srt | accepté | accepté, en ; 6524 car. ; CER 0.0 % | ok | P2 accepté |  |
+| `zenodo-en-webinar-vtt` | vtt | accepté | accepté, en ; 40596 car. | ok | P2 accepté |  |
+| `datagouv-fr-programme-maternelle-epub` | epub | accepté | accepté, fr ; 92844 car. | ok | P2 accepté |  |
+| `zenodo-fr-laval-reussite-epub` | epub | accepté | accepté, fr ; 195369 car. | ok | P2 accepté |  |
+| `zenodo-en-oa-metadata-epub` | epub | accepté | accepté, en ; 166675 car. | ok | P2 accepté |  |
+| `datagouv-fr-programme-maternelle-odt` | odt | accepté | accepté, fr ; 92847 car. | ok | P2 accepté |  |
+| `zenodo-en-metadata-guide-odt` | odt | accepté | accepté, en ; 23589 car. | ok | P2 accepté |  |
+| `zenodo-mixed-balli-video-odt` | odt | accepté | accepté, fr ; 2892 car. | ok | P2 accepté |  |
+| `zenodo-fr-l2-deroule-odt` | odt | accepté | accepté, fr ; 18707 car. | ok | P2 accepté |  |
+| `zenodo-en-open-syllabus-odt` | odt | accepté | accepté, en ; 54459 car. | ok | P2 accepté |  |
+| `zenodo-fr-l2-exercices-odp` | odp | accepté (pages_skipped, ignorées 20) | accepté, fr ; 20 p. ; 5717 car. ; pages_skipped ; ignorées 20 | ok | P2 accepté |  |
+| `zenodo-en-model-cards-odp` | odp | accepté | accepté, en ; 23 p. ; 7873 car. | ok | P2 accepté |  |
 | `research-vector-text-pdf` | pdf | accepté (pages_skipped, ignorées 1) | accepté, fr ; 2 p. ; 557 car. ; pages_skipped ; ignorées 1 | ok | P1 accepté, OCR 1 | texte 1, texte_vectorise 1 ; OCR 1 |
 | `research-scanned-pdf` | pdf | 422 pdf_no_text_layer | 422 pdf_no_text_layer | ok | P1 accepté, OCR 1,2 | scan 2 ; OCR 1,2 |
 | `research-sandwich-bad-ocr-pdf` | pdf | accepté | accepté, fr ; 1 p. ; 562 car. | ok | P1 accepté, OCR 1 | texte_illisible 1 ; OCR 1 |
@@ -216,4 +219,4 @@ Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à p
 | `gen-none-random-binary` | binary | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
 | `gen-none-empty-file` | text | 422 document_too_short | 422 document_too_short | ok | P1 422 document_too_short |  |
 | `gen-none-plain-zip` | zip | 415 unsupported_media_type | 415 unsupported_media_type | ok | P1 415 unsupported_media_type |  |
-| `gen-fr-vtt-from-srt` | vtt | 415 unsupported_media_type | 415 unsupported_media_type | ok | P2 accepté |  |
+| `gen-fr-vtt-from-srt` | vtt | accepté | accepté, fr ; 7470 car. ; CER 0.0 % | ok | P2 accepté |  |

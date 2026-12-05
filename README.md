@@ -1,6 +1,6 @@
 # QuizTonic
 
-QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, Word, PowerPoint, image, texte, Markdown ou page web).
+QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, Word, PowerPoint, OpenDocument, livre EPUB, sous-titres de vidéo, image, texte, Markdown ou page web).
 
 Chaque question cite le passage du document qui la justifie. Un second modèle, d'une autre famille, revérifie les réponses avant livraison.
 Quand ce vérifieur ne peut pas trancher sur une mauvaise réponse, un troisième modèle, qui ne connaît pas la bonne réponse, s'assure qu'aucune autre option n'est défendable ([DESIGN](DESIGN.md) §9.3).
@@ -64,7 +64,8 @@ Le rapport de génération indique le coût réel, la couverture et les éventue
      -d '{"source": {"type": "url", "url": "https://fr.wikipedia.org/wiki/Cycle_de_l%27eau"},
           "options": {"count": 5}}'
 
-   # Depuis un fichier : PDF, Word (.docx), PowerPoint (.pptx), image (.png, .jpg, .webp),
+   # Depuis un fichier : PDF, Word (.docx), PowerPoint (.pptx), OpenDocument (.odt, .odp),
+   # livre EPUB (.epub), sous-titres (.srt, .vtt), image (.png, .jpg, .webp),
    # Markdown (.md) ou texte (.txt)
    curl -X POST http://localhost:8000/v1/quizzes/from-file \
      -H "Authorization: Bearer $KEY" \
@@ -110,7 +111,7 @@ Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://local
 ### Utiliser la page
 
 1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
-2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), un document **Word** (`.docx`), une présentation **PowerPoint** (`.pptx`), une **image** PNG, JPEG ou WebP (lue par OCR), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`). La page l'envoie tel quel à `POST /v1/quizzes/from-file`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum), ou donner l'adresse d'une page web (onglet « Page web »).
+2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), un document **Word** (`.docx`), une présentation **PowerPoint** (`.pptx`), un document ou une présentation **OpenDocument** (`.odt`, `.odp`), un livre **EPUB**, des **sous-titres** de vidéo (`.srt`, `.vtt` : les citations donnent l'instant de la vidéo), une **image** PNG, JPEG ou WebP (lue par OCR), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`). La page l'envoie tel quel à `POST /v1/quizzes/from-file`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum), ou donner l'adresse d'une page web (onglet « Page web »).
 3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
 
 Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, avertissements avec les pages PDF concernées, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.

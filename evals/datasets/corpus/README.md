@@ -85,7 +85,7 @@ Elle part du PRD (F-1, F-2, F-4, F-5, F-6, F-30, F-35, F-36, F-39, F-40, F-41, N
 
 ### 1.7 Formats P2 (F-41)
 
-SRT et VTT (horodatage comme localisation), EPUB (chapitre), ODT et ODP (mêmes contrôles d'archive que F-39). Aujourd'hui : 415. Cible : P2.
+SRT et VTT (horodatage comme localisation), EPUB (chapitre), ODT et ODP (mêmes contrôles d'archive que F-39). Aujourd'hui : acceptés depuis F-41. Cible : P2.
 
 ### 1.8 Négatifs et sécurité (N-14, F-2, F-4)
 
@@ -139,6 +139,7 @@ Les téléchargements ne sont pas commités : leurs licences le permettent, mais
 
 - `ocr_truth/<id>.txt` : transcription Wikisource d'une page (conventions au §6) ;
 - `generated/<id>.truth.txt` : texte attendu du document entier ; pour un DOCX, du Markdown (titres `#`, tableaux Markdown, zones de texte et notes incluses) ;
+- `files/subtitles/<id>.truth.txt` : texte des répliques d'un sous-titre, une par ligne, sans numéros ni minutages (le contrôle ignore la mise en page) ;
 - `generated/<id>.truth.json` : un texte par page ou par slide, `{"1": "...", "2": "..."}` ;
 - `docs/research/fixtures/ground_truth.json` : vérité des fixtures de l'étude, une liste de lignes par page.
 
@@ -180,9 +181,9 @@ Autres options : `fetch.py --only <id>` (une entrée), `--force` (retélécharge
 | ODT et ODP | 7 | 3 | 3 | 1 | 0 | 7 | 0 | 0 | 0 | 0 | 7 / 0 / 0 |
 | PPTX et PPTM | 6 | 4 | 2 | 0 | 0 | 4 | 2 | 0 | 0 | 1 | 4 / 2 / 0 |
 | Autres formats refusés | 6 | 4 | 0 | 0 | 2 | 0 | 6 | 0 | 0 | 0 | 0 / 6 / 0 |
-| SRT et VTT | 4 | 2 | 2 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 4 / 0 / 0 |
+| SRT et VTT | 4 | 2 | 2 | 0 | 0 | 3 | 1 | 0 | 0 | 3 | 4 / 0 / 0 |
 | EPUB | 3 | 2 | 1 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 3 / 0 / 0 |
-| **Total** | **157** | 97 | 41 | 8 | 11 | 62 | 61 | 28 | 6 | 43 | 114 / 35 / 8 |
+| **Total** | **157** | 97 | 41 | 8 | 11 | 62 | 61 | 28 | 6 | 46 | 114 / 35 / 8 |
 
 « Autres » : allemand (3), espagnol (2), mélange français-anglais (3). « Autres formats refusés » : XLSX, DOC, RTF, SVG, ZIP, binaire. La liste SSRF est comptée dans « Texte et Markdown ». Le corpus penche vers le français (97 contre 41) : c'est la langue des utilisateurs visés, et les 10 pages Wikisource anglaises équilibrent la mesure de l'OCR.
 
@@ -251,7 +252,9 @@ Les 5 PDF dégradés synthétiques (copieur, penché, basse résolution, couché
 
 ## 7. Contrôle d'ingestion d'aujourd'hui
 
-`make reading-check` : **147 entrées conformes au manifeste, aucun écart**, 10 non vérifiables aujourd'hui (6 URL, 3 instantanés HTML, la liste SSRF : aucune route ne les lit encore). Le détail par document est dans [results/ingestion_check.md](results/ingestion_check.md).
+`make reading-check` : **150 entrées conformes au manifeste, aucun écart**, 10 non vérifiables aujourd'hui (6 URL, 3 instantanés HTML, la liste SSRF : aucune route ne les lit encore). Le détail par document est dans [results/ingestion_check.md](results/ingestion_check.md).
+
+Depuis F-41 (DESIGN 0.39, 2026-12-04), les sous-titres, les livres EPUB et les fichiers OpenDocument sont lus : les 14 fichiers de la section 1.7 sont acceptés. Les deux SRT et le VTT qui en est tiré redonnent exactement le texte de leurs répliques (CER 0 %, plafond `max_cer: 0.0`). Les ODT, ODP et EPUB n'ont pas de vérité terrain commitée (un texte entier de livre rendrait le calcul du CER trop lent) : ils ont été comparés à leurs jumeaux (même document en DOCX, PPTX, ODT ou Markdown), mot pour mot identiques, hors adresses web absentes de l'EPUB. La dernière diapositive de l'ODP d'exercices ne montre qu'une image : elle est ignorée et signalée, l'OCR ne lisant pas les images d'un ODP.
 
 Depuis F-40 (DESIGN 0.31, 2026-12-04), les uploads passent par la détection du format : les trois fichiers texte en UTF-16 ou avec BOM sont acceptés et lus avec exactement le texte de leur source (CER 0 %, plafond `max_cer: 0.0`), le fichier vide reçoit une 422 `document_too_short`, et les autres refus gardent leur 415, avec un message qui nomme le format. Le contrôle donne aussi le CER du texte lu contre la vérité terrain de chaque document accepté qui en a une.
 
