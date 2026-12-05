@@ -19,8 +19,8 @@ Everything written counts against twice ``limits.max_chars`` as it is written (l
 indentation and the cells that pad a table included), list starts and indentation are capped,
 and the walks over a document are linear in its size (libxml2 also stops nesting at 255
 levels): a small book cannot expand into a huge text. The documents of the reading order may
-hold ``ooxml.MARKUP_MAX_BYTES`` of markup and ``ooxml.MARKUP_MAX_ELEMENTS`` elements in all,
-counted before each document is walked (413 ``payload_too_large``).
+hold ``ooxml.MARKUP_MAX_BYTES`` of markup and ``_BOOK_MAX_NODES`` tags and attributes in all,
+counted before each document is parsed (413 ``payload_too_large``).
 
 The documents are parsed by libxml2's HTML parser (``html.parse_html``: no network, no external
 entity) and cleaned as web pages are (``html.clean``: scripts, hidden elements), but not
@@ -34,6 +34,7 @@ import re
 import zipfile
 from collections.abc import Iterator
 from dataclasses import dataclass
+from itertools import islice
 from urllib.parse import unquote
 
 import lxml.html
@@ -46,12 +47,21 @@ from quiztonic.domain.errors import (
     PayloadTooLarge,
     QuizTonicError,
 )
-from quiztonic.ingestion.html import clean, decode_html, parse_html
+from quiztonic.ingestion.html import (
+    START_TAG,
+    clean,
+    count_visible,
+    decode_html,
+    guess_codec,
+    parse_html,
+    tag_attributes,
+)
 from quiztonic.ingestion.ooxml import (
     EPUB_RULES,
     MARKUP_MAX_BYTES,
     check_archive,
-    count_elements,
+    check_nodes,
+    count_xml_nodes,
     markdown_table,
     open_archive,
     parse_xml,
@@ -67,8 +77,18 @@ _FONT_OBFUSCATION = frozenset(
     {"http://www.idpf.org/2008/embedding", "http://ns.adobe.com/pdf/enc#RC"}
 )
 _PACKAGE_MAX_BYTES = 8 << 20
+# The tags and attributes of the container, the package document or the encryption list: a book
+# of 2,000 entries lists each in about five; the corpus' largest package counts 628. A package
+# of 300,000 empty items, which 8 MiB can hold, took 2 s to list.
+_PACKAGE_MAX_NODES = 50_000
 _CONTENT_TYPES = frozenset({"application/xhtml+xml", "text/html", "text/x-oeb1-document"})
 _SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+# The encoding an XHTML chapter declares in its XML declaration (EPUB 2 allows other encodings
+# than UTF-8), read before any guess. Bounded, so a hostile declaration costs nothing.
+_XML_ENCODING = re.compile(
+    rb"[ \t\r\n]{0,64}<\?xml[^>]{0,200}?encoding[ \t\r\n]{0,8}=[ \t\r\n]{0,8}"
+    rb"""["']([A-Za-z0-9._:-]{1,40})"""
+)
 
 _HEADINGS = {f"h{level}": level for level in range(1, 7)}
 _LISTS = frozenset({"ul", "ol"})
@@ -102,13 +122,18 @@ _BLOCKS = frozenset(
 # Never text of the book: pictures, the navigation, ruby annotations, page-break markers.
 _SKIPPED = frozenset({"img", "image", "nav", "rt", "rp", "map", "audio", "video", "head"})
 _SPACES = re.compile(r"[ \t\f\v\u00a0]+")
-_NOT_SPACE = re.compile(r"\S")
 _MAX_SPAN = 64
 _MAX_LIST_INDENT = 10
 _MAX_START = 1_000_000
 _CELL_COST = 3  # a table cell's " | " separator
 # choix par défaut (F-41): a document holding at least this many links to other documents of
 # the book, which make up this share of its visible characters, is a table of contents.
+# choix par défaut (F-41): the tags and attributes of a whole book, half the cap of an
+# OpenDocument file (``ooxml.MARKUP_MAX_NODES``): a book is walked three times (cleaning, the
+# table of contents check, the writer), and a book of empty elements at this cap is read in
+# about 0.7 s. The corpus' largest book counts 16,000; a book with more would hold more text
+# than twice ``limits.max_chars`` long before.
+_BOOK_MAX_NODES = 200_000
 _TOC_MIN_LINKS = 5
 _TOC_LINKED_SHARE = 0.8
 
@@ -329,7 +354,18 @@ def join_blocks(blocks: list[_Block]) -> str:
 
 
 def _visible(text: str | None) -> int:
-    return len(_NOT_SPACE.findall(text)) if text else 0
+    return count_visible(text) if text else 0
+
+
+def _count_nodes(html: str, counted: int) -> int:
+    """``counted`` plus the nodes of a document, before it is parsed: its "<" and the
+    attributes of its tags (``html.START_TAG``); above ``_BOOK_MAX_NODES``, 413."""
+    counted = check_nodes(counted + html.count("<"), _BOOK_MAX_NODES)
+    for tag in START_TAG.finditer(html):
+        attributes = tag_attributes(tag)
+        if attributes:
+            counted = check_nodes(counted + attributes, _BOOK_MAX_NODES)
+    return counted
 
 
 def _book_link(element: lxml.html.HtmlElement) -> bool:
@@ -341,7 +377,11 @@ def _book_link(element: lxml.html.HtmlElement) -> bool:
 def _table_of_contents(body: lxml.html.HtmlElement) -> bool:
     """A page that is a list of links to the book's other documents: a table of contents left
     in the reading order without the ``nav`` mark (it would repeat the headings). One walk over
-    the page, each text counted once, inside a link or not."""
+    the page, each text counted once, inside a link or not; none if the page has too few links
+    to the book (found by libxml2, without the walk)."""
+    book_links = (link for link in body.iter("a") if _book_link(link))
+    if next(islice(book_links, _TOC_MIN_LINKS - 1, None), None) is None:
+        return False
     links = linked = total = 0
     stack: list[tuple[lxml.html.HtmlElement, bool]] = [(body, False)]
     while stack:
@@ -369,12 +409,12 @@ def book_markdown(html: str, max_chars: int | None = None) -> str:
 
 
 def _counted_markdown(html: str, max_chars: int | None, counted: int) -> tuple[str, int]:
-    """``book_markdown``, and ``counted`` plus the document's elements, counted before any walk
-    (``ooxml.count_elements``: 413 past the maximum for the book)."""
+    """``book_markdown``, and ``counted`` plus the document's nodes, counted before it is parsed
+    (``_count_nodes``: 413 past the maximum for the book)."""
+    counted = _count_nodes(html, counted)
     root = parse_html(html)
     if root is None:
         return "", counted
-    counted = count_elements(root, counted)
     clean(root)
     body = root.find("body")
     container = body if body is not None else root
@@ -411,12 +451,20 @@ def _resolve(base: str, href: str) -> str | None:
     return path
 
 
+def _package_part(archive: zipfile.ZipFile, name: str, max_bytes: int) -> etree._Element:
+    """A part of the package (container, package document, encryption list), its nodes
+    counted before it is parsed (413 above ``_PACKAGE_MAX_NODES``)."""
+    blob = read_entry(archive, name, max_bytes, _ADVICE)
+    count_xml_nodes(blob, maximum=_PACKAGE_MAX_NODES)
+    return parse_xml(blob, _ADVICE)
+
+
 def _drm(archive: zipfile.ZipFile, names: set[str]) -> bool:
     if any(marker in names for marker in _DRM_MARKERS):
         return True
     if _ENCRYPTION not in names:
         return False
-    root = parse_xml(read_entry(archive, _ENCRYPTION, _PACKAGE_MAX_BYTES, _ADVICE), _ADVICE)
+    root = _package_part(archive, _ENCRYPTION, _PACKAGE_MAX_BYTES)
     for data in root.iter():
         if _local(data.tag) != "encrypteddata":
             continue
@@ -430,7 +478,7 @@ def _spine(archive: zipfile.ZipFile, names: set[str], limits: Limits) -> list[st
     """The content documents to read, in reading order, each once."""
     if _CONTAINER not in names:
         raise _damaged("The book has no META-INF/container.xml.")
-    container = parse_xml(read_entry(archive, _CONTAINER, 1 << 20, _ADVICE), _ADVICE)
+    container = _package_part(archive, _CONTAINER, 1 << 20)
     rootfiles = [
         rootfile
         for rootfiles in container.iter()
@@ -448,7 +496,7 @@ def _spine(archive: zipfile.ZipFile, names: set[str], limits: Limits) -> list[st
     package_path = None if package is None else _resolve("", package)
     if package_path is None or package_path not in names:
         raise _damaged("The book's container does not name a package document it holds.")
-    opf = parse_xml(read_entry(archive, package_path, _PACKAGE_MAX_BYTES, _ADVICE), _ADVICE)
+    opf = _package_part(archive, package_path, _PACKAGE_MAX_BYTES)
     folder = posixpath.dirname(package_path)
 
     manifest: dict[str, tuple[str | None, str, set[str]]] = {}
@@ -499,6 +547,31 @@ def _damaged(detail: str) -> DocumentUnreadable:
     return DocumentUnreadable(f"{detail} The file may be damaged; {_ADVICE}.")
 
 
+def _declared_encoding(blob: bytes) -> str | None:
+    """The encoding label of a chapter's XML declaration; None for none, or for UTF-16, which a
+    declaration readable as ASCII contradicts (a UTF-16 chapter starts with its byte order
+    mark, read first)."""
+    found = _XML_ENCODING.match(blob)
+    if found is None:
+        return None
+    label = found.group(1).decode("ascii")
+    return None if label.lower().replace("_", "-").startswith("utf-16") else label
+
+
+class _BookCodec:
+    """charset-normalizer once per book, for the first chapter that declares no encoding and
+    is not UTF-8: a book's chapters share one encoding, and a guess per chapter costs about a
+    second more on a book of 2 000 chapters (F-41)."""
+
+    def __init__(self) -> None:
+        self.codec: str | None = None
+
+    def __call__(self, body: bytes) -> str:
+        if self.codec is None:
+            self.codec = guess_codec(body)
+        return self.codec
+
+
 def read_epub(data: bytes, limits: Limits) -> str:
     """The text of an EPUB book as Markdown, after the archive checks (F-41).
 
@@ -519,6 +592,7 @@ def read_epub(data: bytes, limits: Limits) -> str:
                 )
             chapters: list[str] = []
             size = markup = elements = 0
+            book_codec = _BookCodec()
             for path in _spine(archive, names, limits):
                 blob = read_entry(archive, path, MARKUP_MAX_BYTES, _ADVICE)
                 markup += len(blob)
@@ -528,7 +602,7 @@ def read_epub(data: bytes, limits: Limits) -> str:
                         "markup, the maximum. Send a part of it: a chapter as plain text or "
                         "Markdown, or a shorter file."
                     )
-                html = decode_html(blob)
+                html = decode_html(blob, _declared_encoding(blob), guess=book_codec)
                 markdown, elements = _counted_markdown(html, budget - size, elements)
                 if not markdown:
                     continue

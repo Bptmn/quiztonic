@@ -36,8 +36,8 @@ row are dropped, list levels and start values are capped, and everything written
 (text, list markers and indentation, table separators and padding), so that a small file cannot
 expand into a huge one (413 ``document_too_long`` past twice ``limits.max_chars``). Style
 inheritance is resolved once per style, whatever the length of its chain. ``content.xml`` and
-``styles.xml`` may hold ``ooxml.MARKUP_MAX_BYTES`` each and ``ooxml.MARKUP_MAX_ELEMENTS``
-together (413 ``payload_too_large``).
+``styles.xml`` may hold ``ooxml.MARKUP_MAX_BYTES`` each and ``ooxml.MARKUP_MAX_NODES``
+together, counted before they are parsed (413 ``payload_too_large``).
 """
 
 from collections.abc import Iterable, Iterator
@@ -56,7 +56,7 @@ from quiztonic.ingestion.ooxml import (
     MARKUP_MAX_BYTES,
     OPEN_DOCUMENT_RULES,
     check_archive,
-    count_elements,
+    count_xml_nodes,
     markdown_table,
     open_archive,
     parse_xml,
@@ -365,77 +365,92 @@ class _Reader:
 
     # --- frames and shapes ----------------------------------------------------------------
 
-    def frame_contents(self, shape: etree._Element) -> Iterator[etree._Element]:
+    def frame_contents(self, shape: etree._Element) -> list[etree._Element]:
         """The containers of paragraphs a frame, a shape or a group holds, in order."""
+        found: list[etree._Element] = []
+        self._frame_contents(shape, found)
+        return found
+
+    def _frame_contents(self, shape: etree._Element, found: list[etree._Element]) -> None:
         tag = shape.tag
         if tag == f"{_DRAW}g":
             for child in shape:
                 if child.tag == f"{_DRAW}frame" or child.tag in _SHAPES or child.tag == f"{_DRAW}g":
-                    yield from self.frame_contents(child)
+                    self._frame_contents(child, found)
         elif tag == f"{_DRAW}frame":
             for child in shape:
                 if child.tag == f"{_DRAW}text-box" or child.tag == f"{_TABLE}table":
-                    yield child
+                    found.append(child)
         elif tag in _SHAPES:
-            yield shape
+            found.append(shape)
 
     # --- text documents -------------------------------------------------------------------
 
-    def blocks(self, container: Iterable[etree._Element]) -> Iterator[_Block]:
+    def blocks(self, container: Iterable[etree._Element]) -> list[_Block]:
+        """The blocks of a container, in order. Every reader below appends to one list: a
+        generator per nesting level would resume each level for each block (a section nested
+        250 deep cost 0.4 s more for 200,000 paragraphs)."""
+        out: list[_Block] = []
+        self._blocks(container, out)
+        return out
+
+    def _blocks(self, container: Iterable[etree._Element], out: list[_Block]) -> None:
         for child in container:
             tag = child.tag
             if not isinstance(tag, str) or tag in _SKIPPED_BLOCKS:
                 continue
             if tag == f"{_TEXT}p":
-                yield from self._paragraph(child)
+                self._paragraph(child, out)
             elif tag == f"{_TEXT}h":
-                yield from self._heading(child)
+                self._heading(child, out)
             elif tag == f"{_TEXT}list":
-                yield from self._list(child, 0, None)
+                self._list(child, 0, None, out)
             elif tag == f"{_TEXT}numbered-paragraph":
                 level = max((_int(child.get(f"{_TEXT}level")) or 1) - 1, 0)
                 for paragraph in child:
                     if paragraph.tag in (f"{_TEXT}p", f"{_TEXT}h"):
                         text, boxes = self.paragraph_text(paragraph)
                         if text:
-                            yield self._item_line(_indent(level) + "- ", text)
-                        yield from self._boxes(boxes)
+                            out.append(self._item_line(_indent(level) + "- ", text))
+                        self._boxes(boxes, out)
             elif tag == f"{_TABLE}table":
-                yield from self._table(child)
+                self._table(child, out)
             elif tag == f"{_TEXT}section":
                 if child.get(f"{_TEXT}display") not in _HIDDEN_DISPLAYS:
-                    yield from self.blocks(child)
+                    self._blocks(child, out)
             elif tag == f"{_DRAW}frame" or tag in _SHAPES or tag == f"{_DRAW}g":
-                yield from self._boxes([child])
+                self._boxes([child], out)
 
-    def _boxes(self, boxes: list[etree._Element]) -> Iterator[_Block]:
+    def _boxes(self, boxes: list[etree._Element], out: list[_Block]) -> None:
         for box in boxes:
             for content in self.frame_contents(box):
                 if content.tag == f"{_TABLE}table":
-                    yield from self._table(content)
+                    self._table(content, out)
                 else:
-                    yield from self.blocks(content)
+                    self._blocks(content, out)
 
-    def _paragraph(self, paragraph: etree._Element) -> Iterator[_Block]:
+    def _paragraph(self, paragraph: etree._Element, out: list[_Block]) -> None:
         text, boxes = self.paragraph_text(paragraph)
         style = paragraph.get(f"{_TEXT}style-name")
         if text:
             if self.styles.is_title(style):
-                yield _Block("paragraph", "# " + _one_line(text))
+                out.append(_Block("paragraph", "# " + _one_line(text)))
             elif (level := self.styles.outline_level(style)) is not None:
-                yield _Block("paragraph", _heading_line(level, text))
+                out.append(_Block("paragraph", _heading_line(level, text)))
             else:
-                yield _Block("paragraph", text)
-        yield from self._boxes(boxes)
+                out.append(_Block("paragraph", text))
+        self._boxes(boxes, out)
 
-    def _heading(self, heading: etree._Element) -> Iterator[_Block]:
+    def _heading(self, heading: etree._Element, out: list[_Block]) -> None:
         text, boxes = self.paragraph_text(heading)
         if text:
             level = _int(heading.get(f"{_TEXT}outline-level")) or 1
-            yield _Block("paragraph", _heading_line(level, text))
-        yield from self._boxes(boxes)
+            out.append(_Block("paragraph", _heading_line(level, text)))
+        self._boxes(boxes, out)
 
-    def _list(self, element: etree._Element, level: int, inherited: str | None) -> Iterator[_Block]:
+    def _list(
+        self, element: etree._Element, level: int, inherited: str | None, out: list[_Block]
+    ) -> None:
         style = element.get(f"{_TEXT}style-name") or inherited
         continues = (element.get(f"{_TEXT}continue-numbering") or "").lower() == "true" or (
             element.get(f"{_TEXT}continue-list") is not None
@@ -449,7 +464,7 @@ class _Reader:
                 number = _start_value(item) or number + 1
                 kind = self.styles.marker_kind(style, level + 1)
                 marker = {"bullet": "- ", "number": f"{number}. "}.get(kind, "")
-            yield from self._item(item, level, style, marker)
+            self._item(item, level, style, marker, out)
         if level == 0:
             self._counts[style] = number
 
@@ -459,8 +474,8 @@ class _Reader:
         return _Block("item", prefix + _one_line(text))
 
     def _item(
-        self, item: etree._Element, level: int, style: str | None, marker: str
-    ) -> Iterator[_Block]:
+        self, item: etree._Element, level: int, style: str | None, marker: str, out: list[_Block]
+    ) -> None:
         """A list item: its first paragraph after the marker, later ones aligned without it;
         a heading, a nested list or a table as their own blocks."""
         first = True
@@ -470,15 +485,15 @@ class _Reader:
                 text, boxes = self.paragraph_text(child)
                 if text:
                     prefix = marker if first else " " * len(marker)
-                    yield self._item_line(_indent(level) + prefix, text)
+                    out.append(self._item_line(_indent(level) + prefix, text))
                     first = False
-                yield from self._boxes(boxes)
+                self._boxes(boxes, out)
             elif tag == f"{_TEXT}h":
-                yield from self._heading(child)
+                self._heading(child, out)
             elif tag == f"{_TEXT}list":
-                yield from self._list(child, level + 1, style)
+                self._list(child, level + 1, style, out)
             elif isinstance(tag, str):
-                yield from self.blocks([child])
+                self._blocks([child], out)
 
     def cell_text(self, cell: etree._Element) -> str:
         parts = [" ".join(block.text.split()) for block in self.blocks(cell)]
@@ -518,15 +533,14 @@ class _Reader:
         self._spend(_CELL_COST * sum(width - len(row) for row in rows))
         return markdown_table(rows)
 
-    def _table(self, table: etree._Element) -> Iterator[_Block]:
+    def _table(self, table: etree._Element, out: list[_Block]) -> None:
         rows = self.table_rows(table)
         if not rows:
             return
         if max(len(row) for row in rows) == 1:  # a frame around text, not a table
-            for row in rows:
-                yield _Block("paragraph", row[0])
+            out.extend(_Block("paragraph", row[0]) for row in rows)
             return
-        yield _Block("table", "\n".join(self.table_lines(rows)))
+        out.append(_Block("table", "\n".join(self.table_lines(rows))))
 
     def note_definitions(self) -> Iterator[_Block]:
         """``[^n]: text`` for each note called, in call order."""
@@ -579,16 +593,22 @@ def _hidden_by_field(paragraph: etree._Element) -> bool:
     )
 
 
-def _rows(table: etree._Element) -> Iterator[etree._Element]:
-    for child in table:
-        if child.tag == f"{_TABLE}table-row":
-            yield child
-        elif child.tag in (
-            f"{_TABLE}table-header-rows",
-            f"{_TABLE}table-rows",
-            f"{_TABLE}table-row-group",
-        ):
-            yield from _rows(child)
+_ROW_GROUPS = (f"{_TABLE}table-header-rows", f"{_TABLE}table-rows", f"{_TABLE}table-row-group")
+
+
+def _rows(table: etree._Element) -> list[etree._Element]:
+    """The rows of a table, groups of rows (nested at any depth) opened, in order."""
+    found: list[etree._Element] = []
+    stack = [iter(table)]
+    while stack:
+        child = next(stack[-1], None)
+        if child is None:
+            stack.pop()
+        elif child.tag == f"{_TABLE}table-row":
+            found.append(child)
+        elif child.tag in _ROW_GROUPS:
+            stack.append(iter(child))
+    return found
 
 
 def _join(blocks: list[_Block]) -> str:
@@ -627,14 +647,14 @@ def _parts(data: bytes, limits: Limits) -> tuple[etree._Element, _Styles]:
             raise DocumentUnreadable(
                 f"The file has no content.xml. The file may be damaged; {_ADVICE}."
             )
-        content = parse_xml(read_entry(archive, "content.xml", max_bytes, _ADVICE), _ADVICE)
+        blob = read_entry(archive, "content.xml", max_bytes, _ADVICE)
+        counted = count_xml_nodes(blob)
+        content = parse_xml(blob, _ADVICE)
         roots = [content]
         if "styles.xml" in names:
             styles = read_entry(archive, "styles.xml", max_bytes, _ADVICE)
+            count_xml_nodes(styles, counted)
             roots.insert(0, parse_xml(styles, _ADVICE))
-    counted = 0
-    for root in roots:
-        counted = count_elements(root, counted)
     return content, _Styles(roots)
 
 

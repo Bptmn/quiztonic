@@ -1,6 +1,7 @@
 """OpenDocument text and presentations (F-41, DESIGN section 4.7)."""
 
 import io
+import time
 import zipfile
 
 import pytest
@@ -392,9 +393,28 @@ def _stored(package: bytes) -> bytes:
 
 
 def test_content_parts_above_the_markup_caps_are_413() -> None:
-    many = _stored(odt(p(SENTENCE) + "<text:p/>" * 200_001))
-    with pytest.raises(PayloadTooLarge, match="200000 XML or HTML elements"):
+    many = _stored(odt(p(SENTENCE) + "<text:p/>" * 400_001))
+    with pytest.raises(PayloadTooLarge, match="400000 XML or HTML tags and attributes"):
         read_odt(many, Limits())
     huge = _stored(odt(p(SENTENCE * 230_000)))  # 18 MB of one paragraph, past 16 MiB
     with pytest.raises(PayloadTooLarge, match=r"content\.xml is above 16777216 bytes"):
         read_odt(huge, Limits(max_chars=10_000_000))
+
+
+@pytest.mark.parametrize(
+    ("opening", "closing", "depth"),
+    [
+        ("<text:section>", "</text:section>", 250),
+        ("<text:list><text:list-item>", "</text:list-item></text:list>", 120),
+    ],
+    ids=["sections", "lists"],
+)
+def test_paragraphs_deep_in_sections_or_lists_are_read_in_linear_time(
+    opening: str, closing: str, depth: int
+) -> None:
+    # Each nesting level was a generator that passed every paragraph up: depth times the work.
+    body = opening * depth + "<text:p>x</text:p>" * 30_000 + closing * depth
+    data = _stored(odt(body))
+    start = time.perf_counter()
+    assert read_odt(data, Limits(max_chars=10_000_000)).count("x") == 30_000
+    assert time.perf_counter() - start < 1.0

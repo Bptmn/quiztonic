@@ -237,23 +237,30 @@ def open_archive(data: bytes, limits: Limits, advice: str = _SAVE_AGAIN) -> zipf
 
 
 # choix par défaut (F-41): the markup an OpenDocument file or an EPUB book may hold (each
-# content part, or its whole reading order), and the elements parsed from it. The corpus'
-# largest real files hold about 1 MB and 20 000 elements; a file of empty elements at these
-# caps is walked in about a second, where 100 MB of them would take a minute and GBs.
+# content part, or its whole reading order), and the nodes it may parse into, counted before
+# any parser. libxml2 keeps about 130 bytes per element or text and 250 per attribute: 16 MiB
+# of empty elements or attributes, which a 200 KB archive can hold, would take 0.5 to 0.7 GB.
+# The count is an upper bound read from the markup: its "<" (each element, end tag or text
+# needs one) and its attributes. The corpus' largest real file, a 2 MB presentation, counts
+# about 77,000; at the cap, a file of empty elements or attributes takes about 100 MB.
 MARKUP_MAX_BYTES = 16 * 1024 * 1024
-MARKUP_MAX_ELEMENTS = 200_000
+MARKUP_MAX_NODES = 400_000
 
 
-def count_elements(root: etree._Element, counted: int = 0) -> int:
-    """``counted`` plus the elements under ``root``; above ``MARKUP_MAX_ELEMENTS``, 413."""
-    for _ in root.iter():
-        counted += 1
-        if counted > MARKUP_MAX_ELEMENTS:
-            raise PayloadTooLarge(
-                f"The file holds more than {MARKUP_MAX_ELEMENTS} XML or HTML elements, the "
-                "maximum. Send a shorter file, or its text as plain text or Markdown."
-            )
+def check_nodes(counted: int, maximum: int = MARKUP_MAX_NODES) -> int:
+    """``counted``, or a 413 above ``maximum``."""
+    if counted > maximum:
+        raise PayloadTooLarge(
+            f"The file holds more than {maximum} XML or HTML tags and attributes, the maximum. "
+            "Send a shorter file, or its text as plain text or Markdown."
+        )
     return counted
+
+
+def count_xml_nodes(blob: bytes, counted: int = 0, maximum: int = MARKUP_MAX_NODES) -> int:
+    """``counted`` plus the nodes of an XML part, before it is parsed: its "<" and its "=" (in
+    XML, every attribute has one); above ``maximum``, 413."""
+    return check_nodes(counted + blob.count(b"<") + blob.count(b"="), maximum)
 
 
 def read_entry(

@@ -65,6 +65,10 @@ _HARD_PARAGRAPH_CHARS = 3 * PARAGRAPH_CHARS
 # automatic transcript writes each word with its own time and tags, and each line twice).
 _TEXT_FACTOR = 2
 _RAW_FACTOR = 16
+# choix par défaut (F-41): with ``max_chars``, at most one block (cue) per CUE_CHARS characters
+# of it, a cue of one word: 50,000 for 250,000 characters. Each cue costs about 8 µs, so
+# 250,000 one-letter cues, which the budgets above allow, took about 2 s.
+CUE_CHARS = 5
 
 
 @dataclass(frozen=True)
@@ -160,6 +164,12 @@ def _raw_cues(text: str, max_chars: int | None) -> Iterator[_Raw]:
     raw_chars = 0
     for index, block in enumerate(_blocks(text)):
         if max_chars is not None:
+            if index >= max_chars // CUE_CHARS:
+                raise DocumentTooLong(
+                    f"The subtitles hold more than {max_chars // CUE_CHARS} cues, the maximum "
+                    f"(one per word of a text of {max_chars} characters). Send a part of them, "
+                    "or a shorter file."
+                )
             raw_chars += sum(len(line) for line in block)
             if raw_chars > _RAW_FACTOR * max_chars:
                 raise _too_long(f"more than {_RAW_FACTOR * max_chars} characters", max_chars)
@@ -189,7 +199,8 @@ def _raw_cues(text: str, max_chars: int | None) -> Iterator[_Raw]:
 def read_subtitles(text: str, max_chars: int | None = None) -> list[Cue]:
     """The cues of an SRT or WebVTT file, cleaned, in file order, without empty or repeated
     ones (see the module docstring). With ``max_chars``, a 413 ``document_too_long`` as soon
-    as the cues' text passes twice it, or their raw lines sixteen times it."""
+    as the cues' text passes twice it, their raw lines sixteen times it, or the blocks number
+    more than a fifth of it."""
     kept: list[tuple[_Raw, str, str | None]] = []  # (raw cue, text, voice)
     previous_lines: list[str] = []
     kept_chars = 0

@@ -1,11 +1,12 @@
 import hashlib
 import textwrap
+import time
 
 import pytest
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort
-from quiztonic.ingestion.sources import TextSource, ingest
+from quiztonic.ingestion.sources import FileSource, TextSource, ingest
 
 PARAGRAPH = (
     "La photosynthèse est le processus par lequel les plantes vertes transforment la "
@@ -73,3 +74,23 @@ def test_plain_text_keeps_list_items_and_one_paragraph_per_line() -> None:
     doc = ingest(TextSource(text=raw, format="plain"), Limits())
     assert doc.text == raw
     assert all(doc.text[p.start - 1] == "\n" for p in doc.passages if p.start)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        TextSource(text="\ufdfa" * 500_000, format="plain"),  # 9 million characters in NFKC
+        FileSource(data=("\ufdfa" * 6_600_000).encode(), filename="a.txt"),  # 20 MB
+        FileSource(data=b"word " * 4_000_000, filename="a.txt"),
+        TextSource(text="<p>" + "\ufdfa" * 400_000 + "</p>", format="plain"),  # pasted HTML
+    ],
+    ids=["expanding-json", "expanding-upload", "long-upload", "html"],
+)
+def test_texts_too_long_to_end_under_the_maximum_are_413_before_normalizing(
+    source: TextSource | FileSource,
+) -> None:
+    # The 20 MB upload of U+FDFA took 36 s and 3 GB to normalize before the length check.
+    start = time.perf_counter()
+    with pytest.raises(DocumentTooLong, match=r"before cleaning|compatibility characters"):
+        ingest(source, Limits())
+    assert time.perf_counter() - start < 1.0

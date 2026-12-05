@@ -2,6 +2,9 @@
 
 import re
 import unicodedata
+from collections import Counter
+
+from quiztonic.domain.errors import DocumentTooLong
 
 _QUOTE_TABLE = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"'})
 _DEHYPHENATE = re.compile(r"(?<=[^\W\d_])-\n(?=[^\W\d_])")
@@ -9,6 +12,16 @@ _BLANK_LINES = re.compile(r"\n{3,}")
 _SINGLE_NEWLINE = re.compile(r"(?<!\n)\n(?!\n)")
 _SPACES = re.compile(r" {2,}")
 _LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
+# The control characters (Unicode category Cc: U+0000-U+001F and U+007F-U+009F) but the newline
+# and the tab; a carriage return is already a newline when this runs.
+_CONTROLS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
+
+# choix par défaut (F-41): a text may hold RAW_FACTOR times the maximum characters before
+# normalization, and after its compatibility characters are expanded (NFKC, which makes up to
+# 18 characters of one: U+FDFA). Past it, no cleaning brings it back under the maximum, and
+# normalizing it costs for nothing: 20 MB of U+FDFA took 36 s and 3 GB.
+RAW_FACTOR = 16
+_NFKC_MAX_GROWTH = 18
 
 # Unicode's own line and paragraph separators mark the breaks that carry structure (list items,
 # headings, paragraphs of a PDF page, DESIGN section 4.3): they survive the joining of wrapped
@@ -32,8 +45,32 @@ def _strip_around_newlines(text: str) -> str:
     return "\n".join(stripped)
 
 
-def _is_control(char: str) -> bool:
-    return unicodedata.category(char) == "Cc" and char not in "\n\t"
+def check_length_before_normalizing(raw: str, max_chars: int, factor: int = RAW_FACTOR) -> None:
+    """A 413 ``document_too_long`` for a text longer than ``factor`` times ``max_chars``, or
+    that NFKC would make longer, before ``normalize_text`` runs on it.
+
+    The NFKC length is bounded without normalizing: by the length when the text is ASCII, in
+    NFKC already, or too short to pass the limit even at 18 characters each; otherwise by the
+    NFKC length of each distinct character times its count (canonical reordering may undo a
+    composition, by a character or two at most, never 18 times).
+    """
+    limit = factor * max_chars
+    advice = f"{factor} times the maximum of {max_chars} characters of text. Send a part of it."
+    if len(raw) > limit:
+        raise DocumentTooLong(
+            f"The text holds more than {limit} characters before cleaning, {advice}"
+        )
+    if raw.isascii() or len(raw) * _NFKC_MAX_GROWTH <= limit:
+        return
+    if unicodedata.is_normalized("NFKC", raw):
+        return
+    counts = Counter(raw)
+    grown = sum(count * len(unicodedata.normalize("NFKC", char)) for char, count in counts.items())
+    if grown > limit:
+        raise DocumentTooLong(
+            f"The text holds more than {limit} characters once its compatibility characters "
+            f"(ligatures, ligated words) are expanded, {advice}"
+        )
 
 
 def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
@@ -47,7 +84,7 @@ def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:
     text = _LONE_SURROGATE.sub("\ufffd", raw)
     text = unicodedata.normalize("NFKC", text).translate(_QUOTE_TABLE)
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    text = "".join(" " if char == "\t" else char for char in text if not _is_control(char))
+    text = _CONTROLS.sub("", text).replace("\t", " ")
     # Join "word-\nword" only for lowercase letters on both sides, so that
     # "Jean-\nPaul" and real hyphens are left alone.
     text = _DEHYPHENATE.sub(_join_if_lowercase, text)

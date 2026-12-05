@@ -1,5 +1,7 @@
 """EPUB books read as Markdown, chapters as sections (F-41, DESIGN section 4.7)."""
 
+import time
+
 import pytest
 
 from evals.corpus.ooxml import write_zip
@@ -9,6 +11,7 @@ from quiztonic.domain.errors import (
     DocumentUnreadable,
     PayloadTooLarge,
 )
+from quiztonic.ingestion import epub as epub_module
 from quiztonic.ingestion.epub import book_markdown, read_epub
 from quiztonic.ingestion.sources import FileSource, ingest
 from tests.support.open_formats import epub, xhtml
@@ -267,9 +270,54 @@ def test_a_contents_page_of_nested_links_is_counted_in_one_walk() -> None:
 def test_books_above_the_markup_caps_are_413() -> None:
     empty = "<i></i>" * 100_000
     data = epub({f"ch{i}.xhtml": empty for i in range(3)} | {"z.xhtml": f"<p>{TEXT}</p>"})
-    with pytest.raises(PayloadTooLarge, match="200000 XML or HTML elements"):
+    with pytest.raises(PayloadTooLarge, match="200000 XML or HTML tags and attributes"):
         read(data)
     filler = "<p>" + "x" * 1_000_000 + "</p>"  # 1 MB a document, under the ratio's 1 MiB
     big = epub({f"ch{i}.xhtml": filler for i in range(17)})
     with pytest.raises(PayloadTooLarge, match="bytes of markup"):
         read(big, max_chars=10_000_000)
+
+
+def test_a_package_document_of_too_many_tags_is_413_before_its_parser() -> None:
+    # 300,000 empty items, which 8 MiB can hold, took 2 s to list.
+    items = "".join(
+        f'<item id="x{i}" href="f{i}.png" media-type="image/png"/>' for i in range(15_000)
+    )
+    start = time.perf_counter()
+    with pytest.raises(PayloadTooLarge, match="50000 XML or HTML tags and attributes"):
+        read(epub({"ch1.xhtml": f"<p>{TEXT}</p>"}, manifest=items))
+    assert time.perf_counter() - start < 1.0
+
+
+LATIN = "<p>La leçon du maître était déjà commencée à l'école, près du théâtre.</p>"
+
+
+def _windows_1252(body: str, declaration: str) -> bytes:
+    return (
+        f"{declaration}<html xmlns='http://www.w3.org/1999/xhtml'><head><title>T</title></head>"
+        f"<body>{body}</body></html>"
+    ).encode("cp1252")
+
+
+def test_a_chapter_in_another_encoding_is_read_as_its_xml_declaration_says() -> None:
+    declared = _windows_1252(LATIN * 3, "<?xml version='1.0' encoding='windows-1252'?>")
+    data = epub({"ch1.xhtml": "x"}, extra={"OEBPS/ch1.xhtml": declared})
+    assert "La leçon du maître était déjà commencée" in read(data)
+
+
+def test_the_encoding_of_undeclared_chapters_is_guessed_once_a_book(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # A guess costs about 1 ms for 10 KB: once a chapter, a book of 2,000 took 2 s more.
+    guesses: list[int] = []
+
+    def guess(body: bytes) -> str:
+        guesses.append(len(body))
+        return "cp1252"
+
+    monkeypatch.setattr(epub_module, "guess_codec", guess)
+    chapters = {f"ch{i}.xhtml": "x" for i in range(5)}
+    undeclared = {f"OEBPS/ch{i}.xhtml": _windows_1252(LATIN * 3, "") for i in range(5)}
+    text = read(epub(chapters, extra=undeclared))
+    assert text.count("La leçon du maître") == 15
+    assert len(guesses) == 1

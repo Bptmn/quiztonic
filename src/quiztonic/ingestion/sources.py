@@ -31,7 +31,7 @@ from quiztonic.ingestion.html import decode_html, html_to_markdown, looks_like_h
 from quiztonic.ingestion.image import read_image
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
-from quiztonic.ingestion.normalize import normalize_text
+from quiztonic.ingestion.normalize import check_length_before_normalizing, normalize_text
 from quiztonic.ingestion.opendocument import read_odp, read_odt
 from quiztonic.ingestion.pdf import (
     IMAGE,
@@ -285,7 +285,12 @@ def build_subtitle_document(text: str, fingerprint: str, limits: Limits) -> Docu
     parts: list[str] = []
     cues: list[CueSpan] = []
     offset = 0
-    for paragraph in paragraphs(read_subtitles(text, limits.max_chars)):
+    subtitles = read_subtitles(text, limits.max_chars)
+    # The cues' text is at most twice max_chars (``read_subtitles``): so is its NFKC form.
+    check_length_before_normalizing(
+        "".join(cue.text for cue in subtitles), limits.max_chars, factor=2
+    )
+    for paragraph in paragraphs(subtitles):
         pieces: list[str] = []
         for index, cue in enumerate(paragraph.cues):
             speaker = f"{paragraph.speaker}: " if index == 0 and paragraph.speaker else ""
@@ -373,9 +378,12 @@ _JAVASCRIPT_ADVICE = (
 
 def _html_markdown(read: Callable[[], str], what: str) -> str:
     """The Markdown of untrusted HTML: any failure of the decoder or of the extractor is a 422
-    ``document_unreadable``, never a 500."""
+    ``document_unreadable``, never a 500; a refusal of its own (a 413 for markup built to cost)
+    keeps its status."""
     try:
         return read()
+    except QuizTonicError:
+        raise
     except Exception as error:  # untrusted HTML: lxml, trafilatura or a codec may fail
         raise DocumentUnreadable(
             f"{what} could not be read as HTML: copy its text and send it as plain text or "
@@ -428,6 +436,7 @@ def _ingest_text(source: TextSource, limits: Limits) -> Document:
     report warns ``html_converted``."""
     # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
     fingerprint = hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest()
+    check_length_before_normalizing(source.text, limits.max_chars)
     if looks_like_html(source.text):
         return _text_document(
             _html_markdown(lambda: html_to_markdown(source.text), "The text"),
@@ -454,6 +463,7 @@ def _text_document(
     limits: Limits,
     url: str | None = None,
 ) -> Document:
+    check_length_before_normalizing(raw, limits.max_chars)
     if markdown:
         text = normalize_text(raw, keep_line_breaks=True)
     else:

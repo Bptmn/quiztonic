@@ -1,14 +1,27 @@
 """Main text of a web page or of pasted HTML, as Markdown (F-6, DESIGN sections 4.7 and 4.8)."""
 
 import socket
+import time
+from collections.abc import Callable
 from pathlib import Path
 
+import lxml.html
 import pytest
 
 from evals.ocr import cer
 from quiztonic.config import Limits
-from quiztonic.domain.errors import DocumentTooShort
-from quiztonic.ingestion.html import decode_html, html_to_markdown, looks_like_html, tag_share
+from quiztonic.domain.errors import DocumentTooShort, PayloadTooLarge
+from quiztonic.ingestion.epub import book_markdown
+from quiztonic.ingestion.html import (
+    check_attributes,
+    clean,
+    count_visible,
+    decode_html,
+    html_to_markdown,
+    looks_like_html,
+    parse_html,
+    tag_share,
+)
 from quiztonic.ingestion.sources import TextSource, ingest, ingest_page
 from quiztonic.ingestion.web import WebPage
 
@@ -185,3 +198,93 @@ def test_html_the_extractor_cannot_read_is_422_never_500(monkeypatch: pytest.Mon
         ingest_page(page, Limits())
     with pytest.raises(DocumentUnreadable, match="The text could not be read as HTML"):
         ingest(TextSource(text=PASTED.read_text(encoding="utf-8"), format="plain"), Limits())
+
+
+@pytest.mark.parametrize(
+    ("html", "expected"),
+    [
+        (
+            "<p>avant <span hidden>caché</span>après<span style='display:none'>x</span> fin</p>",
+            "<p>avant après fin</p>",
+        ),
+        (
+            "<p>10<sup>3</sup> mètres, H<sub>2</sub>O, x<sup>n</sup>, "
+            "note<sup><a href='#n1'>[1]</a></sup>.</p>",
+            "<p>10^3 mètres, H2O, xn, note.</p>",
+        ),
+        (
+            "<p>a   b\n\n  c<b> gras </b>  d</p><p>  e\tf  </p>",
+            "<p>a b c<b> gras </b> d</p><p> e f </p>",
+        ),
+        ("<pre>a   b\n  c<sup>2</sup></pre>", "<pre>a   b\n  c2</pre>"),
+    ],
+    ids=["hidden", "superscripts", "spaces", "pre"],
+)
+def test_clean_drops_hidden_text_joins_superscripts_and_collapses_spaces(
+    html: str, expected: str
+) -> None:
+    root = clean(parse_html(html))
+    body = root.find("body")
+    assert body is not None
+    assert "".join(lxml.html.tostring(child, encoding="unicode") for child in body) == expected
+
+
+def _book_chapter(html: str) -> None:
+    book_markdown(html)
+
+
+def _cleaned(html: str) -> None:
+    clean(parse_html(html))
+
+
+# Hidden elements whose tail joins the text before them, superscripts to unwrap and runs of
+# white space: each cost a copy of the whole text gathered so far in lxml's drop_tree and
+# drop_tag, so that 20,000 of them took 8 s and a 5 MB page about four minutes.
+_HOSTILE = "<span hidden>x</span>y <sup>2</sup>\n  <i>z</i>"
+
+
+@pytest.mark.parametrize(
+    ("size", "read"),
+    [
+        (28_000 * len(_HOSTILE), _book_chapter),  # an EPUB chapter at the book's 200,000 tags
+        (5_000_000, _cleaned),  # a web page at the 5 MB a fetch reads
+        (250_000, _cleaned),  # a pasted text of 250,000 characters
+    ],
+    ids=["epub-chapter", "url-body", "pasted-text"],
+)
+def test_hostile_markup_at_the_caps_is_cleaned_in_well_under_a_second(
+    size: int, read: Callable[[str], None]
+) -> None:
+    html = "<html><body><p>" + _HOSTILE * (size // len(_HOSTILE)) + "</p></body></html>"
+    best = float("inf")
+    for _ in range(2):  # the best of two: a busy machine slows one run, not the code
+        start = time.perf_counter()
+        read(html)
+        best = min(best, time.perf_counter() - start)
+    assert best < 1.0  # 0.03 to 0.6 s on a laptop of 2026
+
+
+def test_tags_with_many_attributes_are_413_before_the_parser() -> None:
+    # libxml2 checks each attribute against the tag's others: 200,000 on one tag took 35 s.
+    one_tag = "<p " + " ".join(f"a{i}=1" for i in range(200_000)) + ">texte</p>"
+    many_tags = "".join(f"<b {' '.join(f'a{i}' for i in range(40))}>x</b>" for _ in range(3_000))
+    for html in (one_tag, many_tags):
+        start = time.perf_counter()
+        with pytest.raises(PayloadTooLarge, match="too many attributes"):
+            parse_html(html)
+        assert time.perf_counter() - start < 1.0
+    with pytest.raises(PayloadTooLarge):  # a 413, not the 422 of an unreadable page
+        ingest(TextSource(text=f"<html><body>{one_tag}</body></html>", format="plain"), Limits())
+
+
+def test_pages_with_some_large_tags_and_attribute_text_in_scripts_are_read() -> None:
+    svg = "<svg " + " ".join(f'data-k{i}="v"' for i in range(500)) + "></svg>"
+    script = "<script>" + "".join(f"<b a{i}=1>" for i in range(100_000)) + "</script>"
+    check_attributes(f"<html><body>{svg * 10}{script}<p>texte</p></body></html>")
+    style = "<style>" + "<p " + " a=1" * 100_000 + ">" + "</style>"
+    check_attributes(style + "<p>texte</p>")
+
+
+def test_count_visible_counts_what_is_not_white_space() -> None:
+    assert count_visible(" a\tb\n c\u00a0d ") == 4
+    assert count_visible("") == 0

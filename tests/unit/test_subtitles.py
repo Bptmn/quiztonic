@@ -233,11 +233,12 @@ def test_a_header_of_many_metadata_lines_and_a_huge_character_reference_are_read
 
 
 def test_reading_stops_once_the_text_or_the_raw_lines_pass_a_multiple_of_the_maximum() -> None:
-    distinct = "".join(f"{CUE_LINE}Phrase {i}.\n\n" for i in range(2_000))
-    with pytest.raises(DocumentTooLong, match="subtitles hold more than 2000"):
+    distinct = "".join(f"{CUE_LINE}Phrase numéro {i} du texte.\n\n" for i in range(150))
+    with pytest.raises(DocumentTooLong, match="subtitles hold more than 2000 characters"):
         read_subtitles(distinct, max_chars=1_000)
-    repeated = f"{CUE_LINE}Toujours la même.\n\n" * 2_000  # one cue once deduplicated
-    with pytest.raises(DocumentTooLong, match="subtitles hold more than 16000"):
+    line = "Toujours la même phrase, " * 5
+    repeated = f"{CUE_LINE}{line}\n\n" * 150  # one cue once deduplicated
+    with pytest.raises(DocumentTooLong, match="subtitles hold more than 16000 characters"):
         read_subtitles(repeated, max_chars=1_000)
     assert len(read_subtitles(repeated)) == 1
     with pytest.raises(DocumentTooLong):
@@ -245,3 +246,22 @@ def test_reading_stops_once_the_text_or_the_raw_lines_pass_a_multiple_of_the_max
             FileSource(data=b"WEBVTT\n\n" + distinct.encode() * 30, filename="long.vtt"),
             Limits(max_chars=10_000),
         )
+
+
+def test_a_file_of_more_cues_than_a_fifth_of_the_maximum_is_413_at_once() -> None:
+    # 250,000 one-letter cues fit the text and raw budgets, and took about 2 s to read.
+    letters = "".join(f"0:00-->0:00\n{'ab'[i % 2]}\n\n" for i in range(250_000))
+    with pytest.raises(DocumentTooLong, match="more than 50000 cues"):
+        read_subtitles(letters, max_chars=250_000)
+    at_the_cap = "".join(f"0:00-->0:00\n{'ab'[i % 2]}\n\n" for i in range(200))
+    assert len(read_subtitles(at_the_cap, max_chars=1_000)) == 200
+    with pytest.raises(DocumentTooLong, match="more than 200 cues"):
+        read_subtitles(at_the_cap + "0:00-->0:00\nc\n", max_chars=1_000)
+
+
+def test_cues_whose_compatibility_characters_expand_past_the_budget_are_413() -> None:
+    # U+FDFA becomes 18 characters under NFKC: 450,000 of them made 8 million characters,
+    # normalized cue by cue in 2 s, before the length check refused them.
+    cues = "".join(f"0:00-->0:00\n{'\ufdfa' * 9_000}{i}\n\n" for i in range(50))
+    with pytest.raises(DocumentTooLong, match="compatibility characters"):
+        ingest(FileSource(data=b"WEBVTT\n\n" + cues.encode(), filename="a.vtt"), Limits())
