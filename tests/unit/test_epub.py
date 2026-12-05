@@ -321,3 +321,23 @@ def test_the_encoding_of_undeclared_chapters_is_guessed_once_a_book(
     text = read(epub(chapters, extra=undeclared))
     assert text.count("La leçon du maître") == 15
     assert len(guesses) == 1
+
+
+def test_a_chapter_declaring_a_codec_no_page_uses_is_read_as_utf8_at_once() -> None:
+    # Python's punycode decoder rebuilds its text at each character: a chapter of a few MB
+    # declaring it would have taken hours.
+    words = " ".join(f"mot{i}" for i in range(200_000))  # 1.6 MB that deflate under 100 times
+    body = f"<p>{words}</p><p>{TEXT}</p>"
+    for label in ("punycode", "utf-7", "unicode_escape"):
+        chapter = xhtml(body).replace('encoding="UTF-8"', f'encoding="{label}"', 1)
+        assert label in chapter
+        start = time.perf_counter()
+        assert TEXT.strip() in read(epub({"ch1.xhtml": chapter}), max_chars=10_000_000)
+        assert time.perf_counter() - start < 1.0
+
+
+def test_a_package_document_in_utf7_is_refused_before_its_parser() -> None:
+    opf = b'<?xml version="1.0" encoding="UTF-7"?>+ADw-package/+AD4-'
+    data = epub({"ch1.xhtml": f"<p>{TEXT}</p>"}, extra={"OEBPS/content.opf": opf})
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        read(data)

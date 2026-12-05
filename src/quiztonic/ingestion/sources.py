@@ -436,7 +436,8 @@ def _ingest_text(source: TextSource, limits: Limits) -> Document:
     report warns ``html_converted``."""
     # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
     fingerprint = hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest()
-    check_length_before_normalizing(source.text, limits.max_chars)
+    # HTML is judged on its extracted text, as a fetched page is (``_text_document``): a page
+    # saved whole, its pictures inline, may hold far more markup than text.
     if looks_like_html(source.text):
         return _text_document(
             _html_markdown(lambda: html_to_markdown(source.text), "The text"),

@@ -48,13 +48,12 @@ from quiztonic.domain.errors import (
     QuizTonicError,
 )
 from quiztonic.ingestion.html import (
-    START_TAG,
     clean,
+    count_attributes,
     count_visible,
     decode_html,
     guess_codec,
     parse_html,
-    tag_attributes,
 )
 from quiztonic.ingestion.ooxml import (
     EPUB_RULES,
@@ -358,14 +357,11 @@ def _visible(text: str | None) -> int:
 
 
 def _count_nodes(html: str, counted: int) -> int:
-    """``counted`` plus the nodes of a document, before it is parsed: its "<" and the
-    attributes of its tags (``html.START_TAG``); above ``_BOOK_MAX_NODES``, 413."""
+    """``counted`` plus the nodes of a document, before it is parsed into a tree: its "<"
+    (each element, end tag or text needs one) and the attributes of its tags, as libxml2's
+    tokenizer reads them (``html.count_attributes``); above ``_BOOK_MAX_NODES``, 413."""
     counted = check_nodes(counted + html.count("<"), _BOOK_MAX_NODES)
-    for tag in START_TAG.finditer(html):
-        attributes = tag_attributes(tag)
-        if attributes:
-            counted = check_nodes(counted + attributes, _BOOK_MAX_NODES)
-    return counted
+    return check_nodes(counted + count_attributes(html), _BOOK_MAX_NODES)
 
 
 def _book_link(element: lxml.html.HtmlElement) -> bool:
@@ -412,7 +408,7 @@ def _counted_markdown(html: str, max_chars: int | None, counted: int) -> tuple[s
     """``book_markdown``, and ``counted`` plus the document's nodes, counted before it is parsed
     (``_count_nodes``: 413 past the maximum for the book)."""
     counted = _count_nodes(html, counted)
-    root = parse_html(html)
+    root = parse_html(html, counted=True)
     if root is None:
         return "", counted
     clean(root)

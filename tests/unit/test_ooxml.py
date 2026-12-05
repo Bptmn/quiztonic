@@ -217,8 +217,11 @@ def test_file_above_the_size_cap_is_413() -> None:
 def test_parser_refuses_entity_declarations_in_any_encoding_and_loads_no_dtd() -> None:
     with pytest.raises(DocumentUnreadable, match="declares an entity"):
         parse_xml(b'<!DOCTYPE r [<!ENTITY e "EXPANDED">]><r>&e;</r>')
-    utf32 = '<?xml version="1.0" encoding="UTF-32"?><!DOCTYPE r [<!ENTITY e "x">]><r/>'
+    utf16 = '<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE r [<!ENTITY e "x">]><r/>'
     with pytest.raises(DocumentUnreadable, match="declares an entity"):
+        parse_xml(utf16.encode("utf-16"))
+    utf32 = '<?xml version="1.0" encoding="UTF-32"?><!DOCTYPE r [<!ENTITY e "x">]><r/>'
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
         parse_xml(utf32.encode("utf-32"))
     # A document type without entities is read, its DTD never fetched (an XHTML file).
     external = b'<!DOCTYPE r SYSTEM "http://127.0.0.1:9/never.dtd"><r>text</r>'
@@ -235,3 +238,43 @@ def test_markdown_table_pads_rows_and_keeps_each_row_on_one_line() -> None:
         "| x y | z |",
     ]
     assert markdown_table([]) == []
+
+
+# Hand-written UTF-7: "+ADw-" is a "<" that no count of the bytes sees, 50,000 elements
+# counted as one before the parser.
+UTF7 = b'<?xml version="1.0" encoding="UTF-7"?>+ADw-r+AD4-' + b"+ADw-a/+AD4-" * 50_000
+
+
+@pytest.mark.parametrize(
+    "part",
+    [
+        UTF7,
+        b'<?xml version="1.0" encoding="windows-1252"?><r>\xe9</r>',
+        b"<?xml version='1.0' encoding='x-unknown'?><r/>",
+        "<r/>".encode("utf-32"),
+        '<?xml version="1.0" encoding="UTF-7"?><r/>'.encode("utf-16-le"),
+    ],
+    ids=["utf-7", "windows-1252", "unknown", "utf-32", "utf-7-in-utf-16"],
+)
+def test_xml_parts_in_another_encoding_than_utf8_or_utf16_are_refused(part: bytes) -> None:
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        check_archive(rezip(DOCX, {"word/custom.xml": part}), Limits())
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        parse_xml(part)
+
+
+@pytest.mark.parametrize(
+    "part",
+    [
+        b"<r/>",
+        b'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><r/>',
+        b"\xef\xbb\xbf<?xml version='1.0' encoding='utf-8'?><r/>",
+        b'<?xml version="1.0" encoding="US-ASCII"?><r/>',
+        '<?xml version="1.0" encoding="UTF-16"?><r/>'.encode("utf-16"),
+        '<?xml version="1.0" encoding="UTF-16"?><r/>'.encode("utf-16-le"),
+    ],
+    ids=["none", "utf-8", "bom", "ascii", "utf-16", "utf-16-without-bom"],
+)
+def test_xml_parts_in_utf8_or_utf16_are_read(part: bytes) -> None:
+    check_archive(rezip(DOCX, {"word/custom.xml": part}), Limits())
+    assert parse_xml(part).tag == "r"

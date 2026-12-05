@@ -11,6 +11,7 @@ followed, and every XML part is parsed with lxml without resolving entities nor 
 network.
 """
 
+import codecs
 import io
 import re
 import struct
@@ -121,6 +122,19 @@ _DTD_MARKERS = tuple(
 # refused, the one way to an entity bomb or an external entity.
 _ENTITY_MARKERS = tuple("<!ENTITY".encode(codec) for codec in ("ascii", "utf-16-le", "utf-16-be"))
 _DTD_WINDOW = 32  # bytes kept between chunks, so that a marker cut in two is still seen
+# Office, OpenDocument and EPUB write their XML in UTF-8 or UTF-16 (ECMA-376, ODF, OCF). Any
+# other declared encoding is refused: in UTF-7, hand-written "+ADw-" is a "<" that no count of
+# the bytes sees (50,000 elements counted as one), and an exotic codec has nothing to do there.
+_XML_HEAD = 512
+_XML_ENCODING = re.compile(r"\s{0,64}<\?xml[^>]{0,200}?encoding\s{0,8}=\s{0,8}[\"']([^\"']{0,40})")
+_XML_CODECS = frozenset({"utf-8", "utf-16", "utf-16-le", "utf-16-be", "ascii"})
+_UTF_32_OR_EBCDIC = (
+    b"\x00\x00\xfe\xff",
+    b"\xff\xfe\x00\x00",
+    b"\x00\x00\x00<",
+    b"<\x00\x00\x00",
+    b"Lo\xa7\x94",
+)
 _END_RECORD = b"PK\x05\x06"
 _END_RECORD_SIZE = 22
 
@@ -140,10 +154,40 @@ def _safe_parser() -> etree.XMLParser:
     return etree.XMLParser(resolve_entities=False, load_dtd=False, no_network=True)
 
 
+def utf_xml(head: bytes) -> bool:
+    """Whether an XML part whose first bytes are ``head`` is in UTF-8 or UTF-16, as libxml2
+    will read it: its byte order mark or its first characters, then the encoding its XML
+    declaration names, if any (none: UTF-8)."""
+    if head.startswith(_UTF_32_OR_EBCDIC):
+        return False
+    if head.startswith(codecs.BOM_UTF8):
+        text = head[3:].decode("utf-8", "replace")
+    elif head.startswith((codecs.BOM_UTF16_LE, b"<\x00?\x00")):
+        text = head.decode("utf-16-le", "replace").lstrip("\ufeff")
+    elif head.startswith((codecs.BOM_UTF16_BE, b"\x00<\x00?")):
+        text = head.decode("utf-16-be", "replace").lstrip("\ufeff")
+    else:
+        text = head.decode("latin-1")
+    declared = _XML_ENCODING.match(text)
+    if declared is None:
+        return True
+    try:
+        return codecs.lookup(declared.group(1).strip()).name in _XML_CODECS
+    except LookupError:
+        return False
+
+
+def _other_encoding(name: str, advice: str) -> DocumentUnreadable:
+    return _refused(f"{name} declares another encoding than UTF-8 or UTF-16", advice)
+
+
 def parse_xml(blob: bytes, advice: str = _SAVE_AGAIN) -> etree._Element:
     """Parse an XML part with entities, DTDs and network off; a malformed part is damaged, and
     a part that declares an entity is refused, whatever its encoding (the archive check only
-    sees ASCII and UTF-16)."""
+    sees ASCII and UTF-16), as is a part in another encoding than UTF-8 or UTF-16 (``utf_xml``).
+    """
+    if not utf_xml(blob[:_XML_HEAD]):
+        raise _other_encoding("An XML part of the file", advice)
     try:
         root = etree.fromstring(blob, parser=_safe_parser())
     except etree.XMLSyntaxError as error:
@@ -177,6 +221,7 @@ class ArchiveRules:
     what: str
     embedded: re.Pattern[str] | None
     advice: str
+    xml_parts: Callable[[str], bool]  # the entries an XML parser reads: UTF-8 or UTF-16 only
 
 
 OFFICE_RULES = ArchiveRules(
@@ -185,6 +230,7 @@ OFFICE_RULES = ArchiveRules(
     what="declares a DTD or an entity, which Office never writes",
     embedded=_EMBEDDED_PACKAGE,
     advice=_SAVE_AGAIN,
+    xml_parts=lambda name: name.lower().endswith(_XML_SUFFIXES),
 )
 # Every entry is scanned: a content document may have any name its manifest gives it.
 OPEN_DOCUMENT_RULES = ArchiveRules(
@@ -193,6 +239,7 @@ OPEN_DOCUMENT_RULES = ArchiveRules(
     what="declares an XML entity, which an OpenDocument file never needs",
     embedded=_CARRIED_OFFICE_PACKAGE,
     advice="save it again as PDF, .odt or .odp",
+    xml_parts=lambda name: name.lower().endswith(".xml"),
 )
 EPUB_RULES = ArchiveRules(
     markers=_ENTITY_MARKERS,
@@ -200,6 +247,11 @@ EPUB_RULES = ArchiveRules(
     what="declares an XML entity, which an EPUB book never needs",
     embedded=_CARRIED_OFFICE_PACKAGE,
     advice="send the book as PDF, or its text as plain text or Markdown",
+    # Not the chapters: an EPUB 2 chapter may be in Windows-1252, read by ``decode_html``.
+    xml_parts=lambda name: (
+        (name.startswith("META-INF/") and name.lower().endswith(".xml"))
+        or name.lower().endswith((".opf", ".ncx"))
+    ),
 )
 
 
@@ -388,6 +440,7 @@ def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULE
             if info.is_dir():
                 continue
             scanned = rules.scanned(info.filename)
+            xml_part = rules.xml_parts(info.filename)
             read, head, tail = 0, b"", b""
             try:
                 with archive.open(info) as handle:
@@ -406,7 +459,7 @@ def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULE
                                 f"The archive entry {info.filename} deflates more than "
                                 f"{limits.max_archive_ratio} times, the maximum."
                             )
-                        head = head or chunk[:16]
+                        head = head or chunk[:_XML_HEAD]
                         if scanned:
                             window = tail + chunk
                             if any(marker in window for marker in rules.markers):
@@ -418,6 +471,8 @@ def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULE
                 raise _damaged(f"The archive entry {info.filename} cannot be read.", advice) from (
                     error
                 )
+            if xml_part and head and not utf_xml(head):
+                raise _other_encoding(f"The archive entry {info.filename}", advice)
             embedded = rules.embedded is not None and rules.embedded.match(info.filename)
             if head.startswith(_ARCHIVE_SIGNATURES) and not embedded:
                 raise _refused(f"The archive holds another archive ({info.filename})", advice)

@@ -418,3 +418,11 @@ def test_paragraphs_deep_in_sections_or_lists_are_read_in_linear_time(
     start = time.perf_counter()
     assert read_odt(data, Limits(max_chars=10_000_000)).count("x") == 30_000
     assert time.perf_counter() - start < 1.0
+
+
+def test_a_content_part_in_utf7_is_refused_before_it_is_counted_or_parsed() -> None:
+    utf7 = b'<?xml version="1.0" encoding="UTF-7"?>+ADw-r+AD4-' + b"+ADw-a/+AD4-" * 50_000
+    package = zipfile.ZipFile(io.BytesIO(odt(p(SENTENCE))))
+    parts = {name: package.read(name) for name in package.namelist()} | {"content.xml": utf7}
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        read_odt(write_zip(parts), Limits())

@@ -10,13 +10,15 @@ block being the most discreet carrier of a prompt injection (F-30), as hidden te
 file. Content hidden by a style sheet class stays: the prompt treats the document as data.
 
 The HTML is untrusted (a fetched page, pasted text, a book's chapter), so nothing here may cost
-more than linear time in its size. libxml2's HTML parser compares each attribute of a tag with
-the ones before it: a page of tags with thousands of distinct attributes takes minutes to parse,
-so ``parse_html`` refuses one first (``check_attributes``). The cleaning pass reads every text
-once and sets each text of the tree once, never growing a string piece by piece.
+more than linear time in its size. libxml2's HTML tree builder walks a tag's attributes to add
+each new one: a page of tags with thousands of distinct attributes takes minutes to parse, so
+``parse_html`` counts them first with libxml2's own tokenizer, which is linear, and refuses such
+a page (``count_attributes``). The cleaning pass reads every text once and sets each text of the
+tree once, never growing a string piece by piece.
 """
 
 import codecs
+import contextlib
 import copy
 import re
 import warnings
@@ -81,38 +83,13 @@ _NUMBER = re.compile(r"[-\u2212+]?\d+")
 _XML_DECLARATION = re.compile(r"^\s*<\?xml[^>]*\?>", re.IGNORECASE)
 _SPACE_RUN = re.compile(r"\s+")
 
-# Start tags as the HTML5 tokenizer of libxml2 (2.14) reads them: a name after "<" and a letter,
-# then attributes separated by white space or "/", a value only after "=", quoted or not; the
-# tag ends at the first ">" outside a quoted value. Script and style contents are raw text,
-# where libxml2 reads no tag; they end here at the first "</script" or "</style", never later
-# than for libxml2, so that a tag libxml2 reads is never skipped. The quantifiers are possessive
-# and every regular expression matches in linear time.
-_WS = "\t\n\f\r "
-_ATTRIBUTE_SOURCE = (
-    rf"[{_WS}/]*+(?>[^{_WS}/>][^{_WS}/>=]*+"
-    rf"(?:[{_WS}]*+=[{_WS}]*+(?:\"[^\"]*+\"|'[^']*+'|[^{_WS}>]*+))?+)"
-)
-_TAG_NAME = rf"<[A-Za-z][^{_WS}/>]*+"
-_TAG_END = rf"[{_WS}/]*+(?:>|\Z)"
-_RAW_START = rf"<(?i:script|style)(?=[{_WS}/>]|\Z)"
-_RAW_TEXT = r"(?:[^<]++|<(?!/(?i:script|style)))*+"
-ATTRIBUTE = re.compile(_ATTRIBUTE_SOURCE)
-# One start tag, its attributes in a group, and the raw text after a script or style tag.
-START_TAG = re.compile(
-    rf"{_RAW_START}(?P<raw>(?:{_ATTRIBUTE_SOURCE})*+){_TAG_END}{_RAW_TEXT}"
-    rf"|{_TAG_NAME}(?P<plain>(?:{_ATTRIBUTE_SOURCE})*+){_TAG_END}"
-)
-# The pairs of attributes libxml2 may compare are counted for the tags of 32 attributes and
-# more, up to 2^22 in all (one tag of 2,048 attributes, or 4,096 tags of 32): a few
-# milliseconds of parsing. No real page comes near; below 32, a tag costs at most about a
-# microsecond. Measured: one tag of 200,000 distinct attributes, 1.5 MB, took 35 s to parse.
+# The attributes a tag may have before its pairs are counted, and the pairs allowed in all: one
+# tag of 2,048 attributes, or 4,096 tags of 32, a few milliseconds of tree building. No real
+# page comes near (the corpus' widest tag holds 12). libxml2 (2.14 and 2.15 alike) appends each
+# attribute after walking the tag's others: one tag of 200,000 distinct attributes, 1.5 MB,
+# took 35 s to parse into a tree, while its tokenizer alone read it in 0.03 s.
 _FEW_ATTRIBUTES = 32
 _ATTRIBUTE_PAIRS = 1 << 22
-_FEW = f"{{0,{_FEW_ATTRIBUTES - 1}}}+"
-_UNTIL_MANY_ATTRIBUTES = re.compile(
-    rf"(?:[^<]++|{_RAW_START}(?:{_ATTRIBUTE_SOURCE}){_FEW}{_TAG_END}{_RAW_TEXT}"
-    rf"|{_TAG_NAME}(?:{_ATTRIBUTE_SOURCE}){_FEW}{_TAG_END}|<(?![A-Za-z]))*+"
-)
 _DOCUMENT_TAG = re.compile(r"<(?:html|body)[\s>]", re.IGNORECASE)
 
 # Markdown escapes trafilatura writes before punctuation (``\[1\]``): the text is read by a
@@ -132,12 +109,29 @@ _BYTE_ORDER_MARKS = (
 _META_CHARSET = re.compile(rb"""<meta[^>]+?charset\s*=\s*["']?\s*([a-z0-9_.:-]+)""", re.IGNORECASE)
 # The HTML standard reads these labels as windows-1252, a superset that browsers always use.
 _AS_WINDOWS_1252 = frozenset({"latin-1", "iso8859-1", "ascii"})
+# The encodings a page or a book may declare: those of the WHATWG Encoding Standard, which
+# browsers read, and the Windows code pages of its CJK encodings. Any other label is unknown:
+# Python also knows codecs that are no charset of a page, some of them slow on hostile bytes
+# (punycode rebuilds its text at each character: 80,000 bytes took 0.15 s, 5 MB would take
+# minutes) or able to hide markup (UTF-7 writes "<" as "+ADw-").
+_READABLE_CODECS = frozenset(
+    codecs.lookup(label).name
+    for label in (
+        "utf-8", "utf-16", "utf-16-le", "utf-16-be", "ibm866",
+        *(f"iso-8859-{n}" for n in (2, 3, 4, 5, 6, 7, 8, 10, 13, 14, 15, 16)),
+        "koi8-r", "koi8-u", "mac-roman", "mac-cyrillic", "cp874",
+        *(f"cp125{n}" for n in range(9)),
+        "gb2312", "gbk", "gb18030", "big5", "big5hkscs", "cp950",
+        "euc-jp", "iso-2022-jp", "shift_jis", "cp932", "euc-kr", "cp949",
+    )
+)  # fmt: skip
 
 
 def _codec(label: str | None, *, from_meta: bool = False) -> str | None:
-    """The text encoding a declared label names; None for an unknown label, or one that names
-    a codec that is not a text encoding (``zlib``, ``base64``, ``hex``, ``rot13``...), which
-    ``bytes.decode`` would refuse: a hostile page must not turn into a 500."""
+    """The text encoding a declared label names; None for an unknown label, or for one outside
+    ``_READABLE_CODECS``: a codec that is not a text encoding (``zlib``, ``base64``, ``hex``,
+    ``rot13``...), which ``bytes.decode`` would refuse, or one that no page is written in
+    (``punycode``, ``utf-7``, ``unicode_escape``...)."""
     if not label:
         return None
     try:
@@ -149,6 +143,8 @@ def _codec(label: str | None, *, from_meta: bool = False) -> str | None:
     codec = info.name
     if codec in _AS_WINDOWS_1252:
         return "cp1252"
+    if codec not in _READABLE_CODECS:
+        return None
     if from_meta and codec.startswith("utf-16"):
         return "utf-8"  # a page whose <meta> is readable as ASCII is not UTF-16 (HTML standard)
     return codec
@@ -156,9 +152,9 @@ def _codec(label: str | None, *, from_meta: bool = False) -> str | None:
 
 def guess_codec(body: bytes) -> str:
     """The best guess of charset-normalizer for bytes that declare no encoding and are not
-    UTF-8; windows-1252 when it has none."""
+    UTF-8, if it is a readable encoding (``_codec``); windows-1252 otherwise."""
     guess = charset_normalizer.from_bytes(body).best()
-    return guess.encoding if guess is not None else "cp1252"
+    return (_codec(guess.encoding) if guess is not None else None) or "cp1252"
 
 
 def decode_html(
@@ -211,41 +207,53 @@ def count_visible(text: str) -> int:
     return len(_SPACE_RUN.sub("", text))
 
 
-def tag_attributes(tag: re.Match[str]) -> int:
-    """The attributes of a ``START_TAG`` match."""
-    attributes = tag.group("raw") or tag.group("plain")
-    return len(ATTRIBUTE.findall(attributes)) if attributes else 0
+class _AttributeCount:
+    """A parser target: libxml2 tokenizes the page and reports each start tag with its
+    attributes, duplicates already merged, without building the tree."""
+
+    __slots__ = ("attributes", "pairs")
+
+    def __init__(self) -> None:
+        self.attributes = 0
+        self.pairs = 0  # the squares of the attribute counts of tags of 32 and more
+
+    def start(self, tag: str, attrib: dict[str, str]) -> None:
+        count = len(attrib)
+        self.attributes += count
+        if count >= _FEW_ATTRIBUTES:
+            self.pairs += count * count
+
+    def close(self) -> None:
+        return None
 
 
-def check_attributes(html: str) -> None:
-    """Refuse HTML whose tags have so many attributes that libxml2 would take long to compare
-    them (413 ``payload_too_large``). One pass over the tags of fewer than 32 attributes, which
-    stops at each tag of more; those are counted one by one."""
-    position = pairs = 0
-    while True:
-        position = _UNTIL_MANY_ATTRIBUTES.match(html, position).end()  # type: ignore[union-attr]
-        if position >= len(html):
-            return
-        tag = START_TAG.match(html, position)
-        if tag is None:  # never: a "<" and a letter always start a tag
-            return
-        pairs += tag_attributes(tag) ** 2
-        if pairs > _ATTRIBUTE_PAIRS:
-            raise PayloadTooLarge(
-                f"The HTML holds tags with too many attributes (more than {_FEW_ATTRIBUTES} "
-                "each, and far more in all than any real page). Send its text as plain text or "
-                "Markdown."
-            )
-        position = tag.end()
+def count_attributes(html: str) -> int:
+    """The attributes of the tags of ``html``, as libxml2's HTML parser reads them: counted by
+    its own tokenizer, without the tree, in linear time, so that no comment, raw text or quote
+    can hide a tag from the count. HTML whose tags hold so many attributes that building the
+    tree would take long is a 413 ``payload_too_large``."""
+    count = _AttributeCount()
+    parser = etree.HTMLParser(target=count, no_network=True)
+    # An empty document has nothing to count.
+    with contextlib.suppress(etree.ParserError, etree.XMLSyntaxError):
+        etree.fromstring(_XML_DECLARATION.sub("", html, count=1), parser)
+    if count.pairs > _ATTRIBUTE_PAIRS:
+        raise PayloadTooLarge(
+            f"The HTML holds tags with too many attributes (more than {_FEW_ATTRIBUTES} each, "
+            "and far more in all than any real page). Send its text as plain text or Markdown."
+        )
+    return count.attributes
 
 
-def parse_html(html: str) -> lxml.html.HtmlElement | None:
+def parse_html(html: str, *, counted: bool = False) -> lxml.html.HtmlElement | None:
     """The page as an lxml tree, without comments or processing instructions; None if empty.
 
     The libxml2 HTML parser reads no external entity and opens no network connection. HTML whose
-    tags hold too many attributes is refused before it (``check_attributes``).
+    tags hold too many attributes is refused before it (``count_attributes``), unless the caller
+    ran ``count_attributes`` on this very text (``counted``).
     """
-    check_attributes(html)
+    if not counted:
+        count_attributes(html)
     parser = lxml.html.HTMLParser(remove_comments=True, remove_pis=True, no_network=True)
     try:
         return lxml.html.document_fromstring(_XML_DECLARATION.sub("", html, count=1), parser)
@@ -285,7 +293,7 @@ class _Kept:
 class _Unwrapped:
     """A superscript or subscript unwrapped into the element that stays above it: where its
     text went, whether a digit comes right before it, and its text up to the length of a
-    number."""
+    number (None past it: it can no longer be a number, and never will)."""
 
     __slots__ = ("content", "digit_before", "element", "index", "pieces")
 
@@ -298,11 +306,13 @@ class _Unwrapped:
         self.index = above.write(text)
         self.content: str | None = text if len(text) <= _NUMBER_MAX else None
 
-    def add(self, piece: str | None) -> None:
-        if piece and self.content is not None:
+    def add(self, piece: str) -> bool:
+        """Add ``piece`` to the content; False once it is too long to be a number."""
+        if self.content is not None:
             self.content += piece
             if len(self.content) > _NUMBER_MAX:
                 self.content = None
+        return self.content is not None
 
     def finish(self) -> None:
         """``10<sup>6</sup>`` is ``10^6``: a number raised right after a digit."""
@@ -316,23 +326,42 @@ class _Unwrapped:
 
 
 _NUMBER_MAX = 32  # a superscript longer than this is not a number
-# Children still to walk: the element that stays above them, their iterator, the superscripts
-# open around them, and whose children they are with the element that stays above it.
-_Frame = tuple[
-    _Kept,
-    Iterator[lxml.html.HtmlElement],
-    tuple[_Unwrapped, ...],
-    "_Kept | _Unwrapped | None",
-    _Kept,
-]
 
 
-def _end(element: lxml.html.HtmlElement, above: _Kept, opened: tuple[_Unwrapped, ...]) -> None:
+class _Open:
+    """The superscripts open around the walk that may still be numbers, outermost first. Each
+    text read inside them is added to each; one that grows past a number leaves for good, so
+    that every text costs at most 33 additions per superscript, whatever the nesting."""
+
+    __slots__ = ("live",)
+
+    def __init__(self) -> None:
+        self.live: list[_Unwrapped] = []
+
+    def add(self, piece: str | None) -> None:
+        if piece and self.live:
+            self.live = [unwrapped for unwrapped in self.live if unwrapped.add(piece)]
+
+    def enter(self, unwrapped: _Unwrapped) -> None:
+        if unwrapped.content is not None:
+            self.live.append(unwrapped)
+
+    def leave(self, unwrapped: _Unwrapped) -> None:
+        """Every superscript inside it has left already: if still live, it is the last."""
+        if self.live and self.live[-1] is unwrapped:
+            self.live.pop()
+
+
+# Children still to walk: the element that stays above them, their iterator, and whose
+# children they are with the element that stays above it.
+_Frame = tuple[_Kept, Iterator[lxml.html.HtmlElement], "_Kept | _Unwrapped | None", _Kept]
+
+
+def _end(element: lxml.html.HtmlElement, above: _Kept, opened: _Open) -> None:
     """The text after an element goes where the text before it went."""
     tail = element.tail or ""
     above.write(tail)
-    for unwrapped in opened:
-        unwrapped.add(tail)
+    opened.add(tail)
 
 
 def clean(root: lxml.html.HtmlElement) -> lxml.html.HtmlElement:
@@ -354,15 +383,17 @@ def clean(root: lxml.html.HtmlElement) -> lxml.html.HtmlElement:
     top.write(root.text or "")
     kept = [top]
     removed: list[lxml.html.HtmlElement] = []
-    stack: list[_Frame] = [(top, iter(root), (), None, top)]
+    opened = _Open()
+    stack: list[_Frame] = [(top, iter(root), None, top)]
     while stack:
-        above, children, opened, owner, owner_above = stack[-1]
+        above, children, owner, owner_above = stack[-1]
         element = next(children, None)
         if element is None:
             stack.pop()
             if isinstance(owner, _Unwrapped):
                 owner.finish()
-                _end(owner.element, owner_above, opened[:-1])  # its tail is not its content
+                opened.leave(owner)
+                _end(owner.element, owner_above, opened)  # its tail is not its content
             elif owner is not None:
                 if owner.last:
                     owner_above.child_last = owner_above.last = owner.last
@@ -377,9 +408,9 @@ def clean(root: lxml.html.HtmlElement) -> lxml.html.HtmlElement:
             continue
         if tag == "sup" or tag == "sub":
             unwrapped = _Unwrapped(element, above)
-            for outer in opened:
-                outer.add(element.text)
-            stack.append((above, iter(element), (*opened, unwrapped), unwrapped, above))
+            opened.add(element.text)
+            opened.enter(unwrapped)
+            stack.append((above, iter(element), unwrapped, above))
             continue
         # A comment or processing instruction (the parser drops them) is left as is.
         is_element = isinstance(tag, str)
@@ -388,11 +419,10 @@ def clean(root: lxml.html.HtmlElement) -> lxml.html.HtmlElement:
         if is_element:
             text = element.text or ""
             record.write(text)
-            for outer in opened:
-                outer.add(text)
+            opened.add(text)
         above.adopt(record)
         if len(element):
-            stack.append((record, iter(element), opened, record, above))
+            stack.append((record, iter(element), record, above))
         else:  # a leaf ends here
             if record.last:
                 above.child_last = above.last = record.last

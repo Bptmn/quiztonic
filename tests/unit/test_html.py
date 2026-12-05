@@ -1,5 +1,6 @@
 """Main text of a web page or of pasted HTML, as Markdown (F-6, DESIGN sections 4.7 and 4.8)."""
 
+import random
 import socket
 import time
 from collections.abc import Callable
@@ -7,14 +8,15 @@ from pathlib import Path
 
 import lxml.html
 import pytest
+from lxml import etree
 
 from evals.ocr import cer
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentTooShort, PayloadTooLarge
 from quiztonic.ingestion.epub import book_markdown
 from quiztonic.ingestion.html import (
-    check_attributes,
     clean,
+    count_attributes,
     count_visible,
     decode_html,
     html_to_markdown,
@@ -174,7 +176,10 @@ def test_page_encoding(body: bytes, charset: str | None, expected: str) -> None:
     assert decode_html(body, charset).endswith(expected)
 
 
-@pytest.mark.parametrize("codec", ["zlib", "base64", "hex", "rot13", "bz2", "uu"])
+@pytest.mark.parametrize(
+    "codec",
+    ["zlib", "base64", "hex", "rot13", "bz2", "uu", "punycode", "utf-7", "unicode_escape", "idna"],
+)
 def test_a_codec_that_is_not_a_text_encoding_is_ignored(codec: str) -> None:
     body = "<html><body><article><p>Été</p></article></body></html>".encode()
     assert "<p>Été</p>" in decode_html(body, codec)  # the header charset
@@ -280,9 +285,108 @@ def test_tags_with_many_attributes_are_413_before_the_parser() -> None:
 def test_pages_with_some_large_tags_and_attribute_text_in_scripts_are_read() -> None:
     svg = "<svg " + " ".join(f'data-k{i}="v"' for i in range(500)) + "></svg>"
     script = "<script>" + "".join(f"<b a{i}=1>" for i in range(100_000)) + "</script>"
-    check_attributes(f"<html><body>{svg * 10}{script}<p>texte</p></body></html>")
+    assert count_attributes(f"<html><body>{svg * 10}{script}<p>texte</p></body></html>") == 5_000
     style = "<style>" + "<p " + " a=1" * 100_000 + ">" + "</style>"
-    check_attributes(style + "<p>texte</p>")
+    assert count_attributes(style + "<p a=1 b>texte</p>") == 2
+    assert count_attributes("") == 0
+
+
+_MANY = " ".join(f"a{i}" for i in range(200_000))
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        f"<!--<script>--><b {_MANY}>x</b>",
+        f'<!-- <a x=" --><b {_MANY}> <i x="">',
+        f'</x a="<script>"><b {_MANY}>x</b>',
+        f'<textarea><a x="</textarea><b {_MANY}>"',
+        f'<title><a x="</title><b {_MANY}>"',
+        f'<script><!--<script></script><a x="</script><b {_MANY}>"',
+        f"<?x <script> ?><b {_MANY}>",
+        f'<!DOCTYPE x "<script>"><b {_MANY}>',
+        f"<svg><![CDATA[<script>]]></svg><b {_MANY}>",
+    ],
+    ids=[
+        "comment",
+        "quote-in-comment",
+        "end-tag",
+        "textarea",
+        "title",
+        "script-escape",
+        "processing-instruction",
+        "doctype",
+        "cdata",
+    ],
+)
+def test_no_construct_hides_a_tag_of_many_attributes_from_the_count(html: str) -> None:
+    # A scanner of its own read these as raw text or quotes and missed the tag libxml2 builds:
+    # 35 s of parsing. The count is libxml2's own tokenizer, without the tree.
+    start = time.perf_counter()
+    with pytest.raises(PayloadTooLarge, match="too many attributes"):
+        parse_html(html)
+    assert time.perf_counter() - start < 1.0
+
+
+_PIECES = [
+    "<!--",
+    "-->",
+    "--!>",
+    "<!-->",
+    "<script>",
+    "</script>",
+    "<style>",
+    "</style>",
+    "<textarea>",
+    "</textarea>",
+    "<title>",
+    "</title>",
+    "<noscript>",
+    "</noscript>",
+    "<xmp>",
+    "<plaintext>",
+    "<svg>",
+    "<![CDATA[",
+    "]]>",
+    "<?",
+    "<!DOCTYPE x ",
+    "</x ",
+    '"',
+    "'",
+    ">",
+    "<",
+    "=",
+    " ",
+    "<p>",
+    "texte",
+]
+
+
+def test_the_count_is_the_attributes_of_the_tree_libxml2_builds() -> None:
+    rng = random.Random(41)  # noqa: S311 - deterministic test RNG
+    for _ in range(300):
+        pieces = [rng.choice(_PIECES) for _ in range(rng.randint(1, 12))]
+        big = "<b " + " ".join(f"k{i}=v" for i in range(rng.randint(1, 60))) + ">"
+        pieces.insert(rng.randint(0, len(pieces)), big)
+        html = "".join(pieces)
+        try:
+            tree = lxml.html.document_fromstring(html)
+        except etree.ParserError:  # all of it swallowed: a comment never closed, for one
+            built = 0
+        else:
+            built = sum(len(element.attrib) for element in tree.iter())
+        assert count_attributes(html) == built, html
+
+
+def test_text_inside_many_nested_superscripts_is_cleaned_in_linear_time() -> None:
+    # Each text was added to every superscript open around it, number or not: 250 nested
+    # superscripts made each of 40,000 leaves cost 250 steps (0.75 s for 0.28 MB).
+    html = "<p>1" + "<sup>" * 250 + "<i></i>x" * 200_000 + "</sup>" * 250 + "</p>"
+    root = parse_html(html)
+    start = time.perf_counter()
+    clean(root)
+    assert time.perf_counter() - start < 1.0
+    assert root.find(".//sup") is None
 
 
 def test_count_visible_counts_what_is_not_white_space() -> None:

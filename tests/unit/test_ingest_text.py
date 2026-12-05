@@ -94,3 +94,14 @@ def test_texts_too_long_to_end_under_the_maximum_are_413_before_normalizing(
     with pytest.raises(DocumentTooLong, match=r"before cleaning|compatibility characters"):
         ingest(source, Limits())
     assert time.perf_counter() - start < 1.0
+
+
+def test_pasted_html_is_judged_on_its_text_not_on_its_markup() -> None:
+    # A page saved whole holds its pictures inline: far more markup than text, as a fetched
+    # page may, which is judged on its extracted text too.
+    picture = "<img src='data:image/png;base64," + "A" * 4_100_000 + "'>"
+    article = f"<article><h1>Titre</h1><p>{PARAGRAPH * 4}</p></article>"
+    page = f"<html><body>{picture}{article}</body></html>"
+    document = ingest(TextSource(text=page, format="plain"), Limits())
+    assert document.source_type == "html"
+    assert "photosynthèse" in document.text
