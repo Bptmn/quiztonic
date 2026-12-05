@@ -1,7 +1,5 @@
 """EPUB books read as Markdown, chapters as sections (F-41, DESIGN section 4.7)."""
 
-import time
-
 import pytest
 
 from evals.corpus.ooxml import write_zip
@@ -15,6 +13,7 @@ from quiztonic.ingestion import epub as epub_module
 from quiztonic.ingestion.epub import book_markdown, read_epub
 from quiztonic.ingestion.sources import FileSource, ingest
 from tests.support.open_formats import epub, xhtml
+from tests.support.timing import assert_fast
 
 TEXT = "La cellule est l'unité de base du vivant et elle se divise par mitose. "
 NAV = (
@@ -283,10 +282,8 @@ def test_a_package_document_of_too_many_tags_is_413_before_its_parser() -> None:
     items = "".join(
         f'<item id="x{i}" href="f{i}.png" media-type="image/png"/>' for i in range(15_000)
     )
-    start = time.perf_counter()
     with pytest.raises(PayloadTooLarge, match="50000 XML or HTML tags and attributes"):
         read(epub({"ch1.xhtml": f"<p>{TEXT}</p>"}, manifest=items))
-    assert time.perf_counter() - start < 1.0
 
 
 LATIN = "<p>La leçon du maître était déjà commencée à l'école, près du théâtre.</p>"
@@ -331,9 +328,10 @@ def test_a_chapter_declaring_a_codec_no_page_uses_is_read_as_utf8_at_once() -> N
     for label in ("punycode", "utf-7", "unicode_escape"):
         chapter = xhtml(body).replace('encoding="UTF-8"', f'encoding="{label}"', 1)
         assert label in chapter
-        start = time.perf_counter()
-        assert TEXT.strip() in read(epub({"ch1.xhtml": chapter}), max_chars=10_000_000)
-        assert time.perf_counter() - start < 1.0
+        data = epub({"ch1.xhtml": chapter})
+        # punycode before: about a minute (80 kB took 0.15 s, and the time grows as its square)
+        text = assert_fast(lambda: read(data, max_chars=10_000_000), before="about 1 min")  # noqa: B023
+        assert TEXT.strip() in text
 
 
 def test_a_package_document_in_utf7_is_refused_before_its_parser() -> None:

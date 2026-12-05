@@ -1,5 +1,4 @@
 import sys
-import time
 import unicodedata
 
 import pytest
@@ -12,6 +11,7 @@ from quiztonic.ingestion.normalize import (
     find_quote,
     normalize_text,
 )
+from tests.support.timing import assert_fast
 
 
 def test_normalize_ligatures_quotes_and_hyphenation():
@@ -119,9 +119,11 @@ def test_texts_that_normalization_does_not_grow_pass_the_check_fast() -> None:
     korean = "".join(chr(0xAC00 + i % 11_000) for i in range(1_000_000))  # 3 jamo each in NFKD
     french = "La leçon du maître était déjà commencée. " * 25_000
     ligatures = "\ufb01" * 1_000  # fi: twice as long, within the limit
-    start = time.perf_counter()
     for text in (korean, french, ligatures, "a" * 4_000_000):
-        check_length_before_normalizing(text, max_chars=250_000)
-    assert time.perf_counter() - start < 1.0
+        # Counting 4 million characters one by one in Python would take seconds.
+        assert_fast(
+            lambda: check_length_before_normalizing(text, max_chars=250_000),  # noqa: B023
+            before="new check",
+        )
     with pytest.raises(DocumentTooLong):
         check_length_before_normalizing("\ufb01" * 1_000, max_chars=100)

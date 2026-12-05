@@ -2,7 +2,6 @@
 
 import random
 import socket
-import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -26,6 +25,7 @@ from quiztonic.ingestion.html import (
 )
 from quiztonic.ingestion.sources import TextSource, ingest, ingest_page
 from quiztonic.ingestion.web import WebPage
+from tests.support.timing import assert_fast, assert_grows_linearly, best_time
 
 CORPUS = Path(__file__).parents[2] / "evals" / "datasets" / "corpus" / "files"
 PHOTOSYNTHESE = CORPUS / "html" / "original-fr-page-photosynthese.html"
@@ -248,25 +248,33 @@ def _cleaned(html: str) -> None:
 _HOSTILE = "<span hidden>x</span>y <sup>2</sup>\n  <i>z</i>"
 
 
+def _hostile_page(size: int) -> str:
+    return "<html><body><p>" + _HOSTILE * (size // len(_HOSTILE)) + "</p></body></html>"
+
+
 @pytest.mark.parametrize(
-    ("size", "read"),
+    ("size", "read", "before"),
     [
-        (28_000 * len(_HOSTILE), _book_chapter),  # an EPUB chapter at the book's 200,000 tags
-        (5_000_000, _cleaned),  # a web page at the 5 MB a fetch reads
-        (250_000, _cleaned),  # a pasted text of 250,000 characters
+        # an EPUB chapter at the book's 200,000 tags
+        (28_000 * len(_HOSTILE), _book_chapter, "about 16 s"),
+        (5_000_000, _cleaned, "about 4 minutes"),  # a web page at the 5 MB a fetch reads
+        (250_000, _cleaned, "0.6 s"),  # a pasted text of 250,000 characters
     ],
     ids=["epub-chapter", "url-body", "pasted-text"],
 )
-def test_hostile_markup_at_the_caps_is_cleaned_in_well_under_a_second(
-    size: int, read: Callable[[str], None]
+def test_hostile_markup_at_the_caps_is_cleaned_fast(
+    size: int, read: Callable[[str], None], before: str
 ) -> None:
-    html = "<html><body><p>" + _HOSTILE * (size // len(_HOSTILE)) + "</p></body></html>"
-    best = float("inf")
-    for _ in range(2):  # the best of two: a busy machine slows one run, not the code
-        start = time.perf_counter()
-        read(html)
-        best = min(best, time.perf_counter() - start)
-    assert best < 1.0  # 0.03 to 0.6 s on a laptop of 2026
+    html = _hostile_page(size)
+    assert_fast(lambda: read(html), before=before)  # 0.03 to 0.8 s on a laptop of 2026
+
+
+def test_cleaning_hostile_markup_grows_linearly_with_its_size() -> None:
+    def prepare(size: int) -> Callable[[], object]:
+        root = parse_html(_hostile_page(size))
+        return lambda: clean(root)
+
+    assert_grows_linearly(prepare, 500_000)  # x4 here; x16 for the former clean
 
 
 def test_tags_with_many_attributes_are_413_before_the_parser() -> None:
@@ -274,10 +282,8 @@ def test_tags_with_many_attributes_are_413_before_the_parser() -> None:
     one_tag = "<p " + " ".join(f"a{i}=1" for i in range(200_000)) + ">texte</p>"
     many_tags = "".join(f"<b {' '.join(f'a{i}' for i in range(40))}>x</b>" for _ in range(3_000))
     for html in (one_tag, many_tags):
-        start = time.perf_counter()
         with pytest.raises(PayloadTooLarge, match="too many attributes"):
-            parse_html(html)
-        assert time.perf_counter() - start < 1.0
+            assert_fast(lambda: parse_html(html), before="35 s for the tag of 200,000")  # noqa: B023
     with pytest.raises(PayloadTooLarge):  # a 413, not the 422 of an unreadable page
         ingest(TextSource(text=f"<html><body>{one_tag}</body></html>", format="plain"), Limits())
 
@@ -322,10 +328,8 @@ _MANY = " ".join(f"a{i}" for i in range(200_000))
 def test_no_construct_hides_a_tag_of_many_attributes_from_the_count(html: str) -> None:
     # A scanner of its own read these as raw text or quotes and missed the tag libxml2 builds:
     # 35 s of parsing. The count is libxml2's own tokenizer, without the tree.
-    start = time.perf_counter()
     with pytest.raises(PayloadTooLarge, match="too many attributes"):
-        parse_html(html)
-    assert time.perf_counter() - start < 1.0
+        assert_fast(lambda: parse_html(html), before="35 s")
 
 
 _PIECES = [
@@ -378,14 +382,24 @@ def test_the_count_is_the_attributes_of_the_tree_libxml2_builds() -> None:
         assert count_attributes(html) == built, html
 
 
-def test_text_inside_many_nested_superscripts_is_cleaned_in_linear_time() -> None:
-    # Each text was added to every superscript open around it, number or not: 250 nested
-    # superscripts made each of 40,000 leaves cost 250 steps (0.75 s for 0.28 MB).
-    html = "<p>1" + "<sup>" * 250 + "<i></i>x" * 200_000 + "</sup>" * 250 + "</p>"
+def _nested_superscripts(depth: int) -> lxml.html.HtmlElement:
+    html = "<p>1" + "<sup>" * depth + "<i></i>x" * 50_000 + "</sup>" * depth + "</p>"
     root = parse_html(html)
-    start = time.perf_counter()
-    clean(root)
-    assert time.perf_counter() - start < 1.0
+    assert root is not None
+    return root
+
+
+def test_text_inside_many_nested_superscripts_costs_the_same_whatever_the_depth() -> None:
+    # Each text was added to every superscript open around it, number or not: 250 nested
+    # superscripts made each of 40,000 leaves cost 250 steps (0.75 s for 0.28 MB, about 13 s
+    # for 5 MB). The cost grew with the depth; it no longer does.
+    def prepare(depth: int) -> Callable[[], object]:
+        root = _nested_superscripts(depth)
+        return lambda: clean(root)
+
+    shallow, deep = best_time(lambda: prepare(30)), best_time(lambda: prepare(240))
+    assert deep / max(shallow, 1e-6) < 2.5, (shallow, deep)  # about 1 here, 4 to 6 before
+    root = clean(_nested_superscripts(250))
     assert root.find(".//sup") is None
 
 

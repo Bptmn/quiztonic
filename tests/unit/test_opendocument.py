@@ -1,7 +1,6 @@
 """OpenDocument text and presentations (F-41, DESIGN section 4.7)."""
 
 import io
-import time
 import zipfile
 
 import pytest
@@ -30,6 +29,7 @@ from tests.support.open_formats import (
     p,
     slide,
 )
+from tests.support.timing import assert_fast
 
 SENTENCE = "La photosynthèse transforme la lumière en énergie chimique dans les feuilles. "
 LIST_STYLES = (
@@ -412,12 +412,12 @@ def test_content_parts_above_the_markup_caps_are_413() -> None:
 def test_paragraphs_deep_in_sections_or_lists_are_read_in_linear_time(
     opening: str, closing: str, depth: int
 ) -> None:
-    # Each nesting level was a generator that passed every paragraph up: depth times the work.
+    # Each nesting level was a generator that passed every paragraph up (0.16 s here before
+    # the readers were flattened): a guard against any reader that would cost depth x size.
     body = opening * depth + "<text:p>x</text:p>" * 30_000 + closing * depth
     data = _stored(odt(body))
-    start = time.perf_counter()
-    assert read_odt(data, Limits(max_chars=10_000_000)).count("x") == 30_000
-    assert time.perf_counter() - start < 1.0
+    text = assert_fast(lambda: read_odt(data, Limits(max_chars=10_000_000)), before="0.16 s")
+    assert text.count("x") == 30_000
 
 
 def test_a_content_part_in_utf7_is_refused_before_it_is_counted_or_parsed() -> None:
