@@ -296,6 +296,11 @@ def _windows_1252(body: str, declaration: str) -> bytes:
     ).encode("cp1252")
 
 
+def test_a_chapter_whose_encoding_label_holds_a_nul_is_read_as_utf8() -> None:
+    chapter = xhtml(f"<p>{TEXT}</p>").replace('encoding="UTF-8"', 'encoding="utf\x008"')
+    assert TEXT.strip() in read(epub({"ch1.xhtml": chapter}))
+
+
 def test_a_chapter_in_another_encoding_is_read_as_its_xml_declaration_says() -> None:
     declared = _windows_1252(LATIN * 3, "<?xml version='1.0' encoding='windows-1252'?>")
     data = epub({"ch1.xhtml": "x"}, extra={"OEBPS/ch1.xhtml": declared})

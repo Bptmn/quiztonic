@@ -18,7 +18,9 @@ from quiztonic.ingestion.ooxml import (
     package_format,
     parse_xml,
 )
+from quiztonic.ingestion.sources import FileSource, ingest
 from tests.support.office import rezip
+from tests.support.open_formats import epub, odt
 
 DOCX, _ = docx("titre_styles")
 PPTX, _ = pptx("notes_tables")
@@ -284,6 +286,7 @@ UTF7_ELEMENTS = b"+ADw-r+AD4-" + b"+ADw-a/+AD4-" * 50_000 + b"+ADw-/r+AD4-"
         b'<?xml version="1.0" ENCODING="UTF-7"?>',
         b'<?xml version="1.0" encoding=UTF-7?>',
         b'<?xml version="1.0" encoding=""?>',
+        b'<?xml version="1.0" encoding="utf\x008"?>',
     ],
     ids=[
         "300-blanks-before-encoding",
@@ -301,6 +304,7 @@ UTF7_ELEMENTS = b"+ADw-r+AD4-" + b"+ADw-a/+AD4-" * 50_000 + b"+ADw-/r+AD4-"
         "upper-case",
         "unquoted",
         "empty",
+        "nul-in-the-label",
     ],
 )
 def test_xml_declarations_padded_or_moved_to_hide_their_encoding_are_refused(
@@ -312,6 +316,29 @@ def test_xml_declarations_padded_or_moved_to_hide_their_encoding_are_refused(
         check_archive(rezip(DOCX, {"word/custom.xml": part}), Limits())
     with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
         parse_xml(part)
+
+
+NUL_LABEL = b'<?xml version="1.0" encoding="utf\x008"?><a/>'
+BODY = "<text:p>La cellule est l'unité de base du vivant et elle se divise par mitose.</text:p>"
+
+
+@pytest.mark.parametrize(
+    ("filename", "data"),
+    [
+        ("a.docx", rezip(DOCX, {"word/custom.xml": NUL_LABEL})),
+        ("a.pptx", rezip(PPTX, {"ppt/custom.xml": NUL_LABEL})),
+        ("a.odt", odt(BODY * 20, extra={"custom.xml": NUL_LABEL})),
+        ("a.epub", epub({"ch1.xhtml": "<p>Texte.</p>"}, extra={"META-INF/custom.xml": NUL_LABEL})),
+    ],
+    ids=["docx", "pptx", "odt", "epub"],
+)
+def test_an_xml_part_whose_encoding_label_holds_a_nul_is_422_never_500(
+    filename: str, data: bytes
+) -> None:
+    # codecs.lookup raises ValueError on a NUL; round 3 caught LookupError only, and the archive
+    # check runs before the readers turn other errors into a 422.
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        ingest(FileSource(data=data, filename=filename), Limits())
 
 
 @pytest.mark.parametrize(

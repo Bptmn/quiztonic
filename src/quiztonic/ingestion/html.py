@@ -107,43 +107,134 @@ _BYTE_ORDER_MARKS = (
     (codecs.BOM_UTF16_BE, "utf-16-be"),
 )
 _META_CHARSET = re.compile(rb"""<meta[^>]+?charset\s*=\s*["']?\s*([a-z0-9_.:-]+)""", re.IGNORECASE)
-# The HTML standard reads these labels as windows-1252, a superset that browsers always use.
-_AS_WINDOWS_1252 = frozenset({"latin-1", "iso8859-1", "ascii"})
-# The encodings a page or a book may declare: those of the WHATWG Encoding Standard, which
-# browsers read, and the Windows code pages of its CJK encodings. Any other label is unknown:
-# Python also knows codecs that are no charset of a page, some of them slow on hostile bytes
-# (punycode rebuilds its text at each character: 80,000 bytes took 0.15 s, 5 MB would take
-# minutes) or able to hide markup (UTF-7 writes "<" as "+ADw-").
-_READABLE_CODECS = frozenset(
-    codecs.lookup(label).name
-    for label in (
-        "utf-8", "utf-16", "utf-16-le", "utf-16-be", "ibm866",
-        *(f"iso-8859-{n}" for n in (2, 3, 4, 5, 6, 7, 8, 10, 13, 14, 15, 16)),
-        "koi8-r", "koi8-u", "mac-roman", "mac-cyrillic", "cp874",
-        *(f"cp125{n}" for n in range(9)),
-        "gb2312", "gbk", "gb18030", "big5", "big5hkscs", "cp950",
-        "euc-jp", "iso-2022-jp", "shift_jis", "cp932", "euc-kr", "cp949",
-    )
+# The labels of the WHATWG Encoding Standard, the ones browsers read, each with the Python codec
+# that decodes it as the standard says: latin1 and ascii as windows-1252, iso-8859-9 and latin5
+# as windows-1254, tis-620 as windows-874, gb2312 as gb18030, euc-kr as windows-949, shift_jis
+# as windows-31j, big5 with its Hong Kong extension. Its "replacement" labels (ISO-2022-KR,
+# HZ-GB-2312, ISO-2022-CN), encodings that can hide markup, and x-user-defined are left out:
+# such a label is unknown. Python also knows codecs that are no charset of a page, some of them
+# slow on hostile bytes (punycode rebuilds its text at each character: 80,000 bytes took 0.15 s,
+# 5 MB would take minutes) or able to hide markup (UTF-7 writes "<" as "+ADw-"): no label leads
+# to them. From https://encoding.spec.whatwg.org/encodings.json (2026-12).
+_WHATWG_LABELS: tuple[tuple[str, str], ...] = (
+    ("utf-8", "unicode-1-1-utf-8 unicode11utf8 unicode20utf8 utf-8 utf8 x-unicode20utf8"),
+    ("cp866", "866 cp866 csibm866 ibm866"),
+    (
+        "iso8859-2",
+        "csisolatin2 iso-8859-2 iso-ir-101 iso8859-2 iso88592 iso_8859-2 iso_8859-2:1987 l2 "
+        "latin2"
+    ),
+    (
+        "iso8859-3",
+        "csisolatin3 iso-8859-3 iso-ir-109 iso8859-3 iso88593 iso_8859-3 iso_8859-3:1988 l3 "
+        "latin3"
+    ),
+    (
+        "iso8859-4",
+        "csisolatin4 iso-8859-4 iso-ir-110 iso8859-4 iso88594 iso_8859-4 iso_8859-4:1988 l4 "
+        "latin4"
+    ),
+    (
+        "iso8859-5",
+        "csisolatincyrillic cyrillic iso-8859-5 iso-ir-144 iso8859-5 iso88595 iso_8859-5 "
+        "iso_8859-5:1988"
+    ),
+    (
+        "iso8859-6",
+        "arabic asmo-708 csiso88596e csiso88596i csisolatinarabic ecma-114 iso-8859-6 "
+        "iso-8859-6-e iso-8859-6-i iso-ir-127 iso8859-6 iso88596 iso_8859-6 iso_8859-6:1987"
+    ),
+    (
+        "iso8859-7",
+        "csisolatingreek ecma-118 elot_928 greek greek8 iso-8859-7 iso-ir-126 iso8859-7 "
+        "iso88597 iso_8859-7 iso_8859-7:1987 sun_eu_greek"
+    ),
+    (
+        "iso8859-8",
+        "csiso88598e csisolatinhebrew hebrew iso-8859-8 iso-8859-8-e iso-ir-138 iso8859-8 "
+        "iso88598 iso_8859-8 iso_8859-8:1988 visual"
+    ),
+    ("iso8859-8", "csiso88598i iso-8859-8-i logical"),
+    ("iso8859-10", "csisolatin6 iso-8859-10 iso-ir-157 iso8859-10 iso885910 l6 latin6"),
+    ("iso8859-13", "iso-8859-13 iso8859-13 iso885913"),
+    ("iso8859-14", "iso-8859-14 iso8859-14 iso885914"),
+    ("iso8859-15", "csisolatin9 iso-8859-15 iso8859-15 iso885915 iso_8859-15 l9"),
+    ("iso8859-16", "iso-8859-16"),
+    ("koi8-r", "cskoi8r koi koi8 koi8-r koi8_r"),
+    ("koi8-u", "koi8-ru koi8-u"),
+    ("mac-roman", "csmacintosh mac macintosh x-mac-roman"),
+    ("cp874", "dos-874 iso-8859-11 iso8859-11 iso885911 tis-620 windows-874"),
+    ("cp1250", "cp1250 windows-1250 x-cp1250"),
+    ("cp1251", "cp1251 windows-1251 x-cp1251"),
+    (
+        "cp1252",
+        "ansi_x3.4-1968 ascii cp1252 cp819 csisolatin1 ibm819 iso-8859-1 iso-ir-100 iso8859-1 "
+        "iso88591 iso_8859-1 iso_8859-1:1987 l1 latin1 us-ascii windows-1252 x-cp1252"
+    ),
+    ("cp1253", "cp1253 windows-1253 x-cp1253"),
+    (
+        "cp1254",
+        "cp1254 csisolatin5 iso-8859-9 iso-ir-148 iso8859-9 iso88599 iso_8859-9 iso_8859-9:1989 "
+        "l5 latin5 windows-1254 x-cp1254"
+    ),
+    ("cp1255", "cp1255 windows-1255 x-cp1255"),
+    ("cp1256", "cp1256 windows-1256 x-cp1256"),
+    ("cp1257", "cp1257 windows-1257 x-cp1257"),
+    ("cp1258", "cp1258 windows-1258 x-cp1258"),
+    ("mac-cyrillic", "x-mac-cyrillic x-mac-ukrainian"),
+    ("gb18030", "chinese csgb2312 csiso58gb231280 gb2312 gb_2312 gb_2312-80 gbk iso-ir-58 x-gbk"),
+    ("gb18030", "gb18030"),
+    ("big5hkscs", "big5 big5-hkscs cn-big5 csbig5 x-x-big5"),
+    ("euc-jp", "cseucpkdfmtjapanese euc-jp x-euc-jp"),
+    ("iso2022-jp", "csiso2022jp iso-2022-jp"),
+    ("cp932", "csshiftjis ms932 ms_kanji shift-jis shift_jis sjis windows-31j x-sjis"),
+    (
+        "cp949",
+        "cseuckr csksc56011987 euc-kr iso-ir-149 korean ks_c_5601-1987 ks_c_5601-1989 ksc5601 "
+        "ksc_5601 windows-949"
+    ),
+    ("utf-16-be", "unicodefffe utf-16be"),
+    ("utf-16-le", "csunicode iso-10646-ucs-2 ucs-2 unicode unicodefeff utf-16 utf-16le"),
 )  # fmt: skip
 
 
+def _python_codec(label: str) -> str | None:
+    """The name of the Python codec a label names; None if Python knows none (a NUL in the label
+    raises ValueError, not LookupError)."""
+    try:
+        return codecs.lookup(label).name
+    except LookupError, ValueError:
+        return None
+
+
+_CODEC_OF_LABEL = {
+    label: codecs.lookup(codec).name for codec, labels in _WHATWG_LABELS for label in labels.split()
+}
+# A label outside the table that Python knows (an alias such as "latin-1", a guess of
+# charset-normalizer such as "iso8859_9") reads as the labels of the table that name the same
+# Python codec; the Windows code page of Big5 and UTF-8 with a byte order mark are added.
+_CODEC_OF_PYTHON_CODEC = {
+    python: codec
+    for label, codec in _CODEC_OF_LABEL.items()
+    for python in (_python_codec(label), codec)
+    if python is not None
+} | {"cp950": "cp950", "utf-8-sig": "utf-8"}
+
+
 def _codec(label: str | None, *, from_meta: bool = False) -> str | None:
-    """The text encoding a declared label names; None for an unknown label, or for one outside
-    ``_READABLE_CODECS``: a codec that is not a text encoding (``zlib``, ``base64``, ``hex``,
-    ``rot13``...), which ``bytes.decode`` would refuse, or one that no page is written in
-    (``punycode``, ``utf-7``, ``unicode_escape``...)."""
+    """The Python codec a declared charset label names, as the WHATWG Encoding Standard reads it
+    (``_WHATWG_LABELS``, then ``_CODEC_OF_PYTHON_CODEC``); None for any other label: unknown, a
+    codec that is not a text encoding (``zlib``, ``base64``, ``hex``, ``rot13``...), which
+    ``bytes.decode`` would refuse, or one that no page is written in (``punycode``, ``utf-7``,
+    ``unicode_escape``...)."""
     if not label:
         return None
-    try:
-        info = codecs.lookup(label.strip())
-    except LookupError:
-        return None
-    if not getattr(info, "_is_text_encoding", True):
-        return None
-    codec = info.name
-    if codec in _AS_WINDOWS_1252:
-        return "cp1252"
-    if codec not in _READABLE_CODECS:
+    name = label.strip(" \t\n\f\r").lower()
+    codec = _CODEC_OF_LABEL.get(name)
+    if codec is None:
+        python = _python_codec(name)
+        codec = _CODEC_OF_PYTHON_CODEC.get(python) if python is not None else None
+    if codec is None:
         return None
     if from_meta and codec.startswith("utf-16"):
         return "utf-8"  # a page whose <meta> is readable as ASCII is not UTF-16 (HTML standard)
