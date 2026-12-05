@@ -125,8 +125,13 @@ _DTD_WINDOW = 32  # bytes kept between chunks, so that a marker cut in two is st
 # Office, OpenDocument and EPUB write their XML in UTF-8 or UTF-16 (ECMA-376, ODF, OCF). Any
 # other declared encoding is refused: in UTF-7, hand-written "+ADw-" is a "<" that no count of
 # the bytes sees (50,000 elements counted as one), and an exotic codec has nothing to do there.
+# The XML declaration must end within the first bytes read (a real one is under 100 bytes), so
+# that no padding pushes its encoding out of sight; a quoted value may hold "?>".
 _XML_HEAD = 512
-_XML_ENCODING = re.compile(r"\s{0,64}<\?xml[^>]{0,200}?encoding\s{0,8}=\s{0,8}[\"']([^\"']{0,40})")
+_XML_DECLARATION = re.compile(r"<\?xml(?:[^?\"']|\"[^\"]*\"|'[^']*'|\?(?!>))*\?>", re.IGNORECASE)
+_XML_ENCODING_NAME = re.compile("encoding", re.IGNORECASE)
+_XML_ENCODING_VALUE = re.compile(r"\s*=\s*([\"'])(.*?)\1")
+_XML_LATE_DECLARATION = re.compile(r"<\?xml\s", re.IGNORECASE)
 _XML_CODECS = frozenset({"utf-8", "utf-16", "utf-16-le", "utf-16-be", "ascii"})
 _UTF_32_OR_EBCDIC = (
     b"\x00\x00\xfe\xff",
@@ -157,7 +162,12 @@ def _safe_parser() -> etree.XMLParser:
 def utf_xml(head: bytes) -> bool:
     """Whether an XML part whose first bytes are ``head`` is in UTF-8 or UTF-16, as libxml2
     will read it: its byte order mark or its first characters, then the encoding its XML
-    declaration names, if any (none: UTF-8)."""
+    declaration names, if any (none: UTF-8).
+
+    The declaration must come first (after the byte order mark only) and end within ``head``,
+    and each ``encoding`` in it must name UTF-8, UTF-16 or ASCII; a ``<?xml`` anywhere else
+    in ``head``, or after blanks that may run past it, is refused too.
+    """
     if head.startswith(_UTF_32_OR_EBCDIC):
         return False
     if head.startswith(codecs.BOM_UTF8):
@@ -168,12 +178,27 @@ def utf_xml(head: bytes) -> bool:
         text = head.decode("utf-16-be", "replace").lstrip("\ufeff")
     else:
         text = head.decode("latin-1")
-    declared = _XML_ENCODING.match(text)
-    if declared is None:
+    if _XML_LATE_DECLARATION.search(text, 1):
+        return False
+    after_blanks = text.lstrip()
+    if after_blanks != text and "<?xml".startswith(after_blanks[:5].lower()):
+        return False  # blanks, then a declaration or the end of the head
+    if not text[:5].lower().startswith("<?xml"):
         return True
+    declaration = _XML_DECLARATION.match(text)
+    if declaration is None:
+        return False
+    return all(
+        (value := _XML_ENCODING_VALUE.match(declaration.group(), name.end())) is not None
+        and _xml_codec(value.group(2))
+        for name in _XML_ENCODING_NAME.finditer(declaration.group())
+    )
+
+
+def _xml_codec(label: str) -> bool:
     try:
-        return codecs.lookup(declared.group(1).strip()).name in _XML_CODECS
-    except LookupError:
+        return codecs.lookup(label).name in _XML_CODECS
+    except LookupError, ValueError:
         return False
 
 

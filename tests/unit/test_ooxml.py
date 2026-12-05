@@ -263,6 +263,57 @@ def test_xml_parts_in_another_encoding_than_utf8_or_utf16_are_refused(part: byte
         parse_xml(part)
 
 
+UTF7_ELEMENTS = b"+ADw-r+AD4-" + b"+ADw-a/+AD4-" * 50_000 + b"+ADw-/r+AD4-"
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        b'<?xml version="1.0"' + b" " * 300 + b'encoding="UTF-7"?>',
+        b'<?xml version="1.0" encoding' + b" " * 20 + b'= "UTF-7"?>',
+        b'<?xml version="1.0"' + b" " * 600 + b'encoding="UTF-7"?>',  # ends past the head
+        b" " * 600 + b'<?xml version="1.0" encoding="UTF-7"?>',
+        b" " * 500 + b'<?xml version="1.0" encoding="UTF-7"?>',  # "<?xm" cut by the head
+        b'\n<?xml version="1.0" encoding="UTF-7"?>',
+        b'\xef\xbb\xbf <?xml version="1.0" encoding="UTF-7"?>',
+        b'<!-- a --><?xml version="1.0" encoding="UTF-7"?>',
+        b"<?xml version='1.0' encoding='UTF-7'?>",
+        b'<?xml\tversion="1.0"\nencoding="UTF-7"?>',
+        b'<?xml version="1.0?>" encoding="UTF-7"?>',
+        b'<?xml version="1.0" encoding="UTF-8" encoding="UTF-7"?>',
+        b'<?xml version="1.0" ENCODING="UTF-7"?>',
+        b'<?xml version="1.0" encoding=UTF-7?>',
+        b'<?xml version="1.0" encoding=""?>',
+    ],
+    ids=[
+        "300-blanks-before-encoding",
+        "20-blanks-before-equals",
+        "declaration-ending-past-the-head",
+        "600-blanks-before",
+        "blanks-up-to-the-head-end",
+        "newline-before",
+        "bom-then-blank",
+        "comment-before",
+        "single-quotes",
+        "tab-and-newline",
+        "end-inside-a-value",
+        "two-encodings",
+        "upper-case",
+        "unquoted",
+        "empty",
+    ],
+)
+def test_xml_declarations_padded_or_moved_to_hide_their_encoding_are_refused(
+    declaration: bytes,
+) -> None:
+    # The first three passed the round-3 check, and libxml2 built 50,001 elements in UTF-7.
+    part = declaration + UTF7_ELEMENTS
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        check_archive(rezip(DOCX, {"word/custom.xml": part}), Limits())
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        parse_xml(part)
+
+
 @pytest.mark.parametrize(
     "part",
     [
@@ -272,8 +323,23 @@ def test_xml_parts_in_another_encoding_than_utf8_or_utf16_are_refused(part: byte
         b'<?xml version="1.0" encoding="US-ASCII"?><r/>',
         '<?xml version="1.0" encoding="UTF-16"?><r/>'.encode("utf-16"),
         '<?xml version="1.0" encoding="UTF-16"?><r/>'.encode("utf-16-le"),
+        b'<?xml version="1.0"?><r/>',
+        b"<?xml version='1.0'\tencoding = 'UTF-8'\nstandalone='no' ?><r/>",
+        b'<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet href="a.xsl"?><r/>',
+        b"\n<r/>",
     ],
-    ids=["none", "utf-8", "bom", "ascii", "utf-16", "utf-16-without-bom"],
+    ids=[
+        "none",
+        "utf-8",
+        "bom",
+        "ascii",
+        "utf-16",
+        "utf-16-without-bom",
+        "no-encoding",
+        "blanks-inside",
+        "stylesheet",
+        "newline-before-the-root",
+    ],
 )
 def test_xml_parts_in_utf8_or_utf16_are_read(part: bytes) -> None:
     check_archive(rezip(DOCX, {"word/custom.xml": part}), Limits())
