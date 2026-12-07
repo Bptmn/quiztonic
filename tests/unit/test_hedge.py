@@ -1,4 +1,4 @@
-"""Hedged generation calls (DESIGN C-new): a second request when the first is slow."""
+"""Hedged verification calls (DESIGN C-new): a second request when the first is slow."""
 
 import asyncio
 from collections.abc import Sequence
@@ -30,7 +30,7 @@ class Scripted:
 
     delays: list[float]
     outcomes: list[str | Exception]
-    model_id: str = "anthropic/claude-haiku-5.5"
+    model_id: str = "openai/gpt-oss-120b"
     budgets: list[float] = field(default_factory=list)
     cancelled: list[int] = field(default_factory=list)
 
@@ -57,7 +57,7 @@ class Scripted:
 
 async def call(model: HedgedModel, *, timeout_s: float = 10.0, tags: Sequence[str] = ()) -> str:
     answer = await model.ainvoke(
-        MESSAGES, Answer, timeout_s=timeout_s, tags=["task:generation", *tags]
+        MESSAGES, Answer, timeout_s=timeout_s, tags=["task:verification", *tags]
     )
     return answer.value
 
@@ -137,16 +137,17 @@ def _settings(**generation: Any) -> Settings:
     )
 
 
-def test_only_the_generation_model_is_hedged_and_only_when_set() -> None:
+def test_only_the_verification_model_is_hedged_and_only_when_set() -> None:
     plain = build_model_set(_settings())
-    assert isinstance(plain.generation, OpenRouterStructuredModel)
-    hedged = build_model_set(_settings(hedge_after_s=30))
-    assert isinstance(hedged.generation, HedgedModel)
-    assert hedged.generation.after_s == 30
-    assert hedged.generation.model_id == plain.generation.model_id
-    assert isinstance(hedged.verification, OpenRouterStructuredModel)
+    assert isinstance(plain.verification, OpenRouterStructuredModel)
+    hedged = build_model_set(_settings(verification_hedge_s=20))
+    assert isinstance(hedged.verification, HedgedModel)
+    assert hedged.verification.after_s == 20
+    assert hedged.verification.model_id == plain.verification.model_id
+    for other in (hedged.generation, hedged.judge, hedged.blind):
+        assert isinstance(other, OpenRouterStructuredModel)
 
 
 def test_hedging_joins_the_config_hash_only_when_set() -> None:
-    assert config_hash(_settings()) == config_hash(_settings(hedge_after_s=None))
-    assert config_hash(_settings(hedge_after_s=30)) != config_hash(_settings())
+    assert config_hash(_settings()) == config_hash(_settings(verification_hedge_s=None))
+    assert config_hash(_settings(verification_hedge_s=20)) != config_hash(_settings())

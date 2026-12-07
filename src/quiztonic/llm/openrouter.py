@@ -221,16 +221,14 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         )
 
     reasoning = settings.reasoning
-    generation: StructuredModel = build(
-        settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation
+    verification: StructuredModel = build(
+        settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
     )
-    if settings.generation.hedge_after_s is not None:  # DESIGN C-new
-        generation = HedgedModel(generation, after_s=settings.generation.hedge_after_s)
+    if settings.generation.verification_hedge_s is not None:  # DESIGN C-new
+        verification = HedgedModel(verification, after_s=settings.generation.verification_hedge_s)
     return ModelSet(
-        generation=generation,
-        verification=build(
-            settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
-        ),
+        generation=build(settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation),
+        verification=verification,
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
         blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
         ocr=build(

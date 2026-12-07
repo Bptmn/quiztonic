@@ -1,12 +1,12 @@
 """Hedged model calls: a second identical request when the first is slow (DESIGN C-new).
 
-The tail of the generation calls is bimodal (docs/research/LATENCY.md): single-question calls
-answer in 8 s at the median and under 30 s 99.7 % of the time, while about 1 % of the attempts
-never answer and run into the 60 s call timeout, then cost a regeneration. ``HedgedModel`` wraps
-a ``StructuredModel``: when a call has not answered after ``after_s``, it sends the same request
-again and returns the first valid answer; the slower call is cancelled. This is the "hedged
-request" of Dean and Barroso (The Tail at Scale, 2013), fired late enough that it costs a
-second request on a small share of the calls only.
+The verification calls have a bimodal tail (docs/research/LATENCY.md): they answer in 5 s at the
+median and under 20 s 99.5 % of the time, while about 1 % of them never answer and run into the
+60 s call timeout, which also throws the question away and costs a regeneration. ``HedgedModel``
+wraps a ``StructuredModel``: when a call has not answered after ``after_s``, it sends the same
+request again and returns the first valid answer; the slower call is cancelled. This is the
+"hedged request" of Dean and Barroso (The Tail at Scale, 2013), fired late enough that it costs
+a second request on a small share of the calls only.
 
 Contract:
 
@@ -14,8 +14,8 @@ Contract:
   time left, and a hedge that would get less than ``min_hedge_s`` is not sent;
 * a call that fails before ``after_s`` fails as before (no hedge, no retry); once the hedge is
   sent, a failure of one request waits for the other, and the call fails only when both have;
-* calls tagged ``batch`` are never hedged: a batch call writes several questions and is slow by
-  design (DESIGN C-38);
+* calls tagged ``batch`` are never hedged: a batch generation call writes several questions and
+  is slow by design (DESIGN C-38);
 * the cancelled request is not reported by the cost callbacks, like a call cut by its timeout
   today; OpenRouter may still bill it. Each hedge logs one ``hedge_fired`` line and one
   ``hedge_settled`` line (who answered, after how long), never any content.
