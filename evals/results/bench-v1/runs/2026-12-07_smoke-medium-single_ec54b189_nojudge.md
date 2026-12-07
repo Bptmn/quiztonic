@@ -1,78 +1,78 @@
-# Benchmark bench-v1 1.2.0 : niveau smoke, profil medium-single
+# Benchmark bench-v1 1.2.0: tier smoke, profile medium-single
 
-## Épinglage
+## Pins
 
-- Profil de requête : `medium-single` (toutes les questions moyennes, à réponse unique) ; `compare` et les rejeux refusent de mêler deux profils
-- Manifeste : `c9233c107604dd49`, cœur `f650c78e05de4895`, SHA256SUMS `450f055f4a31a899`
-- Commit : `2a87e1062642` (modifications non commitées)
-- Configuration `ec54b189` : generation `anthropic/claude-haiku-5.5`, verification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`, judge `google/gemini-4-hydrogen`, blind `deepseek/deepseek-v4-flash-0731`, ocr `google/gemini-3.1-flash-lite`
-- Prompts : generation a1f4af7cce0f, verification d24dc2fa7f02, judge 03b91c2fe417, difficulty_rubric c8f9a44eb61d
-- Graine des plans : 12 ; juge : non (désactivé par défaut, `--judge` pour l'activer)
-- Début : 2026-12-07T12:39:33+00:00 ; dépense 0.105 $ pour un budget de 0.15 $
-- Cache des réponses : 0/114 appels de modèle rejoués (0%), coût produit 0.105 $ pour 0.105 $ dépensés
-- Ingestion : texte lu `9666e3fa54d5dab4` (3 documents) ; `compare` refuse deux runs dont le texte lu diffère
+- Request profile: `medium-single` (every question medium, single answer); `compare` and replays refuse to mix two profiles
+- Manifest: `c9233c107604dd49`, core `f650c78e05de4895`, SHA256SUMS `450f055f4a31a899`
+- Commit: `2a87e1062642` (uncommitted changes)
+- Configuration `ec54b189`: generation `anthropic/claude-haiku-5.5`, verification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`, judge `google/gemini-4-hydrogen`, blind `deepseek/deepseek-v4-flash-0731`, ocr `google/gemini-3.1-flash-lite`
+- Prompts: generation a1f4af7cce0f, verification d24dc2fa7f02, judge 03b91c2fe417, difficulty_rubric c8f9a44eb61d
+- Plan seed: 12; judge: no (off by default, `--judge` turns it on)
+- Started: 2026-12-07T12:39:33+00:00; spent 0.105 $ of a budget of 0.15 $
+- Response cache: 0/114 model calls replayed (0%), product cost 0.105 $ for 0.105 $ spent
+- Ingestion: read text `9666e3fa54d5dab4` (3 documents); `compare` refuses two runs whose read text differs
 
-## Résultats par strate
+## Results by stratum
 
-Livraison globale : 23/28 (82.1%, IC 95 % de Wilson 64.4%-92.1%). Les intervalles par strate ignorent la corrélation entre questions d'un même document : ils sont optimistes (docs/research/BENCHMARK_STRATEGY.md §4).
+Overall delivery: 23/28 (82.1%, Wilson 95% CI 64.4%-92.1%). The per-stratum intervals ignore the correlation between questions of the same document: they are optimistic (docs/research/BENCHMARK_STRATEGY.md §4).
 
-| Split | Documents | Livrées | Rejet au 1er essai | Couverture |
+| Split | Documents | Delivered | First-attempt rejection | Coverage |
 |---|---|---|---|---|
-| dev | 3 | 23/28 (82%, IC 64%-92%) | 57% | 79% |
+| dev | 3 | 23/28 (82%, CI 64%-92%) | 57% | 79% |
 
-| Langue | Documents | Livrées | Rejet au 1er essai | Couverture |
+| Language | Documents | Delivered | First-attempt rejection | Coverage |
 |---|---|---|---|---|
-| en | 1 | 5/8 (62%, IC 31%-86%) | 75% | 80% |
-| fr | 2 | 18/20 (90%, IC 70%-97%) | 50% | 78% |
+| en | 1 | 5/8 (62%, CI 31%-86%) | 75% | 80% |
+| fr | 2 | 18/20 (90%, CI 70%-97%) | 50% | 78% |
 
-| Contamination | Documents | Livrées | Rejet au 1er essai | Couverture |
+| Contamination | Documents | Delivered | First-attempt rejection | Coverage |
 |---|---|---|---|---|
-| C0 | 3 | 23/28 (82%, IC 64%-92%) | 57% | 79% |
+| C0 | 3 | 23/28 (82%, CI 64%-92%) | 57% | 79% |
 
-| Genre | Documents | Livrées | Rejet au 1er essai | Couverture |
+| Genre | Documents | Delivered | First-attempt rejection | Coverage |
 |---|---|---|---|---|
-| course | 3 | 23/28 (82%, IC 64%-92%) | 57% | 79% |
+| course | 3 | 23/28 (82%, CI 64%-92%) | 57% | 79% |
 
-# Évaluation QuizTonic, suite `bench-v1:smoke`
+# QuizTonic evaluation, suite `bench-v1:smoke`
 
-> **Juge non exécuté : il est désactivé par défaut (DESIGN C-30) et `--judge` l'active. Ce rapport ne mesure ni la clé exacte ni la fidélité des citations selon le juge.**
+> **Judge not run: it is off by default (DESIGN C-30) and `--judge` turns it on. This report measures neither exact key nor citation faithfulness according to the judge.**
 
-- Date : 2026-12-07
-- Configuration : `ec54b189`
-- Modèles : blind = `deepseek/deepseek-v4-flash-0731`, embeddings = `openai/text-embedding-3-small`, generation = `anthropic/claude-haiku-5.5`, judge = `google/gemini-4-hydrogen`, ocr = `google/gemini-3.1-flash-lite`, verification = `openai/gpt-oss-120b`
-- Raisonnement : generation = défaut du modèle, verification = défaut du modèle, judge = défaut du modèle, blind = low, ocr = défaut du modèle
-- Prompts : difficulty_rubric = `c8f9a44eb61d`, generation = `a1f4af7cce0f`, judge = `03b91c2fe417`, verification = `d24dc2fa7f02`
-- Juge : non exécuté (désactivé par défaut, `--judge` pour l'activer)
+- Date: 2026-12-07
+- Configuration: `ec54b189`
+- Models: blind = `deepseek/deepseek-v4-flash-0731`, embeddings = `openai/text-embedding-3-small`, generation = `anthropic/claude-haiku-5.5`, judge = `google/gemini-4-hydrogen`, ocr = `google/gemini-3.1-flash-lite`, verification = `openai/gpt-oss-120b`
+- Reasoning: generation = model default, verification = model default, judge = model default, blind = low, ocr = model default
+- Prompts: difficulty_rubric = `c8f9a44eb61d`, generation = `a1f4af7cce0f`, judge = `03b91c2fe417`, verification = `d24dc2fa7f02`
+- Judge: not run (off by default, `--judge` turns it on)
 
-## Synthèse
+## Summary
 
-| Indicateur | Valeur |
+| Indicator | Value |
 |---|---|
-| Questions livrées / demandées | 23 / 28 |
-| Taux de livraison (global) | 82.1 % |
-| Citations valides (moyenne) | 100.0 % |
-| Couverture (moyenne) | 78.5 % |
-| Taux de rejet en première passe (moyenne) | 58.3 % |
-| Tentatives / régénérations / remplacements | 56 / 24 / 4 |
-| Latence p50 / p95 | 112.9 s / 119.3 s |
-| Coût par question livrée | 0.0046 $ |
-| Coût génération / juge / total (comme sans cache) | 0.1050 $ / 0.0000 $ / 0.1050 $ |
-| Dépense réelle de ce run | 0.1048 $ |
-| Appels de modèle rejoués depuis le cache | 0 / 114 (0.0 %) |
+| Delivered / requested questions | 23 / 28 |
+| Delivery rate (overall) | 82.1% |
+| Valid citations (mean) | 100.0% |
+| Coverage (mean) | 78.5% |
+| First-attempt rejection rate (mean) | 58.3% |
+| Attempts / regenerations / replacements | 56 / 24 / 4 |
+| Latency p50 / p95 | 112.9 s / 119.3 s |
+| Cost per delivered question | 0.0046 $ |
+| Cost generation / judge / total (as without cache) | 0.1050 $ / 0.0000 $ / 0.1050 $ |
+| Actual spend of this run | 0.1048 $ |
+| Model calls replayed from the cache | 0 / 114 (0.0%) |
 
-Cache des réponses (DESIGN C-30) : un appel rejoué reprend le coût, les tokens et la durée de l'appel enregistré. Les coûts et latences ci-dessus sont donc ceux du produit sans cache ; seule la dépense réelle baisse.
+Response cache (DESIGN C-30): a replayed call reuses the cost, tokens and duration of the recorded call. The costs and latencies above are therefore those of the product without cache; only the actual spend drops.
 
-## Par document
+## By document
 
-| Document | Langue | Livrées | Tentatives | Rejets 1re passe | Citations valides | Couverture | Coût | Latence | Partiel | Erreur |
+| Document | Language | Delivered | Attempts | First-attempt rejections | Valid citations | Coverage | Cost | Latency | Partial | Error |
 |---|---|---|---|---|---|---|---|---|---|---|
-| mini-fr-revolution-francaise | fr | 9 / 10 | 20 | 3 | 100.0 % | 77.8 % | 0.0423 $ | 120.0 s | deadline_exceeded | - |
-| mini-en-vaccines | en | 5 / 8 | 16 | 6 | 100.0 % | 80.0 % | 0.0275 $ | 40.2 s | budget_exhausted | - |
-| fiction-fr-archipel-kerstal | fr | 9 / 10 | 20 | 7 | 100.0 % | 77.8 % | 0.0352 $ | 112.9 s | deadline_exceeded | - |
+| mini-fr-revolution-francaise | fr | 9 / 10 | 20 | 3 | 100.0% | 77.8% | 0.0423 $ | 120.0 s | deadline_exceeded | - |
+| mini-en-vaccines | en | 5 / 8 | 16 | 6 | 100.0% | 80.0% | 0.0275 $ | 40.2 s | budget_exhausted | - |
+| fiction-fr-archipel-kerstal | fr | 9 / 10 | 20 | 7 | 100.0% | 77.8% | 0.0352 $ | 112.9 s | deadline_exceeded | - |
 
-## Rejets par raison
+## Rejections by reason
 
-| Raison | Total | mini-fr-revolution-francaise | mini-en-vaccines | fiction-fr-archipel-kerstal |
+| Reason | Total | mini-fr-revolution-francaise | mini-en-vaccines | fiction-fr-archipel-kerstal |
 |---|---|---|---|---|
 | difficulty_matches | 25 | 6 | 11 | 8 |
 | distractors_plausible | 3 | 3 | 0 | 0 |
@@ -81,15 +81,15 @@ Cache des réponses (DESIGN C-30) : un appel rejoué reprend le coût, les token
 | citation_not_found | 1 | 0 | 0 | 1 |
 | duplicate | 1 | 1 | 0 | 0 |
 
-## Rejet au premier passage par difficulté
+## First-attempt rejection by difficulty
 
-| Difficulté | Slots initiaux | Rejetés | Taux |
+| Difficulty | Initial slots | Rejected | Rate |
 |---|---|---|---|
-| medium | 28 | 16 | 57.1 % |
+| medium | 28 | 16 | 57.1% |
 
-## Rejets par motif et par difficulté
+## Rejections by reason and difficulty
 
-| Motif | medium | Total |
+| Reason | medium | Total |
 |---|---|---|
 | citation_not_found | 1 | 1 |
 | difficulty_matches | 25 | 25 |
@@ -98,49 +98,49 @@ Cache des réponses (DESIGN C-30) : un appel rejoué reprend le coût, les token
 | key_exact | 2 | 2 |
 | timeout | 2 | 2 |
 
-## Ancrage des bonnes réponses par difficulté
+## Anchoring of correct answers by difficulty
 
-Une question est ancrée quand au moins la moitié des mots porteurs de sa bonne réponse figurent dans une de ses citations ; entièrement ancrée quand tous y figurent. Une question facile devrait l'être : elle reprend une phrase citée. Une question moyenne reformule, et l'est moins (QUALITY_PHASE §2.3).
+A question is anchored when at least half of the content words of its correct answer appear in one of its citations; fully anchored when all of them do. An easy question should be: it reuses a quoted sentence. A medium question paraphrases, and is less so (QUALITY_PHASE §2.3).
 
-| Difficulté | Questions | Ancrées | Entièrement ancrées |
+| Difficulty | Questions | Anchored | Fully anchored |
 |---|---|---|---|
-| medium | 23 | 7 (30.4 %) | 0 (0.0 %) |
+| medium | 23 | 7 (30.4%) | 0 (0.0%) |
 
-## Indicateurs de niveau (gratuits)
+## Level indicators (free)
 
-Une question moyenne s'établit avec un passage (son voisin qui le chevauche compte avec lui) ; une difficile en combine au moins deux distincts. « Reformulée » : l'énoncé et la bonne réponse ne copient pas plus de 4 mots qui se suivent dans les citations, noms et nombres à part (l'une des quatre voies d'une question moyenne). Les passages ne sont comptés que pour les runs qui les enregistrent (docs/research/DIFFICULTY_LEVELS.md).
+A medium question is settled by one passage (its overlapping neighbour counts with it); a hard one combines at least two distinct ones. "Paraphrased": the stem and the correct answer copy at most 4 consecutive words from the citations, names and numbers aside (one of the four routes to a medium question). Passages are counted only for runs that record them (docs/research/DIFFICULTY_LEVELS.md).
 
-| Difficulté | Questions | Un passage | Deux passages distincts ou plus | Reformulées |
+| Difficulty | Questions | One passage | Two or more distinct passages | Paraphrased |
 |---|---|---|---|---|
-| medium | 23 | 22 (95.7 %) | 1 (4.3 %) | 15 (65.2 %) |
+| medium | 23 | 22 (95.7%) | 1 (4.3%) | 15 (65.2%) |
 
-## Position de la bonne réponse (réponse unique)
+## Position of the correct answer (single answer)
 
-| Position | Questions | Part |
+| Position | Questions | Share |
 |---|---|---|
-| A | 4 | 17.4 % |
-| B | 7 | 30.4 % |
-| C | 6 | 26.1 % |
-| D | 6 | 26.1 % |
+| A | 4 | 17.4% |
+| B | 7 | 30.4% |
+| C | 6 | 26.1% |
+| D | 6 | 26.1% |
 
-Bonne réponse la plus longue : 9 / 23 (39.1 %), égalités comprises.
+Correct answer is the longest: 9 / 23 (39.1%), ties included.
 
-## Juge (calibré : clé exacte, fidélité)
+## Judge (calibrated: exact key, faithfulness)
 
-Juge non exécuté : désactivé par défaut (DESIGN C-30), `--judge` pour l'activer.
+Judge not run: off by default (DESIGN C-30), `--judge` turns it on.
 
-## Coût par tâche (génération)
+## Cost by task (generation)
 
-| Tâche | Coût |
+| Task | Cost |
 |---|---|
 | blind | 0.0009 $ |
 | embeddings | 0.0004 $ |
 | generation | 0.0678 $ |
 | verification | 0.0359 $ |
 
-## Tokens par tâche
+## Tokens by task
 
-| Tâche | Entrée | Sortie | Appels | Coût |
+| Task | Input | Output | Calls | Cost |
 |---|---|---|---|---|
 | blind | 4382 | 1673 | 3 | 0.0009 $ |
 | embeddings | 20503 | 0 | 82 | 0.0004 $ |

@@ -71,7 +71,7 @@ def test_label_report_counts_inverted_questions_apart() -> None:
     assert report.counts["affirmative"].sound == 1 and report.counts["inverted"].sound == 0
     assert report.counts["inverted"].inverted_pattern == 1
     text = label_markdown(report)
-    assert "Bonne réponse trouvée" in text and "50.0 %" in text
+    assert "Correct answer found" in text and "50.0%" in text
     with pytest.raises(ValueError, match="unknown items"):
         build_label_report(
             dataset="bench-v1",

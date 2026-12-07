@@ -66,20 +66,20 @@ class Observed:
             return f"{self.http} {self.code}"
         if self.result != "accepted":
             return self.result
-        parts = [f"accepté, {self.language}"]
+        parts = [f"accepted, {self.language}"]
         if self.pages:
             parts.append(f"{self.pages} p.")
         if self.chars is not None:
-            parts.append(f"{self.chars} car.")
+            parts.append(f"{self.chars} chars")
         if self.warnings:
             parts.append(", ".join(self.warnings))
         if self.skipped_pages:
-            parts.append(f"ignorées {_pages(self.skipped_pages)}")
+            parts.append(f"skipped {_pages(self.skipped_pages)}")
         if self.damaged_pages:
-            parts.append(f"abîmées {_pages(self.damaged_pages)}")
+            parts.append(f"damaged {_pages(self.damaged_pages)}")
         if self.cer is not None:
             parts.append(f"CER {_percent(self.cer)}")
-        return " ; ".join(parts)
+        return "; ".join(parts)
 
 
 @dataclass
@@ -92,7 +92,7 @@ class Row:
 
 
 def _percent(value: float) -> str:
-    return f"{value * 100:.1f} %"
+    return f"{value * 100:.1f}%"
 
 
 def _pages(numbers: list[int]) -> str:
@@ -168,28 +168,28 @@ def compare(entry: Entry, observed: Observed) -> list[str]:
     """Differences between the observed outcome and ``expected.today``."""
     today = entry.expected.today
     if observed.result != today.result:
-        return [f"résultat {observed.result}, attendu {today.result}"]
+        return [f"result {observed.result}, expected {today.result}"]
     differences = []
     if today.result == "rejected":
         if (observed.http, observed.code) != (today.http, today.code):
             differences.append(
-                f"{observed.http} {observed.code}, attendu {today.http} {today.code}"
+                f"{observed.http} {observed.code}, expected {today.http} {today.code}"
             )
         return differences
     if observed.warnings != sorted(today.warnings):
-        differences.append(f"avertissements {observed.warnings}, attendu {sorted(today.warnings)}")
+        differences.append(f"warnings {observed.warnings}, expected {sorted(today.warnings)}")
     checks: list[tuple[str, object, object]] = [
-        ("langue", observed.language, today.language),
-        ("pages ignorées", observed.skipped_pages, today.skipped_pages),
-        ("pages abîmées", observed.damaged_pages, today.damaged_pages),
+        ("language", observed.language, today.language),
+        ("skipped pages", observed.skipped_pages, today.skipped_pages),
+        ("damaged pages", observed.damaged_pages, today.damaged_pages),
         ("pages", observed.pages, today.pages),
     ]
     for label, value, expected in checks:
         if expected is not None and value != expected:
-            differences.append(f"{label} {value}, attendu {expected}")
+            differences.append(f"{label} {value}, expected {expected}")
     if today.max_cer is not None and (observed.cer is None or observed.cer > today.max_cer):
-        found = "pas de vérité" if observed.cer is None else _percent(observed.cer)
-        differences.append(f"CER {found}, attendu au plus {_percent(today.max_cer)}")
+        found = "no ground truth" if observed.cer is None else _percent(observed.cer)
+        differences.append(f"CER {found}, expected at most {_percent(today.max_cer)}")
     return differences
 
 
@@ -211,11 +211,11 @@ def audit(entry: Entry) -> str:
     try:
         pages = _audit_module().audit_pdf(entry.file(), None)
     except Exception as exc:  # pdfium refuses encrypted or broken files: report, do not fail
-        return f"illisible ({type(exc).__name__})"
+        return f"unreadable ({type(exc).__name__})"
     kinds = Counter(page.kind for page in pages)
     vision = [page.number for page in pages if page.route == "vision"]
     described = ", ".join(f"{kind} {count}" for kind, count in sorted(kinds.items()))
-    return described + (f" ; OCR {_pages(vision)}" if vision else "")
+    return described + (f"; OCR {_pages(vision)}" if vision else "")
 
 
 def check(entries: list[Entry], with_audit: bool) -> list[Row]:
@@ -240,10 +240,10 @@ def _expected_today(entry: Entry) -> str:
         return f"{today.http} {today.code}"
     if today.result == "accepted":
         extra = [w for w in today.warnings] + (
-            [f"ignorées {_pages(today.skipped_pages)}"] if today.skipped_pages else []
+            [f"skipped {_pages(today.skipped_pages)}"] if today.skipped_pages else []
         )
-        return "accepté" + (f" ({', '.join(extra)})" if extra else "")
-    return "non vérifié"
+        return "accepted" + (f" ({', '.join(extra)})" if extra else "")
+    return "not checked"
 
 
 def _max_cer(entry: Entry) -> str:
@@ -254,12 +254,12 @@ def _max_cer(entry: Entry) -> str:
 def _target(entry: Entry) -> str:
     target = entry.expected.target
     if target.result == "rejected":
-        detail = f"{target.http} {target.code}" if target.http else "refus"
+        detail = f"{target.http} {target.code}" if target.http else "refusal"
         return f"{target.phase} {detail}"
     if target.result == "accepted":
         ocr = f", OCR {_pages(target.ocr_pages)}" if target.ocr_pages else ""
-        return f"{target.phase} accepté{ocr}"
-    return f"{target.phase} à trancher"
+        return f"{target.phase} accepted{ocr}"
+    return f"{target.phase} to decide"
 
 
 def report(rows: list[Row]) -> str:
@@ -273,35 +273,34 @@ def report(rows: list[Row]) -> str:
         )
         by_format.setdefault(row.entry.format, Counter())[outcome] += 1
     lines = [
-        "# Contrôle d'ingestion du corpus",
+        "# Corpus ingestion check",
         "",
-        "Produit par `make reading-check` (banc lecture, `evals/corpus/check.py`) : chaque "
-        "document passe par l'ingestion actuelle (`ingest()`, plafonds par défaut), sans modèle "
-        "ni réseau, et le résultat est comparé à `expected.today` du manifeste. Colonne "
-        "« audit » : `docs/research/scripts/pdf_page_audit.py`, types de pages et pages qu'il "
-        "enverrait "
-        "à l'OCR.",
+        "Produced by `make reading-check` (reading bench, `evals/corpus/check.py`): each "
+        "document goes through today's ingestion (`ingest()`, default limits), with no model "
+        "and no network, and the outcome is compared with the manifest's `expected.today`. "
+        "Column `audit`: `docs/research/scripts/pdf_page_audit.py`, kinds of pages and the "
+        "pages it would send to OCR.",
         "",
-        "## Bilan",
+        "## Summary",
         "",
-        "| Statut | Documents |",
+        "| Status | Documents |",
         "|---|---|",
         *[f"| {status} | {counts[status]} |" for status in sorted(counts)],
         "",
-        "| Format | Résultats observés aujourd'hui |",
+        "| Format | Outcomes observed today |",
         "|---|---|",
         *[
-            f"| {fmt} | {', '.join(f'{outcome} : {n}' for outcome, n in sorted(c.items()))} |"
+            f"| {fmt} | {', '.join(f'{outcome}: {n}' for outcome, n in sorted(c.items()))} |"
             for fmt, c in sorted(by_format.items())
         ],
         "",
-        "## Texte lu contre la vérité terrain",
+        "## Read text against the ground truth",
         "",
-        "Taux d'erreur de caractères (CER) du texte lu, mise en page et casse mises à part "
-        "(`evals/ocr.py`, `comparable`), pour chaque document accepté qui a une vérité terrain "
-        "(texte entier ou une page par page).",
+        "Character error rate (CER) of the read text, layout and case set aside "
+        "(`evals/ocr.py`, `comparable`), for each accepted document that has a ground truth "
+        "(whole text or one per page).",
         "",
-        "| Document | Format | CER | Plafond |",
+        "| Document | Format | CER | Limit |",
         "|---|---|---|---|",
         *[
             f"| `{row.entry.id}` | {row.entry.format} | {_percent(row.observed.cer)} | "
@@ -310,14 +309,14 @@ def report(rows: list[Row]) -> str:
             if row.observed.cer is not None
         ],
         "",
-        "## Détail",
+        "## Details",
         "",
-        "| Document | Format | Attendu aujourd'hui | Observé | Statut | Cible | Audit PDF |",
+        "| Document | Format | Expected today | Observed | Status | Target | PDF audit |",
         "|---|---|---|---|---|---|---|",
     ]
     for row in rows:
         status = (
-            row.status if not row.differences else f"{row.status} : {'; '.join(row.differences)}"
+            row.status if not row.differences else f"{row.status}: {'; '.join(row.differences)}"
         )
         lines.append(
             f"| `{row.entry.id}` | {row.entry.format} | {_expected_today(row.entry)} | "

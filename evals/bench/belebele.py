@@ -423,28 +423,28 @@ def write_reports(report: BelebeleReport, out_dir: Path, *, total: int) -> Path:
 
 def rate(part: int, whole: int) -> str:
     if not whole:
-        return "n/d"
+        return "n/a"
     low, high = wilson(part, whole)
-    return f"{part / whole * 100:.1f} % [{low * 100:.0f} ; {high * 100:.0f}]"
+    return f"{part / whole * 100:.1f}% [{low * 100:.0f}; {high * 100:.0f}]"
 
 
 def share(part: int, whole: int) -> str:
-    return "n/d" if not whole else f"{part} ({part / whole * 100:.0f} %)"
+    return "n/a" if not whole else f"{part} ({part / whole * 100:.0f}%)"
 
 
 GROUP_LABELS: dict[str, str] = {
-    "fr": "français",
-    "en": "anglais",
-    "affirmative": "affirmatives",
-    "inverted": "inversées",
-    "all": "toutes",
+    "fr": "French",
+    "en": "English",
+    "affirmative": "affirmative",
+    "inverted": "inverted",
+    "all": "all",
 }
 _CODE_LABELS = {
-    "faithfulness": "fidélité aux passages cités (a)",
-    "key_exact": "clé exacte (b)",
-    "distractors_plausible": "distracteurs plausibles (c)",
-    "difficulty_matches": "difficulté visée (d)",
-    "self_contained": "question autonome (e)",
+    "faithfulness": "faithful to the cited passages (a)",
+    "key_exact": "exact key (b)",
+    "distractors_plausible": "plausible distractors (c)",
+    "difficulty_matches": "target difficulty (d)",
+    "self_contained": "self-contained question (e)",
 }
 
 
@@ -485,93 +485,93 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
     wrong_plain = planted["affirmative"]
     cost = report.cost_per_verification_usd
     latency = (
-        "n/d"
+        "n/a"
         if report.latency_p50_s is None or report.latency_p95_s is None
         else f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"
     )
     lines = [
-        f"# Vérifieur sur Belebele, benchmark `{report.dataset}` {report.dataset_version}",
+        f"# Verifier on Belebele, benchmark `{report.dataset}` {report.dataset_version}",
         "",
-        f"- Date : {report.date}",
-        f"- Modèle : `{report.model}`",
-        f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
-        f"- Source : `{report.source}` (jeu d'évaluation, CC BY-SA 4.0)",
-        f"- Échantillon : {report.pairs} questions posées en français et en anglais, une par"
-        f" passage (graine {report.seed}), dont {report.inverted_pairs} inversées ; fichier"
+        f"- Date: {report.date}",
+        f"- Model: `{report.model}`",
+        f"- Reasoning: {report.reasoning or 'model default'}",
+        f"- Source: `{report.source}` (evaluation set, CC BY-SA 4.0)",
+        f"- Sample: {report.pairs} questions asked in French and in English, one per"
+        f" passage (seed {report.seed}), {report.inverted_pairs} of them inverted; file"
         f" `{report.items_sha256[:12]}`",
-        f"- Vérifications : {len(report.outcomes)} sur {total}"
-        f"{' (arrêt par le plafond)' if report.stopped_by_budget else ''}",
-        f"- Coût total : {report.spent_usd:.4f} $ (plafond {report.budget_usd:.2f} $)",
-        f"- Coût par vérification : {'n/d' if cost is None else f'{cost:.6f} $'}",
-        f"- Latence p50 / p95 : {latency}",
+        f"- Verifications: {len(report.outcomes)} of {total}"
+        f"{' (stopped on budget)' if report.stopped_by_budget else ''}",
+        f"- Total cost: {report.spent_usd:.4f} $ (budget {report.budget_usd:.2f} $)",
+        f"- Cost per verification: {'n/a' if cost is None else f'{cost:.6f} $'}",
+        f"- Latency p50 / p95: {latency}",
         "",
-        "Le vérifieur reçoit le passage entier et juge chaque option : vraie, fausse ou"
-        " indéterminable. Belebele n'est pas écrit selon les critères de QuizTonic : beaucoup de"
-        " questions commencent par « D'après l'extrait », ce que le critère « question autonome »"
-        " refuse par construction, et la difficulté visée est arbitraire. La mesure porte donc sur"
-        " le verdict du vérifieur sur la clé. Intervalles de Wilson à 95 % entre crochets.",
+        "The verifier gets the whole passage and judges each option: true, false or"
+        " undeterminable. Belebele is not written to QuizTonic's criteria: many questions start"
+        ' with "According to the passage", which the "self-contained question" criterion'
+        " rejects by design, and the target difficulty is arbitrary. The measure is therefore"
+        " the verifier's verdict on the key. 95% Wilson intervals in brackets.",
         "",
-        "Une question **inversée** demande l'option fausse, absente ou la moins probable"
-        " (« Laquelle n'est pas… », « le moins »). Sa bonne réponse est une affirmation fausse :"
-        " le vérifieur, qui juge si chaque option est vraie, n'a pas de règle pour elle. Ces"
-        " questions sont comptées à part.",
+        "An **inverted** question asks for the option that is false, absent or least likely"
+        ' ("Which is not...", "least"). Its correct answer is a false statement: the verifier,'
+        " which judges whether each option is true, has no rule for it. These questions are"
+        " counted apart.",
         "",
-        "## En bref",
+        "## Summary",
         "",
-        f"- **Bonne clé confirmée, questions affirmatives** :"
-        f" {rate(plain.key_strict, plain.judged)} avec la règle du produit ;"
-        f" {rate(plain.key_lenient, plain.judged)} si une option fausse indéterminable ne rejette"
-        " plus (règle b).",
-        "- **Questions inversées** : bonne clé confirmée"
+        f"- **Right key confirmed, affirmative questions**:"
+        f" {rate(plain.key_strict, plain.judged)} with the product rule;"
+        f" {rate(plain.key_lenient, plain.judged)} if an undeterminable false option no longer"
+        " rejects (rule b).",
+        "- **Inverted questions**: right key confirmed"
         f" {rate(inverted.key_strict, inverted.judged)}"
-        f" (règle b : {rate(inverted.key_lenient, inverted.judged)}) ; clé jugée fausse"
+        f" (rule b: {rate(inverted.key_lenient, inverted.judged)}); key judged false"
         f" {share(inverted.key_refuted, inverted.judged)}.",
-        f"- **Mauvaise clé détectée** : {rate(wrong.judged - wrong.key_strict, wrong.judged)}"
-        f" avec la règle du produit, {rate(wrong.judged - wrong.key_lenient, wrong.judged)} avec"
-        f" la règle b ; sur les affirmatives,"
-        f" {rate(wrong_plain.judged - wrong_plain.key_lenient, wrong_plain.judged)} (règle b).",
+        f"- **Wrong key detected**: {rate(wrong.judged - wrong.key_strict, wrong.judged)}"
+        f" with the product rule, {rate(wrong.judged - wrong.key_lenient, wrong.judged)} with"
+        f" rule b; on affirmative questions,"
+        f" {rate(wrong_plain.judged - wrong_plain.key_lenient, wrong_plain.judged)} (rule b).",
         "",
-        "## Questions saines : la bonne clé est-elle confirmée ?",
+        "## Clean questions: is the right key confirmed?",
         "",
     ]
     lines += _table(
         [
             "Questions",
-            "Jugées",
-            "Clé confirmée (produit)",
-            "Clé confirmée (règle b)",
-            "Clé jugée fausse",
-            "Clé indéterminable",
-            "Autre option jugée vraie",
-            "Autre option indéterminable",
+            "Judged",
+            "Key confirmed (product)",
+            "Key confirmed (rule b)",
+            "Key judged false",
+            "Key undeterminable",
+            "Other option judged true",
+            "Other option undeterminable",
         ],
         _clean_rows(clean),
     )
-    lines += ["## Mauvaise clé glissée : est-elle détectée ?", ""]
+    lines += ["## Wrong key planted: is it detected?", ""]
     lines += _table(
         [
             "Questions",
-            "Jugées",
-            "Détectée (produit)",
-            "Détectée (règle b)",
-            "Clé glissée jugée fausse",
-            "Clé glissée indéterminable",
-            "Autre option jugée vraie",
+            "Judged",
+            "Detected (product)",
+            "Detected (rule b)",
+            "Planted key judged false",
+            "Planted key undeterminable",
+            "Other option judged true",
         ],
         _planted_rows(planted),
     )
     both = clean["all"]
     lines += [
-        "## Les autres critères, sur les questions saines",
+        "## The other criteria, on clean questions",
         "",
-        f"Le produit accepterait {share(both.accepted, both.judged)} des questions saines ;"
-        f" {share(both.critical_passed, both.judged)} passent les deux critères graves"
-        " (fidélité et clé). Les échecs des critères de style mesurent l'écart entre Belebele et"
-        " les consignes de QuizTonic, pas une erreur du vérifieur.",
+        f"The product would accept {share(both.accepted, both.judged)} of the clean questions;"
+        f" {share(both.critical_passed, both.judged)} pass both critical criteria"
+        " (faithfulness and key). Failures on the style criteria measure the gap between"
+        " Belebele and QuizTonic's guidelines, not a verifier error.",
         "",
     ]
     lines += _table(
-        ["Critère", "Échecs"],
+        ["Criterion", "Failures"],
         [
             [_CODE_LABELS[code], share(both.codes.get(code, 0), both.judged)]
             for code in _CODE_LABELS
@@ -579,17 +579,17 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
     )
     errors = both.errors + wrong.errors
     lines += [
-        "## Limites",
+        "## Limits",
         "",
-        f"- Appels sans verdict (échec ou sortie invalide) : {errors}, exclus des taux.",
-        "- Questions inversées repérées sur la version anglaise par une liste de mots (« not »,"
-        " « least », « except »…) : quelques questions peuvent être mal classées.",
-        "- Belebele est public depuis 2023 : le vérifieur a pu en voir des questions à"
-        " l'entraînement, ce qui peut flatter la confirmation des bonnes clés.",
-        "- Un passage court suffit à trancher : la mesure porte sur la lecture du vérifieur, pas"
-        " sur la recherche des preuves dans un long document.",
-        "- Questions écrites par des personnes pour un test de lecture : les ambiguïtés des"
-        " questions écrites par le générateur de QuizTonic ne sont pas les mêmes.",
+        f"- Calls without a verdict (failure or invalid output): {errors}, excluded from rates.",
+        '- Inverted questions are spotted on the English version by a word list ("not",'
+        ' "least", "except"...): a few questions may be misclassified.',
+        "- Belebele has been public since 2023: the verifier may have seen some of its questions"
+        " in training, which can flatter the confirmation of right keys.",
+        "- A short passage is enough to decide: the measure is about the verifier's reading, not"
+        " about finding evidence in a long document.",
+        "- Questions written by people for a reading test: their ambiguities are not those of"
+        " the questions QuizTonic's generator writes.",
         "",
     ]
     return "\n".join(lines)

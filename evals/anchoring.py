@@ -11,7 +11,7 @@ import re
 import unicodedata
 from collections.abc import Sequence
 
-ANCHORED = 0.5  # "l'essentiel des mots porteurs" (§2.3)
+ANCHORED = 0.5  # "most of the content words" (§2.3)
 PREFIX = 5  # letter words match on their first five letters: plurals, conjugations
 
 _STOPWORDS_TEXT = """

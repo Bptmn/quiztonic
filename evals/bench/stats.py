@@ -18,7 +18,7 @@ import numpy as np
 
 Z95 = 1.959963984540054
 _Z_POWER80 = 0.8416212335729143
-# Two-sided 95 % critical values of Student's t for 1 to 30 degrees of freedom.
+# Two-sided 95% critical values of Student's t for 1 to 30 degrees of freedom.
 _T95 = (
     12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,
     2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,
@@ -38,14 +38,14 @@ def wilson(successes: int, n: int, z: float = Z95) -> tuple[float, float]:
 
 
 def t_critical(df: int) -> float:
-    """Two-sided 95 % critical value of Student's t; the normal value beyond 30 df."""
+    """Two-sided 95% critical value of Student's t; the normal value beyond 30 df."""
     if df < 1:
         return math.inf
     return _T95[df - 1] if df <= len(_T95) else Z95
 
 
 def mean_ci(values: Sequence[float]) -> tuple[float, float, float]:
-    """Mean and 95 % t interval over independent units (here, documents)."""
+    """Mean and 95% t interval over independent units (here, documents)."""
     n = len(values)
     if n == 0:
         return math.nan, math.nan, math.nan
@@ -59,7 +59,7 @@ def mean_ci(values: Sequence[float]) -> tuple[float, float, float]:
 def bootstrap_ci(
     values: Sequence[float], *, resamples: int = 10_000, seed: int = 0
 ) -> tuple[float, float]:
-    """Percentile 95 % interval of the mean, resampling the units (documents) with replacement."""
+    """Percentile 95% interval of the mean, resampling the units (documents) with replacement."""
     if not values:
         return math.nan, math.nan
     data = np.asarray(values, dtype=float)
