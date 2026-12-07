@@ -1,6 +1,6 @@
 # LangSmith : quoi en faire pour la démo, et ce qu'il ne remplace pas
 
-> **État au 2026-12-07** : étude, rien n'est encore implémenté. Recommandation : garder le banc qualité comme seule source de vérité, et se servir de LangSmith pour trois choses : voir le produit vivre (coût, temps, erreurs), recueillir l'avis des testeurs, et montrer les runs du banc dans sa vue de comparaison, sans rien régénérer. Le quota de décembre est épuisé depuis le 2026-12-02 : plus aucun quiz n'est tracé jusqu'au 1er janvier, sauf si Baptiste relève la limite (§2).
+> **État au 2026-12-07** : étapes 1 à 4 implémentées, une PR par étape (coût réel et empreinte de configuration dans les traces, PR #55, fusionnée ; masquage du texte des documents par défaut, PR #58 ; chiffres des relectures de la démo en *feedback*, PR #61 ; miroir des runs du banc en expériences, cette PR). Les retours des testeurs ne vont pas dans LangSmith : pas d'instance hébergée, chacun lance le dépôt avec ses propres clés. Les quatre runs `dev` de la latence (référence `47c6db2c`, doublement `801e2fcf` ×3) sont publiés dans le dataset `quiztonic-bench-v1-dev`. Réglages du workspace (alerte d'usage, anciens datasets, alertes) : non appliqués, en attente de décision. Le texte qui suit est l'étude d'origine.
 
 | | |
 |---|---|
