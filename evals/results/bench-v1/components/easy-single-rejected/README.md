@@ -1,49 +1,49 @@
-# Questions faciles refusées par le vérifieur (2026-12-04)
+# Easy questions rejected by the verifier (2026-12-04)
 
-> **État au 2026-12-04** : à jour. Mesure du seuil #4 sur nos propres questions faciles ([QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md), §4.5 et §5 point 3). Référence faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
+> **Status as of 2026-12-04:** current. Measurement of threshold #4 on our own easy questions ([quality-phase.md](../../../../../docs/research/quality-phase.md), §4.5 and §5 point 3). Reference made by models; no label was checked by a person.
 
-**Ce que c'est.** Les 32 premiers essais que le vérifieur a refusés dans les deux runs `easy-single` du jeu d'entraînement (`2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` et `_r2`), pour l'un de ses cinq critères. Les refus des contrôles automatiques (doublons, citations introuvables, etc.) n'ont jamais atteint le vérifieur et n'y sont pas. Chaque question a été étiquetée option par option d'après le document seul, avec le même protocole que la [référence du run 1](../easy-single-reference/README.md) : Claude à l'aveugle, Mistral en second avis, puis un arbitrage des désaccords.
+**What it is.** The first 32 attempts that the verifier rejected in the two `easy-single` runs of the training split (`2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` and `_r2`), for one of its five criteria. Rejections by the automatic checks (duplicates, citations not found, etc.) never reached the verifier and are not included. Each question was labelled option by option from the document alone, with the same protocol as the [run 1 reference](../easy-single-reference/README.md): Claude blind, Mistral as second opinion, then an arbitration of disagreements.
 
-## Ce qu'elle dit
+## What it says
 
-**26 des 32 questions refusées sont justes** : la bonne réponse est vraie, les trois autres sont fausses. Les 6 autres ont un vrai défaut, et le vérifieur a eu raison de les refuser.
+**26 of the 32 rejected questions are correct:** the correct answer is true, the other three are false. The other 6 have a real defect, and the verifier was right to reject them.
 
-| Motif du refus | Questions | Justes (refus à tort) | Défauts (refus mérité) |
+| Rejection reason | Questions | Correct (wrongly rejected) | Defects (rightly rejected) |
 |---|---|---|---|
-| La bonne réponse ou sa citation (clé exacte, réponse non soutenue) | 8 | 4 | 4 |
-| Mauvaises réponses trop faciles seulement | 21 | 19 | 2 |
-| Difficulté ou énoncé seulement | 3 | 3 | 0 |
+| The correct answer or its citation (exact key, unsupported answer) | 8 | 4 | 4 |
+| Wrong answers too easy only | 21 | 19 | 2 |
+| Difficulty or stem only | 3 | 3 | 0 |
 | **Total** | **32** | **26** | **6** |
 
-**Part des bonnes questions que le vérifieur garde**, sur les premiers essais qu'il a jugés (322 acceptés, 32 refusés ; parmi les acceptés, 1,6 % de défauts comme dans la référence du run 1). Intervalle à 95 %, questions d'un même document comptées pour moitié :
+**Share of correct questions the verifier keeps**, on the first attempts it judged (322 accepted, 32 rejected; among the accepted, 1.6 % defects as in the run 1 reference). 95 % interval, questions of the same document counted as half:
 
-| Lecture | Bonnes questions gardées | Intervalle |
+| Reading | Correct questions kept | Interval |
 |---|---|---|
-| Verdict sur la clé seulement, comme sur Belebele (lecture du seuil #4 tel qu'écrit) | **99 %** (4 refus à tort sur 343) | 96 à 100 % |
-| Tous les motifs de refus | **92 %** (26 refus à tort sur 343) | 87 à 96 % |
-| Tous les motifs, sauf les 7 refus pour mauvaises réponses où Claude voit aussi une option faible | 94 % | 89 à 97 % |
+| Key verdict only, as on Belebele (reading of threshold #4 as written) | **99 %** (4 wrong rejections out of 343) | 96 to 100 % |
+| All rejection reasons | **92 %** (26 wrong rejections out of 343) | 87 to 96 % |
+| All reasons, except the 7 wrong-answer rejections where Claude also sees a weak option | 94 % | 89 to 97 % |
 
-- **Sur la bonne réponse, le vérifieur se trompe peu** : il conteste à tort 4 clés justes sur environ 340, loin des 14 % que suggérait Belebele. Belebele reformule ; nos questions faciles reprennent les mots du document, et le vérifieur les lit sans peine.
-- **Ses refus à tort viennent surtout du critère « mauvaises réponses plausibles »** : 19 bonnes questions. La référence ne juge pas la plausibilité ; Claude, à qui l'on a demandé de signaler les mauvaises réponses faibles, en voit au moins une dans 7 de ces 19 questions. Ces refus coûtent un nouvel essai, pas une question fausse.
-- **En passant** : 6 défauts arrêtés au premier essai, contre environ 5 qui passent le vérifieur (3 sur 182 livrées dans la référence du run 1). Sur ces petits nombres, le vérifieur arrête environ un défaut naturel sur deux.
+- **On the correct answer, the verifier is rarely wrong:** it wrongly disputes 4 correct keys out of about 340, far from the 14 % Belebele suggested. Belebele rephrases; our easy questions reuse the document's words, and the verifier reads them easily.
+- **Its wrong rejections come mostly from the "plausible wrong answers" criterion:** 19 correct questions. The reference does not judge plausibility; Claude, asked to flag weak wrong answers, sees at least one in 7 of these 19 questions. These rejections cost a new attempt, not a wrong question.
+- **In passing:** 6 defects stopped at the first attempt, against about 5 that get past the verifier (3 out of 182 delivered in the run 1 reference). On these small numbers, the verifier stops about one natural defect in two.
 
-## Fichiers
+## Files
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `items.jsonl` | Les 32 questions refusées, avec la bonne réponse voulue et les motifs du refus : pour le calcul, jamais montrés aux annotateurs |
-| `labels-claude-high.json` | Claude Opus 5.5, raisonnement poussé, à l'aveugle, 5 lots de documents. En plus des étiquettes habituelles, le champ `implausible` liste les mauvaises réponses qu'il juge faibles (indicatif, sans second avis) |
-| `labels-mistral-large.json` | Mistral Large (`quality annotate-llm`), un appel par document, 0,08 $ ; quelques refus « service saturé » (429) relancés automatiquement |
-| `labels-arbitration.json` | Les 3 désaccords de verdict, tranchés par Claude au raisonnement maximal, qui voit les deux avis en A et B dans un ordre tiré au hasard (champ `order`) ; deux arbitres, un par fichier de documents, chacun avec le texte entier |
-| `labels-final.json` | La référence, construite par `evals.bench.annotate.reference_labels` : 26 questions en confiance haute, 3 moyenne, 3 basse (arbitrage) |
+| `items.jsonl` | The 32 rejected questions, with the intended correct answer and the rejection reasons: for the computation, never shown to the annotators |
+| `labels-claude-high.json` | Claude Opus 5.5, extended reasoning, blind, 5 batches of documents. In addition to the usual labels, the `implausible` field lists the wrong answers it judges weak (indicative, no second opinion) |
+| `labels-mistral-large.json` | Mistral Large (`quality annotate-llm`), one call per document, $0.08; a few "service overloaded" refusals (429) retried automatically |
+| `labels-arbitration.json` | The 3 verdict disagreements, settled by Claude with maximum reasoning, which sees both opinions as A and B in a random order (`order` field); two arbiters, one per document file, each with the whole text |
+| `labels-final.json` | The reference, built by `evals.bench.annotate.reference_labels`: 26 questions at high confidence, 3 medium, 3 low (arbitration) |
 
-**Comment la refaire**, gratuitement, avec [`docs/research/scripts/easy_reference_items.py`](../../../../../docs/research/scripts/easy_reference_items.py) : `rejected` extrait les questions des deux runs, `batches` prépare les lots à l'aveugle (hors du dépôt), `final` construit la référence.
+**How to redo it**, for free, with [`docs/research/scripts/easy_reference_items.py`](../../../../../docs/research/scripts/easy_reference_items.py): `rejected` extracts the questions of the two runs, `batches` prepares the blind batches (outside the repository), `final` builds the reference.
 
-**Contrôles d'accès.** D'après leurs journaux, les annotateurs et les arbitres Claude n'ont lu que leur consigne et leur lot (ou leur fichier d'arbitrage), et n'ont écrit que leur fichier d'étiquettes.
+**Access checks.** According to their logs, the Claude annotators and arbiters read only their instruction and their batch (or their arbitration file), and wrote only their label file.
 
-## Limites
+## Limits
 
-- **Petit échantillon** : 32 questions refusées. L'intervalle des « tous motifs » chevauche le seuil de 90 %.
-- **Options dans l'ordre du générateur** : un essai refusé n'est jamais mélangé, et sa bonne réponse est souvent la première option. Les annotateurs ne le savaient pas, mais cette régularité aurait pu les influencer.
-- **Famille Anthropic** : Claude annote des questions écrites par Haiku, et l'arbitre est aussi un Claude ; Mistral sert de contrepoids.
-- **Défauts parmi les acceptés estimés** : le taux de 1,6 % vient des 182 questions livrées du run 1, pas des premiers essais acceptés du run 2.
+- **Small sample:** 32 rejected questions. The "all reasons" interval overlaps the 90 % threshold.
+- **Options in the generator's order:** a rejected attempt is never shuffled, and its correct answer is often the first option. The annotators did not know this, but the regularity could have influenced them.
+- **Anthropic family:** Claude annotates questions written by Haiku, and the arbiter is also a Claude; Mistral serves as a counterweight.
+- **Defects among the accepted are estimated:** the 1.6 % rate comes from the 182 delivered questions of run 1, not from the accepted first attempts of run 2.

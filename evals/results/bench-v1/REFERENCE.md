@@ -1,223 +1,223 @@
-# Référence du benchmark v1 (2026-12-03)
+# Benchmark v1 reference (2026-12-03)
 
-> **État au 2026-12-04** : dépassé — ces chiffres ne servent plus de base de comparaison : la lecture des PDF a changé deux fois depuis (structure des lignes, puis OCR). La référence `dev` actuelle est [`runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marquée « Réf. » dans [`HISTORY.md`](HISTORY.md) (encadré ci-dessous). La description de la référence d'annotation et les ordres de grandeur du bruit (§2) restent valables.
+> **Status as of 2026-12-04:** superseded. These figures are no longer a comparison baseline: PDF reading has changed twice since (line structure, then OCR). The current `dev` reference is [`runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marked `Ref.` in [`HISTORY.md`](HISTORY.md) (box below). The description of the annotation reference and the orders of magnitude of the noise (§2) remain valid.
 
-Première mesure sur le benchmark figé `bench-v1` 1.0.0 (33 documents, 364 questions demandées), avec la configuration par défaut `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. Le juge n'a pas tourné : il n'est pas encore calibré.
+First measurement on the frozen benchmark `bench-v1` 1.0.0 (33 documents, 364 questions requested), with the default configuration `4627ea8a`: generation `anthropic/claude-haiku-5.5`, verification `openai/gpt-oss-120b`, embeddings `openai/text-embedding-3-small`. The judge did not run: it is not calibrated yet.
 
-> **Référence `dev` actuelle (2026-12-04)** : `2026-12-04_dev_f6d0da0a_nojudge-3`, configuration `f6d0da0a` (OCR des pages sans texte, cache de prompt de la génération actif par défaut). Elle remplace, pour les comparaisons `dev`, tous les runs faits avant l'OCR, dont ceux de cette page et `243cce92`, car le texte lu de `dinum-fr-guide-ia-agents` a changé. `quality compare` refuse le premier run `f6d0da0a` ; pour les runs plus anciens, qui n'épinglent pas leur texte, il ne fait qu'avertir : ne pas les comparer quand même. Résumé et comparaison avec le run du cache de prompt : en tête de `runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`. Le run `full` de cette page reste dans l'historique, mais ne sert plus de base pour le code actuel.
+> **Current `dev` reference (2026-12-04):** `2026-12-04_dev_f6d0da0a_nojudge-3`, configuration `f6d0da0a` (OCR of pages without text, generation prompt cache on by default). For `dev` comparisons, it replaces every run made before OCR, including those on this page and `243cce92`, because the text read from `dinum-fr-guide-ia-agents` changed. `quality compare` refuses the first `f6d0da0a` run; for older runs, which do not pin their text, it only warns: do not compare them anyway. Summary and comparison with the prompt-cache run: at the top of `runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`. The `full` run on this page stays in the history, but is no longer a baseline for the current code.
 
-> **Ingestion modifiée le 2026-12-04** : les PDF gardent désormais leurs retours à la ligne (listes, titres, paragraphes ; DESIGN 0.23, §4.3). Les runs de cette page lisent l'ancien texte, aplati : un run fait après ce changement ne se compare pas à eux. Refaire une référence avant. Premier run `dev` sur le nouveau texte : `2026-12-04_dev_243cce92_nojudge-3` (configuration `243cce92`), base des prochaines comparaisons `dev` de cette configuration.
+> **Ingestion changed on 2026-12-04:** PDFs now keep their line breaks (lists, headings, paragraphs; design version 0.23, `docs/ingestion.md`). The runs on this page read the old, flattened text: a run made after this change does not compare with them. Make a new reference first. First `dev` run on the new text: `2026-12-04_dev_243cce92_nojudge-3` (configuration `243cce92`), baseline for the next `dev` comparisons of that configuration.
 
-## En bref
+## In brief
 
-- **Ce que ça change pour le produit** : QuizTonic a désormais une base fixe. Un changement de prompt, de modèle ou de réglage se mesure contre ces chiffres, sur les mêmes documents. Et on sait quelle taille d'écart n'est que du hasard.
-- **Le résultat** :
-  - 359 questions livrées sur 364 demandées (99 %), chacune avec une citation retrouvée dans le document ;
-  - une question sur trois est refaite après un premier refus du vérifieur ;
-  - environ 0,003 $ par question, soit 1 $ pour tout le benchmark.
-- **Aucune différence visible** entre les documents qui ont servi au réglage et ceux jamais vus (99 % et 98 % livrés), ni entre le français et l'anglais.
-- **Les questions manquantes viennent toutes du délai de 2 minutes par document.** Il est atteint au hasard sur 2 à 4 documents par run, d'un run à l'autre pas les mêmes. Le pire temps courant (p95) est d'environ 115 s par document, au-dessus de la cible de 90 s du PRD. Mais les documents du benchmark demandent jusqu'à 20 questions, contre 10 pour le quiz de référence de la cible.
-- **Le bruit d'un run à l'autre**, mesuré sur trois runs identiques du jeu `dev` :
-  - la livraison varie de 96 à 99 % ;
-  - le rejet au premier essai de 31 à 37 %.
-  
-  Un écart plus petit que ça, sur un seul run, ne prouve rien.
-- **Composants** : le vérifieur attrape toutes les erreurs de clé plantées (38 sur 38) et tous les distracteurs vrais (76 sur 76), mais presque aucun passage cité remplacé par son voisin (9 sur 38). Sans lire le document, un modèle trouve la bonne réponse de 4 questions sur 5 (38 % sur les cours aux faits inventés) : les questions testent souvent le bon sens plus que la lecture.
-- **Le vérifieur sur des questions corrigées par des humains** (Belebele, 200 questions publiques) : avec la règle actuelle, il rejette plus d'une bonne question sur trois, surtout parce qu'une mauvaise réponse reste « indéterminable » ; avec la règle (b), 13 % seulement. Les mauvaises clés glissées exprès restent presque toutes attrapées (99 % puis 98 %).
-- **La référence d'annotation, faite par des modèles, sans contrôle humain** : Claude au raisonnement poussé et Mistral Large étiquettent les 220 questions à annoter ; un arbitrage tranche les 14 désaccords, marqués « confiance basse ». Selon cette référence, les questions livrées sont presque toutes saines (2 % de défauts). La règle (b) livrerait une soixantaine de questions de plus avec le même taux (1 sur 60), avec son garde-fou : le solveur à l'aveugle, d'une autre famille, qui relit la question sans la clé (§3.3).
-- **À quel point s'y fier** : sur 200 questions Belebele corrigées par des personnes, Claude trouve la bonne réponse 97,5 % du temps. Mais il est sévère : il verrait un défaut dans près d'une bonne question sur cinq (une sur quinze avec la règle b). L'arbitrage a donné raison à Claude 14 fois sur 14, et c'est lui-même un Claude.
-- **Dépense** : 2,74 $ en tout : 2,44 $ pour les runs et les composants, 0,30 $ pour Mistral Large. Les étiquettes de Claude passent par Claude Code, hors OpenRouter.
-- **Ce qui reste à décider** : la règle (b), qui a maintenant des chiffres pour elle (§3.6) ; les questions inversées (« Laquelle n'est pas… », §3.5) ; le critère du vérifieur et du juge (stratégie, §6), puis le calibrage du juge sur la référence, environ 2 $ ; facultatif, une dizaine de questions vérifiées par une personne.
+- **What it changes for the product:** QuizTonic now has a fixed baseline. A change of prompt, model or setting is measured against these figures, on the same documents. And we know what size of gap is only chance.
+- **The result:**
+  - 359 questions delivered out of 364 requested (99 %), each with a citation found in the document;
+  - one question in three is redone after a first rejection by the verifier;
+  - about $0.003 per question, i.e. $1 for the whole benchmark.
+- **No visible difference** between the documents used for tuning and those never seen (99 % and 98 % delivered), nor between French and English.
+- **The missing questions all come from the 2-minute deadline per document.** It is hit at random on 2 to 4 documents per run, not the same ones from run to run. The usual worst time (p95) is about 115 s per document, above the product's 90 s target. But the benchmark documents request up to 20 questions, against 10 for the target's reference quiz.
+- **The run-to-run noise**, measured on three identical runs of the `dev` split:
+  - delivery varies from 96 to 99 %;
+  - first-attempt rejection from 31 to 37 %.
 
-## 1. Les runs
+  A smaller gap than that, on a single run, proves nothing.
+- **Components:** the verifier catches every planted key error (38 of 38) and every true distractor (76 of 76), but almost no cited passage replaced by its neighbour (9 of 38). Without reading the document, a model finds the correct answer to 4 questions out of 5 (38 % on the courses with invented facts): questions often test common sense more than reading.
+- **The verifier on human-checked questions** (Belebele, 200 public questions): with the current rule, it rejects more than one correct question in three, mostly because a wrong answer stays "undeterminable"; with rule (b), only 13 %. Wrong keys slipped in on purpose are still almost all caught (99 % then 98 %).
+- **The annotation reference, made by models, with no human check:** Claude with extended reasoning and Mistral Large label the 220 questions to annotate; an arbitration settles the 14 disagreements, marked "low confidence". According to this reference, delivered questions are almost all sound (2 % defects). Rule (b) would deliver about sixty more questions at the same rate (1 in 60), with its safeguard: the blind solver, from another family, which rereads the question without the key (§3.3).
+- **How far to trust it:** on 200 Belebele questions checked by people, Claude finds the correct answer 97.5 % of the time. But it is strict: it would see a defect in nearly one correct question in five (one in fifteen with rule b). The arbitration sided with Claude 14 times out of 14, and it is itself a Claude.
+- **Cost:** $2.74 in all: $2.44 for the runs and components, $0.30 for Mistral Large. Claude's labels go through Claude Code, outside OpenRouter.
+- **What remains to decide:** rule (b), which now has figures for it (§3.6); negated questions ("Which one is not…", §3.5); the criterion of the verifier and the judge (strategy, §6), then calibrating the judge on the reference, about $2; optionally, about ten questions checked by a person.
 
-| Run | Niveau | Livrées | Rejet au 1er essai | Couverture | $/question | p95 | Dépense |
+## 1. The runs
+
+| Run | Tier | Delivered | First-attempt rejection | Coverage | $/question | p95 | Cost |
 |---|---|---|---|---|---|---|---|
-| `2026-12-03_full_4627ea8a_nojudge` (référence) | `full` (33 documents) | 359/364 (98,6 %) | 30,2 % | 91,7 % | 0,0029 | 114 s | 1,043 $ |
-| `2026-12-03_dev_4627ea8a_nojudge_r1` | `dev` (16 documents) | 180/182 (98,9 %) | 33,8 % | 88,6 % | 0,0028 | 111 s | 0,512 $ |
-| `2026-12-03_dev_4627ea8a_nojudge_r2` | `dev` | 174/182 (95,6 %) | 34,7 % | 88,5 % | 0,0029 | 115 s | 0,505 $ |
+| `2026-12-03_full_4627ea8a_nojudge` (reference) | `full` (33 documents) | 359/364 (98.6 %) | 30.2 % | 91.7 % | 0.0029 | 114 s | $1.043 |
+| `2026-12-03_dev_4627ea8a_nojudge_r1` | `dev` (16 documents) | 180/182 (98.9 %) | 33.8 % | 88.6 % | 0.0028 | 111 s | $0.512 |
+| `2026-12-03_dev_4627ea8a_nojudge_r2` | `dev` | 174/182 (95.6 %) | 34.7 % | 88.5 % | 0.0029 | 115 s | $0.505 |
 
-Le rejet au premier essai de ce tableau est la moyenne par document ; compté sur l'ensemble des questions, il vaut 32,7 %, 34,6 % et 36,8 % (c'est ce compte qu'utilisent les sections 2 et 3.3).
+First-attempt rejection in this table is the mean per document; counted over all questions, it is 32.7 %, 34.6 % and 36.8 % (sections 2 and 3.3 use that count).
 
-Le run de référence lit le jeu `test` une fois (raison : « Référence v1 : configuration par défaut (4627ea8a), avant annotation ») : il en reste 2 pour la version 1.0.0. Détail par document et par motif de rejet : les rapports dans `runs/`.
+The reference run reads the `test` split once (reason: "Référence v1 : configuration par défaut (4627ea8a), avant annotation"): 2 reads remain for version 1.0.0. Detail per document and per rejection reason: the reports in `runs/`.
 
-Taux par strate du run de référence (intervalles de Wilson, optimistes car ils ignorent la corrélation entre questions d'un même document) :
+Rates per stratum of the reference run (Wilson intervals, optimistic because they ignore the correlation between questions of the same document):
 
-| Strate | Documents | Livrées | Rejet au 1er essai | Couverture |
+| Stratum | Documents | Delivered | First-attempt rejection | Coverage |
 |---|---|---|---|---|
 | `dev` | 16 | 180/182 (99 %, 96-100 %) | 31 % | 93 % |
 | `test` | 17 | 179/182 (98 %, 95-99 %) | 34 % | 91 % |
-| français | 25 | 270/272 (99 %, 97-100 %) | 33 % | 93 % |
-| anglais | 8 | 89/92 (97 %, 91-99 %) | 33 % | 88 % |
-| C0 (connu des modèles) à C3 (postérieur) | 7 / 8 / 11 / 7 | 98 / 99 / 100 / 97 % | 20 / 35 / 31 / 41 % | 87 / 91 / 95 / 93 % |
+| French | 25 | 270/272 (99 %, 97-100 %) | 33 % | 93 % |
+| English | 8 | 89/92 (97 %, 91-99 %) | 33 % | 88 % |
+| C0 (known to models) to C3 (later) | 7 / 8 / 11 / 7 | 98 / 99 / 100 / 97 % | 20 / 35 / 31 / 41 % | 87 / 91 / 95 / 93 % |
 
-Le rejet au premier essai monte avec la difficulté : 24 % en facile, 32 % en moyen, 48 % en difficile. En difficile, plus de la moitié des refus (50 sur 85) portent sur la difficulté elle-même (`difficulty_matches`).
+First-attempt rejection rises with difficulty: 24 % for easy, 32 % for medium, 48 % for hard. For hard, more than half the rejections (50 of 85) are about the difficulty itself (`difficulty_matches`).
 
-## 2. Le bruit d'un run à l'autre
+## 2. The run-to-run noise
 
-Le jeu `dev` a tourné trois fois avec la même configuration et les mêmes plans (graine 12) : dans le run de référence, puis seul deux fois.
+The `dev` split ran three times with the same configuration and the same plans (seed 12): within the reference run, then twice on its own.
 
-| Observation du jeu `dev` | Livrées | Rejet au 1er essai (toutes questions) | Couverture moyenne | Documents incomplets (délai) |
+| Observation of the `dev` split | Delivered | First-attempt rejection (all questions) | Mean coverage | Incomplete documents (deadline) |
 |---|---|---|---|---|
-| run de référence | 180/182 | 31,3 % | 92,8 % | 2 |
-| `dev_r1` | 180/182 | 34,6 % | 88,6 % | 2 |
-| `dev_r2` | 174/182 | 36,8 % | 88,5 % | 4 |
+| reference run | 180/182 | 31.3 % | 92.8 % | 2 |
+| `dev_r1` | 180/182 | 34.6 % | 88.6 % | 2 |
+| `dev_r2` | 174/182 | 36.8 % | 88.5 % | 4 |
 
-Comparaison appariée par document de `dev_r1` et `dev_r2` (`quiztonic bench compare`, 16 documents) :
+Paired per-document comparison of `dev_r1` and `dev_r2` (`quiztonic bench compare`, 16 documents):
 
-| Métrique | Écart | IC 95 % (t) | Seuil du manifeste | Verdict |
+| Metric | Gap | 95 % CI (t) | Manifest threshold | Verdict |
 |---|---|---|---|---|
-| Livraison | -2,0 pt | -6,1 à +2,1 pt | 3 pt | stable |
-| Couverture | -0,1 pt | -6,1 à +5,9 pt | 5 pt | stable |
-| Rejet au 1er essai | +1,0 pt | -9,1 à +11,1 pt | 5 pt | stable |
-| Coût par question | 0,0000 $ | ±0,0004 $ | 0,0003 $ | stable |
-| Latence | +17,9 s | -3,5 à +39,4 s | 13,6 s | à confirmer |
+| Delivery | -2.0 pt | -6.1 to +2.1 pt | 3 pt | stable |
+| Coverage | -0.1 pt | -6.1 to +5.9 pt | 5 pt | stable |
+| First-attempt rejection | +1.0 pt | -9.1 to +11.1 pt | 5 pt | stable |
+| Cost per question | $0.0000 | ±$0.0004 | $0.0003 | stable |
+| Latency | +17.9 s | -3.5 to +39.4 s | 13.6 s | inconclusive |
 
-Lecture :
-- **Deux runs identiques ne passent pas toujours les mêmes seuils.** `dev_r2` livre 95,6 %, juste au-dessus du seuil dur de 95 %. Il compte 17 appels refusés pour délai dépassé, contre 2 dans `dev_r1` : c'est la lenteur du fournisseur, pas le contenu.
-- **Le rejet au premier essai est la métrique la plus bruitée** : un intervalle de ±10 points sur 16 documents. Pour conclure sur un écart de 5 points, il faut trois runs par côté (stratégie, §4).
-- **La latence varie d'un run à l'autre** : le seuil de 13,6 s est franchi entre deux runs identiques.
+Reading:
+- **Two identical runs do not always pass the same thresholds.** `dev_r2` delivers 95.6 %, just above the 95 % hard threshold. It has 17 calls refused for an exceeded deadline, against 2 in `dev_r1`: that is provider slowness, not content.
+- **First-attempt rejection is the noisiest metric:** an interval of ±10 points over 16 documents. To conclude on a 5-point gap, three runs per side are needed (strategy, §4).
+- **Latency varies from run to run:** the 13.6 s threshold is crossed between two identical runs.
 
-## 3. Composants
+## 3. Components
 
-Rejeux sur les questions du run de référence, sans nouvelle génération. Rapports : `components/`.
+Replays on the reference run's questions, with no new generation. Reports: `components/`.
 
-### 3.1 Les questions se devinent-elles sans le document ?
+### 3.1 Can the questions be guessed without the document?
 
-`openai/gpt-oss-120b` répond à chacune des 359 questions livrées sans le document, avec seulement l'énoncé et les options mélangées (`quiztonic answer-check`, 0,065 $).
+`openai/gpt-oss-120b` answers each of the 359 delivered questions without the document, with only the stem and the shuffled options (`quiztonic answer-check`, $0.065).
 
-| Documents | Questions | Bonnes réponses sans le document |
+| Documents | Questions | Correct answers without the document |
 |---|---|---|
-| Réels (30 documents) | 330 | 80 % |
-| Aux faits inventés (3 cours `fiction`) | 29 | 38 % |
-| Jeu `dev` / jeu `test` | 180 / 179 | 77 % / 77 % |
-| C0 (connus des modèles) / C1 / C2 / C3 (postérieurs) | 65 / 79 / 108 / 107 | 66 % / 75 % / 85 % / 77 % |
-| Réponse unique / réponses multiples | 253 / 106 | 83 % / 61 % |
+| Real (30 documents) | 330 | 80 % |
+| With invented facts (3 `fiction` courses) | 29 | 38 % |
+| `dev` split / `test` split | 180 / 179 | 77 % / 77 % |
+| C0 (known to models) / C1 / C2 / C3 (later) | 65 / 79 / 108 / 107 | 66 % / 75 % / 85 % / 77 % |
+| Single answer / multiple answers | 253 / 106 | 83 % / 61 % |
 
-Le hasard donne 25 % pour une réponse unique à 4 options, et moins pour les réponses multiples.
+Chance gives 25 % for a single answer among 4 options, and less for multiple answers.
 
-Lecture :
-- **Quatre questions sur cinq se résolvent sans lire le document.** Ce n'est pas que de la mémoire : les documents postérieurs aux modèles (C3) se devinent presque autant (77 %) que les autres. Le bon sens et la vraisemblance des options suffisent souvent.
-- **Les faits inventés donnent le plancher** : 38 %, au-dessus du hasard. Même là, une partie des questions se devine aux indices de formulation.
-- **Une piste, pas une conclusion** : le vérifieur exige que le document prouve chaque distracteur faux. Il pousse donc vers des distracteurs faciles à écarter. Le juge, une fois calibré, et l'annotation diront si c'est un défaut de qualité ou le prix de la fiabilité.
-- **La bonne réponse la plus longue n'aide pas** : 78 % de réussite quand elle l'est, 88 % quand elle ne l'est pas.
-- **Les questions difficiles à plusieurs passages** se résolvent avec un seul passage dans 60 cas sur 69, comme sur `mini`.
+Reading:
+- **Four questions out of five are solved without reading the document.** It is not only memory: documents later than the models (C3) are guessed almost as often (77 %) as the others. Common sense and how plausible the options are often suffice.
+- **Invented facts give the floor:** 38 %, above chance. Even there, some questions are guessed from wording cues.
+- **A lead, not a conclusion:** the verifier requires the document to prove every distractor false. It therefore pushes towards distractors that are easy to rule out. The judge, once calibrated, and the annotation will tell whether it is a quality defect or the price of reliability.
+- **The longest correct answer does not help:** 78 % success when it is the longest, 88 % when it is not.
+- **Hard multi-passage questions** are solved with a single passage in 60 cases out of 69, as on `mini`.
 
-### 3.2 Les preuves que reçoit le vérifieur
+### 3.2 The evidence the verifier receives
 
-Pour chaque option, le vérifieur reçoit les 3 passages les plus proches de « énoncé + option », en plus des passages cités (`quiztonic retrieval-check`, 0,013 $).
+For each option, the verifier receives the 3 passages closest to "stem + option", in addition to the cited passages (`quiztonic retrieval-check`, $0.013).
 
-| Méthode | k | Passages cités retrouvés | Questions dont toutes les citations sont retrouvées |
+| Method | k | Cited passages retrieved | Questions with all citations retrieved |
 |---|---|---|---|
 | dense (production) | 3 | 87 % | 83 % |
 | dense | 8 | 97 % | 94 % |
-| hybride | 3 | 93 % | 89 % |
+| hybrid | 3 | 93 % | 89 % |
 
-Même constat que sur les suites longues le 2026-12-02 (`evals/results/RETRIEVAL.md`) : la recherche seule rate une citation sur huit, mais le vérifieur reçoit toujours les passages cités à part. Les citations des candidates rejetées sur la clé sont à peine moins bien retrouvées que celles des questions livrées (85 % contre 87 %) : les preuves manquées n'expliquent pas l'essentiel des rejets.
+Same finding as on the long suites on 2026-12-02 (`evals/results/RETRIEVAL.md`): retrieval alone misses one citation in eight, but the verifier always receives the cited passages separately. Citations of candidates rejected on the key are barely less well retrieved than those of delivered questions (85 % against 87 %): missed evidence does not explain most rejections.
 
-### 3.3 La règle des options indéterminables
+### 3.3 The undeterminable-options rule
 
-65 candidates ont été rejetées uniquement parce qu'une option était indéterminable d'après les preuves. Un solveur à l'aveugle d'une autre famille (`deepseek/deepseek-v4-flash-0731`, `quiztonic blind-solve`, 0,035 $) les relit sans le verdict du vérifieur : pour 60 sur 64 jugées (94 %), il ne trouve aucune option défendable hors de la clé. Avec la règle (b) de `evals/results/UNDETERMINED.md`, ces 60 questions seraient livrées. C'est cohérent avec la mesure faite sur les suites `mini` et `long` (même rapport).
+65 candidates were rejected only because one option was undeterminable from the evidence. A blind solver from another family (`deepseek/deepseek-v4-flash-0731`, `quiztonic blind-solve`, $0.035) rereads them without the verifier's verdict: for 60 of the 64 judged (94 %), it finds no defensible option outside the key. With rule (b) of `evals/results/UNDETERMINED.md`, these 60 questions would be delivered. This is consistent with the measurement made on the `mini` and `long` suites (same report).
 
-Sur les mêmes verdicts, recalcul hors ligne des règles (`quiztonic key-rules`, gratuit) :
+On the same verdicts, offline recomputation of the rules (`quiztonic key-rules`, free):
 
-| Règle | Rejet au 1er essai | Livrées | Coût par question livrée |
+| Rule | First-attempt rejection | Delivered | Cost per delivered question |
 |---|---|---|---|
-| actuelle (stricte) | 32,7 % | 359 | 0,00291 $ |
-| (a) indéterminable accepté | 20,9 % | 363 | 0,00248 $ |
-| (b) (a) + solveur à l'aveugle | 21,7 % | 363 | 0,00256 $ |
+| current (strict) | 32.7 % | 359 | $0.00291 |
+| (a) undeterminable accepted | 20.9 % | 363 | $0.00248 |
+| (b) (a) + blind solver | 21.7 % | 363 | $0.00256 |
 
-Sur le benchmark, la règle (b) ferait donc baisser le rejet au premier essai de 11 points et le coût par question de 12 %, comme sur les suites `mini`, `fiction` et `long`. La décision appartient au rapport `UNDETERMINED.md` ; le benchmark la confirme sur des documents plus variés.
+On the benchmark, rule (b) would therefore lower first-attempt rejection by 11 points and cost per question by 12 %, as on the `mini`, `fiction` and `long` suites. The decision belongs to the `UNDETERMINED.md` report; the benchmark confirms it on more varied documents.
 
-### 3.4 Le vérifieur attrape-t-il les défauts graves ?
+### 3.4 Does the verifier catch serious defects?
 
-On plante des défauts connus dans 160 questions livrées, puis on les fait revérifier par le vérifieur de production (`quiztonic replay-verifier --plant`, 0,096 $, 8 appels en erreur de délai).
+Known defects are planted in 160 delivered questions, which are then re-verified by the production verifier (`quiztonic replay-verifier --plant`, $0.096, 8 calls failed on deadline).
 
-| Défaut planté | Questions jugées | Rejetées |
+| Planted defect | Questions judged | Rejected |
 |---|---|---|
-| La clé désigne un distracteur | 38 | 38 (100 %) |
-| Une seconde option vraie, citée | 39 | 39 (100 %) |
-| Une seconde option vraie, non citée | 37 | 37 (100 %) |
-| Le passage cité remplacé par son voisin | 38 | 9 (24 %) |
+| The key points to a distractor | 38 | 38 (100 %) |
+| A second true option, cited | 39 | 39 (100 %) |
+| A second true option, not cited | 37 | 37 (100 %) |
+| The cited passage replaced by its neighbour | 38 | 9 (24 %) |
 
-Lecture :
-- **Les erreurs de clé et les distracteurs vrais sont tous attrapés**, sur des documents de droit, de médecine ou de mathématiques comme sur `mini`.
-- **Un passage cité remplacé par son voisin passe presque toujours**, comme le 2026-12-02 (`evals/results/BENCHMARK.md`). C'est une borne basse : le voisin chevauche le passage d'origine et dit souvent la même chose. En production, un extrait absent de son passage est rejeté avant le vérifieur (`citation_not_found`, 24 cas dans le run de référence). Le cas restant, un extrait présent mais insuffisant, n'est mesuré par rien ; l'annotation humaine le couvrira (« les passages cités justifient-ils la clé ? »).
+Reading:
+- **Key errors and true distractors are all caught**, on law, medicine or mathematics documents as on `mini`.
+- **A cited passage replaced by its neighbour almost always passes**, as on 2026-12-02 (`evals/results/BENCHMARK.md`). This is a lower bound: the neighbour overlaps the original passage and often says the same thing. In production, an excerpt absent from its passage is rejected before the verifier (`citation_not_found`, 24 cases in the reference run). The remaining case, an excerpt present but insufficient, is measured by nothing; human annotation will cover it ("do the cited passages justify the key?").
 
-### 3.5 Le vérifieur sur des questions corrigées par des humains (Belebele)
+### 3.5 The verifier on human-checked questions (Belebele)
 
-200 questions de lecture publiques (100 en français, les mêmes en anglais), dont la bonne réponse a été vérifiée par des humains. Chacune est vérifiée telle quelle, puis avec une mauvaise clé glissée exprès (`quiztonic bench belebele`, 400 vérifications, 0,16 $ ; rapport `components/2026-12-03_belebele_bench-v1_openai-gpt-oss-120b_c85f3220.md`). Le vérifieur reçoit le passage entier : la mesure porte sur sa lecture, pas sur la recherche des preuves.
+200 public reading questions (100 in French, the same in English), whose correct answer was checked by humans. Each is verified as is, then with a wrong key slipped in on purpose (`quiztonic bench belebele`, 400 verifications, $0.16; report `components/2026-12-03_belebele_bench-v1_openai-gpt-oss-120b_c85f3220.md`). The verifier receives the whole passage: the measurement is about its reading, not about evidence retrieval.
 
-| Sur les questions affirmatives | Règle actuelle | Règle (b) |
+| On affirmative questions | Current rule | Rule (b) |
 |---|---|---|
-| Bonne clé confirmée (139 questions) | 64 % [56 ; 72] | 87 % [80 ; 92] |
-| Mauvaise clé détectée (141 questions) | 99 % [96 ; 100] | 98 % [94 ; 99] |
+| Correct key confirmed (139 questions) | 64 % [56; 72] | 87 % [80; 92] |
+| Wrong key detected (141 questions) | 99 % [96; 100] | 98 % [94; 99] |
 
-- **La règle actuelle rejette plus d'une bonne question sur trois.** La cause principale : une mauvaise réponse reste « indéterminable » (29 % des questions), parce qu'un passage court ne dit pas toujours en toutes lettres qu'elle est fausse. La règle (b) récupère 23 points de bonnes clés et ne laisse passer que 2 mauvaises clés de plus sur 192. C'est la confirmation, sur des questions écrites par des humains, de la mesure faite sur les suites (§3.3).
-- **Restent 13 % de bonnes clés rejetées avec la règle (b)** : la clé jugée fausse (5 %) ou indéterminable (3 %), ou une autre option jugée vraie (9 %).
-- **Le français fait un peu moins bien que l'anglais** sur les mêmes questions (78 % contre 86 % avec la règle b ; clé jugée fausse 12 % contre 4 %). Les intervalles se recouvrent, et les traductions de Belebele reformulent parfois : à confirmer.
-- **Les questions inversées n'ont pas de règle.** Pour « Laquelle n'est pas… » ou « le moins probable » (26 questions sur 100), la bonne réponse est une affirmation fausse. Le vérifieur, qui juge si chaque option est vraie, n'en confirme que 48 % (68 % avec la règle b), et donne parfois des verdicts opposés en français et en anglais sur la même question. Le guide d'annotation, lui, en ferait des défauts (§4 et §7 du guide). Le générateur en écrit rarement (2 des 359 questions livrées du run de référence), mais rien ne l'interdit. **À décider** : interdire ces questions à la génération, ou définir « correcte » comme « bonne réponse à la question » dans le vérifieur et le guide.
-- 19 vérifications sur 400 (5 %) ont dépassé le délai d'un appel et sont exclues des taux.
+- **The current rule rejects more than one correct question in three.** The main cause: a wrong answer stays "undeterminable" (29 % of questions), because a short passage does not always say in so many words that it is false. Rule (b) recovers 23 points of correct keys and lets through only 2 more wrong keys out of 192. This confirms, on human-written questions, the measurement made on the suites (§3.3).
+- **13 % of correct keys are still rejected with rule (b):** the key judged false (5 %) or undeterminable (3 %), or another option judged true (9 %).
+- **French does slightly worse than English** on the same questions (78 % against 86 % with rule b; key judged false 12 % against 4 %). The intervals overlap, and Belebele's translations sometimes rephrase: to be confirmed.
+- **Negated questions have no rule.** For "Which one is not…" or "the least likely" (26 questions out of 100), the correct answer is a false statement. The verifier, which judges whether each option is true, confirms only 48 % of them (68 % with rule b), and sometimes gives opposite verdicts in French and English on the same question. The annotation guide would count them as defects (§4 and §7 of the guide). The generator rarely writes them (2 of the 359 delivered questions of the reference run), but nothing forbids it. **To decide:** forbid these questions in generation, or define "correct" as "correct answer to the question" in the verifier and the guide.
+- 19 verifications out of 400 (5 %) exceeded a call's deadline and are excluded from the rates.
 
-### 3.6 La référence d'annotation : Claude, Mistral et un arbitrage
+### 3.6 The annotation reference: Claude, Mistral and an arbitration
 
-Depuis la version 1.2.0, la référence du vérifieur est faite par des modèles, sans contrôle humain (décision du 2026-12-03 ; guide d'annotation, §10). Sur les 220 questions du composant vérifieur :
+Since version 1.2.0, the verifier's reference is made by models, with no human check (decision of 2026-12-03; annotation guide, §10). On the 220 questions of the verifier component:
 
-1. **Claude** (Opus 5.5, raisonnement poussé) étiquette chaque option à l'aveugle, sans la clé ni le verdict, une instance par lot de documents, avec une justification qui cite les lignes du document (`components/verifier/labels-claude-high.json`). Il confirme sa première passe de 1.1.0 (`labels-claude.json`) sur 99 % des options ; sur le verdict de défaut, kappa 0,80.
-2. **Mistral Large** (`mistralai/mistral-large-2512`, autre famille) fait de même, un appel par document (`labels-mistral-large.json`, `quiztonic bench annotate-llm`, 0,30 $).
-3. **Les 14 questions où leurs verdicts divergent** sont arbitrées par Claude au raisonnement maximal, qui relit le document et les deux justifications sous les noms A et B, dans un ordre tiré au hasard (`labels-arbitration.json`).
-4. **`labels-final.json`** applique la règle fixée d'avance (`evals.bench.annotate.reference_labels`) : 204 questions en confiance haute, 2 en confiance moyenne, 14 en confiance basse.
+1. **Claude** (Opus 5.5, extended reasoning) labels each option blind, without the key or the verdict, one instance per batch of documents, with a justification that cites the document's lines (`components/verifier/labels-claude-high.json`). It confirms its first pass from 1.1.0 (`labels-claude.json`) on 99 % of options; on the defect verdict, kappa 0.80.
+2. **Mistral Large** (`mistralai/mistral-large-2512`, another family) does the same, one call per document (`labels-mistral-large.json`, `quiztonic bench annotate-llm`, $0.30).
+3. **The 14 questions where their verdicts diverge** are arbitrated by Claude with maximum reasoning, which rereads the document and both justifications under the names A and B, in a random order (`labels-arbitration.json`).
+4. **`labels-final.json`** applies the rule set in advance (`evals.bench.annotate.reference_labels`): 204 questions at high confidence, 2 at medium confidence, 14 at low confidence.
 
-| Claude et Mistral, sur 220 questions | Valeur |
+| Claude and Mistral, on 220 questions | Value |
 |---|---|
-| Étiquettes d'options identiques | 98 % (kappa 0,96) |
-| Même verdict de défaut | 94 %, mais kappa 0,19 |
-| Défauts vus | Claude 12, Mistral 6, dont 2 en commun |
-| Arbitrage | du côté de Claude 14 fois sur 14 |
+| Identical option labels | 98 % (kappa 0.96) |
+| Same defect verdict | 94 %, but kappa 0.19 |
+| Defects seen | Claude 12, Mistral 6, 2 of them in common |
+| Arbitration | on Claude's side 14 times out of 14 |
 
-- **Les deux modèles lisent presque pareil, mais ne signalent pas les mêmes défauts.** Les défauts sont rares (5 %) : une option lue différemment suffit à faire diverger le verdict, d'où un kappa faible malgré 94 % d'accord. Claude est le plus sévère.
-- **L'arbitrage a toujours donné raison à Claude.** Il ne savait pas quelle justification venait de qui, mais c'est un Claude : il a pu reconnaître sa façon de raisonner. Là où l'arbitre l'a noté, la justification retenue était celle qui citait les lignes exactes du document ; Mistral a au moins une fois cité un passage qui n'existe pas (`v1-h-0094`). Conséquence : le second avis n'a changé aucun verdict final ; il désigne les 14 cas discutables, à vérifier en premier si une personne relit un jour.
+- **The two models read almost alike, but do not flag the same defects.** Defects are rare (5 %): one option read differently is enough to make the verdict diverge, hence a low kappa despite 94 % agreement. Claude is the stricter one.
+- **The arbitration always sided with Claude.** It did not know which justification came from whom, but it is a Claude: it may have recognised its own way of reasoning. Where the arbiter noted it, the justification retained was the one citing the document's exact lines; Mistral at least once cited a passage that does not exist (`v1-h-0094`). Consequence: the second opinion changed no final verdict; it points to the 14 debatable cases, to check first if a person ever reviews.
 
-| Verdict du vérifieur | Questions | Défauts selon la référence |
+| Verifier verdict | Questions | Defects according to the reference |
 |---|---|---|
-| Livrées | 115 | 2 (2 %) |
-| Rejetées seulement pour une option indéterminable (cas de la règle b) | 65 | 6 (9 %) |
-| Rejetées sur la clé, option contestée | 39 | 4 (10 %) |
-| Rejetées sur un autre critère | 1 | 0 |
+| Delivered | 115 | 2 (2 %) |
+| Rejected only for an undeterminable option (rule b case) | 65 | 6 (9 %) |
+| Rejected on the key, option disputed | 39 | 4 (10 %) |
+| Rejected on another criterion | 1 | 0 |
 
-- **Le vérifieur arrête 10 des 12 défauts** (83 % [55 ; 95]), **mais ne garde que 54 % des questions saines** [48 ; 61] de l'échantillon. Le tirage sur-représente les rejets (la moitié des questions) : ces taux ne sont pas ceux du produit. Par lot : lot « humain » 7 défauts sur 110, 6 arrêtés, 57 % des saines gardées ; lot LLM 5 défauts, 4 arrêtés, 51 %.
-- **Le coût de la règle (b) est faible.** Sur les 65 cas, le solveur à l'aveugle en laisse passer 60, dont 1 défectueuse (2 %) : le même taux que les questions livrées aujourd'hui. Il arrête 4 des 6 défauts, en laisse passer 1, et le dernier n'a pas pu être évalué. La première passe de Claude en comptait 4 sur 60 (7 %).
-- **35 des 39 questions rejetées pour une clé contestée paraissent saines à la référence.** Le vérifieur est sans doute trop sévère sur ces cas ; le biais de famille (Claude juge des questions écrites par un Claude) peut aussi jouer.
+- **The verifier stops 10 of the 12 defects** (83 % [55; 95]), **but keeps only 54 % of the sound questions** [48; 61] of the sample. The draw over-represents rejections (half of the questions): these rates are not the product's. Per batch: "human" batch 7 defects out of 110, 6 stopped, 57 % of sound questions kept; LLM batch 5 defects, 4 stopped, 51 %.
+- **The cost of rule (b) is low.** Of the 65 cases, the blind solver lets 60 through, 1 of them defective (2 %): the same rate as questions delivered today. It stops 4 of the 6 defects, lets 1 through, and the last could not be evaluated. Claude's first pass counted 4 out of 60 (7 %).
+- **35 of the 39 questions rejected for a disputed key look sound to the reference.** The verifier is probably too strict on these cases; family bias (Claude judging questions written by a Claude) may also play a part.
 
-### 3.7 À quel point se fier à Claude : Belebele
+### 3.7 How far to trust Claude: Belebele
 
-Claude a étiqueté à l'aveugle, avec le même guide, les 200 questions Belebele dont la réponse a été vérifiée par des personnes (`quiztonic bench belebele-labels` ; rapport `components/2026-12-03_belebele-labels_bench-v1_claude-opus-5.5@high_c85f3220.md`).
+Claude labelled blind, with the same guide, the 200 Belebele questions whose answer was checked by people (`quiztonic bench belebele-labels`; report `components/2026-12-03_belebele-labels_bench-v1_claude-opus-5.5@high_c85f3220.md`).
 
-- **Il trouve la bonne réponse 195 fois sur 200** (97,5 % [94 ; 99]) : 98 % sur les questions affirmatives, 96 % sur les inversées.
-- **Il est sévère.** Sur les 148 questions affirmatives, il ne voit aucun défaut dans 82 % [75 ; 87] des cas : le reste, il le signalerait à tort, surtout pour une mauvaise réponse qu'il juge indéterminable. Avec la règle (b) : 93 % [88 ; 96]. Il juge fausse la clé humaine 7 fois (5 %).
-- **Ce que ça dit de la référence** : Claude se trompe rarement sur la bonne réponse, et ses erreurs vont surtout dans le sens de la sévérité. La référence compte donc plus probablement quelques faux défauts qu'elle n'en oublie. Belebele a des passages courts, publics depuis 2023 : c'est une indication, pas une garantie sur un document de 80 pages.
-- Mistral n'a pas été mesuré sur Belebele (environ 0,3 $ de plus, hors budget).
+- **It finds the correct answer 195 times out of 200** (97.5 % [94; 99]): 98 % on affirmative questions, 96 % on negated ones.
+- **It is strict.** On the 148 affirmative questions, it sees no defect in 82 % [75; 87] of cases: the rest it would flag wrongly, mostly for a wrong answer it judges undeterminable. With rule (b): 93 % [88; 96]. It judges the human key false 7 times (5 %).
+- **What it says about the reference:** Claude is rarely wrong about the correct answer, and its errors lean mostly towards strictness. The reference therefore more likely counts a few false defects than misses some. Belebele has short passages, public since 2023: it is an indication, not a guarantee for an 80-page document.
+- Mistral was not measured on Belebele (about $0.3 more, outside the budget).
 
-## 4. Autres constats
+## 4. Other findings
 
-- **Page de garde de HAL** : aucune des 126 questions livrées sur les 12 PDF de HAL et DUMAS ne cite la première page. Aucune question sur `ec-fr-etat-union-2026` ne cite les contacts presse. Détail : `docs/research/AUDIT_BENCHMARK_V1.md`, §5.1.
-- **Position de la bonne réponse** : dans le benchmark, la bonne réponse unique est en B dans 35 % des cas, au lieu de 25 %. C'est un effet de la graine fixe : l'assemblage mélange les options avec `seed:options:<créneau>`, et tous les documents partagent la graine 12, donc les mêmes créneaux. En production, la graine est tirée au hasard à chaque requête. La métrique « position » du benchmark ne mesure donc pas le produit ; la métrique « bonne réponse la plus longue » (43 %), si.
-- **LangSmith** : la limite mensuelle de traces du compte (5 371) est dépassée pendant les runs `dev`. Les rapports versionnés sont complets ; les expériences LangSmith de ces deux runs ne le sont pas.
+- **HAL cover page:** none of the 126 questions delivered on the 12 HAL and DUMAS PDFs cites the first page. No question on `ec-fr-etat-union-2026` cites the press contacts. Detail: `docs/research/benchmark-v1-audit.md`, §5.1.
+- **Position of the correct answer:** in the benchmark, the single correct answer is in B in 35 % of cases, instead of 25 %. This is an effect of the fixed seed: assembly shuffles the options with `seed:options:<slot>`, and all documents share seed 12, hence the same slots. In production, the seed is drawn at random for each request. The benchmark's "position" metric therefore does not measure the product; the "longest correct answer" metric (43 %) does.
+- **LangSmith:** the account's monthly trace limit (5,371) was exceeded during the `dev` runs. The versioned reports are complete; the LangSmith experiments of these two runs are not.
 
-## 5. Dépense
+## 5. Cost
 
-| Mesure | Commande | Dépense |
+| Measurement | Command | Cost |
 |---|---|---|
-| Run de référence `full` | `bench run --tier full` | 1,043 $ |
-| Deux runs `dev` | `bench run --tier dev --repeat 2` | 1,017 $ |
-| Défauts plantés | `replay-verifier --plant …` | 0,096 $ |
-| Test de réponse | `answer-check` | 0,065 $ |
-| Solveur à l'aveugle | `blind-solve` | 0,035 $ |
-| Rappel des preuves | `retrieval-check` | 0,013 $ |
-| Règles de clé | `key-rules` | 0 $ |
-| Belebele (essai de 20 vérifications, puis 400) | `bench belebele` | 0,168 $ |
-| Étiquettes de Claude (deux passes, arbitrage, Belebele) | sous-agents Claude Code, hors OpenRouter | 0 $ |
-| Second avis Mistral Large | `bench annotate-llm` | 0,298 $ |
-| **Total** | | **2,74 $** |
+| `full` reference run | `bench run --tier full` | $1.043 |
+| Two `dev` runs | `bench run --tier dev --repeat 2` | $1.017 |
+| Planted defects | `replay-verifier --plant …` | $0.096 |
+| Answer test | `answer-check` | $0.065 |
+| Blind solver | `blind-solve` | $0.035 |
+| Evidence recall | `retrieval-check` | $0.013 |
+| Key rules | `key-rules` | $0 |
+| Belebele (trial of 20 verifications, then 400) | `bench belebele` | $0.168 |
+| Claude's labels (two passes, arbitration, Belebele) | Claude Code subagents, outside OpenRouter | $0 |
+| Mistral Large second opinion | `bench annotate-llm` | $0.298 |
+| **Total** | | **$2.74** |
 
-Budget approuvé : option A, environ 2,2 $ (2,5 $ au plus), puis environ 2,85 $ avec la référence d'annotation (nouvel accord au-delà de 3 $). Le calibrage du juge (environ 2 $) attend un nouvel accord. Les sous-agents Claude ont consommé environ 2,4 millions de jetons du forfait Claude Code de Baptiste (11 pour l'étiquetage, 3 pour l'arbitrage).
+Approved budget: option A, about $2.2 ($2.5 at most), then about $2.85 with the annotation reference (new approval above $3). Judge calibration (about $2) awaits a new approval. The Claude subagents used about 2.4 million tokens of the owner's Claude Code plan (11 for labelling, 3 for arbitration).

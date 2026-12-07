@@ -1,69 +1,69 @@
-# L'écho entre l'énoncé et la bonne réponse explique-t-il la devinabilité ? (2026-12-04)
+# Does the echo between the stem and the correct answer explain guessability? (2026-12-04)
 
-> **État au 2026-12-04** : à jour. Mesure du §4.7 de [QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md). Verdict : **non**. Aucun réglage n'a été essayé, comme prévu dans ce cas. Les causes ont été classées par deux lectures de Claude, sans vérification par une personne.
+> **Status as of 2026-12-04:** current. Measurement for §4.7 of [quality-phase.md](../../../../../docs/research/quality-phase.md). Verdict: **no**. No setting was tried, as planned in that case. The causes were classified by two readings by Claude, with no check by a person.
 
-**La question.** Après le premier levier (§4.6), on soupçonnait que les questions sur les faits inventés se devinaient par un écho de sens : « blanche » appelle « cendre de lune ». On l'a mesuré sur les questions déjà enregistrées, sans run. Ce sont les questions livrées des trois runs `easy-single` du jeu d'entraînement : `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` et `_r2`, et le run du levier `_e8401df7_nojudge`. On s'est concentré sur les deux documents aux faits inventés (`fiction-*`, 59 questions).
+**The question.** After the first lever (§4.6), the suspicion was that questions on invented facts were guessed through an echo of meaning: « blanche » ("white") calls up « cendre de lune » ("moon ash"). It was measured on the questions already recorded, with no run. These are the delivered questions of the three `easy-single` runs of the training split: `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` and `_r2`, and the lever run `_e8401df7_nojudge`. The focus was the two documents with invented facts (`fiction-*`, 59 questions).
 
-**La règle de décision**, fixée avant de calculer quoi que ce soit : l'écho explique une grande part de la devinabilité si, sur les questions des faits inventés et pour au moins un des deux signaux (proximité de sens par les vecteurs de mots du produit, ou mots partagés), les trois conditions suivantes sont vraies :
+**The decision rule**, set before computing anything: the echo explains a large share of guessability if, on the invented-facts questions and for at least one of the two signals (closeness of meaning through the product's word vectors, or shared words), all three of the following conditions hold:
 
-1. la bonne réponse est l'option la plus proche de l'énoncé nettement plus souvent que le hasard (borne basse de l'intervalle au-dessus de 25 %) ;
-2. ces questions-là se devinent au moins 25 points plus souvent que les autres ;
-3. l'écho rend compte d'au moins la moitié de la devinabilité au-dessus du hasard.
+1. the correct answer is the option closest to the stem clearly more often than chance (lower bound of the interval above 25 %);
+2. those questions are guessed at least 25 points more often than the others;
+3. the echo accounts for at least half of the guessability above chance.
 
-Sinon, on s'arrête là et on cherche ce qui l'explique.
+Otherwise, stop there and look for what explains it.
 
-## Ce qu'elle dit
+## What it says
 
-**L'écho n'explique pas la devinabilité.** Aucune des trois conditions n'est remplie.
+**The echo does not explain guessability.** None of the three conditions is met.
 
-| Sur les 59 questions des faits inventés | Proximité de sens | Mots partagés |
+| On the 59 invented-facts questions | Closeness of meaning | Shared words |
 |---|---|---|
-| La bonne réponse est l'option la plus proche de l'énoncé | 11 sur 59 (19 %, moins que le hasard) | 1 sur 59 |
-| Devinées quand elle l'est / quand elle ne l'est pas | 64 % / 52 % (écart dans le bruit) | 1 sur 1 / 53 % |
-| Part de la devinabilité au-dessus du hasard expliquée par l'écho | 25 % | 4 % |
-| Le modèle du test choisit l'option la plus proche de l'énoncé | 19 % des fois | 2 % |
+| The correct answer is the option closest to the stem | 11 of 59 (19 %, less than chance) | 1 of 59 |
+| Guessed when it is / when it is not | 64 % / 52 % (gap within the noise) | 1 of 1 / 53 % |
+| Share of guessability above chance explained by the echo | 25 % | 4 % |
+| The test model picks the option closest to the stem | 19 % of the time | 2 % |
 
-- **La devinabilité n'est pas de la chance.** Avec un second ordre des options (`--seed 1`), 29 questions sur 58 sont devinées les deux fois. La chance seule en donnerait environ 4. Sur les petits textes de culture générale, 103 sur 106 ; sur les documents réels, 275 sur 370.
-- **Pourquoi ces 29 questions se devinent.** Chaque question a été lue par deux Claude, chacun à l'aveugle de l'autre, qui ont classé l'indice qui a fait le travail. Ils sont d'accord sur 28 questions.
+- **Guessability is not luck.** With a second option order (`--seed 1`), 29 questions out of 58 are guessed both times. Luck alone would give about 4. On the short general-knowledge texts, 103 of 106; on the real documents, 275 of 370.
+- **Why these 29 questions are guessed.** Each question was read by two Claudes, each blind to the other, who classified the cue that did the work. They agree on 28 questions.
 
-| Indice | Questions | Exemple |
+| Cue | Questions | Example |
 |---|---|---|
-| **Le monde réel** : la bonne réponse est la seule réaliste | 16 | une salinité proche de celle de l'eau de mer ; le cuivre qui verdit dans l'eau saumâtre ; une vieille horloge aujourd'hui au musée |
-| **La forme des options** | 4 ou 5 | « cendre de lune » est la seule option qui soit une cendre ; la bonne réponse partage un élément avec chaque mauvaise réponse |
-| **Un nom inventé qui a un sens** | 4 | une île minuscule nommée « Ténu » ; un alliage d'étain et de plomb nommé « pewterine » (*pewter*, l'étain) ; une première capitale nommée « Port-Hélice » |
-| **Une question sur le document lui-même** | 3 | « L'archipel et ses habitants sont-ils réels ? » |
-| **Aucun indice visible** | 1 ou 2 | |
+| **The real world:** the correct answer is the only realistic one | 16 | a salinity close to that of sea water; copper that turns green in brackish water; an old clock now in a museum |
+| **The form of the options** | 4 or 5 | « cendre de lune » is the only option that is an ash; the correct answer shares an element with each wrong answer |
+| **An invented name that carries meaning** | 4 | a tiny island named « Ténu » ("tenuous"); a tin and lead alloy named « pewterine » (*pewter*); a first capital named « Port-Hélice » |
+| **A question about the document itself** | 3 | « L'archipel et ses habitants sont-ils réels ? » ("Are the archipelago and its inhabitants real?") |
+| **No visible cue** | 1 or 2 | |
 
-- **Les questions qui ne se devinent jamais** demandent une valeur arbitraire du document, avec des mauvaises réponses aussi vraisemblables : une année parmi des années proches, un nombre parmi des nombres proches. Le même fait peut basculer. « En quelle année le Conseil classe-t-il les lagunes en réserve ? » n'est jamais devinée ; « Que décide le Conseil en 1964 ? » l'est toujours.
-- **Un contrôle gratuit sur la proximité de sens viserait mal.** Refuser une bonne réponse nettement plus proche de l'énoncé que chaque mauvaise réponse toucherait 12 à 28 % des questions selon le seuil, mais seulement 1 ou 2 des 59 questions des faits inventés. Sur les documents réels, la bonne réponse est plus souvent la plus proche (42 %), et ces questions se devinent davantage (90 % contre 71 %). Mais c'est le savoir général qui parle : les vecteurs de mots rapprochent une question connue de sa réponse connue.
-- **Deux indices de forme mineurs.**
-  - Quand les options sont des nombres, la bonne réponse est au milieu des valeurs 32 fois sur 47 (68 %, contre 50 % au hasard), parce que les mauvaises réponses sont choisies autour d'elle. Le modèle du test ne s'en sert pas.
-  - 6 questions sur 544 portent sur la licence ou le caractère fictif d'un document aux faits inventés, dont le texte contient cette mention.
+- **The questions that are never guessed** ask for an arbitrary value of the document, with equally plausible wrong answers: a year among nearby years, a number among nearby numbers. The same fact can flip. « En quelle année le Conseil classe-t-il les lagunes en réserve ? » ("In what year does the Council make the lagoons a reserve?") is never guessed; « Que décide le Conseil en 1964 ? » ("What does the Council decide in 1964?") always is.
+- **A free check on closeness of meaning would aim badly.** Rejecting a correct answer clearly closer to the stem than every wrong answer would hit 12 to 28 % of questions depending on the threshold, but only 1 or 2 of the 59 invented-facts questions. On real documents, the correct answer is more often the closest (42 %), and those questions are guessed more (90 % against 71 %). But that is general knowledge speaking: word vectors bring a known question close to its known answer.
+- **Two minor form cues.**
+  - When the options are numbers, the correct answer is in the middle of the values 32 times out of 47 (68 %, against 50 % by chance), because the wrong answers are chosen around it. The test model does not use it.
+  - 6 questions out of 544 are about the licence or the fictional nature of an invented-facts document, whose text contains that statement.
 
-## Ce qui expliquerait la devinabilité, et ce qu'on pourrait essayer
+## What would explain guessability, and what could be tried
 
-- **La cause principale est que les documents inventés suivent le monde réel.** La bonne réponse y est souvent la seule option réaliste. Le remède naturel serait des mauvaises réponses aussi réalistes. Mais il a déjà été demandé deux fois par la consigne, sans gain net : la règle « réponses rivales » (+7 points, [PROMPT_A.md](../../PROMPT_A.md)), puis le levier du §4.6.
-- **Le levier qui viserait directement la mesure** : un test de devinabilité pendant la génération. Un petit modèle répond à chaque question facile sans le document, comme le test de réponse, pour environ 0,0001 € par question. S'il trouve la bonne réponse les deux fois, la question est réécrite avec ce retour.
-  - Sur les faits inventés, il toucherait la moitié des questions. Sur les documents réels, les trois quarts, car c'est surtout le savoir général qui permet d'y deviner.
-  - Il rejoint donc la décision produit reportée par Baptiste : des questions sur ce que seul le document dit.
-  - Il demanderait un test rapide puis un run, environ 0,35 € en tout, et ajouterait du coût et du délai.
+- **The main cause is that invented documents follow the real world.** The correct answer is often the only realistic option there. The natural remedy would be equally realistic wrong answers. But the instruction has already asked for it twice, with no clear gain: the "rival answers" rule (+7 points, [PROMPT_A.md](../../PROMPT_A.md)), then the §4.6 lever.
+- **The lever that would target the measurement directly:** a guessability test during generation. A small model answers each easy question without the document, like the answer test, for about €0.0001 (about $0.0001) per question. If it finds the correct answer both times, the question is rewritten with that feedback.
+  - On invented facts, it would hit half the questions. On real documents, three quarters, because it is mostly general knowledge that makes them guessable.
+  - It therefore joins the product decision the maintainer postponed: questions on what only the document says.
+  - It would need a quick test then a run, about €0.35 (about $0.41) in all, and would add cost and delay.
 
-## Fichiers
+## Files
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `similarities.jsonl` | Pour chacune des 544 questions, la proximité de sens entre l'énoncé et chaque option (`text-embedding-3-small`, le modèle du produit) et le nombre de mots partagés ; 0,0007 $ |
-| `answer-seed1/` | Le test de réponse des trois runs avec un autre ordre des options (`quiztonic answer-check --seed 1`), 0,058 $ ; le premier ordre est dans les rapports `2026-12-04_answer_openai-gpt-oss-120b_44cf8c2e`, `_4da7f586` et `_8adff551` du dossier parent |
-| `cues.jsonl` | Les 29 questions des faits inventés devinées les deux fois, avec l'indice retenu par chaque lecture (`cue`, `blind_cue`) |
-| `analyze.txt` | La sortie de l'analyse |
+| `similarities.jsonl` | For each of the 544 questions, the closeness of meaning between the stem and each option (`text-embedding-3-small`, the product's model) and the number of shared words; $0.0007 |
+| `answer-seed1/` | The answer test of the three runs with another option order (`quiztonic answer-check --seed 1`), $0.058; the first order is in the reports `2026-12-04_answer_openai-gpt-oss-120b_44cf8c2e`, `_4da7f586` and `_8adff551` of the parent folder |
+| `cues.jsonl` | The 29 invented-facts questions guessed both times, with the cue retained by each reading (`cue`, `blind_cue`) |
+| `analyze.txt` | The analysis output |
 
-**Comment la refaire**, gratuitement à partir de ces fichiers : `PYTHONPATH=. uv run python docs/research/scripts/echo_stats.py analyze evals/results/bench-v1/components/easy-single-echo/similarities.jsonl <les six rapports du test de réponse>`. La commande `similarities` recalcule le premier fichier pour une fraction de centime.
+**How to redo it**, for free from these files: `PYTHONPATH=. uv run python docs/research/scripts/echo_stats.py analyze evals/results/bench-v1/components/easy-single-echo/similarities.jsonl <the six answer-test reports>`. The `similarities` command recomputes the first file for a fraction of a cent.
 
-**Contrôle d'accès.** D'après son journal, le second lecteur n'a lu que sa consigne et les 29 questions, sans le document et sans les étiquettes de la première lecture, et n'a écrit que son fichier.
+**Access check.** According to its log, the second reader read only its instruction and the 29 questions, without the document and without the first reading's labels, and wrote only its own file.
 
-## Limites
+## Limits
 
-- **Peu de questions** : 59 sur les faits inventés, dans deux documents seulement. Les conclusions de détail (les nombres au milieu, les noms qui ont un sens) restent indicatives.
-- **Un seul modèle devine** (gpt-oss-120b, deux ordres des options). Un autre modèle pourrait se servir d'autres indices.
-- **Le classement des indices** est fait par deux Claude, sans le document ni une personne. Il dit ce qui est plausible, pas ce que le modèle a réellement utilisé.
-- **Les signaux d'écho sont simples** : des vecteurs de mots et des mots partagés. Un écho plus subtil, qu'un grand modèle perçoit, leur échappe ; mais le classement montre qu'il ne concerne que 4 questions sur 29.
+- **Few questions:** 59 on invented facts, in only two documents. The detailed conclusions (numbers in the middle, names that carry meaning) remain indicative.
+- **A single model guesses** (gpt-oss-120b, two option orders). Another model could use other cues.
+- **The cue classification** is done by two Claudes, without the document or a person. It says what is plausible, not what the model actually used.
+- **The echo signals are simple:** word vectors and shared words. A subtler echo, which a large model perceives, escapes them; but the classification shows it concerns only 4 questions out of 29.
