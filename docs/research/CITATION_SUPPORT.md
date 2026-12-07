@@ -1,6 +1,6 @@
 # Citations qui prouvent toute la réponse
 
-> **État au 2026-12-07** : deux leviers mesurés, aucun adopté. Le vérifieur actuel ne sait pas repérer les citations incomplètes sans refuser trop de bonnes questions ; élargir chaque citation à sa phrase entière, gratuit, n'en répare qu'une sur six chez les difficiles (§6). Les deux réglages existent, éteints. Dépense : 0,59 $ (0,51 €) pour le premier, rien pour le second.
+> **État au 2026-12-07** : deux leviers mesurés, aucun adopté. Le vérifieur actuel ne sait pas repérer les citations incomplètes sans refuser trop de bonnes questions ; élargir chaque citation à sa phrase entière, gratuit, n'en répare qu'une sur six chez les difficiles, y compris dans sa variante prudente (§6). Les deux réglages existent, éteints. Dépense : 0,59 $ (0,51 €) pour le premier, rien pour le second.
 
 ## En bref
 
@@ -21,7 +21,7 @@ Aucune ne passe : le vérifieur actuel, un modèle bon marché, ne sépare pas a
 
 **Ce qui change pour le produit : rien.** Le réglage `QUIZTONIC_GENERATION__QUOTE_FAITHFULNESS` existe, éteint par défaut, pour un essai futur. La règle de génération (« citer la phrase qui décide ») n'a pas été essayée : la règle de décision la réservait au cas où le rejeu réussirait.
 
-**Second essai, gratuit : élargir la citation à sa phrase entière** (§6). Une fois la citation retrouvée dans le document, le programme l'étend à la phrase complète qu'elle coupe. Sur les mêmes 268 questions, sans appel payé : 8 fautes réparées sur 34 (5 difficiles sur 28, 3 moyennes sur 6). La part fautive des difficiles passe de 16 % à 13 %, loin des 10 % exigés ; 3 bonnes questions sur 40 deviennent un peu moins lisibles ; une citation passe en médiane de 113 à 165 caractères. Ajouter aussi la phrase suivante réparerait davantage, mais double la longueur des citations et y fait entrer des pieds de page. Le réglage `QUIZTONIC_GENERATION__QUOTE_EXTENSION` existe, éteint par défaut.
+**Second essai, gratuit : élargir la citation à sa phrase entière** (§6). Une fois la citation retrouvée dans le document, le programme l'étend à la phrase complète qu'elle coupe. Sur les mêmes 268 questions, sans appel payé : 8 fautes réparées sur 34 (5 difficiles sur 28, 3 moyennes sur 6). La part fautive des difficiles passe de 16 % à 13 %, loin des 10 % exigés ; 3 bonnes questions sur 40 deviennent un peu moins lisibles ; une citation passe en médiane de 113 à 165 caractères. Ajouter aussi la phrase suivante réparerait davantage, mais double la longueur des citations et y fait entrer des pieds de page. Une variante prudente (ajouter la phrase suivante seulement quand la citation était coupée, ne jamais s'étendre sur un tableau, un lien ou une formule) n'abîme presque plus rien, mais ne répare pas davantage. Le réglage `QUIZTONIC_GENERATION__QUOTE_EXTENSION` existe, éteint par défaut.
 
 **Ce qui reste à décider** (pistes, du moins cher au plus cher) :
 
@@ -164,4 +164,19 @@ La première formulation passe les conditions 1 et 2 et échoue aux conditions 3
 
 **Décision** : le réglage reste éteint (`off`). Aucun run payé n'a été lancé : la règle n'était pas remplie, et le vérifieur par défaut ne voit pas les citations. Dépense : 0 €.
 
-**Si l'on y revient** : `sentence_next` approche le seuil des difficiles mais double la longueur et ramène les défauts de mise en page ; une variante qui n'ajoute la phrase suivante que lorsque la citation coupe une phrase, et qui s'arrête aux cellules de tableau et aux lignes de formules, serait à mesurer de la même façon, gratuitement, avec une nouvelle règle fixée avant.
+### 6.1 La variante prudente `sentence_cut` (même jour, gratuit)
+
+**Le levier.** Proposée par la session de coordination après la première mesure : la phrase entière, plus la phrase suivante seulement quand la citation s'arrêtait au milieu d'une phrase ; jamais d'extension par-dessus une ligne de tableau, un bloc de code, un lien Markdown, une entité HTML, une formule, un en-tête ou pied de page (peu de lettres parmi les caractères), ni vers une fin de phrase qui annonce une liste par deux-points. Ce côté-là garde alors le bord choisi par le générateur. Le code a été écrit avant de relire les 34 fautives.
+
+**Règle fixée avant la mesure** : adopté par défaut si les difficiles fautives tombent à 17 sur 174 au plus (10 %), si les moyennes fautives ne dépassent pas 3 sur 89, si au plus 1 bonne question sur 40 est abîmée dans un **nouvel** échantillon (graine 1, pour ne pas juger sur celui qui a servi à régler la variante), et si la longueur médiane d'une citation reste sous 226 caractères.
+
+| Condition | Mesure | |
+|---|---|---|
+| Difficiles fautives ≤ 17 / 174 | 23 / 174 (13,2 %) | échoue |
+| Moyennes fautives ≤ 3 / 89 | 3 / 89 | passe |
+| Bonnes questions abîmées ≤ 1 / 40 (graine 1) | 1 (un numéro de page en tête de citation) | passe |
+| Longueur médiane ≤ 226 caractères | 169 (médiane par question 363) | passe |
+
+**Lecture.** Les garde-fous font leur travail : les formules de PDF et la syntaxe Markdown n'entrent plus dans les citations (deux citations fautives de physique et une de serveur web ne sont plus élargies du tout). Mais la variante répare exactement les mêmes 8 fautes que `sentence`. Les 5 questions dont la phrase décisive est la suivante citaient déjà des phrases entières : la phrase suivante n'est ajoutée qu'après une coupure, donc jamais à elles. Une seule question s'en approche (l'astronome d'Alexandrie est maintenant nommé par sa ville, mais pas comme l'auteur du système qui a régné quatorze siècles) ; jugée encore fautive par prudence, elle ne changerait pas la conclusion (22 sur 174).
+
+**Décision** : éteint. Dépense : 0 €. Les variantes de l'extension n'ont plus de marge : réparer les fautes restantes demande une autre phrase choisie pour son contenu, ce qu'un découpage mécanique ne sait pas faire.

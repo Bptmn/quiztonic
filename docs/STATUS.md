@@ -65,7 +65,7 @@ Réglages de coût (DESIGN §8.1, C-38) :
 
 Fidélité jugée par le vérifieur sur les citations seules (`QUIZTONIC_GENERATION__QUOTE_FAITHFULNESS`, DESIGN C-50), éteinte : ne passe pas la règle de décision ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md)).
 
-Citations élargies aux phrases entières (`QUIZTONIC_GENERATION__QUOTE_EXTENSION=off`, DESIGN C-51), éteintes : gratuites, mais elles ne réparent que 5 citations fautives sur 28 chez les difficiles ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §6).
+Citations élargies aux phrases entières (`QUIZTONIC_GENERATION__QUOTE_EXTENSION=off`, DESIGN C-51), éteintes : gratuites, mais elles ne réparent que 5 citations fautives sur 28 chez les difficiles, variante prudente `sentence_cut` comprise ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §6).
 
 Réglages de qualité des questions faciles (DESIGN C-43), éteints : les mauvaises réponses prises dans le document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) et le contrôle de la longueur de la bonne réponse (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Essayés ensemble le 2026-12-04 : la devinabilité ne baisse pas et le pire temps passe à 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md), §4.6).
 

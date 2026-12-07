@@ -9,40 +9,142 @@
     "medium": "levels-reference/medium-mixed (medium questions of 2026-12-07_dev_47c6db2c_nojudge)"
   },
   "faulty": {
-    "hs-0005": {"fixed": false, "comment": "quotes unchanged (already whole sentences); the National Assembly to Constituent link is elsewhere"},
-    "hs-0025": {"fixed": false, "comment": "unchanged; Rubisco fixing CO2 is the next sentence"},
-    "hs-0029": {"fixed": false, "comment": "unchanged; durable immunity of live vaccines is the next sentence"},
-    "hs-0034": {"fixed": false, "comment": "unchanged; the booster sentence is the next one"},
-    "hs-0043": {"fixed": false, "comment": "whole sentence now, but Ilvese's position and the plant's salinity need are in other passages"},
-    "hs-0057": {"fixed": true, "comment": "the widened sentence adds the chairs created in the provinces"},
-    "hs-0073": {"fixed": false, "comment": "still nothing says Chassinat was director in 1901 or created the Bulletin"},
-    "hs-0077": {"fixed": false, "comment": "unchanged"},
-    "hs-0080": {"fixed": false, "comment": "whole sentences; 'judged any accord impossible' is still the reference's doubt"},
-    "hs-0090": {"fixed": false, "comment": "conclusion by inference; the link between the offer and the plan is not quoted"},
-    "hs-0096": {"fixed": false, "comment": "link between the catalogue, trigonometry and the equinoxes is in other lines"},
-    "hs-0097": {"fixed": false, "comment": "Hipparchus now named, but Ptolemy (Alexandria, fourteen centuries) still unnamed"},
-    "hs-0101": {"fixed": false, "comment": "whole sentence, but 'annual' and the opposite attribution are elsewhere"},
-    "hs-0105": {"fixed": false, "comment": "unchanged"},
-    "hs-0106": {"fixed": true, "comment": "adds 'from calculations from the best existing works' and 'measurements of their places'"},
-    "hs-0108": {"fixed": true, "comment": "three fragments become sentences: protracted measurements, places, accuracy"},
-    "hs-0109": {"fixed": true, "comment": "adds 'the star's distance was too great for measurement'"},
-    "hs-0113": {"fixed": false, "comment": "the Pope's conditions and 'sanction no excuse' sentences are not quoted"},
-    "hs-0117": {"fixed": false, "comment": "formula fragments; infinite-wire field not quoted"},
-    "hs-0122": {"fixed": false, "comment": "the widened sentence is about the infinite wire, not the conductor's exterior"},
-    "hs-0124": {"fixed": false, "comment": "formula noise; exterior circulation not quoted"},
-    "hs-0128": {"fixed": true, "comment": "adds 'Peel Act de 1844' and 'limita les effets'; readability worse: a 540-character run-on of slide headings"},
-    "hs-0131": {"fixed": false, "comment": "adds a page number only; marginal reasoning not quoted"},
-    "hs-0148": {"fixed": false, "comment": "unchanged; the adjustment sentence is the next one"},
-    "hs-0151": {"fixed": false, "comment": "the pre-enquete's purpose (terrain, access) is elsewhere"},
-    "hs-0152": {"fixed": false, "comment": "unchanged; questionnaires and statistics are on the next line"},
-    "hs-0161": {"fixed": false, "comment": "reversibility (replace a component) is in another bullet"},
-    "hs-0172": {"fixed": false, "comment": "the list of what to keep follows the colon, in separate bullets"},
-    "mm-0028": {"fixed": true, "comment": "the sentence now names the Histoire ancienne"},
-    "mm-0033": {"fixed": true, "comment": "the sentence now names the Bibliotheque d'Etude"},
-    "mm-0058": {"fixed": false, "comment": "adds formula noise; the modulus formula is not quoted"},
-    "mm-0059": {"fixed": false, "comment": "the formula is not quoted"},
-    "mm-0069": {"fixed": false, "comment": "301 = permanent is elsewhere"},
-    "mm-0083": {"fixed": true, "comment": "the sentence now names French Tech Tremplin"}
+    "hs-0005": {
+      "fixed": false,
+      "comment": "quotes unchanged (already whole sentences); the National Assembly to Constituent link is elsewhere"
+    },
+    "hs-0025": {
+      "fixed": false,
+      "comment": "unchanged; Rubisco fixing CO2 is the next sentence"
+    },
+    "hs-0029": {
+      "fixed": false,
+      "comment": "unchanged; durable immunity of live vaccines is the next sentence"
+    },
+    "hs-0034": {
+      "fixed": false,
+      "comment": "unchanged; the booster sentence is the next one"
+    },
+    "hs-0043": {
+      "fixed": false,
+      "comment": "whole sentence now, but Ilvese's position and the plant's salinity need are in other passages"
+    },
+    "hs-0057": {
+      "fixed": true,
+      "comment": "the widened sentence adds the chairs created in the provinces"
+    },
+    "hs-0073": {
+      "fixed": false,
+      "comment": "still nothing says Chassinat was director in 1901 or created the Bulletin"
+    },
+    "hs-0077": {
+      "fixed": false,
+      "comment": "unchanged"
+    },
+    "hs-0080": {
+      "fixed": false,
+      "comment": "whole sentences; 'judged any accord impossible' is still the reference's doubt"
+    },
+    "hs-0090": {
+      "fixed": false,
+      "comment": "conclusion by inference; the link between the offer and the plan is not quoted"
+    },
+    "hs-0096": {
+      "fixed": false,
+      "comment": "link between the catalogue, trigonometry and the equinoxes is in other lines"
+    },
+    "hs-0097": {
+      "fixed": false,
+      "comment": "Hipparchus now named, but Ptolemy (Alexandria, fourteen centuries) still unnamed"
+    },
+    "hs-0101": {
+      "fixed": false,
+      "comment": "whole sentence, but 'annual' and the opposite attribution are elsewhere"
+    },
+    "hs-0105": {
+      "fixed": false,
+      "comment": "unchanged"
+    },
+    "hs-0106": {
+      "fixed": true,
+      "comment": "adds 'from calculations from the best existing works' and 'measurements of their places'"
+    },
+    "hs-0108": {
+      "fixed": true,
+      "comment": "three fragments become sentences: protracted measurements, places, accuracy"
+    },
+    "hs-0109": {
+      "fixed": true,
+      "comment": "adds 'the star's distance was too great for measurement'"
+    },
+    "hs-0113": {
+      "fixed": false,
+      "comment": "the Pope's conditions and 'sanction no excuse' sentences are not quoted"
+    },
+    "hs-0117": {
+      "fixed": false,
+      "comment": "formula fragments; infinite-wire field not quoted"
+    },
+    "hs-0122": {
+      "fixed": false,
+      "comment": "the widened sentence is about the infinite wire, not the conductor's exterior"
+    },
+    "hs-0124": {
+      "fixed": false,
+      "comment": "formula noise; exterior circulation not quoted"
+    },
+    "hs-0128": {
+      "fixed": true,
+      "comment": "adds 'Peel Act de 1844' and 'limita les effets'; readability worse: a 540-character run-on of slide headings"
+    },
+    "hs-0131": {
+      "fixed": false,
+      "comment": "adds a page number only; marginal reasoning not quoted"
+    },
+    "hs-0148": {
+      "fixed": false,
+      "comment": "unchanged; the adjustment sentence is the next one"
+    },
+    "hs-0151": {
+      "fixed": false,
+      "comment": "the pre-enquete's purpose (terrain, access) is elsewhere"
+    },
+    "hs-0152": {
+      "fixed": false,
+      "comment": "unchanged; questionnaires and statistics are on the next line"
+    },
+    "hs-0161": {
+      "fixed": false,
+      "comment": "reversibility (replace a component) is in another bullet"
+    },
+    "hs-0172": {
+      "fixed": false,
+      "comment": "the list of what to keep follows the colon, in separate bullets"
+    },
+    "mm-0028": {
+      "fixed": true,
+      "comment": "the sentence now names the Histoire ancienne"
+    },
+    "mm-0033": {
+      "fixed": true,
+      "comment": "the sentence now names the Bibliotheque d'Etude"
+    },
+    "mm-0058": {
+      "fixed": false,
+      "comment": "adds formula noise; the modulus formula is not quoted"
+    },
+    "mm-0059": {
+      "fixed": false,
+      "comment": "the formula is not quoted"
+    },
+    "mm-0069": {
+      "fixed": false,
+      "comment": "301 = permanent is elsewhere"
+    },
+    "mm-0083": {
+      "fixed": true,
+      "comment": "the sentence now names French Tech Tremplin"
+    }
   },
   "good_sample": {
     "draw": "random.Random(0).shuffle of the 229 reference-good questions (right key, support yes), first 40",
@@ -55,12 +157,75 @@
     "changed_not_damaged": 19
   },
   "summary": {
-    "faulty_fixed": {"hard": "5/28", "medium": "3/6"},
-    "faulty_share_after": {"hard": "23/174 = 13.2 %", "medium": "3/89 = 3.4 %"},
+    "faulty_fixed": {
+      "hard": "5/28",
+      "medium": "3/6"
+    },
+    "faulty_share_after": {
+      "hard": "23/174 = 13.2 %",
+      "medium": "3/89 = 3.4 %"
+    },
     "good_damaged_in_sample": "3/40 (readability only; support never drops, the span only grows)",
-    "quote_length_median": {"before": 113, "after": 165},
-    "quote_length_max": {"before": 429, "after": 597},
-    "question_quotes_median": {"before": 248, "after": 354},
+    "quote_length_median": {
+      "before": 113,
+      "after": 165
+    },
+    "quote_length_max": {
+      "before": 429,
+      "after": 597
+    },
+    "question_quotes_median": {
+      "before": 248,
+      "after": 354
+    },
     "decision": "not adopted (rule: hard <= 10 %, no good damaged, median <= 2x)"
+  },
+  "sentence_cut": {
+    "date": "2026-12-07",
+    "lever": "QUIZTONIC_GENERATION__QUOTE_EXTENSION=sentence_cut (code written before re-reading the 34)",
+    "rule_fixed_before": "hard faulty <= 17/174, medium faulty <= 3/89, good damage <= 1/40 on a new sample (seed 1), median quote <= 226 characters",
+    "faulty_fixed": [
+      "hs-0057",
+      "hs-0106",
+      "hs-0108",
+      "hs-0109",
+      "hs-0128",
+      "mm-0028",
+      "mm-0033",
+      "mm-0083"
+    ],
+    "faulty_comments": {
+      "hs-0097": "now adds 'lived in or near Alexandria' to the 127 AD quote; Ptolemy's fourteen centuries still unquoted: kept faulty (borderline)",
+      "hs-0043": "adds the next sentence (Port-Helice salinity drops); Ilvese's position and the 38 g/l need still elsewhere",
+      "hs-0117": "no longer widened (formula guard)",
+      "mm-0058": "no longer widened (formula guard)",
+      "mm-0069": "no longer widened (HTML entity guard)",
+      "others": "same verdict as sentence: the five items whose decisive sentence is the next one quoted whole sentences, so no next sentence is added"
+    },
+    "good_sample": {
+      "draw": "random.Random(1).shuffle of the 229 reference-good questions, first 40 (4 shared with the seed-0 sample)",
+      "damaged": {
+        "hs-0177": "a page number ('34') now starts the quote"
+      },
+      "unchanged": 22,
+      "changed_not_damaged": 17
+    },
+    "summary": {
+      "faulty_share_after": {
+        "hard": "23/174 = 13.2 %",
+        "medium": "3/89 = 3.4 %"
+      },
+      "good_damaged_in_sample": "1/40",
+      "quote_length_median": {
+        "before": 113,
+        "after": 169
+      },
+      "question_quotes_median": {
+        "before": 248,
+        "after": 363
+      },
+      "quotes_widened": "240/594",
+      "decision": "not adopted: hard 23/174 > 17/174; the other three conditions pass"
+    }
   }
 }

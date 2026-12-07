@@ -7,8 +7,8 @@ quote lengths before and after, and scores the judgments of
 
   PYTHONPATH=. uv run python docs/research/scripts/quote_extension.py MODE [DUMP.jsonl]
 
-MODE is ``sentence`` or ``sentence_next``. DUMP, outside the repository (it holds document
-text), receives each question with its quotes before and after, for the annotator.
+MODE is ``sentence``, ``sentence_next`` or ``sentence_cut``. DUMP, outside the repository (it holds
+document text), receives each question with its quotes before and after, for the annotator.
 """
 
 import json
@@ -93,13 +93,17 @@ def main(mode: QuoteExtension, dump: Path | None) -> None:
             f"quotes of a question median {statistics.median(per_question):.0f}"
         )
     print(f"  quotes widened: {sum(q['before'] != q['after'] for q in quotes)}")
-    if mode != "sentence":
+    judgments = json.loads(JUDGMENTS.read_text(encoding="utf-8"))
+    if mode == "sentence":
+        fixed_items = {item for item, verdict in judgments["faulty"].items() if verdict["fixed"]}
+    elif mode == "sentence_cut":
+        fixed_items = set(judgments["sentence_cut"]["faulty_fixed"])
+    else:
         return
-    judged = json.loads(JUDGMENTS.read_text(encoding="utf-8"))["faulty"]
     for level in ("hard", "medium"):
         right = [r for r in rows if r["level"] == level and r["status"] != "wrong_key"]
         faulty = [r for r in right if r["status"] == "faulty"]
-        fixed = sum(judged[r["item"]]["fixed"] for r in faulty)
+        fixed = sum(r["item"] in fixed_items for r in faulty)
         after = len(faulty) - fixed
         print(
             f"  {level}: faulty {len(faulty)}/{len(right)} -> {after}/{len(right)} "
@@ -109,6 +113,6 @@ def main(mode: QuoteExtension, dump: Path | None) -> None:
 
 if __name__ == "__main__":
     chosen = sys.argv[1]
-    if chosen not in ("sentence", "sentence_next"):
-        raise SystemExit("MODE is sentence or sentence_next")
+    if chosen not in ("sentence", "sentence_next", "sentence_cut"):
+        raise SystemExit("MODE is sentence, sentence_next or sentence_cut")
     main(chosen, Path(sys.argv[2]) if len(sys.argv) > 2 else None)  # type: ignore[arg-type]
