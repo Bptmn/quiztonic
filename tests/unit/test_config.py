@@ -268,3 +268,20 @@ def test_env_example_holds_only_known_settings(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
     monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
     Settings(_env_file=None)
+
+
+def test_demo_review_dir_is_off_by_default_and_read_from_its_variable(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    assert Settings(_env_file=None).demo.review_dir is None
+    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIR", "")
+    assert Settings(_env_file=None).demo.review_dir is None
+    monkeypatch.setenv("QUIZTONIC_DEMO_ENABLED", "false")
+    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIR", str(tmp_path))
+    settings = Settings(_env_file=None)
+    assert settings.demo.review_dir == tmp_path and settings.demo_enabled is False
+    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIRR", str(tmp_path))
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

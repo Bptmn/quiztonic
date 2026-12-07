@@ -41,6 +41,11 @@ def default_cache_path(cwd: Path | None = None) -> Path:
 
     Outside git, the same path under ``cwd``.
     """
+    return main_checkout(cwd) / CACHE_RELATIVE_PATH
+
+
+def main_checkout(cwd: Path | None = None) -> Path:
+    """The main checkout of the repository ``cwd`` is in, worktrees included; else ``cwd``."""
     base = cwd or Path.cwd()
     try:
         common = subprocess.run(  # noqa: S603 - fixed argv, no shell
@@ -50,8 +55,8 @@ def default_cache_path(cwd: Path | None = None) -> Path:
             text=True,
         ).stdout.strip()
     except OSError, subprocess.CalledProcessError:
-        return base / CACHE_RELATIVE_PATH
-    return Path(common).parent / CACHE_RELATIVE_PATH
+        return base
+    return Path(common).parent
 
 
 def response_cache(enabled: bool) -> ResponseCache | None:

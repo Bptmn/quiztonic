@@ -117,7 +117,7 @@ async def create_quiz_from_file(
     """Generate a quiz from an uploaded file: PDF, Word, PowerPoint, OpenDocument, EPUB,
     subtitles, image, Markdown or plain text."""
     parsed = _parse_options(options)
-    data = await _read_limited(file, settings.limits.max_file_mb)
+    data = await read_limited(file, settings.limits.max_file_mb)
     return await _generate(
         service, FileSource(data=data, filename=file.filename), parsed, request, api_key_id
     )
@@ -159,7 +159,7 @@ def _parse_options(raw: str) -> QuizOptions:
         raise RequestValidationError(errors) from None
 
 
-async def _read_limited(file: UploadFile, max_file_mb: int) -> bytes:
+async def read_limited(file: UploadFile, max_file_mb: int) -> bytes:
     """Read the upload in chunks, stopping as soon as the limit is exceeded."""
     limit = max_file_mb * 1024 * 1024
     chunks: list[bytes] = []

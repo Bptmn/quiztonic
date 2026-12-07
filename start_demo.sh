@@ -8,8 +8,12 @@
 # environment win over `.env`, both in uv and in pydantic-settings, so the ephemeral hash replaces
 # the hashes of `.env` for this server only.
 #
-# Usage: ./start_demo.sh [--port N | N] [--no-open] [--help]
-# Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR.
+# The review mode is on (DESIGN C-49): the owner's reviews go to .reviews/ in the main checkout,
+# which git and Docker ignore; --no-review turns it off, QUIZTONIC_DEMO__REVIEW_DIR moves it.
+#
+# Usage: ./start_demo.sh [--port N | N] [--no-open] [--no-review] [--help]
+# Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
+# QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews).
 
 set -euo pipefail
 
@@ -41,15 +45,17 @@ usage() {
 Lance la démo locale de QuizTonic : clé client éphémère, serveur uvicorn (rechargement
 automatique), page /demo ouverte dans le navigateur, journaux en direct. Ctrl+C arrête tout.
 
-Usage : ./start_demo.sh [--port N | N] [--no-open]
+Usage : ./start_demo.sh [--port N | N] [--no-open] [--no-review]
         make demo [PORT=N] [ARGS=--no-open]
 
 Options :
   -p, --port N   Port d'écoute sur 127.0.0.1 (défaut : $PORT, sinon 8000)
   --no-open      Ne pas ouvrir le navigateur
+  --no-review    Sans le mode relecture (jugements des quiz enregistrés sur cette machine)
   -h, --help     Afficher cette aide
 
-Variables : PORT, READY_TIMEOUT (secondes d'attente du serveur, défaut 60), NO_COLOR.
+Variables : PORT, READY_TIMEOUT (secondes d'attente du serveur, défaut 60), NO_COLOR,
+QUIZTONIC_DEMO__REVIEW_DIR (dossier des relectures, défaut : .reviews/ du dépôt principal).
 EOF
 }
 
@@ -57,9 +63,11 @@ EOF
 
 port=${PORT:-8000}
 open_browser=1
+review=1
 while (($#)); do
   case $1 in
     --no-open) open_browser=0 ;;
+    --no-review) review=0 ;;
     -p | --port)
       if (($# < 2)); then
         fail "$1 attend un numéro de port."
@@ -97,6 +105,18 @@ fi
 ready_timeout=$((10#$ready_timeout))
 
 base_url="http://127.0.0.1:$port"
+
+# Review mode: .reviews/ in the main checkout, shared by its git worktrees, unless told otherwise.
+review_dir=''
+if ((review)); then
+  if [[ -n ${QUIZTONIC_DEMO__REVIEW_DIR:-} ]]; then
+    review_dir=$QUIZTONIC_DEMO__REVIEW_DIR
+  elif common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
+    review_dir="$(dirname -- "$common_dir")/.reviews"
+  else
+    review_dir="$PWD/.reviews"
+  fi
+fi
 
 # ── Cleanup: stop the whole server process group, whatever ends the script ────────────────────
 
@@ -271,6 +291,7 @@ info "uvicorn sur $base_url, rechargé à chaque modification de src/"
 set -m
 QUIZTONIC_API_KEY_HASHES="$key_hash" \
   QUIZTONIC_DEMO_ENABLED=true \
+  QUIZTONIC_DEMO__REVIEW_DIR="$review_dir" \
   QUIZTONIC_LOG_FORMAT="${QUIZTONIC_LOG_FORMAT:-console}" \
   NO_COLOR="$server_no_color" \
   PYTHONUNBUFFERED=1 \
@@ -359,7 +380,11 @@ rule='════════════════════════�
 printf '\n%s%s%s\n\n' "$green" "$rule" "$reset"
 printf '   %s🎉 QuizTonic est prêt !%s\n\n' "$bold" "$reset"
 printf '   🌐 Page de démo   %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
-printf '   📖 API            %s/docs\n\n' "$base_url"
+printf '   📖 API            %s/docs\n' "$base_url"
+if [[ -n $review_dir ]]; then
+  printf '   📝 Relectures     %s (sur cette machine seulement)\n' "$review_dir"
+fi
+printf '\n'
 printf '   🔑 Clé client     %s%s%s\n' "$bold" "$api_key" "$reset"
 if ((copied)); then
   printf '                     📋 copiée dans le presse-papiers : collez-la dans la page\n'

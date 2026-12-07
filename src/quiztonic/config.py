@@ -1,6 +1,7 @@
 """Application settings (DESIGN section 13)."""
 
 import re
+from pathlib import Path
 from typing import Annotated, Literal, Self
 
 from pydantic import (
@@ -181,6 +182,26 @@ class WebSettings(_NestedSettings):
     max_redirects: int = Field(default=3, ge=0, le=10)
 
 
+class DemoSettings(_NestedSettings):
+    """The local demo page (``GET /demo``) and its review mode (DESIGN C-49).
+
+    ``review_dir`` turns the review mode on: the page then shows a review block under each
+    question and saves the owner's judgments, with a copy of the source, in that folder
+    (``POST /demo/reviews``). Unset (the default), the page is the plain test page and the
+    route does not exist. ``start_demo.sh`` sets it to ``.reviews/`` in the main checkout,
+    which git and Docker ignore.
+    """
+
+    review_dir: Path | None = None
+
+    @field_validator("review_dir", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_prefix="QUIZTONIC_",
@@ -205,6 +226,7 @@ class Settings(BaseSettings):
     web: WebSettings = Field(default_factory=WebSettings)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     demo_enabled: bool = True
+    demo: DemoSettings = Field(default_factory=DemoSettings)
     log_format: LogFormat = "auto"
 
     @field_validator("api_key_hashes", "cors_origins", mode="before")

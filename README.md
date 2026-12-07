@@ -102,7 +102,7 @@ make demo
 6. affiche les journaux du serveur en direct, en lignes lisibles et colorées ;
 7. au **Ctrl+C**, arrête uvicorn et tous ses processus, puis libère le port. La clé éphémère cesse alors de fonctionner.
 
-Options : `make demo PORT=8001` (ou `./start_demo.sh --port 8001`) pour un autre port, `ARGS=--no-open` (ou `--no-open`) pour ne pas ouvrir le navigateur. La variable `READY_TIMEOUT` règle le délai d'attente du serveur (60 s par défaut) et `NO_COLOR=1` retire les couleurs.
+Options : `make demo PORT=8001` (ou `./start_demo.sh --port 8001`) pour un autre port, `ARGS=--no-open` (ou `--no-open`) pour ne pas ouvrir le navigateur, `ARGS=--no-review` (ou `--no-review`) pour une page sans le mode relecture (voir plus bas). La variable `READY_TIMEOUT` règle le délai d'attente du serveur (60 s par défaut) et `NO_COLOR=1` retire les couleurs.
 
 ### À la main
 
@@ -112,11 +112,26 @@ Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://local
 
 1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
 2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), un document **Word** (`.docx`), une présentation **PowerPoint** (`.pptx`), un document ou une présentation **OpenDocument** (`.odt`, `.odp`), un livre **EPUB**, des **sous-titres** de vidéo (`.srt`, `.vtt` : les citations donnent l'instant de la vidéo), une **image** PNG, JPEG ou WebP (lue par OCR), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`). La page l'envoie tel quel à `POST /v1/quizzes/from-file`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum), ou donner l'adresse d'une page web (onglet « Page web »).
-3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
+3. Réglez le nombre de questions, la part de questions à réponses multiples, la difficulté (mixte par défaut, ou toutes faciles, moyennes ou difficiles) et la langue, puis cliquez sur **Générer le quiz**.
 
 Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, avertissements avec les pages PDF concernées, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.
 
 La page n'est qu'un client de l'API : elle appelle `POST /v1/quizzes` et `POST /v1/quizzes/from-file` avec votre clé, sans logique côté serveur. Elle ne charge aucune ressource externe et n'apparaît pas dans le contrat OpenAPI. Pour la désactiver (par exemple sur une instance publique) : `QUIZTONIC_DEMO_ENABLED=false`.
+
+### Mode relecture : juger les quiz de vos propres documents
+
+`make demo` ouvre la page en **mode relecture**. Il sert à noter des quiz faits sur vos propres documents, pour que vos jugements ne se perdent pas dans une conversation. Il complète le banc qualité sans le remplacer : il trouve des défauts que le banc n'a pas, et il permet de comparer les étiquettes posées automatiquement par Claude (niveau, justesse) aux vôtres.
+
+1. Générez un quiz comme d'habitude. Le niveau de chaque question reste caché jusqu'à la correction, pour ne pas influencer votre ressenti.
+2. Essayez de répondre, puis cliquez sur **Corriger** (ou **Afficher toutes les réponses**). Sous chaque option apparaît votre verdict : vraie, fausse ou indéterminable. Il est pré-rempli avec la réponse annoncée par le quiz : cliquez seulement là où vous n'êtes pas d'accord. Une option modifiée est encadrée en pointillés.
+3. Pour chaque question, indiquez la difficulté ressentie (facile, moyenne, difficile) et, d'un clic, ses défauts éventuels : porte sur le document lui-même, détail sans intérêt, ambiguë, plusieurs bonnes réponses, l'extrait ne prouve pas la réponse, mal formulée, mauvaise langue, trop facile à deviner sans le texte. Un commentaire est possible. « Ne pas compter cette question » l'exclut des statistiques.
+4. En bas du quiz, cochez les défauts d'ensemble (questions répétitives, couverture incomplète, trop facile ou trop dur dans l'ensemble), ajoutez un commentaire si besoin, puis cliquez sur **Enregistrer la relecture**.
+
+Une relecture de 10 questions demande une quinzaine de clics. Rien n'est enregistré avant le bouton ; d'ici là, un brouillon reste dans le navigateur et survit à un rechargement de la page (il faut alors rechoisir le fichier, que le navigateur ne garde pas).
+
+**Où vont les données.** Chaque relecture devient un dossier dans `.reviews/` à la racine du dépôt principal (partagé par les worktrees) : le quiz complet avec son rapport (coût, modèles, temps, avertissements), les options demandées, vos verdicts, étiquettes et commentaires, le commit et les réglages du serveur, et une copie du document envoyé (ou du texte collé, ou l'adresse de la page web) avec son empreinte SHA-256. Ce dossier reste sur votre machine : git et Docker l'ignorent, il n'entre jamais dans le banc ni dans un rapport versionné, et les journaux du serveur ne contiennent ni le document, ni le nom du fichier, ni vos commentaires. Pour l'effacer, supprimez le dossier. Pour l'activer hors de `make demo`, ou le déplacer : `QUIZTONIC_DEMO__REVIEW_DIR=/chemin/du/dossier`.
+
+**Analyse.** `uv run quiztonic reviews summary` résume toutes les relectures, gratuitement et hors connexion : accord entre vos verdicts et la réponse annoncée (par type de question et par niveau), niveau annoncé contre niveau ressenti, et nombre de chaque défaut. Le résultat s'affiche dans le terminal seulement ; `--comments` ajoute vos commentaires.
 
 ## État du projet
 
