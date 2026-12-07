@@ -183,7 +183,7 @@ class WebSettings(_NestedSettings):
 
 
 class DemoSettings(_NestedSettings):
-    """The local demo page (``GET /demo``) and its review mode (DESIGN C-new).
+    """The local demo page (``GET /demo``) and its review mode (DESIGN C-49).
 
     ``review_dir`` turns the review mode on: the page then shows a review block under each
     question and saves the owner's judgments, with a copy of the source, in that folder

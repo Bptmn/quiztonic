@@ -1,4 +1,4 @@
-"""``quiztonic reviews``: what the owner's reviews from the demo's review mode say (DESIGN C-new).
+"""``quiztonic reviews``: what the owner's reviews from the demo's review mode say (DESIGN C-49).
 
 The demo saves each review under ``.reviews/`` in the main checkout (``start_demo.sh``). The
 reviews hold the owner's own documents: ``reviews summary`` is free and offline, reads them in

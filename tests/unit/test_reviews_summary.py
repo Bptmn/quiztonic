@@ -1,4 +1,4 @@
-"""``quiztonic reviews summary``: the owner's reviews, aggregated offline (DESIGN C-new)."""
+"""``quiztonic reviews summary``: the owner's reviews, aggregated offline (DESIGN C-49)."""
 
 import json
 from datetime import UTC, datetime
