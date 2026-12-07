@@ -55,9 +55,9 @@ _SPACES = re.compile(r"\s+")
 _SPEAKER = re.compile(r"^([^\W\d_][\w'\u2019.-]*(?: [\w'\u2019.-]+){0,3}):\s+(?=\S)")
 _SENTENCE_END = re.compile(r"[.!?…][\"'»”)\]]*$")
 
-# choix par défaut (F-41): a paragraph closes after a cue that ends a sentence once it holds
-# this many characters, or before a pause of PAUSE_MS; it is cut at three times the length when
-# no cue ends a sentence (automatic transcripts without punctuation).
+# default choice (F-41): a paragraph closes after a cue that ends a sentence when it holds this
+# many characters or when a pause of PAUSE_MS follows; it is cut at three times the length
+# whatever the punctuation (automatic transcripts have none), and when the speaker changes.
 PARAGRAPH_CHARS = 500
 PAUSE_MS = 2_000
 _HARD_PARAGRAPH_CHARS = 3 * PARAGRAPH_CHARS
@@ -65,7 +65,7 @@ _HARD_PARAGRAPH_CHARS = 3 * PARAGRAPH_CHARS
 # automatic transcript writes each word with its own time and tags, and each line twice).
 _TEXT_FACTOR = 2
 _RAW_FACTOR = 16
-# choix par défaut (F-41): with ``max_chars``, at most one block (cue) per CUE_CHARS characters
+# default choice (F-41): with ``max_chars``, at most one block (cue) per CUE_CHARS characters
 # of it, a cue of one word: 50,000 for 250,000 characters. Each cue costs about 8 µs, so
 # 250,000 one-letter cues, which the budgets above allow, took about 2 s.
 CUE_CHARS = 5

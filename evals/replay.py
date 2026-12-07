@@ -962,7 +962,7 @@ def replay_to_json(report: ReplayReport) -> str:
 
 
 def _usd(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.6f} $"
+    return "n/a" if value is None else f"{value:.6f} $"
 
 
 def _short(stem: str) -> str:
@@ -972,57 +972,57 @@ def _short(stem: str) -> str:
 def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
     metrics = report.metrics
     lines = [
-        f"# Rejeu du vérifieur, suite `{report.suite}`",
+        f"# Verifier replay, suite `{report.suite}`",
         "",
-        f"- Date : {report.date}",
-        f"- Modèle : `{report.model}`",
-        f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
-        "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
-        "- Preuves : "
+        f"- Date: {report.date}",
+        f"- Model: `{report.model}`",
+        f"- Reasoning: {report.reasoning or 'model default'}",
+        "- Sources: " + ", ".join(f"`{s}`" for s in report.sources),
+        "- Evidence: "
         + (
-            "document entier"
+            "whole document"
             if report.evidence == "full"
-            else f"{report.evidence.removeprefix('top')} passages par option"
+            else f"{report.evidence.removeprefix('top')} passages per option"
         ),
-        "- Fidélité jugée sur : "
-        + ("les citations seules" if report.quote_faithfulness else "les passages cités"),
-        "- Éléments : "
-        + ("questions livrées" if report.delivered_only else "questions livrées et refusées")
-        + (f", niveaux {', '.join(report.difficulties)}" if report.difficulties else ""),
-        f"- Éléments rejoués : {len(report.outcomes)} / {total}",
-        f"- Erreurs : {metrics.errors}",
-        f"- Sorties invalides du vérifieur : {metrics.invalid_outputs}",
-        "- Accord avec la référence : "
-        + ("n/d" if metrics.agreement is None else _pct(metrics.agreement)),
-        f"- Rejets critiques manqués : {metrics.missed_critical}",
-        f"- Rejets en plus : {metrics.extra_rejections}",
-        f"- Coût total : {_usd(report.spent_usd)}",
-        f"- Coût par vérification : {_usd(report.cost_per_verification_usd)}",
-        "- Tokens d'entrée par appel : "
+        "- Faithfulness judged on: "
+        + ("the quotes alone" if report.quote_faithfulness else "the cited passages"),
+        "- Items: "
+        + ("delivered questions" if report.delivered_only else "delivered and rejected questions")
+        + (f", levels {', '.join(report.difficulties)}" if report.difficulties else ""),
+        f"- Replayed items: {len(report.outcomes)} / {total}",
+        f"- Errors: {metrics.errors}",
+        f"- Invalid verifier outputs: {metrics.invalid_outputs}",
+        "- Agreement with the reference: "
+        + ("n/a" if metrics.agreement is None else _pct(metrics.agreement)),
+        f"- Missed critical rejections: {metrics.missed_critical}",
+        f"- Extra rejections: {metrics.extra_rejections}",
+        f"- Total cost: {_usd(report.spent_usd)}",
+        f"- Cost per verification: {_usd(report.cost_per_verification_usd)}",
+        "- Input tokens per call: "
         + (
-            "n/d" if report.input_tokens_per_call is None else f"{report.input_tokens_per_call:.0f}"
+            "n/a" if report.input_tokens_per_call is None else f"{report.input_tokens_per_call:.0f}"
         ),
-        "- Tokens de sortie par appel : "
+        "- Output tokens per call: "
         + (
-            "n/d"
+            "n/a"
             if report.output_tokens_per_call is None
             else f"{report.output_tokens_per_call:.0f}"
         ),
-        "- Latence de l'appel p50 / p95 : "
+        "- Call latency p50 / p95: "
         + (
-            "n/d"
+            "n/a"
             if report.latency_p50_s is None or report.latency_p95_s is None
             else f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"
         )
-        + ("" if report.timeout_s is None else f" (délai par appel : {report.timeout_s:.0f} s)"),
-        f"- Plafond : {report.budget_usd:.4f} $ ("
-        + ("atteint, rejeu interrompu" if report.stopped_by_budget else "non atteint")
+        + ("" if report.timeout_s is None else f" (timeout per call: {report.timeout_s:.0f} s)"),
+        f"- Budget cap: {report.budget_usd:.4f} $ ("
+        + ("reached, replay stopped" if report.stopped_by_budget else "not reached")
         + ")",
         "",
-        "## Rejets de référence par motif",
+        "## Reference rejections by reason",
         "",
         *_table(
-            ["Motif", "Rejets de référence", "Rattrapés"],
+            ["Reason", "Reference rejections", "Caught"],
             [
                 [f"`{code}`", str(c["total"]), str(c["rejected"])]
                 for code, c in metrics.caught_by_code.items()
@@ -1031,15 +1031,15 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
     ]
     if report.defect_detection:
         lines += [
-            "## Défauts plantés",
+            "## Planted defects",
             "",
-            "Le taux de détection de `wrong_passage` est une borne basse : le passage voisin peut "
-            "encore étayer la réponse (les passages se recouvrent de 150 caractères et seuls les "
-            "extraits sont exclus, pas les paraphrases) et les preuves que le vérifieur récupère "
-            "dans tout le document peuvent contenir le passage d'origine.",
+            "The detection rate of `wrong_passage` is a lower bound: the neighbouring passage can "
+            "still support the answer (passages overlap by 150 characters and only the quotes "
+            "are excluded, not paraphrases) and the evidence the verifier retrieves from the "
+            "whole document can contain the original passage.",
             "",
             *_table(
-                ["Défaut", "Éléments", "Détectés", "Détectés avec le motif attendu"],
+                ["Defect", "Items", "Detected", "Detected with the expected reason"],
                 [
                     [f"`{kind}`", str(c["total"]), str(c["detected"]), str(c["expected_code"])]
                     for kind, c in report.defect_detection.items()
@@ -1047,7 +1047,7 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             ),
             *(
                 [
-                    "Distance moyenne du passage voisin pour `wrong_passage` : "
+                    "Mean distance of the neighbouring passage for `wrong_passage`: "
                     f"{report.wrong_passage_mean_distance:.2f} passage(s).",
                     "",
                 ]
@@ -1057,17 +1057,18 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         ]
     if metrics.extra_by_code:
         lines += [
-            "## Rejets en plus par motif",
+            "## Extra rejections by reason",
             "",
             *_table(
-                ["Motif", "Rejets"], [[f"`{k}`", str(v)] for k, v in metrics.extra_by_code.items()]
+                ["Reason", "Rejections"],
+                [[f"`{k}`", str(v)] for k, v in metrics.extra_by_code.items()],
             ),
         ]
     missed = [o for o in report.outcomes if _missed_critical(o.accepted, o.reference_codes)]
-    lines += ["## Rejets critiques manqués", ""]
+    lines += ["## Missed critical rejections", ""]
     if missed:
         lines += _table(
-            ["Source", "Document", "Motifs de référence", "Énoncé"],
+            ["Source", "Document", "Reference reasons", "Stem"],
             [
                 [
                     f"`{o.source}`",
@@ -1079,5 +1080,5 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             ],
         )
     else:
-        lines += ["Aucun.", ""]
+        lines += ["None.", ""]
     return "\n".join(lines)

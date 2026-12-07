@@ -138,7 +138,7 @@ def test_runs_recorded_before_profiles_read_as_mixed(tmp_path: Path) -> None:
     assert profile_of(data) == MIXED
     assert profile_of(data["report"]) == MIXED  # a suite report without pins
     assert profile_of({"pins": {"profile": EASY}}) == EASY
-    assert "profil inconnu" in describe("hard-multiple")
+    assert "profile unknown" in describe("hard-multiple")
 
 
 # --- the run record ---------------------------------------------------------------------------
@@ -153,8 +153,8 @@ def test_run_stem_names_a_profile_other_than_mixed() -> None:
 def test_report_header_and_history_carry_the_profile(bench: Benchmark, tmp_path: Path) -> None:
     run = _profiled(EASY, ("a", "b", "c"), ingestion={d: d * 64 for d in "abc"})
     page = to_bench_markdown(run, bench)
-    assert page.startswith("# Benchmark bench-v1 1.0.0 : niveau dev, profil easy-single\n")
-    assert "- Profil de requête : `easy-single` (toutes les questions faciles" in page
+    assert page.startswith("# Benchmark bench-v1 1.0.0: tier dev, profile easy-single\n")
+    assert "- Request profile: `easy-single` (every question easy" in page
 
     results = tmp_path / "results"
     old = history_row(_profiled(MIXED), "old")
@@ -163,7 +163,7 @@ def test_report_header_and_history_carry_the_profile(bench: Benchmark, tmp_path:
     append_history(bench, history_row(run, "new"), results)
     assert [row.get("profile") for row in read_history(bench, results)] == [None, EASY]
     table = (results / "bench-v1" / "HISTORY.md").read_text(encoding="utf-8")
-    assert "| Niveau | Profil | Config |" in table
+    assert "| Tier | Profile | Config |" in table
     assert "| `old` | 1.0.0 | dev | mixed | `cfg1` |" in table
     assert "| `new` | 1.0.0 | dev | easy-single | `cfg1` |" in table
 
@@ -183,7 +183,7 @@ def test_compare_names_the_shared_profile(bench: Benchmark) -> None:
     result = compare(bench.manifest, [_profiled(EASY)], [_profiled(EASY, config="cfg2")])
     assert result.profile == EASY
     markdown = to_markdown(result, ["base"], ["cand"])
-    assert "- Profil de requête : `easy-single`" in markdown
+    assert "- Request profile: `easy-single`" in markdown
 
 
 def test_compare_command_refuses_two_profiles(tmp_path: Path) -> None:

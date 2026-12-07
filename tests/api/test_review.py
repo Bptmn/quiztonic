@@ -117,7 +117,7 @@ async def test_page_opens_in_review_mode_with_a_review_dir(
 ) -> None:
     page = (await review_client.get("/demo")).text
     assert '<body data-review-mode="on">' in page
-    assert "Enregistrer la relecture" in page and 'id="difficulty"' in page
+    assert "Save review" in page and 'id="difficulty"' in page
 
 
 async def test_review_route_needs_the_demo(

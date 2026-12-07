@@ -1,4 +1,11 @@
-"""Deterministic prechecks on candidate questions, with citation resolution."""
+"""Deterministic prechecks on candidate questions, with citation resolution (DESIGN section 9.1).
+
+They run before the paid verification call and cost nothing: option shape, key shape, inverted
+stems, quotes that must be found verbatim in the cited passage (and inside the focus), a
+supporting quote for every correct option, two distinct passages behind a hard answer, and the
+quiz language. A failure's ``detail`` is fed back to the generator on the next attempt, so it is
+written as an instruction to the model.
+"""
 
 import re
 import unicodedata
@@ -44,6 +51,8 @@ _OPTION_COUNT = 4
 
 @dataclass(frozen=True)
 class Failure:
+    """Why a step rejected a candidate: a stable code (counted in the report) and a detail."""
+
     code: FailureCode
     detail: str
 
@@ -62,6 +71,8 @@ class AttemptRecord:
 
 @dataclass(frozen=True)
 class Outcome:
+    """The verifier's aggregated decision on a candidate (``verifier.aggregate``)."""
+
     accepted: bool
     failures: list[Failure]
     # Distractors the verifier could not determine while the key passed: they go to the blind
@@ -121,7 +132,7 @@ def _check_key(candidate: CandidateQuestion, slot: Slot) -> Failure | None:
 # conspicuous correct option. In the two easy-single reference runs of bench-v1 (364 questions),
 # an option longer than every other by at least 10 characters and 10 % was the key in 30 of 53
 # questions (57 %, against 25 % by chance); the overall "key is the longest" share was close to
-# chance once ties are counted (QUALITY_PHASE.md section 5).
+# chance once ties are counted (docs/research/QUALITY_PHASE.md section 5).
 KEY_LENGTH_MARGIN_CHARS = 10
 KEY_LENGTH_MARGIN_RATIO = 1.1
 
@@ -177,8 +188,9 @@ def hard_one_passage(
 ) -> Failure | None:
     """A hard question whose answer comes from fewer than two distinct passages.
 
-    The cheap fix for "hard judged too simple" (COST_LEVERS point 2): a conclusion drawn inside
-    one passage is medium, so the verifier would reject it at a cost; this rejects it for free.
+    The cheap fix for "hard judged too simple" (docs/research/COST_LEVERS.md point 2): a
+    conclusion drawn inside one passage is medium, so the verifier would reject it at a cost;
+    this rejects it for free.
     """
     pairs = [(c.passage_id, c.supports_options) for c in citations]
     if answer_passage_count(document, pairs, correct_indices) >= 2:
@@ -241,10 +253,11 @@ MEDIUM_COPIED_RUN_MAX = 4
 # --- inverted stems ("which is NOT...", "le moins probable") ----------------------------------
 #
 # An inverted stem asks for the option that is false, absent or the exception. The verifier judges
-# whether each option is true, so on such a question it inverts its verdicts (Belebele, REFERENCE
-# section 3.5): they are forbidden (DESIGN section 9.1). A negation inside a cause, condition or
-# consequence question is legitimate ("Pourquoi le plastique ne conduit-il pas...", "What happens
-# when a cell does not..."), and so is a factual superlative ("la planète la moins dense").
+# whether each option is true, so on such a question it inverts its verdicts (Belebele,
+# evals/results/bench-v1/REFERENCE.md section 3.5): they are forbidden (DESIGN section 9.1). A
+# negation inside a cause, condition or consequence question is legitimate ("Pourquoi le
+# plastique ne conduit-il pas...", "What happens when a cell does not..."), and so is a factual
+# superlative ("la planète la moins dense").
 
 _EPISTEMIC_FR = (
     "probable|plausible|vraisemblable|susceptible|credible|certain|sur|exact|juste|correct|vrai"

@@ -13,7 +13,8 @@ from collections.abc import Sequence
 
 from quiztonic.ingestion.normalize import LINE_BREAK
 
-# A list item: a bullet glyph, a dash, Word's "o" sub-bullet, "1)", "1.", "a)" or "1.2".
+# A list item: a bullet glyph (Wingdings/Symbol ones among them, in the private use area), a
+# dash or an asterisk, Word's "o" sub-bullet, "1)", "1.", "a)" or "1.2".
 _LIST_MARKER = re.compile(
     r"[•●○◦▪■□❏➢►→✓✔❖\uf0a7\uf0b7\uf0d8]"
     r"|(?:[-\u2013\u2014*o]|\d{1,2}[.)]|[a-z]\)|\d{1,2}(?:\.\d{1,2})+\.?)\s"

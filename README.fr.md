@@ -162,8 +162,9 @@ QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le
 - **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings, et OCR, qui reçoit l'image des pages PDF sans texte exploitable, des slides qui ne montrent que des images et des images envoyées).
   QuizTonic envoie par défaut la politique `data_collection: deny` (les fournisseurs qui conservent ou entraînent sur les données sont exclus) ;
   `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
-- **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,
-  avec une conservation de 14 jours sur l'offre gratuite, à raison d'une trace par quiz généré. Sans cette variable, aucun appel n'est fait vers LangSmith.
+- **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : une trace par quiz généré, conservée 14 jours sur l'offre gratuite. Sans cette variable, aucun appel n'est fait vers LangSmith.
+  Par défaut, le texte y est masqué (`QUIZTONIC_TRACE_CONTENT=masked`) : la trace garde les étapes, les modèles, les verdicts, les codes de refus, les tokens et les coûts, mais chaque texte qui peut venir du document (prompts, extraits, questions, justifications) est remplacé par sa longueur.
+  `QUIZTONIC_TRACE_CONTENT=full` envoie les prompts et les réponses des modèles en entier, pour déboguer sur vos propres documents.
   Les commandes de mesure (`quiztonic quality`, rejeux) ne tracent jamais, même avec cette variable, sauf si on leur passe `--langsmith`.
   Les étapes d'ingestion et d'indexation n'y envoient qu'un résumé (type, tailles, empreinte), jamais le texte complet du document.
 - **Le site d'une page web** dont vous donnez l'adresse : le serveur QuizTonic la télécharge lui-même, en une requête, sans cookie ni identifiant. Les logs et les traces ne gardent que le nom du site, jamais le reste de l'adresse.

@@ -16,9 +16,10 @@ Contract:
   sent, a failure of one request waits for the other, and the call fails only when both have;
 * calls tagged ``batch`` are never hedged: a batch generation call writes several questions and
   is slow by design (DESIGN C-38);
-* the cancelled request is not reported by the cost callbacks, like a call cut by its timeout
-  today; OpenRouter may still bill it. Each hedge logs one ``hedge_fired`` line and one
-  ``hedge_settled`` line (who answered, after how long), never any content.
+* the cancelled request gets no end callback, like a call cut by its timeout: ``CostTracker``
+  counts it at an unknown cost, and OpenRouter may still bill it. Each hedge logs one
+  ``hedge_fired`` line and one ``hedge_settled`` line (who answered, after how long), never any
+  content.
 """
 
 import asyncio
@@ -35,7 +36,7 @@ logger = structlog.get_logger("quiztonic.llm")
 
 # A hedge with less time than this left before the caller's timeout could not answer anyway.
 MIN_HEDGE_S = 5.0
-NOT_HEDGED_TAG = "batch"
+NOT_HEDGED_TAG = "batch"  # see the module contract
 
 
 def _consume(task: asyncio.Task[Any]) -> None:

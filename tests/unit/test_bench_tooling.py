@@ -334,9 +334,9 @@ def test_compare_flags_a_consistent_regression(bench: Benchmark) -> None:
     candidate = [_run([_doc(d, delivery=0.9) for d in DOCS], config="cfg2")]
     result = compare(bench.manifest, baseline, candidate)
     verdicts = {m.metric: m.verdict for m in result.metrics}
-    assert verdicts["delivery_rate"] == "régression"
+    assert verdicts["delivery_rate"] == "regression"
     assert verdicts["coverage"] == "stable"
-    assert verdicts["judge_key_exact"] == "non mesuré"
+    assert verdicts["judge_key_exact"] == "not measured"
     assert "delivery_rate" in result.blocking_failures
     assert not result.same_configuration
 
@@ -346,14 +346,14 @@ def test_compare_asks_for_more_runs_when_noise_hides_the_change(bench: Benchmark
     noisy = [1.0, 0.7, 1.0, 1.0, 0.9]
     candidate = [_run([_doc(d, delivery=v) for d, v in zip(DOCS, noisy, strict=True)])]
     verdicts = {m.metric: m.verdict for m in compare(bench.manifest, baseline, candidate).metrics}
-    assert verdicts["delivery_rate"] == "à confirmer"
+    assert verdicts["delivery_rate"] == "inconclusive"
 
 
 def test_compare_passes_identical_runs_and_checks_hard_gates(bench: Benchmark) -> None:
     runs = [_run([_doc(d, delivery=0.9) for d in DOCS])]
     result = compare(bench.manifest, runs, runs)
     assert result.same_configuration
-    assert all(m.verdict in ("stable", "non mesuré") for m in result.metrics)
+    assert all(m.verdict in ("stable", "not measured") for m in result.metrics)
     gates = {g.name: g.passed for g in result.gates}
     assert gates == {"citations_valid": True, "delivery_rate": False, "document_errors": True}
     assert result.blocking_failures == ["delivery_rate"]
@@ -386,14 +386,14 @@ def test_compare_checks_the_text_read_or_says_it_cannot(bench: Benchmark) -> Non
     same = compare(bench.manifest, pinned, pinned)
     assert same.ingestion_sha256 == texts_digest(TEXTS)
     assert same.unpinned_ingestion == 0
-    assert "Texte lu : identique des deux côtés" in to_markdown(same, ["base"], ["cand"])
+    assert "Read text: identical on both sides" in to_markdown(same, ["base"], ["cand"])
 
     older = [_run([_doc(d, delivery=1.0) for d in DOCS])]  # recorded before the pin
     mixed = compare(bench.manifest, older, pinned)
     assert mixed.ingestion_sha256 is None
     assert mixed.unpinned_ingestion == 1
     assert mixed.blocking_failures == []  # a warning, not a refusal
-    assert "**Texte lu non vérifié** : 1 run(s) sur 2" in to_markdown(mixed, ["base"], ["cand"])
+    assert "**Read text not checked**: 1 run(s) of 2" in to_markdown(mixed, ["base"], ["cand"])
     assert compare(bench.manifest, older, older).unpinned_ingestion == 2
 
 
@@ -406,7 +406,7 @@ def test_runs_recorded_before_the_ingestion_pin_still_load(tmp_path: Path) -> No
     path.write_text(json.dumps(data), encoding="utf-8")
     old = load_run(path)
     assert old.pins.ingestion is None
-    assert "texte lu non épinglé" in _ingestion_line(old.pins.ingestion)
+    assert "read text not pinned" in _ingestion_line(old.pins.ingestion)
 
 
 def test_run_pin_holds_the_text_fingerprint_of_each_main_file(bench: Benchmark) -> None:
@@ -422,7 +422,7 @@ def test_run_pin_holds_the_text_fingerprint_of_each_main_file(bench: Benchmark) 
     assert changed.texts["a"] == pin.texts["a"]
     assert changed.texts["b"].startswith("error:")
     assert changed.sha256 != pin.sha256
-    assert "refusés par l'ingestion : b" in _ingestion_line(changed)
+    assert "refused by the ingestion: b" in _ingestion_line(changed)
 
 
 def test_compare_command_refuses_or_warns_on_the_text_read(tmp_path: Path) -> None:
@@ -451,7 +451,7 @@ def test_compare_command_refuses_or_warns_on_the_text_read(tmp_path: Path) -> No
     )
     assert warned.exit_code == 0
     assert "Warning: 1 run(s) predate the ingestion pin" in warned.stderr
-    assert "Texte lu non vérifié" in warned.stdout
+    assert "Read text not checked" in warned.stdout
 
 
 def test_run_stem_names_tier_config_judge_and_repeat() -> None:
@@ -488,7 +488,7 @@ def test_history_and_reference(bench: Benchmark, tmp_path: Path) -> None:
     mark_reference(bench, rows[0]["run"], results)
     page = (results / "bench-v1" / "HISTORY.md").read_text(encoding="utf-8")
     assert "`2026-12-03_dev_cfg1_nojudge`" in page
-    assert "| oui |" in page
+    assert "| yes |" in page
     with pytest.raises(KeyError):
         mark_reference(bench, "missing", results)
 
@@ -688,7 +688,7 @@ def test_annotation_page_is_blind_and_safe() -> None:
     assert '"key"' not in page
     # The page still works where the browser refuses storage, and says so.
     assert "localStorage.getItem" not in page
-    assert "refuse la sauvegarde automatique" in page
+    assert "refuses automatic saving" in page
 
 
 # --- component commands on recorded runs ------------------------------------------------------
@@ -814,7 +814,7 @@ async def test_run_tier_records_a_run_with_its_pins(
     assert history["ingestion"] == run.pins.ingestion.sha256[:12]
     page = written[0].read_text(encoding="utf-8")
     assert "| Split |" in page
-    assert f"- Ingestion : texte lu `{run.pins.ingestion.sha256[:16]}` (1 documents)" in page
+    assert f"- Ingestion: read text `{run.pins.ingestion.sha256[:16]}` (1 documents)" in page
     assert run.pins.profile == "mixed"
     assert {s.difficulty for s in run.report.documents[0].slots} != {"easy"}  # the manifest's mix
 

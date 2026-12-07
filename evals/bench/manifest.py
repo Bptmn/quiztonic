@@ -131,7 +131,7 @@ class BenchDocument(_Model):
 
 
 class RegressionRule(_Model):
-    """A paired comparison rule: flagged when the 95 % interval of the per-document mean change
+    """A paired comparison rule: flagged when the 95% interval of the per-document mean change
     excludes zero and the change goes past ``threshold`` (absolute) or ``relative`` (share)."""
 
     direction: Literal["higher", "lower"]
