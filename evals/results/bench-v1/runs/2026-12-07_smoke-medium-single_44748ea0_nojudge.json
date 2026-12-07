@@ -1,0 +1,1812 @@
+{
+ "pins": {
+  "bench": "bench-v1",
+  "version": "1.2.0",
+  "manifest_sha256": "c9233c107604dd491c317c9e302e7cdb9966f60c0c62a2b573e5c9c3bc23a32a",
+  "sums_sha256": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
+  "core_sha256": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
+  "commit": "e23357f5bde2a173dc4a547db4104af090e50c9b",
+  "dirty": false,
+  "tier": "smoke",
+  "documents": [
+   "mini-fr-revolution-francaise",
+   "mini-en-vaccines",
+   "fiction-fr-archipel-kerstal"
+  ],
+  "config_hash": "44748ea0",
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "e0316dd957a7",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "seed": 12,
+  "judge": false,
+  "started_at": "2026-12-07T12:08:01+00:00",
+  "reason": null,
+  "ingestion": {
+   "sha256": "9666e3fa54d5dab4f6a9b28bab4dc345817671e9e4caa5933f941906f9255598",
+   "texts": {
+    "mini-fr-revolution-francaise": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+    "mini-en-vaccines": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+    "fiction-fr-archipel-kerstal": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320"
+   }
+  },
+  "profile": "medium-single"
+ },
+ "budget_usd": 0.15,
+ "spent_usd": 0.053509756400000004,
+ "stopped_for_budget": false,
+ "report": {
+  "suite": "bench-v1:smoke",
+  "date": "2026-12-07",
+  "config_hash": "44748ea0",
+  "judge_calibrated": true,
+  "judge_note": "Juge calibré pour la clé exacte et la fidélité des citations seulement (evals/results/bench-v1/JUDGE_CALIBRATION.md) : les distracteurs plausibles, la justesse de difficulté et l'autonomie de l'énoncé restent indicatifs et ne sont pas un critère de sortie.",
+  "judge_skipped": true,
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "e0316dd957a7",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "documents": [
+   {
+    "id": "mini-fr-revolution-francaise",
+    "language": "fr",
+    "format": "text",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 11,
+    "regenerations": 1,
+    "replacements": 0,
+    "first_pass_rejections": 1,
+    "rejections": {
+     "distractors_plausible": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00011516000000000003,
+     "generation": 0.0142896,
+     "verification": 0.007626200000000001,
+     "blind": 0.0008710533999999999
+    },
+    "latency_s": 33.811,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.9,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.1,
+     "cost_usd": 0.0229020134,
+     "latency_s": 33.811,
+     "cost_per_delivered_usd": 0.00229020134,
+     "correct_first_option_rate": 0.1,
+     "correct_longest_option_rate": 0.5
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Quel est le but de la loi du Maximum décrétée par la Convention en 1793 ?",
+         "options": [
+          "Plafonner les prix des produits pour limiter la cherté de la vie",
+          "Réprimer les personnes soupçonnées d'hostilité envers la Révolution",
+          "Mettre fin à l'insurrection qui éclate dans l'Ouest de la France",
+          "Organiser le recrutement de trois cent mille hommes pour l'armée"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "La loi du Maximum fixe un prix maximum pour les denrées afin de lutter contre la vie chère, donc elle vise à plafonner les prix. Les autres options correspondent à d'autres mesures de la période, attribuées dans le texte à la loi des suspects, à la répression vendéenne ou à la levée décidée par la Convention, et non à la loi du Maximum.",
+         "citations": [
+          {
+           "passage_id": "p-0009",
+           "quote": "La Convention fixe également un prix maximum pour les denrées, c'est la loi du Maximum, afin de lutter contre la vie chère.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "distractors_plausible",
+          "detail": "Options 2 and 3 are not contradicted by the passage, so they are not established as false and thus are not valid distractors per the rule."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle est la raison principale du profond ressentiment du tiers état envers les deux premiers ordres à la fin du dix-huitième siècle ?",
+      "options": [
+       "Parce que la noblesse est la seule à payer la taille et la gabelle",
+       "Parce qu'il est le seul ordre à bénéficier de privilèges fiscaux depuis 1774",
+       "Parce qu'il paie l'essentiel de l'impôt tandis que clergé et noblesse en sont exemptés",
+       "Parce qu'il est le plus petit des trois ordres, donc le moins influent"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le tiers état supporte l'essentiel des impôts, alors que le clergé et la noblesse bénéficient de privilèges, notamment fiscaux. Cette inégalité fiscale nourrit le ressentiment. Les autres explications contredisent le texte : c'est le tiers état qui paie la taille et la gabelle, et il regroupe plus de neuf Français sur dix.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 428,
+        "char_end": 631,
+        "quote": "Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 632,
+        "char_end": 680,
+        "quote": "Cette inégalité nourrit un profond ressentiment.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi le prix du pain pèse-t-il si lourdement sur les ouvriers des villes à la fin des années 1780 ?",
+      "options": [
+       "Parce que les salons et les cafés imposent une taxe spéciale sur chaque miche vendue aux ouvriers",
+       "Parce que les mauvaises récoltes, notamment celle de 1788, font grimper son prix alors qu'il est l'aliment de base des classes populaires",
+       "Parce que la guerre d'indépendance américaine a interrompu les importations de blé vers les ports français",
+       "Parce que les privilégiés refusent d'acheter du pain et en font baisser la demande dans les villes"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Les mauvaises récoltes, en particulier celle de 1788, font monter le prix du pain, base de l'alimentation populaire, et les ouvriers y consacrent plus de la moitié de leur salaire. Les autres causes proposées ne sont pas liées à ce renchérissement dans le passage.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1022,
+        "char_end": 1164,
+        "quote": "Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1165,
+        "char_end": 1264,
+        "quote": "Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi le tiers état réclame-t-il un vote par tête lors de l'ouverture des états généraux de 1789 ?",
+      "options": [
+       "Parce que les cahiers de doléances avaient été rédigés par les seuls députés du clergé",
+       "Parce que ses députés seraient aussi nombreux que ceux des deux autres ordres réunis, ce qui lui assurerait l'avantage",
+       "Parce que chaque ordre disposerait d'une voix égale, quelle que soit sa taille",
+       "Parce que les privilégiés avaient déjà proclamé eux-mêmes une Assemblée nationale"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le tiers état demande le vote par tête parce qu'il compte autant de députés que les deux autres ordres réunis : avec un vote par tête, il pèserait donc davantage qu'avec un vote par ordre, où chaque ordre compte pour une voix.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2284,
+        "char_end": 2352,
+        "quote": "puisqu'il compte autant de députés que les deux autres ordres réunis",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi la foule parisienne s'est-elle emparée de la Bastille le 14 juillet 1789 ?",
+      "options": [
+       "Pour empêcher l'arrivée d'une armée étrangère envoyée par les seigneurs",
+       "Pour piller les réserves d'armes conservées dans une caserne de la ville",
+       "Pour réagir au renvoi de Necker et à la présence de troupes royales autour de Paris",
+       "Pour libérer les prisonniers politiques détenus par la noblesse locale"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le roi fait venir des troupes autour de Paris et renvoie Necker, ce qui inquiète la population parisienne ; celle-ci réagit ensuite en s'emparant des armes puis de la Bastille. La prise de la forteresse est donc une réaction à cette menace perçue.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 2898,
+        "char_end": 3030,
+        "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3031,
+        "char_end": 3196,
+        "quote": "Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle était la motivation principale des milliers de Parisiennes qui se dirigèrent vers Versailles les 5 et 6 octobre 1789 ?",
+      "options": [
+       "Proclamer la liberté d'opinion et d'expression",
+       "Ramener la famille royale à Versailles",
+       "Faire voter l'abolition des privilèges féodaux",
+       "Réclamer de quoi se nourrir pour la population parisienne"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Les Parisiennes partent des marchés pour réclamer du pain, ce qui revient à demander de quoi se nourrir pour la population de la capitale. L'abolition des privilèges relève de la nuit du 4 août, la famille royale est ramenée à Paris et non à Versailles, et la liberté d'expression figure dans la Déclaration du 26 août.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4178,
+        "char_end": 4299,
+        "quote": "Les 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4300,
+        "char_end": 4366,
+        "quote": "Elles ramènent la famille royale à Paris, au palais des Tuileries.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quel effet la Constitution civile du clergé a-t-elle eu sur le soutien de certaines régions de l'ouest au nouveau régime ?",
+      "options": [
+       "Elle a divisé le clergé, ce qui a durablement fragilisé le ralliement de ces régions.",
+       "Elle a placé les biens de l'Église sous l'autorité des évêques, ce qui a apaisé ces régions.",
+       "Elle a uni le clergé derrière le serment, ce qui a renforcé le ralliement de ces régions.",
+       "Elle a obtenu la condamnation du pape, ce qui a renforcé le ralliement de ces régions."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La Constitution civile du clergé provoque une division entre prêtres jureurs et prêtres réfractaires. Cette querelle religieuse affaiblit durablement le soutien au nouveau régime dans certaines régions de l'ouest. Les autres options contredisent le texte : le clergé se divise au lieu de s'unir, les biens de l'Église sont mis à la disposition de la nation, et c'est le pape qui condamne la Constitution.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4906,
+        "char_end": 5167,
+        "quote": "Le pape la condamne, et le clergé se divise entre prêtres qui prêtent serment à la Constitution, dits jureurs, et prêtres réfractaires, qui refusent. Cette querelle religieuse affaiblit durablement le soutien au nouveau régime dans certaines régions de l'ouest.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi la tentative de fuite de Louis XVI vers la frontière, en juin 1791, a-t-elle fait perdre à beaucoup de Français la confiance qu'ils lui accordaient ?",
+      "options": [
+       "Parce qu'elle avait provoqué la fusillade du Champ-de-Mars",
+       "Parce qu'elle révélait qu'il ne se ralliait pas à la Révolution",
+       "Parce qu'elle avait été décidée par la Convention nationale",
+       "Parce qu'elle avait permis à ses troupes de franchir la frontière"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La fuite prouvait que le roi n'adhérait pas à la Révolution, ce qui détruisait la confiance de nombreux Français. Les autres options attribuent la fuite ou ses effets à des événements que le texte ne relie pas à elle : la Convention n'intervient qu'après la chute de la royauté, le roi est arrêté à Varennes avant d'atteindre les troupes, et la fusillade du Champ-de-Mars survient après la fuite.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 5748,
+        "char_end": 5875,
+        "quote": "Cette fuite détruit la confiance que beaucoup de Français plaçaient en lui, car elle prouve qu'il n'adhère pas à la Révolution.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle est la cause de l'insurrection qui éclate en Vendée au printemps 1793 ?",
+      "options": [
+       "l'arrestation de Robespierre par des députés en juillet 1794",
+       "l'exécution de Louis XVI sur la place de la Révolution en janvier 1793",
+       "le décret qui met la terreur à l'ordre du jour en septembre 1793",
+       "la levée de trois cent mille hommes décidée par la Convention"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Le texte relie directement l'insurrection vendéenne du printemps 1793 à la levée de trois cent mille hommes décidée par la Convention, qui en est la cause. L'exécution de Louis XVI provoque l'hostilité des monarchies européennes, le décret de la Terreur date de septembre 1793, après l'insurrection, et l'arrestation de Robespierre a eu lieu en 1794.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": null,
+        "char_start": 6885,
+        "char_end": 7029,
+        "quote": "À l'intérieur, une insurrection éclate en Vendée au printemps 1793, à la suite de la levée de trois cent mille hommes décidée par la Convention.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle est la raison principale pour laquelle le régime du Directoire recourt de plus en plus aux militaires pour se maintenir ?",
+      "options": [
+       "Il doit surtout préparer le coup d'État du 18 brumaire, que son frère Lucien doit mener seul contre les deux conseils.",
+       "Il doit surtout garantir le pouvoir de Lucien Bonaparte, qu'il a fait nommer Premier consul dès l'an VIII.",
+       "Il cherche surtout à mettre fin à la guerre, qu'il a déclenchée dès 1796 en Italie avec ses propres généraux.",
+       "Il subit à la fois des difficultés d'argent, des conspirations royalistes ou jacobines et la guerre qui continue."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Le Directoire est instable et doit affronter à la fois des difficultés financières, des complots royalistes et jacobins, ainsi que la poursuite de la guerre. Ces menaces expliquent qu'il s'appuie de plus en plus sur l'armée. Les autres propositions attribuent à Lucien Bonaparte un rôle de Premier consul, à un coup d'État préparé avant sa date, ou une déclaration de guerre que le texte n'attribue pas au Directoire.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": null,
+        "char_start": 8349,
+        "char_end": 8525,
+        "quote": "Le Directoire, instable, doit affronter des difficultés financières, des complots royalistes et jacobins, et la poursuite de la guerre. Il s'appuie de plus en plus sur l'armée.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle réforme de la Révolution visait à unifier les mesures utilisées dans tout le pays ?",
+      "options": [
+       "La proclamation de l'égalité devant la loi",
+       "La décision de la Convention d'abolir l'esclavage en 1794",
+       "La mise en place d'un découpage administratif en départements",
+       "L'adoption du système métrique en 1795"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Le passage indique que la Révolution a adopté le système métrique en 1795 pour unifier les poids et mesures. Les autres réformes citées répondent à d'autres objectifs : le découpage en départements concerne l'administration, l'égalité devant la loi concerne le droit, et l'abolition de l'esclavage concerne les personnes.",
+      "citations": [
+       {
+        "passage_id": "p-0011",
+        "page": null,
+        "char_start": 9178,
+        "char_end": 9253,
+        "quote": "elle a adopté le système métrique en 1795 pour unifier les poids et mesures",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 5758.0,
+      "output_tokens": 0.0,
+      "calls": 22.0,
+      "cost_usd": 0.00011516000000000003
+     },
+     "generation": {
+      "input_tokens": 43956.0,
+      "output_tokens": 18756.0,
+      "calls": 11.0,
+      "cost_usd": 0.0142896
+     },
+     "verification": {
+      "input_tokens": 25407.0,
+      "output_tokens": 13534.0,
+      "calls": 11.0,
+      "cost_usd": 0.007626200000000001
+     },
+     "blind": {
+      "input_tokens": 4557.0,
+      "output_tokens": 1665.0,
+      "calls": 3.0,
+      "cost_usd": 0.0008710533999999999
+     }
+    },
+    "cache": {
+     "calls": 25,
+     "hits": 0,
+     "embedding_calls": 22,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0000575,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "id": "mini-en-vaccines",
+    "language": "en",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 8,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 8,
+    "regenerations": 0,
+    "replacements": 0,
+    "first_pass_rejections": 0,
+    "rejections": {},
+    "cost_by_task": {
+     "embeddings": 0.00006632,
+     "generation": 0.008393000000000001,
+     "verification": 0.00468591,
+     "blind": 0.00044948000000000004
+    },
+    "latency_s": 15.706,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.75,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.0,
+     "cost_usd": 0.013594710000000001,
+     "latency_s": 15.706,
+     "cost_per_delivered_usd": 0.0016993387500000001,
+     "correct_first_option_rate": 0.0,
+     "correct_longest_option_rate": 0.75
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "When the body meets a pathogen it has already fought once, what explains its faster and stronger reaction this time?",
+      "options": [
+       "Cytotoxic T cells engulf the pathogen within minutes, before it can multiply in the tissues.",
+       "The innate system, which responds the same way to most invaders, becomes specific to that pathogen.",
+       "Long-lived memory B and T cells recognise the pathogen and mount a faster, stronger response.",
+       "Every antibody and memory cell from the first infection dies, so the full slow response must start over."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "After a first infection, a few long-lived memory B and T cells remain. On a second encounter they recognise the same pathogen quickly and trigger a faster, stronger adaptive response. The other options misattribute roles: the innate system is not specific, engulfing is done by neutrophils and macrophages, and memory cells are not all lost.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1210,
+        "char_end": 1366,
+        "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Why does a vaccine often need a booster dose to give stronger protection over time?",
+      "options": [
+       "The pathogen mutates after the first dose, so the immune system must learn a new antigen each time",
+       "The first exposure destroys the memory cells that the vaccine created, so they must be rebuilt",
+       "Antibody levels peak only after several months, so a later dose is needed to reach them",
+       "A repeated exposure triggers a faster and larger reaction because the body already holds memory of the antigen"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "The passage explains that the secondary response to a second exposure is faster and much larger, and that a booster reinforces the memory, which raises protection. The correct option describes this mechanism in other words; the distractors contradict the stated primary response timing, memory formation, or the role of the antigen.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1855,
+        "char_end": 2063,
+        "quote": "The secondary response, after a second exposure, is faster and much larger. This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Why does a vaccine made from killed pathogens usually need several doses to work well?",
+      "options": [
+       "Killed pathogens are unsafe alone, so each dose must be given in small amounts.",
+       "Killed pathogens provoke a weaker immune response, so repeated doses are required.",
+       "Living pathogens lose strength over time, so a booster must replace them.",
+       "Killed pathogens multiply slowly, so the dose must be repeated to reach an effect."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Inactivated vaccines contain killed pathogens that cannot multiply, and they often trigger a weaker immune response than live vaccines, which is why several doses are needed. The other options attribute a cause to the wrong property: killed pathogens do not multiply, and they are described as safe, not unsafe.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A disease is caused not by the bacterium's own growth but by a poison it releases. Which vaccine type trains the body to neutralise that poison?",
+      "options": [
+       "A vaccine that uses only a bacterial surface sugar, with no protein attached",
+       "A toxoid vaccine made from chemically inactivated toxins",
+       "A recombinant vaccine built from a protein made by yeast cells",
+       "A conjugate vaccine that links a bacterial surface sugar to a protein"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Toxoid vaccines are made from chemically inactivated toxins and teach the body to neutralise the toxin, which is what actually causes the disease, as with the tetanus and diphtheria vaccines. The other types target the bacterium through a sugar-protein link or a yeast-made protein, not the released poison.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4081,
+        "char_end": 4156,
+        "quote": "Toxoid vaccines are made from toxins that have been chemically inactivated.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4157,
+        "char_end": 4336,
+        "quote": "The vaccines against tetanus and diphtheria belong to this group: they teach the body to neutralise the toxin released by the bacterium, which is what actually causes the disease.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "What is the main purpose of an adjuvant in a non-living vaccine?",
+      "options": [
+       "To remove the need for any antigen in the vaccine",
+       "To make a small dose of antigen enough to trigger a strong immune response",
+       "To protect the antigen from breaking down during storage",
+       "To carry genetic instructions into cells so they make a viral protein"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "An adjuvant stimulates the immune system, so a smaller amount of antigen is enough to produce a strong response. Protecting the antigen during storage is the role of stabilisers, and carrying genetic instructions into cells is how viral vector and messenger RNA vaccines work. An adjuvant does not replace the antigen.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 5042,
+        "char_end": 5162,
+        "quote": "a substance that stimulates the immune system so that a smaller amount of antigen is enough to produce a strong response",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A disease has a basic reproduction number of 3, meaning one infected person infects three others on average in a fully susceptible population. Roughly what share of the population must be immune to stop its spread?",
+      "options": [
+       "About 33 percent",
+       "About 75 percent",
+       "About 67 percent",
+       "About 95 percent"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "The threshold is one minus one divided by R0. With R0 equal to 3, one divided by 3 is about 0.33, so the threshold is about 67 percent of the population.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6306,
+        "char_end": 6375,
+        "quote": "A simple rule says that the threshold is one minus one divided by R0.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Why are people asked to remain at the vaccination site for a short while after receiving an injection?",
+      "options": [
+       "Because the injection site must be checked for infection before the person leaves",
+       "Because serious allergic reactions can appear within a few minutes of the injection",
+       "Because the vaccine needs several minutes to be absorbed before it starts to work",
+       "Because mild fever usually begins only after the first hour following the injection"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Serious allergic reactions occur within minutes of the injection, which is the reason people are asked to wait afterwards. The other options attribute the waiting period to causes the passage does not mention.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 7382,
+        "char_end": 7569,
+        "quote": "Serious allergic reactions are very rare, at around one case per million doses for many vaccines, and they occur within minutes, which is why people are asked to wait after the injection.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Why must the influenza vaccine be reformulated almost every year, while a measles vaccine can protect for decades?",
+      "options": [
+       "Neither virus changes in a way that matters, so both vaccines can be used unchanged for decades.",
+       "The measles virus mutates continuously, so its vaccine must track circulating strains, while the influenza virus changes very little.",
+       "Both viruses mutate at about the same rate, so each vaccine must be renewed on the same yearly schedule.",
+       "The influenza virus mutates continuously, so its vaccine must track circulating strains, while the measles virus changes very little."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "The influenza virus keeps mutating through antigenic drift, so the vaccine composition is revised as strains circulate. The measles virus changes very little, so its vaccine keeps providing protection for decades. The other options reverse or deny this difference.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7857,
+        "char_end": 8076,
+        "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 8140,
+        "char_end": 8240,
+        "quote": "By contrast, the measles virus changes very little, and the vaccine provides protection for decades.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 3316.0,
+      "output_tokens": 0.0,
+      "calls": 17.0,
+      "cost_usd": 0.00006632
+     },
+     "generation": {
+      "input_tokens": 31098.0,
+      "output_tokens": 9278.0,
+      "calls": 8.0,
+      "cost_usd": 0.008393000000000001
+     },
+     "verification": {
+      "input_tokens": 14906.0,
+      "output_tokens": 8980.0,
+      "calls": 8.0,
+      "cost_usd": 0.00468591
+     },
+     "blind": {
+      "input_tokens": 2380.0,
+      "output_tokens": 709.0,
+      "calls": 2.0,
+      "cost_usd": 0.00044948000000000004
+     }
+    },
+    "cache": {
+     "calls": 18,
+     "hits": 0,
+     "embedding_calls": 17,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00003622,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "id": "fiction-fr-archipel-kerstal",
+    "language": "fr",
+    "format": "markdown",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 12,
+    "regenerations": 2,
+    "replacements": 0,
+    "first_pass_rejections": 2,
+    "rejections": {
+     "difficulty_matches": 1,
+     "timeout": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00009302000000000001,
+     "generation": 0.0120024,
+     "verification": 0.005042433000000001
+    },
+    "latency_s": 84.242,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.6,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.2,
+     "cost_usd": 0.017137853,
+     "latency_s": 84.242,
+     "cost_per_delivered_usd": 0.0017137853,
+     "correct_first_option_rate": 0.2,
+     "correct_longest_option_rate": 0.3
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Si une lagune ne contient qu'environ vingt-cinq grammes de sel par litre, quel sort attend les verrines qui y poussent ?",
+         "options": [
+          "Leurs tiges noircissent et la plante meurt en une seule saison.",
+          "Elles survivent, car elles ne meurent qu'en dessous de vingt-cinq grammes de sel par litre.",
+          "Elles continuent de croître, mais leurs tiges deviennent translucides et cassantes.",
+          "Elles fleurissent en été, et leurs tiges sont récoltées avant la floraison."
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "La verrine ne survit que si la salinité dépasse trente-huit grammes par litre. À vingt-cinq grammes, en dessous de ce seuil, ses tiges noircissent et la plante meurt en une saison. Les autres réponses contredisent le seuil indiqué ou le calendrier de floraison et de récolte.",
+         "citations": [
+          {
+           "passage_id": "p-0003",
+           "quote": "en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct option repeats a long phrase from the passage (more than four consecutive words), making the answer obtainable by spotting wording rather than by comprehension of the salinity threshold."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quel est le statut des faits décrits à propos de l'archipel de Kerstal, de ses habitants et de ses événements ?",
+      "options": [
+       "Ils sont entièrement inventés pour ce récit",
+       "Ils ont été relevés lors d'expéditions scientifiques",
+       "Ils proviennent de chroniques de navigateurs anciens",
+       "Ils reprennent des observations faites par des habitants"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Le texte précise que l'archipel, ses habitants et tous les faits décrits sont inventés, donc ils n'ont aucun fondement dans des observations réelles, qu'elles soient scientifiques, historiques ou locales.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 82,
+        "char_end": 152,
+        "quote": "L'archipel, ses habitants et tous les faits décrits ici sont inventés.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Un article affirme que les habitants de l'archipel de Kerstal élisent leur chef tous les sept ans. Peut-on tenir ce fait pour vrai ?",
+      "options": [
+       "Non, car seuls les habitants sont présentés comme inventés",
+       "Non, car l'archipel et ses faits sont présentés comme inventés",
+       "Oui, car le recueil est publié sous licence CC0",
+       "Oui, car le nom de l'archipel est précis et localisé"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le passage précise que l'archipel, ses habitants et tous les faits décrits sont inventés, donc une affirmation sur ce peuple ne peut pas être tenue pour vraie. Le nom précis ou la licence ne prouvent rien quant à la réalité des faits, et les habitants ne sont pas les seuls éléments concernés.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 82,
+        "char_end": 152,
+        "quote": "L'archipel, ses habitants et tous les faits décrits ici sont inventés.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle combinaison de conditions explique la brume estivale qui enveloppe les îles de Kerstal presque chaque matin ?",
+      "options": [
+       "Des hivers humides et rarement gelés s'étendent jusqu'à la fin de l'été",
+       "L'air chaud venu du large se heurte à une eau froide qui longe les côtes",
+       "Des eaux très salées des hauts-fonds se heurtent à l'air frais du matin",
+       "L'air froid venu du large se heurte à une eau chaude qui longe les côtes"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La brume de l'été naît du contact entre l'air chaud du large et l'eau froide du courant de Vaskel, qui longe les îles. Les autres options inversent les températures, attribuent la brume aux eaux salées de Grise-Mer ou confondent la brume avec le climat hivernal.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 911,
+        "char_end": 1052,
+        "quote": "quand l'air chaud du large rencontre l'eau froide du courant, un brouillard épais recouvre les îles presque chaque matin, de juin à septembre",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle est la cause du brouillard épais qui couvre les îles de Kerstal presque chaque matin pendant l'été ?",
+      "options": [
+       "Une vapeur d'eau accumulée pendant les hivers humides stagne sur les îles jusqu'à l'été",
+       "De l'air chaud venu du large se heurte à l'eau froide du courant de Vaskel",
+       "Des vents secs et violents soufflent depuis l'intérieur et condensent l'humidité des côtes",
+       "Des eaux très salées des hauts-fonds de Grise-Mer s'évaporent au-dessus des lagunes du sud"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le texte explique que le brouillard apparaît lorsque l'air chaud du large rencontre l'eau froide du courant de Vaskel, de juin à septembre. Les autres causes proposées ne sont pas données par le passage comme origine de ce brouillard.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 911,
+        "char_end": 1053,
+        "quote": "quand l'air chaud du large rencontre l'eau froide du courant, un brouillard épais recouvre les îles presque chaque matin, de juin à septembre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Que advient-il à une touffe de verrine installée dans une lagune dont la concentration en sel tombe sous le seuil minimal que la plante supporte ?",
+      "options": [
+       "Elle fleurit en été, puis ses tiges sont brûlées dans des fours de terre",
+       "Elle survit sans fleurir pendant l'hiver, car le sel la protège du gel",
+       "Ses tiges virent au noir et elle disparaît après une unique saison",
+       "Ses tiges deviennent translucides et elle se multiplie en touffes plus denses"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le texte indique qu'en dessous du seuil de salinité, les tiges de la verrine noircissent et la plante meurt en une seule saison. Les autres options contredisent la floraison hivernale du texte, la survie annoncée ou décrivent des traits de la plante sans lien avec la conséquence demandée.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1660,
+        "char_end": 1744,
+        "quote": "en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quel procédé donne au verre fabriqué à Calbe sa teinte légèrement laiteuse ?",
+      "options": [
+       "L'ajout de sel marin à du sable fin de plage après la récolte",
+       "Le mélange de cendre issue de tiges brûlées avec du sable fin",
+       "La fusion de sable de lagune avec des tiges récoltées au printemps",
+       "La cuisson de tiges fraîches directement dans une eau très salée"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Les tiges séchées puis brûlées donnent une cendre blanche, qui, mélangée au sable fin des plages de Calbe, produit un verre légèrement laiteux. Les autres procédés ne correspondent pas à cette préparation : les tiges ne sont pas cuites fraîches, elles ne sont pas récoltées au printemps, et le sel n'intervient pas dans la fabrication du verre.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1986,
+        "char_end": 2089,
+        "quote": "Mélangée au sable fin des plages de Calbe, cette cendre permet de fabriquer un verre légèrement laiteux",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi le verre de brume, vendu jusqu'aux ports de Sélande, était-il particulièrement utile pour fabriquer des lanternes ?",
+      "options": [
+       "Sa couleur blanchâtre concentre la lumière en un faisceau plus étroit et plus long.",
+       "Sa couleur blanchâtre filtre la lumière et la rend visible seulement à courte distance.",
+       "Sa couleur blanchâtre renforce l'éclat de la lumière mais limite la distance qu'elle atteint.",
+       "Sa couleur blanchâtre tempère la lumière sans limiter la distance qu'elle atteint."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Le texte indique que la teinte laiteuse du verre de brume adoucit la flamme sans en réduire la portée. La bonne réponse reformule cet effet : la lumière est tempérée, sans que sa distance d'action soit diminuée. Les autres options attribuent au verre un effet qui réduit la portée ou qui contredit l'adoucissement décrit.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 2919,
+        "char_end": 2981,
+        "quote": "sa teinte laiteuse adoucit la flamme sans en réduire la portée",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi les lagunes du sud de Port-Hélice ont-elles vu leur salinité chuter pendant l'hiver 1743 ?",
+      "options": [
+       "Une tempête a emporté les îles du nord et entraîné les eaux salées vers Port-Hélice",
+       "Le transfert de la capitale à Mirande en 1752 a détourné les eaux salées vers l'ouest",
+       "Un banc de sable a dévié les eaux salées vers l'ouest, loin des lagunes du sud",
+       "Le départ des verriers vers Ilvèse et Mirande a fait disparaître les eaux salées des lagunes"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Un banc de sable formé lors d'une tempête a changé la trajectoire du courant de Vaskel : les eaux salées sont désormais dirigées vers l'ouest, le long des îles du nord, et les lagunes du sud reçoivent une eau beaucoup plus douce. Les autres explications attribuent des effets (départ des verriers, transfert de la capitale) qui sont postérieurs ou distincts de la cause de la baisse de salinité.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3094,
+        "char_end": 3345,
+        "quote": "Un banc de sable formé lors d'une tempête dévie les eaux salées de Grise-Mer vers l'ouest : elles longent désormais les îles du nord, d'Orne-Haute à Mirande, tandis que les lagunes du sud reçoivent l'eau beaucoup plus douce des pluies et des rivières.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi le Conseil des Douze Phares a-t-il adopté la Charte des marées en 1801 ?",
+      "options": [
+       "Pour empêcher que des prélèvements excessifs vident des lagunes déjà affaiblies",
+       "Pour fixer à quatre ans la durée du mandat du président du Conseil",
+       "Pour répartir les gardiens de phare entre les îles selon le nombre de leurs feux",
+       "Pour remplacer les gardiens de phare par des agents chargés de mesurer les marées"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La Charte des marées répond à la crise de 1743 : le Conseil veut éviter que des récoltes trop intensives épuisent des lagunes déjà fragilisées. Les autres options attribuent à la Charte des règles qui relèvent d'autres aspects du gouvernement de l'archipel.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4432,
+        "char_end": 4591,
+        "quote": "La Charte est adoptée en réaction directe à la crise de 1743 : le Conseil veut éviter que des récoltes trop intensives n'épuisent des lagunes déjà fragilisées.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi la production de verre de brume de Mirande a-t-elle chuté de moitié après 1888 ?",
+      "options": [
+       "Les gardiens des marées ont fermé le port de Mirande pendant plusieurs années, ce qui a stoppé la vente du verre produit.",
+       "Une digue a détourné le cours des eaux et noyé les lagunes sous une eau marine faiblement salée, ce qui a fait interdire la récolte pendant plusieurs années.",
+       "Une digue a rendu l'eau des lagunes plus salée qu'auparavant, ce qui a fait fermer les fours d'Ilvèse pendant plusieurs années.",
+       "Le Conseil a classé les lagunes en réserve protégée, ce qui a fait interdire la récolte pendant plusieurs années."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "En 1888, la digue construite pour agrandir le port a modifié l'écoulement des eaux : les lagunes ouest ont été inondées d'eau de mer peu salée, et les gardiens des marées ont dû interdire la récolte pendant onze ans. La production a ainsi chuté de moitié. Les autres causes proposées ne correspondent pas à ce qui est décrit : le classement de 1964 est postérieur, la salinité a diminué et non augmenté, et la fermeture concernait la récolte, non le port.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4624,
+        "char_end": 4865,
+        "quote": "En 1888, une digue construite pour agrandir le port de Mirande modifie l'écoulement des eaux. Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4866,
+        "char_end": 4959,
+        "quote": "La production de verre de brume chute de moitié et ne retrouvera jamais son niveau antérieur.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 4651.0,
+      "output_tokens": 0.0,
+      "calls": 23.0,
+      "cost_usd": 0.00009302000000000001
+     },
+     "generation": {
+      "input_tokens": 46554.0,
+      "output_tokens": 21660.0,
+      "calls": 12.0,
+      "cost_usd": 0.0120024
+     },
+     "verification": {
+      "input_tokens": 23444.0,
+      "output_tokens": 12835.0,
+      "calls": 12.0,
+      "cost_usd": 0.005042433000000001
+     }
+    },
+    "cache": {
+     "calls": 24,
+     "hits": 0,
+     "embedding_calls": 23,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000031099999999999983,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  ],
+  "totals": {
+   "requested": 28,
+   "delivered": 28,
+   "delivery_rate": 1.0,
+   "attempts": 31,
+   "regenerations": 3,
+   "replacements": 0,
+   "first_pass_rejections": 3,
+   "rejections": {
+    "difficulty_matches": 1,
+    "distractors_plausible": 1,
+    "timeout": 1
+   },
+   "cost_by_task": {
+    "blind": 0.0013205334,
+    "embeddings": 0.00027450000000000006,
+    "generation": 0.034685,
+    "verification": 0.017354543
+   },
+   "first_pass_by_difficulty": {
+    "medium": {
+     "slots": 28,
+     "rejected": 3
+    }
+   },
+   "rejections_by_difficulty": {
+    "medium": {
+     "difficulty_matches": 1,
+     "distractors_plausible": 1,
+     "timeout": 1
+    }
+   },
+   "anchoring_by_difficulty": {
+    "medium": {
+     "questions": 28,
+     "anchored": 18,
+     "fully_anchored": 3
+    }
+   },
+   "level_features_by_difficulty": {
+    "medium": {
+     "questions": 28,
+     "reworded": 23,
+     "passages_known": 28,
+     "one_passage": 28,
+     "two_passages": 0
+    }
+   },
+   "cost_per_delivered_usd": 0.0019155205857142859,
+   "tokens_by_task": {
+    "blind": {
+     "calls": 5.0,
+     "cost_usd": 0.0013205334,
+     "input_tokens": 6937.0,
+     "output_tokens": 2374.0
+    },
+    "embeddings": {
+     "calls": 62.0,
+     "cost_usd": 0.00027450000000000006,
+     "input_tokens": 13725.0,
+     "output_tokens": 0.0
+    },
+    "generation": {
+     "calls": 31.0,
+     "cost_usd": 0.034685,
+     "input_tokens": 121608.0,
+     "output_tokens": 49694.0
+    },
+    "verification": {
+     "calls": 31.0,
+     "cost_usd": 0.017354543,
+     "input_tokens": 63757.0,
+     "output_tokens": 35349.0
+    }
+   }
+  },
+  "averages": {
+   "citations_valid": 1.0,
+   "correct_first_option_rate": 0.10000000000000002,
+   "correct_longest_option_rate": 0.5166666666666667,
+   "cost_per_delivered_usd": 0.0019011084633333336,
+   "cost_usd": 0.017878192133333335,
+   "coverage": 0.75,
+   "delivery_rate": 1.0,
+   "first_pass_rejection_rate": 0.10000000000000002,
+   "latency_s": 44.586333333333336
+  },
+  "judge_averages": {},
+  "latency_p50_s": 33.811,
+  "latency_p95_s": 79.1989,
+  "generation_cost_usd": 0.0536345764,
+  "judge_cost_usd": 0.0,
+  "total_cost_usd": 0.0536345764,
+  "cache": {
+   "calls": 67,
+   "hits": 0,
+   "embedding_calls": 62,
+   "embedding_hits": 3,
+   "replayed_usd": 0.00012482,
+   "replayed_unknown": 0
+  }
+ }
+}
