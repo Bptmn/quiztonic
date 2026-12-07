@@ -158,7 +158,7 @@ def config_hash(settings: Settings) -> str:
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")
     if generation.quote_extension != "off":  # DESIGN C-51
         payload["quote_levers"] = {"quote_extension": generation.quote_extension}
-    # DESIGN C-52, C-new: on by default since C-new, so the default hash carries it; 0 drops it.
+    # DESIGN C-52, C-54: on by default since C-54, so the default hash carries it; 0 drops it.
     if generation.verification_hedge_s > 0:
         payload["latency_levers"] = {"verification_hedge_s": generation.verification_hedge_s}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
