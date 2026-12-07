@@ -34,3 +34,7 @@ Le défaut planté `wrong_passage` (citation attribuée au passage voisin) est r
 Une règle de génération (« citer la phrase qui décide de la réponse, pas seulement son contexte ») n'est essayée que si la variante passe le rejeu, dans un second test rapide avec les mêmes critères, comparé au premier.
 
 **Adoption.** Un test rapide ne mesure pas un seuil de 3 % (28 questions). Par défaut seulement si un run `dev` confirme : citations insuffisantes ≤ 3 % sur les difficiles et les moyennes, livraison ≥ 95 %, bonne réponse fausse ≤ 3 %. Plafond de la tâche : 0,60 €. Si le run `dev` n'y tient pas, la variante reste en option, éteinte, et la suite est proposée.
+
+### Ajout avant la seconde formulation (2026-12-07, après le premier rejeu)
+
+La première formulation passe les conditions 1 et 2 et échoue aux conditions 3 et 4 (repérage 66 %, faux refus 18 %). Une seconde formulation, une seule, est rejouée sur les mêmes questions, avec les mêmes quatre conditions inchangées : elle ne refuse la fidélité que pour un élément manquant que le vérifieur sait nommer, accepte les reformulations et les conclusions tirées des citations, et lève pour ce critère la consigne générale « en cas de doute, refuser ». Si elle échoue aussi, la variante reste éteinte et aucun test rapide n'est lancé.

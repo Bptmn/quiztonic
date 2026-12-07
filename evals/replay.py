@@ -105,6 +105,8 @@ class ReplayOutcome(BaseModel):
     evidence_ids: list[str] | None = None
     # Per-option verdicts of a returned verification (empty when the call failed).
     option_verdicts: list[OptionRecord] = []
+    # Rationale of each criterion the verifier failed, by failure code (empty when none failed).
+    criterion_rationales: dict[str, str] = {}
     latency_s: float | None = None  # duration of the verification call, failed ones included
 
 
@@ -278,6 +280,16 @@ async def replay_item(
             identity["latency_s"] = time.monotonic() - started
         return ReplayOutcome(**identity, accepted=None, codes=[], error=type(exc).__name__)
     identity["latency_s"] = time.monotonic() - started
+    identity["criterion_rationales"] = {
+        code: verdict.rationale
+        for code, verdict in (
+            ("faithfulness", verification.faithfulness),
+            ("distractors_plausible", verification.distractors_plausible),
+            ("difficulty_matches", verification.difficulty_matches),
+            ("self_contained", verification.self_contained),
+        )
+        if not verdict.passed
+    }
     identity["option_verdicts"] = [
         OptionRecord(
             index=verdict.index,

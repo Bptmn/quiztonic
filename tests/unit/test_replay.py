@@ -1419,3 +1419,158 @@ def test_plant_uncited_true_distractor_needs_a_passage_cited_only_for_the_other_
     assert (
         plant_defects(items, {"d": document}, ["uncited_true_distractor"], per_kind=5, seed=0) == []
     )
+
+
+async def test_quote_faithfulness_lists_the_quotes_and_overrides_the_rule() -> None:
+    from quiztonic.generation.verifier import format_quotes
+    from quiztonic.llm.prompts import fragment
+
+    document, index = await _item_env()
+    candidate = _candidate()
+    evidence = await gather_evidence(index, document, candidate.stem, candidate.options)
+    plain = build_verification_messages(
+        document, candidate, ["p-0001"], evidence, difficulty="easy", question_type="single"
+    )
+    quotes = build_verification_messages(
+        document,
+        candidate,
+        ["p-0001"],
+        evidence,
+        difficulty="easy",
+        question_type="single",
+        quote_faithfulness=True,
+    )
+    assert str(quotes[0].content) == f"{plain[0].content}\n\n{fragment('verification_quotes')}"
+    assert str(quotes[-1].content) == f"{plain[-1].content}\n\n{format_quotes(candidate)}"
+    assert "quotes alone" in fragment("verification_quotes")
+    listed = format_quotes(candidate)
+    for citation in candidate.citations:
+        line = f"[{citation.passage_id}] options {citation.supports_options}: «{citation.quote}»"
+        assert line in listed
+
+
+async def test_replay_item_passes_the_quote_faithfulness_lever() -> None:
+    document, index = await _item_env()
+    seen: list[str] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        seen.append(str(messages[-1].content))
+        return _verification()
+
+    model = ScriptedStructuredModel("m", script)
+    for lever in (False, True):
+        await replay_item(
+            model, document, index, _item(), timeout_s=5.0, item_index=0, quote_faithfulness=lever
+        )
+    assert "Quotes shown to the learner" not in seen[0]
+    assert "Quotes shown to the learner" in seen[1]
+
+
+def test_filter_items_keeps_delivered_questions_of_the_given_difficulties() -> None:
+    from evals.replay import filter_items
+
+    attempt = _item()
+    delivered_easy = _item().model_copy(update={"delivered": True})
+    delivered_hard = _item().model_copy(update={"delivered": True, "difficulty": "hard"})
+    items = [attempt, delivered_easy, delivered_hard]
+    assert filter_items(items) == items
+    assert filter_items(items, delivered_only=True) == [delivered_easy, delivered_hard]
+    assert filter_items(items, difficulties=["hard"]) == [delivered_hard]
+    assert filter_items(items, delivered_only=True, difficulties=["easy", "medium"]) == [
+        delivered_easy
+    ]
+
+
+def test_extract_replay_items_marks_delivered_questions() -> None:
+    document = DocumentReport(
+        id="doc",
+        language="fr",
+        format="plain",
+        requested=1,
+        slots=[
+            SlotRecord(
+                id="s-01",
+                zone_id=0,
+                difficulty="medium",
+                type="single",
+                replacement_of=None,
+                status="accepted",
+                attempts=2,
+                history=[_row(1, True, "faithfulness")],
+            )
+        ],
+        questions=[_question_dict()],
+    )
+    report = SuiteReport.model_construct(
+        suite="s",
+        date="2026-12-02",
+        config_hash="h",
+        judge_calibrated=False,
+        judge_note="",
+        judge_skipped=True,
+        models={},
+        prompt_versions={},
+        documents=[document],
+    )
+    attempt, delivered = extract_replay_items([("stem", report)])
+    assert not attempt.delivered and delivered.delivered
+
+
+def test_replay_stem_names_the_lever_and_the_filters() -> None:
+    from evals.replay import report_stem
+
+    base = _replay_report([], [])
+    assert "_quotes" not in report_stem(base) and "_delivered" not in report_stem(base)
+    variant = base.model_copy(
+        update={"quote_faithfulness": True, "delivered_only": True, "difficulties": ["medium"]}
+    )
+    assert "_vendor-model_quotes_delivered_medium_" in report_stem(variant)
+    markdown = replay_to_markdown(variant, total=0)
+    assert "citations seules" in markdown and "niveaux medium" in markdown
+
+
+def test_replay_cli_passes_the_lever_and_the_filters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+
+    import evals.replay as replay_module
+    import quiztonic.cli as cli_module
+    import quiztonic.wiring as wiring_module
+
+    class _Catalog:
+        async def current(self) -> Any:
+            return SimpleNamespace(ok=True, errors=[])
+
+    @asynccontextmanager
+    async def fake_wiring(settings: Settings) -> Any:
+        yield SimpleNamespace(
+            catalog=_Catalog(),
+            models=SimpleNamespace(verification=object()),
+            embeddings=object(),
+        )
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_replay(**kwargs: Any) -> ReplayReport:
+        captured.update(kwargs)
+        return _replay_report([], [])
+
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
+    monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
+    patch_measure_settings(monkeypatch, _settings)
+    base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
+    result = CliRunner().invoke(cli_module.app, base)
+    assert result.exit_code == 0, result.output
+    assert not captured["settings"].generation.quote_faithfulness
+    assert (captured["delivered_only"], captured["difficulties"]) == (False, [])
+    options = ["--quote-faithfulness", "--delivered-only", "--difficulty", "medium"]
+    result = CliRunner().invoke(cli_module.app, [*base, *options, "--difficulty", "hard"])
+    assert result.exit_code == 0, result.output
+    assert captured["settings"].generation.quote_faithfulness
+    assert (captured["delivered_only"], captured["difficulties"]) == (True, ["medium", "hard"])
