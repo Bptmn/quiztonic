@@ -1,4 +1,4 @@
-"""Grid precheck of hard questions (setting ``hard_grid``, DESIGN C-53, PRD Q-15).
+"""Grid precheck of hard questions (setting ``hard_grid``, C-53, Q-15).
 
 A hard question combines two facts from two distinct passages, but in nine cases out of ten one
 passage alone rules out every distractor (docs/research/difficulty-levels.md section 7). With

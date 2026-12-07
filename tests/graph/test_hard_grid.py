@@ -1,4 +1,4 @@
-"""Hard-question grid (setting ``hard_grid``, DESIGN C-53, PRD Q-15)."""
+"""Hard-question grid (setting ``hard_grid``, C-53, Q-15)."""
 
 from collections import defaultdict
 from collections.abc import Sequence

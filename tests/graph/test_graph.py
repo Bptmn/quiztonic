@@ -306,7 +306,7 @@ async def test_budget_exhausted_gives_partial_quiz(run: GraphRunner) -> None:
 
 async def test_deadline_stops_new_attempts(run: GraphRunner, clock: FakeClock) -> None:
     # One slot at a time: the first generation jumps past the deadline, so no other slot starts
-    # and its own verification is not sent either (DESIGN section 7.4).
+    # and its own verification is not sent either (docs/architecture.md#three-level-deadline).
     with pytest.raises(NoValidQuestion, match="deadline"):
         await run(
             gen=valid_but_clock_jumps(clock, 200),
@@ -509,7 +509,7 @@ async def test_hard_slot_gets_related_passages_from_other_zones(run: GraphRunner
 
 
 async def test_related_passages_never_overlap_the_zone(run: GraphRunner) -> None:
-    # DESIGN C-48: with a main passage, a related passage gives a hard question the two
+    # C-48: with a main passage, a related passage gives a hard question the two
     # distinct passages its precheck asks for, so it is never the zone's overlapping neighbour.
     body = " ".join(text for _, text in SECTIONS)
     document = ingest_markdown(markdown_course([("Cours", body)]))  # neighbours overlap
@@ -761,8 +761,8 @@ async def test_credit_limit_after_some_questions_gives_partial_quiz_with_warning
 async def test_embedding_errors_in_duplicate_check_keep_the_verified_question(
     run: GraphRunner, monkeypatch: pytest.MonkeyPatch, error: Exception, warnings: set[str]
 ) -> None:
-    # DESIGN section 9.4: the duplicate check is best effort, it never discards a verified
-    # question; a credit limit is still recorded, so that no attempt starts after it.
+    # docs/verification.md#duplicates: the duplicate check is best effort, it never discards a
+    # verified question; a credit limit is still recorded, so that no attempt starts after it.
     ctx = await run.context(gen=always_valid, ver=always_pass, count=1)
 
     async def failing_embedding(text: str) -> list[float]:

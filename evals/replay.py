@@ -236,7 +236,7 @@ async def replay_item(
 
     ``evidence_k`` passages are retrieved per option from ``index``, as in the product (§5.3);
     ``None`` gives the verifier every passage of the document instead, with the same prompt, and
-    needs no index. ``quote_faithfulness`` is the verifier lever of DESIGN C-50. Model failures
+    needs no index. ``quote_faithfulness`` is the verifier lever of C-50. Model failures
     and an invalid verifier output are non-verdicts (``accepted=None``).
     """
     candidate = item.candidate
@@ -393,7 +393,7 @@ class ReplayReport(BaseModel):
     seed: int | None = None  # planted runs only
     per_kind: int | None = None  # planted runs only
     wrong_passage_mean_distance: float | None = None
-    # DESIGN C-50: the verifier judged faithfulness on the quotes alone.
+    # C-50: the verifier judged faithfulness on the quotes alone.
     quote_faithfulness: bool = False
     # Item filters: only the delivered questions, only these difficulties (empty: all).
     delivered_only: bool = False

@@ -63,10 +63,11 @@ class VisionModel(Protocol):
 
 @dataclass(frozen=True)
 class ModelSet:
-    """One model per task, routed by ``QUIZTONIC_MODELS__<TASK>`` (DESIGN section 10.2)."""
+    """One model per task, routed by ``QUIZTONIC_MODELS__<TASK>``
+    (docs/models-and-costs.md#routing-per-task)."""
 
     generation: StructuredModel
     verification: StructuredModel
     judge: StructuredModel
-    blind: StructuredModel  # blind check of undetermined options (DESIGN section 9.3)
-    ocr: VisionModel | None = None  # OCR of pages without usable text (DESIGN section 4.2)
+    blind: StructuredModel  # blind check of undetermined options (docs/verification.md#blind-check)
+    ocr: VisionModel | None = None  # OCR of pages without usable text (docs/ingestion.md#pdf)

@@ -11,7 +11,8 @@ differ go to an arbitration that sees both labels as A and B in a seeded random 
    as JSON and as a readable Markdown copy.
 3. ``disputes ITEMS.jsonl A.json B.json DIR SEED``: the arbitration batch and its A/B order.
    ``strict ITEMS.jsonl A.json B.json DIR SEED``: the same batch for the items both passes call
-   hard, re-read with the explicit reading of "each of them needed" (DIFFICULTY_LEVELS.md §7.3).
+   hard, re-read with the explicit reading of "each of them needed"
+   (docs/research/difficulty-levels.md §7.3).
 4. ``final ITEMS.jsonl A.json B.json [ARBITRATION.json [STRICT.json]] OUT.json``: the reference.
    Options and support follow ``reference_labels`` (rule of GUIDE.md §10); the level is the one
    both passes gave (confidence ``high``), else the arbitration's (``low``), else left out; the
@@ -110,7 +111,8 @@ def level_disputes(items: list[Item], a: dict[str, Any], b: dict[str, Any]) -> l
 
 
 def both_hard(items: list[Item], a: dict[str, Any], b: dict[str, Any]) -> list[str]:
-    """Items both passes call hard: the strict check re-reads them (DIFFICULTY_LEVELS.md §7.3)."""
+    """Items both passes call hard: the strict check re-reads them
+    (docs/research/difficulty-levels.md §7.3)."""
     return [
         item.item
         for item in items

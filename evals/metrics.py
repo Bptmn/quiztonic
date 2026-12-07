@@ -1,4 +1,4 @@
-"""Deterministic metrics of one generated quiz (PRD section 10.1)."""
+"""Deterministic metrics of one generated quiz (docs/product.md#101-definitions)."""
 
 from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Question

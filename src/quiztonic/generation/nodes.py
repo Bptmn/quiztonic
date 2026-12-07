@@ -1,4 +1,4 @@
-"""Steps of the ``solve_slot`` subgraph and its routers (DESIGN section 7.1).
+"""Steps of the ``solve_slot`` subgraph and its routers (docs/architecture.md#structure).
 
 Every step that fails routes through ``can_retry`` (-> ``generate`` or ``give_up``). Expected
 model failures are caught inside the nodes; a node-level ``NodeTimeoutError`` (the backstop
@@ -6,8 +6,9 @@ over the adapter's own timeout) is raised by LangGraph outside the node, so ``on
 (a node error handler) records it as a ``timeout`` failure instead of failing the run.
 
 No model call is sent once the deadline has passed, and a call that the deadline cut short is
-a ``timeout`` failure that does not count against the provider (DESIGN section 7.4): only the
-provider's own failures can turn a quiz without questions into a 503.
+a ``timeout`` failure that does not count against the provider
+(docs/architecture.md#three-level-deadline): only the provider's own failures can turn a quiz
+without questions into a 503.
 
 Routers and nodes that touch the run context's shared objects (budget, deadline, collector,
 credit limit) are ``async``: LangGraph runs sync callables in a thread pool, async ones on the
@@ -150,7 +151,8 @@ def _model_call_failed(
         return _call_failed(state, failure, attempt=attempt, upstream=False)
     if isinstance(exc, TimeoutError):
         # A call's timeout is the smaller of its own and the time left: once the deadline has
-        # passed, the deadline cut it, not the provider (422/503 choice, DESIGN section 7.4).
+        # passed, the deadline cut it, not the provider (422/503 choice,
+        # docs/architecture.md#three-level-deadline).
         if ctx.deadline.expired():
             failure = Failure("timeout", "the model call was cut short by the deadline")
             return _call_failed(state, failure, attempt=attempt, upstream=False)
@@ -162,7 +164,8 @@ def _model_call_failed(
 def _past_deadline(
     state: SlotState, *, attempt: int, candidate: CandidateQuestion | None
 ) -> SlotState:
-    """The deadline passed before the step's model call: it is not sent (DESIGN section 7.4).
+    """The deadline passed before the step's model call: it is not sent
+    (docs/architecture.md#three-level-deadline).
 
     Nothing was judged and no provider failed; the candidate, if any, is kept in the history.
     """
@@ -245,7 +248,7 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
     )
     if isinstance(outcome, Failure):
         return _rejected(state, [outcome])
-    if ctx.settings.hard_grid and state["slot"].difficulty == "hard":  # DESIGN C-53
+    if ctx.settings.hard_grid and state["slot"].difficulty == "hard":  # C-53
         failure = hard_grid(_candidate(state), ctx.document, outcome)
         if failure is not None:
             return _rejected(state, [failure])

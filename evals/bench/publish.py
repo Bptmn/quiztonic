@@ -1,4 +1,4 @@
-"""Mirror a recorded quality-bench run into a LangSmith experiment (DESIGN section 15.1).
+"""Mirror a recorded quality-bench run into a LangSmith experiment (docs/quality-bench.md).
 
 Nothing is generated again: the experiment is built from the run's JSON and sent in one call to
 LangSmith's ``POST /api/v1/datasets/upload-experiment``, which the SDK does not wrap. The bench

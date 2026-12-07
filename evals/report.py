@@ -1,4 +1,4 @@
-"""Run report: per-document results, aggregation and Markdown rendering (DESIGN C-25)."""
+"""Run report: per-document results, aggregation and Markdown rendering (C-25)."""
 
 import hashlib
 from collections import Counter
@@ -25,10 +25,10 @@ CALIBRATED_JUDGE_NOTE = (
     "stem self-containment remain indicative and are not an exit criterion."
 )
 # The judge configuration measured against the bench-v1 reference on 2026-12-04 (model,
-# reasoning setting, judge.md version): PRD N-3 is met for key_exact and faithfulness only.
+# reasoning setting, judge.md version): N-3 is met for key_exact and faithfulness only.
 CALIBRATED_JUDGE = ("google/gemini-4-hydrogen", None, "03b91c2fe417")
 JUDGE_SKIPPED_NOTE = (
-    "Judge not run: it is off by default (DESIGN C-30) and `--judge` turns it on. This "
+    "Judge not run: it is off by default (C-30) and `--judge` turns it on. This "
     "report measures neither exact key nor citation faithfulness according to the judge."
 )
 
@@ -127,10 +127,10 @@ class DocumentReport(BaseModel):
     slots: list[SlotRecord] = []
     questions: list[dict[str, Any]] = []
     usage_by_task: dict[str, dict[str, float]] = {}
-    cache: CacheStats | None = None  # calls replayed from the response cache (DESIGN C-30)
+    cache: CacheStats | None = None  # calls replayed from the response cache (C-30)
     reading: DocumentReading | None = None  # None: failed, or run before readings were kept
     # Per delivered question, in order: distinct passages behind its correct options, overlapping
-    # neighbours counted once (``checks.answer_passage_count``). Empty before DESIGN C-48.
+    # neighbours counted once (``checks.answer_passage_count``). Empty before C-48.
     answer_passages: list[int] = []
 
 
@@ -241,7 +241,7 @@ def anchoring_by_difficulty(documents: Sequence[DocumentReport]) -> dict[str, di
 
 def reworded(question: dict[str, Any]) -> bool:
     """The stem and every correct option copy at most ``MEDIUM_COPIED_RUN_MAX`` consecutive words
-    of the question's quotes (medium feature (a), DESIGN C-48)."""
+    of the question's quotes (medium feature (a), C-48)."""
     quotes = [c["quote"] for c in question.get("citations", [])]
     options = question["options"]
     texts = [question.get("stem", ""), *(options[i] for i in question["correct_indices"])]
@@ -251,7 +251,7 @@ def reworded(question: dict[str, Any]) -> bool:
 def level_features_by_difficulty(
     documents: Sequence[DocumentReport],
 ) -> dict[str, dict[str, int]]:
-    """Free level features of delivered questions, keyed by difficulty (DESIGN C-48).
+    """Free level features of delivered questions, keyed by difficulty (C-48).
 
     ``reworded`` (medium feature (a)) for every question; ``one_passage`` and ``two_passages``
     (the distinct passages behind the correct options) for the questions of runs that recorded
@@ -477,7 +477,7 @@ def to_markdown(report: SuiteReport) -> str:
     )
     if cache is not None and (cache.hits or cache.embedding_hits):
         lines += [
-            "Response cache (DESIGN C-30): a replayed call reuses the cost, tokens and duration "
+            "Response cache (C-30): a replayed call reuses the cost, tokens and duration "
             "of the recorded call. The costs and latencies above are therefore those of the "
             "product without cache; only the actual spend drops.",
             "",
@@ -572,7 +572,7 @@ def to_markdown(report: SuiteReport) -> str:
             "A question is anchored when at least half of the content words of its correct "
             "answer appear in one of its citations; fully anchored when all of them do. An easy "
             "question should be: it reuses a quoted sentence. A medium question paraphrases, "
-            "and is less so (QUALITY_PHASE §2.3).",
+            "and is less so (docs/research/quality-phase.md §2.3).",
             "",
         ]
         lines += _table(
@@ -601,7 +601,7 @@ def to_markdown(report: SuiteReport) -> str:
     ]
     if report.judge_skipped:
         lines += [
-            "Judge not run: off by default (DESIGN C-30), `--judge` turns it on.",
+            "Judge not run: off by default (C-30), `--judge` turns it on.",
             "",
         ]
     elif report.judge_averages:

@@ -1,7 +1,7 @@
 """Rebuild the two PDF documents of the former ``mini`` suite from their source texts.
 
 Usage (from the repository root): ``uv run python evals/datasets/mini/make_pdfs.py OUT_DIR``.
-The ``mini`` eval suite is retired (DESIGN C-37): its documents live on, byte for byte, in the
+The ``mini`` eval suite is retired (C-37): its documents live on, byte for byte, in the
 quality bench ``evals/datasets/bench-v1/documents/mini-*``, whose manifest names this script as
 the maker of the PDFs. The script reads the source texts there and writes the PDFs to
 ``OUT_DIR``, never into the frozen folder. The output is deterministic (``invariant=1`` fixes

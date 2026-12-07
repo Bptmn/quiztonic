@@ -1,4 +1,4 @@
-"""LLM judge of delivered questions, for evaluation only (calibration: PRD N-3, DESIGN §15.1).
+"""LLM judge of delivered questions, for evaluation only (calibration: N-3, docs/quality-bench.md).
 
 ``judge_question`` grades a delivered question in a suite or benchmark run; ``judge_candidate``
 grades a candidate as generated and also returns the per-option verdicts, which the calibration
@@ -34,12 +34,13 @@ CRITERIA = (
 class JudgeVerdict:
     """The judge's grade: one pass flag per criterion, and its status for each option.
 
-    ``key_exact`` is recomputed from the option statuses by the definition of PRD §10.1: the
-    options judged correct are exactly the key. A key option judged not determinable fails it; a
-    distractor judged not determinable does not (since 2026-12-04: the strict rule, where any
-    undetermined option failed it, disagreed with the reference on its least reliable labels,
-    evals/results/bench-v1/JUDGE_CALIBRATION.md). ``options`` holds ``correct``, ``incorrect``
-    or ``not_determinable`` by option index ("" when the judge skipped one).
+    ``key_exact`` is recomputed from the option statuses by the definition of
+    docs/product.md#101-definitions: the options judged correct are exactly the key. A key option
+    judged not determinable fails it; a distractor judged not determinable does not (since
+    2026-12-04: the strict rule, where any undetermined option failed it, disagreed with the
+    reference on its least reliable labels, evals/results/bench-v1/JUDGE_CALIBRATION.md).
+    ``options`` holds ``correct``, ``incorrect`` or ``not_determinable`` by option index ("" when
+    the judge skipped one).
     """
 
     criteria: dict[str, bool]

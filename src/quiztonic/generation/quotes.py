@@ -1,4 +1,4 @@
-"""Widen a resolved quote to whole sentences (DESIGN section 9.1, C-51).
+"""Widen a resolved quote to whole sentences (docs/verification.md#deterministic-prechecks, C-51).
 
 The generator often quotes a fragment and cuts the words that decide the answer, which sit in
 the same sentence or the next one (docs/research/citation-support.md). Once a quote resolves to
@@ -122,7 +122,8 @@ _ABBREVIATIONS = frozenset(
     }
 )
 _TERMINATOR = re.compile(r"[.!?…]+|\n+")
-# Normalized text has no curly quotes, only straight ones and guillemets (DESIGN section 4.3).
+# Normalized text has no curly quotes, only straight ones and guillemets
+# (docs/ingestion.md#normalization).
 _CLOSERS = frozenset("»\"')]")
 _OPENERS = frozenset("«\"'([-\u2013\u2014•*")
 _WORD_BEFORE = re.compile(r"([^\s(\[«\"']+)$")

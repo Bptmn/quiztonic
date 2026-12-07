@@ -1,4 +1,4 @@
-"""Pictures made into the page images OCR reads, with Pillow (DESIGN sections 4.2 and 4.6).
+"""Pictures made into the page images OCR reads, with Pillow (docs/ingestion.md#pdf and #caps).
 
 A picture is opened with the listed decoders only (``formats``) and its size read from its
 header before any pixel is decoded: above ``MAX_IMAGE_PIXELS`` it is a 413. Pillow's own guard
@@ -134,7 +134,7 @@ def _png(image: Image.Image) -> bytes:
 def picture_png(image: Image.Image, side_px: int) -> bytes:
     """A grayscale picture as PNG, scaled up or down to ``side_px`` on its longest side.
 
-    The OCR chain was measured at that size (DESIGN C-36), and the default model bills an image
+    The OCR chain was measured at that size (C-36), and the default model bills an image
     the same whatever its size. Kept at its own size, a dense typed page of 1,663 pixels lost a
     third of its text, every time, where the same page at 1,754 pixels was read whole (C-41).
     """

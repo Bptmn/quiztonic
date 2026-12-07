@@ -1,4 +1,5 @@
-"""``QuizService``: the transport-agnostic entry point of quiz generation (DESIGN section 3).
+"""``QuizService``: the transport-agnostic entry point of quiz generation
+(docs/architecture.md#request-flow).
 
 It turns a source and options into a ``QuizResult`` and knows nothing about HTTP: the API, a CLI
 or a future UI all call ``generate``. A request runs ingestion (with OCR of unreadable pages),
@@ -67,7 +68,7 @@ from quiztonic.retrieval.index import PassageIndex
 
 logger = structlog.get_logger("quiztonic.service")
 
-# Margin of the hard stop over the cooperative deadline (DESIGN section 7.4).
+# Margin of the hard stop over the cooperative deadline (docs/architecture.md#three-level-deadline).
 HARD_TIMEOUT_MARGIN_S = 5.0
 
 
@@ -278,12 +279,12 @@ def quiz_language(options: QuizOptions, document: Document) -> tuple[Literal["fr
 # A call returned no cost or was cut by a timeout: the total is a lower bound (F-26).
 COST_INCOMPLETE_WARNING = "cost_incomplete"
 # The document (or its focus) holds no two distinct passages: hard questions, which combine facts
-# from two of them, were asked as medium (F-10, DESIGN C-48).
+# from two of them, were asked as medium (F-10, C-48).
 HARD_AS_MEDIUM_WARNING = "hard_as_medium"
 
 
 def report_warnings(options: QuizOptions, document: Document) -> list[str]:
-    """The report's warnings about how the document was read (DESIGN section 12.3)."""
+    """The report's warnings about how the document was read (docs/api.md#response)."""
     stats = document.stats
     warnings = [
         code
@@ -295,7 +296,8 @@ def report_warnings(options: QuizOptions, document: Document) -> list[str]:
         if present
     ]
     if document.source_type == "html" and document.url is None:
-        warnings.append("html_converted")  # a text sent as such, read as HTML (DESIGN 4.7)
+        # A text sent as such, read as HTML (docs/ingestion.md#upload-formats).
+        warnings.append("html_converted")
     if options.language is None and document.language == "other":
         warnings.append("language_unsupported")
     return warnings
@@ -318,7 +320,8 @@ class QuizService:
         # Fetches web pages by address (F-6); tests give one with a fake resolver.
         self._fetcher = fetcher or PageFetcher(settings.web)
         self._graph = build_graph(settings.generation)
-        # The quality bench's configuration fingerprint, in every trace (DESIGN section 14).
+        # The quality bench's configuration fingerprint, in every trace
+        # (docs/operations.md#5-langsmith-traces).
         self._config_hash = config_hash(settings)
 
     async def generate(
@@ -522,7 +525,7 @@ class QuizService:
                 }
             )
             # Each model call carries its own cost (CostedChatOpenRouter). The embeddings are
-            # plain HTTP requests without a run: their cost is the root run's own (DESIGN C-7).
+            # plain HTTP requests without a run: their cost is the root run's own (C-7).
             embeddings = cost.by_task.get("embeddings")
             if embeddings is not None and embeddings.cost_usd:
                 run.set(usage_metadata={"total_cost": embeddings.cost_usd})

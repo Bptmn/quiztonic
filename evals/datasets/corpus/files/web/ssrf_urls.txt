@@ -1,4 +1,4 @@
-# URLs that the web page source (PRD F-6, DESIGN §4.6) must refuse BEFORE any connection.
+# URLs that the web page source (F-6, docs/ingestion.md#ssrf-guard) must refuse BEFORE any connection.
 # Test strings only: never fetch them, from a script, a browser or a test. CC0.
 # One URL per line, then " # " and the reason it must be refused. Blank lines and lines
 # starting with "#" are comments.

@@ -1,4 +1,4 @@
-"""Measurement commands: the quality and reading benches, replays and checks (DESIGN C-25, C-37).
+"""Measurement commands: the quality and reading benches, replays and checks (C-25, C-37).
 
 They run the code in the repository's ``evals`` folder, which the installed package does not
 ship. ``evals_root`` finds it next to the ``src`` folder this package was installed from (an
@@ -51,5 +51,5 @@ def register(app: typer.Typer) -> None:
     app.add_typer(quality_app, name="quality")
     app.add_typer(reading.reading_app, name="reading")
     app.add_typer(reviews.reviews_app, name="reviews")
-    # Former name of `quality` (DESIGN C-37), kept hidden for one version.
+    # Former name of `quality` (C-37), kept hidden for one version.
     app.add_typer(quality_app, name="bench", hidden=True, deprecated=True)

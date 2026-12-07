@@ -1,4 +1,5 @@
-"""Sections and passages with exact offsets into the normalized text (DESIGN section 4.4)."""
+"""Sections and passages with exact offsets into the normalized text
+(docs/ingestion.md#sections-and-passages)."""
 
 import itertools
 import re

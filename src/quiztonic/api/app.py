@@ -80,6 +80,6 @@ def create_app(
     app.include_router(router, prefix="/v1")
     if settings.demo_enabled:
         app.include_router(demo_router)
-        if settings.demo.review_dir is not None:  # review mode (DESIGN C-49)
+        if settings.demo.review_dir is not None:  # review mode (C-49)
             app.include_router(review_router)
     return app

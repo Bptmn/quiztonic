@@ -1,4 +1,5 @@
-"""``quiztonic ocr-check``: OCR of the reading bench's scans and images, measured (DESIGN 4.2)."""
+"""``quiztonic ocr-check``: OCR of the reading bench's scans and images, measured
+(docs/ingestion.md#pdf)."""
 
 import asyncio
 from enum import StrEnum

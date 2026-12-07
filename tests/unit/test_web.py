@@ -1,5 +1,5 @@
-"""Fetching a web page behind the SSRF guards (F-6, N-14, DESIGN section 4.8). Offline: a fake
-resolver, respx in front of httpcore, httpcore's mock backend, and every socket refused."""
+"""Fetching a web page behind the SSRF guards (F-6, N-14, docs/ingestion.md#web-pages). Offline: a
+fake resolver, respx in front of httpcore, httpcore's mock backend, and every socket refused."""
 
 import gzip
 import ipaddress

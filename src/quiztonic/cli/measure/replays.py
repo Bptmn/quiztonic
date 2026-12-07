@@ -1,5 +1,5 @@
 """Replays and checks on stored runs: replay-verifier, retrieval-check, answer-check, key-rules,
-blind-solve, plus the hidden stubs of the retired ``eval`` and ``benchmark`` (DESIGN C-37).
+blind-solve, plus the hidden stubs of the retired ``eval`` and ``benchmark`` (C-37).
 """
 
 import asyncio
@@ -65,13 +65,13 @@ def refuse_mixed_profiles(
 
 RETIRED_EVAL = (
     "`quiztonic eval` is retired: the eval suites mini, fiction and long now live in the quality "
-    "bench (bench-v1, DESIGN C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
+    "bench (bench-v1, C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
     "(or `make quality-smoke`); `--judge`, `--repeat`, `--no-cache` and `--langsmith` work there."
 )
 
 
 RETIRED_BENCHMARK = (
-    "`quiztonic benchmark` is retired with the eval suites (DESIGN C-37). To compare models, run "
+    "`quiztonic benchmark` is retired with the eval suites (C-37). To compare models, run "
     "the quality bench once per configuration (QUIZTONIC_MODELS__GENERATION=... quiztonic quality "
     "run --tier dev --budget-usd 1) and compare the runs with `quiztonic quality compare`."
 )
@@ -84,7 +84,7 @@ RETIRED_BENCHMARK = (
     context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
 )
 def eval_command() -> None:
-    """Retired (DESIGN C-37): use ``quiztonic quality run --tier smoke``."""
+    """Retired (C-37): use ``quiztonic quality run --tier smoke``."""
     typer.echo(RETIRED_EVAL, err=True)
     raise typer.Exit(code=2)
 
@@ -95,7 +95,7 @@ def eval_command() -> None:
     context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
 )
 def benchmark_command() -> None:
-    """Retired (DESIGN C-37): run the quality bench per model, then ``quality compare``."""
+    """Retired (C-37): run the quality bench per model, then ``quality compare``."""
     typer.echo(RETIRED_BENCHMARK, err=True)
     raise typer.Exit(code=2)
 
@@ -139,7 +139,7 @@ def replay_verifier_command(
         bool,
         typer.Option(
             "--quote-faithfulness",
-            help="Judge faithfulness on the quotes alone (DESIGN C-50).",
+            help="Judge faithfulness on the quotes alone (C-50).",
         ),
     ] = False,
     delivered_only: Annotated[

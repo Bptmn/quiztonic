@@ -672,7 +672,7 @@ def test_answer_check_cli_passes_the_conditions(
     assert CliRunner().invoke(app, [*base, "--condition", "nope"]).exit_code == 2
 
 
-# --- necessity and level order (DESIGN C-48) --------------------------------------------------
+# --- necessity and level order (C-48) --------------------------------------------------
 
 
 def _key_index(prompt: str, key: str = "aa") -> int:

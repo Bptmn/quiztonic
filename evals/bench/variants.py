@@ -1,11 +1,11 @@
 """The same content in several formats: text PDF, DOCX, PPTX, HTML page and scanned PDF.
 
 The benchmark keeps, for a few documents, one file per format that QuizTonic reads now or will
-read in phase P1 (PRD §9), all made from one structured Markdown source. Measuring the same
-questions on each format then isolates the cost of the format itself. The files are generated
-once, reviewed and committed with their SHA-256 (``quiztonic quality build-variants``): the scan
-noise of Pillow is not seeded and rendering libraries change, so regenerating is not a way to
-reproduce them, only to build the next version.
+read in phase P1 (docs/product.md#9-constraints), all made from one structured Markdown source.
+Measuring the same questions on each format then isolates the cost of the format itself. The files
+are generated once, reviewed and committed with their SHA-256 (``quiztonic quality
+build-variants``): the scan noise of Pillow is not seeded and rendering libraries change, so
+regenerating is not a way to reproduce them, only to build the next version.
 
 The Markdown here is the small subset the benchmark sources use: ``#`` to ``###`` headings,
 paragraphs, ``-`` and ``1.`` list items, pipe tables, ``**bold**`` and ``*italic*``.

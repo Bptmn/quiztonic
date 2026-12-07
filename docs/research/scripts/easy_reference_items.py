@@ -1,4 +1,5 @@
-"""Items and blind batches for the model reference of one easy-single run (QUALITY_PHASE.md §4).
+"""Items and blind batches for the model reference of one easy-single run
+(docs/research/quality-phase.md §4).
 
 1. ``items``: every delivered question of the run becomes an annotation item
    (``evals.bench.annotate.Item``, ids ``es-0001``... or another PREFIX), written as JSONL next to
@@ -10,8 +11,9 @@
 3. ``final``: the reference from the Claude, Mistral and arbitration label files
    (``reference_labels``), plus the disputed items when no arbitration file is given yet.
 4. ``rejected``: the first attempts the LLM verifier rejected in one or more runs (ids
-   ``esr-0001``...), to measure how many sound questions it turns down (QUALITY_PHASE.md §5,
-   point 3). Precheck rejections never reached the verifier and are left out.
+   ``esr-0001``...), to measure how many sound questions it turns down
+   (docs/research/quality-phase.md §5, point 3). Precheck rejections never reached the verifier and
+   are left out.
 
 Usage (free, offline):
   PYTHONPATH=. uv run python docs/research/scripts/easy_reference_items.py items \
@@ -41,7 +43,8 @@ from quiztonic.cli.measure.annotate import _texts_as_read
 from quiztonic.cli.measure.common import load_bench, offline_settings
 
 DATASET = "bench-v1"
-# Every criterion of the LLM verifier (DESIGN section 9.2), wider than ``VERIFIER_CODES``.
+# Every criterion of the LLM verifier (docs/verification.md#llm-verifier), wider than
+# ``VERIFIER_CODES``.
 LLM_VERIFIER_CODES = frozenset(
     {"key_exact", "answer_unsupported", "distractors_plausible", "difficulty_matches",
      "self_contained"}

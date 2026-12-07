@@ -1,4 +1,5 @@
-"""Line structure of plain text, and the line rules it shares with PDF pages (DESIGN 4.3).
+"""Line structure of plain text, and the line rules it shares with PDF pages
+(docs/ingestion.md#normalization).
 
 A plain text holds either one paragraph per line (copied from a web page or a word processor),
 where every newline carries structure, or lines wrapped at a fixed width (an e-mail, a Project
@@ -23,8 +24,8 @@ _SENTENCE_END = re.compile(r"[.!?:;…][\"'»)\]]*$")
 SHORT_LINE = 0.6  # share of the margin below which a line is short
 
 _NEWLINE = re.compile(r"\r\n|\r|\n")
-# Measured on the corpus (DESIGN 4.3): no wrapped text has lines that long, while a text with
-# one paragraph per line has many.
+# Measured on the corpus (docs/ingestion.md#normalization): no wrapped text has lines that long,
+# while a text with one paragraph per line has many.
 _LONG_LINE = 150  # characters
 _LONG_SHARE = 0.2  # share of long lines, among those followed by another line
 _WINDOW = 5  # lines on each side whose longest gives the margin

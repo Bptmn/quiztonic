@@ -74,7 +74,7 @@ class Pins(BaseModel):
     judge: bool
     started_at: str
     reason: str | None = None
-    # Absent from the runs recorded before DESIGN 0.25 (C-34): compare warns instead of checking.
+    # Absent from the runs recorded before C-34: compare warns instead of checking.
     ingestion: IngestionPin | None = None
     # Request profile (evals.bench.profiles); runs recorded before profiles ran the manifest.
     profile: str = MIXED
@@ -423,12 +423,13 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
         "single-answer questions of that level (easy, medium, hard). Two runs of different "
         "profiles do not compare.",
         "",
-        '"Cache": share of model calls replayed from the response cache (DESIGN C-30), at '
+        '"Cache": share of model calls replayed from the response cache (C-30), at '
         "their recorded cost and duration; 100% means the run copies a run already made, not a "
         'new sample. "-": cache not used.',
         "",
         '"Exact key (judge)": rate of delivered questions whose key the judge confirms, per '
-        "the PRD §10.1 definition since 2026-12-04 (before, strict rule: not comparable). The "
+        "the product definition (docs/product.md#101-definitions) since 2026-12-04 (before, strict "
+        "rule: not comparable). The "
         "judge is calibrated for exact key and citation faithfulness only: "
         "`evals/results/bench-v1/JUDGE_CALIBRATION.md`.",
         "",
@@ -495,7 +496,7 @@ async def run_tier(
 ) -> list[Path]:
     """Run ``tier`` ``repeat`` times with the real services; returns the Markdown reports.
 
-    With ``cache``, run ``k`` replays the recorded answers of run ``k`` (DESIGN C-30) and the
+    With ``cache``, run ``k`` replays the recorded answers of run ``k`` (C-30) and the
     budget counts only the money actually spent. ``profile`` overrides every document's
     difficulty and type mix (``evals.bench.profiles``) and is recorded in the pins.
     """

@@ -1,4 +1,4 @@
-"""ZIP packages: format, archive safety and XML (N-14, DESIGN sections 4.6, 4.7).
+"""ZIP packages: format, archive safety and XML (N-14, docs/ingestion.md#caps, #upload-formats).
 
 A DOCX or PPTX file is a ZIP archive of XML parts (Open Packaging Conventions); so are an
 OpenDocument file (ODT, ODP) and an EPUB book, whose first entry ``mimetype`` names the format
@@ -502,7 +502,7 @@ def _typed_xml_parts(archive: zipfile.ZipFile, names: Iterable[str], advice: str
 
 
 def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULES) -> None:
-    """Bound a package before any parser opens it (N-14, DESIGN section 4.6).
+    """Bound a package before any parser opens it (N-14, docs/ingestion.md#caps).
 
     Every entry is read once and its decompressed bytes are counted as they come (the sizes
     the archive declares are not trusted): above ``max_archive_mb`` in all, or for an entry

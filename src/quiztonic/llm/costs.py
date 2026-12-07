@@ -1,7 +1,7 @@
 """Per-request cost tracking fed by LangChain callbacks and the embeddings adapter.
 
 Costs come from OpenRouter itself (the ``cost`` it returns with each answer), never from a price
-table kept here, and are summed per ``task:*`` tag (DESIGN section 11.1, C-7).
+table kept here, and are summed per ``task:*`` tag (docs/models-and-costs.md#cost-tracking, C-7).
 """
 
 from collections import Counter

@@ -1,4 +1,4 @@
-"""Hedged verification calls inside the graph (DESIGN C-52)."""
+"""Hedged verification calls inside the graph (C-52)."""
 
 import asyncio
 import time

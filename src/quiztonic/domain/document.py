@@ -29,7 +29,7 @@ class Page(FrozenModel):
 
 class Section(FrozenModel):
     """A part of the document under one heading (Markdown, Word, HTML...); passages never cross
-    a section boundary (DESIGN section 4.4)."""
+    a section boundary (docs/ingestion.md#sections-and-passages)."""
 
     id: str
     title: str | None
@@ -64,7 +64,7 @@ class Chapter(FrozenModel):
 
 class Passage(FrozenModel):
     """The unit of retrieval and citation: about 1,200 characters, overlapping its neighbours
-    inside a section (DESIGN section 4.4)."""
+    inside a section (docs/ingestion.md#sections-and-passages)."""
 
     id: str
     start: int
@@ -88,7 +88,7 @@ class DocumentStats(FrozenModel):
 
 @dataclass(frozen=True)
 class OcrTranscripts:
-    """What the OCR of a paged document's pages returned, by page number (DESIGN section 4.2).
+    """What the OCR of a paged document's pages returned, by page number (docs/ingestion.md#pdf).
 
     ``texts`` holds the raw transcription of each page the model read text on; ``empty`` the
     pages it found no readable text on; ``failed`` the pages whose call failed or ran out of

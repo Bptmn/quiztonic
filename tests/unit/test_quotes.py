@@ -1,4 +1,4 @@
-"""Widening a resolved quote to whole sentences (DESIGN C-51)."""
+"""Widening a resolved quote to whole sentences (C-51)."""
 
 import pytest
 

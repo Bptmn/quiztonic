@@ -3,7 +3,7 @@
 Used by the commands that re-run one stage with another model: ``replay-verifier``,
 ``answer-check`` and the quality bench's ``belebele`` and ``annotate-llm``. To compare models on
 whole quizzes, run the quality bench once per configuration and compare the runs
-(``quiztonic quality run`` then ``quiztonic quality compare``, DESIGN C-25).
+(``quiztonic quality run`` then ``quiztonic quality compare``, C-25).
 """
 
 from typing import Literal

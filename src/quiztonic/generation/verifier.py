@@ -1,7 +1,8 @@
 """Verifier: per-option evidence, the verification call and the aggregation of its verdicts.
 
 The verifier (a model of another family than the generator) judges each option on its own; the
-code, not the model, then decides whether the declared key holds (DESIGN section 9.3).
+code, not the model, then decides whether the declared key holds
+(docs/verification.md#aggregation-in-code).
 """
 
 from collections.abc import Sequence
@@ -83,7 +84,7 @@ def build_verification_messages(
 ) -> list[BaseMessage]:
     """Render the verification prompt for a candidate and its evidence.
 
-    ``quote_faithfulness`` (DESIGN C-50) lists the quotes after the evidence and has the verifier
+    ``quote_faithfulness`` (C-50) lists the quotes after the evidence and has the verifier
     judge faithfulness (a) on them alone (``prompts/verification_quotes.md``).
     """
     messages = render(
@@ -143,7 +144,7 @@ def aggregate(
     The key passes when the options judged correct are exactly the declared key (rule (b), §9.3):
     a distractor the verifier could not determine no longer rejects the question by itself, it is
     returned in ``Outcome.undetermined`` for the blind check. A key option it could not determine
-    is not judged correct, so it still fails the key. ``strict`` is the rule before DESIGN 0.18,
+    is not judged correct, so it still fails the key. ``strict`` is the earlier rule,
     kept for the offline tools that compare with earlier reports: any undetermined option fails
     the key and ``undetermined`` stays empty.
     """

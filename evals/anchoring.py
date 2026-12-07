@@ -1,4 +1,5 @@
-"""Anchoring: does a cited quote hold the words of the correct answer? (QUALITY_PHASE §2.3)
+"""Anchoring: does a cited quote hold the words of the correct answer?
+(docs/research/quality-phase.md §2.3)
 
 An easy question asks for a fact that one cited sentence states, and its correct option may reuse
 that sentence's words. Anchoring measures the second half for free: per correct option, the share

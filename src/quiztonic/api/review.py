@@ -1,7 +1,7 @@
 """The demo's review mode: ``POST /demo/reviews`` saves the owner's judgment of a quiz.
 
 Only there when ``QUIZTONIC_DEMO__REVIEW_DIR`` is set (``start_demo.sh`` sets it), and out of
-the OpenAPI contract like the demo page itself (DESIGN C-49).
+the OpenAPI contract like the demo page itself (C-49).
 
 The page re-sends the source with the review instead of the server keeping each upload in
 memory until a review arrives. The server then holds nothing between requests, no upload of an
@@ -15,8 +15,8 @@ name, the document, the quiz or the reviewer's comments.
 
 When the API traces (``LANGSMITH_TRACING=true``), the review's aggregate figures
 (``review_scores``: agreement rates and counts, never text) also go to LangSmith as feedback on
-the quiz's trace, without extending its retention (DESIGN section 14). The folder stays the
-reference; a failed send only logs.
+the quiz's trace, without extending its retention (docs/operations.md#5-langsmith-traces). The
+folder stays the reference; a failed send only logs.
 """
 
 import functools

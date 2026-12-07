@@ -1,4 +1,4 @@
-"""Masking of document text in LangSmith traces (PRD F-31, DESIGN section 14).
+"""Masking of document text in LangSmith traces (F-31, docs/operations.md#5-langsmith-traces).
 
 The recording clients below override only the SDK's last step before the network
 (``_create_run``, ``_update_run``): the SDK's own ``create_run`` and ``update_run`` still run, so

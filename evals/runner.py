@@ -1,4 +1,4 @@
-"""Per-document evaluation shared by the quality bench (``quiztonic quality run``, DESIGN C-25).
+"""Per-document evaluation shared by the quality bench (``quiztonic quality run``, C-25).
 
 Generate, measure and judge one manifest document; ``evals.bench.run`` loops over a tier and
 writes the run. Also loads dataset manifests for the commands that re-read recorded runs.
@@ -67,7 +67,7 @@ def _manifest_path(suite: str, datasets_dir: Path) -> Path:
 
 
 def is_benchmark(suite: str, datasets_dir: Path = DATASETS_DIR) -> bool:
-    """A frozen quality bench folder (DESIGN C-25): run it with ``quiztonic quality run``."""
+    """A frozen quality bench folder (C-25): run it with ``quiztonic quality run``."""
     path = _manifest_path(suite, datasets_dir)
     if not path.is_file():
         return False

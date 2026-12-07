@@ -209,7 +209,7 @@ class _RequestRecorder(CostTracker):
 
 
 class CachedEmbeddings(Embeddings):
-    """Embeddings replayed from the measurement commands' ``ResponseCache`` (DESIGN C-30).
+    """Embeddings replayed from the measurement commands' ``ResponseCache`` (C-30).
 
     A hit returns the recorded vectors after the recorded duration and records each recorded
     request's cost and tokens on the tracker, as the live call did; a miss calls ``inner`` and

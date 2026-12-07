@@ -1,5 +1,5 @@
-"""LangSmith trace metadata, content masking and LangGraph run configuration (DESIGN section 14,
-PRD N-18, F-31)."""
+"""LangSmith trace metadata, content masking and LangGraph run configuration
+(docs/operations.md#5-langsmith-traces, N-18, F-31)."""
 
 import dataclasses
 import hashlib
@@ -44,11 +44,11 @@ def config_hash(settings: Settings) -> str:
     """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
 
     The reasoning settings join the payload only when at least one is set, and the cost levers
-    of DESIGN C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
-    default since DESIGN 0.29, whose generation prompt changed anyway. The distractor levers
-    (DESIGN C-43, with the easy-distractor fragment's version) join it only when one is on, and so
-    does the quote-faithfulness lever of the verifier (DESIGN C-50, with its fragment's version),
-    and the widening of quotes to whole sentences (DESIGN C-51).
+    of C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
+    default since C-38, whose generation prompt changed anyway. The distractor levers
+    (C-43, with the easy-distractor fragment's version) join it only when one is on, and so
+    does the quote-faithfulness lever of the verifier (C-50, with its fragment's version),
+    and the widening of quotes to whole sentences (C-51).
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -59,38 +59,38 @@ def config_hash(settings: Settings) -> str:
     if any(value is not None for value in reasoning.values()):
         payload["reasoning"] = reasoning  # absent when unset, so earlier hashes stay valid
     generation = settings.generation
-    if generation.prompt_cache or generation.batch_size > 1:  # DESIGN C-38
+    if generation.prompt_cache or generation.batch_size > 1:  # C-38
         payload["cost_levers"] = {
             "prompt_cache": generation.prompt_cache,
             "batch_size": generation.batch_size,
         }
         if generation.batch_size > 1:
             payload["prompts"].append(f"generation_batch={prompt_version('generation_batch')}")
-    if generation.easy_distractors or generation.key_length_check:  # DESIGN C-43
+    if generation.easy_distractors or generation.key_length_check:  # C-43
         payload["distractor_levers"] = {
             "easy_distractors": generation.easy_distractors,
             "key_length_check": generation.key_length_check,
         }
         if generation.easy_distractors:
             payload["prompts"].append(f"easy_distractors={prompt_version('easy_distractors')}")
-    if generation.hard_grid:  # DESIGN C-53
+    if generation.hard_grid:  # C-53
         payload["hard_levers"] = {"hard_grid": True}
         payload["prompts"].append(f"hard_grid={prompt_version('hard_grid')}")
-    if generation.deciding_quotes:  # DESIGN C-55
+    if generation.deciding_quotes:  # C-55
         payload["quote_rules"] = {"deciding_quotes": True}
         payload["prompts"].append(f"deciding_quotes={prompt_version('deciding_quotes')}")
-    if generation.quote_faithfulness:  # DESIGN C-50
+    if generation.quote_faithfulness:  # C-50
         payload["verifier_levers"] = {"quote_faithfulness": True}
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")
-    if generation.quote_extension != "off":  # DESIGN C-51
+    if generation.quote_extension != "off":  # C-51
         payload["quote_levers"] = {"quote_extension": generation.quote_extension}
-    # DESIGN C-52, C-54: on by default since C-54, so the default hash carries it; 0 drops it.
+    # C-52, C-54: on by default since C-54, so the default hash carries it; 0 drops it.
     if generation.verification_hedge_s > 0:
         payload["latency_levers"] = {"verification_hedge_s": generation.verification_hedge_s}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
 
-# Masking (PRD F-31). A string survives only under a key that names structure (message type and
+# Masking (F-31). A string survives only under a key that names structure (message type and
 # role, model, ids, codes) or when it is a value of the pipeline's own vocabulary (difficulty,
 # question type, verdict, failure code); every other string may come from the document and
 # becomes its length. Dict keys, numbers, booleans and None always survive: they carry the
@@ -187,7 +187,7 @@ def _mask(value: Any, key: str | None, depth: int = 0) -> Any:
 
 
 def mask_content(data: Mapping[str, Any]) -> dict[str, Any]:
-    """Run inputs or outputs without the text that may come from the document (PRD F-31)."""
+    """Run inputs or outputs without the text that may come from the document (F-31)."""
     return {name: _mask(item, str(name)) for name, item in data.items()}
 
 

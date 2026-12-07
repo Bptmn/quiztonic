@@ -1,4 +1,4 @@
-"""The demo's review mode: ``POST /demo/reviews`` and the page flag (DESIGN C-49)."""
+"""The demo's review mode: ``POST /demo/reviews`` and the page flag (C-49)."""
 
 import hashlib
 import json

@@ -130,7 +130,7 @@ async def test_protected_route_requires_bearer(tclient: httpx.AsyncClient) -> No
     assert ok.json() == {"key_id": hash_api_key(KEY)[:8]}
 
 
-# Every domain error of DESIGN section 12.4, with its stable code and HTTP status.
+# Every domain error of docs/api.md#errors, with its stable code and HTTP status.
 DOMAIN_ERRORS = [
     ("InvalidRequest", "invalid_request", 400),
     ("PayloadTooLarge", "payload_too_large", 413),

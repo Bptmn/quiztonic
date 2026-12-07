@@ -1,5 +1,6 @@
-"""The product's command line without the repository (DESIGN section 2): the Docker image ships
-``src/quiztonic`` alone, so the measurement commands and ``evals`` must stay out of it."""
+"""The product's command line without the repository (docs/architecture.md#layering-rule): the
+Docker image ships ``src/quiztonic`` alone, so the measurement commands and ``evals`` must stay out
+of it."""
 
 import json
 import shutil

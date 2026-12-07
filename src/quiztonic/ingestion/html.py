@@ -1,4 +1,5 @@
-"""HTML to Markdown: the main text of a web page, or of HTML pasted as text (F-6, DESIGN 4.8).
+"""HTML to Markdown: the main text of a web page, or of HTML pasted as text (F-6,
+docs/ingestion.md#web-pages).
 
 trafilatura finds the main content and writes it as Markdown (headings, lists, tables), without
 menus, banners, sidebars and footers. It only ever extracts from the HTML given here: the page is
@@ -695,8 +696,9 @@ def html_to_markdown(html: str) -> str:
     more headings wins, the default one on a tie. Neither mode suits every page: on the corpus
     pages, the default mode dropped the section headings and part of a list of a blog post,
     which the precision mode kept, while the precision mode dropped every heading of the
-    Wikipedia article. Headings make the sections of the document (DESIGN 4.4). Each pass takes
-    about 0.1 s on the 290 KB Wikipedia page.
+    Wikipedia article. Headings make the sections of the document
+    (docs/ingestion.md#sections-and-passages). Each pass takes about 0.1 s on the 290 KB Wikipedia
+    page.
 
     A fragment (no ``<html>`` or ``<body>`` tag, as HTML pasted from an editor) is read as one
     article: it has no menu or footer to sort out, and left to itself trafilatura dropped the
@@ -724,10 +726,10 @@ def html_to_markdown(html: str) -> str:
     return _tidy(best).strip()
 
 
-# Pasted HTML (DESIGN 4.7): a text that starts like an HTML document, or that holds at least
-# five tags making up a tenth of its characters outside code. On the corpus and the quality
-# bench, the HTML pasted from a learning platform is at 22 %; every other text or Markdown file
-# is at 0.3 % at most (a Markdown file quoting HTML in its prose).
+# Pasted HTML (docs/ingestion.md#upload-formats): a text that starts like an HTML document, or that
+# holds at least five tags making up a tenth of its characters outside code. On the corpus and the
+# quality bench, the HTML pasted from a learning platform is at 22 %; every other text or Markdown
+# file is at 0.3 % at most (a Markdown file quoting HTML in its prose).
 HTML_DOCUMENT = re.compile(r"^\s*(?:<!doctype\s+html|<html[\s>])", re.IGNORECASE)
 _HTML_TAG = re.compile(
     r"</?(?:a|abbr|article|aside|b|blockquote|body|br|caption|center|cite|code|dd|del|div|dl|"

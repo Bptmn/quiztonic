@@ -1,4 +1,4 @@
-"""Fetch one web page for a quiz (F-6), behind the SSRF guards of DESIGN section 4.8.
+"""Fetch one web page for a quiz (F-6), behind the SSRF guards of docs/ingestion.md#web-pages.
 
 The server fetches the page itself, so an address could point it at a machine of its own
 network: the cloud metadata service, a database, an admin page (SSRF). The first address and

@@ -44,7 +44,7 @@ run:
 demo:
 	@./start_demo.sh $(ARGS)
 
-# Two measurement benches (DESIGN C-25, C-37):
+# Two measurement benches (C-25, C-37):
 # - reading bench: how files are read, no model, free and offline;
 # - quality bench: the frozen bench-v1 generates quizzes and measures them.
 
@@ -103,7 +103,7 @@ quality-compare:
 quality-publish:
 	uv run $(ENV_FILE) quiztonic quality publish $(RUN) $(ARGS)
 
-# Former names, kept for one version (DESIGN C-37). `make eval` ran the retired mini suite; it
+# Former names, kept for one version (C-37). `make eval` ran the retired mini suite; it
 # now runs the quality bench smoke tier, which holds the same kind of documents, under a budget.
 define deprecated
 	@echo "warning: 'make $@' is deprecated, use 'make $(1)'" >&2

@@ -1,4 +1,5 @@
-"""One LangSmith trace per quiz, and nothing else traced (DESIGN section 14, PRD N-17).
+"""One LangSmith trace per quiz, and nothing else traced (docs/operations.md#5-langsmith-traces,
+N-17).
 
 Runs are captured offline (``capture_runs``): tracing is on for the block, as in the API with
 ``LANGSMITH_TRACING=true``, and every run lands in an in-memory client. Model doubles go through

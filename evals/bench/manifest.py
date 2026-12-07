@@ -4,7 +4,7 @@ A benchmark version is a folder ``evals/datasets/bench-v<MAJOR>/`` whose ``manif
 pins every file by SHA-256. Committed files sit under ``documents/`` and ``components/``;
 downloaded files (``url`` set) go to ``downloads/``, which git ignores. ``SHA256SUMS`` lists
 the committed files, and ``tests/unit/test_bench_freeze.py`` pins its digest per version, so a
-silent change to the data fails the tests (DESIGN C-25).
+silent change to the data fails the tests (C-25).
 """
 
 import hashlib
@@ -29,7 +29,8 @@ DOWNLOADS = "downloads"
 
 Split = Literal["dev", "test"]
 FileFormat = Literal["text", "markdown", "pdf", "docx", "pptx", "html", "odt", "odp", "epub"]
-# Formats the ingestion reads today; the other variants wait for their phase (PRD §9).
+# Formats the ingestion reads today; the other variants wait for their phase
+# (docs/product.md#9-constraints).
 RUNNABLE_FORMATS: frozenset[str] = frozenset({"text", "markdown", "pdf"})
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 _SEMVER = re.compile(r"^\d+\.\d+\.\d+$")

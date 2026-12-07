@@ -1,4 +1,4 @@
-"""LangGraph generation pipeline (DESIGN section 7).
+"""LangGraph generation pipeline (docs/architecture.md#the-graph).
 
 Parent graph: ``plan`` fans out one ``Send("solve_slot")`` per slot; ``replan`` runs once the
 whole wave is done and either fans out replacements for the slots that failed or ends with
@@ -8,8 +8,8 @@ whole wave is done and either fans out replacements for the slots that failed or
 
 A step that fails sends the slot back to generation with feedback on what failed, until its
 regenerations, the attempt budget or the time run out (``give_up``). ``blind_check`` runs only
-when the verifier confirmed the key but left a distractor undetermined (rule (b), DESIGN section
-9.3).
+when the verifier confirmed the key but left a distractor undetermined (rule (b),
+docs/verification.md#blind-check).
 
 ``plan`` and ``replan`` use the run context (RNG, budget, deadline, collector) and are async so
 that LangGraph runs them on the event loop; ``dispatch`` and ``finalize`` only use the state.
@@ -70,7 +70,7 @@ class QuizState(TypedDict, total=False):
 async def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
     """Plan the initial wave: one slot per question, spread over the coverage zones."""
     ctx = runtime.context
-    # Hard slots become medium when the focus holds no two distinct passages (DESIGN C-48); the
+    # Hard slots become medium when the focus holds no two distinct passages (C-48); the
     # service adds the matching warning.
     difficulty_counts, _ = plannable_difficulty_counts(
         ctx.options.difficulty_counts(), focus_passage_list(ctx)

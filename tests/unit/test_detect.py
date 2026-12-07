@@ -1,4 +1,4 @@
-"""Upload format detection by content (DESIGN section 4.7, F-40)."""
+"""Upload format detection by content (docs/ingestion.md#upload-formats, F-40)."""
 
 import pytest
 

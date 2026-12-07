@@ -1,4 +1,4 @@
-"""Run-level request profiles of the quality bench (DESIGN C-39).
+"""Run-level request profiles of the quality bench (C-39).
 
 A profile overrides the difficulty and type mix of every document for a whole run, without
 touching the frozen manifest; runs record it, and the comparison and the replays refuse to mix

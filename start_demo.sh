@@ -8,7 +8,7 @@
 # environment win over `.env`, both in uv and in pydantic-settings, so the ephemeral hash replaces
 # the hashes of `.env` for this server only.
 #
-# The review mode is on (DESIGN C-49): the owner's reviews go to .reviews/ in the main checkout,
+# The review mode is on (C-49): the owner's reviews go to .reviews/ in the main checkout,
 # which git and Docker ignore; --no-review turns it off, QUIZTONIC_DEMO__REVIEW_DIR moves it.
 #
 # Usage: ./start_demo.sh [--port N | N] [--no-open] [--no-review] [--help]

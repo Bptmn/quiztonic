@@ -3,8 +3,8 @@
 ``uv run --env-file .env python -m quiztonic.smoke`` checks, for real and for a few
 thousandths of a dollar, that each model answers the structured output of its task and that
 OpenRouter returns its cost. It renders the real prompts, so it imports ``generation`` and
-lives outside ``llm``, which must not depend on it (the layering in DESIGN section 2). Never
-traced (DESIGN section 14).
+lives outside ``llm``, which must not depend on it (the layering in
+docs/architecture.md#layering-rule). Never traced (docs/operations.md#5-langsmith-traces).
 """
 
 import asyncio
@@ -163,6 +163,7 @@ if __name__ == "__main__":
         raise SystemExit("usage: python -m quiztonic.smoke")
     from langsmith.run_helpers import tracing_context
 
-    # A diagnostic, not a quiz: never traced, whatever LANGSMITH_TRACING says (DESIGN section 14).
+    # A diagnostic, not a quiz: never traced, whatever LANGSMITH_TRACING says
+    # (docs/operations.md#5-langsmith-traces).
     with tracing_context(enabled=False):
         asyncio.run(_smoke())

@@ -45,7 +45,7 @@ async def open_wiring(
     """Create the shared HTTP client, run the catalog check and build the ``QuizService``.
 
     A failed catalog check does not prevent startup (see ``CatalogMonitor``). ``cache`` replays
-    model and embeddings calls; only the measurement commands pass one (DESIGN C-30), never the
+    model and embeddings calls; only the measurement commands pass one (C-30), never the
     API.
     """
     install_trace_masking(settings)  # before the first traced call creates the default client

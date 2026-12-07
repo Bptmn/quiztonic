@@ -1,4 +1,5 @@
-"""The dependency rule between packages (DESIGN section 2), checked on every import.
+"""The dependency rule between packages (docs/architecture.md#layering-rule), checked on every
+import.
 
 The rule is read from the source with ``ast`` (no extra dependency), function-level imports
 included. A new top-level module must be given its place in ``ALLOWED``.
@@ -31,13 +32,13 @@ ALLOWED: dict[str, frozenset[str]] = {
     # A live diagnostic that renders the real prompts: above generation.
     "smoke": BASE | {"generation", "llm"},
     # The composition root: builds the real dependencies for the API and the CLI.
-    # It also installs the LangSmith client that masks document text (PRD F-31).
+    # It also installs the LangSmith client that masks document text (F-31).
     "wiring": BASE | {"llm", "observability.tracing", "retrieval", "service"},
     "api": BASE | {"service", "wiring"},
     # The product's command line adds the measurement commands when evals/ is there.
     "cli": BASE | {"cli.measure"},
     # The quality and reading benches, replays and checks measure the internals they reach
-    # into; the installed package leaves them out (DESIGN section 2).
+    # into; the installed package leaves them out (docs/architecture.md#layering-rule).
     "cli.measure": BASE | {"cli", "generation", "ingestion", "llm", "wiring"},
 }
 
@@ -97,7 +98,7 @@ def test_imports_follow_the_dependency_rule() -> None:
         for edge, places in edges.items()
         if edge[1] not in ALLOWED.get(edge[0], frozenset())
     }
-    assert not violations, f"imports against DESIGN section 2: {violations}"
+    assert not violations, f"imports against docs/architecture.md#layering-rule: {violations}"
 
 
 def test_the_rule_catches_a_forbidden_import() -> None:

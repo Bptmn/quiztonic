@@ -1,4 +1,4 @@
-"""Quotes widened to whole sentences before delivery (DESIGN C-51)."""
+"""Quotes widened to whole sentences before delivery (C-51)."""
 
 from collections.abc import Sequence
 

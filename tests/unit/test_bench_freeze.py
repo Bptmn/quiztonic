@@ -1,4 +1,4 @@
-"""The frozen benchmark versions (evals/datasets/bench-v*, DESIGN C-25) never change silently.
+"""The frozen benchmark versions (evals/datasets/bench-v*, C-25) never change silently.
 
 Two pins per version:
 
