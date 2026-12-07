@@ -244,6 +244,6 @@ Critères fixés avant le run (notes de la session) : la règle est « nettement
 
 Rien n'est nettement pire : la règle vaut pour tous les niveaux, sans distinction.
 
-**Décision** : `QUIZTONIC_GENERATION__DECIDING_QUOTES` est actif par défaut (DESIGN C-new). Les runs faits avant gardent leur empreinte de configuration (la règle n'y entre que quand elle est active), mais le run mélangé de référence du jeu `dev` ne reflète plus le code : à refaire au prochain jalon. Dépense : 0,72 $ (0,62 €), dans le plafond de 0,81 $.
+**Décision** : `QUIZTONIC_GENERATION__DECIDING_QUOTES` est actif par défaut (DESIGN C-55). Les runs faits avant gardent leur empreinte de configuration (la règle n'y entre que quand elle est active), mais le run mélangé de référence du jeu `dev` ne reflète plus le code : à refaire au prochain jalon. Dépense : 0,72 $ (0,62 €), dans le plafond de 0,81 $.
 
 **Limites.** Une seule lecture, faite par un modèle de la même famille que le générateur ; le test rapide des moyennes porte sur 28 questions. Le seuil du produit (3 %) n'est pas atteint : il reste 10 % de citations insuffisantes dans la lecture stricte.

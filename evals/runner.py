@@ -153,7 +153,7 @@ def config_hash(settings: Settings) -> str:
     if generation.hard_grid:  # DESIGN C-53
         payload["hard_levers"] = {"hard_grid": True}
         payload["prompts"].append(f"hard_grid={prompt_version('hard_grid')}")
-    if generation.deciding_quotes:  # DESIGN C-new
+    if generation.deciding_quotes:  # DESIGN C-55
         payload["quote_rules"] = {"deciding_quotes": True}
         payload["prompts"].append(f"deciding_quotes={prompt_version('deciding_quotes')}")
     if generation.quote_faithfulness:  # DESIGN C-50
