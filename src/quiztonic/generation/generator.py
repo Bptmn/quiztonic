@@ -31,14 +31,16 @@ DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
         "is needed"
     ),
     "medium": (
-        "comprehension or application of one passage: the learner must understand the passage, "
-        "not spot its words, through at least one of (a) the fact stated in other words (the "
-        "stem and the correct option copy at most four consecutive words of the passage, names "
-        "and technical terms aside), (b) a relation the passage explains (cause, consequence, "
-        "purpose, comparison or order), (c) a new example or application of a rule or "
-        "definition the passage gives, (d) linking two or more sentences of the passage. One "
-        "passage establishes the answer; a second cited passage may only be its overlapping "
-        "neighbour"
+        "comprehension or application of one passage: no single sentence states the answer, "
+        "so the learner must work it out from what the passage says, through at least one of "
+        "(a) linking facts that two or more separate sentences of the passage state, none of "
+        "which answers alone, (b) a cause, consequence, purpose, comparison or order that "
+        "follows from the passage but that no sentence states outright, (c) a case or example "
+        "that the passage does not describe, to which a rule or definition of the passage "
+        "applies. A fact, cause or relation that one sentence states, even in other words, does "
+        "not qualify. The stem and the correct option are in other words than the passage (at "
+        "most four consecutive copied words, names and technical terms aside). One passage "
+        "establishes the answer; a second cited passage may only be its overlapping neighbour"
     ),
     "hard": (
         "analysis across passages: the learner must combine at least two facts that sit in at "

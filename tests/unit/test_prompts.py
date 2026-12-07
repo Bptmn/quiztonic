@@ -111,11 +111,16 @@ def test_levels_are_defined_by_what_the_learner_does() -> None:
     assert easy.startswith("recognition of one fact that the passages state explicitly in one")
     assert "two consecutive sentences at most" in easy and "reuse the sentence's words" in easy
     assert medium.startswith("comprehension or application of one passage")
+    # A reworded stated fact or a stated cause read as easy to the reference annotators (medium
+    # level agreement 30 %): no sentence may state a medium answer, even in other words.
     for feature in (
-        "at most four consecutive words",
-        "cause, consequence, purpose, comparison or order",
-        "a new example or application",
-        "linking two or more sentences",
+        "no single sentence states the answer",
+        "two or more separate sentences of the passage state, none of which answers alone",
+        "cause, consequence, purpose, comparison or order that follows from the passage but "
+        "that no sentence states outright",
+        "a case or example that the passage does not describe",
+        "even in other words, does not qualify",
+        "at most four consecutive copied words",
         "One passage establishes the answer",
         "overlapping neighbour",
     ):
@@ -190,6 +195,8 @@ def test_generation_prompt_says_how_to_reach_each_level() -> None:
     assert "in your own words" in guidance
     assert "never from trick wording, an ambiguous key or obscure trivia" in text
     assert "no other passage except its overlapping neighbour" in guidance
+    assert "check that no sentence of the passages answers the stem on its own" in guidance
+    assert "Cite every sentence the answer needs" in guidance
     assert "or equivalents in $language" not in text and "or equivalents in fr" in text
 
 
