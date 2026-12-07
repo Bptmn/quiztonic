@@ -1,3 +1,12 @@
+"""FastAPI application factory.
+
+``create_app`` builds the app around one ``QuizService``: the lifespan opens the real wiring
+(HTTP clients, model catalog, embeddings) once, unless tests pass a fake ``service`` and
+``catalog``. Middleware order matters: the request context (request and trace ids) wraps
+everything, so every log line and problem response carries them; the body limit rejects
+oversized uploads before a route reads them.
+"""
+
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 

@@ -1,3 +1,8 @@
+"""structlog configuration: JSON or aligned console lines, with request and trace ids.
+
+Log lines never carry document content or keys; tests check this.
+"""
+
 import logging
 import os
 import sys
