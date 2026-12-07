@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability (privately) / Signaler une faille (en privé)
+    url: https://github.com/Bptmn/quiztonic/security/advisories/new
+    about: Never in a public issue. / Jamais dans une issue publique.
+  - name: Tester guide / Guide du testeur
+    url: https://github.com/Bptmn/quiztonic/blob/main/docs/TESTER.en.md
+    about: How to run QuizTonic with your own OpenRouter key. / Lancer QuizTonic avec sa propre clé OpenRouter.

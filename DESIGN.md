@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.49 (historique des versions en fin de document ; état du projet : [docs/STATUS.md](docs/STATUS.md)) |
+| **Version** | 0.51 (historique des versions en fin de document ; état du projet : [docs/STATUS.md](docs/STATUS.md)) |
 | **Date** | 2026-12-07 |
 | **Référence** | [PRD.md](PRD.md) v0.28 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -829,6 +829,7 @@ Le propriétaire juge des quiz faits sur ses propres documents, depuis la page `
 - **Enregistrement** : un dossier par relecture, `<date>_<8 hexa>/`, écrit à part puis renommé (complet ou absent) : `review.json` (`ReviewRecord` : source avec nom d'origine, chemin de la copie, SHA-256 et taille ; options demandées ; réponse complète de l'API, rapport compris ; relecture ; version, commit et état du dépôt, réglages non secrets qui façonnent un quiz : modèles, raisonnement, génération, OCR, plafonds, web) et `source/` (copie du fichier sous un nom assaini, ou `text.md`). Dossiers créés en mode `0700`.
 - **Journaux** : l'événement `review_saved` donne l'identifiant de la relecture, le type de source, la taille, le nombre de questions et de questions comptées, la trace du quiz et l'identifiant de clé ; jamais le nom du fichier, le document, le quiz ni les commentaires (test).
 - **Analyse** : `quiztonic reviews summary` (`cli/measure/reviews.py`, présent seulement dans un checkout, §2), gratuit et hors ligne, lit `.reviews/` du dépôt principal (`--dir` pour un autre dossier) et écrit dans le terminal seulement : accord des verdicts avec la réponse annoncée par type de question et par niveau (par option, par question entière, et le sens des désaccords : bonne réponse jugée fausse, mauvaise réponse jugée vraie, indéterminable), matrice niveau annoncé × niveau ressenti, nombre de chaque étiquette par niveau, étiquettes d'ensemble, répartition des choix de difficulté ; `--comments` ajoute les commentaires. Rien n'est écrit dans `evals/results/`.
+- **Retour des testeurs** (v0.51) : les testeurs lancent QuizTonic chez eux, avec leur propre clé OpenRouter (`docs/TESTER.md`). `quiztonic reviews summary --share` imprime les mêmes agrégats en Markdown, à coller dans le formulaire « Retour de test » du dépôt : versions et commits, modèles, type de chaque source (genre, et extension pour un fichier), questions livrées sur demandées, coût et durée médians par quiz, codes d'avertissement. Il n'imprime ni énoncé, ni option, ni citation, ni nom de fichier, ni adresse de page, ni chemin local ; les commentaires seulement avec `--comments`, précédés d'un rappel de ne pas recopier le document (un test le vérifie).
 
 ## 13. Configuration
 
@@ -1174,4 +1175,5 @@ Le plan d'implémentation détaillé, étape par étape avec ses tests, sera ré
 | 0.48 | 2026-12-07 | Doublement des vérifications bloquées activé par défaut à 20 s (C-54), 0 l'éteint. §7.5 et §13 : le défaut. §11.3 : pire temps de trois runs `dev`, 81 s en moyenne. | Confirmation demandée après C-52 (`docs/research/LATENCY.md`, §5.4) |
 | 0.49 | 2026-12-07 | Citations qui décident, activées par défaut (C-55). §8.1 : règle `deciding_quotes.md` à la fin des consignes de génération, par `QUIZTONIC_GENERATION__DECIDING_QUOTES`. §13 : le réglage. Les citations des questions difficiles qui ne prouvent pas la réponse baissent des deux tiers sur le jeu `dev`, sans perte ailleurs. | Citations qui prouvent toute la réponse (`docs/research/CITATION_SUPPORT.md` §7) |
 | 0.50 | 2026-12-07 | Coût réel dans LangSmith et empreinte de configuration dans chaque trace (C-56, C-7 complété). §14 : `usage_metadata.total_cost` sur chaque appel de modèle et sur le run racine (embeddings), `config_hash` et métadonnées numériques de fin. | Étape 1 de `docs/research/LANGSMITH.md` : LangSmith affichait un coût nul pour les trois modèles par défaut |
+| 0.51 | 2026-12-07 | Retour des testeurs sans leurs documents. §12.6 : `quiztonic reviews summary --share`, agrégats en Markdown pour le formulaire « Retour de test », sans énoncé, citation, nom de fichier ni chemin. | Publication du dépôt : les testeurs utilisent leur propre clé, sans instance hébergée (`docs/OPEN_SOURCE.md`) |
 | 0.next | 2026-12-07 | Chiffres agrégés d'une relecture de la démo envoyés en *feedback* sur la trace du quiz quand l'API trace, sans prolonger sa conservation (§14). | Étape 3 de `docs/research/LANGSMITH.md` : voir les relectures à côté du coût et de la configuration |
