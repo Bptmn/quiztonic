@@ -3,6 +3,7 @@
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Sequence
 
 from quiztonic.domain.errors import DocumentTooLong
 
@@ -54,23 +55,41 @@ def check_length_before_normalizing(raw: str, max_chars: int, factor: int = RAW_
     NFKC length of each distinct character times its count (canonical reordering may undo a
     composition, by a character or two at most, never 18 times).
     """
+    check_texts_before_normalizing((raw,), max_chars, factor)
+
+
+def _nfkc_length_bound(text: str) -> int:
+    """The length of ``text`` in NFKC, give or take a character or two, without normalizing
+    it (``check_length_before_normalizing``)."""
+    if text.isascii() or unicodedata.is_normalized("NFKC", text):
+        return len(text)
+    counts = Counter(text)
+    return sum(count * len(unicodedata.normalize("NFKC", char)) for char, count in counts.items())
+
+
+def check_texts_before_normalizing(
+    texts: Sequence[str], max_chars: int, factor: int = RAW_FACTOR, *, what: str = "The text"
+) -> None:
+    """``check_length_before_normalizing`` for texts normalized one by one into one document
+    (the pages of a PDF or of a presentation), bounded together: no number of pages each under
+    the limit adds up to more. ``what`` names them in the message."""
     limit = factor * max_chars
     advice = f"{factor} times the maximum of {max_chars} characters of text. Send a part of it."
-    if len(raw) > limit:
+    length = sum(len(text) for text in texts)
+    if length > limit:
         raise DocumentTooLong(
-            f"The text holds more than {limit} characters before cleaning, {advice}"
+            f"{what} holds more than {limit} characters before cleaning, {advice}"
         )
-    if raw.isascii() or len(raw) * _NFKC_MAX_GROWTH <= limit:
+    if length * _NFKC_MAX_GROWTH <= limit:
         return
-    if unicodedata.is_normalized("NFKC", raw):
-        return
-    counts = Counter(raw)
-    grown = sum(count * len(unicodedata.normalize("NFKC", char)) for char, count in counts.items())
-    if grown > limit:
-        raise DocumentTooLong(
-            f"The text holds more than {limit} characters once its compatibility characters "
-            f"(ligatures, ligated words) are expanded, {advice}"
-        )
+    grown = 0
+    for text in texts:
+        grown += _nfkc_length_bound(text)
+        if grown > limit:
+            raise DocumentTooLong(
+                f"{what} holds more than {limit} characters once its compatibility characters "
+                f"(ligatures, ligated words) are expanded, {advice}"
+            )
 
 
 def normalize_text(raw: str, *, keep_line_breaks: bool = False) -> str:

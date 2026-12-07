@@ -1,11 +1,11 @@
 # État du projet
 
-> Page tenue à jour par chaque pull request qui change une version, un réglage par défaut, une mesure de référence ou une décision en attente. Dernière mise à jour : 2026-12-04.
+> Page tenue à jour par chaque pull request qui change une version, un réglage par défaut, une mesure de référence ou une décision en attente. Dernière mise à jour : 2026-12-07.
 
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.27 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.39 (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.27 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.40 (comment).
 - **Le jeu `dev` du banc qualité a de nouveau une référence valide** (2026-12-04), mesurée sur le code actuel, OCR et cache des consignes compris : 98 % des questions livrées, 0,0018 € par question. Le jeu `test` n'en a pas (voir « Mesures de référence »).
 - **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Sur nos propres questions, le vérifieur garde 99 % des bonnes questions quand on lit son verdict sur la bonne réponse, 92 % en comptant tous ses motifs. Un premier levier sur les mauvaises réponses n'a rien apporté : il reste éteint. Sur les faits inventés, la devinabilité vient surtout de documents qui suivent le monde réel, pas d'un écho entre l'énoncé et la réponse ; ce chantier est en pause. Les deux indicateurs de la définition de « facile » sont mesurés : l'ancrage (les mots de la bonne réponse sont dans sa citation) sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule vérifie la citation, pas le niveau, et reste une mesure à la demande (0,48 € pour ces quatre mesures). Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Une question coûte environ 0,0018 €** (0,02 € le quiz de 10 questions) depuis le cache des consignes de génération, actif par défaut : environ 15 % de moins qu'avant ([COST_LEVERS.md](research/COST_LEVERS.md)).
@@ -16,7 +16,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.27 | Sous-titres, livres EPUB et documents OpenDocument acceptés en upload (F-41) |
-| [DESIGN.md](../DESIGN.md) | 0.39 | Sous-titres SRT et WebVTT, livres EPUB, documents et présentations OpenDocument ; citations avec l'instant d'une vidéo ou le chapitre d'un livre (0.39, C-46) |
+| [DESIGN.md](../DESIGN.md) | 0.40 | Trois plafonds de plus contre les fichiers piégés : pages web trop chargées en balises, mémoire des fichiers Word et PowerPoint, texte des PDF et des présentations avant le nettoyage (0.40, C-47) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -37,7 +37,8 @@ L'historique détaillé est en fin de chaque document.
   - images de texte PNG, JPEG et WebP (photo de cours, capture d'écran, page scannée), lues par OCR comme une page PDF, environ 0,0013 € par image (F-36, DESIGN 0.34) ;
   - pages web par leur adresse : seul le texte principal est gardé, chaque citation donne l'adresse de la page ; le serveur ne lit que des pages du web public, en HTML, 5 Mo et 10 secondes au plus ; les pages construites par JavaScript ne sont pas lues ; le HTML collé dans le champ texte est converti de la même façon (F-6, DESIGN 0.35).
   - comportement à l'échéance et en cas de panne revu (revue du 2026-12-04) : aucun appel de modèle ne part après l'échéance, et un quiz vide à l'échéance répond 422 au lieu de 503 ; une question vérifiée n'est plus perdue quand le contrôle de doublons ne répond pas (avertissement `duplicate_check_skipped`) ; une faute de frappe dans un réglage imbriqué (`QUIZTONIC_MODELS__GENERATON`) arrête le démarrage au lieu d'être ignorée ;
-  - sous-titres de vidéo (SRT, WebVTT), livres EPUB, documents et présentations OpenDocument (ODT, ODP), avec les mêmes contrôles contre les fichiers piégés que Word et PowerPoint ; une citation d'un sous-titre donne l'instant de la vidéo, une citation d'un livre son chapitre ; une diapositive OpenDocument qui ne montre qu'une image est ignorée et signalée, sans OCR ; un livre sous DRM est refusé avec un message clair (F-41, DESIGN 0.39).
+  - sous-titres de vidéo (SRT, WebVTT), livres EPUB, documents et présentations OpenDocument (ODT, ODP), avec les mêmes contrôles contre les fichiers piégés que Word et PowerPoint ; une citation d'un sous-titre donne l'instant de la vidéo, une citation d'un livre son chapitre ; une diapositive OpenDocument qui ne montre qu'une image est ignorée et signalée, sans OCR ; un livre sous DRM est refusé avec un message clair (F-41, DESIGN 0.39) ;
+  - trois protections de plus contre les fichiers construits pour occuper le serveur, sans effet sur les fichiers réels : une page web (adresse, HTML collé ou fichier texte) de plus de 50 000 balises, ou aux balises imbriquées trop profondément, est refusée avant l'extraction de son texte, qui aurait pris des minutes ou des Go ; un fichier Word ou PowerPoint ne peut plus faire lire plus de 400 000 nœuds XML, même en renommant ses parties ou en les déclarant comme de simples octets ; le texte des pages d'un PDF ou d'une présentation est borné avant le nettoyage, comme celui des autres formats (DESIGN 0.40).
 - **Pas encore** :
   - flashcards (F-29) ;
   - instance publique (question Q-1, itération 3) ; elle exigera, en plus de la limite de débit, un pare-feu de sortie qui empêche le serveur de lire une machine de son propre réseau par une adresse de page web (DESIGN §4.8) ;

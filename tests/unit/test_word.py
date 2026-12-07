@@ -1,13 +1,18 @@
 """Word files read as Markdown (F-39, DESIGN section 4.7)."""
 
+import io
+import re
 import socket
+import zipfile
 from pathlib import Path
 
 import pytest
+from lxml import etree
 
 from evals.corpus.ooxml import docx
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentUnreadable
+from quiztonic.ingestion import word
 from quiztonic.ingestion.sources import FileSource, ingest
 from quiztonic.ingestion.word import read_docx
 from tests.support.office import W, docx_bytes, item, para, rezip, run, table
@@ -190,6 +195,77 @@ def test_external_relationships_are_never_followed(monkeypatch: pytest.MonkeyPat
 def test_ole_object_is_ignored_and_the_text_read() -> None:
     data, _ = docx("ole_object")
     assert "Les listes en Python" in read_docx(data, Limits())
+
+
+_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+_DOCUMENT_RELS = "word/_rels/document.xml.rels"
+_CONTENT_TYPES = "[Content_Types].xml"
+_RELATED = ["styles", "numbering", "footnotes", "endnotes"]
+
+
+def _with_every_part() -> bytes:
+    """A Word file whose text changes without any one of its styles, numbering, footnotes and
+    endnotes."""
+    calls = '<w:r><w:footnoteReference w:id="1"/></w:r><w:r><w:endnoteReference w:id="1"/></w:r>'
+    body = para("Chapter", "Heading1") + item("Point", 1) + para(run("Text") + calls)
+    return docx_bytes(body, footnotes={1: "A footnote."}, endnotes={1: "An endnote."})
+
+
+def _moved(data: bytes, kind: str, declared: str | None) -> tuple[bytes, bytes]:
+    """``data`` with its ``kind`` part moved to ``word/f.bin``, a name no reader takes for XML,
+    and declared as ``declared`` for the ``bin`` extension; with ``declared`` None, without its
+    relationship (the part absent). And the bytes of the part."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        rels = archive.read(_DOCUMENT_RELS).decode()
+        types = archive.read(_CONTENT_TYPES).decode()
+        found = re.search(rf'<Relationship [^>]*Type="{_REL}/{kind}"[^>]*/>', rels)
+        assert found is not None
+        old = found.group(0)
+        target = re.search(r'Target="([^"]+)"', old)
+        assert target is not None
+        blob = archive.read(f"word/{target.group(1)}")
+    if declared is None:
+        return rezip(data, {_DOCUMENT_RELS: rels.replace(old, "").encode()}), blob
+    new = old.replace(target.group(0), 'Target="f.bin"')
+    types = types.replace(
+        "</Types>", f'<Default Extension="bin" ContentType="{declared}"/></Types>'
+    )
+    changes: dict[str, bytes | None] = {
+        _DOCUMENT_RELS: rels.replace(old, new).encode(),
+        _CONTENT_TYPES: types.encode(),
+        f"word/{target.group(1)}": None,
+        "word/f.bin": blob,
+    }
+    return rezip(data, changes), blob
+
+
+@pytest.mark.parametrize("kind", _RELATED)
+def test_a_related_part_declared_as_bytes_is_never_parsed_and_reads_as_absent(
+    kind: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # check_archive counts and checks only the parts named or declared as XML: a reader that
+    # parsed this one would read nodes nothing bounded (7,000,000 nodes: 2.7 s, 1.6 GB).
+    data = _with_every_part()
+    absent, _ = _moved(data, kind, declared=None)
+    assert read_docx(absent, Limits()) != read_docx(data, Limits())  # the part shows in the text
+    as_bytes, blob = _moved(data, kind, declared="application/octet-stream")
+    parsed: list[bytes] = []
+    parse_xml = word.parse_xml
+
+    def spy(blob: bytes, *args: str) -> etree._Element:
+        parsed.append(blob)
+        return parse_xml(blob, *args)
+
+    monkeypatch.setattr(word, "parse_xml", spy)
+    assert read_docx(as_bytes, Limits()) == read_docx(absent, Limits())
+    assert blob not in parsed
+
+
+@pytest.mark.parametrize("kind", _RELATED)
+def test_a_related_part_declared_as_xml_is_read_whatever_its_name(kind: str) -> None:
+    data = _with_every_part()
+    as_xml, _ = _moved(data, kind, declared="application/xml")
+    assert read_docx(as_xml, Limits()) == read_docx(data, Limits())
 
 
 def test_package_python_docx_cannot_open_is_unreadable() -> None:

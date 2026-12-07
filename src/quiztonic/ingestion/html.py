@@ -13,8 +13,11 @@ The HTML is untrusted (a fetched page, pasted text, a book's chapter), so nothin
 more than linear time in its size. libxml2's HTML tree builder walks a tag's attributes to add
 each new one: a page of tags with thousands of distinct attributes takes minutes to parse, so
 ``parse_html`` counts them first with libxml2's own tokenizer, which is linear, and refuses such
-a page (``count_attributes``). The cleaning pass reads every text once and sets each text of the
-tree once, never growing a string piece by piece.
+a page (``count_markup``). The cleaning pass reads every text once and sets each text of the
+tree once, never growing a string piece by piece. trafilatura is neither linear nor frugal: a
+page reaches it only if its elements, its elements and attributes together, and the depths of
+its elements added up stay within ``PAGE_MAX_ELEMENTS``, ``PAGE_MAX_NODES`` and
+``PAGE_MAX_DEPTHS``, counted by the same tokenizer before the tree.
 """
 
 import codecs
@@ -23,6 +26,7 @@ import copy
 import re
 import warnings
 from collections.abc import Callable, Iterator
+from typing import NamedTuple
 
 import charset_normalizer
 import lxml.html
@@ -90,6 +94,25 @@ _SPACE_RUN = re.compile(r"\s+")
 # took 35 s to parse into a tree, while its tokenizer alone read it in 0.03 s.
 _FEW_ATTRIBUTES = 32
 _ATTRIBUTE_PAIRS = 1 << 22
+# choix par défaut: the elements of a page trafilatura may read, and its elements and attributes
+# together, counted by libxml2's tokenizer before the tree is built (``count_markup``).
+# trafilatura's time grows with the elements, faster than linearly on a flood of paragraphs (its
+# readability fallback and an XPath over the text of every paragraph): 100,000 short paragraphs,
+# 2 MB, took 14 s on a laptop of 2026, and a 5 MB page of them would take minutes. Its memory
+# grows with the attributes too, which it copies and serializes: a 5 MB page of tags of 31
+# attributes, under the pair budget above, took 2 GB. The largest real pages measured
+# (Wikipedia's "Paris" and "France", 3 MB) hold 28,000 elements and 102,000 elements and
+# attributes, read in 0.9 s with 86 MB. At these caps, the page shapes measured (paragraphs,
+# links, tables, headings, lists) read in 3 to 7 s, and the most attributes take about 230 MB.
+# trafilatura's time grows with the depth of the elements too, as it weighs each block by its
+# descendants: 40,000 paragraphs inside 250 nested blocks took 13 s, 40,000 links inside 100
+# nested blocks 18 s. The cost follows the depths of the elements added up (each element counts
+# its ancestors and itself), about 1 µs per level for a paragraph and 4 µs for a link. The real
+# pages measured reach 460,000 (Wikipedia's "Paris", 28,000 elements nested 16 deep on average)
+# and 36 levels; at the cap, 50,000 elements nested 20 deep on average, links read in 6 s.
+PAGE_MAX_ELEMENTS = 50_000
+PAGE_MAX_NODES = 200_000
+PAGE_MAX_DEPTHS = 1_000_000
 _DOCUMENT_TAG = re.compile(r"<(?:html|body)[\s>]", re.IGNORECASE)
 
 # Markdown escapes trafilatura writes before punctuation (``\[1\]``): the text is read by a
@@ -298,53 +321,121 @@ def count_visible(text: str) -> int:
     return len(_SPACE_RUN.sub("", text))
 
 
-class _AttributeCount:
-    """A parser target: libxml2 tokenizes the page and reports each start tag with its
-    attributes, duplicates already merged, without building the tree."""
+class MarkupCount(NamedTuple):
+    """The elements of an HTML text, the attributes of their tags, and the depths of the
+    elements added up (the root's is 1, its children's 2), as libxml2 builds them."""
 
-    __slots__ = ("attributes", "pairs")
+    elements: int
+    attributes: int
+    depths: int
 
-    def __init__(self) -> None:
+
+_SEND_TEXT = "Send its text as plain text or Markdown."
+
+
+class _MarkupCounter:
+    """A parser target: libxml2 tokenizes the page and reports each element it would build, with
+    its attributes, duplicates already merged, without building the tree. Past a maximum, it
+    raises at once: the parser stops there, and the rest of the page is never read."""
+
+    __slots__ = (
+        "attributes",
+        "depth",
+        "depths",
+        "elements",
+        "max_depths",
+        "max_elements",
+        "max_nodes",
+        "pairs",
+    )
+
+    def __init__(
+        self, max_elements: int | None, max_nodes: int | None, max_depths: int | None
+    ) -> None:
+        self.elements = 0
         self.attributes = 0
+        self.depth = 0  # the elements open, the one starting included
+        self.depths = 0
         self.pairs = 0  # the squares of the attribute counts of tags of 32 and more
+        self.max_elements = max_elements
+        self.max_nodes = max_nodes
+        self.max_depths = max_depths
 
     def start(self, tag: str, attrib: dict[str, str]) -> None:
         count = len(attrib)
+        self.elements += 1
         self.attributes += count
+        self.depth += 1
+        self.depths += self.depth
         if count >= _FEW_ATTRIBUTES:
             self.pairs += count * count
+            if self.pairs > _ATTRIBUTE_PAIRS:
+                raise PayloadTooLarge(
+                    f"The HTML holds tags with too many attributes (more than {_FEW_ATTRIBUTES} "
+                    f"each, and far more in all than any real page). {_SEND_TEXT}"
+                )
+        if self.max_elements is not None and self.elements > self.max_elements:
+            raise PayloadTooLarge(
+                f"The page holds more than {self.max_elements} HTML elements, the maximum (the "
+                "largest real pages hold about 30000): finding its main text would take too "
+                f"long. {_SEND_TEXT}"
+            )
+        if self.max_nodes is not None and self.elements + self.attributes > self.max_nodes:
+            raise PayloadTooLarge(
+                f"The page holds more than {self.max_nodes} HTML elements and attributes, the "
+                "maximum (the largest real pages hold about 100000): reading it would take too "
+                f"much memory. {_SEND_TEXT}"
+            )
+        if self.max_depths is not None and self.depths > self.max_depths:
+            raise PayloadTooLarge(
+                "The page nests its HTML elements too deeply: their depths add up to more than "
+                f"{self.max_depths}, the maximum (the largest real pages reach about 460000), "
+                f"and finding its main text would take too long. {_SEND_TEXT}"
+            )
+
+    def end(self, tag: str) -> None:
+        self.depth -= 1
 
     def close(self) -> None:
         return None
 
 
-def count_attributes(html: str) -> int:
-    """The attributes of the tags of ``html``, as libxml2's HTML parser reads them: counted by
+def count_markup(
+    html: str,
+    *,
+    max_elements: int | None = None,
+    max_nodes: int | None = None,
+    max_depths: int | None = None,
+) -> MarkupCount:
+    """The elements and attributes of ``html``, as libxml2's HTML parser builds them: counted by
     its own tokenizer, without the tree, in linear time, so that no comment, raw text or quote
-    can hide a tag from the count. HTML whose tags hold so many attributes that building the
-    tree would take long is a 413 ``payload_too_large``."""
-    count = _AttributeCount()
+    can hide a tag from the count. A 413 ``payload_too_large`` for HTML whose tags hold so many
+    attributes that building the tree would take long, that holds more than ``max_elements``
+    elements or ``max_nodes`` elements and attributes, or whose elements' depths add up to more
+    than ``max_depths``: the count stops there.
+    """
+    count = _MarkupCounter(max_elements, max_nodes, max_depths)
     parser = etree.HTMLParser(target=count, no_network=True)
     # An empty document has nothing to count.
     with contextlib.suppress(etree.ParserError, etree.XMLSyntaxError):
         etree.fromstring(_XML_DECLARATION.sub("", html, count=1), parser)
-    if count.pairs > _ATTRIBUTE_PAIRS:
-        raise PayloadTooLarge(
-            f"The HTML holds tags with too many attributes (more than {_FEW_ATTRIBUTES} each, "
-            "and far more in all than any real page). Send its text as plain text or Markdown."
-        )
-    return count.attributes
+    return MarkupCount(count.elements, count.attributes, count.depths)
+
+
+def count_attributes(html: str) -> int:
+    """The attributes of the tags of ``html`` (``count_markup``)."""
+    return count_markup(html).attributes
 
 
 def parse_html(html: str, *, counted: bool = False) -> lxml.html.HtmlElement | None:
     """The page as an lxml tree, without comments or processing instructions; None if empty.
 
     The libxml2 HTML parser reads no external entity and opens no network connection. HTML whose
-    tags hold too many attributes is refused before it (``count_attributes``), unless the caller
-    ran ``count_attributes`` on this very text (``counted``).
+    tags hold too many attributes is refused before it (``count_markup``), unless the caller
+    counted this very text (``counted``).
     """
     if not counted:
-        count_attributes(html)
+        count_markup(html)
     parser = lxml.html.HTMLParser(remove_comments=True, remove_pis=True, no_network=True)
     try:
         return lxml.html.document_fromstring(_XML_DECLARATION.sub("", html, count=1), parser)
@@ -610,10 +701,20 @@ def html_to_markdown(html: str) -> str:
     A fragment (no ``<html>`` or ``<body>`` tag, as HTML pasted from an editor) is read as one
     article: it has no menu or footer to sort out, and left to itself trafilatura dropped the
     headings and a list of the corpus fragment.
+
+    A page of more than ``PAGE_MAX_ELEMENTS`` elements, or ``PAGE_MAX_NODES`` elements and
+    attributes, or whose elements' depths add up to more than ``PAGE_MAX_DEPTHS``, is a 413
+    ``payload_too_large`` before its tree is built.
     """
     if not _DOCUMENT_TAG.search(html):
         html = f"<html><body><article>{html}</article></body></html>"
-    root = parse_html(html)
+    count_markup(
+        html,
+        max_elements=PAGE_MAX_ELEMENTS,
+        max_nodes=PAGE_MAX_NODES,
+        max_depths=PAGE_MAX_DEPTHS,
+    )
+    root = parse_html(html, counted=True)
     if root is None:
         return ""
     clean(root)

@@ -8,6 +8,7 @@ from pptx.util import Inches
 from evals.corpus.ooxml import pptx as corpus_pptx
 from quiztonic.config import Limits
 from quiztonic.domain.errors import (
+    DocumentTooLong,
     DocumentUnreadable,
     NoTextDetected,
     PayloadTooLarge,
@@ -23,6 +24,7 @@ from tests.support.office import (
     slide_with,
     text_box,
 )
+from tests.support.timing import assert_fast
 
 SENTENCE = "Les planètes telluriques sont petites, denses et rocheuses comme la Terre. "
 
@@ -123,6 +125,14 @@ def test_too_many_slides_is_413_before_reading_them() -> None:
         text_box(slide_with(prs, layout=6), SENTENCE)
     with pytest.raises(TooManyPages, match="4 slides, above the maximum of 3"):
         read(save(prs), max_pages=3)
+
+
+def test_slides_of_ligated_words_are_413_before_their_text_is_normalized() -> None:
+    # U+FDFA is 18 characters in NFKC: 300,000 of them, 0.9 MB in a slide, made 5.4 million.
+    prs = presentation()
+    text_box(slide_with(prs, "Titre"), "\ufdfa" * 300_000)
+    with pytest.raises(DocumentTooLong, match="The text of the presentation holds"):
+        assert_fast(lambda: read(save(prs)), before="5.4 million characters normalized")
 
 
 def test_damaged_deck_is_unreadable() -> None:

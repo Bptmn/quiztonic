@@ -13,11 +13,12 @@ network.
 
 import codecs
 import io
+import posixpath
 import re
 import struct
 import zipfile
 import zlib
-from collections.abc import Callable, Iterator, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 from typing import Literal
@@ -233,12 +234,48 @@ def _refused(detail: str, advice: str = _SAVE_AGAIN) -> DocumentUnreadable:
     return DocumentUnreadable(f"{detail}, refused for safety; {advice}.")
 
 
+# choix par défaut (F-41): the markup an OpenDocument file or an EPUB book may hold (each
+# content part, or its whole reading order), and the nodes it may parse into, counted before
+# any parser. libxml2 keeps about 130 bytes per element or text and 250 per attribute: 16 MiB
+# of empty elements or attributes, which a 200 KB archive can hold, would take 0.5 to 0.7 GB.
+# The count is an upper bound read from the markup: its "<" (each element, end tag or text
+# needs one) and its attributes. The corpus' largest real file, a 2 MB presentation, counts
+# about 77,000; at the cap, a file of empty elements or attributes takes about 100 MB.
+# The same node cap holds for all the XML parts of a Word or PowerPoint file together, which
+# python-docx and python-pptx parse at once, with no cap of their own: 100 MB of decompressed
+# XML could hold 50 million nodes. The corpus' largest real ones count 64,000 (a Word file) and
+# 250,000 (a deck of 355 slides, refused for its slides).
+MARKUP_MAX_BYTES = 16 * 1024 * 1024
+MARKUP_MAX_NODES = 400_000
+
+
+def check_nodes(counted: int, maximum: int = MARKUP_MAX_NODES) -> int:
+    """``counted``, or a 413 above ``maximum``."""
+    if counted > maximum:
+        raise PayloadTooLarge(
+            f"The file holds more than {maximum} XML or HTML tags and attributes, the maximum. "
+            "Send a shorter file, or its text as plain text or Markdown."
+        )
+    return counted
+
+
+def count_xml_nodes(blob: bytes, counted: int = 0, maximum: int = MARKUP_MAX_NODES) -> int:
+    """``counted`` plus the nodes of an XML part, before it is parsed: its "<" and its "=" (in
+    XML, every attribute has one); above ``maximum``, 413."""
+    return check_nodes(counted + blob.count(b"<") + blob.count(b"="), maximum)
+
+
 @dataclass(frozen=True)
 class ArchiveRules:
     """What ``check_archive`` refuses in a package beyond the bounds common to all of them.
 
     ``markers`` are refused in the entries ``scanned`` selects (``what`` names them in the
     message); ``embedded`` matches the nested archives allowed; ``advice`` ends the messages.
+    ``xml_parts`` are the entries an XML parser reads, in UTF-8 or UTF-16 only; with
+    ``typed_parts``, so are those ``[Content_Types].xml`` declares as XML, whatever their name,
+    which are scanned too (python-docx and python-pptx parse a part by its declared type). With
+    ``max_nodes``, the nodes of all these parts are counted in their bytes (``count_xml_nodes``)
+    and bounded together.
     """
 
     markers: tuple[bytes, ...]
@@ -246,16 +283,37 @@ class ArchiveRules:
     what: str
     embedded: re.Pattern[str] | None
     advice: str
-    xml_parts: Callable[[str], bool]  # the entries an XML parser reads: UTF-8 or UTF-16 only
+    xml_parts: Callable[[str], bool]
+    typed_parts: bool = False
+    max_nodes: int | None = None
+
+
+def _xml_name(name: str) -> bool:
+    return name.lower().endswith(_XML_SUFFIXES)
+
+
+def _xml_type(content_type: str) -> bool:
+    """Whether a declared content type is XML: it ends in ``xml``, its parameters left out
+    (``application/xml``, ``...document.main+xml``, ``text/xml; charset=utf-8``)."""
+    return content_type.split(";")[0].strip().lower().endswith("xml")
+
+
+def office_xml_part(name: str, content_type: str) -> bool:
+    """Whether ``check_archive`` bounds and checks the part ``name`` (its archive entry) of a
+    Word or PowerPoint file, declared as ``content_type``, as XML: by its name or by its type.
+    A reader parses no other part as XML: it would read nodes that nothing counted."""
+    return _xml_name(name) or _xml_type(content_type)
 
 
 OFFICE_RULES = ArchiveRules(
     markers=_DTD_MARKERS,
-    scanned=lambda name: name.lower().endswith(_XML_SUFFIXES),
+    scanned=_xml_name,
     what="declares a DTD or an entity, which Office never writes",
     embedded=_EMBEDDED_PACKAGE,
     advice=_SAVE_AGAIN,
-    xml_parts=lambda name: name.lower().endswith(_XML_SUFFIXES),
+    xml_parts=_xml_name,
+    typed_parts=True,
+    max_nodes=MARKUP_MAX_NODES,
 )
 # Every entry is scanned: a content document may have any name its manifest gives it.
 OPEN_DOCUMENT_RULES = ArchiveRules(
@@ -311,33 +369,6 @@ def open_archive(data: bytes, limits: Limits, advice: str = _SAVE_AGAIN) -> zipf
         archive.close()
         raise _too_many_entries(entries, limits)
     return archive
-
-
-# choix par défaut (F-41): the markup an OpenDocument file or an EPUB book may hold (each
-# content part, or its whole reading order), and the nodes it may parse into, counted before
-# any parser. libxml2 keeps about 130 bytes per element or text and 250 per attribute: 16 MiB
-# of empty elements or attributes, which a 200 KB archive can hold, would take 0.5 to 0.7 GB.
-# The count is an upper bound read from the markup: its "<" (each element, end tag or text
-# needs one) and its attributes. The corpus' largest real file, a 2 MB presentation, counts
-# about 77,000; at the cap, a file of empty elements or attributes takes about 100 MB.
-MARKUP_MAX_BYTES = 16 * 1024 * 1024
-MARKUP_MAX_NODES = 400_000
-
-
-def check_nodes(counted: int, maximum: int = MARKUP_MAX_NODES) -> int:
-    """``counted``, or a 413 above ``maximum``."""
-    if counted > maximum:
-        raise PayloadTooLarge(
-            f"The file holds more than {maximum} XML or HTML tags and attributes, the maximum. "
-            "Send a shorter file, or its text as plain text or Markdown."
-        )
-    return counted
-
-
-def count_xml_nodes(blob: bytes, counted: int = 0, maximum: int = MARKUP_MAX_NODES) -> int:
-    """``counted`` plus the nodes of an XML part, before it is parsed: its "<" and its "=" (in
-    XML, every attribute has one); above ``maximum``, 413."""
-    return check_nodes(counted + blob.count(b"<") + blob.count(b"="), maximum)
 
 
 def read_entry(
@@ -439,6 +470,37 @@ def _entries(archive: zipfile.ZipFile, advice: str) -> Iterator[zipfile.ZipInfo]
         yield info
 
 
+def _extension(name: str) -> str:
+    """The extension of a part name, as the Open Packaging libraries read it: none for
+    ``_rels/.rels``, ``xml`` for ``word/document.xml``."""
+    return posixpath.splitext("/" + name)[1].removeprefix(".").lower()
+
+
+def _typed_xml_parts(archive: zipfile.ZipFile, names: Iterable[str], advice: str) -> list[str]:
+    """The entries among ``names`` that ``[Content_Types].xml`` declares as XML, as python-docx
+    and python-pptx read it: the type declared for the part's name, case ignored, else for its
+    extension. An XML type ends in ``xml`` (``application/xml``, ``...main+xml``)."""
+    if _CONTENT_TYPES not in archive.namelist():
+        return []  # python-docx and python-pptx open no package without it
+    root = parse_xml(read_entry(archive, _CONTENT_TYPES, _CONTENT_TYPES_MAX_BYTES, advice), advice)
+    overrides = {
+        override.get("PartName", "").lower(): override.get("ContentType", "")
+        for override in root.iter(f"{_CT_NS}Override")
+    }
+    defaults = {
+        default.get("Extension", "").lower(): default.get("ContentType", "")
+        for default in root.iter(f"{_CT_NS}Default")
+    }
+    typed = []
+    for name in names:
+        kind = overrides.get("/" + name.lower())
+        if kind is None:
+            kind = defaults.get(_extension(name))
+        if kind is not None and _xml_type(kind):
+            typed.append(name)
+    return typed
+
+
 def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULES) -> None:
     """Bound a package before any parser opens it (N-14, DESIGN section 4.6).
 
@@ -450,6 +512,10 @@ def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULE
     package in a Word or PowerPoint file) and a scanned entry that holds one of the ``rules``'
     markers (a DTD or an entity in Office XML, an entity declaration anywhere in an
     OpenDocument file or an EPUB book) are refused (422 ``document_unreadable``).
+
+    In a Word or PowerPoint file, an entry its content types declare as XML is an XML part
+    whatever its name, and the nodes of all the XML parts together are bounded by
+    ``rules.max_nodes`` (413), counted in their bytes as they are read (``ArchiveRules``).
     """
     max_bytes = limits.max_file_mb * 1024 * 1024
     if len(data) > max_bytes:
@@ -460,13 +526,19 @@ def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULE
     budget = limits.max_archive_mb * 1024 * 1024
     total = 0
     advice = rules.advice
+    max_nodes = rules.max_nodes
+    nodes = 0  # of the XML parts read so far
+    # The other entries of a package whose content types say which are XML, until they do:
+    # first bytes, nodes counted, whether a marker was seen.
+    pending: dict[str, tuple[bytes, int, bool]] = {}
     with open_archive(data, limits, advice) as archive:
         for info in _entries(archive, advice):
             if info.is_dir():
                 continue
             scanned = rules.scanned(info.filename)
             xml_part = rules.xml_parts(info.filename)
-            read, head, tail = 0, b"", b""
+            looked = scanned or rules.typed_parts
+            read, head, tail, counted, marked = 0, b"", b"", 0, False
             try:
                 with archive.open(info) as handle:
                     while chunk := handle.read(_READ_CHUNK):
@@ -485,22 +557,42 @@ def check_archive(data: bytes, limits: Limits, rules: ArchiveRules = OFFICE_RULE
                                 f"{limits.max_archive_ratio} times, the maximum."
                             )
                         head = head or chunk[:_XML_HEAD]
-                        if scanned:
+                        if max_nodes is not None:
+                            counted += chunk.count(b"<") + chunk.count(b"=")
+                            if xml_part:
+                                check_nodes(nodes + counted, max_nodes)
+                        if looked and not marked:
                             window = tail + chunk
                             if any(marker in window for marker in rules.markers):
-                                raise _refused(
-                                    f"The archive entry {info.filename} {rules.what}", advice
-                                )
+                                if scanned:
+                                    raise _refused(
+                                        f"The archive entry {info.filename} {rules.what}", advice
+                                    )
+                                marked = True  # refused if its content type is XML
                             tail = window[-_DTD_WINDOW:]
             except _READ_ERRORS as error:
                 raise _damaged(f"The archive entry {info.filename} cannot be read.", advice) from (
                     error
                 )
-            if xml_part and head and not utf_xml(head):
-                raise _other_encoding(f"The archive entry {info.filename}", advice)
+            if xml_part:
+                if head and not utf_xml(head):
+                    raise _other_encoding(f"The archive entry {info.filename}", advice)
+                nodes += counted
+            elif rules.typed_parts:
+                pending[info.filename] = (head, counted, marked)
             embedded = rules.embedded is not None and rules.embedded.match(info.filename)
             if head.startswith(_ARCHIVE_SIGNATURES) and not embedded:
                 raise _refused(f"The archive holds another archive ({info.filename})", advice)
+        typed = _typed_xml_parts(archive, pending, advice) if rules.typed_parts else []
+    for name in typed:
+        head, counted, marked = pending[name]
+        if marked:
+            raise _refused(f"The archive entry {name} {rules.what}", advice)
+        if head and not utf_xml(head):
+            raise _other_encoding(f"The archive entry {name}", advice)
+        nodes += counted
+    if max_nodes is not None:
+        check_nodes(nodes, max_nodes)
 
 
 def markdown_table(rows: Sequence[Sequence[str]]) -> list[str]:
