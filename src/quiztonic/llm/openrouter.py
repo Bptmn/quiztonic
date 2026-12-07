@@ -224,7 +224,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
     verification: StructuredModel = build(
         settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
     )
-    if settings.generation.verification_hedge_s is not None:  # DESIGN C-52
+    if settings.generation.verification_hedge_s > 0:  # DESIGN C-52, C-new
         verification = HedgedModel(verification, after_s=settings.generation.verification_hedge_s)
     return ModelSet(
         generation=build(settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation),
