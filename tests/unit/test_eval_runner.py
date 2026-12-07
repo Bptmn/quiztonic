@@ -227,6 +227,7 @@ def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
     unset = settings.model_copy(deep=True)
     unset.reasoning.blind = None  # the only effort set by default (blind check, ``low``)
     unset.generation.prompt_cache = False  # cost lever on by default since DESIGN 0.29 (C-38)
+    unset.generation.verification_hedge_s = 0  # latency lever on by default since C-new
     assert config_hash(unset) == legacy_hash
     tuned = unset.model_copy(deep=True)
     tuned.reasoning.verification = "low"

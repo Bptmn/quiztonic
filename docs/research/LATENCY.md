@@ -1,6 +1,6 @@
 # Où part le temps d'un quiz, et comment baisser le pire temps
 
-> **État au 2026-12-07** : N-7 n'est pas encore tenu : 95 s au dernier run `dev`, contre 97 s pour la référence. Le plafond de questions traitées en parallèle passe de 10 à 20 (adopté). Le doublement des vérifications bloquées existe en réglage, mais il reste éteint : un run ne passe pas la règle de décision fixée d'avance. Ce qui fait encore le pire temps, ce sont les questions refusées plusieurs fois de suite (§6).
+> **État au 2026-12-07** : le plafond de questions traitées en parallèle passe de 10 à 20, et le doublement des vérifications bloquées est **allumé par défaut** (20 s). Sur trois runs `dev` payés, le pire temps moyen est de 81 s, sous les 90 s de N-7, contre 97 et 107 s sans le doublement. Un run sur trois dépasse encore 90 s (95 s), à cause de questions refusées plusieurs fois de suite (§6).
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | **Exigence** | N-7 : au plus 90 s par document ; mesurée par le pire temps du banc qualité (p95 par document, jeu `dev`, profil mélangé) |
 | **Référence** | `2026-12-07_dev_47c6db2c_nojudge` : p50 44 s, p95 97 s (références précédentes 106 s et 120 s ; bruit d'un run à l'autre d'environ ±20 s) |
 | **Base** | DESIGN 0.44, benchmark `bench-v1` 1.2.0, niveau `dev` (16 documents, 182 questions) |
-| **Dépense** | 0,78 $ (0,67 €) : un test rapide et deux runs `dev` payés ; les rejeux ont coûté moins d'un centime |
+| **Dépense** | 1,61 $ (1,39 €) en deux temps : 0,78 $ (0,67 €) pour le diagnostic et les deux leviers (un test rapide, deux runs `dev`), puis 0,83 $ (0,71 €) pour la confirmation du doublement (deux runs `dev` et un test de réponse) ; les rejeux ont coûté moins d'un centime |
 | **Taux** | 1 $ = 0,86 € pour toutes les conversions de ce document |
 
 ## 1. En bref
@@ -19,9 +19,9 @@
   - **les refus en chaîne** : une question refusée trois fois, puis sa remplaçante refusée à son tour.
 - **Le pire temps du banc, c'est le deuxième document le plus lent.** Avec 16 documents, il suffit que deux d'entre eux tombent sur l'un de ces cas.
 - **Adopté : 20 questions à la fois au lieu de 10.** Un quiz de 20 questions démarre d'un seul coup. Sur un rejeu exact et gratuit de la référence, le pire temps passe de 80 à 72 s, sans aucun autre changement : mêmes questions, même coût.
-- **En réglage, éteint : doubler une vérification qui ne répond pas après 20 s.** C'est la pratique de référence contre les appels bloqués. Sur le run payé, il s'est déclenché une fois, la copie a répondu en 6 s, et il n'y a eu aucun appel coupé (contre 4 au run précédent). Mais ce run fait 95 s : le gain mesuré est de 1 s, loin des 10 s demandés, parce que les deux documents les plus lents ont été ralentis par des refus en chaîne. Sur les 16 runs enregistrés, la simulation prédit 81 s en moyenne au lieu de 97 s.
-- **Qualité et coût tenus.** 181 questions livrées sur 182 ; les questions refusées au premier essai passent de 17,6 % à 18,2 % ; le coût par question baisse de 4 %.
-- **Ce qui reste, et à décider.** Le pire temps dépend maintenant surtout des refus en chaîne, donc de la qualité du premier jet des questions difficiles, travaillée dans une autre session. Allumer le doublement par défaut coûte moins de 1 % : c'est à décider sur un second run (§6).
+- **Adopté après confirmation : doubler une vérification qui ne répond pas après 20 s.** C'est la pratique de référence contre les appels bloqués. Un premier run payé ne gagnait que 1 s (95 s) : ses deux documents les plus lents avaient été ralentis par des refus en chaîne. Deux runs de plus, fixés d'avance avec leur règle, donnent 79 et 69 s. **Moyenne des trois : 81 s**, contre 97 s (référence) et 107 s (20 à la fois, sans doublement). Le doublement s'est déclenché 15 fois en trois runs ; la copie a répondu 12 fois avant l'original. La simulation sur les 16 runs enregistrés prédisait 81 s.
+- **Qualité et coût tenus.** 544 questions livrées sur 545 (99,8 %). Questions refusées au premier essai : 16,5 % en moyenne, contre 17,6 et 19,2 % sans le doublement. Bonnes réponses retrouvées avec la seule phrase citée : 97,9 %, contre 97,5 %. Coût par question : 0,0020 $, 7 % de moins que la référence.
+- **Ce qui reste.** Le pire temps dépend maintenant surtout des refus en chaîne, donc de la qualité du premier jet des questions difficiles. Un run sur trois dépasse encore 90 s pour cette raison.
 - **À faire chez Baptiste.** Le fichier `.env` local fixe encore `QUIZTONIC_GENERATION__MAX_CONCURRENCY=10`, recopié de l'ancien `.env.example`. Tant que cette ligne y reste, le nouveau défaut ne s'applique ni à `make run`, ni aux runs du banc, ni à Docker. Il faut la passer à 20 ou la supprimer.
 
 ## 2. Méthode : rejouer un run, gratuitement, avec un chronomètre
@@ -107,14 +107,15 @@ Un levier par mécanisme, en commençant par le moins cher et le plus éprouvé.
 
 Le plafond de questions traitées en même temps passe de 10 à 20, la taille du plus grand quiz (`QUIZTONIC_GENERATION__MAX_CONCURRENCY`, DESIGN C-52). Les questions d'un quiz de 20 ne font plus la queue. Rien d'autre ne change : mêmes appels, mêmes réponses, même coût. Le seul risque est la limite de débit du fournisseur, qui n'a donné aucune erreur sur les deux runs payés ; le réglage reste ajustable.
 
-### 4.2 Doubler une vérification qui ne répond pas (en réglage, éteint)
+### 4.2 Doubler une vérification qui ne répond pas (adopté après confirmation)
 
 C'est la « requête doublée » décrite par Google (Dean et Barroso, *The Tail at Scale*, 2013), la pratique de référence contre une queue de latence faite de rares appels coincés : si un appel n'a pas répondu après un délai choisi au-delà des appels normaux, on envoie la même demande une seconde fois, on garde la première réponse et on annule l'autre. Ici, une vérification qui n'a pas répondu après 20 s (99,5 % répondent avant) est renvoyée ; la copie répond en 5 s environ, au lieu de laisser la question attendre 60 s puis être réécrite.
 
 - Le surcoût est faible par construction : la copie ne part que sur 1 à 2 % des vérifications, qui pèsent 30 % du coût d'un quiz ; au pire, moins de 1 % de plus. Une copie annulée peut quand même être facturée par le fournisseur, comme un appel coupé par le délai aujourd'hui.
 - Le délai global ne change pas : la copie reçoit le temps qui reste avant les 60 s, et n'est pas envoyée s'il reste moins de 5 s.
 - Les appels de rédaction ne sont pas doublés : ils sont lents parce qu'ils écrivent beaucoup, pas parce qu'ils sont coincés (§3.3.2), et une copie coûterait autant que l'original.
-- Réglage : `QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S` (vide = éteint).
+- Réglage : `QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S`, 20 par défaut ; 0 l'éteint.
+- Limite connue, côté mesures seulement : un rejeu depuis le cache ne reproduit pas exactement un appel doublé. La copie est rangée dans le cache sous un second numéro, et l'original bloqué n'y est jamais. Au rejeu, l'original repart donc en direct, et il est payé : environ 2 % des vérifications.
 
 Autres pistes écartées pour cette étape : baisser le délai de 60 s (une vérification lente mais saine serait perdue, et la question réécrite) ; changer de modèle de vérification (une décision de qualité, pas de latence) ; le remplacement en continu prévu par DESIGN C-8 (le rejeu montre que l'attente de fin de vague ne coûte presque rien : la question qui échoue est en général la dernière de sa vague, §3.3.3).
 
@@ -141,7 +142,7 @@ Le second run payé (`801e2fcf`) double les *vérifications* après 20 s. Le dou
 - `mdn-fr-redirections` : 111 s, 14 tentatives pour 8 questions, deux questions difficiles abandonnées puis remplacées ; l'échéance arrive avant la dernière, 7 questions sur 8 ;
 - `long-fr-thiers-revolution` : 90 s, 26 tentatives pour 20 questions.
 
-Le pire temps mesuré, 95 s, ne gagne que 1 s sur la référence. La règle fixée d'avance demande 90 s ou 10 s de mieux : **le doublement reste en réglage, éteint.** La simulation sur les 16 runs enregistrés ([`latency_hedge_sim.py`](scripts/latency_hedge_sim.py)) suppose qu'une question doublée finit `60 − 20 − 5 = 35 s` plus tôt par appel coupé. Elle prédit un pire temps moyen de 81 s au lieu de 97 s, et 10 runs sur 16 sous les 90 s au lieu de 4. Sur la référence elle-même, elle prédit 71 s.
+Le pire temps mesuré, 95 s, ne gagne que 1 s sur la référence. La règle fixée d'avance demande 90 s ou 10 s de mieux : sur ce seul run, **le doublement restait en réglage, éteint**. Deux runs de plus l'ont fait adopter (§5.4). La simulation sur les 16 runs enregistrés ([`latency_hedge_sim.py`](scripts/latency_hedge_sim.py)) suppose qu'une question doublée finit `60 − 20 − 5 = 35 s` plus tôt par appel coupé. Elle prédit un pire temps moyen de 81 s au lieu de 97 s, et 10 runs sur 16 sous les 90 s au lieu de 4. Sur la référence elle-même, elle prédit 71 s.
 
 ### 5.3 Garde-fous de qualité et de coût
 
@@ -151,10 +152,30 @@ Le pire temps mesuré, 95 s, ne gagne que 1 s sur la référence. La règle fix�
 - **Coût par question** : 0,0022 $ contre 0,0023 $, soit −4 %. Le doublement ajoute au plus un appel de vérification sur cent.
 
 
+### 5.4 Confirmation du doublement : trois runs
+
+Un run de chaque configuration ne suffisait pas à trancher, avec environ ±20 s de bruit d'un run à l'autre. Deux runs `dev` payés de plus ont donc été faits avec le doublement, sans cache, pour que les blocages soient réels et non rejoués. La règle a été fixée avant les runs : adopter si la moyenne des trois pires temps est d'au plus 90 s, avec au moins 98 % de questions livrées, des refus au premier essai et des mauvaises réponses livrées dans le bruit, et au plus 5 % de coût en plus.
+
+| Run (même configuration, `801e2fcf`) | Médiane | Pire temps (p95) | Livrées | Refusées au 1er essai | Bonne réponse retrouvée avec la phrase citée | Doublements (copie gagnante) | Appels coupés à 60 s | Coût par question |
+|---|---|---|---|---|---|---|---|---|
+| `2026-12-07_dev_801e2fcf_nojudge` | 45 s | 95 s | 181/182 | 18,2 % | 179/181 | 1 (1) | 0 | 0,0022 $ |
+| `2026-12-07_dev_801e2fcf_nojudge-2` | 41 s | 79 s | 182/182 | 17,3 % | 176/182 | 11 (8) | 1 | 0,0020 $ |
+| `2026-12-07_dev_801e2fcf_nojudge-3` | 42 s | 69 s | 182/182 | 14,1 % | 177/182 | 3 (3) | 0 | 0,0019 $ |
+| **Moyenne, doublement allumé** | 43 s | **81 s** | 99,8 % | 16,5 % | 97,9 % | 5 | 0,3 | 0,0020 $ |
+| Référence `47c6db2c` (10 à la fois) | 44 s | 97 s | 182/182 | 17,6 % | 177/182 | — | 1 | 0,0023 $ |
+| `3349b5aa` (20 à la fois, sans doublement) | 45 s | 107 s | 181/182 | 19,2 % | 177/181 | — | 4 | 0,0021 $ |
+
+- **Pire temps** : 81 s en moyenne, sous les 90 s. Le doublement est adopté par défaut. Deux runs sur trois sont sous 90 s. Le troisième (95 s) doit son pire temps à des refus en chaîne, pas à un blocage.
+- **Ce qui s'est passé pendant les blocages** : le run 2 est tombé sur une rafale, avec 11 vérifications sans réponse après 20 s. La copie a répondu la première 8 fois, entre 23 et 30 s après le début de l'appel ; l'original a fini par répondre 2 fois. Une seule fois les deux requêtes sont restées bloquées jusqu'à 60 s, et la question a été réécrite. Sans le doublement, ces 10 questions auraient chacune attendu 60 s, puis été réécrites.
+- **Mauvaises réponses livrées** : le banc ne les compte pas sans juge. On a mesuré à la place, pour quelques centimes ([rapport `answer-check`](../../evals/results/bench-v1/components/2026-12-07_answer_openai-gpt-oss-120b_95b87a92_cited-sentence.md), condition « phrase citée seule »), si un modèle retrouve la bonne réponse en ne lisant que la phrase citée : 97,9 % avec le doublement, 97,5 % sans, donc pas d'écart. C'est attendu : la copie est la même demande au même vérifieur, à température 0, et elle ne change que le moment de la réponse. Les refus du vérifieur pour une mauvaise réponse marquée juste (10, 7 et 4, contre 6 et 6) sont des questions réécrites, pas livrées.
+- **Coût** : 0,0020 $ par question, contre 0,0023 $ (référence) et 0,0021 $. Les 15 copies représentent environ 2 % des vérifications. Le coût baisse quand même, parce qu'une question qui n'est pas réécrite après un blocage économise une rédaction.
+- **Comparaison appariée par document** (`quiztonic quality compare`, trois runs avec le doublement contre la référence et `3349b5aa`, gratuite) : aucun échec bloquant. Livraison stable (+0,1 point) ; refus au premier essai −1,9 point (intervalle à 95 % de −7,9 à +4,2) ; coût par question −0,0002 $ (de −0,0003 à −0,0001 $) ; temps moyen d'un document −3,8 s (de −13 à +5,5 s). Le doublement agit sur les rares documents bloqués, donc sur le pire temps, pas sur la moyenne.
+- **À lire avec prudence** : l'écart avec les runs sans doublement mêle le doublement, le plafond de 20 et le bruit. Il n'y a qu'un run à 20 sans doublement (107 s, avec 4 blocages). La règle portait sur la moyenne des runs avec doublement, qui la passe nettement.
+
 ## 6. Ce qui reste
 
-- **Les refus en chaîne** font maintenant le pire temps. Sur le dernier run, les deux documents les plus lents ont tous deux eu une question difficile refusée trois fois. Ce mécanisme dépend de la qualité du premier jet des questions difficiles, travaillée dans une autre session (grille des mauvaises réponses des questions difficiles). Chaque refus évité au premier essai rapproche des 90 s.
-- **Allumer le doublement par défaut**, à décider. Il coûte moins de 1 % et supprime le mécanisme des appels bloqués, présent dans la moitié des pires documents des runs enregistrés. Mais un seul run payé ne suffit pas à le prouver, puisque ce run n'a eu qu'un blocage. Un second run `dev` (0,40 $, environ 0,34 €) ne trancherait pas mieux : les blocages sont rares et arrivent par rafales. Il vaut mieux l'allumer pour le prochain run d'étape du banc, et le garder s'il ne coûte rien en qualité.
+- **Les refus en chaîne** font maintenant le pire temps. Sur le seul des trois runs avec doublement qui dépasse 90 s, les deux documents les plus lents ont tous deux eu une question difficile refusée trois fois. Ce mécanisme dépend de la qualité du premier jet des questions difficiles ; la grille des mauvaises réponses essayée dans une autre session est restée éteinte (DESIGN C-53). Chaque refus évité au premier essai rapproche des 90 s.
+- **Doublement par défaut** : fait (§5.4). À suivre dans les runs suivants : le nombre de doublements et leur issue sont dans les logs (`hedge_fired`, `hedge_settled`), pas encore dans le rapport du run.
 - **Le remplacement en continu** (DESIGN C-8) n'est pas utile pour l'instant : la question qui échoue est en général la dernière de sa vague, et attendre la fin de la vague ne coûte presque rien (§3.3.3).
 - **Le `.env` local** de Baptiste fixe encore 10 (§1).
 
