@@ -25,7 +25,7 @@ The tests never call the network: models are scripted (`tests/support/fakes.py`)
 
 ## Rules that matter
 
-- **No paid calls in tests.** Commands that spend OpenRouter credits (`make quality-*`, `quiztonic replay-verifier`, …) are for measurements, with your own key, and are listed in [CLAUDE.md](CLAUDE.md) with their cost.
+- **No paid calls in tests.** Commands that spend OpenRouter credits (`make quality-*`, `quiztonic replay-verifier`, …) are for measurements, with your own key, and are listed in [AGENTS.md](AGENTS.md) with their cost.
 - **Never commit secrets or personal documents.** `.env` stays local; gitleaks runs on every commit and in CI.
 - **Layering** ([docs/index.md](docs/index.md#the-architecture-in-brief)): `domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` on those. `tests/unit/test_layers.py` enforces it.
 - **Behaviour changes** update the part's reference page ([docs/index.md](docs/index.md) says which), [docs/decisions.md](docs/decisions.md) for a new lasting choice, and [docs/status.md](docs/status.md) when a default or a reference moves.
@@ -37,7 +37,7 @@ The tests never call the network: models are scripted (`tests/support/fakes.py`)
 
 - Commit messages and pull request titles follow `type(scope): summary` (`feat`, `fix`, `docs`, `test`, `build`, `ci`, `perf`, `refactor`), as in `git log`.
 - Keep pull requests small and focused; fill in the template.
-- The project is developed with Claude Code: [CLAUDE.md](CLAUDE.md) holds the working rules the agent follows, and they apply to human contributors too.
+- The project is developed with coding agents: [AGENTS.md](AGENTS.md) holds the working rules every agent follows (imported by `CLAUDE.md` for Claude Code), and they apply to human contributors too.
 
 ## Reporting
 

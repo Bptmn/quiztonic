@@ -7,6 +7,7 @@
 - English `README.md` (front page), [docs/README.md](README.md) (guide), [docs/index.md](index.md) (agents' map with the target layout), [docs/status.md](status.md) (translated from `docs/STATUS.md`), [docs/decisions.md](decisions.md) (repository decisions complete, `D-n`/`C-n` titled, bodies pending), [docs/tester-guide.md](tester-guide.md) (from `docs/TESTER.en.md`).
 - Dropped, not translated: `README.fr.md` and `docs/TESTER.md` (French copies of English pages). The test feedback form is English only.
 - `CONTRIBUTING.md` and `SECURITY.md` updated for the English-only rule.
+- `AGENTS.md` (new) holds the generic rules for every coding agent; `CLAUDE.md` imports it. Personal workflow rules (language of chat replies, currency, trackers) left the repository; the `benchmark` skill says "the maintainer".
 
 ## Rules for every batch
 
