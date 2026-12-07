@@ -1,5 +1,5 @@
-# Dependency updates, one grouped pull request per ecosystem and per week, into feat/mvp (the
-# default branch). A release must be a week old before it is proposed: most malicious versions
+# Dependency updates, one grouped pull request per ecosystem and per week, into the default
+# branch. A release must be a week old before it is proposed: most malicious versions
 # are found and pulled within days. Review a uv.lock update like code: a new package needs a
 # permissive licence (CLAUDE.md, "Secrets, git and dependencies").
 version: 2

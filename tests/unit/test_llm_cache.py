@@ -273,7 +273,7 @@ def test_the_product_models_have_no_cache(
         def with_structured_output(self, *args: Any, **kwargs: Any) -> object:
             return object()
 
-    monkeypatch.setattr(openrouter_module, "ChatOpenRouter", Recorder)
+    monkeypatch.setattr(openrouter_module, "CostedChatOpenRouter", Recorder)
     models = build_model_set(settings)
     # The verification model is hedged by default (DESIGN C-54): its adapter is inside.
     assert isinstance(models.verification, HedgedModel)

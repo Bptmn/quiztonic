@@ -4,8 +4,13 @@ The demo saves each review under ``.reviews/`` in the main checkout (``start_dem
 reviews hold the owner's own documents: ``reviews summary`` is free and offline, reads them in
 place and prints to the terminal only. Nothing it prints goes into ``evals/results/`` or any
 other versioned file.
+
+``reviews summary --share`` prints the same aggregates as Markdown, for a tester to paste into the
+feedback issue (docs/TESTER.md): counts, models, versions, file types, cost and duration, but no
+question, option, quote, file name, URL or local path; comments only with ``--comments``.
 """
 
+import statistics
 from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -23,6 +28,7 @@ from quiztonic.domain.review import (
     QUIZ_TAGS,
     QuestionReview,
     ReviewRecord,
+    StoredSource,
     Verdict,
 )
 
@@ -197,6 +203,61 @@ def render_comments(records: Iterable[ReviewRecord]) -> list[str]:
     return lines
 
 
+def _source_label(source: StoredSource) -> str:
+    """The kind of source, and a file's extension: never its name, its text or its URL."""
+    if source.kind != "file":
+        return source.kind
+    suffix = Path(source.filename or source.stored_as or "").suffix.lower()
+    return f"file {suffix}" if suffix else "file"
+
+
+def _counts(counter: Counter[str]) -> str:
+    return ", ".join(f"{name} {n}" for name, n in sorted(counter.items())) or "—"
+
+
+def render_share(records: list[ReviewRecord], *, comments: bool) -> list[str]:
+    """The summary as Markdown for the feedback issue: aggregates only, nothing of the documents."""
+    reports = [record.result.report for record in records]
+    versions = Counter(
+        record.server.version + (f" ({record.server.commit[:7]})" if record.server.commit else "")
+        for record in records
+    )
+    models = Counter(
+        f"{task} {model}"
+        for report in reports
+        for task, model in sorted(report.models.items())
+        if task in ("generation", "verification", "blind", "ocr")
+    )
+    warnings = Counter(warning for report in reports for warning in report.warnings)
+    lines = [
+        "<!-- quiztonic reviews summary --share: aggregates only, no document text, "
+        "question, file name or path -->",
+        f"- **Reviewed quizzes**: {len(records)}",
+        f"- **QuizTonic**: {_counts(versions)}",
+        f"- **Models**: {_counts(models)}",
+        f"- **Sources**: {_counts(Counter(_source_label(r.source) for r in records))}",
+        f"- **Questions delivered / requested**: {sum(r.delivered for r in reports)} / "
+        f"{sum(r.requested for r in reports)}",
+        f"- **Per quiz (median)**: {statistics.median(r.cost.total_usd for r in reports):.4f} $, "
+        f"{statistics.median(r.latency_ms for r in reports) / 1000:.0f} s",
+        f"- **Warnings**: {_counts(warnings)}",
+        "",
+        "```text",
+        *render(summarize(records)),
+        "```",
+    ]
+    if comments:
+        lines += [
+            "",
+            "Comments (check that none copies a passage of your document):",
+            "",
+            "```text",
+            *(render_comments(records) or ["—"]),
+            "```",
+        ]
+    return lines
+
+
 @reviews_app.command("summary")
 def summary_command(
     directory: Annotated[
@@ -210,6 +271,13 @@ def summary_command(
     comments: Annotated[
         bool, typer.Option("--comments", help="Also print the reviewer's comments.")
     ] = False,
+    share: Annotated[
+        bool,
+        typer.Option(
+            "--share",
+            help="Markdown to paste into the feedback issue: aggregates only, no document text.",
+        ),
+    ] = False,
 ) -> None:
     """Aggregate the saved reviews: agreement, levels, tags (free, offline, terminal only)."""
     folder = directory or default_reviews_dir()
@@ -217,6 +285,13 @@ def summary_command(
         typer.echo(f"No review folder at {folder}: run `make demo` and save a review first.")
         raise typer.Exit(code=1)
     records, unreadable = load_records(folder)
+    if share:
+        if not records:
+            typer.echo("No review saved yet.")
+            raise typer.Exit(code=1)
+        for line in render_share(records, comments=comments):
+            typer.echo(line)
+        return
     typer.echo(f"Reviews in {folder}")
     if unreadable:
         typer.echo(f"{len(unreadable)} unreadable record(s), left out: {', '.join(unreadable)}")
