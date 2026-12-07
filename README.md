@@ -95,7 +95,7 @@ cp .env.example .env         # then set OPENROUTER_API_KEY, nothing else
 make demo                    # throwaway client key, opens http://127.0.0.1:8000/demo
 ```
 
-`make demo` generates a client key that only lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web page address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`.
+`make demo` generates a client key that only lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web page address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`; with LangSmith tracing on, only their figures (agreement, defect counts) are copied to the quiz trace.
 
 With Docker, or to call the API directly:
 

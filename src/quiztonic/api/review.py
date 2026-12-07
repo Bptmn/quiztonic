@@ -12,21 +12,31 @@ the ``File`` it uploaded, or the pasted text, next to the draft review.
 Each review is one folder under the review directory: ``review.json`` (a ``ReviewRecord``) and
 the source copy under ``source/``. Logs name the review id and counts only: never the file
 name, the document, the quiz or the reviewer's comments.
+
+When the API traces (``LANGSMITH_TRACING=true``), the review's aggregate figures
+(``review_scores``: agreement rates and counts, never text) also go to LangSmith as feedback on
+the quiz's trace, without extending its retention (DESIGN section 14). The folder stays the
+reference; a failed send only logs.
 """
 
+import functools
 import hashlib
 import json
 import re
 import shutil
 import subprocess
 import uuid
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 
+import langsmith
 import structlog
 from fastapi import APIRouter, Depends, File, UploadFile
 from fastapi.exceptions import RequestValidationError
+from langsmith.run_trees import get_cached_client
+from langsmith.utils import get_tracer_project, tracing_is_enabled
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
@@ -42,6 +52,7 @@ from quiztonic.domain.review import (
     ReviewSubmission,
     ServerInfo,
     StoredSource,
+    review_scores,
 )
 
 # The JSON part: a 20-question response with its citations weighs about 100 KB.
@@ -52,6 +63,8 @@ SOURCE_FOLDER = "source"
 _RECORDED_SETTINGS = {"models", "reasoning", "generation", "ocr", "limits", "web"}
 _UNSAFE_NAME_CHARS = re.compile(r"[^\w.-]+")
 _MAX_NAME_CHARS = 100
+# Feedback ids derive from the review and the figure: sending a review twice updates, not adds.
+_FEEDBACK_IDS = uuid.UUID("5f0c1b8e-3d2a-4c7e-9b1f-6a8d2e4c0b7a")
 
 logger = structlog.get_logger("quiztonic.api.review")
 router = APIRouter(include_in_schema=False)
@@ -89,7 +102,39 @@ async def save_review(
         trace_id=submission.result.report.trace_id,
         api_key_id=api_key_id,
     )
+    trace_id = submission.result.report.trace_id
+    scores = review_scores(submission)
+    if trace_id and scores and tracing_is_enabled():
+        try:
+            await run_in_threadpool(send_review_feedback, trace_id, saved.review_id, scores)
+        except Exception as exc:  # LangSmith is a copy: the saved review is what counts
+            logger.warning(
+                "review_feedback_failed", review_id=saved.review_id, error=type(exc).__name__
+            )
+        else:
+            logger.info("review_feedback_sent", review_id=saved.review_id, scores=len(scores))
     return {"review_id": saved.review_id}
+
+
+def send_review_feedback(trace_id: str, review_id: str, scores: Mapping[str, float]) -> None:
+    """One feedback per figure on the quiz's trace, through the process's LangSmith client.
+
+    ``extend_trace_retention=False``: the SDK's default would upgrade the trace to the 400-day
+    retention, which LangSmith bills as an extended trace.
+    """
+    client = get_cached_client()
+    project_id = _project_id(client, get_tracer_project())  # LangSmith wants it from now on
+    for name, score in scores.items():
+        client.create_feedback(
+            run_id=trace_id,
+            trace_id=trace_id,
+            session_id=project_id,  # the run's project
+            key=name,
+            score=score,
+            feedback_id=uuid.uuid5(_FEEDBACK_IDS, f"{review_id}:{name}"),
+            extend_trace_retention=False,
+            stop_after_attempt=2,
+        )
 
 
 def _parse_submission(raw: bytes) -> ReviewSubmission:
@@ -212,3 +257,10 @@ def _git(cwd: Path, *args: str) -> str:
         text=True,
         timeout=5,
     ).stdout.strip()
+
+
+@functools.cache
+def _project_id(client: langsmith.Client, project_name: str) -> uuid.UUID:
+    """The id of the tracing project the API writes to: one lookup per process."""
+    project_id: uuid.UUID = client.read_project(project_name=project_name).id
+    return project_id
