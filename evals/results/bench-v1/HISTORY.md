@@ -36,6 +36,9 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-07 | `2026-12-07_smoke-hard-single_a1e3387f_nojudge` | 1.2.0 | smoke | hard-single | `a1e3387f` | `12e936a8`* | 100.0% | 20.8% | 79.2% | - | 0.0044 | 95 | 0% |  |
 | 2026-12-07 | `2026-12-07_smoke_3349b5aa_nojudge` | 1.2.0 | smoke | mixed | `3349b5aa` | `f70bfaf4` | 100.0% | 13.3% | 86.7% | - | 0.0020 | 54 | 0% |  |
 | 2026-12-07 | `2026-12-07_dev_3349b5aa_nojudge` | 1.2.0 | dev | mixed | `3349b5aa` | `0402db1f`* | 99.5% | 19.2% | 91.4% | - | 0.0021 | 107 | 16% |  |
+| 2026-12-07 | `2026-12-07_dev_801e2fcf_nojudge` | 1.2.0 | dev | mixed | `801e2fcf` | `61e476f6`* | 99.5% | 18.2% | 91.7% | - | 0.0022 | 95 | - | oui |
+| 2026-12-07 | `2026-12-07_dev_801e2fcf_nojudge-2` | 1.2.0 | dev | mixed | `801e2fcf` | `fd66ca00` | 100.0% | 17.3% | 89.5% | - | 0.0020 | 79 | - | oui |
+| 2026-12-07 | `2026-12-07_dev_801e2fcf_nojudge-3` | 1.2.0 | dev | mixed | `801e2fcf` | `fd66ca00`* | 100.0% | 14.1% | 93.6% | - | 0.0020 | 69 | - | oui |
 | 2026-12-07 | `2026-12-07_dev_801e2fcf_nojudge` | 1.2.0 | dev | mixed | `801e2fcf` | `61e476f6`* | 99.5% | 18.2% | 91.7% | - | 0.0022 | 95 | - |  |
 | 2026-12-07 | `2026-12-07_smoke-hard-single_fb1649a4_nojudge` | 1.2.0 | smoke | hard-single | `fb1649a4` | `fd66ca00`* | 89.3% | 25.0% | 84.7% | - | 0.0037 | 120 | 0% |  |
 | 2026-12-07 | `2026-12-07_dev-hard-single_fb1649a4_nojudge` | 1.2.0 | dev | hard-single | `fb1649a4` | `fd66ca00`* | 98.9% | 28.3% | 91.9% | - | 0.0036 | 117 | 14% |  |

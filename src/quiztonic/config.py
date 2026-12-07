@@ -155,10 +155,10 @@ class GenerationSettings(_NestedSettings):
     # and never over layout or markup (``sentence_cut``), inside its passage's section and within
     # ``generation.quotes.QUOTE_EXTENSION_MAX_CHARS`` (generation/quotes.py). Measured, left off.
     quote_extension: Literal["off", "sentence", "sentence_next", "sentence_cut"] = "off"
-    # DESIGN C-52: latency lever. A verification call still unanswered after
-    # ``verification_hedge_s`` seconds gets a second identical request; the first answer wins
-    # and the other request is cancelled (``llm.hedge``). None: never hedge.
-    verification_hedge_s: float | None = Field(default=None, gt=0)
+    # DESIGN C-52, C-54: latency lever, on by default. A verification call still unanswered
+    # after ``verification_hedge_s`` seconds gets a second identical request; the first answer
+    # wins and the other request is cancelled (``llm.hedge``). 0: never hedge.
+    verification_hedge_s: float = Field(default=20.0, ge=0)
     # DESIGN C-53 (PRD Q-15): a hard question starts with a grid (two facts, their combination,
     # each distractor's role) in its structured output, and a free precheck rejects a grid
     # where one fact alone rules out every distractor (generation.grid, prompts/hard_grid.md).

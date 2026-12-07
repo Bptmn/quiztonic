@@ -23,6 +23,7 @@ from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.sources import TextSource
 from quiztonic.llm.cache import CacheStats, EmbeddingsEntry, ResponseCache
 from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.openrouter import OpenRouterStructuredModel, build_model_set
 from quiztonic.llm.port import ModelSet
 from quiztonic.retrieval.embeddings import CachedEmbeddings
@@ -274,7 +275,9 @@ def test_the_product_models_have_no_cache(
 
     monkeypatch.setattr(openrouter_module, "ChatOpenRouter", Recorder)
     models = build_model_set(settings)
-    for task_model in (models.generation, models.verification, models.judge, models.blind):
+    # The verification model is hedged by default (DESIGN C-new): its adapter is inside.
+    assert isinstance(models.verification, HedgedModel)
+    for task_model in (models.generation, models.verification.inner, models.judge, models.blind):
         assert isinstance(task_model, OpenRouterStructuredModel)
         task_model._runnable_for(Answer)
     assert len(built) == 4 and all("cache" not in kwargs for kwargs in built)

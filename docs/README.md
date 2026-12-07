@@ -34,9 +34,16 @@ Par où commencer, selon ce que vous cherchez. Les documents sont en français ;
 | Dossier | Contenu |
 |---|---|
 | [review/](review/) | Revue complète du projet du 2026-12-04 : constats, corrections, décisions |
-| [research/](research/) | Études (formats d'entrée, OCR libre, stratégie de benchmark, devinabilité, leviers de coût, phase qualité des questions faciles, niveaux de difficulté, citations qui prouvent la réponse, temps de réponse…) ; chaque fichier commence par une ligne d'état |
+| [research/](research/) | Études (formats d'entrée, OCR libre, stratégie de benchmark, devinabilité, leviers de coût, phase qualité des questions faciles, niveaux de difficulté, citations qui prouvent la réponse, temps de réponse, usage de LangSmith…) ; chaque fichier commence par une ligne d'état |
 | [MVP.md](MVP.md) | Bilan du MVP au 2026-11-27 et premières mesures (historique) |
 | [superpowers/](superpowers/) | Plans et spécifications de chantiers déjà livrés (archivés, à ne pas réexécuter) |
+
+## Publication et essais
+
+| Document | Ce qu'il dit |
+|---|---|
+| [OPEN_SOURCE.md](OPEN_SOURCE.md) | Audit avant de rendre le dépôt public et d'ouvrir une instance d'essai aux proches : ce qui bloque, décisions à prendre, liste d'actions |
+| [drafts/README.en.md](drafts/README.en.md) | Brouillon de la page d'accueil en anglais, qui remplacera le README actuel |
 
 ## Pour les sessions Claude
 

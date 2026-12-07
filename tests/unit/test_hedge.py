@@ -137,10 +137,15 @@ def _settings(**generation: Any) -> Settings:
     )
 
 
-def test_only_the_verification_model_is_hedged_and_only_when_set() -> None:
-    plain = build_model_set(_settings())
+def test_the_verification_hedge_is_on_by_default_at_20_s() -> None:
+    """DESIGN C-new: adopted on three paid ``dev`` runs (docs/research/LATENCY.md, section 5.4)."""
+    assert GenerationSettings().verification_hedge_s == 20
+
+
+def test_only_the_verification_model_is_hedged_and_never_at_zero() -> None:
+    plain = build_model_set(_settings(verification_hedge_s=0))
     assert isinstance(plain.verification, OpenRouterStructuredModel)
-    hedged = build_model_set(_settings(verification_hedge_s=20))
+    hedged = build_model_set(_settings())
     assert isinstance(hedged.verification, HedgedModel)
     assert hedged.verification.after_s == 20
     assert hedged.verification.model_id == plain.verification.model_id
@@ -148,6 +153,7 @@ def test_only_the_verification_model_is_hedged_and_only_when_set() -> None:
         assert isinstance(other, OpenRouterStructuredModel)
 
 
-def test_hedging_joins_the_config_hash_only_when_set() -> None:
-    assert config_hash(_settings()) == config_hash(_settings(verification_hedge_s=None))
-    assert config_hash(_settings(verification_hedge_s=20)) != config_hash(_settings())
+def test_hedging_joins_the_config_hash_unless_off() -> None:
+    assert config_hash(_settings()) == config_hash(_settings(verification_hedge_s=20))
+    assert config_hash(_settings(verification_hedge_s=0)) != config_hash(_settings())
+    assert config_hash(_settings(verification_hedge_s=25)) != config_hash(_settings())
