@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.53 (historique des versions en fin de document ; état du projet : [docs/STATUS.md](docs/STATUS.md)) |
+| **Version** | 0.53 (historique des versions en fin de document ; état du projet : [docs/status.md](docs/status.md)) |
 | **Date** | 2026-12-07 |
 | **Référence** | [PRD.md](PRD.md) v0.28 |
 | **Portée** | Architecture du MVP (exigences P0), avec les points d'ancrage des itérations P1 |
@@ -829,7 +829,7 @@ Le propriétaire juge des quiz faits sur ses propres documents, depuis la page `
 - **Enregistrement** : un dossier par relecture, `<date>_<8 hexa>/`, écrit à part puis renommé (complet ou absent) : `review.json` (`ReviewRecord` : source avec nom d'origine, chemin de la copie, SHA-256 et taille ; options demandées ; réponse complète de l'API, rapport compris ; relecture ; version, commit et état du dépôt, réglages non secrets qui façonnent un quiz : modèles, raisonnement, génération, OCR, plafonds, web) et `source/` (copie du fichier sous un nom assaini, ou `text.md`). Dossiers créés en mode `0700`.
 - **Journaux** : l'événement `review_saved` donne l'identifiant de la relecture, le type de source, la taille, le nombre de questions et de questions comptées, la trace du quiz et l'identifiant de clé ; jamais le nom du fichier, le document, le quiz ni les commentaires (test).
 - **Analyse** : `quiztonic reviews summary` (`cli/measure/reviews.py`, présent seulement dans un checkout, §2), gratuit et hors ligne, lit `.reviews/` du dépôt principal (`--dir` pour un autre dossier) et écrit dans le terminal seulement : accord des verdicts avec la réponse annoncée par type de question et par niveau (par option, par question entière, et le sens des désaccords : bonne réponse jugée fausse, mauvaise réponse jugée vraie, indéterminable), matrice niveau annoncé × niveau ressenti, nombre de chaque étiquette par niveau, étiquettes d'ensemble, répartition des choix de difficulté ; `--comments` ajoute les commentaires. Rien n'est écrit dans `evals/results/`.
-- **Retour des testeurs** (v0.51) : les testeurs lancent QuizTonic chez eux, avec leur propre clé OpenRouter (`docs/TESTER.md`). `quiztonic reviews summary --share` imprime les mêmes agrégats en Markdown, à coller dans le formulaire « Retour de test » du dépôt : versions et commits, modèles, type de chaque source (genre, et extension pour un fichier), questions livrées sur demandées, coût et durée médians par quiz, codes d'avertissement. Il n'imprime ni énoncé, ni option, ni citation, ni nom de fichier, ni adresse de page, ni chemin local ; les commentaires seulement avec `--comments`, précédés d'un rappel de ne pas recopier le document (un test le vérifie).
+- **Retour des testeurs** (v0.51) : les testeurs lancent QuizTonic chez eux, avec leur propre clé OpenRouter (`docs/tester-guide.md`). `quiztonic reviews summary --share` imprime les mêmes agrégats en Markdown, à coller dans le formulaire « Retour de test » du dépôt : versions et commits, modèles, type de chaque source (genre, et extension pour un fichier), questions livrées sur demandées, coût et durée médians par quiz, codes d'avertissement. Il n'imprime ni énoncé, ni option, ni citation, ni nom de fichier, ni adresse de page, ni chemin local ; les commentaires seulement avec `--comments`, précédés d'un rappel de ne pas recopier le document (un test le vérifie).
 
 ## 13. Configuration
 

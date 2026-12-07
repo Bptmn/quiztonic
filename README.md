@@ -1,69 +1,88 @@
+<div align="center">
+
 # QuizTonic
 
 [![CI](https://github.com/Bptmn/quiztonic/actions/workflows/ci.yml/badge.svg)](https://github.com/Bptmn/quiztonic/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)
 
-**Verified multiple-choice quizzes from your documents.** QuizTonic is a FastAPI + LangGraph service that turns a PDF, a Word or PowerPoint file, an EPUB, subtitles, an image, Markdown or a web page into a multiple-choice quiz where:
+**Verified multiple-choice quizzes from your documents, each answer backed by a quote.**
 
-- **every question cites the passage that proves its answer**, quoted word for word and located by page, slide, chapter or timestamp;
-- **a second model, from another vendor family, re-checks every answer** before delivery, and a third one, blind to the answer key, checks the options the verifier could not settle;
-- **every response reports what it cost**, in real provider dollars per task, along with document coverage and any warnings.
+A FastAPI + LangGraph service that turns a PDF, an office file, a book, subtitles, an image or a web page into a quiz whose every answer is quoted from the document and re-checked by a second model, for about two cents per ten questions.
 
-Quality is not asserted, it is measured: a frozen benchmark of 33 documents, a reading benchmark across formats, and a comparison with a single well-prompted LLM call, published with its unflattering parts.
+[Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
 
-> Documentation is in French (product spec, design, measurement reports). Code, comments, tests and commit messages are in English. [Version française du README](README.fr.md).
+</div>
 
-## How it works
+## ✨ Features
 
-```mermaid
-flowchart LR
-    A[Document<br/>PDF · DOCX · PPTX · ODT · EPUB<br/>SRT/VTT · image · Markdown · URL] --> B[Ingestion<br/>text layer, OCR for scans,<br/>sections, passages]
-    B --> C[Passage index<br/>embeddings, per request]
-    C --> D[Planner<br/>N equal zones<br/>for N questions]
-    D --> E1[solve slot 1]
-    D --> E2[solve slot …]
-    D --> E3[solve slot N]
-    subgraph slot [one LangGraph subgraph per question]
-        direction TB
-        G[Generate<br/>with quotes] --> P[Deterministic prechecks<br/>quotes exist, options, format]
-        P --> V[Verify<br/>model from another family]
-        V --> X[Blind check<br/>of undecided options]
-        X --> Y{accept?<br/>not a duplicate}
-        Y -- no --> G
-    end
-    E1 & E2 & E3 --> R[Replan<br/>replace failed slots]
-    R --> Q[Quiz + generation report<br/>cost per task, coverage, warnings]
-```
+Unlike asking a chatbot for a quiz, QuizTonic proves each answer from the text, spreads the questions over the whole document, and tells you what each quiz cost.
 
-- **Coverage by construction.** The planner splits the document into as many zones as questions, so the quiz covers the whole document and does not dwell on the first pages.
-- **Citations resolve to offsets.** Passages keep absolute offsets in the extracted text; a quote that does not exist in the document is rejected by a deterministic check, before verification is paid for.
-- **Independent second opinion.** Generation and verification must come from different model families (the server refuses to start otherwise), routed through OpenRouter.
-- **Graceful limits.** A 120 s deadline yields a partial quiz with the questions already accepted; errors are RFC 9457 problems with stable codes.
-- **Observed.** One LangSmith trace per quiz when tracing is on; structured logs that never contain document text or keys (tests check it).
+- 📌 **Every answer is quoted**: the passage that proves it, word for word, located by page, slide, chapter or timestamp. A quote that is not in the document is rejected before anything else is paid for.
+- 🔍 **A second opinion on every question**: a model from another vendor family re-checks each answer, and a third one, blind to the answer key, checks the options the verifier could not settle.
+- 🗺️ **The whole document, not its first pages**: the document is split into as many zones as questions, so coverage is guaranteed by construction.
+- 🎚️ **Three difficulty levels**: recognize a fact, understand or apply a passage, combine two distinct places in the document.
+- 📄 **Many formats**: PDF (scans read by OCR), Word, PowerPoint, OpenDocument, EPUB, SRT and WebVTT subtitles, PNG, JPEG and WebP images, Markdown, plain text, a public web page. French and English documents.
+- 💸 **About $0.02 for 10 questions**, with the cost of each quiz reported per task, in real provider dollars, never a silent zero.
+- ⏱️ **Graceful limits**: a 120 s deadline yields a partial quiz with the questions already accepted; errors are RFC 9457 problems with stable codes.
+- 🐳 **One container, nothing stored**: no database, no document or quiz kept; your own OpenRouter key pays the model calls.
 
-Architecture details: [DESIGN.md](DESIGN.md) (French), §3 for the request flow and §22 for the design decisions with their rejected alternatives.
+## 🧭 How it works
 
-## How quality is measured
+A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The models never choose the steps, so every stage's cost and failure mode are known:
+
+1. **Read** (`ingestion/`): the text layer of each page, OCR by a vision model for pages without one, then sections and passages of 1,200 characters with absolute offsets.
+2. **Index** (`retrieval/`): an in-memory embeddings index of the passages, built for this request and thrown away after.
+3. **Plan** (`planner.py`): N equal zones for N questions, deterministic and seeded.
+4. **Solve each slot**, all in parallel (`solve_slot`):
+   - **generate** a question with its quotes;
+   - **precheck** in code: quotes exist verbatim, options are well formed, no reversed stem;
+   - **verify** with a model from another family, option by option, then aggregate the verdicts in code;
+   - **blind check** the options left undecided;
+   - **accept**, unless it duplicates another question, or **regenerate** with the reasons of the refusal.
+5. **Replan** (`replan`): replacement waves for the slots that failed, within a budget.
+6. **Assemble**: the quiz and its generation report (cost per task, coverage, warnings).
+
+## 🧱 Architecture
+
+One stateless API in one container:
+
+- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and a `/demo` test page with a review mode that keeps reviews on your machine.
+- **`service`**: `QuizService` chains ingestion, index and graph for one request.
+- **`generation`**: the LangGraph graph, prechecks, verifier, blind check, assembly.
+- **`ingestion`**, **`retrieval`**, **`llm`**: one reader per format, the passage index, the model port and OpenRouter adapter with routing per task and cost tracking.
+
+Layers are enforced by a test: `domain` depends on nothing, the core never imports the API. The measurement tooling (`evals/`) is left out of the Docker image.
+
+| Part | Built with |
+|---|---|
+| Graph | Python 3.14, LangGraph 1.x, LangChain core, Pydantic |
+| Models | OpenRouter, one model per task (generation, verification, blind check, OCR, embeddings); optional traces in LangSmith |
+| Reading | pypdfium2, python-docx, python-pptx, trafilatura, py3langid, Pillow |
+| Index | numpy (cosine similarity, per request) |
+| API | FastAPI, uvicorn, structlog |
+| Tooling | uv, ruff, mypy `--strict`, pytest (about 2,000 offline tests), Typer, Docker, gitleaks |
+
+## 📏 How quality is measured
+
+Quality is not asserted, it is measured, and the unflattering results are published too.
 
 | Bench | What it measures | Cost |
 |---|---|---|
-| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages, courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | ≈ $0.08 (smoke) to $0.55 (dev) per run |
+| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | about $0.08 (smoke) to $0.55 (dev) per run |
 | **Reading bench** ([`evals/datasets/corpus/`](evals/datasets/corpus/README.md)) | Reads files in every supported format, with no model, and flags any change in the extracted text. | free, offline |
 
-Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays already-paid model calls, and every conclusion lives in a dated report: [`evals/results/`](evals/results/README.md).
+Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays model calls already paid for, and every conclusion lives in a dated report in [`evals/results/`](evals/results/README.md).
 
-### Results, honestly
-
-Current `dev` reference (2026-12-07, default configuration, three runs of 16 documents each):
+**Current `dev` reference** (2026-12-07, default configuration, three runs of 16 documents):
 
 | Metric | Value |
 |---|---|
 | Questions delivered | 544 / 545 |
-| Cost per delivered question | ≈ $0.002 (≈ $0.02 for a 10-question quiz) |
-| Slowest quiz of a run | 81 s on average over the three runs (95, 79, 69 s; target: 90 s) |
+| Cost per delivered question | about $0.002 |
+| Slowest quiz of a run | 81 s on average (target: 90 s) |
 
-Against **a single LLM call** given the whole document and the same rules ([PLAIN_LLM.md](evals/results/bench-v1/PLAIN_LLM.md), 2026-12-04):
+**Against a single LLM call** given the whole document and the same rules ([PLAIN_LLM.md](evals/results/bench-v1/PLAIN_LLM.md), 2026-12-04):
 
 | | QuizTonic | Claude Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
 |---|---|---|---|---|
@@ -73,21 +92,21 @@ Against **a single LLM call** given the whole document and the same rules ([PLAI
 | Correct answer in first position (chance: 25 %) | 14 % | 39 % | 87 % | 24 % |
 | Cost per question | $0.0025 | $0.0007 | $0.0003 | $0.0048 |
 
-What this says: on this benchmark, a good small model with good instructions already writes correct, well-cited questions, for 3 to 8 times less. QuizTonic's measured edge is coverage, guaranteed quotes, no position bias, and resilience to a weaker model. Whether verification makes answers more correct is **not yet proven** at this sample size.
+What this says: a good small model with good instructions already writes correct, well-cited questions, for 3 to 8 times less. QuizTonic's measured edge is coverage, guaranteed quotes, no position bias, and resilience to a weaker model. Whether verification makes answers more correct is **not yet proven** at this sample size.
 
-Known weaknesses, measured and documented:
+**Known weaknesses**, measured:
 
-- **Hard questions** cite two distinct passages, as required, but only about 8 % need genuine multi-step reasoning ([DIFFICULTY_LEVELS.md](docs/research/DIFFICULTY_LEVELS.md)).
-- **Citations do not fully prove the answer** in 16 % of hard and 7 % of medium questions ([CITATION_SUPPORT.md](docs/research/CITATION_SUPPORT.md)); two fixes were tried and left off because they failed a pre-registered decision rule.
-- **Easy questions are guessable**: about 8 in 10 can be answered from the options alone ([QUALITY_PHASE.md](docs/research/QUALITY_PHASE.md)).
+- **Hard questions** cite two distinct passages, as required, but only about 8 % need genuine multi-step reasoning.
+- **Quotes do not fully prove the answer** in about 10 % of hard questions, down from 30 % with the current generation rule; the target is 3 %.
+- **Easy questions are guessable**: about 8 in 10 can be answered from the options alone.
 
-Current numbers and pending decisions: [docs/STATUS.md](docs/STATUS.md).
+Current figures and pending decisions: [docs/status.md](docs/status.md).
 
-## Quickstart
+## 🚀 Quick start
 
-**Trying QuizTonic for the first time, not a developer?** Follow the step-by-step tester guide: [English](docs/TESTER.en.md) · [français](docs/TESTER.md). It also explains how to send feedback without sharing your documents.
+**Not a developer?** The [tester guide](docs/tester-guide.md) walks you through it step by step, and explains how to send feedback without sharing your documents.
 
-Requirements: [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 itself) or Docker, and an [OpenRouter](https://openrouter.ai/keys) key **with a credit limit**: every quiz is paid with it. No other key is needed.
+You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 itself) or Docker, and an [OpenRouter](https://openrouter.ai/keys) key **with a credit limit**: every quiz is paid with it.
 
 ```bash
 git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
@@ -95,7 +114,7 @@ cp .env.example .env         # then set OPENROUTER_API_KEY, nothing else
 make demo                    # throwaway client key, opens http://127.0.0.1:8000/demo
 ```
 
-`make demo` generates a client key that only lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web page address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`; with LangSmith tracing on, only their figures (agreement, defect counts) are copied to the quiz trace.
+`make demo` creates a client key that lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace.
 
 With Docker, or to call the API directly:
 
@@ -103,8 +122,6 @@ With Docker, or to call the API directly:
 docker compose run --rm api quiztonic hash-key   # prints a client key once, and its SHA-256
 # put only the hash in .env: QUIZTONIC_API_KEY_HASHES=<hash>
 docker compose up -d --build
-curl http://localhost:8000/v1/ready
-
 curl -X POST http://localhost:8000/v1/quizzes/from-file \
   -H "Authorization: Bearer $KEY" \
   -F "file=@course.pdf;type=application/pdf" \
@@ -113,36 +130,34 @@ curl -X POST http://localhost:8000/v1/quizzes/from-file \
 
 The interactive API contract is served at `/docs`. A quiz takes tens of seconds and costs about $0.02 for 10 questions, plus about $0.0015 per page read by OCR.
 
-## Where your documents go
+## 🔒 Security
 
-QuizTonic stores nothing: no document, no quiz, no key in clear. Document content does go to third parties:
+- **Nothing stored**: no document, no quiz, no client key in clear (only SHA-256 hashes, in the environment).
+- **Models asked to keep nothing**: every call goes through OpenRouter with `data_collection: deny`; `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers. LangSmith tracing is off by default; when on, traces keep steps, models, verdicts, tokens and costs, and every text that may come from the document is replaced by its length (`QUIZTONIC_TRACE_CONTENT=masked`; `full` sends it whole, for debugging on your own documents).
+- **Hostile files**: archive checks before any office or book parser, caps on pages, characters, XML nodes and HTML tags, DRM refused.
+- **Web pages**: public addresses only (SSRF guard on every redirect), HTML only, 5 MB and 10 s at most, no cookies.
+- **Document text is untrusted**: delimited as data in the prompts; logs never contain document content or keys, and tests check it.
+- **Secrets out of the repository**: gitleaks in pre-commit and CI; spend capped by your OpenRouter key's credit limit.
 
-- **OpenRouter** and the providers of the configured models, with the `data_collection: deny` policy by default (providers that retain or train on data are excluded); `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers;
-- **LangSmith**, only when `LANGSMITH_TRACING=true` (off in `.env.example`): by default the traces keep steps, models, verdicts, codes, tokens and costs, and every text that may come from the document becomes its length (`QUIZTONIC_TRACE_CONTENT=masked`); `full` sends prompts and model answers whole, for debugging on your own documents;
-- **the website** of a page you ask it to read, fetched once by the server, without cookies.
+Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 
-## Development
+## 📚 Documentation
 
-```bash
-make install                 # dependencies + pre-commit hooks (ruff, gitleaks)
-make lint typecheck test     # ruff, shellcheck, mypy --strict, ~2,000 offline tests
-```
+Start with the guide; the other pages are exhaustive on purpose, for the AI agents that work on the project.
 
-Tests never call the network: scripted models, deterministic fake embeddings, mocked HTTP. CI runs the same checks plus gitleaks over the pull request's history and a Docker build-and-healthcheck. Measurement commands that spend real credits (`make quality-*`) are listed in [CLAUDE.md](CLAUDE.md) with their cost. See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and [SECURITY.md](SECURITY.md) to report a vulnerability.
-
-This project is developed with [Claude Code](https://claude.com/claude-code) as a pair programmer: [CLAUDE.md](CLAUDE.md) holds the working rules the agent follows (cost estimates before paid runs, frozen benchmark, recurring mistakes), and commits carry a `Co-Authored-By` line.
-
-## Documentation (French)
-
-| Document | Content |
+| Doc | Contents |
 |---|---|
-| [docs/README.md](docs/README.md) | Index of all documents |
-| [PRD.md](PRD.md) | Product requirements and decisions |
-| [DESIGN.md](DESIGN.md) | Architecture and design choices |
-| [docs/STATUS.md](docs/STATUS.md) | Where the project stands |
-| [docs/BENCHMARK.md](docs/BENCHMARK.md) | The quality bench, explained |
-| [docs/EXPLOITATION.md](docs/EXPLOITATION.md) | Running the service: keys, spend cap, traces, logs, limits |
+| [`docs/README.md`](docs/README.md) | The guide: each part explained, with its choices |
+| [`docs/index.md`](docs/index.md) | The agents' map: every page and the code's layout |
+| [`docs/status.md`](docs/status.md) | Where the project stands: defaults, references, pending decisions |
+| [`docs/decisions.md`](docs/decisions.md) | Each lasting choice and its reason |
+| [`docs/tester-guide.md`](docs/tester-guide.md) | Trying QuizTonic as a non-developer |
+| [`evals/results/`](evals/results/README.md) | Every measurement and its conclusion |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) | Contributing, with or without a coding agent |
 
-## License
+> [!NOTE]
+> The product and design references are being translated from French into English topic pages; until each lands, the guide links to the French source.
+
+## 📝 License
 
 Code: [MIT](LICENSE). Benchmark and corpus documents keep their own licences (CC0, CC BY, CC BY-SA for some data files, Licence Ouverte, public domain), with attribution in each dataset's `LICENSE.md`.

@@ -6,8 +6,6 @@ Please report vulnerabilities **privately**, through GitHub: on this repository,
 
 You can expect an answer within a week. This is a personal project maintained by one person: there is no bounty, but every valid report is credited in the fix unless you prefer otherwise.
 
-*En français : signalez une faille en privé, par l'onglet **Security** puis **Report a vulnerability**, jamais par une issue publique.*
-
 ## Supported versions
 
 Only the default branch is maintained. There are no releases with long-term support.

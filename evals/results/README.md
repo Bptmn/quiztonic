@@ -2,7 +2,7 @@
 
 Ce dossier garde ce que les mesures de QuizTonic ont produit : les rapports bruts de chaque run et les documents de conclusion, qui répondent chacun à une question. Il ne contient pas de code : le code des mesures est dans `evals/`.
 
-**Où en est la référence.** Le jeu `dev` a une référence valide pour le code actuel : [`bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marquée « Réf. » dans [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md). Les runs plus anciens lisent un autre texte (l'OCR, DESIGN C-36, a changé un document du jeu `dev` et deux du jeu `test`) : ne pas les comparer à elle. Le jeu `test` n'a pas encore de référence valide. L'état du projet est tenu dans [`docs/STATUS.md`](../../docs/STATUS.md).
+**Où en est la référence.** Le jeu `dev` a une référence valide pour le code actuel : [`bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marquée « Réf. » dans [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md). Les runs plus anciens lisent un autre texte (l'OCR, DESIGN C-36, a changé un document du jeu `dev` et deux du jeu `test`) : ne pas les comparer à elle. Le jeu `test` n'a pas encore de référence valide. L'état du projet est tenu dans [`docs/status.md`](../../docs/status.md).
 
 ## Ce que contient le dossier
 

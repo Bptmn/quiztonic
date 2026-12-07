@@ -2,12 +2,12 @@
 
 Thanks for your interest. QuizTonic is a personal portfolio project, maintained by one person: issues and small pull requests are welcome, and large changes are best discussed in an issue first.
 
-**Just trying QuizTonic?** The [tester guide](docs/TESTER.en.md) explains how to run it with your own OpenRouter key and how to send feedback without sharing your documents.
+**Just trying QuizTonic?** The [tester guide](docs/tester-guide.md) explains how to run it with your own OpenRouter key and how to send feedback without sharing your documents.
 
 ## Languages
 
 - **Code, comments, tests, commit messages, pull request titles**: English.
-- **Documentation** (`PRD.md`, `DESIGN.md`, `docs/`, measurement reports): French. Issues and pull request descriptions can be in English or French.
+- **Documentation** (`docs/`, measurement reports): English. Some older documents are still in French while they are translated ([docs/migration.md](docs/migration.md)); write new ones in English. Issues and pull request descriptions: English preferred.
 
 ## Setup and checks
 
@@ -25,10 +25,10 @@ The tests never call the network: models are scripted (`tests/support/fakes.py`)
 
 ## Rules that matter
 
-- **No paid calls in tests.** Commands that spend OpenRouter credits (`make quality-*`, `quiztonic replay-verifier`, …) are for measurements, with your own key, and are listed in [CLAUDE.md](CLAUDE.md) with their cost.
+- **No paid calls in tests.** Commands that spend OpenRouter credits (`make quality-*`, `quiztonic replay-verifier`, …) are for measurements, with your own key, and are listed in [AGENTS.md](AGENTS.md) with their cost.
 - **Never commit secrets or personal documents.** `.env` stays local; gitleaks runs on every commit and in CI.
-- **Layering** (DESIGN §2): `domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` on those. `tests/unit/test_layers.py` enforces it.
-- **Behaviour changes** update `DESIGN.md` (and `PRD.md` when a requirement moves), with a row in their version history.
+- **Layering** ([docs/index.md](docs/index.md#the-architecture-in-brief)): `domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` on those. `tests/unit/test_layers.py` enforces it.
+- **Behaviour changes** update the part's reference page ([docs/index.md](docs/index.md) says which), [docs/decisions.md](docs/decisions.md) for a new lasting choice, and [docs/status.md](docs/status.md) when a default or a reference moves.
 - **The quality bench is frozen** (`evals/datasets/bench-v1/`): never edit it; a change to its data is a new version (see its `README.md`).
 - **Dependencies**: permissive licences only (MIT, BSD, Apache-2.0, ISC, MPL-2.0 unmodified…), no GPL or AGPL. Say why in the pull request.
 - **Test and benchmark documents**: CC0, CC BY, public domain, Licence Ouverte; CC BY-SA for data files only; never NC, ND, GPL or unknown licences. Record the licence and attribution in the dataset's `LICENSE.md`.
@@ -37,7 +37,7 @@ The tests never call the network: models are scripted (`tests/support/fakes.py`)
 
 - Commit messages and pull request titles follow `type(scope): summary` (`feat`, `fix`, `docs`, `test`, `build`, `ci`, `perf`, `refactor`), as in `git log`.
 - Keep pull requests small and focused; fill in the template.
-- The project is developed with Claude Code: [CLAUDE.md](CLAUDE.md) holds the working rules the agent follows, and they apply to human contributors too.
+- The project is developed with coding agents: [AGENTS.md](AGENTS.md) holds the working rules every agent follows (imported by `CLAUDE.md` for Claude Code), and they apply to human contributors too.
 
 ## Reporting
 

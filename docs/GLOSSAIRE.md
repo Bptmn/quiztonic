@@ -110,7 +110,7 @@ Deux petits glossaires plus anciens existent aussi : [PRD §14.1](../PRD.md) et 
   *Où : PRD §10.1, F-17 ; DESIGN §9.5, C-19.*
 - **Run** : une exécution du banc qualité sur un niveau, avec une configuration donnée. Il écrit un rapport (JSON et Markdown) dans `evals/results/bench-v1/runs/` et une ligne dans `HISTORY.md`, avec de quoi le reproduire : version du banc, texte lu, commit, modèles, prompts. `--repeat N` en lance N à la suite.
   *Où : DESIGN §15.1.*
-- **Run de référence** (« Réf. ») : run marqué comme point de comparaison (`quiztonic quality reference <run>`, colonne « Réf. » de `HISTORY.md`). Un changement se compare à une référence du même banc (même dossier `bench-v<N>`) et de même niveau ; on ne relance jamais une référence qui existe déjà pour le même code. L'état des références valides est dans [STATUS.md](STATUS.md).
+- **Run de référence** (« Réf. ») : run marqué comme point de comparaison (`quiztonic quality reference <run>`, colonne « Réf. » de `HISTORY.md`). Un changement se compare à une référence du même banc (même dossier `bench-v<N>`) et de même niveau ; on ne relance jamais une référence qui existe déjà pour le même code. L'état des références valides est dans [status.md](status.md).
   *Où : DESIGN §15.1 ; `CLAUDE.md`.*
 
 ## S
