@@ -118,7 +118,7 @@ The interactive API contract is served at `/docs`. A quiz takes tens of seconds 
 QuizTonic stores nothing: no document, no quiz, no key in clear. Document content does go to third parties:
 
 - **OpenRouter** and the providers of the configured models, with the `data_collection: deny` policy by default (providers that retain or train on data are excluded); `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers;
-- **LangSmith**, only when `LANGSMITH_TRACING=true` (off in `.env.example`): prompts contain document excerpts;
+- **LangSmith**, only when `LANGSMITH_TRACING=true` (off in `.env.example`): by default the traces keep steps, models, verdicts, codes, tokens and costs, and every text that may come from the document becomes its length (`QUIZTONIC_TRACE_CONTENT=masked`); `full` sends prompts and model answers whole, for debugging on your own documents;
 - **the website** of a page you ask it to read, fetched once by the server, without cookies.
 
 ## Development

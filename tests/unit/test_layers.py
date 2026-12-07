@@ -31,7 +31,8 @@ ALLOWED: dict[str, frozenset[str]] = {
     # A live diagnostic that renders the real prompts: above generation.
     "smoke": BASE | {"generation", "llm"},
     # The composition root: builds the real dependencies for the API and the CLI.
-    "wiring": BASE | {"llm", "retrieval", "service"},
+    # It also installs the LangSmith client that masks document text (PRD F-31).
+    "wiring": BASE | {"llm", "observability.tracing", "retrieval", "service"},
     "api": BASE | {"service", "wiring"},
     # The product's command line adds the measurement commands when evals/ is there.
     "cli": BASE | {"cli.measure"},
