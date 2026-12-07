@@ -2,13 +2,16 @@
 
 import hashlib
 import json
+import uuid
 from collections.abc import AsyncIterator, Callable
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import httpx
 import pytest
 
+import quiztonic.api.review as review_module
 from quiztonic.config import DemoSettings, Settings
 from quiztonic.domain.review import ReviewRecord
 from quiztonic.observability.logging import configure_logging
@@ -262,3 +265,80 @@ async def test_logs_never_contain_the_document_the_file_name_or_the_review(
     assert event["questions"] == 3 and event["source_kind"] == "file"
     assert MARKER not in logs and API_KEY not in logs and "sk-or-test" not in logs
     assert "trop" not in logs and "ambiguous" not in logs
+
+
+class _FeedbackRecorder:
+    def __init__(self, error: Exception | None = None) -> None:
+        self.calls: list[dict[str, Any]] = []
+        self.error = error
+
+    def read_project(self, *, project_name: str) -> Any:
+        return SimpleNamespace(id=uuid.uuid5(uuid.NAMESPACE_DNS, project_name))
+
+    def create_feedback(self, **kwargs: Any) -> None:
+        if self.error is not None:
+            raise self.error
+        self.calls.append(kwargs)
+
+
+@pytest.fixture
+def feedback(monkeypatch: pytest.MonkeyPatch) -> _FeedbackRecorder:
+    """The API traces, and LangSmith feedback lands here instead of the network."""
+    recorder = _FeedbackRecorder()
+    monkeypatch.setattr(review_module, "get_cached_client", lambda: recorder)
+    monkeypatch.setattr(review_module, "tracing_is_enabled", lambda: True)  # this route only
+    return recorder
+
+
+async def _save(client: httpx.AsyncClient, submission: dict[str, Any]) -> httpx.Response:
+    return await client.post(
+        "/demo/reviews",
+        files=_files(submission, ("text.md", MD.encode(), "text/markdown")),
+        headers=AUTH,
+    )
+
+
+async def test_review_figures_go_to_the_quiz_trace_as_feedback(
+    review_client: httpx.AsyncClient, feedback: _FeedbackRecorder
+) -> None:
+    result = await _quiz(review_client)
+    r = await _save(review_client, _submission(result, comment=MARKER))
+    assert r.status_code == 201
+    trace_id = result["report"]["trace_id"]
+    sent = {call["key"]: call["score"] for call in feedback.calls}
+    # Question 0: last option undeterminable, felt hard, one tag; question 1 agrees; 2 skipped.
+    options = sum(len(q["options"]) for q in result["quiz"]["questions"][:2])
+    assert sent["review_questions"] == 2
+    assert sent["review_question_agreement"] == 0.5
+    assert sent["review_option_agreement"] == pytest.approx((options - 1) / options)
+    assert sent["review_undeterminable"] == 1 and sent["review_answer_judged_false"] == 0
+    assert sent["review_question_tags"] == 1 and sent["review_quiz_tags"] == 1
+    felt_match = result["quiz"]["questions"][0]["difficulty"] == "hard"
+    assert sent["review_level_match"] == float(felt_match)
+    for call in feedback.calls:
+        assert call["run_id"] == trace_id and call["trace_id"] == trace_id
+        assert call["extend_trace_retention"] is False  # never an extended, billed trace
+        assert call["session_id"] is not None
+    assert MARKER not in str(feedback.calls)  # numbers only, never the comments
+    # Ids derive from the review and the figure: a second send of the same review updates.
+    assert len({call["feedback_id"] for call in feedback.calls}) == len(feedback.calls)
+
+
+async def test_no_feedback_when_the_api_does_not_trace(
+    review_client: httpx.AsyncClient, feedback: _FeedbackRecorder, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(review_module, "tracing_is_enabled", lambda: False)
+    result = await _quiz(review_client)
+    assert (await _save(review_client, _submission(result))).status_code == 201
+    assert feedback.calls == []
+
+
+async def test_a_failed_feedback_keeps_the_review(
+    review_client: httpx.AsyncClient,
+    review_dir: Path,
+    feedback: _FeedbackRecorder,
+) -> None:
+    feedback.error = ConnectionError("langsmith down")
+    result = await _quiz(review_client)
+    assert (await _save(review_client, _submission(result))).status_code == 201
+    _only_record(review_dir)  # saved all the same
