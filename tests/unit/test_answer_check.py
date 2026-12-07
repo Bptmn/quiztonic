@@ -422,8 +422,8 @@ async def test_run_answer_check_writes_reports(tmp_path: Path, datasets: Path) -
     assert data["model"] == "vendor/model" and data["seed"] == 0
     assert files[0].read_text(encoding="utf-8").endswith("\n")
     md = files[1].read_text(encoding="utf-8")
-    assert "Test de réponse" in md and "25" in md and "run-a" in md
-    assert "Plafond" in md and answer_to_markdown(report) == md
+    assert "Answer check" in md and "25" in md and "run-a" in md
+    assert "Budget cap" in md and answer_to_markdown(report) == md
 
 
 async def test_run_answer_check_rejects_unknown_documents_and_passages_before_spending(
@@ -572,8 +572,8 @@ async def test_answer_check_interleaves_single_passage_calls_and_warns(
     order = [o.condition for o in report.outcomes]
     first_sp = order.index("single_passage")
     assert first_sp < len(order) - 2  # not all pushed to the end
-    assert "devinabilité" in answer_to_markdown(report)
-    assert "tous les appels ont été jugés" in answer_to_markdown(report)
+    assert "guessable" in answer_to_markdown(report)
+    assert "every call was judged" in answer_to_markdown(report)
 
 
 async def test_run_answer_check_cited_sentence_condition_sends_the_quotes_only(
@@ -610,7 +610,8 @@ async def test_run_answer_check_cited_sentence_condition_sends_the_quotes_only(
     files = sorted(p.name for p in (tmp_path / "out").iterdir())
     assert all(name.split(".")[0].endswith("_cited-sentence") for name in files)
     md = answer_to_markdown(report)
-    assert "Phrase citée seule" in md and "Options seules" not in md and "Un seul passage" not in md
+    assert "Cited sentence alone" in md
+    assert "Options only" not in md and "A single passage" not in md
 
 
 async def test_run_answer_check_default_report_has_no_cited_sentence_section(
@@ -619,7 +620,7 @@ async def test_run_answer_check_default_report_has_no_cited_sentence_section(
     report = await _run(tmp_path, datasets, _answering, [_question(1)])
     assert report.conditions == list(DEFAULT_CONDITIONS)
     md = answer_to_markdown(report)
-    assert "Options seules" in md and "Phrase citée seule" not in md
+    assert "Options only" in md and "Cited sentence alone" not in md
     assert report.metrics.cited_sentence.total == 0
 
 
@@ -716,8 +717,8 @@ async def test_cited_passages_with_single_passage_measure_necessity(
     assert (m.single_passage_calls.correct, m.single_passage_calls.total) == (0, 2)
     assert (m.necessity_judged, m.necessity_each_needed) == (1, 1)
     md = answer_to_markdown(report)
-    assert "## Tous les passages cités ensemble (nécessité)" in md
-    assert "Dont aucun passage seul ne suffit (chacun nécessaire) : 1" in md
+    assert "## All cited passages together (necessity)" in md
+    assert "Of which no passage alone is enough (each needed): 1" in md
 
 
 async def test_retrieved_passage_gives_each_question_the_passage_closest_to_its_stem(
@@ -757,7 +758,7 @@ async def test_retrieved_passage_gives_each_question_the_passage_closest_to_its_
     assert (m.retrieved_passage.correct, m.retrieved_passage.total) == (2, 2)
     assert set(m.retrieved_passage_by_difficulty) == {"easy", "hard"}
     assert report.spent_usd > 0  # the indexing counts against the cap
-    assert "## Lecteur pressé" in answer_to_markdown(report)
+    assert "## Hurried reader" in answer_to_markdown(report)
 
 
 async def test_retrieved_passage_needs_embeddings(tmp_path: Path, datasets: Path) -> None:

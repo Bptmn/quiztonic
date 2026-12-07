@@ -498,7 +498,7 @@ def answer_to_json(report: AnswerReport) -> str:
 
 
 def _acc(tally: Tally) -> str:
-    return "n/d" if tally.accuracy is None else _pct(tally.accuracy)
+    return "n/a" if tally.accuracy is None else _pct(tally.accuracy)
 
 
 def _rows(groups: dict[str, Tally]) -> list[list[str]]:
@@ -507,102 +507,102 @@ def _rows(groups: dict[str, Tally]) -> list[list[str]]:
 
 def answer_to_markdown(report: AnswerReport) -> str:
     m = report.metrics
-    header = ["Groupe", "Appels", "Justes", "Exactitude"]
+    header = ["Group", "Calls", "Correct", "Accuracy"]
     cost = report.cost_per_call_usd
     lines = [
-        f"# Test de réponse, suite `{report.suite}`",
+        f"# Answer check, suite `{report.suite}`",
         "",
-        f"- Date : {report.date}",
-        f"- Modèle : `{report.model}`",
-        f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
-        "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
-        f"- Graine du mélange : {report.seed}",
-        "- Conditions : " + ", ".join(f"`{c}`" for c in report.conditions),
-        f"- Appels : {report.calls}",
-        f"- Erreurs : {m.errors}",
-        f"- Coût total : {_usd(report.spent_usd)}",
-        f"- Coût par appel : {_usd(cost)}",
-        f"- Plafond : {report.budget_usd:.4f} $ ("
-        + ("atteint, test interrompu" if report.stopped_by_budget else "non atteint")
+        f"- Date: {report.date}",
+        f"- Model: `{report.model}`",
+        f"- Reasoning: {report.reasoning or 'model default'}",
+        "- Sources: " + ", ".join(f"`{s}`" for s in report.sources),
+        f"- Shuffle seed: {report.seed}",
+        "- Conditions: " + ", ".join(f"`{c}`" for c in report.conditions),
+        f"- Calls: {report.calls}",
+        f"- Errors: {m.errors}",
+        f"- Total cost: {_usd(report.spent_usd)}",
+        f"- Cost per call: {_usd(cost)}",
+        f"- Budget cap: {report.budget_usd:.4f} $ ("
+        + ("reached, check stopped" if report.stopped_by_budget else "not reached")
         + ")",
         "",
     ]
     if "options_only" in report.conditions:
         lines += [
-            "## Options seules",
+            "## Options only",
             "",
-            "Attention : un score au-dessus du hasard mêle la devinabilité des questions et la "
-            "culture générale du modèle.",
+            "Caution: a score above chance mixes how guessable the questions are with the "
+            "model's general knowledge.",
             "",
-            f"Exactitude globale : {_acc(m.options_only)} sur {m.options_only.total} appels. "
-            f"Le hasard donne {_pct(CHANCE_SINGLE)} pour une question à réponse unique "
-            "à quatre options.",
+            f"Overall accuracy: {_acc(m.options_only)} over {m.options_only.total} calls. "
+            f"Chance gives {_pct(CHANCE_SINGLE)} for a single-answer question "
+            "with four options.",
             "",
-            "### Par type",
+            "### By type",
             "",
             *_table(header, _rows(m.by_type)),
-            "### Par difficulté",
+            "### By difficulty",
             "",
             *_table(header, _rows(m.by_difficulty)),
-            "### Réponse unique : la bonne réponse est-elle l'option la plus longue ?",
+            "### Single answer: is the correct answer the longest option?",
             "",
-            "Égalités comprises dans « longest ».",
+            "Ties count as `longest`.",
             "",
             *_table(header, _rows(m.single_longest)),
         ]
     if "single_passage" in report.conditions:
         lines += [
-            "## Un seul passage",
+            "## A single passage",
             "",
-            f"- Questions difficiles citant au moins deux passages : {m.single_passage_questions}",
-            f"- Dont tous les appels ont été jugés : {m.single_passage_fully_judged}",
-            f"- Résolues avec au moins un passage seul : {m.single_passage_solved}",
-            f"- Exactitude par appel : {_acc(m.single_passage_calls)} "
+            f"- Hard questions citing at least two passages: {m.single_passage_questions}",
+            f"- Of which every call was judged: {m.single_passage_fully_judged}",
+            f"- Solved with at least one passage alone: {m.single_passage_solved}",
+            f"- Accuracy per call: {_acc(m.single_passage_calls)} "
             f"({m.single_passage_calls.correct} / {m.single_passage_calls.total})",
             "",
         ]
     if "cited_passages" in report.conditions:
         lines += [
-            "## Tous les passages cités ensemble (nécessité)",
+            "## All cited passages together (necessity)",
             "",
-            "Questions difficiles citant au moins deux passages, avec tous leurs passages cités. "
-            "Une question difficile combine des faits de passages distincts : avec un seul de "
-            "ses passages, le modèle devrait échouer plus souvent qu'avec tous.",
+            "Hard questions citing at least two passages, with all their cited passages. "
+            "A hard question combines facts from distinct passages: with only one of "
+            "its passages, the model should fail more often than with all of them.",
             "",
-            f"- Exactitude avec tous les passages : {_acc(m.cited_passages)} "
+            f"- Accuracy with all passages: {_acc(m.cited_passages)} "
             f"({m.cited_passages.correct} / {m.cited_passages.total})",
-            f"- Exactitude avec un seul passage, par appel : {_acc(m.single_passage_calls)} "
+            f"- Accuracy with a single passage, per call: {_acc(m.single_passage_calls)} "
             f"({m.single_passage_calls.correct} / {m.single_passage_calls.total})",
-            f"- Résolues avec tous les passages et jugées avec chacun seul : {m.necessity_judged}",
-            f"- Dont aucun passage seul ne suffit (chacun nécessaire) : {m.necessity_each_needed}",
+            f"- Solved with all passages and judged with each alone: {m.necessity_judged}",
+            f"- Of which no passage alone is enough (each needed): {m.necessity_each_needed}",
             "",
         ]
     if "retrieved_passage" in report.conditions:
         lines += [
-            "## Lecteur pressé : le passage le plus proche de l'énoncé",
+            "## Hurried reader: the passage closest to the stem",
             "",
-            "Le modèle reçoit l'énoncé, les options et le seul passage du document le plus "
-            "proche de l'énoncé (embeddings). Il devrait réussir moins souvent d'un niveau au "
-            "suivant : facile, moyen, difficile.",
+            "The model gets the stem, the options and the single document passage closest "
+            "to the stem (embeddings). It should succeed less often from one level to the "
+            "next: easy, medium, hard.",
             "",
-            f"Exactitude globale : {_acc(m.retrieved_passage)} sur {m.retrieved_passage.total} "
-            "appels.",
+            f"Overall accuracy: {_acc(m.retrieved_passage)} over {m.retrieved_passage.total} "
+            "calls.",
             "",
-            "### Par difficulté",
+            "### By difficulty",
             "",
             *_table(header, _rows(m.retrieved_passage_by_difficulty)),
         ]
     if "cited_sentence" in report.conditions:
         lines += [
-            "## Phrase citée seule",
+            "## Cited sentence alone",
             "",
-            "Le modèle reçoit l'énoncé, les options et les seules citations de la question. "
-            "Une question facile devrait se résoudre ainsi : un échec signale une citation qui "
-            "ne porte pas la réponse, ou une question ambiguë.",
+            "The model gets the stem, the options and only the question's quotes. "
+            "An easy question should be solved this way: a failure flags a quote that "
+            "does not hold the answer, or an ambiguous question.",
             "",
-            f"Exactitude globale : {_acc(m.cited_sentence)} sur {m.cited_sentence.total} appels.",
+            f"Overall accuracy: {_acc(m.cited_sentence)} over {m.cited_sentence.total} calls.",
             "",
-            "### Par difficulté",
+            "### By difficulty",
             "",
             *_table(header, _rows(m.cited_sentence_by_difficulty)),
         ]

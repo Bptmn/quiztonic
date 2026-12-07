@@ -160,67 +160,66 @@ def _rows(counts: Mapping[str, LabelCounts]) -> list[list[str]]:
 def label_markdown(report: LabelReport) -> str:
     plain, inverted, both = (report.counts[g] for g in ("affirmative", "inverted", "all"))
     lines = [
-        f"# Fiabilité d'un annotateur sur Belebele, benchmark `{report.dataset}`"
+        f"# Reliability of an annotator on Belebele, benchmark `{report.dataset}`"
         f" {report.dataset_version}",
         "",
-        f"- Date : {report.date}",
-        f"- Annotateur : {report.annotator}",
-        f"- Questions : {both.items}, soit {report.pairs} questions posées en français et en"
-        f" anglais, dont {report.inverted_pairs} inversées ; fichier"
+        f"- Date: {report.date}",
+        f"- Annotator: {report.annotator}",
+        f"- Questions: {both.items}, that is {report.pairs} questions asked in French and in"
+        f" English, {report.inverted_pairs} of them inverted; file"
         f" `{report.items_sha256[:12]}`",
-        f"- Étiquetées : {both.labelled}",
+        f"- Labelled: {both.labelled}",
         "",
-        "L'annotateur reçoit chaque passage, la question et ses quatre options, sans la réponse."
-        " Il juge chaque option vraie, fausse ou indéterminable, avec le guide d'annotation du"
-        " vérifieur, puis donne la réponse que la question demande. La réponse de Belebele a été"
-        " vérifiée par des personnes : elle sert d'étalon. Intervalles de Wilson à 95 % entre"
-        " crochets.",
+        "The annotator gets each passage, the question and its four options, without the answer."
+        " It judges each option true, false or undeterminable, with the verifier's annotation"
+        " guide, then gives the answer the question asks for. Belebele's answer was checked by"
+        " people: it is the yardstick. 95% Wilson intervals in brackets.",
         "",
-        "## En bref",
+        "## Summary",
         "",
-        f"- **Bonne réponse trouvée** : {rate(both.answer_correct, both.answered)} ; questions"
-        f" affirmatives {rate(plain.answer_correct, plain.answered)}, inversées"
+        f"- **Correct answer found**: {rate(both.answer_correct, both.answered)}; affirmative"
+        f" questions {rate(plain.answer_correct, plain.answered)}, inverted"
         f" {rate(inverted.answer_correct, inverted.answered)}.",
-        f"- **Questions affirmatives jugées sans défaut** (clé vraie, toutes les autres options"
-        f" fausses) : {rate(plain.sound, plain.labelled)}. Le reste serait signalé à tort comme"
-        " défectueux par cet annotateur. Si une autre option indéterminable n'est pas un défaut"
-        f" (règle b) : {rate(plain.sound_lenient, plain.labelled)}.",
-        f"- **Clé humaine jugée fausse**, questions affirmatives : "
-        f"{share(plain.key_false, plain.labelled)} ; indéterminable :"
+        f"- **Affirmative questions judged sound** (key true, every other option"
+        f" false): {rate(plain.sound, plain.labelled)}. This annotator would wrongly flag the"
+        " rest as defective. If another undeterminable option is not a defect"
+        f" (rule b): {rate(plain.sound_lenient, plain.labelled)}.",
+        f"- **Human key judged false**, affirmative questions: "
+        f"{share(plain.key_false, plain.labelled)}; undeterminable:"
         f" {share(plain.key_undetermined, plain.labelled)}.",
         "",
-        "## Détail",
+        "## Detail",
         "",
     ]
     lines += _table(
         [
             "Questions",
-            "Étiquetées",
-            "Bonne réponse",
-            "Clé jugée vraie",
-            "Clé jugée fausse",
-            "Clé indéterminable",
-            "Autre option jugée vraie",
-            "Autre option indéterminable",
-            "Aucun défaut vu",
-            "Aucun défaut vu (règle b)",
+            "Labelled",
+            "Correct answer",
+            "Key judged true",
+            "Key judged false",
+            "Key undeterminable",
+            "Other option judged true",
+            "Other option undeterminable",
+            "No defect seen",
+            "No defect seen (rule b)",
         ],
         _rows(report.counts),
     )
     lines += [
-        f"Sur les questions inversées, le guide fait juger l'option elle-même : la bonne réponse"
-        f" est alors « fausse » et les colonnes « Aucun défaut vu » ne s'appliquent pas. Le motif"
-        f" attendu (clé fausse, autres options vraies) apparaît sur"
-        f" {share(inverted.inverted_pattern, inverted.labelled)} d'entre elles.",
+        f"On inverted questions, the guide has the option itself judged: the correct answer"
+        f' is then "false" and the "No defect seen" columns do not apply. The expected'
+        f" pattern (key false, other options true) shows on"
+        f" {share(inverted.inverted_pattern, inverted.labelled)} of them.",
         "",
-        "## Limites",
+        "## Limits",
         "",
-        "- Belebele est public depuis 2023 : l'annotateur a pu en voir des questions à"
-        " l'entraînement, ce qui peut flatter son score.",
-        "- Passages courts et questions écrites par des personnes : les documents longs et les"
-        " ambiguïtés des questions de QuizTonic sont plus difficiles. Ce score est un plafond de"
-        " fiabilité, pas une garantie.",
-        "- Questions inversées repérées sur la version anglaise par une liste de mots.",
+        "- Belebele has been public since 2023: the annotator may have seen some of its"
+        " questions in training, which can flatter its score.",
+        "- Short passages and questions written by people: long documents and the ambiguities"
+        " of QuizTonic's questions are harder. This score is a ceiling on reliability, not a"
+        " guarantee.",
+        "- Inverted questions spotted on the English version by a word list.",
         "",
     ]
     return "\n".join(lines)

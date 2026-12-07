@@ -274,7 +274,7 @@ async def test_judge_items_end_to_end(tmp_path: Path) -> None:
     assert markdown.name == f"{report_stem(report)}.md"
     assert read_report(markdown.with_suffix(".json")) == report
     text = to_markdown(report)
-    assert "Clé exacte (règle stricte, GUIDE §7)" in text
+    assert "Exact key (strict rule, GUIDE §7)" in text
     assert "ModelOutputError 1" in text
 
 

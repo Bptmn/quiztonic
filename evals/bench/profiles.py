@@ -1,7 +1,7 @@
 """Run-level request profiles of the quality bench (DESIGN C-39).
 
 The frozen manifest fixes the request options of each document: count, difficulty and type
-mix, focus, seed. Most documents mix 20 to 30 % easy questions with about 30 % ``multiple``
+mix, focus, seed. Most documents mix 20 to 30% easy questions with about 30% ``multiple``
 ones. A profile overrides the difficulty and type mix of every document for a whole run and
 keeps the rest (count, focus, language, seed), so the quality phase can measure one kind of
 question at a time without editing the frozen folder. ``mixed`` is the manifest as is.
@@ -28,7 +28,7 @@ class RequestProfile(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     name: str
-    # French, for the run report and HISTORY.md.
+    # For the run report and HISTORY.md.
     label: str
     difficulty: dict[Difficulty, float] | None = None
     types: dict[QuestionType, float] | None = None
@@ -49,23 +49,23 @@ class RequestProfile(BaseModel):
 PROFILES: dict[str, RequestProfile] = {
     MIXED: RequestProfile(
         name=MIXED,
-        label="options du manifeste telles quelles (difficultés et types mêlés)",
+        label="manifest options as they are (mixed difficulties and types)",
     ),
     "easy-single": RequestProfile(
         name="easy-single",
-        label="toutes les questions faciles, à réponse unique",
+        label="every question easy, single answer",
         difficulty={"easy": 1.0},
         types={"single": 1.0},
     ),
     "medium-single": RequestProfile(
         name="medium-single",
-        label="toutes les questions moyennes, à réponse unique",
+        label="every question medium, single answer",
         difficulty={"medium": 1.0},
         types={"single": 1.0},
     ),
     "hard-single": RequestProfile(
         name="hard-single",
-        label="toutes les questions difficiles, à réponse unique",
+        label="every question hard, single answer",
         difficulty={"hard": 1.0},
         types={"single": 1.0},
     ),
@@ -97,7 +97,7 @@ def profile_of(raw: object) -> str:
 
 
 def describe(name: str) -> str:
-    """One French line for a report header: the name and what it asks."""
+    """One line for a report header: the name and what it asks."""
     profile = PROFILES.get(name)
-    label = profile.label if profile is not None else "profil inconnu de ce code"
+    label = profile.label if profile is not None else "profile unknown to this code"
     return f"`{name}` ({label})"
