@@ -12,7 +12,7 @@ from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
 from quiztonic.generation.planner import Slot, overlapping_neighbours, zone_context
 from quiztonic.generation.runtime import GenerationContext
-from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion
+from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion, HardCandidateQuestion
 from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_system_section
 
 RELATED_PASSAGES_K = 3
@@ -129,6 +129,8 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
     """
     if ctx.settings.easy_distractors:  # DESIGN C-43
         messages = with_system_section(messages, fragment("easy_distractors"))
+    if ctx.settings.hard_grid:  # DESIGN C-53: same text for every slot, hard or not
+        messages = with_system_section(messages, fragment("hard_grid"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 
 
@@ -157,9 +159,14 @@ async def generate_candidate(
         previous_attempt=previous.model_dump_json(indent=2) if previous is not None else "",
         failures=_format_failures(failures),
     )
+    schema: type[CandidateQuestion] = (
+        HardCandidateQuestion
+        if ctx.settings.hard_grid and slot.difficulty == "hard"
+        else CandidateQuestion
+    )
     return await ctx.models.generation.ainvoke(
         _cacheable(ctx, messages),
-        CandidateQuestion,
+        schema,
         timeout_s=min(ctx.settings.llm_timeout_s, ctx.deadline.remaining()),
         tags=["task:generation", f"slot:{slot.id}"],
     )

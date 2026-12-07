@@ -30,6 +30,7 @@ from quiztonic.domain.quiz import Citation
 from quiztonic.generation.blind import blind_check as run_blind_check
 from quiztonic.generation.checks import AttemptRecord, Failure, FailureCode, precheck
 from quiztonic.generation.generator import generate_candidate
+from quiztonic.generation.grid import hard_grid
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.runtime import GenerationContext, SlotResult
 from quiztonic.generation.schemas import CandidateQuestion
@@ -239,6 +240,10 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
     )
     if isinstance(outcome, Failure):
         return _rejected(state, [outcome])
+    if ctx.settings.hard_grid and state["slot"].difficulty == "hard":  # DESIGN C-53
+        failure = hard_grid(_candidate(state), ctx.document, outcome)
+        if failure is not None:
+            return _rejected(state, [failure])
     return {"citations": outcome, "step_ok": True}
 
 

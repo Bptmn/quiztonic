@@ -1,13 +1,13 @@
 # Niveaux de difficulté : trois niveaux qu'on peut vérifier
 
-> **État au 2026-12-07** : les deux parties sont mesurées. Les moyennes passent le nouveau plancher de niveau (55 % confirmées sur le run mélangé, pour 50 %, objectif 80 %), mais pas le seuil des citations (7 %). Les difficiles passent la livraison, la justesse, le coût et le temps, et échouent au niveau (8 % pour 80 %) et aux citations (16 % pour 3 %) ; deux corrections essayées n'y changent rien, et elles sont livrées telles quelles, dites honnêtement : deux passages distincts cités, pas encore un vrai raisonnement en plusieurs étapes (§7.6, PRD Q-15). Le run mélangé final passe les seuils du banc ; son pire temps (97 s) dépasse les 90 s de N-7, comme les références (§8).
+> **État au 2026-12-07** : les deux parties sont mesurées. Les moyennes passent le nouveau plancher de niveau (55 % confirmées sur le run mélangé, pour 50 %, objectif 80 %), mais pas le seuil des citations (7 %). Les difficiles passent la livraison, la justesse, le coût et le temps, et échouent au niveau (8 % pour 80 %) et aux citations (16 % pour 3 %) ; trois corrections essayées n'y changent rien, la dernière étant la grille des mauvaises réponses construite dans une sortie structurée (§7.7, réglage éteint), et elles sont livrées telles quelles, dites honnêtement : deux passages distincts cités, pas encore un vrai raisonnement en plusieurs étapes (§7.6, PRD Q-15). Le run mélangé final passe les seuils du banc ; son pire temps (97 s) dépasse les 90 s de N-7, comme les références (§8).
 
 | | |
 |---|---|
 | **Date** | 2026-12-07 |
-| **Base** | PRD 0.28 (F-10, Q-13 tranchée, D15) et 0.29 (Q-15, Q-16), DESIGN 0.41 (C-48) et 0.43, banc qualité `bench-v1` 1.2.0, configurations `44748ea0` (première consigne), `ec54b189` (définition stricte, abandonnée), `47c6db2c` (consigne resserrée du générateur, gardée), `cd2a34ce` (consigne croisée des difficiles, retirée) et `67c733bb` (« nécessaire pour choisir » dans la définition des difficiles, retirée) ; la règle 12 (aucune question sur le document lui-même) change encore l'empreinte, sans run payé ; références de comparaison : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
+| **Base** | PRD 0.28 (F-10, Q-13 tranchée, D15) et 0.29 (Q-15, Q-16), DESIGN 0.41 (C-48) et 0.43, banc qualité `bench-v1` 1.2.0, configurations `44748ea0` (première consigne), `ec54b189` (définition stricte, abandonnée), `47c6db2c` (consigne resserrée du générateur, gardée), `cd2a34ce` (consigne croisée des difficiles, retirée) `67c733bb` (« nécessaire pour choisir » dans la définition des difficiles, retirée) et `a1e3387f` (grille des difficiles, réglage `HARD_GRID` éteint, §7.7) ; la règle 12 (aucune question sur le document lui-même) change encore l'empreinte, sans run payé ; références de comparaison : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Décisions** | prises le 2026-12-07 par délégation (Baptiste a délégué les décisions de qualité à Claude le 2026-12-07) et consignées par la session de coordination ; elles ne se rouvrent que si une mesure les contredit |
-| **Dépense** | 2,22 $ (1,91 €) pour toute la tâche, sur un plafond de 2,40 € : 0,82 € pour la première partie (§6.1), 1,09 € pour la seconde (§7.1) ; juge éteint, sans trace |
+| **Dépense** | 2,22 $ (1,91 €) pour toute la tâche, sur un plafond de 2,40 € : 0,82 € pour la première partie (§6.1), 1,09 € pour la seconde (§7.1) ; puis 0,12 $ (0,10 €) pour la grille (§7.7), sur un plafond de 1,50 € ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
 | **Calculs** | [`scripts/difficulty_levels.py`](scripts/difficulty_levels.py) et [`scripts/levels_reference.py`](scripts/levels_reference.py), gratuits et hors ligne |
 
@@ -33,14 +33,14 @@
 
 - 98 % livrées, 3 % de bonnes réponses fausses, 0,0031 € la question, 102 s au pire : ces seuils passent.
 - Toutes s'appuient sur deux endroits distincts du document, mais **dans neuf cas sur dix, un seul endroit suffit à choisir la bonne réponse** : 8 % seulement sont difficiles pour de bon selon la référence.
-- Deux corrections essayées sur le test rapide n'y changent rien : demander des mauvaises réponses « croisées » au générateur, puis écrire « nécessaire pour choisir » dans la définition que lit aussi le vérifieur. Elles sont retirées.
+- Trois corrections essayées sur le test rapide n'y changent rien : demander des mauvaises réponses « croisées » au générateur, puis écrire « nécessaire pour choisir » dans la définition que lit aussi le vérifieur, enfin faire construire au générateur une grille (les deux faits, puis le rôle de chaque mauvaise réponse) qu'un programme relit (§7.7 : 6 vraiment difficiles sur 28, contre 9 sans grille, et plus cher). Les deux premières sont retirées, la grille reste derrière un réglage éteint.
 - **Leurs citations ne prouvent pas toute la réponse dans 16 % des cas** : elles donnent le contexte, pas la phrase décisive, que le vérifieur trouve dans le passage autour. Le défaut touche aussi les moyennes (7 % sur le run mélangé).
 
 **Le run mélangé final** (le produit par défaut, §8) : 100 % livrées, moins de nouveaux essais, 0,0020 € la question (+15 %, signalé sans bloquer), pire temps 97 s, au-dessus des 90 s de N-7 comme les deux références (106 et 120 s).
 
-**Décidé pour les difficiles** (§7.6) : elles sont livrées telles quelles, et le mot « difficile » est dit honnêtement : la bonne réponse cite deux passages distincts, ce qui est imposé ; le vrai raisonnement en plusieurs étapes n'est pas encore atteint (8 %). La question reste ouverte (PRD Q-15). Pour la suite : d'abord un rejeu du vérifieur sur les citations (environ 0,10 €), puis, si le niveau difficile reste prioritaire, une génération qui construit la grille des mauvaises réponses.
+**Décidé pour les difficiles** (§7.6) : elles sont livrées telles quelles, et le mot « difficile » est dit honnêtement : la bonne réponse cite deux passages distincts, ce qui est imposé ; le vrai raisonnement en plusieurs étapes n'est pas encore atteint (8 %). La question reste ouverte (PRD Q-15). Le rejeu des citations a été fait depuis (réglage éteint, [CITATION_SUPPORT.md](CITATION_SUPPORT.md)), la grille aussi (§7.7) : sans effet. Ce qui reste : faire vérifier chaque case de la grille par le vérifieur, ou un générateur plus fort pour les difficiles, au-dessus de la borne de coût (PRD Q-16).
 
-**Dépense** : 1,91 € pour toute la tâche, sur un plafond de 2,40 €.
+**Dépense** : 1,91 € pour toute la tâche, sur un plafond de 2,40 € ; puis 0,10 € pour la grille (§7.7).
 
 ## 1. Pourquoi redéfinir les niveaux
 
@@ -411,11 +411,52 @@ La lecture des anciennes questions retrouve les 5 difficiles de la référence c
 | Demander au générateur des mauvaises réponses « croisées » | Essayé (§7.5) : les questions ont l'air plus difficiles, elles ne le sont pas plus (5 sur 28 dans les deux cas) | retiré |
 | Écrire « nécessaire pour choisir » dans la définition que lisent le générateur et le vérifieur | Essayé (§7.5) : 6 sur 28 contre 5 ; le vérifieur ne refuse pas plus d'essais, et ne voit donc pas mieux la différence que le générateur | retiré |
 | Un générateur plus fort pour les difficiles | Non mesuré. Claude Sonnet 5.5 coûte vingt fois Haiku par token : environ 0,05 € la question d'après les tokens de ce run, pour un seuil de 0,0035 € (PRD Q-16) | hors seuil |
-| Construire la grille au lieu de la demander : le générateur énonce d'abord les deux faits, puis bâtit les quatre options comme une grille (chaque mauvaise réponse juste sur un fait, fausse sur l'autre) dans une sortie structurée, qu'un programme peut relire | Non essayé. C'est la forme des questions qui restent difficiles pour de bon ; les deux essais la demandaient en texte libre | un test rapide (environ 0,08 €), après un travail de conception |
+| Construire la grille au lieu de la demander : le générateur énonce d'abord les deux faits, puis bâtit les quatre options comme une grille (chaque mauvaise réponse juste sur un fait, fausse sur l'autre) dans une sortie structurée, qu'un programme peut relire | Essayé (§7.7) : 6 vraiment difficiles sur 28, contre 9 pour les anciennes questions dans la même lecture ; le générateur remplit la grille sans la respecter, et coûte 20 % de plus | réglage éteint |
 
 **Pour les citations** (mesuré depuis, voir [CITATION_SUPPORT.md](CITATION_SUPPORT.md) : le rejeu ne trouve pas de formulation du vérifieur actuel qui repère ces citations sans refuser trop de bonnes questions ; le réglage reste éteint), indépendamment du niveau : le défaut touche aussi les moyennes (7 % sur le run mélangé). La mesure la moins chère est un rejeu du vérifieur sur le run d'entraînement, en lui faisant juger la fidélité sur les citations seules plutôt que sur le passage entier (environ 0,10 €) ; s'il les repère, une règle de génération (« la citation contient la phrase qui donne chaque partie de la bonne réponse, pas seulement son contexte ») suivrait.
 
 **Recommandation pour la suite** : d'abord le rejeu des citations, bon marché et utile à tous les niveaux ; puis, si le niveau difficile reste une priorité, la grille construite, qui demande un travail de conception avant tout test.
+
+### 7.7 Troisième essai : la grille construite
+
+> **État au 2026-12-07** : mesuré sur un test rapide ; la grille ne rend pas les questions plus difficiles et coûte plus. Le réglage `QUIZTONIC_GENERATION__HARD_GRID` reste éteint ; le run d'entraînement n'a pas été payé (DESIGN 0.47, C-53 ; PRD 0.30, Q-15).
+
+**En bref.** Les deux premiers essais demandaient en texte libre des mauvaises réponses « croisées ». Celui-ci les fait **construire** : pour une question difficile, le générateur remplit d'abord une grille, puis écrit la question, et un programme relit la grille sans coût. Sur 28 questions, 6 sont vraiment difficiles, contre 9 pour les anciennes questions des mêmes documents relues à l'aveugle dans les mêmes lots, et le coût passe à 0,0038 € la question, au-dessus du seuil de 0,0035 €. Le générateur déclare des mauvaises réponses « justes sur un fait, fausses sur l'autre » qu'en réalité un seul passage, ou l'énoncé, écarte. Le réglage reste éteint.
+
+**Ce qui a été construit** (configuration `a1e3387f`, test rapide `2026-12-07_smoke-hard-single_a1e3387f_nojudge`, 0,12 $, soit 0,10 €). Avec le réglage, la réponse du générateur pour un slot difficile commence par quatre champs, avant la question elle-même :
+
+| Champ | Ce que le générateur y écrit |
+|---|---|
+| `fact_a` | un fait d'un passage principal, avec son numéro de passage |
+| `fact_b` | un second fait, d'un passage qui ne chevauche pas le premier |
+| `bridge` | la conclusion que les deux faits donnent ensemble, et aucun seul : la bonne réponse |
+| `distractor_plan` | pour chaque mauvaise réponse, son texte, et si le fait A seul l'écarte, si le fait B seul l'écarte |
+
+La consigne demande au moins une mauvaise réponse juste sur le fait A et fausse par le fait B, une autre l'inverse, et un énoncé qui ne donne aucun des deux faits. Le programme refuse, avant le vérifieur, une grille dont les deux faits viennent du même passage (ou de deux voisins qui se recouvrent), dont un passage n'est pas cité pour la bonne réponse, dont le plan ne reprend pas exactement les mauvaises réponses, ou dans laquelle un des faits écarte seul toutes les mauvaises réponses. C'est exactement le critère de la référence (« avec l'énoncé et un seul des passages, au moins une mauvaise réponse ne peut pas être écartée ») ; mais ce sont les déclarations du générateur, qu'un programme ne peut pas vérifier.
+
+**La règle, fixée avant l'étiquetage** : payer le run d'entraînement (environ 0,55 €) seulement si au moins 9 des 28 questions du test rapide sont vraiment difficiles (environ 30 %, le seuil d'adoption fixé pour le run d'entraînement), contre 5 sur 28 dans la référence complète de ces documents.
+
+**La mesure.** Même protocole que pour le second essai (§7.5) : les 28 nouvelles questions et les 28 du run d'entraînement sur les mêmes trois documents, mêlées document par document sous des numéros neutres, une seule lecture stricte par trois annotateurs Claude au raisonnement maximal, un par document, avec la même consigne ([`levels-reference/hard-grid-smoke/`](../../evals/results/bench-v1/components/levels-reference/README.md), graine 20261215) :
+
+| Mêmes 3 documents, 28 questions, même lecture à l'aveugle | Sans grille (`47c6db2c`) | Avec grille (`a1e3387f`) |
+|---|---|---|
+| Questions livrées | 28 sur 28 | 28 sur 28 |
+| Refus au premier essai | 36 % (10) | **21 %** (6), dont 5 par le contrôle de la grille |
+| Coût par question livrée | 0,0031 € | **0,0038 €** |
+| Temps par document (le plus long) | 67 s | 99 s |
+| **Vraiment difficiles** | **9** (32 %) | **6** (21 %, intervalle 10 à 40 %) |
+| Moyennes, faciles | 17, 2 | 22, 0 |
+| Bonne réponse fausse | 0 | 0 |
+| Citation qui ne prouve pas toute la réponse | 5 | 4 |
+
+La règle n'est pas remplie (6 pour 9) : **le run d'entraînement n'est pas lancé**, et le réglage reste éteint.
+
+- **Cette lecture est plus large que la précédente.** Les mêmes 28 anciennes questions y comptent 9 difficiles, contre 5 dans la lecture du second essai et dans la référence complète ; ces 5 sont parmi les 9, et les deux lectures s'accordent sur 21 questions sur 28. D'où la comparaison dans une même lecture : la grille fait moins bien que sans elle, pas mieux.
+- **Pourquoi la grille échoue**, d'après les justifications des annotateurs sur les 22 nouvelles questions jugées moyennes : l'énoncé donne lui-même l'un des deux faits (8 questions), malgré la consigne ; les deux faits se suivent dans la même section et se lisent comme un seul endroit (7), alors que le programme les voit dans deux passages distincts ; un seul passage écarte toutes les mauvaises réponses (7), y compris celle que le générateur déclarait « juste sur le fait A ». Ce sont les trois causes déjà vues (§7.5) : la grille ne les fait pas reculer.
+- **Ce qui reste difficile** a la même forme qu'avant : un seuil chiffré et une règle (une lagune à 39 grammes par litre, une couverture vaccinale pour un taux de reproduction donné). Quatre des six questions difficiles forment d'ailleurs deux paires sur un même cas.
+- **Le coût monte** de 20 % : le générateur écrit la grille, et surtout raisonne plus longtemps (environ 50 % de mots produits en plus par question). Le contrôle de la grille fait gagner des refus du vérifieur, mais pas assez pour compenser.
+
+**Ce qu'on en retient.** Le petit modèle de génération sait remplir une grille, mais il ne sait pas juger si un passage seul écarte une mauvaise réponse : il déclare la grille croisée sans qu'elle le soit. Un contrôle gratuit ne peut relire que ses déclarations. Les pistes qui restent passent par un second avis : faire vérifier chaque case de la grille par le vérifieur (une question précise par mauvaise réponse, plus facile à juger que « nécessaire pour choisir », qui n'avait rien donné au §7.5 ; de l'ordre de 0,0003 € de plus par question, estimé d'après le coût actuel du vérifieur), ou un générateur plus fort pour les difficiles, au-dessus de la borne de coût (PRD Q-16).
 
 ## 8. Le run mélangé final
 
@@ -507,3 +548,13 @@ PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py items evals
 ```
 
 Le dossier `hard-smoke/` (consigne croisée, §7.5) se refait de même, avec le préfixe `h2`, et sa relecture stricte a été faite dans les mêmes lots que celle de `hard/`, document par document.
+
+```bash
+# Grille des difficiles (§7.7) : test rapide, puis une lecture stricte à l'aveugle mêlée aux anciennes questions
+QUIZTONIC_GENERATION__HARD_GRID=true uv run quiztonic quality run --tier smoke --profile hard-single --budget-usd 0.2
+R=evals/results/bench-v1/components/levels-reference/hard-grid-smoke
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py items evals/results/bench-v1/runs/2026-12-07_smoke-hard-single_a1e3387f_nojudge.json <dossier hors dépôt>/items-g1.jsonl g1
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py mix <dossier hors dépôt>/items-g1.jsonl evals/results/bench-v1/components/levels-reference/hard/items.jsonl <dossier hors dépôt> 20261215
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py batches <dossier hors dépôt>/items-blind.jsonl <dossier hors dépôt>/batches 3
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py unmix $R/items.jsonl $R/mapping.json $R/labels-strict.json
+```

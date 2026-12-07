@@ -18,6 +18,11 @@ differ go to an arbitration that sees both labels as A and B in a seeded random 
    strict check, when given, replaces the level of the items it re-read.
 5. ``score ITEMS.jsonl FINAL.json TARGET``: the gates of the profile against the reference, with
    Wilson 95 % intervals.
+6. ``mix NEW.jsonl OLD.jsonl DIR SEED``: one blind strict reading of a candidate against a baseline
+   (§7.5): the items of both on the candidate's documents, shuffled per document under neutral
+   ids ``x-NNNN`` (``DIR/items-blind.jsonl``, ``DIR/mapping.json``); then ``batches`` with one
+   batch per document. ``unmix ITEMS.jsonl MAPPING.json LABELS.json``: level, wrong key and weak
+   citation per source.
 
 Usage (free, offline):
   PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py <command> ...
@@ -251,6 +256,47 @@ def score(items_path: Path, final_path: Path, target: str) -> None:
     print(f"level confidence: {dict(low)}")
 
 
+def build_mix(new_path: Path, old_path: Path, folder: Path, seed: int) -> None:
+    """Candidate and baseline items of the candidate's documents, mixed under neutral ids."""
+    new = _items(new_path)
+    documents = {item.document for item in new}
+    old = [item for item in _items(old_path) if item.document in documents]
+    rng = random.Random(seed)  # noqa: S311 - a reproducible order, not a secret
+    by_document: dict[str, list[Item]] = {}
+    for item in old + new:
+        by_document.setdefault(item.document, []).append(item)
+    mixed: list[Item] = []
+    mapping: dict[str, str] = {}
+    for document in sorted(by_document):
+        group = by_document[document]
+        rng.shuffle(group)
+        for item in group:
+            neutral = f"x-{len(mixed) + 1:04d}"
+            mapping[neutral] = item.item
+            mixed.append(replace(item, item=neutral))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "items-blind.jsonl").write_text(items_to_jsonl(mixed), encoding="utf-8")
+    (folder / "mapping.json").write_text(json.dumps(mapping, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(old)} baseline and {len(new)} candidate items on {len(by_document)} documents")
+
+
+def unmix(items_path: Path, mapping_path: Path, labels_path: Path) -> None:
+    """Per source prefix of a mixed reading: levels, wrong key, weak citation (right key)."""
+    mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
+    labels = _labels(labels_path)["labels"]
+    rows: dict[str, list[tuple[Item, dict[str, Any]]]] = {}
+    for item in _items(items_path):
+        rows.setdefault(mapping[item.item].split("-")[0], []).append((item, labels[item.item]))
+    for source, pairs in sorted(rows.items()):
+        levels = Counter(label["level"] for _, label in pairs)
+        wrong = sum(wrong_key(item, label) for item, label in pairs)
+        weak = sum(
+            not wrong_key(item, label) and label.get("support") != "yes" for item, label in pairs
+        )
+        print(f"{source}: {len(pairs)} items, levels {dict(levels)}, wrong {wrong}, weak {weak}")
+        print(f"  hard: {_rate(levels['hard'], len(pairs))}")
+
+
 if __name__ == "__main__":
     command, *args = sys.argv[1:]
     if command == "items" and len(args) > 3:
@@ -270,5 +316,9 @@ if __name__ == "__main__":
         build_final(Path(args[0]), [Path(a) for a in args[1:-1]], Path(args[-1]))
     elif command == "score":
         score(Path(args[0]), Path(args[1]), args[2])
+    elif command == "mix":
+        build_mix(Path(args[0]), Path(args[1]), Path(args[2]), int(args[3]))
+    elif command == "unmix":
+        unmix(Path(args[0]), Path(args[1]), Path(args[2]))
     else:
         raise SystemExit(f"unknown command {command!r}")

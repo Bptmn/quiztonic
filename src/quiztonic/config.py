@@ -159,6 +159,10 @@ class GenerationSettings(_NestedSettings):
     # ``verification_hedge_s`` seconds gets a second identical request; the first answer wins
     # and the other request is cancelled (``llm.hedge``). None: never hedge.
     verification_hedge_s: float | None = Field(default=None, gt=0)
+    # DESIGN C-53 (PRD Q-15): a hard question starts with a grid (two facts, their combination,
+    # each distractor's role) in its structured output, and a free precheck rejects a grid
+    # where one fact alone rules out every distractor (generation.grid, prompts/hard_grid.md).
+    hard_grid: bool = False
 
 
 class OcrSettings(_NestedSettings):

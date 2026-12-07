@@ -40,7 +40,7 @@ def render(
     return render_text(_read(name), name=name, **variables)
 
 
-def fragment(name: Literal["easy_distractors", "verification_quotes"]) -> str:
+def fragment(name: Literal["easy_distractors", "verification_quotes", "hard_grid"]) -> str:
     """A prompt fragment (no ``---USER---`` part), appended to a system prompt by its setting."""
     return _read(name).strip()
 
