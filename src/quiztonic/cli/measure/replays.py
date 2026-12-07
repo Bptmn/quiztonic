@@ -139,7 +139,7 @@ def replay_verifier_command(
         bool,
         typer.Option(
             "--quote-faithfulness",
-            help="Judge faithfulness on the quotes alone (DESIGN C-new).",
+            help="Judge faithfulness on the quotes alone (DESIGN C-50).",
         ),
     ] = False,
     delivered_only: Annotated[

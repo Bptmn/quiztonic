@@ -330,6 +330,11 @@ def test_verification_quotes_fragment_judges_the_quotes_alone() -> None:
     text = fragment("verification_quotes")
     assert text.startswith("## Faithfulness is judged on the quotes alone")
     assert "---USER---" not in text and "$" not in text
-    for needle in ("Quotes shown to the learner", "faithfulness (a)", "missing element", "another passage"):
+    for needle in (
+        "Quotes shown to the learner",
+        "faithfulness (a)",
+        "missing element",
+        "another passage",
+    ):
         assert needle in text
     assert len(prompt_version("verification_quotes")) == 12

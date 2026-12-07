@@ -146,7 +146,7 @@ class GenerationSettings(_NestedSettings):
     # longest (``generation.checks.key_length_cue``).
     easy_distractors: bool = False
     key_length_check: bool = False
-    # DESIGN C-new: the verifier judges faithfulness on the quotes alone, which is what the
+    # DESIGN C-50: the verifier judges faithfulness on the quotes alone, which is what the
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
 

@@ -77,7 +77,7 @@ def build_verification_messages(
 ) -> list[BaseMessage]:
     """Render the verification prompt for a candidate and its evidence.
 
-    ``quote_faithfulness`` (DESIGN C-new) lists the quotes after the evidence and has the verifier
+    ``quote_faithfulness`` (DESIGN C-50) lists the quotes after the evidence and has the verifier
     judge faithfulness (a) on them alone (``prompts/verification_quotes.md``).
     """
     messages = render(
