@@ -4,8 +4,6 @@
 
 > [!NOTE]
 > **The other pages are exhaustive on purpose.** They hold every mechanism, setting, measurement and reason, because the AI agents that work on the project do better with details a classic documentation leaves out. You do not need to read them: each section below ends with a link to its page. [index.md](index.md) is the agents' map of them.
->
-> Some reference pages are still being translated from French ([migration](migration.md)); until then, their links point to the French source.
 
 ## Contents
 
@@ -78,7 +76,7 @@ flowchart LR
 - **One process, no database:** everything a request needs lives for that request.
 - **Measurements live apart** in `evals/`, which the Docker image leaves out.
 
-→ Reference: [architecture](../DESIGN.md) (French: DESIGN §1–3 and §7)
+→ Reference: [architecture](architecture.md)
 
 ## The choices that shape it
 
@@ -99,7 +97,7 @@ flowchart LR
 - **Passages:** 1,200 characters with 150 of overlap, never across a section, with absolute offsets so every quote can be located.
 - **Defences:** caps on size, pages and characters, archive checks before office and book parsers, a guard against private network addresses for web pages.
 
-→ Reference: [ingestion](../DESIGN.md#4-ingestion) (French: DESIGN §4)
+→ Reference: [ingestion](ingestion.md)
 
 ## Index and plan
 
@@ -107,7 +105,7 @@ flowchart LR
 - **Three uses:** related passages for hard questions, evidence for each option during verification, duplicate detection.
 - **Plan:** N equal zones for N questions, deterministic and seeded, so the same document gives the same plan.
 
-→ Reference: [retrieval and plan](../DESIGN.md#5-index-et-recherche) (French: DESIGN §5–6)
+→ Reference: [retrieval and plan](retrieval.md)
 
 ## Generation
 
@@ -116,7 +114,7 @@ flowchart LR
 - **Deciding quotes:** the generator quotes the words that establish the correct answer, in whole sentences.
 - **Prompts** are versioned Markdown files in `src/quiztonic/llm/prompts/`.
 
-→ Reference: [generation](../DESIGN.md#8-génération) (French: DESIGN §8)
+→ Reference: [generation](generation.md)
 
 ## Verification
 
@@ -125,7 +123,7 @@ flowchart LR
 - **The blind check:** a third model, without the answer key, looks for another defensible option.
 - **Duplicates and assembly:** near-identical questions are dropped; the quiz is assembled with its "several answers" mention when needed.
 
-→ Reference: [verification](../DESIGN.md#9-vérification-f-13-à-f-15) (French: DESIGN §9)
+→ Reference: [verification](verification.md)
 
 ## Models and costs
 
@@ -134,7 +132,7 @@ flowchart LR
 - **Cost tracking:** a callback adds up the real cost per task; a missing cost is estimated and flagged, never a silent zero.
 - **Data policy:** providers that keep or train on data are excluded by default.
 
-→ Reference: [models and costs](../DESIGN.md#10-accès-aux-modèles) (French: DESIGN §10–11) · current defaults in [status.md](status.md#default-configuration)
+→ Reference: [models and costs](models-and-costs.md) · current defaults in [status.md](status.md#default-configuration)
 
 ## API and demo page
 
@@ -143,7 +141,7 @@ flowchart LR
 - **Errors:** RFC 9457 problems with stable machine codes.
 - **`/demo`:** a test page; with `make demo`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
-→ Reference: [API](../DESIGN.md#12-api-rest) (French: DESIGN §12) · the live contract at `/docs`
+→ Reference: [API](api.md) · the live contract at `/docs`
 
 ## Configuration
 
@@ -151,7 +149,7 @@ flowchart LR
 - **A typo stops the startup** instead of being ignored.
 - **`.env.example`** lists what a user sets, one comment each.
 
-→ Reference: [configuration](../DESIGN.md#13-configuration) (French: DESIGN §13)
+→ Reference: [configuration](configuration.md)
 
 ## Running it
 
@@ -160,7 +158,7 @@ flowchart LR
 - **Logs:** JSON or readable console lines, each with a request and trace id, never document text.
 - **Traces:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, without document text by default (each text becomes its length).
 
-→ Reference: [operations](EXPLOITATION.md) (French)
+→ Reference: [operations](operations.md)
 
 ---
 
@@ -170,7 +168,7 @@ flowchart LR
 - **Reading bench:** how files are read, with no model, free and offline.
 - **Cheapest first:** replay stored questions when only checking changes; run `smoke`, then `dev`, when generation changes.
 
-→ Reference: [the quality bench, explained](BENCHMARK.md) (French) · [bench datasheet](../evals/datasets/bench-v1/README.md) (French)
+→ Reference: [the quality bench, explained](quality-bench.md) · [bench datasheet](../evals/datasets/bench-v1/README.md)
 
 ## Reading a result
 
@@ -178,7 +176,7 @@ flowchart LR
 - **Look at the interval,** not the point: a gap of a few points on one run is noise.
 - **Every conclusion has a report** with a status line saying whether it still holds.
 
-→ Reference: [evals/results/README.md](../evals/results/README.md) (French) · runs listed in [HISTORY.md](../evals/results/bench-v1/HISTORY.md)
+→ Reference: [evals/results/README.md](../evals/results/README.md) · runs listed in [HISTORY.md](../evals/results/bench-v1/HISTORY.md)
 
 ---
 
@@ -200,19 +198,19 @@ Each lasting choice with its reason and the alternatives set aside: product deci
 - CI adds gitleaks and a Docker build; it runs on pull requests and on `main`.
 - Dependencies: permissive licences only.
 
-→ [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](../DESIGN.md#16-stratégie-de-test-n-22) (French: DESIGN §16–21)
+→ [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](development.md#tests)
 
 ## Glossary
 
 Passage, zone, slot, verifier, blind check, bench, tier, profile… explained simply.
 
-→ [glossary](GLOSSAIRE.md) (French)
+→ [glossary](glossary.md)
 
 ## Research
 
 Studies behind the choices, each opening with a status line: input formats, open-source OCR, benchmark strategy, guessability, cost levers, the easy-question quality phase, difficulty levels, citations, latency, LangSmith.
 
-→ [research/](research/) (French)
+→ [research/](research/)
 
 ## Working with agents
 

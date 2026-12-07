@@ -95,7 +95,7 @@ Each step ended with green tests and a commit.
 7. **Graph:** slot subgraph, parent graph, budget, deadline, collector, report assembly; scripted tests.
 8. **Service and API:** `QuizService`, endpoints, traces and logs, OpenAPI snapshot.
 9. **Minimal evaluation:** `mini` set, judge, reports; first reference measurement.
-10. **Getting-started README** and check of the MVP exit criteria (product requirements, formerly PRD §10.2, [product.md](product.md)).
+10. **Getting-started README** and check of the MVP exit criteria (product requirements, formerly [product §10.2](product.md#102-mvp-exit-criteria), [product.md](product.md)).
 
 The detailed implementation plan, step by step with its tests, was to be written from the design document.
 

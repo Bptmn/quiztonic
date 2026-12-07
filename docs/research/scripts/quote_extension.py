@@ -1,6 +1,6 @@
 """Widened quotes on the delivered questions of the citation-support reference (free, offline).
 
-docs/research/CITATION_SUPPORT.md §6. Applies ``generation.quotes.sentence_span`` to the stored
+docs/research/citation-support.md §6. Applies ``generation.quotes.sentence_span`` to the stored
 citations of the 268 labelled questions (``levels-reference/hard`` and ``medium-mixed``), prints
 quote lengths before and after, and scores the judgments of
 ``evals/results/bench-v1/components/quote-extension/judgments.json``.

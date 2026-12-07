@@ -5,8 +5,7 @@
 `mini` suite: 4 documents, 36 questions requested. Cost target of PRD 0.7: **$0.001 per delivered question**.
 
 References:
-- Design: [docs/superpowers/specs/2026-12-02-model-benchmark-design.md](../../docs/superpowers/specs/2026-12-02-model-benchmark-design.md).
-- Plan: [docs/superpowers/plans/2026-12-02-model-benchmark.md](../../docs/superpowers/plans/2026-12-02-model-benchmark.md).
+- Design and plan: `docs/superpowers/specs/2026-12-02-model-benchmark-design.md` and `docs/superpowers/plans/2026-12-02-model-benchmark.md`, finished and removed; they remain in the Git history.
 - Commands: `quiztonic benchmark` and `quiztonic replay-verifier` ([quality-bench.md](../../docs/quality-bench.md), C-21).
 
 Reference configuration `9630741d`:

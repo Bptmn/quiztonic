@@ -15,7 +15,7 @@ N-3). Steps:
 2. ``build_page`` writes one local HTML page: the question, its options to label true, false
    or undetermined from the document, then whether the cited passages support the options
    marked true. The page never shows the verifier verdict, the generator's key or the judge
-   (annotation is blind, docs/research/BENCHMARK_STRATEGY.md §6). Labels stay in the browser
+   (annotation is blind, docs/research/benchmark-strategy.md §6). Labels stay in the browser
    and are exported as JSON.
 3. ``agreement`` compares two annotators; ``verifier_scores`` compares the labels with the
    verifier's verdicts (TPR and TNR on defects, with Wilson intervals).

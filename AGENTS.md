@@ -6,7 +6,7 @@ QuizTonic is a FastAPI + LangGraph API that turns a document (PDF, office files,
 
 **Start here:** [`docs/index.md`](docs/index.md) is the map of the documentation and the code; open only the pages your task needs. [`docs/status.md`](docs/status.md) says where the project stands (versions, defaults, valid bench references, pending decisions). Work in progress is in `gh pr list` and the open branches, never in a file.
 
-**Language:** everything in the repository is in English: code, comments, tests, commit messages, pull requests, documentation, reports. Some documents are still in French while they are translated ([`docs/migration.md`](docs/migration.md)); write anything new in English. The product still handles French and English documents, and benchmark documents keep their own language.
+**Language:** everything in the repository is in English: code, comments, tests, commit messages, pull requests, documentation, reports. Write anything new in English. The product still handles French and English documents, and benchmark documents keep their own language.
 
 ## Writing for people and for other agents
 
@@ -150,14 +150,14 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the q
 
 - **Two tiers:** [`docs/README.md`](docs/README.md) is the guide for people (short, linked); the other pages in `docs/` are the exhaustive reference, one per part, listed in [`docs/index.md`](docs/index.md). Each fact lives on one page; others link to it.
 - **Identifiers:** `F-n` functional and `N-n` non-functional requirements, `Q-n` open questions (product reference); `D-n` product decisions and `C-n` design choices ([`docs/decisions.md`](docs/decisions.md)).
-- **Behaviour changes:** update the part's reference page ([`docs/index.md`](docs/index.md) says which; until a page is migrated, its French source in `DESIGN.md` or `PRD.md`), [`docs/decisions.md`](docs/decisions.md) for a new lasting choice, and [`docs/status.md`](docs/status.md) when a version, a default, a bench reference or a pending decision changes.
+- **Behaviour changes:** update the part's reference page ([`docs/index.md`](docs/index.md) says which), [`docs/decisions.md`](docs/decisions.md) for a new lasting choice, and [`docs/status.md`](docs/status.md) when a version, a default, a bench reference or a pending decision changes.
 - **Measurements and their conclusions:** in `evals/results/*.md` (`COST.md`, `BENCHMARK.md`, `TUNING.md`…), `evals/results/bench-v1/` (runs, `HISTORY.md`) and `docs/research/`; `evals/results/README.md` lists them. Each conclusion document opens with a status line (`> **Status as of …**`, `> **État au …**` in older ones): keep it true.
 
 ## Recurring mistakes
 
 Each happened at least twice; the rule is what prevents it.
 
-- **`C-n` numbers (and, until the migration ends, DESIGN versions) collide between parallel branches.** On a branch, write `C-new` (and `0.next`); give the real numbers in the last commit, after merging the base branch, then search for leftover markers.
+- **`C-n` numbers collide between parallel branches.** On a branch, write `C-new`; give the real numbers in the last commit, after merging the base branch, then search for leftover markers.
 - **Pushing again while CI is red.** After each push, wait for the checks (`gh pr checks --watch`) and fix them before the next push.
 - **gitleaks false positives** on measurement reports: never name a field `key`, `token` or `secret` unless it is one. The pre-commit hook (installed by `make install`) and CI run gitleaks; check a new report type before pushing it.
 - **LangSmith left on by accident** (about 4,800 traces, quota gone): every new entry point that calls a model runs untraced unless `--langsmith`, with a test (`tests/unit/test_cli_tracing.py`).

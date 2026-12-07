@@ -1,4 +1,4 @@
-"""Free, offline numbers for docs/research/DIFFICULTY_LEVELS.md (DESIGN C-48).
+"""Free, offline numbers for docs/research/difficulty-levels.md (DESIGN C-48).
 
     PYTHONPATH=. uv run python docs/research/scripts/difficulty_levels.py stored RUN.json...
 

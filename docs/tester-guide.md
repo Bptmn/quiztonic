@@ -43,7 +43,7 @@ This guide is for you if someone asked you to try QuizTonic and you are not nece
    make demo
    ```
 
-   The first time, installing takes a minute or two. Then the terminal shows "QuizTonic est prêt !" (QuizTonic is ready) with a **client key** (it starts with `qt_`, and on macOS it is already copied to the clipboard). The test page opens in your browser.
+   The first time, installing takes a minute or two. Then the terminal shows "QuizTonic is ready!" with a **client key** (it starts with `qt_`, and on macOS it is already copied to the clipboard). The test page opens in your browser.
 
 5. **To stop**: `Ctrl+C` in the terminal. The client key then stops working; a new one is made at the next `make demo`.
 
@@ -73,9 +73,9 @@ The review mode (below) only exists on the `make demo` path. With Docker, give y
 
 The quiz follows the language of your document (French or English).
 
-1. Paste the **client key** (`qt_…`) into the field at the top of the page ("Clé client").
+1. Paste the **client key** (`qt_…`) into the field at the top of the page ("Client API key").
 2. Pick a document: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. You can also paste a text (500 characters at least) or give a web page address.
-3. Set the number of questions and the difficulty, then click **Générer le quiz** (generate). It takes 30 seconds to 2 minutes.
+3. Set the number of questions and the difficulty, then click **Generate the quiz**. It takes 30 seconds to 2 minutes.
 4. Answer, then click **Corriger** (check): the page shows the right answers, the explanation, and the passage of the document that proves it.
 
 **Use documents you know well** (a course, an article, a manual): that is how you will see whether the questions are right and worth asking. Avoid confidential documents or documents with other people's personal data: their text goes to OpenRouter and to the model providers (with no retention or reuse, by configuration).
@@ -106,10 +106,10 @@ The most useful questions: were the questions right? worth asking? does the quot
 
 | Message | What to do |
 |---|---|
-| `uv est introuvable` (uv not found) | Redo step 1, then open a new terminal. |
-| `Le fichier .env est introuvable` (.env not found) | Run `cp .env.example .env` in the `quiztonic` folder. |
-| `Le port 8000 est déjà occupé` (port in use) | Run `make demo PORT=8001`, or follow the suggestion shown. |
-| `le contrôle du catalogue OpenRouter échoue` (catalog check fails) | Check your connection. If it is fine, the terminal shows the reason. |
+| `uv not found.` | Redo step 1, then open a new terminal. |
+| `The .env file was not found.` | Run `cp .env.example .env` in the `quiztonic` folder. |
+| `Port 8000 is already in use.` | Run `make demo PORT=8001`, or follow the suggestion shown. |
+| `… the OpenRouter catalog check fails …` | Check your connection. If it is fine, the terminal shows the reason. |
 | The quiz fails with `credit_limit_reached` | Your OpenRouter key's limit is reached: raise it on openrouter.ai. |
 | The quiz fails with a 401 error | The pasted client key is wrong: take the one the terminal shows (it changes at every `make demo`). |
 

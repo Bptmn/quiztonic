@@ -63,7 +63,7 @@ Three mechanisms push a document past 90 s:
 
 #### 3.3.1 The queue of 20-question documents
 
-The graph processes at most `max_concurrency` questions at a time, 10 by default. This cap was set so that the first wave of the 10-question reference quiz starts at once ([architecture.md](../architecture.md), former DESIGN §7.5); a quiz can have up to 20 questions. On 20-question documents, the last ten wait for a slot to free up:
+The graph processes at most `max_concurrency` questions at a time, 10 by default. This cap was set so that the first wave of the 10-question reference quiz starts at once ([architecture.md](../architecture.md#concurrency-and-retries)); a quiz can have up to 20 questions. On 20-question documents, the last ten wait for a slot to free up:
 
 | Document (replay of the reference) | Questions | Wait of the last question before its first call | Total duration |
 |---|---|---|---|

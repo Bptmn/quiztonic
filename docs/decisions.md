@@ -4,8 +4,8 @@ The lasting choices still in force, each with its reason and the alternatives se
 
 Identifiers are stable and cited from code, tests and reports:
 
-- **`D-n`**: product decisions (formerly PRD §11);
-- **`C-n`**: design choices (formerly DESIGN §22);
+- **`D-n`**: product decisions (formerly [product §11](product.md#11-decisions-and-trade-offs));
+- **`C-n`**: design choices (formerly [decisions](decisions.md));
 - repository decisions have no number: they are headings in the first section.
 
 On a branch, a new design choice is written `C-new`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
@@ -24,7 +24,7 @@ The repository goes public with its full history rather than a fresh single comm
 
 *2026-12-07.*
 
-Code, comments, tests, commit messages and every document in the repository are in English, so that anyone who finds the project can read all of it. The product still handles French and English documents, and the benchmark's documents keep their own language: they are data, not documentation. The former French documents are being translated ([migration.md](migration.md)); the French copies of the README and the tester guide were dropped rather than kept in step.
+Code, comments, tests, commit messages and every document in the repository are in English, so that anyone who finds the project can read all of it. The product still handles French and English documents, and the benchmark's documents keep their own language: they are data, not documentation. The former French documents were translated in December 2026, in four batches and a cleanup; the French copies of the README and the tester guide were dropped rather than kept in step.
 
 ### Documentation in two tiers
 
@@ -1332,7 +1332,7 @@ Calibration of the evaluation judge (N-3): `evals/bench/judge_calibration.py`, c
 - **Judge inputs:** the same as in the evals (cited passages, 3 evidence passages per option).
 - **Measures:** sensitivity and specificity with Wilson intervals, at high confidence and on all items.
 - **Protocol:** tuning on `dev`, one measurement on `test`.
-- **Judge settings:** the judge's exact key follows the definition in [product.md](product.md) (former PRD §10.1); default reasoning effort.
+- **Judge settings:** the judge's exact key follows the definition in [product.md](product.md#101-definitions); default reasoning effort.
 - **Published:** only the exact key and faithfulness are published as measurements (`CALIBRATED_JUDGE`, [quality-bench.md](quality-bench.md)).
 
 **Alternatives set aside:**

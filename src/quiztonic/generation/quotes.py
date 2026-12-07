@@ -1,7 +1,7 @@
 """Widen a resolved quote to whole sentences (DESIGN section 9.1, C-51).
 
 The generator often quotes a fragment and cuts the words that decide the answer, which sit in
-the same sentence or the next one (docs/research/CITATION_SUPPORT.md). Once a quote resolves to
+the same sentence or the next one (docs/research/citation-support.md). Once a quote resolves to
 absolute offsets, ``sentence_span`` widens it to the sentence(s) it touches, without crossing the
 bounds it is given (the passage's section) and never past ``max_chars``.
 

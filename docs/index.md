@@ -2,9 +2,6 @@
 
 The agents' map of the project: what each documentation page is for, how the code is laid out, and where to look for a given task. An agent reads this page first, then opens only the pages its task needs. A person starts from the [guide](README.md), which explains each part and links to its page.
 
-> [!NOTE]
-> **The documentation is being moved to English** (see [migration.md](migration.md)). Pages marked *pending* below do not exist yet: their content is still in the French source named beside them, which stays authoritative until its batch lands. Once the migration is done, `migration.md` and this note are deleted.
-
 ## The documentation
 
 Two tiers, with the same names:
@@ -14,35 +11,35 @@ Two tiers, with the same names:
 
 Each fact lives on one page; other pages link to it rather than repeat it.
 
-| Page | What it is for | Open it to | Today |
-|---|---|---|---|
-| [README.md](README.md) | The guide: the whole project for a person, one section per part, each linking to its reference page | Get the big picture, or the summary of a part | ✅ |
-| [index.md](index.md) | This map | Find the page or the folder a task needs | ✅ |
-| [status.md](status.md) | Where the project stands: versions, what is shipped, default configuration, valid bench references, pending decisions | Know the current defaults and references before changing or measuring anything | ✅ |
-| [decisions.md](decisions.md) | Every lasting choice with its reason and rejected alternatives: product decisions (`D-n`), design choices (`C-n`), repository decisions | Know why something is so, or record a new choice | ✅ skeleton (`C-n`/`D-n` bodies pending, batch 1) |
-| `product.md` | Requirements (`F-n`, `N-n`), users, success metrics, open questions (`Q-n`), phases | Check what a feature must do, or the target a measurement is read against | *pending, batch 1* (`PRD.md`) |
-| `architecture.md` | Principles, layers and their import rules, repository tree, request flow, the LangGraph graph (state, context, deadline, concurrency) | Place a module, follow a request, change the graph | *pending, batch 2* (`DESIGN.md` §1–3, §7) |
-| `ingestion.md` | Every input format, PDF text layer and OCR routing, normalization, sections and passages, language, caps, web pages and their SSRF guard | Add or fix a format, change a cap | *pending, batch 2* (`DESIGN.md` §4) |
-| `retrieval.md` | Embeddings, the per-request passage index, the three uses of search, the coverage plan | Change the index, duplicate detection or the planner | *pending, batch 2* (`DESIGN.md` §5–6) |
-| `generation.md` | Generator input and output schema, difficulty levels, prompts, generation settings | Change a prompt, a level or a generation setting | *pending, batch 2* (`DESIGN.md` §8) |
-| `verification.md` | Deterministic prechecks, the LLM verifier, aggregation in code, blind check, duplicates, assembly | Change a check, a verifier rule or the assembly | *pending, batch 2* (`DESIGN.md` §9) |
-| `models-and-costs.md` | Model port, routing per task, catalog validation, data policy, cost tracking, cost and latency figures | Change a model, a provider setting, cost accounting | *pending, batch 2* (`DESIGN.md` §10–11) |
-| `api.md` | Endpoints, request and response, RFC 9457 errors, client keys, the `/demo` page and its review mode | Add or change a route, an error code, the demo page | *pending, batch 2* (`DESIGN.md` §12) |
-| `configuration.md` | Every `QUIZTONIC_*` variable, its default and its effect | Add or change a setting | *pending, batch 2* (`DESIGN.md` §13) |
-| `operations.md` | Running the service: start, client keys and rotation, OpenRouter spend cap, LangSmith traces, logs, limits, response cache, updates | Run, deploy or observe the service | *pending, batch 3* (`docs/EXPLOITATION.md`, `DESIGN.md` §14) |
-| `development.md` | Tests and their doubles, CI, tooling, dependencies, P1 anchor points, build order, early risks | Run the checks, add a dependency, write a test | *pending, batch 2* (`DESIGN.md` §16–21) |
-| `quality-bench.md` | The quality bench and the reading bench: why frozen, splits, tiers, metrics, how to read and compare a run, commands, reference results, limits | Measure a change, compare runs, read a report | *pending, batch 3* (`docs/BENCHMARK.md`, `DESIGN.md` §15, `evals/results/README.md`) |
-| `glossary.md` | The project's terms (passage, zone, slot, verifier, bench…) | Name a concept the way the code does | *pending, batch 3* (`docs/GLOSSAIRE.md`) |
-| `history.md` | The changelog: version history of the former PRD and DESIGN, the MVP review | Know when and why a behaviour changed | *pending, batch 1* (`PRD.md` §15, `DESIGN.md` history, `docs/MVP.md`) |
-| [tester-guide.md](tester-guide.md) | Step-by-step guide for a non-developer: OpenRouter key, run the demo, review mode, send feedback without sharing documents | Try QuizTonic, or send someone the link | ✅ |
-| `research/*.md` | Studies, each opening with a status line: formats, OCR, benchmark strategy, guessability, cost levers, quality phase, difficulty levels, citations, latency, LangSmith… | Know what was tried, measured and concluded on a topic | *pending, batch 4* (`docs/research/*.md`, French) |
-| `archive/` | Finished plans and specs, the 2026-12-04 project review, the publication audit: history only, never re-executed | Trace an old decision back to its work | *pending, batch 4* (`docs/superpowers/`, `docs/review/`, `docs/OPEN_SOURCE.md`) |
+| Page | What it is for | Open it to |
+|---|---|---|
+| [README.md](README.md) | The guide: the whole project for a person, one section per part, each linking to its reference page | Get the big picture, or the summary of a part |
+| [index.md](index.md) | This map | Find the page or the folder a task needs |
+| [status.md](status.md) | Where the project stands: versions, what is shipped, default configuration, valid bench references, pending decisions | Know the current defaults and references before changing or measuring anything |
+| [decisions.md](decisions.md) | Every lasting choice with its reason and rejected alternatives: product decisions (`D-n`), design choices (`C-n`), repository decisions | Know why something is so, or record a new choice |
+| [product.md](product.md) | Requirements (`F-n`, `N-n`), users, success metrics, open questions (`Q-n`), phases | Check what a feature must do, or the target a measurement is read against |
+| [architecture.md](architecture.md) | Principles, layers and their import rules, repository tree, request flow, the LangGraph graph (state, context, deadline, concurrency) | Place a module, follow a request, change the graph |
+| [ingestion.md](ingestion.md) | Every input format, PDF text layer and OCR routing, normalization, sections and passages, language, caps, web pages and their SSRF guard | Add or fix a format, change a cap |
+| [retrieval.md](retrieval.md) | Embeddings, the per-request passage index, the three uses of search, the coverage plan | Change the index, duplicate detection or the planner |
+| [generation.md](generation.md) | Generator input and output schema, difficulty levels, prompts, generation settings | Change a prompt, a level or a generation setting |
+| [verification.md](verification.md) | Deterministic prechecks, the LLM verifier, aggregation in code, blind check, duplicates, assembly | Change a check, a verifier rule or the assembly |
+| [models-and-costs.md](models-and-costs.md) | Model port, routing per task, catalog validation, data policy, cost tracking, cost and latency figures | Change a model, a provider setting, cost accounting |
+| [api.md](api.md) | Endpoints, request and response, RFC 9457 errors, client keys, the `/demo` page and its review mode | Add or change a route, an error code, the demo page |
+| [configuration.md](configuration.md) | Every `QUIZTONIC_*` variable, its default and its effect | Add or change a setting |
+| [operations.md](operations.md) | Running the service: start, client keys and rotation, OpenRouter spend cap, LangSmith traces, logs, limits, response cache, updates | Run, deploy or observe the service |
+| [development.md](development.md) | Tests and their doubles, CI, tooling, dependencies, P1 anchor points, build order, early risks | Run the checks, add a dependency, write a test |
+| [quality-bench.md](quality-bench.md) | The quality bench and the reading bench: why frozen, splits, tiers, metrics, how to read and compare a run, commands, reference results, limits | Measure a change, compare runs, read a report |
+| [glossary.md](glossary.md) | The project's terms (passage, zone, slot, verifier, bench…) | Name a concept the way the code does |
+| [history.md](history.md) | The changelog: version history of the former PRD and DESIGN, the MVP review | Know when and why a behaviour changed |
+| [tester-guide.md](tester-guide.md) | Step-by-step guide for a non-developer: OpenRouter key, run the demo, review mode, send feedback without sharing documents | Try QuizTonic, or send someone the link |
+| [research/*.md](research/) | Studies, each opening with a status line: formats, OCR, benchmark strategy, guessability, cost levers, quality phase, difficulty levels, citations, latency, LangSmith… | Know what was tried, measured and concluded on a topic |
+| [archive/](archive/) | The 2026-12-04 project review, and the publication audit once the repository is public (until then [OPEN_SOURCE.md](OPEN_SOURCE.md), still in use): history only, never re-executed | Trace an old decision back to its work |
 
 Outside `docs/`:
 
 - `README.md`: the project for a visitor (what it does, how it works, how quality is measured, quick start, security, documentation). `SECURITY.md`: reporting a vulnerability. `CONTRIBUTING.md`: what an issue and a pull request need.
 - `AGENTS.md`: how any coding agent works on the repository: commands, architecture rules, conventions, Git, paid commands. `CLAUDE.md` imports it for Claude Code. `.claude/skills/benchmark/`: the measurement procedure, a project skill.
-- `evals/datasets/bench-v1/README.md`: the quality bench's datasheet (frozen, French until batch 3's docs-only release 1.2.1, see [migration.md](migration.md)). `evals/datasets/corpus/README.md`: the reading bench's corpus.
+- `evals/datasets/bench-v1/README.md`: the quality bench's datasheet (frozen; release 1.2.1 translated its docs). `evals/datasets/corpus/README.md`: the reading bench's corpus.
 - `evals/results/`: measurement reports, generated by the measurement commands, and the conclusion documents (`COST.md`, `BENCHMARK.md`, `TUNING.md`, `bench-v1/HISTORY.md`…), indexed by `evals/results/README.md`.
 - `.env.example`: every variable a user sets, one comment each. `compose.yaml` and `Dockerfile`: the container. `start_demo.sh`: `make demo`.
 

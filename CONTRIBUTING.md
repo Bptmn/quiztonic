@@ -7,7 +7,7 @@ Thanks for your interest. QuizTonic is a personal portfolio project, maintained 
 ## Languages
 
 - **Code, comments, tests, commit messages, pull request titles**: English.
-- **Documentation** (`docs/`, measurement reports): English. Some older documents are still in French while they are translated ([docs/migration.md](docs/migration.md)); write new ones in English. Issues and pull request descriptions: English preferred.
+- **Documentation** (`docs/`, measurement reports): English. Write new ones in English. Issues and pull request descriptions: English preferred.
 
 ## Setup and checks
 

@@ -1,7 +1,7 @@
 """Grid precheck of hard questions (setting ``hard_grid``, DESIGN C-53, PRD Q-15).
 
 A hard question combines two facts from two distinct passages, but in nine cases out of ten one
-passage alone rules out every distractor (docs/research/DIFFICULTY_LEVELS.md section 7). With
+passage alone rules out every distractor (docs/research/difficulty-levels.md section 7). With
 ``hard_grid`` the generator fills a grid before the question: fact A and fact B with their
 passages, the conclusion they give together, and for each distractor whether fact A alone and
 fact B alone rule it out. This check reads the grid, for free: each fact must leave at least

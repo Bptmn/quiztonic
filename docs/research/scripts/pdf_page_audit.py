@@ -1,6 +1,6 @@
 """Page-by-page audit of a PDF: text layer, drawing content and text quality.
 
-Research tool for docs/research/FORMATS.md, not product code. It only reads the file locally
+Research tool for docs/research/formats.md, not product code. It only reads the file locally
 with pypdfium2 (already a dependency) and sends nothing anywhere.
 
     uv run python docs/research/scripts/pdf_page_audit.py FILE.pdf [--json] [--render-dpi 150]

@@ -1,4 +1,4 @@
-"""Model reference of the medium and hard single-answer runs (docs/research/DIFFICULTY_LEVELS.md).
+"""Model reference of the medium and hard single-answer runs (docs/research/difficulty-levels.md).
 
 The protocol of the easy reference (``easy_reference_items.py``), plus one label: the cognitive
 level a question demands (``evals/results/bench-v1/components/levels-reference/INSTRUCTIONS.md``).
