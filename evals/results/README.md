@@ -1,67 +1,70 @@
-# Résultats des mesures
+# Measurement results
 
-Ce dossier garde ce que les mesures de QuizTonic ont produit : les rapports bruts de chaque run et les documents de conclusion, qui répondent chacun à une question. Il ne contient pas de code : le code des mesures est dans `evals/`.
+This folder keeps what QuizTonic's measurements produced: the raw reports of each run and the conclusion documents, each answering one question. It holds no code: the measurement code is in `evals/`.
 
-**Où en est la référence.** Le jeu `dev` a une référence valide pour le code actuel : [`bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marquée « Réf. » dans [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md). Les runs plus anciens lisent un autre texte (l'OCR, DESIGN C-36, a changé un document du jeu `dev` et deux du jeu `test`) : ne pas les comparer à elle. Le jeu `test` n'a pas encore de référence valide. L'état du projet est tenu dans [`docs/status.md`](../../docs/status.md).
+**Where the reference stands.** The `dev` split has a valid reference for the current code: [`bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md`](bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md), marked `Ref.` in [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md). Older runs read a different text (OCR, C-36, changed one document of the `dev` split and two of the `test` split): do not compare them with it. The `test` split has no valid reference yet. The project's state is kept in [`docs/status.md`](../../docs/status.md).
 
-## Ce que contient le dossier
+## What the folder contains
 
-- **Les documents de conclusion** : les fichiers en majuscules (`COST.md`, `OCR.md`…), ici et dans `bench-v1/`. Chacun commence par une ligne « État au … » qui dit s'il est encore valable (tableau ci-dessous).
-- **Le banc qualité**, dans `bench-v1/` :
-  - `runs/` : un rapport par run, lisible (`.md`) et complet (`.json`) ;
-  - `components/` : les mesures de pièces séparées, sans générer de quiz : vérifieur rejoué sur des erreurs glissées exprès, questions publiques Belebele, contrôle à l'aveugle, test de réponse sans le document, calibrage du juge ; et les références faites par des modèles sur des runs entiers : `easy-single-reference/` (questions faciles) et `levels-reference/` (questions moyennes et difficiles, avec le niveau de chaque question ; conclusions dans [`docs/research/DIFFICULTY_LEVELS.md`](../../docs/research/DIFFICULTY_LEVELS.md)) ; les rejeux du vérifieur jugeant la fidélité sur les citations seules (`*_quotes_delivered*`, conclusions dans [`docs/research/CITATION_SUPPORT.md`](../../docs/research/CITATION_SUPPORT.md)) ; `quote-extension/` (citations élargies à leurs phrases entières, jugées par Claude, même document) ;
-  - `baselines/` : la comparaison avec un modèle seul (voir `PLAIN_LLM.md`) ;
-  - `HISTORY.md` : une ligne par run, la colonne « Réf. » marque les références. Il est généré depuis `history.jsonl` : ne pas l'éditer à la main ;
-  - `ingestion.json` : l'empreinte du texte lu dans chaque document, pour voir si la lecture des fichiers a changé (`make reading-bench-check`).
-- **Les rapports des anciennes suites**, gardés comme historique : les fichiers `2026-*.md` et `.json` à la racine (suite `mini`), et les dossiers `fiction/` et `long/`. Ce sont les runs de `quiztonic eval`, du 2026-11-27 au 2026-12-02. Ces suites sont retirées depuis le 2026-12-04 et leurs documents font partie du jeu `dev` du banc qualité. Leurs chiffres ne se comparent pas aux runs du banc.
-- **`ocr/`** : les rapports bruts des mesures de l'OCR (`quiztonic ocr-check`), résumés dans `OCR.md`.
-- **`UNDETERMINED_sample.csv`** : l'échantillon de réponses classées une par une pour `UNDETERMINED.md`.
+- **The conclusion documents:** the upper-case files (`COST.md`, `OCR.md`…), here and in `bench-v1/`. Each opens with a "Status as of …" line saying whether it still holds (table below).
+- **The quality bench,** in `bench-v1/`:
+  - `runs/`: one report per run, readable (`.md`) and complete (`.json`);
+  - `components/`: measurements of separate parts, without generating quizzes: verifier replayed on errors slipped in on purpose, public Belebele questions, blind check, answer test without the document, judge calibration. Also:
+    - model-made references on whole runs: `easy-single-reference/` (easy questions) and `levels-reference/` (medium and hard questions, with each question's level; conclusions in [`docs/research/difficulty-levels.md`](../../docs/research/difficulty-levels.md));
+    - verifier replays judging faithfulness on quotes alone (`*_quotes_delivered*`, conclusions in [`docs/research/citation-support.md`](../../docs/research/citation-support.md));
+    - `quote-extension/` (quotes widened to their whole sentences, judged by Claude, same document);
+  - `baselines/`: the comparison with a plain model (see `PLAIN_LLM.md`);
+  - `HISTORY.md`: one line per run; the `Ref.` column marks the references. It is generated from `history.jsonl`: do not edit it by hand;
+  - `ingestion.json`: the fingerprint of the text read in each document, to see whether file reading changed (`make reading-bench-check`).
+- **Reports of the former suites,** kept as history: the `2026-*.md` and `.json` files at the root (`mini` suite), and the `fiction/` and `long/` folders. These are the runs of `quiztonic eval`, from 2026-11-27 to 2026-12-02. These suites are retired since 2026-12-04 and their documents are part of the quality bench's `dev` split. Their figures do not compare with bench runs.
+- **`ocr/`:** the raw reports of the OCR measurements (`quiztonic ocr-check`), summarized in `OCR.md`.
+- **`UNDETERMINED_sample.csv`:** the sample of answers classified one by one for `UNDETERMINED.md`.
 
-## Les documents de conclusion
+## The conclusion documents
 
-Ce que veut dire l'état :
+What the status means:
 
-- **à jour** : décrit le produit actuel, on peut s'y fier ;
-- **historique** : la décision qui en est sortie tient, mais les chiffres, les commandes ou les suites ont changé depuis. À lire pour comprendre pourquoi ;
-- **dépassé** : sa conclusion a été remplacée. Ne pas l'appliquer ; la ligne d'état dit où regarder.
+- **current:** describes the current product; it can be relied on;
+- **historical:** the decision that came out of it holds, but the figures, commands or suites have changed since. Read it to understand why;
+- **superseded:** its conclusion was replaced. Do not apply it; the status line says where to look.
 
-| Document | La question | État |
+| Document | The question | Status |
 |---|---|---|
-| [`OCR.md`](OCR.md) | Quel modèle lit les pages PDF sans texte, avec quelle qualité, pour quel coût ? | à jour |
-| [`bench-v1/JUDGE_CALIBRATION.md`](bench-v1/JUDGE_CALIBRATION.md) | Peut-on croire le juge qui note les questions livrées ? | à jour |
-| [`bench-v1/PLAIN_LLM.md`](bench-v1/PLAIN_LLM.md) | Qu'apporte QuizTonic par rapport à un modèle seul qui lit tout le document ? | à jour |
-| [`bench-v1/PROMPT_A.md`](bench-v1/PROMPT_A.md) | Des mauvaises réponses écrites comme de vraies réponses rivales sont-elles plus dures à écarter ? | à jour |
-| [`bench-v1/RULE_B.md`](bench-v1/RULE_B.md) | Que gagne-t-on à ne plus refuser d'office une question quand le vérifieur ne tranche pas une mauvaise réponse ? | à jour |
-| [`bench-v1/REFERENCE.md`](bench-v1/REFERENCE.md) | Que donne la première mesure du banc qualité, et quel écart n'est que du hasard ? | dépassé |
-| [`RETRIEVAL.md`](RETRIEVAL.md) | Le vérifieur doit-il voir tout le document ou quelques passages ? | dépassé |
-| [`BENCHMARK.md`](BENCHMARK.md) | Quels modèles choisir pour générer et pour vérifier ? | historique |
-| [`COST.md`](COST.md) | Peut-on baisser le coût par question sans changer de modèle ? | historique |
-| [`TUNING.md`](TUNING.md) | Comment faire accepter les questions difficiles sans relâcher le vérifieur ? | historique |
-| [`UNDETERMINED.md`](UNDETERMINED.md) | Que faire quand le vérifieur ne peut pas trancher une mauvaise réponse ? | historique |
+| [`OCR.md`](OCR.md) | Which model reads PDF pages without text, with what quality, at what cost? | current |
+| [`bench-v1/JUDGE_CALIBRATION.md`](bench-v1/JUDGE_CALIBRATION.md) | Can the judge that scores delivered questions be trusted? | current |
+| [`bench-v1/PLAIN_LLM.md`](bench-v1/PLAIN_LLM.md) | What does QuizTonic bring compared with a plain model reading the whole document? | current |
+| [`bench-v1/PROMPT_A.md`](bench-v1/PROMPT_A.md) | Are wrong answers written as genuine rival answers harder to rule out? | current |
+| [`bench-v1/RULE_B.md`](bench-v1/RULE_B.md) | What is gained by no longer refusing a question outright when the verifier cannot settle a wrong answer? | current |
+| [`bench-v1/REFERENCE.md`](bench-v1/REFERENCE.md) | What does the first quality bench measurement give, and which gap is only chance? | superseded |
+| [`RETRIEVAL.md`](RETRIEVAL.md) | Should the verifier see the whole document or a few passages? | superseded |
+| [`BENCHMARK.md`](BENCHMARK.md) | Which models to choose for generating and for verifying? | historical |
+| [`COST.md`](COST.md) | Can the cost per question be lowered without changing models? | historical |
+| [`TUNING.md`](TUNING.md) | How to get hard questions accepted without loosening the verifier? | historical |
+| [`UNDETERMINED.md`](UNDETERMINED.md) | What to do when the verifier cannot settle a wrong answer? | historical |
 
-## Comment les fichiers sont nommés
+## How files are named
 
-- **Runs du banc qualité** : `bench-v1/runs/<date>_<niveau>_<config>[_nojudge][_rN][-N]`.
-  - Le niveau est `smoke`, `dev`, `test` ou `full`.
-  - `<config>` est l'empreinte de la configuration (modèles, prompts, réglages) sur 8 caractères : deux runs de même empreinte mesurent le même système.
-  - `_nojudge` : le juge n'a pas tourné.
-  - `_rN` : N-ième run d'une même commande lancée avec `--repeat`.
-  - `-2`, `-3` : un nouveau run qui aurait eu le même nom qu'un run existant.
-- **Anciennes suites** : `<date>_<config>[_nojudge][_rN | _xN]`, où `_xN` est la synthèse de N répétitions.
-- **Composants et lignes de base** : la date, la mesure (`answer` pour le test de réponse, `replay` pour le vérifieur rejoué, `judge-calibration`…), le plus souvent le modèle, puis une empreinte des entrées.
-- Chaque rapport existe en `.md`, à lire, et en `.json`, complet, que relisent les commandes de comparaison et de rejeu.
+- **Quality bench runs:** `bench-v1/runs/<date>_<tier>_<config>[_nojudge][_rN][-N]`.
+  - The tier is `smoke`, `dev`, `test` or `full`.
+  - `<config>` is the 8-character fingerprint of the configuration (models, prompts, settings): two runs with the same fingerprint measure the same system.
+  - `_nojudge`: the judge did not run.
+  - `_rN`: N-th run of one command launched with `--repeat`.
+  - `-2`, `-3`: a new run that would have had the same name as an existing run.
+- **Former suites:** `<date>_<config>[_nojudge][_rN | _xN]`, where `_xN` is the summary of N repeats.
+- **Components and baselines:** the date, the measurement (`answer` for the answer test, `replay` for the replayed verifier, `judge-calibration`…), most often the model, then a fingerprint of the inputs.
+- Each report exists as `.md`, to read, and as `.json`, complete, which the comparison and replay commands read back.
 
-## Par où commencer
+## Where to start
 
-1. [`docs/BENCHMARK.md`](../../docs/BENCHMARK.md) : comment on mesure la qualité, en langage simple.
-2. [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md) : tous les runs du banc qualité, d'un coup d'œil.
-3. Les documents à jour, du plus utile au plus spécialisé : `RULE_B.md` et `PROMPT_A.md` (les deux derniers changements de la génération), `PLAIN_LLM.md`, `OCR.md`, puis `JUDGE_CALIBRATION.md` avant d'utiliser le juge.
+1. [`docs/quality-bench.md`](../../docs/quality-bench.md): how quality is measured.
+2. [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md): every quality bench run at a glance.
+3. The current documents, from most useful to most specialized: `RULE_B.md` and `PROMPT_A.md` (the two latest generation changes), `PLAIN_LLM.md`, `OCR.md`, then `JUDGE_CALIBRATION.md` before using the judge.
 
-Les documents historiques et dépassés ne servent qu'à retrouver pourquoi une décision a été prise.
+Historical and superseded documents only serve to find out why a decision was taken.
 
-## Quatre choses s'appellent « benchmark »
+## Four things are called "benchmark"
 
-- [`docs/BENCHMARK.md`](../../docs/BENCHMARK.md) : l'explication simple du banc qualité (méthode, niveaux, commandes, coûts). C'est celui à lire.
-- [`evals/results/BENCHMARK.md`](BENCHMARK.md) : le journal du choix des modèles du 2026-12-02, mesuré sur l'ancienne suite `mini`. Historique.
-- `evals/benchmark/` : un dossier de rapports bruts. Il garde ceux de l'ancienne commande `quiztonic benchmark` (listes de modèles candidats, runs par candidat), et reçoit par défaut ceux des commandes de rejeu (`replay-verifier`, `retrieval-check`, `answer-check`, `key-rules`, `blind-solve`).
-- `evals/bench/` : le code Python du banc qualité (manifeste, intégrité, runs, comparaison, statistiques, annotation, calibrage du juge, ligne de base). Les documents figés qu'il mesure sont dans `evals/datasets/bench-v1/`.
+- [`docs/quality-bench.md`](../../docs/quality-bench.md): the reference page of the quality bench (method, tiers, commands, costs). This is the one to read.
+- [`evals/results/BENCHMARK.md`](BENCHMARK.md): the log of the model choice of 2026-12-02, measured on the former `mini` suite. Historical.
+- `evals/benchmark/`: a folder of raw reports. It keeps those of the former `quiztonic benchmark` command (lists of candidate models, runs per candidate), and receives by default those of the replay commands (`replay-verifier`, `retrieval-check`, `answer-check`, `key-rules`, `blind-solve`).
+- `evals/bench/`: the Python code of the quality bench (manifest, integrity, runs, comparison, statistics, annotation, judge calibration, baseline). The frozen documents it measures are in `evals/datasets/bench-v1/`.

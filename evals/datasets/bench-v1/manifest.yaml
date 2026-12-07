@@ -3,7 +3,7 @@
 # pins SHA256SUMS per version and the core digest (what a run measures) per MAJOR.
 kind: quiztonic-bench
 name: bench-v1
-version: 1.2.0
+version: 1.2.1
 frozen: 2026-12-03
 description: "Documents d'étudiants en majorité francophones (cours, polycopiés, diaporamas, mémoires, articles), 2 à 86 pages, avec un jeu dev pour itérer et un jeu test réservé aux jalons."
 # C1 means a first public deposit after this date: the latest training cutoff among the models of

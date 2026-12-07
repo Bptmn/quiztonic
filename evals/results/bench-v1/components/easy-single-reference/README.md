@@ -1,29 +1,29 @@
-# Référence des questions faciles à réponse unique (2026-12-04)
+# Reference of easy single-answer questions (2026-12-04)
 
-> **État au 2026-12-04** : à jour. C'est la référence de la mesure de départ `easy-single` ([QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md), §4). Elle est faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
+> **Status as of 2026-12-04:** current. This is the reference of the `easy-single` starting measurement ([quality-phase.md](../../../../../docs/research/quality-phase.md), §4). It is made by models; no label was checked by a person.
 
-**Ce que c'est.** Les 182 questions livrées par le run `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` ont été étiquetées option par option, d'après le document seul, selon le guide d'annotation du vérifieur ([GUIDE.md](../../../../datasets/bench-v1/components/verifier/GUIDE.md), §10). Chaque option est vraie, fausse ou indéterminable, et la question reçoit un verdict : les citations prouvent-elles la réponse ?
+**What it is.** The 182 questions delivered by the run `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` were labelled option by option, from the document alone, following the verifier's annotation guide ([GUIDE.md](../../../../datasets/bench-v1/components/verifier/GUIDE.md), §10). Each option is true, false or undeterminable, and the question gets a verdict: do the citations prove the answer?
 
-**Ce qu'elle dit** : 3 défauts sur 182, dont une bonne réponse que le document n'établit pas, et 2 citations qui ne prouvent pas assez la réponse. Le détail est au §4.3 de la proposition.
+**What it says:** 3 defects out of 182: one correct answer that the document does not establish, and 2 citations that do not prove the answer well enough. The detail is in §4.3 of the proposal.
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `items.jsonl` | Les 182 questions, avec la bonne réponse voulue : pour le calcul, jamais montré aux annotateurs |
-| `labels-claude-high.json` | Claude Opus 5.5, raisonnement poussé, à l'aveugle, 6 lots de documents ; justification par question avec les numéros de ligne |
-| `labels-mistral-large.json` | Mistral Large (`quality annotate-llm`), un appel par document ; trois documents relancés après des refus « service saturé » (429), coût cumulé 0,116 $ |
-| `labels-arbitration.json` | Les 4 désaccords de verdict, tranchés par Claude au raisonnement maximal, qui voit les deux avis en A et B dans un ordre tiré au hasard (champ `order`) |
-| `labels-final.json` | La référence, construite par `evals.bench.annotate.reference_labels` : 178 questions en confiance haute (mêmes étiquettes), 4 en confiance basse (arbitrage) |
+| `items.jsonl` | The 182 questions, with the intended correct answer: for the computation, never shown to the annotators |
+| `labels-claude-high.json` | Claude Opus 5.5, extended reasoning, blind, 6 batches of documents; justification per question with line numbers |
+| `labels-mistral-large.json` | Mistral Large (`quality annotate-llm`), one call per document; three documents retried after "service overloaded" refusals (429), cumulative cost $0.116 |
+| `labels-arbitration.json` | The 4 verdict disagreements, settled by Claude with maximum reasoning, which sees both opinions as A and B in a random order (`order` field) |
+| `labels-final.json` | The reference, built by `evals.bench.annotate.reference_labels`: 178 questions at high confidence (same labels), 4 at low confidence (arbitration) |
 
-**Comment la refaire**, gratuitement, avec [`docs/research/scripts/easy_reference_items.py`](../../../../../docs/research/scripts/easy_reference_items.py) :
+**How to redo it**, for free, with [`docs/research/scripts/easy_reference_items.py`](../../../../../docs/research/scripts/easy_reference_items.py):
 
-- `items` extrait les questions livrées d'un run ;
-- `batches` prépare les lots à l'aveugle (texte du document, hors du dépôt, jamais commité) ;
-- `final` construit la référence.
+- `items` extracts the delivered questions of a run;
+- `batches` prepares the blind batches (document text, outside the repository, never committed);
+- `final` builds the reference.
 
-**Contrôles d'accès.** Les journaux des annotateurs Claude montrent qu'ils n'ont lu que la consigne et leur lot (ou le fichier d'arbitrage), et n'ont écrit que leur fichier d'étiquettes.
+**Access checks.** The Claude annotators' logs show that they read only the instruction and their batch (or the arbitration file), and wrote only their label file.
 
-**Biais à rappeler :**
+**Biases to keep in mind:**
 
-- **Famille Anthropic.** Claude annote des questions écrites par un modèle Claude (Haiku), et l'arbitre est aussi un Claude. Mistral sert de contrepoids, mais il ne voit presque aucun défaut : les 3 défauts viennent de Claude et de l'arbitrage.
-- **Arbitrage partiel.** La question sur Thiers (`es-0090`) a été arbitrée sur des extraits mot pour mot du document, parce que le texte entier ne tenait plus dans le contexte de l'arbitre.
-- **Un seul run.** Avec 182 questions, la borne haute du taux de défauts est de 4,2 %.
+- **Anthropic family.** Claude annotates questions written by a Claude model (Haiku), and the arbiter is also a Claude. Mistral serves as a counterweight, but it sees almost no defect: the 3 defects come from Claude and the arbitration.
+- **Partial arbitration.** The question on Thiers (`es-0090`) was arbitrated on verbatim excerpts of the document, because the whole text no longer fitted in the arbiter's context.
+- **A single run.** With 182 questions, the upper bound of the defect rate is 4.2 %.

@@ -1,77 +1,77 @@
-# Les deux indicateurs de la définition de « facile » (2026-12-04)
+# The two indicators of the definition of "easy" (2026-12-04)
 
-> **État au 2026-12-04** : à jour. Mesure du §4.8 de [QUALITY_PHASE.md](../../../../../docs/research/QUALITY_PHASE.md). L'ancrage sépare les niveaux de difficulté et entre dans le rapport de chaque run. La réponse avec la phrase citée seule ne les sépare pas : elle reste une mesure à la demande des citations. Aucun des deux ne repère les défauts de la référence. La définition reste une proposition, à valider par Baptiste.
+> **Status as of 2026-12-04:** current. Measurement for §4.8 of [quality-phase.md](../../../../../docs/research/quality-phase.md). Anchoring separates the difficulty levels and goes into every run's report. Answering with the cited sentence alone does not separate them: it remains an on-demand measurement of citations. Neither spots the reference's defects. The definition remains a proposal, for the maintainer to validate.
 
-**La question.** La définition proposée de « facile » (QUALITY_PHASE §2.3) se termine par un test : un lecteur à qui l'on donne la seule phrase citée trouve la bonne réponse, et les mots de la bonne réponse figurent dans cette phrase. On a transformé ces deux moitiés en indicateurs automatiques, et on les a mesurés sur les questions déjà enregistrées :
+**The question.** The proposed definition of "easy" (quality-phase §2.3) ends with a test: a reader given only the cited sentence finds the correct answer, and the words of the correct answer appear in that sentence. Both halves were turned into automatic indicators, and measured on the questions already recorded:
 
-- **l'ancrage**, gratuit : la part des mots porteurs de la bonne réponse qui figurent dans une de ses citations. Une question est **ancrée** quand c'est au moins la moitié, **entièrement ancrée** quand ce sont tous ;
-- **la réponse avec la phrase seule**, quelques centimes : un petit modèle (gpt-oss-120b) reçoit l'énoncé, les options mélangées et les seules citations de la question, et doit trouver la bonne réponse.
+- **anchoring**, free: the share of the correct answer's content words that appear in one of its citations. A question is **anchored** when that is at least half, **fully anchored** when it is all of them;
+- **answering with the sentence alone**, a few cents: a small model (gpt-oss-120b) receives the stem, the shuffled options and only the question's citations, and must find the correct answer.
 
-Les runs mesurés sont les trois runs `easy-single` du jeu d'entraînement (`2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` et `_r2`, et le run du levier `_e8401df7_nojudge`). Le run de référence en profil mélangé (`2026-12-04_dev_f6d0da0a_nojudge-3`) sert de contraste. Les défauts viennent des trois références faites par des modèles : les 182 questions du run 1, l'échantillon de 90 questions du levier, et les 220 questions de la référence du vérifieur, refusées comprises. En tout, 16 défauts, dont 6 sur des questions faciles.
+The runs measured are the three `easy-single` runs of the training split (`2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` and `_r2`, and the lever run `_e8401df7_nojudge`). The reference run in the mixed profile (`2026-12-04_dev_f6d0da0a_nojudge-3`) serves as contrast. The defects come from the three references made by models: the 182 questions of run 1, the 90-question sample of the lever, and the 220 questions of the verifier's reference, rejected ones included. In all, 16 defects, 6 of them on easy questions.
 
-**La règle de décision**, fixée avant de calculer : pour chaque indicateur, on dit s'il
+**The decision rule**, set before computing: for each indicator, say whether it
 
-- **(a) sépare les faciles des moyennes** dans le run mélangé : au moins 15 points d'écart, et un test exact de Fisher sous 5 % ;
-- **(b) repère les défauts de la référence** : parmi les questions qu'il signale, au moins deux fois plus de défauts que parmi les autres, avec le même test ;
-- **(c) mérite d'entrer dans le rapport de run** : oui s'il remplit (a) ou (b) et qu'il est gratuit. Pour la phrase seule, il faut en plus un usage que l'ancrage ne couvre pas.
+- **(a) separates easy from medium questions** in the mixed run: at least 15 points of gap, and a Fisher exact test under 5 %;
+- **(b) spots the reference's defects:** among the questions it flags, at least twice as many defects as among the others, with the same test;
+- **(c) deserves to go into the run report:** yes if it meets (a) or (b) and is free. For the sentence alone, it also needs a use that anchoring does not cover.
 
-## Ce qu'elle dit
+## What it says
 
-| | Ancrage | Phrase citée seule |
+| | Anchoring | Cited sentence alone |
 |---|---|---|
-| Questions faciles des runs `easy-single` | 91 %, 91 % et 93 % ancrées | 99 % résolues (539 sur 542) |
-| Run mélangé : faciles, moyennes, difficiles | 86 %, 68 %, 36 % | 92 %, 99 %, 97 % |
-| (a) Sépare les faciles des moyennes | **oui** : +18 points, p = 0,025 | **non** : −7 points |
-| (b) Repère les défauts | **non** : aucun des 6 défauts faciles n'est signalé | **non montré** : 1 défaut sur 16, p = 0,06 |
-| (c) Dans le rapport de run | **oui**, gratuit | **non** : reste dans `answer-check`, à la demande |
-| Coût | 0 € | 0,10 $ (0,09 €) pour 942 questions |
+| Easy questions of the `easy-single` runs | 91 %, 91 % and 93 % anchored | 99 % solved (539 of 542) |
+| Mixed run: easy, medium, hard | 86 %, 68 %, 36 % | 92 %, 99 %, 97 % |
+| (a) Separates easy from medium | **yes:** +18 points, p = 0.025 | **no:** −7 points |
+| (b) Spots defects | **no:** none of the 6 easy defects is flagged | **not shown:** 1 defect out of 16, p = 0.06 |
+| (c) In the run report | **yes**, free | **no:** stays in `answer-check`, on demand |
+| Cost | $0 | $0.10 for 942 questions |
 
-### L'ancrage mesure la difficulté, pas la justesse
+### Anchoring measures difficulty, not correctness
 
-- **Il range les niveaux dans l'ordre.** Dans le run mélangé, 86 % des faciles sont ancrées, 68 % des moyennes et 36 % des difficiles. L'écart se creuse si l'on exige tous les mots : 55 %, 15 % et 3 %. La référence du vérifieur, tirée d'un autre run, donne le même ordre : 92 %, 71 % et 47 %.
-- **Il ne voit pas les défauts.** Les 6 questions faciles fausses de la référence sont toutes ancrées, 5 entièrement. Une question à deux bonnes réponses, ou dont une mauvaise réponse ne peut pas être écartée, reprend bien les mots de sa citation. Même les deux citations « qui ne prouvent pas » de la référence des faciles contiennent les mots de la bonne réponse. Le défaut tient au sens, pas aux mots.
-- **Ce que signalent les 17 questions faciles non ancrées du run 1**, lues une par une par Claude (lecture indicative) :
+- **It ranks the levels in order.** In the mixed run, 86 % of easy questions are anchored, 68 % of medium and 36 % of hard. The gap widens when all words are required: 55 %, 15 % and 3 %. The verifier's reference, drawn from another run, gives the same order: 92 %, 71 % and 47 %.
+- **It does not see defects.** The reference's 6 wrong easy questions are all anchored, 5 fully. A question with two correct answers, or one whose wrong answer cannot be ruled out, does reuse the words of its citation. Even the easy reference's two citations "that do not prove" contain the words of the correct answer. The defect lies in the meaning, not the words.
+- **What the 17 non-anchored easy questions of run 1 point to**, read one by one by Claude (indicative reading):
 
-| Cause | Questions | Exemple |
+| Cause | Questions | Example |
 |---|---|---|
-| **La réponse est hors de la citation** : la phrase citée dit le fait, mais nomme la réponse par un pronom ou s'arrête avant | 5 | « Qui a arrêté la députation… ? » cite « plus véhément que jamais, l'arrête », sans le nom de Mirabeau |
-| **La bonne réponse reformule ou déduit** : la question est en fait moyenne | 7 | « le principe du moindre privilège », que la phrase citée décrit sans le nommer |
-| **Un artefact du calcul** : prénoms ajoutés, symboles, bonne réponse qui reprend les mots de l'énoncé | 5 | « Pierre-Joseph Proudhon » quand la citation dit « Proudhon » |
+| **The answer is outside the citation:** the cited sentence states the fact, but names the answer with a pronoun or stops before it | 5 | « Qui a arrêté la députation… ? » ("Who stopped the deputation…?") cites « plus véhément que jamais, l'arrête », without Mirabeau's name |
+| **The correct answer rephrases or infers:** the question is actually medium | 7 | "the principle of least privilege", which the cited sentence describes without naming it |
+| **A computation artefact:** first names added, symbols, a correct answer that reuses the stem's words | 5 | "Pierre-Joseph Proudhon" when the citation says "Proudhon" |
 
-Les deux premières causes, 12 questions sur 17, sont de vrais écarts à la définition. L'ancrage signale donc assez bien les questions qui ne sont pas « faciles » au sens proposé. Mais il n'en fait pas un contrôle : refuser ces questions écarterait environ 9 % des questions faciles, toutes justes selon la référence.
+The first two causes, 12 questions out of 17, are real departures from the definition. Anchoring therefore flags fairly well the questions that are not "easy" in the proposed sense. But it does not make it a check: rejecting these questions would discard about 9 % of easy questions, all correct according to the reference.
 
-### La phrase seule vérifie la citation, pas le niveau
+### The sentence alone checks the citation, not the level
 
-- **Les citations portent la réponse.** Sur les 108 questions faciles que le modèle ne devine pas sans le document, 107 se résolvent avec la seule citation. Le résultat rejoint la référence : 2 citations insuffisantes sur 182.
-- **Mais c'est vrai à tous les niveaux.** Les moyennes (99 %) et les difficiles (97 %) se résolvent aussi avec leurs citations : c'est une propriété de toute bonne question, pas une marque des faciles. Les 4 échecs faciles du run mélangé sont des questions à plusieurs bonnes réponses, où il faut toutes les trouver.
-- **Elle ne repère presque pas les défauts.** Sur 491 questions annotées, elle n'en signale que 2, dont un défaut. Une question ambiguë se résout avec sa citation, puisque la citation soutient la bonne réponse proposée.
-- **Les 3 questions faciles à réponse unique qu'elle signale** ont toutes la réponse hors de la citation (« il se rendit en toute hâte… », « par le même encore », « le proclama commandant ») ; l'ancrage les signalait aussi.
+- **Citations carry the answer.** Of the 108 easy questions the model does not guess without the document, 107 are solved with the citation alone. The result agrees with the reference: 2 insufficient citations out of 182.
+- **But this holds at every level.** Medium (99 %) and hard (97 %) questions are also solved with their citations: it is a property of any good question, not a mark of easy ones. The 4 easy failures of the mixed run are questions with several correct answers, where all must be found.
+- **It barely spots defects.** Of 491 annotated questions, it flags only 2, one of them a defect. An ambiguous question is solved with its citation, since the citation supports the proposed correct answer.
+- **The 3 single-answer easy questions it flags** all have the answer outside the citation (« il se rendit en toute hâte… », « par le même encore », « le proclama commandant »); anchoring flagged them too.
 
-## Ce que cela change pour la définition
+## What this changes for the definition
 
-Les deux moitiés du test ne jouent pas le même rôle :
+The two halves of the test do not play the same role:
 
-- « **les mots de la bonne réponse figurent dans la phrase citée** » distingue le niveau facile. C'est l'ancrage, désormais dans le rapport de chaque run (`quality run`, section « Ancrage des bonnes réponses par difficulté ») ;
-- « **la phrase citée suffit à répondre** » est vrai de toute bonne question. Il vérifie la citation, et reste disponible à la demande (`quiztonic answer-check --condition cited_sentence`, environ 0,0001 $ par question).
+- "**the words of the correct answer appear in the cited sentence**" distinguishes the easy level. That is anchoring, now in every run's report (`quality run`, section "Anchoring of correct answers by difficulty");
+- "**the cited sentence is enough to answer**" is true of any good question. It checks the citation, and stays available on demand (`quiztonic answer-check --condition cited_sentence`, about $0.0001 per question).
 
-Le test de la définition peut rester tel quel. Ces mesures montrent seulement que son second critère ne distingue pas le niveau facile.
+The definition's test can stay as it is. These measurements only show that its second criterion does not distinguish the easy level.
 
-## Fichiers
+## Files
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `anchoring.jsonl` | L'ancrage des 722 questions livrées des quatre runs, une ligne par question (gratuit) |
-| `analyze-anchoring.txt` | La sortie de l'analyse de l'ancrage, contre les niveaux et contre la référence |
-| `sentence/` | Le test de la phrase seule sur les quatre runs (`answer-check --condition cited_sentence`), 0,073 $ |
-| `sentence-verifier-reference.json` | Le même test sur les 220 questions de la référence du vérifieur, refusées comprises, 0,027 $ |
-| `analyze-sentence.txt` | La sortie de l'analyse de la phrase seule |
+| `anchoring.jsonl` | The anchoring of the 722 delivered questions of the four runs, one line per question (free) |
+| `analyze-anchoring.txt` | The output of the anchoring analysis, against the levels and against the reference |
+| `sentence/` | The sentence-alone test on the four runs (`answer-check --condition cited_sentence`), $0.073 |
+| `sentence-verifier-reference.json` | The same test on the 220 questions of the verifier's reference, rejected ones included, $0.027 |
+| `analyze-sentence.txt` | The output of the sentence-alone analysis |
 
-**Comment la refaire** : `PYTHONPATH=. uv run python docs/research/scripts/easy_indicators.py anchoring|reference|sentence …`, gratuit à partir de ces fichiers ; la docstring du script donne les arguments. Les deux tests payants se relancent avec `answer-check --condition cited_sentence` et `easy_indicators.py sentence-items`.
+**How to redo it:** `PYTHONPATH=. uv run python docs/research/scripts/easy_indicators.py anchoring|reference|sentence …`, free from these files; the script's docstring gives the arguments. The two paid tests are rerun with `answer-check --condition cited_sentence` and `easy_indicators.py sentence-items`.
 
-## Limites
+## Limits
 
-- **Peu de défauts** : 16 dans les trois références, dont 6 sur des questions faciles. « Ne repère pas les défauts » veut dire qu'on ne l'a pas vu, pas qu'on a prouvé le contraire. Mais les 6 défauts faciles sont tous entièrement ancrés : un indicateur de mots ne peut pas les voir.
-- **L'ancrage compte des mots**, coupés à leurs cinq premières lettres. Il ne voit pas un synonyme et compte comme absents des mots ajoutés sans changer le sens : 5 des 17 questions non ancrées du run 1 sont des artefacts de ce genre.
-- **Le modèle de la phrase seule connaît le monde.** Une question qu'il devine sans document se résout aussi avec n'importe quelle citation. D'où la lecture sur les seules questions qu'il ne devine pas.
-- **Une seule passe**, graine 0, et 4 appels en erreur sur 942, laissés de côté.
-- **Le run mélangé ne compte que 51 questions faciles**, et l'écart de l'ancrage avec les moyennes (+18 points) dépasse de peu le seuil fixé (15 points). L'ordre des trois niveaux, retrouvé sur un autre run, est plus solide que la valeur de l'écart.
+- **Few defects:** 16 in the three references, 6 of them on easy questions. "Does not spot defects" means it was not seen, not that the opposite was proven. But the 6 easy defects are all fully anchored: a word indicator cannot see them.
+- **Anchoring counts words**, cut to their first five letters. It does not see a synonym and counts as missing words added without changing the meaning: 5 of the 17 non-anchored questions of run 1 are artefacts of this kind.
+- **The sentence-alone model knows the world.** A question it guesses without a document is also solved with any citation. Hence the reading on only the questions it does not guess.
+- **A single pass**, seed 0, and 4 failed calls out of 942, left aside.
+- **The mixed run has only 51 easy questions**, and the anchoring gap with medium ones (+18 points) barely exceeds the threshold set (15 points). The order of the three levels, found again on another run, is more solid than the size of the gap.
