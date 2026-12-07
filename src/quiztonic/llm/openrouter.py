@@ -76,7 +76,7 @@ class CostedChatOpenRouter(ChatOpenRouter):
 
     ``ChatOpenRouter`` leaves the cost in ``response_metadata``, which LangSmith does not read;
     its price table does not know OpenRouter's model ids either, so every call showed a zero
-    cost (docs/research/LANGSMITH.md). LangChain's tracer copies the message's
+    cost (docs/research/langsmith.md). LangChain's tracer copies the message's
     ``usage_metadata`` into the LLM run, where LangSmith takes ``total_cost`` as sent
     (DESIGN C-7, section 14). Same serialization id as the parent class, so the response cache
     keys (DESIGN C-30) do not change.

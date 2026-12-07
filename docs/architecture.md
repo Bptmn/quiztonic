@@ -45,7 +45,7 @@ flowchart LR
 
 ```text
 quiztonic/
-├── PRD.md, DESIGN.md, README.md, LICENSE (MIT)
+├── README.md, AGENTS.md, CLAUDE.md, LICENSE (MIT)
 ├── pyproject.toml, uv.lock
 ├── Dockerfile, compose.yaml, .env.example, .dockerignore
 ├── Makefile                      # install, lint, typecheck, test, run, demo, quality-*, reading-*

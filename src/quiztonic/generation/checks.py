@@ -132,7 +132,7 @@ def _check_key(candidate: CandidateQuestion, slot: Slot) -> Failure | None:
 # conspicuous correct option. In the two easy-single reference runs of bench-v1 (364 questions),
 # an option longer than every other by at least 10 characters and 10 % was the key in 30 of 53
 # questions (57 %, against 25 % by chance); the overall "key is the longest" share was close to
-# chance once ties are counted (docs/research/QUALITY_PHASE.md section 5).
+# chance once ties are counted (docs/research/quality-phase.md section 5).
 KEY_LENGTH_MARGIN_CHARS = 10
 KEY_LENGTH_MARGIN_RATIO = 1.1
 
@@ -158,7 +158,7 @@ def key_length_cue(candidate: CandidateQuestion) -> Failure | None:
     return None
 
 
-# --- difficulty features (DESIGN C-48, docs/research/DIFFICULTY_LEVELS.md) ---------------------
+# --- difficulty features (DESIGN C-48, docs/research/difficulty-levels.md) ---------------------
 
 
 def key_passage_ids(
@@ -188,7 +188,7 @@ def hard_one_passage(
 ) -> Failure | None:
     """A hard question whose answer comes from fewer than two distinct passages.
 
-    The cheap fix for "hard judged too simple" (docs/research/COST_LEVERS.md point 2): a
+    The cheap fix for "hard judged too simple" (docs/research/cost-levers.md point 2): a
     conclusion drawn inside one passage is medium, so the verifier would reject it at a cost;
     this rejects it for free.
     """

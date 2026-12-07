@@ -1,4 +1,4 @@
-"""Small-sample statistics for the benchmark (docs/research/BENCHMARK_STRATEGY.md §4).
+"""Small-sample statistics for the benchmark (docs/research/benchmark-strategy.md §4).
 
 * Rates get Wilson intervals: the normal (Wald) interval undercovers at these sizes
   (Brown, Cai & DasGupta 2001; Bowyer et al. 2025).

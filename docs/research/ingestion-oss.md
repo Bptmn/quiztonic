@@ -26,8 +26,8 @@
 | # | Recommendation | Why | Effort | Linked to |
 |---|---|---|---|---|
 | 1 | **Make OCR robust**: a page whose OCR fails leaves no text (never an error message), a truncated or looping transcription is rejected, a single retry, and a request that fails too badly (for example more than half the pages failed) gets a clear error rather than a thin quiz. Image calibrated on its longest side in pixels rather than at a fixed DPI. | Avoids questions on invented text or on an error message, and bounds the cost per page whatever the paper size. | Small (a few hours in the ongoing work) | F-35, C-24 (**OCR session in progress**) |
-| 2 | **Three more unreadable-page detectors**, free: presence of `(cid:N)` in the text, "scan noise" (no run of 4 lowercase letters), and the inverse rule: keep the text layer when the script is not readable by the OCR model. | Catches damaged text layers that the current signals let through. | Small | F-35, [ingestion.md](../ingestion.md) (former DESIGN §4.2) (**OCR session in progress**) |
-| 3 | **Remove repeated headers and footers** by recurrence across pages, looking only at the top and bottom of each page, with numbers replaced by a wildcard, and removing only the line found, before computing positions. | These lines pollute passages and can become citations ("Page 3 sur 12"). Already planned; we now have a proven recipe (RAGFlow) and a counter-example (Haystack). | Medium (1 to 2 days with the measurement on the corpus) | [ingestion.md](../ingestion.md) (former DESIGN §4.3), formats.md P1-g |
+| 2 | **Three more unreadable-page detectors**, free: presence of `(cid:N)` in the text, "scan noise" (no run of 4 lowercase letters), and the inverse rule: keep the text layer when the script is not readable by the OCR model. | Catches damaged text layers that the current signals let through. | Small | F-35, [ingestion.md](../ingestion.md#pdf) (**OCR session in progress**) |
+| 3 | **Remove repeated headers and footers** by recurrence across pages, looking only at the top and bottom of each page, with numbers replaced by a wildcard, and removing only the line found, before computing positions. | These lines pollute passages and can become citations ("Page 3 sur 12"). Already planned; we now have a proven recipe (RAGFlow) and a counter-example (Haystack). | Medium (1 to 2 days with the measurement on the corpus) | [ingestion.md](../ingestion.md#normalization), formats.md P1-g |
 | 4 | **A per-page status in the report**: a single `pages` list with, for each page, its origin (text, OCR), its state (kept, skipped, OCR failed, timed out) and its cause, plus a "partial delivery" status when pages are missing. | Replaces three separate lists with a single view readable by the integrator; this is Docling's model. | Small to medium (additive contract change) | F-17 (to evolve) |
 | 5 | **Replay OCR from the measurement cache**: check that the C-30 cache key contains the image bytes (or their hash), the model and the prompt version. | Evals and the benchmark will replay the same scanned pages: without this, OCR is paid on every run. | Small (check and a test) | C-30; F-34 remains in P2 for the API |
 | 6 | **Merge tiny sections** (heading followed by fewer than 200 characters) into the next one when headings come from DOCX or PDFs. | Avoids two-line passages born from a false heading (bold line, OCR). | Small, but only with F-39 or Q-8 | F-39, Q-8 (new design point) |
@@ -213,7 +213,7 @@ Links point to the commit read. RAGFlow paths are those of the current Go code; 
 
 Anchor text (giving the model the page's partial text layer) is a lead to measure, not a recommendation: olmOCR abandoned it with stronger models.
 
-### R2. Unreadable-page detectors (F-35, former DESIGN §4.2) — for the ongoing OCR session
+### R2. Unreadable-page detectors (F-35, [ingestion](../ingestion.md#pdf)) — for the ongoing OCR session
 
 In addition to the signals of formats.md §4.1 (`control_ratio`, `replacement_ratio`, `private_use_ratio`, `letter_ratio`), take over from RAGFlow:
 
@@ -222,7 +222,7 @@ In addition to the signals of formats.md §4.1 (`control_ratio`, `replacement_ra
 - **Inverse rule**: do not replace a text layer in a script that the OCR model reads poorly. For a general-purpose vision model, this is rare in French and English; to keep in mind if the `other` language is ever accepted.
 - **RAGFlow's thresholds are wider than ours** (30% against 1 to 2%): RAGFlow replaces the page with OCR, we report first. Keep our low thresholds for the warning and a higher threshold for sending to vision; to calibrate on the N-1 corpus with `make corpus-check`.
 
-### R3. Repeated headers and footers (former DESIGN §4.3, formats.md P1-g)
+### R3. Repeated headers and footers ([ingestion](../ingestion.md#normalization), formats.md P1-g)
 
 Recipe drawn from RAGFlow, avoiding Haystack's flaws:
 
@@ -249,7 +249,7 @@ When headings come from DOCX (F-39) or from detection in PDFs (Q-8), merge a sec
 
 - **Detection by signature** (C-22): only Docling, Unstructured and content-core look at the content; the other seven rely on the extension. Unstructured deliberately places the declared type *after* the signatures.
 - **Per-page sorting** (F-2, F-35): the failures of AnythingLLM and Unstructured (per-document decision) confirm the choice.
-- **Absolute offsets computed during splitting** ([ingestion.md](../ingestion.md), former DESIGN §4.4): more solid than offsets relative to the page (Open WebUI), found after the fact (LlamaIndex) or lost (AnythingLLM, Unstructured).
+- **Absolute offsets computed during splitting** ([ingestion.md](../ingestion.md#sections-and-passages)): more solid than offsets relative to the page (Open WebUI), found after the fact (LlamaIndex) or lost (AnythingLLM, Unstructured).
 - **No local layout model**: Docling OCRs by region because local OCR costs little per region; a vision model costs the same per page, so the whole page remains the right unit (D13).
 - **Security**: formats.md §6.5 already covers zip bombs, XML, macros and SSRF. Three additions for F-6 and F-39: refuse compressed HTTP bodies or count the decompressed bytes (Open WebUI); refuse `\`, tab, CR and LF in a URL before parsing it; zip cap relative to the file size, `min(max(10 MB, 100 × size), 100 MB)`.
 

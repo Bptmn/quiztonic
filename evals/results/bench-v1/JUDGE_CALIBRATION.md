@@ -57,7 +57,7 @@ Two readings of the exact key are computed from the same calls:
   - 14 (`dev`) or 16 (`test`) sound high-confidence items, drawn at random (seed 0);
   - defects planted by `evals.replay.plant_defects` in other sound high-confidence items: 3 wrong keys, 3 distractors made true, 5 shifted citations. In `test`, one sound item also serves as the base of a planted defect.
 - **What the judge sees:** as in `quiztonic eval`, the question, its cited passages and the 3 passages closest to each option in the whole document (per-document embedding index).
-- **Why plant defects:** the 204 high-confidence items contain no defect. Without planted defects, sensitivity could only be measured on the least certain items. This is what PRD N-3 provides for.
+- **Why plant defects:** the 204 high-confidence items contain no defect. Without planted defects, sensitivity could only be measured on the least certain items. This is what N-3 provides for.
 - **Strata:** "high confidence" (sound high-confidence items and planted defects) and "all items".
 - **Dev then test:** choices on `dev`, a single measurement on `test` with a written reason. No question is regenerated: like the other component commands, the measurement rereads the reference run `2026-12-03_full_4627ea8a_nojudge` and does not count among the benchmark's 3 reads of `test`.
 - **Intervals:** Wilson at 95 %.
@@ -129,7 +129,7 @@ Share of the reference's sound items that the judge passes:
 | `difficulty_matches` | 10/15 | 11/19 | 62 % |
 | `self_contained` | 14/15 | 17/19 | 91 % |
 
-These rates do not say whether the judge is right. The low rate for difficulty matches the blurry boundary between "easy" and "medium" (PRD Q-13).
+These rates do not say whether the judge is right. The low rate for difficulty matches the blurry boundary between "easy" and "medium" (Q-13).
 
 ## 4. Decision per criterion
 
@@ -171,7 +171,7 @@ Reports publish exact key and faithfulness as measurements, the other three crit
 
 Proposal, with no spend in this task:
 
-- **Plausible distractors:** reuse the guessability study run in parallel ([`docs/research/guessability.md`](../../../docs/research/guessability.md), not merged yet). In it, a reader without the document (Claude, blind) records, for almost every delivered question of the reference run, which distractors it eliminates by common sense alone, and why (excluded by the stem, inconsistent, absurd, absolute wording, of a different nature). These labels serve as truth for `distractors_plausible`: have the judge score 60 to 80 of these questions, drawn by stratum, and compute sensitivity and specificity as here. Cost: about $1.5 to $2 of judge, $0 of labelling.
+- **Plausible distractors:** reuse the guessability study run in parallel ([`docs/research/guessability.md`](../../../docs/research/guessability.md)). In it, a reader without the document (Claude, blind) records, for almost every delivered question of the reference run, which distractors it eliminates by common sense alone, and why (excluded by the stem, inconsistent, absurd, absolute wording, of a different nature). These labels serve as truth for `distractors_plausible`: have the judge score 60 to 80 of these questions, drawn by stratum, and compute sensitivity and specificity as here. Cost: about $1.5 to $2 of judge, $0 of labelling.
 - **Difficulty and self-contained stem:** a small sample (40 to 60 questions) labelled blind by Claude according to the definitions of F-10, cross-checked like the reference. OpenRouter cost: $0 for the labels, about $1 to $1.5 for the judge. The easy/medium boundary (Q-13) must be settled first, otherwise the judge and the reference will measure two different things.
 
 ## 7. Biases and limits

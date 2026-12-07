@@ -31,7 +31,7 @@ Each document was examined against ten criteria:
 | Quality of the extracted text | Local ingestion with the current code: characters, passages, skipped or damaged pages, detected language |
 | Representativeness | A document a French-speaking student could really revise: course, lecture notes, slide deck, thesis, article, official text |
 | Field | Spread across sciences, health, law, economics, humanities, computing |
-| Length | Target 2 to 100 pages (PRD N-1) |
+| Length | Target 2 to 100 pages (N-1) |
 | Language | Target about 70% French |
 | Format | Readable today (text, Markdown, PDF) or in P1 (DOCX, PPTX, HTML, scan) |
 | Duplicates | Word 8-gram overlap between all the extracted texts |

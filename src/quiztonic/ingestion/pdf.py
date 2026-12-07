@@ -45,7 +45,7 @@ _PDFIUM_LOCK = threading.Lock()
 # better than its text layer, and a higher routing threshold would keep worse text.
 DAMAGED_TEXT_RATIO = 0.01
 _CID = re.compile(r"\(cid:\d+\)")
-# Drawing signals of a short page (thresholds of docs/research/FORMATS.md, section 4.2).
+# Drawing signals of a short page (thresholds of docs/research/formats.md, section 4.2).
 _GLYPH_PATH_MAX_PT = 24  # a letter drawn as a path is at most about 24 pt high and wide
 _VECTOR_TEXT_MIN_PATHS = 100
 _IMAGE_PAGE_COVERAGE = 0.5
@@ -53,10 +53,10 @@ _FIGURE_COVERAGE = 0.1
 _FIGURE_MIN_PATHS = 30
 # A scanned page's invisible OCR layer reads as garbage when fewer than 60 % of its words look
 # like words (2 to 25 letters, a vowel, a normal case) or at least 3 % of its tokens mix
-# letters and digits ("n0yau", "ce11ule"): docs/research/FORMATS.md, section 4.1. Scan noise
+# letters and digits ("n0yau", "ce11ule"): docs/research/formats.md, section 4.1. Scan noise
 # is the third sign: at least 30 characters, under 10 % digits, and not one run of 4 lowercase
 # Latin letters or of 4 non-ASCII letters, which any real sentence holds (RAGFlow's detector,
-# docs/research/INGESTION_OSS.md, R2).
+# docs/research/ingestion-oss.md, R2).
 _PLAUSIBLE_WORD_MIN = 0.6
 _MIXED_TOKEN_MAX = 0.03
 _NOISE_MIN_CHARS = 30

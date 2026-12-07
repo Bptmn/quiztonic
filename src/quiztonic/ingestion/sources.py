@@ -137,7 +137,7 @@ def _single_page_without_text(ocr: OcrTranscripts | None, paged: PagedFormat) ->
 
 # A request fails rather than make a quiz from the rest when OCR lost (failed, with no text
 # layer to keep) more than this share of the pages that hold text (default choice, to
-# measure; docs/research/INGESTION_OSS.md, R1).
+# measure; docs/research/ingestion-oss.md, R1).
 MAX_LOST_PAGE_SHARE = 0.5
 
 

@@ -295,7 +295,9 @@ Add a line under the table:
 
 > Escalation to the whole document: 15 to 25 % of verifications are redone with the whole document. The cost per verification goes from about $0.0006 to $0.0007 on a 10,000-character document and to $0.00125 on a 100,000-character document. With the regenerations avoided, this makes about +11 % per delivered question at 40 pages (`evals/results/RETRIEVAL.md`).
 
-### Decisions ([decisions.md](../../docs/decisions.md)), new decision
+### Design decisions ([decisions.md](../../docs/decisions.md)), new decision
+
+The number below is the one proposed at the time; C-22 was later given to format detection.
 
 > | C-22 | Top-3 verification, reverified on the whole document when an option remains undeterminable (escalation) | Top-3 only; top-8; hybrid retrieval; size threshold; whole document everywhere | Measured (RETRIEVAL.md): the view of the whole document halves the undeterminable options, which neither top-8 nor hybrid does; escalation gets the whole document's acceptance for half its cost per verification (+11 % per question at 40 pages, against +65 %) |
 

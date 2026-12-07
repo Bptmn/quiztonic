@@ -328,7 +328,7 @@ def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
         f"Overall delivery: {totals.delivered}/{totals.requested} "
         f"({totals.delivery_rate:.1%}, Wilson 95% CI {low:.1%}-{high:.1%}). The per-stratum "
         "intervals ignore the correlation between questions of the same document: they are "
-        "optimistic (docs/research/BENCHMARK_STRATEGY.md §4).",
+        "optimistic (docs/research/benchmark-strategy.md §4).",
         "",
     ]
     header = "| {} | Documents | Delivered | First-attempt rejection | Coverage |"

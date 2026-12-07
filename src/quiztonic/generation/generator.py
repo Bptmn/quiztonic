@@ -23,7 +23,7 @@ from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
 
-# PRD F-10 definitions (DESIGN C-48, docs/research/DIFFICULTY_LEVELS.md): what the learner must
+# PRD F-10 definitions (DESIGN C-48, docs/research/difficulty-levels.md): what the learner must
 # do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the
 # report can check. The single source of the difficulty rubric: the generation prompt renders
 # all of them (DIFFICULTY_RUBRIC), the verification and judge prompts the target level's text

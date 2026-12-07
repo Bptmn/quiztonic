@@ -1,7 +1,7 @@
 # Annotation instructions: correctness, citation support and cognitive level
 
 These instructions brief the blind Claude annotators of the medium and hard references
-(`docs/research/DIFFICULTY_LEVELS.md`). They extend the verifier annotation guide
+(`docs/research/difficulty-levels.md`). They extend the verifier annotation guide
 (`evals/datasets/bench-v1/components/verifier/GUIDE.md`, §3 and §4, in French) with one label:
 the cognitive level a question actually demands.
 

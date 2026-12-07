@@ -47,7 +47,7 @@ Measured configuration `4627ea8a`: generation `anthropic/claude-haiku-5.5`, veri
   Two defensible alternatives:
   - escalation, if the maintainer does not want a fourth model and wants the text of F-13(b) to stay literally true (each option checked against the whole document). It costs 11 to 33 % more than (b) per delivered question;
   - (a) alone, the cheapest. On real data it was never wrong. Its risk is bounded at about 0.7 % of delivered questions on long documents.
-- **The decision is the maintainer's.** No product default has changed. The proposed text for F-13(b) and DESIGN §9.3 is at the end of the report.
+- **The decision is the maintainer's.** No product default has changed. The proposed text for F-13(b) and [verification](../../docs/verification.md#aggregation-in-code) is at the end of the report.
 
 ## Protocol
 
@@ -306,7 +306,7 @@ These figures match those of RETRIEVAL.md (63.9 %, 75.1 %, 75.7 %). The gap betw
 
 ## Proposed text (applied on 2026-12-04, in a revised form: see PRD 0.17 and DESIGN 0.18)
 
-### PRD F-13, criterion (b) (now in [product.md](../../docs/product.md))
+### F-13, criterion (b) (now in [product.md](../../docs/product.md))
 
 > (b) **exact key**: the truth of **each option** is checked against the **whole** document, not only against the cited passage. For `single`, exactly one option is true; for `multiple`, the set of true options is exactly the declared set. An option the verifier cannot decide does not reject the question on its own: a second model, from another family and that does not know the key, then judges whether an option outside the key is defensible. The question is rejected if it finds one, or if it does not answer.
 
@@ -316,24 +316,26 @@ Acceptance criterion, to complete:
 
 > … and for (b) the option-by-option verdict, as well as the verdict of the blind check when it takes place.
 
-### DESIGN §9.3 Aggregation in code (now in [verification.md](../../docs/verification.md))
+### Aggregation in code (now in [verification.md](../../docs/verification.md))
 
 > - **Exact key (b)** = the set of `correct` options equals `correct_indices`. A `not_determinable` option outside the key does not make the key fail on its own; a `not_determinable` right answer does. This is computed by the code from the per-option verdicts, not asked of the model.
 > - **Blind check (v0.15)**: if the key is exact, at least one option is `not_determinable` and (a), (c), (d) and (e) pass, the code calls the `blind` task, a model from a different family than the generator and the verifier. It receives the stem, the type, the options shuffled by `random.Random(f"{seed}:blind:{slot.id}")` and the same passages as the verifier, never the key or the explanation. It marks each option `defensible`. The question passes if no option outside the key is defensible. Otherwise it fails with reason `key_exact` and detail `blind check: options [i] defensible`, along with the solver's justification, which feeds regeneration. An error, an invalid output or a timeout makes the question fail with the same reason (detail `blind check failed`).
 > - **Accepted** = exact key ∧ blind check (when it takes place) ∧ (a) ∧ (c) ∧ (d) ∧ (e). Criterion (f) is covered by the prechecks.
 > - The failure reasons (criterion, justification, disagreeing options) feed regeneration (F-14) and the report (F-17). The trace marks a question delivered with an undeterminable option.
 
-### DESIGN §10.2, new routing row (now in [models-and-costs.md](../../docs/models-and-costs.md))
+### Model routing, new row (now in [models-and-costs.md](../../docs/models-and-costs.md))
 
 > | `blind` | blind check of undeterminable options (§9.3) | `deepseek/deepseek-v4-flash-0731` (effort `low`) | measured cost: $0.00044 per call (`evals/results/UNDETERMINED.md`) |
 
-### DESIGN §15, benchmark commands (now in [quality-bench.md](../../docs/quality-bench.md))
+### Benchmark commands (now in [quality-bench.md](../../docs/quality-bench.md))
 
 > - `quiztonic key-rules --runs <rapport.json> --replay <rejeu.json> --blind <solveur.json>` recomputes offline, with no model call, first-pass rejection, attempts, delivered questions and cost per delivered question under several key rules, from the recorded verdicts. `--escalate <top3.json>=<entier.json>` and `--whole <entier.json>` add escalation to the whole document, simulated on the paired replays and on the runs.
 > - `quiztonic blind-solve --model <modèle> --budget-usd <plafond>` asks a model from another family, which sees neither the key nor the explanation, which options are defensible; `--all-planted <défaut>` measures its recall on planted defects.
 > - `--plant uncited_true_distractor` plants a true distractor without a citation.
 
-### DESIGN §22, new decision (now in [decisions.md](../../docs/decisions.md))
+### Design decisions, new decision (now in [decisions.md](../../docs/decisions.md))
+
+The number below is the one proposed at the time; the decision was adopted as C-26, since C-25 went to the frozen benchmark.
 
 > | C-25 | An undeterminable option does not reject on its own; blind check by a model from a third family | Strict rule; undeterminable option accepted without check; per-type rule; escalation to the whole document (RETRIEVAL.md) | Study of 2026-12-03 (`evals/results/UNDETERMINED.md`): the strict rule explains 36 % of first-pass rejections; 0 true undeterminable distractor out of 48 classified and 97 replayed; the blind check stops the uncited true distractors that acceptance alone lets through, like escalation, for 3 to 10 % of the cost per delivered question, against +8 to +12 % for escalation |
 

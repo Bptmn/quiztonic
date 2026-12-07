@@ -1,6 +1,6 @@
 """Replay of a guess check with distractor revision on the delivered questions of a recorded run.
 
-Measures candidate fix B of docs/research/GUESSABILITY.md without touching the product:
+Measures candidate fix B of docs/research/guessability.md without touching the product:
 
 1. critic: the verification-family model reads each delivered question WITHOUT the document
    (prompt docs/research/prompts/guess_critic.md), answers it and lists the options it rules out

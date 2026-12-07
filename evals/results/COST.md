@@ -8,7 +8,7 @@
 - judge: `google/gemini-4-hydrogen`;
 - embeddings: `openai/text-embedding-3-small`.
 
-Design: [docs/superpowers/specs/2026-12-01-cost-levers-design.md](../../docs/superpowers/specs/2026-12-01-cost-levers-design.md). Plan: [docs/superpowers/plans/2026-12-01-cost-levers.md](../../docs/superpowers/plans/2026-12-01-cost-levers.md).
+Design and plan: `docs/superpowers/specs/2026-12-01-cost-levers-design.md` and `docs/superpowers/plans/2026-12-01-cost-levers.md`, finished and removed; they remain in the Git history.
 
 **Protocol.**
 - Each configuration is measured by 3 runs without the judge (`quiztonic eval --suite mini --no-judge --repeat 3`). The mean and the min–max range of the 3 runs are given.

@@ -658,7 +658,7 @@ def _level_features_section(totals: Totals) -> list[str]:
         f"the correct answer copy at most {MEDIUM_COPIED_RUN_MAX} consecutive words from the "
         "citations, names and numbers aside (one of the four routes to a medium question). "
         "Passages are counted only for runs that record them "
-        "(docs/research/DIFFICULTY_LEVELS.md).",
+        "(docs/research/difficulty-levels.md).",
         "",
     ]
 

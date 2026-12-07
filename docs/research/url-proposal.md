@@ -1,6 +1,6 @@
 # Proposal: quiz from a web page (F-6)
 
-> **Status as of 2026-12-04:** decisions taken by the maintainer (all proposals accepted) and implementation delivered in DESIGN 0.35 (former §4.8, C-42), PRD 0.26. Differences from this document: the corpus list has 33 URLs to refuse, not 43; an lxml cleanup also removes Wikipedia's apparatus (notes, "edit" links); the requirement for an egress firewall before public opening is written in [ingestion.md](../ingestion.md) (former DESIGN §4.8) and [operations.md](../operations.md).
+> **Status as of 2026-12-04:** decisions taken by the maintainer (all proposals accepted) and implementation delivered in DESIGN 0.35 (former §4.8, C-42), PRD 0.26. Differences from this document: the corpus list has 33 URLs to refuse, not 43; an lxml cleanup also removes Wikipedia's apparatus (notes, "edit" links); the requirement for an egress firewall before public opening is written in [ingestion.md](../ingestion.md#web-pages) and [operations.md](../operations.md).
 
 | | |
 |---|---|
@@ -20,8 +20,8 @@
 
 ## 1. What is already decided or ready
 
-- **F-6** ([product.md](../product.md)): refusal of private, local and metadata addresses, including after a redirect; size, duration and number of redirects capped; non-HTML types refused; main content without navigation or footer; URL kept in the citations; the same extractor converts HTML pasted in the text field (warning `html_converted`, [ingestion.md](../ingestion.md), former DESIGN §4.7).
-- **Former DESIGN §19** ([development.md](../development.md)): `UrlSource` in the sum type of sources, an httpx client that validates the resolved IPs at every redirect.
+- **F-6** ([product.md](../product.md)): refusal of private, local and metadata addresses, including after a redirect; size, duration and number of redirects capped; non-HTML types refused; main content without navigation or footer; URL kept in the citations; the same extractor converts HTML pasted in the text field (warning `html_converted`, [ingestion.md](../ingestion.md#upload-formats)).
+- **Former [development](../development.md#p1-anchor-points)** ([development.md](../development.md)): `UrlSource` in the sum type of sources, an httpx client that validates the resolved IPs at every redirect.
 - **[formats.md](formats.md) §6.5:** proposed caps (3 redirects, 5 MB read as a stream, 10 s, HTML or text only, proxies from environment variables ignored).
 - **[ingestion-oss.md](ingestion-oss.md):** two additions taken from Open WebUI:
   - count bytes after decompression;
@@ -118,7 +118,7 @@ Versions and licences read on PyPI on 2026-12-04.
 - **Hidden content removed before extraction.** An lxml pass (already installed) removes `<template>`, `hidden` and `aria-hidden="true"` elements, and inline styles `display:none` or `visibility:hidden`. This is the rule for hidden text in DOCX files, and the corpus target for the trapped page. Content hidden by a CSS class is still read (the stylesheet would have to be evaluated): F-30 treats these injections like the rest of the document.
 - **Sections and citations.** The Markdown produced follows the existing Markdown path: sections taken from `#` headings, passages, citations. The `Document` gains the source URL, which citations point back to (F-6). `source_type` gains `html`. The fingerprint is the SHA-256 of the HTML read.
 - **Pages that require JavaScript** (web applications that build the page in the browser): extraction returns too little text, hence a 422 `document_too_short` that advises copying the text or printing the page to PDF. No headless browser: too heavy, and a much larger attack surface.
-- **Pasted HTML** in the text field ([ingestion.md](../ingestion.md), former DESIGN §4.7): same pass, same extractor, warning `html_converted`.
+- **Pasted HTML** in the text field ([ingestion.md](../ingestion.md#upload-formats)): same pass, same extractor, warning `html_converted`.
 
 ### 3.3 Added dependencies
 

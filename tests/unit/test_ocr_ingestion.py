@@ -252,7 +252,7 @@ def test_ingest_without_ocr_is_unchanged():
 
 
 def test_more_than_half_of_the_pages_lost_to_ocr_fails_the_request():
-    # A quiz on page 1 alone would miss most of the document (docs/research/INGESTION_OSS.md).
+    # A quiz on page 1 alone would miss most of the document (docs/research/ingestion-oss.md).
     with pytest.raises(PdfNoTextLayer) as error:
         build("drawn.pdf", OcrTranscripts(failed=frozenset({2, 3, 4})), min_chars=10)
     detail = error.value.detail

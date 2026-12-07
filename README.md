@@ -155,9 +155,6 @@ Start with the guide; the other pages are exhaustive on purpose, for the AI agen
 | [`evals/results/`](evals/results/README.md) | Every measurement and its conclusion |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) | Contributing, with or without a coding agent |
 
-> [!NOTE]
-> The product and design references are being translated from French into English topic pages; until each lands, the guide links to the French source.
-
 ## 📝 License
 
 Code: [MIT](LICENSE). Benchmark and corpus documents keep their own licences (CC0, CC BY, CC BY-SA for some data files, Licence Ouverte, public domain), with attribution in each dataset's `LICENSE.md`.

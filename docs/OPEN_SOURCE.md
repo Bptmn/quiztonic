@@ -1,203 +1,203 @@
-# Rendre QuizTonic public et le faire essayer
+# Making QuizTonic public and getting it tried
 
-> **État au 2026-12-07** : décisions prises par Baptiste le 2026-12-07 ; la PR de publication est prête (page d'accueil en anglais, `SECURITY.md`, `CONTRIBUTING.md`, formulaires d'issue, guide du testeur), et une PR fusionne `feat/mvp` dans `main`. Il reste à Baptiste de fusionner, de changer la branche par défaut, de passer le dépôt en public et d'activer les réglages GitHub (section 6). Aucune instance hébergée : les testeurs lancent QuizTonic chez eux.
+> **Status as of 2026-12-07:** decisions taken by the maintainer on 2026-12-07; the publication PR is ready (English home page, `SECURITY.md`, `CONTRIBUTING.md`, issue forms, tester guide), and a PR merges `feat/mvp` into `main`. Left to the maintainer: merge, change the default branch, make the repository public and turn on the GitHub settings (section 6). No hosted instance: testers run QuizTonic on their own machine.
 
-Deux objectifs : (1) rendre public le dépôt `Bptmn/quiztonic` comme projet open source de portfolio ; (2) faire essayer QuizTonic à quelques proches. « Pas parfait » suffit : ce document sépare ce qui bloque de ce qui est un plus.
+Two goals: (1) make the `Bptmn/quiztonic` repository public as an open-source project; (2) have a few people close to the maintainer try QuizTonic. "Not perfect" is enough: this document separates what blocks from what is a plus.
 
-## En bref
+## In short
 
-**Ce qu'on a vérifié.**
+**What was checked.**
 
-- **L'historique peut être publié tel quel.** gitleaks a scanné tout l'historique, toutes branches comprises (environ 310 commits) : aucune fuite. Les 23 alertes des règles par défaut sont des empreintes de questions dans les rapports de mesure, déjà exemptées. Aucune adresse e-mail personnelle (seulement l'adresse `noreply` de GitHub), aucun chemin `/Users/…`. Le dossier `.reviews/`, qui contient tes documents personnels, n'a jamais été commité, ni `launch.json`. Les 50 pull requests ne contiennent ni clé ni donnée personnelle.
-- **Les licences sont en règle.** Code sous MIT. Aucune dépendance GPL ou AGPL. Chaque document du banc qualité a sa licence et son attribution, et les fichiers téléchargés sont sauvegardés dans une release GitHub.
-- **La première impression est corrigée par la PR de publication** : page d'accueil en anglais avec schéma, mesures et points faibles, badges, `SECURITY.md`, `CONTRIBUTING.md`, formulaires d'issue et de PR.
-- **Les essais se font sans serveur.** Un testeur clone le dépôt, met **sa** clé OpenRouter dans `.env` et lance `make demo` (ou Docker). Vérifié dans un clone neuf le 2026-12-07 : aucune autre clé n'est nécessaire, le mode relecture marche, et un quiz de 3 questions a coûté 0,005 $ (moins de 0,01 €) en 20 s.
-- **Le retour des testeurs ne contient pas leurs documents.** `uv run quiztonic reviews summary --share` imprime des chiffres seulement (accord avec les réponses, difficulté ressentie, défauts cochés, coût, types de fichiers), à coller dans le formulaire « Retour de test ».
+- **The history can be published as it is.** gitleaks scanned the whole history, all branches included (about 310 commits): no leak. The 23 alerts from the default rules are question fingerprints in the measurement reports, already exempted. No personal email address (only GitHub's `noreply` address), no `/Users/…` path. The `.reviews/` folder, which holds the maintainer's personal documents, was never committed, nor was `launch.json`. The 50 pull requests contain no key and no personal data.
+- **The licences are in order.** Code under MIT. No GPL or AGPL dependency. Each quality-bench document has its licence and attribution, and the downloaded files are backed up in a GitHub release.
+- **The first impression is fixed by the publication PR:** English home page with a diagram, measurements and weak points, badges, `SECURITY.md`, `CONTRIBUTING.md`, issue and PR forms.
+- **Trials need no server.** A tester clones the repository, puts **their own** OpenRouter key in `.env` and runs `make demo` (or Docker). Checked in a fresh clone on 2026-12-07: no other key is needed, review mode works, and a 3-question quiz cost $0.005 (less than €0.01) in 20 s.
+- **Tester feedback does not contain their documents.** `uv run quiztonic reviews summary --share` prints figures only (agreement with the answers, perceived difficulty, defects ticked, cost, file types), to paste into the "Test feedback" form.
 
-**Décisions prises par Baptiste (2026-12-07).**
+**Decisions taken by the maintainer (2026-12-07).**
 
-1. **Publier ce dépôt tel quel**, historique gardé (section 1).
-2. **`main` devient la branche par défaut.** La PR `feat/mvp` → `main` se fusionne sans conflit et sans réécrire l'historique : l'arbre obtenu est identique à `feat/mvp` (section 4).
-3. **Réglages GitHub activés juste après la publication**, par Baptiste (liste exacte, section 6) ; il change lui-même la visibilité.
-4. **Pas d'instance hébergée.** Les testeurs utilisent leur propre clé OpenRouter. La limite de débit, le quota par clé et le déploiement passent en « plus tard, si une instance ouvre » (section 5).
-5. **LangSmith en région UE.** Le masquage des traces et le recueil de l'avis des testeurs dans LangSmith relèvent d'une autre session ; les testeurs gardent `LANGSMITH_TRACING=false`, la valeur de `.env.example`.
+1. **Publish this repository as it is**, history kept (section 1).
+2. **`main` becomes the default branch.** The `feat/mvp` → `main` PR merges without conflict and without rewriting history: the resulting tree is identical to `feat/mvp` (section 4).
+3. **GitHub settings turned on right after publication**, by the maintainer (exact list, section 6); the maintainer changes the visibility.
+4. **No hosted instance.** Testers use their own OpenRouter key. Rate limiting, per-key quota and deployment move to "later, if an instance opens" (section 5).
+5. **LangSmith in the EU region.** Trace masking and collecting tester feedback in LangSmith belong to another session; testers keep `LANGSMITH_TRACING=false`, the value in `.env.example`.
 
-## 1. Secrets, données personnelles et historique
+## 1. Secrets, personal data and history
 
-| Contrôle | Résultat |
+| Check | Result |
 |---|---|
-| gitleaks 8.30.0, configuration du dépôt, `--log-opts=--all` | 0 fuite (308 commits hors fusions, 47 Mo de différences) |
-| gitleaks, règles par défaut seules | 23 alertes `generic-api-key`, toutes des empreintes de 16 caractères hexadécimaux dans `evals/benchmark/*.json` et `evals/results/bench-v1/components/*.json` : l'exception de `.gitleaks.toml` est justifiée |
-| Auteurs et committers | `184835227+Bptmn@users.noreply.github.com`, `noreply@github.com`, Dependabot : aucune adresse personnelle |
-| Adresses e-mail dans le contenu | `noreply@anthropic.com` (lignes `Co-Authored-By`), `info@creativecommons.org` (textes de licence), des exemples (`user@exemple.org`) et une adresse publique de l'ANSSI dans un document du banc |
-| Chemins locaux (`/Users/…`, `~/…`) | aucun |
-| Nom | « Baptiste Veyrard » dans `LICENSE` et `pyproject.toml` (normal pour un portfolio) ; « Baptiste » dans `CLAUDE.md` et les documents de travail |
-| `.reviews/`, `.env`, `.claude/launch.json`, `.cache/` | jamais commités |
-| Fichiers retirés de l'historique | anciennes suites `mini`, `fiction` et `long` (copies dans bench-v1), anciens modules, `HUMAN_SPOTCHECK.md` et `labels-human-spotcheck.json` (5 étiquettes de questions du banc, rien de personnel) |
-| Pull requests et issues (50 PR, 0 issue) | ni clé, ni adresse personnelle, ni chemin local |
+| gitleaks 8.30.0, repository configuration, `--log-opts=--all` | 0 leaks (308 non-merge commits, 47 MB of diffs) |
+| gitleaks, default rules only | 23 `generic-api-key` alerts, all 16-hex-character fingerprints in `evals/benchmark/*.json` and `evals/results/bench-v1/components/*.json`: the exception in `.gitleaks.toml` is justified |
+| Authors and committers | `184835227+Bptmn@users.noreply.github.com`, `noreply@github.com`, Dependabot: no personal address |
+| Email addresses in the content | `noreply@anthropic.com` (`Co-Authored-By` lines), `info@creativecommons.org` (licence texts), examples (`user@exemple.org`) and a public ANSSI address in a bench document |
+| Local paths (`/Users/…`, `~/…`) | none |
+| Name | The maintainer's full name in `LICENSE` and `pyproject.toml` (normal for a copyright line); the maintainer's first name in `CLAUDE.md` and working documents |
+| `.reviews/`, `.env`, `.claude/launch.json`, `.cache/` | never committed |
+| Files removed from the history | old `mini`, `fiction` and `long` suites (copies in bench-v1), old modules, `HUMAN_SPOTCHECK.md` and `labels-human-spotcheck.json` (5 labels of bench questions, nothing personal) |
+| Pull requests and issues (50 PRs, 0 issues) | no key, no personal address, no local path |
 
-**Le dossier `.claude/`.**
+**The `.claude/` folder.**
 
-| Fichier | Commité ? | Que faire |
+| File | Committed? | What to do |
 |---|---|---|
-| `.claude/settings.json` | oui | Garder. Il interdit aux outils de Claude de lire ou modifier `.env`, ce qui montre une bonne pratique. |
-| `.claude/skills/benchmark/SKILL.md` | oui | Garder. C'est la procédure du banc qualité, utile à tout contributeur qui travaille avec Claude Code. |
-| `.claude/launch.json` | non (exclu par `.git/info/exclude`, propre à ta machine) | Garder en local. **Fait** : ajouté à `.gitignore`, avec `.claude/settings.local.json` et `.claude/worktrees/`, pour qu'un clone neuf ne puisse pas le commiter par erreur. Il contient l'empreinte d'une clé de démo, pas la clé elle-même. |
+| `.claude/settings.json` | yes | Keep. It forbids Claude's tools from reading or editing `.env`, which shows a good practice. |
+| `.claude/skills/benchmark/SKILL.md` | yes | Keep. It is the quality-bench procedure, useful to any contributor working with Claude Code. |
+| `.claude/launch.json` | no (excluded by `.git/info/exclude`, specific to the maintainer's machine) | Keep locally. **Done:** added to `.gitignore`, with `.claude/settings.local.json` and `.claude/worktrees/`, so a fresh clone cannot commit it by mistake. It holds the fingerprint of a demo key, not the key itself. |
 
-`CLAUDE.md` peut rester public. Il montre une façon de travailler avec un agent : règles, coûts annoncés, erreurs qui reviennent. Pour un portfolio d'ingénieur IA, c'est plutôt un atout. Le README anglais le dit en une ligne.
+`CLAUDE.md` can stay public. It shows a way of working with an agent: rules, announced costs, recurring mistakes. For an AI engineering project, that is rather an asset. The English README says so in one line.
 
-**Publier tel quel, ou recréer un dépôt neuf ?** Recommandation : **publier tel quel.**
+**Publish as it is, or create a fresh repository?** Recommendation: **publish as it is.**
 
-- *Pour publier tel quel* : l'historique est propre. Les 380 commits et les 50 pull requests, avec leurs descriptions, montrent un projet mesuré et qui évolue, exactement ce que le portfolio veut montrer. La release `bench-v1` (41 Mo de documents du banc) reste en place. Rien n'est à réécrire.
-- *Pour un dépôt neuf* : seulement une vitrine plus nette (un seul commit). Mais on perdrait les pull requests, il faudrait recopier la release, et on cacherait le travail qui fait la valeur du projet.
-- *Ce qui deviendra visible* : les descriptions de PR en français, les lignes `Co-Authored-By: Claude`, les branches de travail (à nettoyer, section 6), les rapports de mesure avec leurs coûts en dollars. Rien de tout cela ne pose problème.
+- *For publishing as it is:* the history is clean. The 380 commits and the 50 pull requests, with their descriptions, show a measured project that evolves, exactly what the project wants to show. The `bench-v1` release (41 MB of bench documents) stays in place. Nothing needs rewriting.
+- *For a fresh repository:* only a tidier showcase (a single commit). But the pull requests would be lost, the release would have to be copied, and the work that gives the project its value would be hidden.
+- *What will become visible:* the French PR descriptions, the `Co-Authored-By: Claude` lines, the working branches (to clean up, section 6), the measurement reports with their dollar costs. None of this is a problem.
 
 ## 2. Licences
 
-- **Code** : MIT (`LICENSE`, `pyproject.toml`), copyright Baptiste Veyrard 2026. Rien à changer.
-- **Dépendances** (environnement verrouillé, 102 paquets, outils de développement compris) : MIT, BSD, Apache-2.0, ISC, PSF. Trois paquets sont sous MPL-2.0 : `certifi`, `pathspec` (outil de développement) et une partie d'`orjson`. Ce copyleft faible porte sur les fichiers eux-mêmes, et il est sans effet tant qu'on ne les modifie pas. `pypdfium2` embarque PDFium (BSD-3 et Apache-2.0). **Aucune GPL ni AGPL.** Dependabot rappelle déjà de vérifier la licence de tout nouveau paquet.
-- **Image Docker** : la base `python:3.14-slim` contient des paquets Debian, dont certains sous GPL. C'est normal pour une image, et cela ne concerne le dépôt que si l'image est publiée (GHCR, par exemple). Les avis de licence restent alors dans l'image.
-- **Données du banc qualité** : [`evals/datasets/bench-v1/LICENSE.md`](../evals/datasets/bench-v1/LICENSE.md) donne pour chaque document l'auteur, le titre, la source, la licence et les modifications (CC0, domaine public, CC BY, Licence Ouverte 1.0 et 2.0, CC BY-SA pour quelques fichiers de données). Le manifeste répète chaque licence. Le corpus du banc lecture ([`evals/datasets/corpus/LICENSE.md`](../evals/datasets/corpus/LICENSE.md)), les fixtures PDF et les fixtures de recherche ont leur propre `LICENSE.md`. Ces licences permettent toutes la redistribution.
-- **Release `bench-v1`** : l'archive de 41 Mo, qui contient les PDF de HAL, DUMAS, Zenodo, data.gouv.fr, etc., deviendra publique avec le dépôt. Son `LICENSE.md` est en tête de l'archive, ce qui suffit pour la redistribuer. Une petite correction, à faire sur GitHub : la description de la release cite encore `make bench-fetch`, l'ancien nom, au lieu de `make quality-fetch`.
-- **Corpus du banc lecture** : ses fichiers sont téléchargés depuis leurs adresses d'origine, avec contrôle d'empreinte, sans copie de secours. Le jour où un site retire un fichier, ce fichier manquera. Une release « corpus » sur le modèle de `bench-v1` réglerait ce point. C'est un plus.
+- **Code:** MIT (`LICENSE`, `pyproject.toml`), copyright the maintainer 2026. Nothing to change.
+- **Dependencies** (locked environment, 102 packages, development tools included): MIT, BSD, Apache-2.0, ISC, PSF. Three packages are under MPL-2.0: `certifi`, `pathspec` (development tool) and part of `orjson`. This weak copyleft applies to the files themselves, and has no effect as long as they are not modified. `pypdfium2` bundles PDFium (BSD-3 and Apache-2.0). **No GPL or AGPL.** Dependabot already reminds to check the licence of any new package.
+- **Docker image:** the `python:3.14-slim` base contains Debian packages, some under GPL. That is normal for an image, and concerns the repository only if the image is published (GHCR, for example). The licence notices then stay in the image.
+- **Quality-bench data:** [`evals/datasets/bench-v1/LICENSE.md`](../evals/datasets/bench-v1/LICENSE.md) gives, for each document, the author, title, source, licence and modifications (CC0, public domain, CC BY, Licence Ouverte 1.0 and 2.0, CC BY-SA for a few data files). The manifest repeats each licence. The reading-bench corpus ([`evals/datasets/corpus/LICENSE.md`](../evals/datasets/corpus/LICENSE.md)), the PDF fixtures and the research fixtures have their own `LICENSE.md`. All these licences allow redistribution.
+- **`bench-v1` release:** the 41 MB archive, which holds the PDFs from HAL, DUMAS, Zenodo, data.gouv.fr, etc., will become public with the repository. Its `LICENSE.md` is at the top of the archive, which is enough to redistribute it. A small fix, to make on GitHub: the release description still cites `make bench-fetch`, the old name, instead of `make quality-fetch`.
+- **Reading-bench corpus:** its files are downloaded from their original addresses, with a fingerprint check, and no backup copy. The day a site removes a file, that file will be missing. A "corpus" release modelled on `bench-v1` would settle this. It is a plus.
 
-## 3. Première impression
+## 3. First impression
 
-Un recruteur passe moins d'une minute sur la page d'accueil. Avant la PR de publication, il y trouvait un README français de 18 Ko qui commençait par le démarrage rapide.
+A recruiter spends less than a minute on the home page. Before the publication PR, they found an 18 KB French README that started with the quick start.
 
-| Point | Constat | Proposition, et ce qui est fait |
+| Point | Finding | Proposal, and what is done |
 |---|---|---|
-| README | En français, sans schéma ni résultats chiffrés en tête | Page d'accueil en anglais : ce que c'est, schéma, comment la qualité est mesurée, tableau honnête des résultats (points faibles compris), démarrage avec `make demo`, liens vers la documentation française. **Fait** : [`README.md`](../README.md) ; le README français devient [`README.fr.md`](../README.fr.md), lié depuis la page anglaise. |
-| Documentation | En français (PRD, DESIGN, rapports) | La garder en français, et le dire clairement dans le README anglais. Traduire DESIGN (280 Ko) n'en vaut pas la peine. |
-| Badges | Aucun | **Fait** : badge CI, licence MIT, Python 3.14. |
-| `SECURITY.md` | Absent | Court fichier : signaler une faille par le signalement privé de GitHub (section 4), pas par une issue publique ; versions suivies : la branche par défaut. **Fait** : [`SECURITY.md`](../SECURITY.md). |
-| `CONTRIBUTING.md` | Absent | Commandes (`make install`, `make lint typecheck test`), langues (code en anglais, docs en français), politique de licences des dépendances et des documents, aucune commande payante sans clé à soi. **Fait** : [`CONTRIBUTING.md`](../CONTRIBUTING.md). |
-| Code de conduite | Absent | Facultatif, pas fait : un lien vers le Contributor Covenant 2.1 suffirait. |
-| Modèles d'issue et de PR | Absents | Un modèle de bug (version, `request_id`, sans le document), un modèle de demande, un modèle de PR (cases : lint, typecheck, tests, DESIGN mis à jour). **Fait**, avec en plus un formulaire « Retour de test » bilingue (`.github/ISSUE_TEMPLATE/`). |
-| Description et sujets du dépôt | Vides | À régler sur GitHub (section 6). Description : *Verified multiple-choice quizzes from documents: cited passages, cross-family verification, measured on a frozen benchmark.* Sujets : `llm`, `rag`, `langgraph`, `fastapi`, `quiz-generation`, `evaluation`, `benchmark`, `openrouter`, `langsmith`, `python`. |
-| Branche par défaut | `feat/mvp` ; `main` figé au 4 décembre, 119 commits en retard | Décision 2 : PR de `feat/mvp` vers `main` en commit de fusion, puis `main` par défaut (section 4). |
-| Branches | ~50 branches distantes, presque toutes déjà fusionnées | À faire (section 6) : supprimer les branches fusionnées. Garder `claude/bench-v1-human-spotcheck`, non fusionnée, ou la supprimer en connaissance de cause. Activer la suppression automatique après fusion. |
-| `docs/superpowers/` | Plans de travail générés, déjà livrés | Les garder : l'index les marque comme archives. |
+| README | In French, no diagram or figures at the top | English home page: what it is, diagram, how quality is measured, an honest table of results (weak points included), start with `make demo`, links to the French documentation. **Done:** [`README.md`](../README.md); the French README becomes `README.fr.md` (dropped since), linked from the English page. |
+| Documentation | In French (PRD, DESIGN, reports) | Keep it in French, and say so clearly in the English README. Translating DESIGN (280 KB) is not worth it. |
+| Badges | None | **Done:** CI badge, MIT licence, Python 3.14. |
+| `SECURITY.md` | Missing | Short file: report a vulnerability through GitHub's private reporting (section 4), not a public issue; supported versions: the default branch. **Done:** [`SECURITY.md`](../SECURITY.md). |
+| `CONTRIBUTING.md` | Missing | Commands (`make install`, `make lint typecheck test`), languages (code in English, docs in French), licence policy for dependencies and documents, no paid command without one's own key. **Done:** [`CONTRIBUTING.md`](../CONTRIBUTING.md). |
+| Code of conduct | Missing | Optional, not done: a link to the Contributor Covenant 2.1 would be enough. |
+| Issue and PR templates | Missing | A bug template (version, `request_id`, without the document), a request template, a PR template (boxes: lint, typecheck, tests, DESIGN updated). **Done**, plus a bilingual "Test feedback" form (`.github/ISSUE_TEMPLATE/`). |
+| Repository description and topics | Empty | To set on GitHub (section 6). Description: *Verified multiple-choice quizzes from documents: cited passages, cross-family verification, measured on a frozen benchmark.* Topics: `llm`, `rag`, `langgraph`, `fastapi`, `quiz-generation`, `evaluation`, `benchmark`, `openrouter`, `langsmith`, `python`. |
+| Default branch | `feat/mvp`; `main` frozen on 4 December, 119 commits behind | Decision 2: PR from `feat/mvp` to `main` as a merge commit, then `main` as default (section 4). |
+| Branches | ~50 remote branches, almost all already merged | To do (section 6): delete the merged branches. Keep `claude/bench-v1-human-spotcheck`, not merged, or delete it knowingly. Turn on automatic deletion after merge. |
+| `docs/superpowers/` | Generated work plans, already delivered | Keep them: the index marks them as archives. |
 
-## 4. CI et réglages GitHub
+## 4. CI and GitHub settings
 
-**La CI aujourd'hui** (`.github/workflows/ci.yml`) : lint, mypy strict, environ 2 000 tests hors ligne, gitleaks sur tout l'historique de la PR, build et démarrage de l'image Docker. Les actions sont épinglées par empreinte de commit, les droits sont en lecture seule, et Dependabot (actions, uv, Docker) attend une semaine avant de proposer une version. C'est déjà au niveau d'un projet public sérieux.
+**CI today** (`.github/workflows/ci.yml`): lint, strict mypy, about 2,000 offline tests, gitleaks over the PR's whole history, build and start of the Docker image. Actions are pinned by commit hash, permissions are read-only, and Dependabot (actions, uv, Docker) waits one week before proposing a version. That is already at the level of a serious public project.
 
-**Ce que change la PR de publication** : déclencheurs de la CI (`pull_request`, `push` sur `main` et, pendant la transition, `feat/mvp`, plus `workflow_dispatch` pour relancer à la main ; les PR venues d'un fork passent sans secret, la CI n'en utilise aucun) ; `.gitignore` ; fichiers de la section 3. Dependabot vise la branche par défaut, quelle qu'elle soit.
+**What the publication PR changes:** CI triggers (`pull_request`, `push` on `main` and, during the transition, `feat/mvp`, plus `workflow_dispatch` to re-run by hand; PRs from a fork run without secrets, and the CI uses none); `.gitignore`; the files of section 3. Dependabot targets the default branch, whichever it is.
 
-**`feat/mvp` → `main`.** `main` contient l'historique de `feat/mvp` jusqu'au 4 décembre, plus un commit de fusion « écrasée » (*squash*) qui ne change aucun fichier. Une fusion d'essai (`git merge-tree`) passe sans conflit, et l'arbre obtenu est exactement celui de `feat/mvp`. Une PR `feat/mvp` → `main`, fusionnée avec **« Create a merge commit »**, suffit donc : pas de réécriture d'historique, pas de force-push. Ne pas la fusionner en *squash* ni en *rebase*, qui recréeraient l'écart. Après le changement de branche par défaut, les sessions ouvriront leurs PR vers `main`, et `CLAUDE.md` et la mémoire de Claude devront le dire (`feat/mvp` pourra être supprimée une fois les PR en cours rebasées).
+**`feat/mvp` → `main`.** `main` contains the history of `feat/mvp` up to 4 December, plus a *squash* merge commit that changes no file. A trial merge (`git merge-tree`) passes without conflict, and the resulting tree is exactly that of `feat/mvp`. A `feat/mvp` → `main` PR, merged with **"Create a merge commit"**, is therefore enough: no history rewrite, no force-push. Do not merge it as *squash* or *rebase*, which would recreate the gap. After the default branch changes, sessions will open their PRs against `main`, and `CLAUDE.md` and the agent memory will have to say so (`feat/mvp` can be deleted once the open PRs are rebased).
 
-**Réglages GitHub à activer juste après le passage en public** (décision 3 ; aucun n'est fait ; la plupart ne sont pas disponibles sur un dépôt privé avec un compte gratuit ; ordre et clics en section 6) :
+**GitHub settings to turn on right after going public** (decision 3; none is done; most are not available on a private repository with a free account; order and clicks in section 6):
 
-| Réglage | Effet |
+| Setting | Effect |
 |---|---|
-| Règle sur la branche par défaut (*ruleset*) | PR obligatoire ; contrôles `check`, `secrets` et `docker` au vert ; branche à jour ; force-push et suppression interdits. Toi en contournement (*bypass*), pour les urgences. |
-| *Secret scanning* + *push protection* | GitHub bloque un `git push` qui contient une clé connue (OpenRouter, LangSmith, etc.), en plus de gitleaks. |
-| Alertes Dependabot + mises à jour de sécurité | Les mises à jour de version sont déjà configurées ; ceci ajoute les alertes de failles connues et leur correctif automatique. |
-| CodeQL, configuration par défaut (Python et Actions) | Analyse de sécurité du code à chaque PR, gratuite sur un dépôt public. |
-| *Private vulnerability reporting* | Permet de signaler une faille en privé ; `SECURITY.md` y renvoie. |
-| Actions : approbation des workflows de PR externes | Exiger ton approbation pour tout contributeur extérieur, pas seulement le premier : un fork ne peut pas faire tourner un workflow modifié sans toi. |
-| Actions : jeton par défaut en lecture seule | Déjà le cas dans le workflow ; à fixer aussi au niveau du dépôt. |
-| Suppression automatique des branches fusionnées | Évite qu'elles s'accumulent à nouveau. |
-| Wiki et Projects | Les désactiver s'ils ne servent pas. |
-| Description, sujets, image de partage | Section 3. |
+| Rule on the default branch (*ruleset*) | PR required; `check`, `secrets` and `docker` checks green; branch up to date; force-push and deletion forbidden. The maintainer as *bypass*, for emergencies. |
+| *Secret scanning* + *push protection* | GitHub blocks a `git push` that contains a known key (OpenRouter, LangSmith, etc.), on top of gitleaks. |
+| Dependabot alerts + security updates | Version updates are already configured; this adds alerts for known vulnerabilities and their automatic fix. |
+| CodeQL, default setup (Python and Actions) | Security analysis of the code on every PR, free on a public repository. |
+| *Private vulnerability reporting* | Lets someone report a vulnerability privately; `SECURITY.md` points to it. |
+| Actions: approval of external PR workflows | Require the maintainer's approval for every outside contributor, not only the first: a fork cannot run a modified workflow without the maintainer. |
+| Actions: read-only default token | Already the case in the workflow; to set at repository level too. |
+| Automatic deletion of merged branches | Stops them piling up again. |
+| Wiki and Projects | Turn them off if unused. |
+| Description, topics, social preview image | Section 3. |
 
-**Après le passage en public** : d'après les règles du projet, Claude ne pousse plus directement. Tout passe par une PR avec la CI au vert.
+**After going public:** under the project rules, Claude no longer pushes directly. Everything goes through a PR with green CI.
 
-## 5. Essais par les proches
+## 5. Trials by people close to the maintainer
 
-**Décision 4 : pas d'instance hébergée.** Chaque testeur lance QuizTonic sur son ordinateur avec sa propre clé OpenRouter. Ses documents ne passent par aucun serveur de Baptiste, et chacun paie ses propres quiz (environ 0,02 € pour 10 questions).
+**Decision 4: no hosted instance.** Each tester runs QuizTonic on their computer with their own OpenRouter key. Their documents pass through no server of the maintainer's, and each pays for their own quizzes (about €0.02, about $0.023, for 10 questions).
 
-**Le guide** : [`docs/tester-guide.md`](tester-guide.md) (en anglais depuis le passage de la documentation en anglais ; les copies françaises sont retirées), pour un non-développeur : créer une clé OpenRouter avec une limite, installer uv, cloner, coller la clé dans `.env`, `make demo` ; ou Docker ; faire un quiz ; relire ; envoyer son avis ; problèmes fréquents.
+**The guide:** [`tester-guide.md`](tester-guide.md) (in English since the documentation moved to English; the French copies are removed), for a non-developer: create an OpenRouter key with a limit, install uv, clone, paste the key into `.env`, `make demo`; or Docker; make a quiz; review; send feedback; common problems.
 
-**Vérifié dans un clone neuf le 2026-12-07** (`git clone` de la branche de publication dans un dossier temporaire, clé OpenRouter passée seule, sans aucune autre variable) :
+**Checked in a fresh clone on 2026-12-07** (`git clone` of the publication branch into a temporary folder, OpenRouter key passed alone, with no other variable):
 
-| Chemin | Résultat |
+| Path | Result |
 |---|---|
-| Docker : `docker compose run --rm api quiztonic hash-key`, empreinte collée dans `.env`, `docker compose up -d --build` | Image construite, `/v1/ready` 200 (catalogue OpenRouter validé), sans clé : 401, avec la clé : 422 sur une requête vide (contrôle gratuit), `/demo` servie. Ici, il faut coller une empreinte dans `.env` en plus de la clé OpenRouter. |
-| `make demo` | Dépendances installées, clé client jetable créée et acceptée, serveur prêt en 8 s, mode relecture actif dans `.reviews/` du clone. Un quiz de 3 questions sur un court texte : 3 livrées, 0,005 $ (moins de 0,01 €), 20 s, aucune trace LangSmith. Relecture enregistrée depuis la page. |
-| `uv run quiztonic reviews summary --share` | Agrégats en Markdown, sans texte, nom de fichier ni chemin ; `git status` du clone reste propre (`.reviews/` et `.env` ignorés). |
+| Docker: `docker compose run --rm api quiztonic hash-key`, fingerprint pasted into `.env`, `docker compose up -d --build` | Image built, `/v1/ready` 200 (OpenRouter catalog validated), without key: 401, with the key: 422 on an empty request (free check), `/demo` served. Here, a fingerprint must be pasted into `.env` on top of the OpenRouter key. |
+| `make demo` | Dependencies installed, throwaway client key created and accepted, server ready in 8 s, review mode active in the clone's `.reviews/`. A 3-question quiz on a short text: 3 delivered, $0.005 (less than €0.01), 20 s, no LangSmith trace. Review saved from the page. |
+| `uv run quiztonic reviews summary --share` | Aggregates in Markdown, with no text, file name or path; the clone's `git status` stays clean (`.reviews/` and `.env` ignored). |
 
-**Le retour des testeurs, sans leurs documents.** Le mode relecture de `make demo` enregistre les jugements sur la machine du testeur. `quiztonic reviews summary --share` (nouveau) en imprime le résumé : nombre de quiz, accord avec les réponses annoncées, difficulté annoncée contre ressentie, défauts cochés, versions, modèles, types de fichiers, coût et durée médians. Il n'imprime ni énoncé, ni option, ni citation, ni nom de fichier, ni chemin ; les commentaires seulement avec `--comments`. Le testeur le colle dans le formulaire public « Retour de test » (bilingue, avec une case à cocher : « je n'ai collé aucun contenu de document »), ou l'envoie directement à Baptiste. Avec Docker, pas de mode relecture : le formulaire se remplit à la main.
+**Tester feedback, without their documents.** The review mode of `make demo` records judgements on the tester's machine. `quiztonic reviews summary --share` (new) prints the summary: number of quizzes, agreement with the announced answers, announced versus perceived difficulty, defects ticked, versions, models, file types, median cost and duration. It prints no stem, option, quote, file name or path; comments only with `--comments`. The tester pastes it into the public "Test feedback" form (bilingual, with a checkbox: "I pasted no document content"), or sends it directly to the maintainer. With Docker there is no review mode: the form is filled in by hand.
 
-**Limites connues de l'essai** : la page de test est en français ; sous Windows il faut WSL ou Docker ; le chemin Docker demande de copier une empreinte dans `.env`.
+**Known limits of the trial:** the test page is in French; on Windows, WSL or Docker is needed; the Docker path requires copying a fingerprint into `.env`.
 
-### Plus tard, si une instance ouvre
+### Later, if an instance opens
 
-Rien de ceci n'est à faire tant que les testeurs utilisent leur propre clé. Si une instance partagée ouvre un jour (PRD Q-1, N-25), voici ce qu'il faudra d'abord.
+None of this is to do while testers use their own key. If a shared instance opens one day ([Q-1](product.md), [N-25](product.md)), here is what is needed first.
 
-| # | Exigence | Pourquoi | Comment | Qui | Effort |
+| # | Requirement | Why | How | Who | Effort |
 |---|---|---|---|---|---|
-| H1 | **Limite de débit et de simultanéité** (PRD F-23) | Sans elle, une clé peut lancer autant de quiz qu'elle veut : seule la limite de crédit arrête la dépense. | Code : 10 requêtes par minute et 2 quiz simultanés par clé, 4 au total (valeurs du PRD) ; 429 avec `Retry-After` ; compteurs en mémoire, une seule instance. | Claude (session dédiée) | ½ journée |
-| H2 | **Quota par clé** (PRD N-25, « clés de démo à quota faible ») | Plafonner chaque testeur, par exemple 30 quiz par jour, pour qu'un seul ne vide pas le budget. | Code : un compteur journalier par clé, en mémoire (remis à zéro au redémarrage, ce qui est acceptable pour quelques testeurs) ; 429 `quota_exceeded`. Peut aller dans la même PR que H1. | Claude | 2 h |
-| H3 | **Pare-feu de sortie, ou pages web coupées** (DESIGN §4.8) | Les contrôles du code sont une première ligne de défense. Sur un serveur partagé, le conteneur voit les autres services du même réseau Docker. | Pour commencer, `QUIZTONIC_WEB__ENABLED=false`. Plus tard, des règles `DOCKER-USER` (iptables) sur le sous-réseau du conteneur : refuser les plages privées, la boucle locale, le lien local et 169.254.169.254, et n'autoriser que les ports 80 et 443 en sortie. | Baptiste (serveur), avec un mode d'emploi de Claude | 0 (coupé) ou 1 h |
-| H4 | **Clé OpenRouter dédiée avec plafond** | Isoler la dépense de l'instance de celle des mesures. | Nouvelle clé sur openrouter.ai, limite de 10 € par mois par exemple, remise à zéro mensuelle si le compte le propose. | Baptiste | 5 min |
-| H5 | **Une clé client par testeur** | Pouvoir couper une personne et lire son usage. | `uv run quiztonic hash-key` une fois par testeur ; la clé s'envoie par un canal privé ; changer la liste demande un redémarrage. | Baptiste | 10 min |
-| H6 | **HTTPS et délais du proxy** | La clé circule dans l'en-tête `Authorization`. Un quiz peut durer jusqu'à 120 s. | Traefik (Dokploy) avec un certificat Let's Encrypt. **Attention** : si le domaine passe par le proxy de Cloudflare, ce dernier coupe à 100 s. Il faut alors un sous-domaine en DNS seul, ou une échéance ramenée à 90 s. | Baptiste | 30 min |
-| H7 | **Mode relecture éteint** | Il copie chaque document envoyé sur le disque du serveur (DESIGN C-49), ce qui est acceptable sur ta machine, pas sur une instance partagée. | Ne pas définir `QUIZTONIC_DEMO__REVIEW_DIR` (éteint par défaut hors `make demo`). | Baptiste | 0 |
-| H8 | **Traces LangSmith** | Une trace contient les prompts, donc des extraits des documents des testeurs, gardés 14 jours, et tu peux les lire. | `LANGSMITH_TRACING=false` sur l'instance. Si la session LangSmith propose un recueil des retours, il faudra un consentement explicite dans la page et le masquage des entrées prévu par F-31. | Session LangSmith | — |
-| H9 | **Note aux testeurs** | Ils doivent savoir où partent leurs documents. | Quelques lignes dans le message d'invitation, ou en tête de `/demo` : documents envoyés à OpenRouter puis aux fournisseurs des modèles (sans conservation ni entraînement, par politique) ; rien n'est stocké par QuizTonic ; pas de documents confidentiels ni de données personnelles d'autres personnes ; à qui écrire pour faire retirer quelque chose. | Claude (texte), Baptiste (envoi) | 30 min |
-| H10 | **Limites du conteneur et journaux** | Sur un serveur partagé, un gros document ne doit pas affamer les voisins. | Limite de 2 Go de mémoire et 1 à 2 processeurs ; rotation des journaux Docker (`max-size`, `max-file`). | Baptiste | 15 min |
+| H1 | **Rate and concurrency limit** ([F-23](product.md)) | Without it, a key can start as many quizzes as it wants: only the credit limit stops the spending. | Code: 10 requests per minute and 2 concurrent quizzes per key, 4 in total (product reference values); 429 with `Retry-After`; in-memory counters, single instance. | Claude (dedicated session) | ½ day |
+| H2 | **Per-key quota** ([N-25](product.md), "low-quota demo keys") | Cap each tester, for example 30 quizzes a day, so a single one does not drain the budget. | Code: one daily counter per key, in memory (reset on restart, acceptable for a few testers); 429 `quota_exceeded`. Can go in the same PR as H1. | Claude | 2 h |
+| H3 | **Egress firewall, or web pages turned off** ([ingestion.md](ingestion.md)) | The code checks are a first line of defence. On a shared server, the container sees the other services on the same Docker network. | To start, `QUIZTONIC_WEB__ENABLED=false`. Later, `DOCKER-USER` (iptables) rules on the container's subnet: refuse private ranges, loopback, link-local and 169.254.169.254, and allow only ports 80 and 443 outbound. | The maintainer (server), with instructions from Claude | 0 (off) or 1 h |
+| H4 | **Dedicated OpenRouter key with a cap** | Keep the instance's spending apart from the measurements'. | New key on openrouter.ai, a limit of €10 (about $12) a month for example, monthly reset if the account offers it. | The maintainer | 5 min |
+| H5 | **One client key per tester** | Be able to cut off one person and read their usage. | `uv run quiztonic hash-key` once per tester; the key is sent over a private channel; changing the list requires a restart. | The maintainer | 10 min |
+| H6 | **HTTPS and proxy timeouts** | The key travels in the `Authorization` header. A quiz can last up to 120 s. | Traefik (Dokploy) with a Let's Encrypt certificate. **Caution:** if the domain goes through Cloudflare's proxy, it cuts at 100 s. Then a DNS-only subdomain is needed, or a deadline lowered to 90 s. | The maintainer | 30 min |
+| H7 | **Review mode off** | It copies each uploaded document to the server's disk ([C-49](decisions.md)), acceptable on the maintainer's machine, not on a shared instance. | Do not set `QUIZTONIC_DEMO__REVIEW_DIR` (off by default outside `make demo`). | The maintainer | 0 |
+| H8 | **LangSmith traces** | A trace holds the prompts, hence excerpts of the testers' documents, kept 14 days, and the maintainer can read them. | `LANGSMITH_TRACING=false` on the instance. If the LangSmith session proposes collecting feedback, explicit consent in the page and the input masking planned by [F-31](product.md) will be needed. | LangSmith session | — |
+| H9 | **Note to testers** | They must know where their documents go. | A few lines in the invitation message, or at the top of `/demo`: documents sent to OpenRouter then to the model providers (no retention or training, by policy); nothing is stored by QuizTonic; no confidential documents or other people's personal data; whom to write to to have something removed. | Claude (text), the maintainer (sending) | 30 min |
+| H10 | **Container limits and logs** | On a shared server, a large document must not starve the neighbours. | 2 GB memory limit and 1 to 2 CPUs; Docker log rotation (`max-size`, `max-file`). | The maintainer | 15 min |
 
-**Plus tard, si l'essai s'élargit** : en-têtes de sécurité HTTP posés par le proxy (CSP, HSTS, `X-Content-Type-Options`), `uvicorn --proxy-headers` pour la vraie adresse du client dans les journaux, restriction OpenRouter aux fournisseurs sans aucune conservation (`QUIZTONIC_OPENROUTER_ZDR=true`, à tester avec les modèles par défaut), une page de retour des testeurs sans copie du document.
+**Later, if the trial widens:** HTTP security headers set by the proxy (CSP, HSTS, `X-Content-Type-Options`), `uvicorn --proxy-headers` for the real client address in the logs, restricting OpenRouter to providers with zero retention (`QUIZTONIC_OPENROUTER_ZDR=true`, to test with the default models), a tester feedback page without a copy of the document.
 
-#### Déploiement minimal envisagé
+#### Minimal deployment considered
 
 ```text
-navigateur du testeur ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ conteneur quiztonic:8000
-                                                                 │  réseau Docker à lui seul
-                                                                 │  2 Go, 1-2 CPU, sans droits root
-                                                                 └─▶ sortie : OpenRouter seulement au début
-                                                                     (pages web coupées)
+tester's browser ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ quiztonic:8000 container
+                                                            │  Docker network of its own
+                                                            │  2 GB, 1-2 CPU, no root rights
+                                                            └─▶ egress: OpenRouter only at first
+                                                                (web pages off)
 ```
 
-- **Variables** : `OPENROUTER_API_KEY` (la clé dédiée de H4) ; `QUIZTONIC_API_KEY_HASHES` (une empreinte par testeur) ; `QUIZTONIC_WEB__ENABLED=false` ; `LANGSMITH_TRACING=false` ; `QUIZTONIC_DEMO_ENABLED=true` (les testeurs utilisent `/demo`) ; `QUIZTONIC_LOG_FORMAT=json`.
-- **Contrôle après déploiement** : `/v1/ready` répond 200 ; une requête sans clé reçoit 401 ; une URL envoyée reçoit 422 `url_not_allowed` ; un quiz de test réussit et son coût apparaît dans le rapport.
+- **Variables:** `OPENROUTER_API_KEY` (the dedicated key from H4); `QUIZTONIC_API_KEY_HASHES` (one fingerprint per tester); `QUIZTONIC_WEB__ENABLED=false`; `LANGSMITH_TRACING=false`; `QUIZTONIC_DEMO_ENABLED=true` (testers use `/demo`); `QUIZTONIC_LOG_FORMAT=json`.
+- **Check after deployment:** `/v1/ready` answers 200; a request without a key gets 401; a submitted URL gets 422 `url_not_allowed`; a test quiz succeeds and its cost appears in the report.
 
-| Option | Coût | Pour | Contre |
+| Option | Cost | For | Against |
 |---|---|---|---|
-| **Le serveur Dokploy existant** (le plus simple) | 0 € de plus | Déjà en place, Traefik et les certificats sont gérés, déploiement depuis le dépôt GitHub | Hôte partagé : le pare-feu de sortie (H3) et les limites de ressources (H10) comptent davantage |
-| Petit VPS dédié (Hetzner, OVH, Scaleway…) | ~5 € par mois | Isolation complète, pare-feu simple à poser | Un serveur de plus à tenir à jour |
-| Service géré (Fly.io, Render, Railway, Cloud Run…) | 0 à 10 € par mois | Pas de serveur à gérer | Délai maximal des requêtes à vérifier pour chacun (120 s ; PRD Q-1), et pare-feu de sortie souvent impossible : pages web à laisser coupées |
+| **The existing Dokploy server** (simplest) | €0 extra | Already in place, Traefik and certificates are managed, deployment from the GitHub repository | Shared host: the egress firewall (H3) and resource limits (H10) matter more |
+| Small dedicated VPS (Hetzner, OVH, Scaleway…) | ~€5 (about $6) a month | Full isolation, firewall simple to set up | One more server to keep up to date |
+| Managed service (Fly.io, Render, Railway, Cloud Run…) | €0 to €10 (up to about $12) a month | No server to manage | Maximum request duration to check for each (120 s; [Q-1](product.md)), and egress firewall often impossible: web pages to leave off |
 
-## 6. Liste d'actions
+## 6. Action list
 
-### Ce que Baptiste clique, dans l'ordre
+### What the maintainer clicks, in order
 
-| # | Où | Quoi |
+| # | Where | What |
 |---|---|---|
-| 1 | PR de publication | Fusionner dans `feat/mvp`, comme d'habitude. |
-| 2 | PR `feat/mvp` → `main` | Fusionner avec **« Create a merge commit »** (pas *squash*, pas *rebase*). |
-| 3 | *Settings → General → Default branch* | Choisir `main`. |
-| 4 | Branches | Supprimer les branches distantes déjà fusionnées (~50). Une session Claude peut le faire sur ton accord. `claude/bench-v1-human-spotcheck` n'est pas fusionnée : la garder ou la supprimer en connaissance de cause. Garder `feat/mvp` tant que des PR la visent. |
-| 5 | Page d'accueil du dépôt, roue dentée de *About* | Description : *Verified multiple-choice quizzes from documents: cited passages, cross-family verification, measured on a frozen benchmark.* Sujets : `llm`, `rag`, `langgraph`, `fastapi`, `quiz-generation`, `evaluation`, `benchmark`, `openrouter`, `langsmith`, `python`. |
-| 6 | *Settings → General* | *Features* : décocher *Wiki* et *Projects*. *Pull Requests* : garder *Allow merge commits* ; cocher *Automatically delete head branches*. |
-| 7 | *Issues → Labels → New label* | Créer l'étiquette `feedback`, que pose le formulaire « Retour de test » (`bug` et `enhancement` existent déjà). |
-| 8 | *Releases → bench-v1 → Edit* | Remplacer `make bench-fetch` par `make quality-fetch` dans la description. |
+| 1 | Publication PR | Merge into `feat/mvp`, as usual. |
+| 2 | `feat/mvp` → `main` PR | Merge with **"Create a merge commit"** (not *squash*, not *rebase*). |
+| 3 | *Settings → General → Default branch* | Choose `main`. |
+| 4 | Branches | Delete the remote branches already merged (~50). A Claude session can do it with the maintainer's agreement. `claude/bench-v1-human-spotcheck` is not merged: keep it or delete it knowingly. Keep `feat/mvp` while PRs target it. |
+| 5 | Repository home page, *About* gear | Description: *Verified multiple-choice quizzes from documents: cited passages, cross-family verification, measured on a frozen benchmark.* Topics: `llm`, `rag`, `langgraph`, `fastapi`, `quiz-generation`, `evaluation`, `benchmark`, `openrouter`, `langsmith`, `python`. |
+| 6 | *Settings → General* | *Features*: untick *Wiki* and *Projects*. *Pull Requests*: keep *Allow merge commits*; tick *Automatically delete head branches*. |
+| 7 | *Issues → Labels → New label* | Create the `feedback` label, set by the "Test feedback" form (`bug` and `enhancement` already exist). |
+| 8 | *Releases → bench-v1 → Edit* | Replace `make bench-fetch` with `make quality-fetch` in the description. |
 | 9 | *Settings → General → Danger Zone → Change visibility* | **Public.** |
-| 10 | *Settings → Rules → Rulesets → New branch ruleset* | Nom `main` ; *Enforcement* : *Active* ; *Bypass list* : *Repository admin* ; *Target* : *Include default branch* ; cocher *Restrict deletions*, *Block force pushes*, *Require a pull request before merging* (0 approbation requise : tu travailles seul), *Require status checks to pass* avec `check`, `secrets` et `docker`, et *Require branches to be up to date*. |
-| 11 | *Settings → Advanced Security* (ou *Code security*) | Activer *Private vulnerability reporting*, *Dependency graph*, *Dependabot alerts*, *Dependabot security updates*, *Secret Protection* avec *Push protection*, et *CodeQL analysis* en configuration *Default* (Python et GitHub Actions). |
-| 12 | *Settings → Actions → General* | *Approval for running fork pull request workflows* : *Require approval for all external contributors*. *Workflow permissions* : *Read repository contents and packages permissions*, et laisser décochée la création de PR par Actions. |
-| 13 | Une petite PR de test | Vérifier que la règle exige bien les trois contrôles. |
-| 14 | Message aux testeurs | Leur envoyer le lien du [guide du testeur](tester-guide.md). |
+| 10 | *Settings → Rules → Rulesets → New branch ruleset* | Name `main`; *Enforcement*: *Active*; *Bypass list*: *Repository admin*; *Target*: *Include default branch*; tick *Restrict deletions*, *Block force pushes*, *Require a pull request before merging* (0 approvals required: the maintainer works alone), *Require status checks to pass* with `check`, `secrets` and `docker`, and *Require branches to be up to date*. |
+| 11 | *Settings → Advanced Security* (or *Code security*) | Turn on *Private vulnerability reporting*, *Dependency graph*, *Dependabot alerts*, *Dependabot security updates*, *Secret Protection* with *Push protection*, and *CodeQL analysis* in *Default* setup (Python and GitHub Actions). |
+| 12 | *Settings → Actions → General* | *Approval for running fork pull request workflows*: *Require approval for all external contributors*. *Workflow permissions*: *Read repository contents and packages permissions*, and leave PR creation by Actions unticked. |
+| 13 | A small test PR | Check that the rule does require the three checks. |
+| 14 | Message to testers | Send them the link to the [tester guide](tester-guide.md). |
 
-### Ensuite (sessions Claude)
+### Next (Claude sessions)
 
-| Prio | Action | Qui | Effort |
+| Prio | Action | Who | Effort |
 |---|---|---|---|
-| 🟡 | Dire dans `CLAUDE.md` et la mémoire de Claude que les PR visent désormais `main` ; retirer `feat/mvp` des déclencheurs de la CI une fois la branche supprimée | C, sur ton accord | 15 min |
-| 🟡 | Lire les premiers retours de test et en tirer les corrections | C | — |
-| 🟢 | Page de test en anglais (aujourd'hui en français seulement) | C | 2 h |
-| 🟢 | Mode relecture et `reviews summary` dans le chemin Docker (volume pour `.reviews/`) | C | 1 h |
-| 🟢 | Release de secours pour le corpus du banc lecture | C | 1 h |
-| 🟢 | Code de conduite, image de partage, `CITATION.cff` | C | 30 min |
-| ⚪ | Instance hébergée : section 5, « Plus tard, si une instance ouvre » | — | — |
+| 🟡 | Say in `CLAUDE.md` and the agent memory that PRs now target `main`; remove `feat/mvp` from the CI triggers once the branch is deleted | C, with the maintainer's agreement | 15 min |
+| 🟡 | Read the first test feedback and draw fixes from it | C | — |
+| 🟢 | Test page in English (French only today) | C | 2 h |
+| 🟢 | Review mode and `reviews summary` in the Docker path (volume for `.reviews/`) | C | 1 h |
+| 🟢 | Backup release for the reading-bench corpus | C | 1 h |
+| 🟢 | Code of conduct, social preview image, `CITATION.cff` | C | 30 min |
+| ⚪ | Hosted instance: section 5, "Later, if an instance opens" | — | — |
 
-## Sources de cet audit
+## Sources of this audit
 
-- gitleaks lancé le 2026-12-07 avec le binaire du hook pre-commit (v8.30.0), une fois avec `.gitleaks.toml`, une fois avec les règles par défaut seules, sur `--all`.
-- Recherche dans toutes les différences de l'historique (`git log --all -p`) : adresses e-mail, chemins locaux, noms ; liste de tous les chemins jamais commités.
-- Licences lues dans les métadonnées des paquets installés (`uv sync --locked`).
-- Réglages GitHub lus avec `gh api`, en lecture seule. La protection de branche répond « dépôt public ou GitHub Pro requis ».
-- Serveur Dokploy : liste des projets lue en lecture seule, sans rien changer.
-- Clone neuf de la branche de publication, le 2026-12-07 : chemins Docker et `make demo`, un quiz payé (0,005 $), relecture et `reviews summary --share` (section 5).
+- gitleaks run on 2026-12-07 with the pre-commit hook binary (v8.30.0), once with `.gitleaks.toml`, once with the default rules only, on `--all`.
+- Search through all diffs of the history (`git log --all -p`): email addresses, local paths, names; list of every path ever committed.
+- Licences read from the metadata of the installed packages (`uv sync --locked`).
+- GitHub settings read with `gh api`, read-only. Branch protection answers "public repository or GitHub Pro required".
+- Dokploy server: project list read read-only, changing nothing.
+- Fresh clone of the publication branch, on 2026-12-07: Docker and `make demo` paths, one paid quiz ($0.005), review and `reviews summary --share` (section 5).

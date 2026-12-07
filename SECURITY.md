@@ -15,12 +15,12 @@ Only the default branch is maintained. There are no releases with long-term supp
 In scope:
 
 - the API and the `/demo` page (`src/quiztonic/api/`): authentication, request limits, error responses that could leak keys, document text or internal details;
-- reading of uploaded files and web pages (`src/quiztonic/ingestion/`): crafted files that crash the server, exhaust its memory or time, or escape the archive checks; addresses that reach private networks despite the SSRF checks (DESIGN §4.8);
+- reading of uploaded files and web pages (`src/quiztonic/ingestion/`): crafted files that crash the server, exhaust its memory or time, or escape the archive checks; addresses that reach private networks despite the SSRF checks ([ingestion](docs/ingestion.md#web-pages));
 - secrets: anything that could expose `OPENROUTER_API_KEY`, client keys or LangSmith keys, in logs, traces or responses.
 
 Out of scope:
 
-- spending the OpenRouter credit of an instance with a valid client key (rate limiting is not implemented; the spend cap is the credit limit on the OpenRouter key, see `docs/EXPLOITATION.md`);
+- spending the OpenRouter credit of an instance with a valid client key (rate limiting is not implemented; the spend cap is the credit limit on the OpenRouter key, see [docs/operations.md](docs/operations.md));
 - prompt injection inside a document that only changes the quiz generated from that same document;
 - findings that need a modified `.env` or access to the host.
 
@@ -28,4 +28,4 @@ Out of scope:
 
 - Put a credit limit on the OpenRouter key the server uses.
 - Keep `compose.yaml`'s port bound to `127.0.0.1` unless a reverse proxy with TLS sits in front.
-- Before exposing web page reading to other people, add an egress firewall (DESIGN §4.8), or set `QUIZTONIC_WEB__ENABLED=false`.
+- Before exposing web page reading to other people, add an egress firewall ([ingestion](docs/ingestion.md#web-pages)), or set `QUIZTONIC_WEB__ENABLED=false`.

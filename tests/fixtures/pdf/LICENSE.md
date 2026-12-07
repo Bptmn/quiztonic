@@ -7,4 +7,4 @@ specifically for this project. They are dedicated to the public domain
 (CC0) and may be reused freely.
 
 The PDFs embed the Bitstream Vera font (shipped with reportlab), distributed
-under its own permissive licence (`bitstream-vera-license.txt`).
+under its own permissive licence (`bitstream-vera-license.txt`, shipped with reportlab's fonts, not in this folder).

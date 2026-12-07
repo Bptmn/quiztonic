@@ -48,7 +48,7 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.generation.blind_timeout_s == 60
     assert s.limits.max_chars == 250_000
     assert s.generation.deadline_s == 120
-    # The largest quiz runs its whole first wave at once (DESIGN C-52, docs/research/LATENCY.md).
+    # The largest quiz runs its whole first wave at once (DESIGN C-52, docs/research/latency.md).
     assert s.generation.max_concurrency == 20
     assert s.openrouter_data_collection == "deny"
     assert s.openrouter_zdr is False
@@ -289,6 +289,6 @@ def test_demo_review_dir_is_off_by_default_and_read_from_its_variable(
 
 
 def test_largest_quiz_runs_its_first_wave_at_once() -> None:
-    """A slot waiting for a free task delays the whole quiz (docs/research/LATENCY.md)."""
+    """A slot waiting for a free task delays the whole quiz (docs/research/latency.md)."""
     largest = next(m.le for m in QuizOptions.model_fields["count"].metadata if hasattr(m, "le"))
     assert GenerationSettings().max_concurrency >= largest

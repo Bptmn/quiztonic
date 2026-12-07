@@ -46,7 +46,7 @@
 
 ### 3.1 Trace shape: good
 
-One trace per quiz, `quiz_generation`, whose identifier is the `trace_id` returned to the client ([operations.md](../operations.md), former DESIGN §14; C-29). Document reading and the index send only a summary. The graph sits below, one subtree per question, with each model call tagged `task:*`. This is the shape LangSmith recommends: one root run per request, children per step, metadata for filtering (`/langsmith/add-metadata-tags`, `/langsmith/filter-traces`). Nothing to change in the shape.
+One trace per quiz, `quiz_generation`, whose identifier is the `trace_id` returned to the client ([operations.md](../operations.md); C-29). Document reading and the index send only a summary. The graph sits below, one subtree per question, with each model call tagged `task:*`. This is the shape LangSmith recommends: one root run per request, children per step, metadata for filtering (`/langsmith/add-metadata-tags`, `/langsmith/filter-traces`). Nothing to change in the shape.
 
 ### 3.2 Metadata: add what links a quiz to the bench
 
@@ -172,7 +172,7 @@ Conclusion: LangSmith does not test our models and prompts better. It shows them
 
 ## 7. Step-by-step integration plan
 
-Each step gets its own PR, with `make lint typecheck test` green, and updates the reference pages ([operations.md](../operations.md), former DESIGN §14; C-7 or C-29 in [decisions.md](../decisions.md) if needed) and [status.md](../status.md). The order matters: step 2 must precede any opening of the demo to third parties.
+Each step gets its own PR, with `make lint typecheck test` green, and updates the reference pages ([operations.md](../operations.md); C-7 or C-29 in [decisions.md](../decisions.md) if needed) and [status.md](../status.md). The order matters: step 2 must precede any opening of the demo to third parties.
 
 ### Step 0: workspace settings (maintainer, 10 minutes, no code)
 
@@ -199,7 +199,7 @@ See the decisions in §8. Claude can apply them through the LangSmith MCP server
   - `src/quiztonic/observability/masking.py`: new module, `hide_inputs` and `hide_outputs` functions with an allow-list of fields;
   - `src/quiztonic/wiring.py`: the default LangSmith client is replaced once at startup;
   - `start_demo.sh`: `full` for the owner's documents, configurable;
-  - `README.md` (where your data goes), [operations.md](../operations.md) (former `docs/EXPLOITATION.md` §5), `.env.example`, former DESIGN §14; F-31 in [product.md](../product.md) moves to delivered.
+  - `README.md` (where your data goes), [operations.md](../operations.md) (former `docs/EXPLOITATION.md` §5), `.env.example`, [operations](../operations.md); F-31 in [product.md](../product.md) moves to delivered.
 - **Tests**:
   - a scripted quiz with a sample document: no captured run (`capture_runs`) contains a sentence of the document, in `masked` mode; in `full` mode, the content is there;
   - rejection codes and numbers remain readable.
@@ -212,7 +212,7 @@ See the decisions in §8. Claude can apply them through the LangSmith MCP server
   - `src/quiztonic/api/review.py`: copies a review's figures;
   - `src/quiztonic/observability/feedback.py`: a single place that calls `create_feedback` with `extend_trace_retention=False`, and does nothing when tracing is off;
   - `src/quiztonic/api/static/demo.html`: thumbs, labels, consent text;
-  - [api.md](../api.md) (former DESIGN §12.6) and [operations.md](../operations.md) (former DESIGN §14).
+  - [api.md](../api.md#demo-page-review-mode) and [operations.md](../operations.md).
 - **Tests**:
   - route: validation, size limit, key required, 404 outside the demo;
   - the feedback goes to the right `trace_id` (in-memory client);
@@ -227,7 +227,7 @@ See the decisions in §8. Claude can apply them through the LangSmith MCP server
   - `evals/bench/publish.py`: building the request body from a run's JSON;
   - `Makefile`: `make quality-publish RUN=...`;
   - the `.claude/skills/benchmark` skill: when to publish (references and milestone runs, not every trial);
-  - [quality-bench.md](../quality-bench.md) (former DESIGN §15.1) and C-29: a LangSmith experiment comes back, as a mirror of the reports, never as the measure.
+  - [quality-bench.md](../quality-bench.md) and C-29: a LangSmith experiment comes back, as a mirror of the reports, never as the measure.
 - **Tests**:
   - the request body built from a recorded run: stable row identifiers, scores, times within the window;
   - the HTTP call mocked with `respx`;

@@ -1,4 +1,4 @@
-"""Generate synthetic "dirty" PDFs for the format study (docs/research/FORMATS.md).
+"""Generate synthetic "dirty" PDFs for the format study (docs/research/formats.md).
 
     uv run python docs/research/scripts/make_dirty_pdfs.py
 

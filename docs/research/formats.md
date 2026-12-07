@@ -1,6 +1,6 @@
 # Study of QuizTonic's input formats
 
-> **Status as of 2026-12-04:** historical — the quick wins and decisions D-A to D-E are applied, and OCR has shipped (C-36) at a cost per page three times higher than the estimate here, measured on real pages ([`OCR.md`](../../evals/results/OCR.md)). DOCX and PPTX remain to be done ([ingestion.md](../ingestion.md), former DESIGN §4.7); sections 1 and 2 describe the product as of 2026-12-02. Since then: Word and PowerPoint files have shipped (F-39, DESIGN 0.33; see [status.md](../status.md)).
+> **Status as of 2026-12-04:** historical — the quick wins and decisions D-A to D-E are applied, and OCR has shipped (C-36) at a cost per page three times higher than the estimate here, measured on real pages ([`OCR.md`](../../evals/results/OCR.md)). DOCX and PPTX remain to be done ([ingestion.md](../ingestion.md#upload-formats)); sections 1 and 2 describe the product as of 2026-12-02. Since then: Word and PowerPoint files have shipped (F-39, DESIGN 0.33; see [status.md](../status.md)).
 
 | | |
 |---|---|
@@ -22,8 +22,8 @@
 
 - **D-A.** Error for PDFs without enough text: reuse `pdf_no_text_layer` with the list of pages, or create a new code? **Decided: reuse**, shipped with the quick wins (§7.1).
 - **D-B.** Keep D13 (page-by-page vision) rather than OpenRouter's `mistral-ocr` engine? **Decided: keep D13** (PRD 0.13, C-24); the engine serves as a control in the OCR benchmark.
-- **D-C.** Add DOCX and PPTX in P1, with python-docx and python-pptx (MIT) rather than MarkItDown? **Decided: yes** (F-39, [ingestion.md](../ingestion.md) (former DESIGN §4.7) and C-23).
-- **D-D.** Exclude YouTube, audio and video, spreadsheets and asynchronous jobs from v1? **Decided: yes** ([product.md](../product.md), former PRD §4.1, and Q-14).
+- **D-C.** Add DOCX and PPTX in P1, with python-docx and python-pptx (MIT) rather than MarkItDown? **Decided: yes** (F-39, [ingestion.md](../ingestion.md#upload-formats) and C-23).
+- **D-D.** Exclude YouTube, audio and video, spreadsheets and asynchronous jobs from v1? **Decided: yes** ([product.md](../product.md#41-non-goals-of-v1), and Q-14).
 - **D-E.** Approve the proposed PRD and DESIGN changes (§8). **Decided: yes**, applied (D13 and C-24 after D-B).
 
 ---
@@ -38,11 +38,11 @@
 | PDF in `multipart/form-data` (`file`, `options` as JSON) | `POST /v1/quizzes/from-file` | [routes.py](../../src/quiztonic/api/routes.py) (`create_quiz_from_file`, bounded read `_read_limited`) |
 | Demo page | `GET /demo` | [demo.py](../../src/quiztonic/api/demo.py) serves [static/demo.html](../../src/quiztonic/api/static/demo.html). The PDF tab only accepts `application/pdf,.pdf`; the text tab **always** sends `type: "markdown"`. No field lets you load a `.md` or `.txt` file. |
 
-The domain sources form a sum type `TextSource | PdfSource` ([sources.py](../../src/quiztonic/ingestion/sources.py)). Ingestion runs in a thread (`anyio.to_thread.run_sync`, [service.py](../../src/quiztonic/service.py)) and consumes the same 120 s budget as generation ([architecture.md](../architecture.md), former DESIGN §3).
+The domain sources form a sum type `TextSource | PdfSource` ([sources.py](../../src/quiztonic/ingestion/sources.py)). Ingestion runs in a thread (`anyio.to_thread.run_sync`, [service.py](../../src/quiztonic/service.py)) and consumes the same 120 s budget as generation ([architecture.md](../architecture.md#request-flow)).
 
 ### 1.2 Ingestion chain
 
-1. **Signature.** The file must start with `%PDF-`, otherwise 415 ([pdf.py](../../src/quiztonic/ingestion/pdf.py), `extract_pdf_pages`). Neither the extension nor the `Content-Type` is taken into account: this complies with [ingestion.md](../ingestion.md) (former DESIGN §4.2).
+1. **Signature.** The file must start with `%PDF-`, otherwise 415 ([pdf.py](../../src/quiztonic/ingestion/pdf.py), `extract_pdf_pages`). Neither the extension nor the `Content-Type` is taken into account: this complies with [ingestion.md](../ingestion.md#pdf).
 2. **Caps.** The size is bounded on read and then checked (20 MB). The number of pages is read on opening (100 at most).
 3. **Extraction.** For each page, pypdfium2 calls `get_textpage().get_text_bounded()`, then removes PDFium's hyphenation markers (`\x02`, `U+FFFE`). A page with **fewer than 50 non-whitespace characters** (`MIN_PAGE_CHARS`) is `None` and counts as skipped.
 4. **Assembly.** If all pages are skipped, the API returns 422 `pdf_no_text_layer`. Otherwise each kept page is normalized ([normalize.py](../../src/quiztonic/ingestion/normalize.py): NFKC, apostrophes, control characters removed, hyphenated words rejoined, single line breaks merged), then the pages are joined with `\n\n`. Each `Page` carries `origin="text_layer"`.
@@ -81,7 +81,7 @@ The results below were obtained by calling `ingest()` locally on the repository 
 | Two-column PDF | ⚠️ accepted, but if the content stream draws line by line, the two columns get mixed: "Les volcans se forment là où Les séismes libèrent l'énergie" | — |
 | PDF with a rotated page (`/Rotate 90`) | ⚠️ accepted, but `get_text_bounded()` returns **the lines in reverse order**. Resetting the rotation to 0 before extraction fixes the order (verified). | — |
 | Form PDF (AcroForm) | ⚠️ the field values are missing ("la mitochondrie", "l'ADN" lost). `init_forms()` then `page.flatten()` recovers them (verified). | — |
-| Headers, footers, footnotes | ⚠️ kept and interleaved between pages ("Page 2 sur 4", repeated header). Moderate noise. The design plans their removal in P1 ([ingestion.md](../ingestion.md), former DESIGN §4.3). | — |
+| Headers, footers, footnotes | ⚠️ kept and interleaved between pages ("Page 2 sur 4", repeated header). Moderate noise. The design plans their removal in P1 ([ingestion.md](../ingestion.md#normalization)). | — |
 | Figure containing text (diagram, screenshot) | ⚠️ the figure's text is lost, only the caption remains. In the fixture, the facts "2 ATP et 2 NADH" exist only in the figure. | — |
 | Password-encrypted or corrupt PDF | ❌ refused | 422 `pdf_unreadable`: "The PDF could not be opened (it may be encrypted, password-protected or corrupt)." |
 | PDF of more than 100 pages | ❌ refused | 413 `too_many_pages` |
@@ -97,11 +97,11 @@ The PRD requirements are now in [product.md](../product.md); the DESIGN sections
 - **F-1, F-2 and F-3 (P0)**: text, Markdown and PDF with a text layer. Pages without text in a mixed PDF are skipped "with a warning in the report". Each passage carries its `origin` (`text_layer` or `ocr`).
 - **F-4 (P0)**: the caps in the table above, plus a cap on OCR'd pages (F-35).
 - **F-6 (P1)**: web URL with SSRF protection.
-- **F-35 (P1)**: OCR of pages without a text layer by a **vision model via OpenRouter** (decision D13), page-by-page detection, pages in parallel within the deadline, at most 30 OCR'd pages *(default choice)*, cost counted, CER ≤ 3% (PRD §10.3).
+- **F-35 (P1)**: OCR of pages without a text layer by a **vision model via OpenRouter** (decision D13), page-by-page detection, pages in parallel within the deadline, at most 30 OCR'd pages *(default choice)*, cost counted, CER ≤ 3% ([product §10.3](../product.md#103-v1-targets-revisable-after-the-benchmark-end-of-iteration-1)).
 - **F-36 (P1)**: PNG, JPEG and WebP images, one image counting as one page, with a 422 `no_text_detected` for an image without text.
-- **PRD §4.1**: fine extraction of tables, formulas and diagrams is not a v1 goal.
-- **DESIGN §4.2 and C-1**: pypdfium2 (BSD-3/Apache-2.0) because it is fast, has no system dependency, and **renders pages as images** for OCR. PyMuPDF is excluded (AGPL), pdfplumber is judged slow and Docling heavy.
-- **DESIGN §19**: `Page.origin` and `Passage.origin` already exist, and the `ocr` task is planned in the routing.
+- **[product §4.1](../product.md#41-non-goals-of-v1)**: fine extraction of tables, formulas and diagrams is not a v1 goal.
+- **[ingestion](../ingestion.md#pdf) and C-1**: pypdfium2 (BSD-3/Apache-2.0) because it is fast, has no system dependency, and **renders pages as images** for OCR. PyMuPDF is excluded (AGPL), pdfplumber is judged slow and Docling heavy.
+- **[development](../development.md#p1-anchor-points)**: `Page.origin` and `Passage.origin` already exist, and the `ocr` task is planned in the routing.
 
 **Gaps found.** The report does not give the numbers of skipped pages, whereas F-2 promises a usable warning. The 50-character threshold serves both as a scan detector and as a filter, which throws away short but complete pages. The PRD and DESIGN say nothing about vectorized text, damaged text layers or rotated pages.
 
@@ -158,7 +158,7 @@ They are generated by [make_dirty_pdfs.py](scripts/make_dirty_pdfs.py) from orig
 
 ## 3. Formats to cover
 
-The target uses are students, trainers, e-learning, HR (onboarding, procedures) and companies (internal documentation). The main customer remains the EdTech or LMS integrator (PRD §5, [product.md](../product.md)): it relays what its users upload.
+The target uses are students, trainers, e-learning, HR (onboarding, procedures) and companies (internal documentation). The main customer remains the EdTech or LMS integrator ([product §5](../product.md#5-users), [product.md](../product.md)): it relays what its users upload.
 
 **Frequency**: ●●● very common, ●● common, ● rare (qualitative estimate). **Value for a quiz**: quantity of verifiable facts and quality of the structure. **Difficulty**: effort, dependencies, risks.
 
@@ -229,7 +229,7 @@ On the real case, this routing sends all 9 pages to vision. On the real slides, 
 - **"Sandwich" PDF (scan and invisible OCR).** This is the most common case of PDFs scanned by a modern copier. The invisible text is free but of unknown quality: we keep it if it passes the quality thresholds, otherwise we redo the OCR.
 - **Damaged text layer** (ToUnicode missing, Type 3 fonts, exotic encodings). We detect it **before** normalization, which today erases the control characters and therefore the evidence of the problem. The page then goes to vision; at a minimum, the report carries a warning.
 - **Images that contain text** (diagrams, screenshots). In a page with a good text layer, vision transcribes the labels and can describe the figure (all the models tested returned "Glucose → Pyruvate → Acétyl-CoA" and "2 ATP et 2 NADH"). **Caution:** a figure description is written by the model, not copied from the document. A citation that relies on it does not prove the same thing as a literal citation. Proposal: mark this text with a distinct origin (`description`), exclude it from citations at first, and defer this option until after F-35.
-- **Tables.** PDFium's text layer flattens tables line by line, which is often enough for an MCQ (structure is not a v1 goal, PRD §4.1). The Markdown produced by vision keeps the table structure. For a DOCX or PPTX, the table is converted to Markdown from its structure, without loss.
+- **Tables.** PDFium's text layer flattens tables line by line, which is often enough for an MCQ (structure is not a v1 goal, [product §4.1](../product.md#41-non-goals-of-v1)). The Markdown produced by vision keeps the table structure. For a DOCX or PPTX, the table is converted to Markdown from its structure, without loss.
 - **Multi-column.** Detected zone by zone: on the character boxes (`get_charbox`), a wide empty vertical band crossing most lines signals a gutter. If one is found, either the characters are reordered column by column, or the page is sent to vision. Vision put the columns back in order with all 5 models tested. Low priority: the stream order is often correct.
 - **Repeated headers and footers.** The first and last lines of each page are compared after replacing digits with `#`. A line present on at least half the pages (and 3 at minimum) is removed and its removal reported. On the real documents, the gain is small (a single repeated line over 35 slides); measurement on the N-1 corpus will decide.
 - **Footnotes.** Kept: they are facts. Their position at the end of the page is enough.
@@ -292,7 +292,7 @@ Costs per A4 page. Weight: what the option adds to the Docker image (today `pyth
 **Reading.**
 
 - The cost is about $0.0005 per page. OCR'ing the 30 pages of the F-35 cap therefore costs about $0.015, the equivalent of 8 questions delivered at $0.0019. A 10-question quiz on 10 scanned pages goes from about $0.019 to about $0.024 (+25%).
-- The latency is about 3 s per wave of parallel pages. With 10 simultaneous calls, 30 pages make 3 waves, i.e. about 10 s. This is compatible with the 120 s deadline, but generation alone already has a p95 of 84 to 114 s ([development.md](../development.md), former DESIGN §21). **OCR must have its own time budget** (see §6.3).
+- The latency is about 3 s per wave of parallel pages. With 10 simultaneous calls, 30 pages make 3 waves, i.e. about 10 s. This is compatible with the 120 s deadline, but generation alone already has a p95 of 84 to 114 s ([development.md](../development.md#early-risks)). **OCR must have its own time budget** (see §6.3).
 - **The fixtures are too clean to rank the models**: the font is sharp and the noise light, so 4 models out of 5 make 0% errors. Only the sideways page separates them. Choosing the model requires annotated real pages (N-2): photos of course notes, copier scans, tables, handwriting.
 - **Haiku 5.5 goes through the maintainer's Anthropic key (BYOK).** OpenRouter then returns `cost: 0`, and the real cost is in `cost_details.upstream_inference_cost`. The script accounts for it since the last run, but the first two result files show $0 for Haiku. Haiku 5.5 does not accept `temperature`: with `require_parameters: true`, sending it gives a 404 "No endpoints found"; the same is true of gpt-5.4-nano.
 - **A vision model can invent text.** This risk is not measurable on clean fixtures. The safeguards are the strict schema with `has_text`, temperature 0 when the model accepts it, the CER on N-2, and the `ocr` origin visible in citations.
@@ -407,7 +407,7 @@ Each adapter produces a list of `(location, text, origin)`. Normalization, secti
 
 | # | Change | Effort | Effect | Risk |
 |---|---|---|---|---|
-| QW1 | **Clear error for a PDF without enough text.** When the kept text falls below `min_chars` and pages were skipped, answer 422 `pdf_no_text_layer` naming the pages and their likely cause (text drawn as shapes, or image) and what to do: for example "Only pages 6–7 have a usable text layer (193 characters). Pages 1–5, 8, 9 have their text drawn as vector shapes (print-to-PDF export). Send the source file (Markdown, DOCX) or a PDF exported with text." | 2 to 3 h with tests | The real case becomes understandable. | The meaning of the code widens ("not enough text layer"): to be documented ([api.md](../api.md), former DESIGN §12.4). The alternative is a new code `pdf_text_insufficient`. |
+| QW1 | **Clear error for a PDF without enough text.** When the kept text falls below `min_chars` and pages were skipped, answer 422 `pdf_no_text_layer` naming the pages and their likely cause (text drawn as shapes, or image) and what to do: for example "Only pages 6–7 have a usable text layer (193 characters). Pages 1–5, 8, 9 have their text drawn as vector shapes (print-to-PDF export). Send the source file (Markdown, DOCX) or a PDF exported with text." | 2 to 3 h with tests | The real case becomes understandable. | The meaning of the code widens ("not enough text layer"): to be documented ([api.md](../api.md#errors)). The alternative is a new code `pdf_text_insufficient`. |
 | QW2 | **Numbers of skipped pages in the report**, in addition to the `pages_skipped` warning | 1 h, plus the OpenAPI snapshot | The integrator knows which pages are missing (F-2). | Additive contract change |
 | QW3 | **Stop throwing away short pages with no drawing.** The 50-character threshold applies only to pages that contain glyph paths or images. | 1 to 2 h | Title slides are kept (3 real slides out of 35). The `slides.pdf` fixture is only 131 characters: it goes from `pdf_no_text_layer` to `document_too_short`, not to a quiz (corrected after implementation). | Almost none |
 | QW4 | **Demo: load a `.md` or `.txt` file.** The browser reads the file (`FileReader`) and sends it as JSON to `/v1/quizzes` (`markdown` or `text`); the file tab accepts `.pdf,.md,.markdown,.txt`. | 1 to 2 h, no server-side change | The real case goes through its original Markdown, for free. | None |
@@ -425,7 +425,7 @@ Each adapter produces a list of `(location, text, origin)`. Normalization, secti
 | P1-d. Signature detection and safe zip | §6.1 and the controls of §6.5; `from-file` also accepts `.md` and `.txt` | 1 day | 0 | Low |
 | P1-e. DOCX and PPTX | python-docx and python-pptx: headings by style name or `outlineLvl`, tables in Markdown, text boxes, slide notes, slide number as page; embedded images sent to vision only if they have value | 2 to 3 days | 0 (plus vision if images are transcribed) | Text boxes and footnotes poorly covered by python-docx (nv); zip bombs (P1-d) |
 | P1-f. URL (F-6) | Anti-SSRF httpx and trafilatura | 2 to 3 days | 0 | SSRF (§6.5), JavaScript-rendered pages not covered |
-| P1-g. Headers and footers, columns | Removal of repeated lines ([ingestion.md](../ingestion.md), former DESIGN §4.3); gutter detected, page sent to vision | 1 to 2 days | 0, or vision for column pages | False positives; gain to measure on N-1 before shipping |
+| P1-g. Headers and footers, columns | Removal of repeated lines ([ingestion.md](../ingestion.md#normalization)); gutter detected, page sent to vision | 1 to 2 days | 0, or vision for column pages | False positives; gain to measure on N-1 before shipping |
 
 **Recommended order:** P1-a, then P1-b, P1-c, P1-d, P1-e, P1-f and P1-g. F-35 settles the real case and all dirty PDFs. DOCX and PPTX have the best value-for-effort ratio among the new formats.
 
@@ -448,9 +448,9 @@ Each adapter produces a list of `(location, text, origin)`. Normalization, secti
 
 ## 8. Proposed changes to the PRD and DESIGN
 
-**Applied on 2026-12-02** in PRD 0.11 to 0.13 and DESIGN 0.12 to 0.14; the justification of D13 and decision C-24 followed D-B. Two clarifications on application: `FileSource` was chosen rather than one type per format (former DESIGN §4.1, now [ingestion.md](../ingestion.md)), and the archive caps return 413 `payload_too_large`.
+**Applied on 2026-12-02** in PRD 0.11 to 0.13 and DESIGN 0.12 to 0.14; the justification of D13 and decision C-24 followed D-B. Two clarifications on application: `FileSource` was chosen rather than one type per format ([ingestion](../ingestion.md#sources), now [ingestion.md](../ingestion.md)), and the archive caps return 413 `payload_too_large`.
 
-The section numbers below are those of the former French documents: PRD requirements and decisions are now in [product.md](../product.md) and [decisions.md](../decisions.md); DESIGN §4 is now [ingestion.md](../ingestion.md), §12 [api.md](../api.md), §19 and §21 [development.md](../development.md), §22 [decisions.md](../decisions.md).
+The section numbers below are those of the former French documents: PRD requirements and decisions are now in [product.md](../product.md) and [decisions.md](../decisions.md); [ingestion](../ingestion.md) is now [ingestion.md](../ingestion.md), §12 [api.md](../api.md), §19 and §21 [development.md](../development.md), §22 [decisions.md](../decisions.md).
 
 ### PRD (toward v0.11)
 
