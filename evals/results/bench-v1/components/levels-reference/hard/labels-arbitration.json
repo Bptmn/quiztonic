@@ -1,0 +1,708 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-arbitration",
+ "note": "arbitration of the 39 items whose verdict or level differs, 3 batches, seed 20261209; the brief states the reading of 'each of them needed' (needed to pick the correct option)",
+ "order": {
+  "seed": 20261209,
+  "order": {
+   "hs-0002": "pass1=A",
+   "hs-0003": "pass1=B",
+   "hs-0004": "pass1=A",
+   "hs-0005": "pass1=B",
+   "hs-0006": "pass1=B",
+   "hs-0007": "pass1=A",
+   "hs-0008": "pass1=B",
+   "hs-0017": "pass1=B",
+   "hs-0032": "pass1=A",
+   "hs-0033": "pass1=B",
+   "hs-0036": "pass1=B",
+   "hs-0039": "pass1=B",
+   "hs-0041": "pass1=A",
+   "hs-0056": "pass1=A",
+   "hs-0059": "pass1=B",
+   "hs-0060": "pass1=A",
+   "hs-0071": "pass1=B",
+   "hs-0078": "pass1=B",
+   "hs-0081": "pass1=A",
+   "hs-0088": "pass1=B",
+   "hs-0091": "pass1=A",
+   "hs-0098": "pass1=B",
+   "hs-0100": "pass1=A",
+   "hs-0106": "pass1=A",
+   "hs-0107": "pass1=A",
+   "hs-0108": "pass1=A",
+   "hs-0113": "pass1=B",
+   "hs-0119": "pass1=A",
+   "hs-0134": "pass1=B",
+   "hs-0135": "pass1=B",
+   "hs-0145": "pass1=B",
+   "hs-0153": "pass1=B",
+   "hs-0154": "pass1=B",
+   "hs-0162": "pass1=A",
+   "hs-0173": "pass1=A",
+   "hs-0174": "pass1=B",
+   "hs-0176": "pass1=B",
+   "hs-0177": "pass1=B",
+   "hs-0178": "pass1=B"
+  }
+ },
+ "labels": {
+  "hs-0056": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00029: the Callan Ferry harbour lies on a lake whose water level changes with the rain far more than with the tide; L00013: the water entering the chamber lifts the float. C true. A contradicts L00017 (red hand reset every morning at six); B contradicts L00015 (the slow wheel has four times as many teeth); D contradicts L00017 (the ratchet lets the memory wheel turn only forwards).",
+   "comment": "Followed B: L00029 states the cause after its colon and C matches it by its words (rain, lake level, rather than the tide), the float clause only echoing the stem's framing; hesitated with medium, took the lower.",
+   "level": "easy",
+   "level_features": [
+    "L00029"
+   ],
+   "level_rationale": "The stem asks directly why the Callan Ferry clock failed, L00029 states the cause in one sentence and C can be matched to it by its words, while the distractors concern other parts of the mechanism, so recognition suffices."
+  },
+  "hs-0039": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: after the 1888 dike the lagoons west of Mirande are flooded with low-salinity sea water and the wardens must forbid harvesting for eleven years; L00015: verrine survives only above 38 g/l. B true. A and C contradict L00015 (it flowers in winter and is harvested at the end of flowering; the 'saison des brumes' is summer, L00009); D contradicts L00039 (the water was less salty, not more).",
+   "comment": "Followed A: L00039 alone gives the low-salinity flooding that identifies B and rules out D, while A and C are not the cause it gives, so the distant threshold of L00015 only confirms B's wording (the ban rule itself is below 40 g/l, L00035, but 'peu salée' makes B the evident reading).",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "The student must read the low-salinity flooding of L00039 as the cause of the ban and restate 'peu salée' as too little salt, which is more than spotting words; that one paragraph singles out B, so not hard."
+  },
+  "hs-0041": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00011: the Vaskel current carries very salty water from the Grise-Mer shallows, which until the mid-18th century bathed the southern islands from Calbe to Ténu, with lagoons regularly above 42 g/l; L00015: verrine survives only above 38 g/l; L00023: furnaces at Calbe by 1650. C true. A false (the current, not the fog, carries the salty water, L00011). B false (the very salty water kept salinity above 42 g/l, it did not lower it, L00011). D false (the water was very salty, L00011).",
+   "comment": "Followed B: L00011 alone separates C from A, B and D (origin, carrier, very salty water keeping salinity high), while the 'above the survival threshold' clause shared by A, C and D needs L00015 only to be verified, and L00015 sits one heading after L00011 anyway.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The student links the two sentences of L00011 (salty water carried by the current; bathing Calbe until the mid-18th century) and infers what allowed the 1650 supply, which goes beyond recognition; L00011 alone singles out C, so not hard."
+  },
+  "hs-0098": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00224-L00240: the travellers' report that stars changed as they went south demonstrates the curvature of the earth and is incompatible with a flat earth; L00370-L00399: a turning celestial sphere or a turning earth each explain all the facts of rising and setting, which cannot decide between them. B true. A, C and D misstate both halves (the southward changes show curvature, not rest or rotation; rising and setting prove neither a turning heaven, a flat ground nor a curved one).",
+   "comment": "Followed B: every first half is settled by L00224-L00240 alone and every second half by L00385-L00399 alone, and either passage on its own singles out B, so neither separate part is needed.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "The stem asks for a conclusion and the distractors recombine notions from the same chapter (stationary earth, heavens turning daily), so the student must link the travellers' report to the conclusion drawn in its paragraph (L00226, L00236-L00237) and read 'incompatible with a flat surface' as 'curved'; either paragraph alone picks B, so not hard."
+  },
+  "hs-0100": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00419-L00423 and L00441-L00443: Ptolemy objected that nothing would make the air share the earth's rotation, so the air would lag behind; L00460-L00462: hence he concluded that the earth did not rotate; L00397-L00399: the star movements could not decide between the two views. B true. A's second half contradicts L00397-L00399 and L00525 (the stars rule out any movement of translation); C's second half contradicts L00441-L00443; D contradicts L00397-L00399 and his rejection of rotation (L00460-L00466).",
+   "comment": "Followed B: the stem supplies the star-motion half, but choosing B over C requires understanding the air objection as the reason for the rejection (L00419-L00462), against the concession at L00424 ('even if ... the air were carried round') that C echoes, which is more than matching 'lag behind'.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "The reason for the rejection is a cause the passage builds (objection at L00419-L00443, conclusion at L00460-L00462) rather than one sentence stating it, and B restates it in other words; that passage plus the stem singles out B, so not hard."
+  },
+  "hs-0106": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L01100-L01108: Tycho found that the actual positions of the planets differed widely from those computed from the best existing works, and saw that the only true method was a protracted series of measurements of their places; L01252-L01263: in 1572 he measured the new star's place with his great quadrant, comparing it twelve hours apart. A true. B false (the Sultan had died before the eclipse, L01183-L01186, and he measured the star's place, L01253). C contradicts L01253 (great quadrant). D false (his observations aimed at the star's distance, L01254).",
+   "comment": "Followed A: only A's first half concerns the tables the stem names, and L01100-L01108 confirms both its halves, so the 1572 paragraph is not needed to choose; support is partial because the cited fragments stop before 'from those which were assigned to them by calculations' and before 'of measurements of their places'.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "A restates in other words the finding and the method it led to, linked across the two sentences of L01102-L01108, which goes beyond recognition; the stem plus that one paragraph singles out A, so not hard."
+  },
+  "hs-0107": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L01105-L01108: the only true method is a protracted series of measurements of places; L01158-L01163: with his cross-staff in 1564 Tycho ascertained the errors of his little instrument and allowed for them. D true. A and B rely on the old tables, which differed widely from the actual positions (L01102-L01104); C false: his principle was to measure and correct the errors, a principle still applied with the most superb instruments (L01163-L01167), not to make them negligible by size.",
+   "comment": "Followed A: D is the only option with repeated measurements (L01105-L01108 alone picks it) and the only one with measured instrument errors (L01161-L01163 alone picks it), so neither of the two separate parts is needed.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "The student applies Tycho's stated practice, put in other words, to a new observer, which goes beyond recognition; either passage alone identifies D, so not hard."
+  },
+  "hs-0108": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "L01400-L01405: for twenty years at Uraniborg his work mainly consisted in determining the places of the moon, planets and stars, with pains over accuracy that earned the admiration of later astronomers; L01105-L01108: he held a protracted series of measurements of places to be the only true method. D true. A distorts L01217-L01221 (the planet-metal link is the alchemists' teaching, never used to predict positions); B is his astrology (L01175-L01182), not the basis of the positional work; C distorts L01412-L01414 (medicines dispensed free, no link to planetary tables).",
+   "comment": "Neither: level as B (the Uraniborg paragraph restated in other words picks D, and the stem asks about that work rather than directly for the L01105-L01108 sentence, so recognition alone does not fit), support as A (the three fragments stop before 'protracted series of measurements of their places' and 'places of the moon, the planets, and the stars').",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "D restates in other words the Uraniborg work (twenty years of determining places with care, L01400-L01405), linking its sentences, which is more than matching words to the sentence the stem points at; that paragraph alone picks D, so not hard."
+  },
+  "hs-0113": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L02015-L02024: an exemplary punishment was needed because by publishing the Dialogue he had disobeyed the 1616 injunction of silence, and the book's sanction was no excuse; L01902-L01910: the Pope's conditions concerned the title and the concluding arguments. A true. B contradicts L02073-L02075 (the reigning Pope did not sign the decrees). C contradicts L01901 and L02020-L02021 (the book was submitted for inspection again and again). D false: the treatise was condemned in 1615 by the Congregation of the Index (L01836-L01838), and Urban VIII became Pope only in 1623 (L01863-L01864).",
+   "comment": "Followed B: L02015-L02024 itself resolves the stem's tension (approval, yet punishment for breaking the 1616 injunction, the sanction being no excuse) and rules out C, so A is singled out by one paragraph; the title-and-conclusion detail is a true fact from another part, and D echoes the other charge at L02029-L02036, so picking A needs understanding rather than word-spotting.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "The student must understand why the sanction did not protect Galileo, a cause explained across the sentences of L02015-L02024 and restated in other words in A, which goes beyond recognition; that paragraph alone picks A, so not hard."
+  },
+  "hs-0032": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00023: inactivated vaccines often provoke a weaker response, so several doses are needed; L00013: vaccines produce memory cells, the secondary response is faster and much larger, and a booster reinforces memory. B true. A contradicts L00013 (memory cells are produced). C contradicts L00023 (weaker response; the strong immunity is the live vaccines', L00021). D contradicts L00023 and the stem (killed pathogens cannot multiply).",
+   "comment": "Neither: not hard (B's view) because L00023 alone picks B, and easy rather than medium (A's view) because the stem asks directly for the cause L00023 states in one sentence ('weaker response, so several doses') and B matches it by its words, its L00013 half being a true fact from another part; hesitated with medium, took the lower.",
+   "level": "easy",
+   "level_features": [
+    "L00023"
+   ],
+   "level_rationale": "The stem asks why inactivated vaccines need several doses, L00023 states the cause in one sentence, and B is the only option containing it in the same words (C and D contradict that sentence), so recognition suffices."
+  },
+  "hs-0033": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00027: toxoid vaccines such as tetanus teach the body to neutralise the toxin, which is what causes the disease; L00009: B cells make antibodies, and long-lived memory B cells remain and respond fast, often before the person feels sick. D true. A false (sugars belong to conjugate vaccines, L00025; toxoids act on the toxin). B contradicts L00009 (B cells make antibodies, helper T cells coordinate; the memory response comes before sickness). C contradicts L00009 (cytotoxic T cells destroy the body's own infected cells) and L00027 (the target is the toxin).",
+   "comment": "Followed B: applying L00027 alone, D is the only option that neutralises the toxin before the disease, and L00009 alone would also pick D (memory B cells, fast response before symptoms), so neither part is needed.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "The student applies the toxoid rule (or the memory-cell principle) to a new case, the wounded child, which goes beyond recognition; either section alone picks D, so not hard."
+  },
+  "hs-0036": {
+   "options": [
+    "true",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00049: influenza mutates continuously (antigenic drift), so the vaccine composition is revised each year for the circulating strains; L00037: an infection stops spreading only when a high enough share is immune. A true. B undetermined: the threshold depends on how contagious the disease is (R0, L00039), and nothing says it rises with each mutation. C contradicts L00037 (vaccination also protects others). D false: the document's account is a strain mismatch fixed by a new vaccine composition (L00049), not a slow first response awaiting a booster (L00013).",
+   "comment": "Neither: option labels as A (B is unsupported rather than contradicted: the document ties the threshold to R0 and says nothing about mutation changing it), level as B (L00049 plus the stem's coverage premise singles out A, so the herd-immunity section is not needed).",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c"
+   ],
+   "level_rationale": "The student applies the drift-and-update relation of L00049 to the scenario and draws its consequence for coverage, which goes beyond recognition; the stem supplies the coverage idea, so L00049 alone picks A and the level is not hard."
+  },
+  "hs-0002": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: bad harvests, notably in 1788, raise the price of bread; L00019: on 11 July the king brings troops and dismisses Necker, which worries Parisians, and on 14 July the crowd takes the Bastille. B true. A false (October 1789, L00027). C false (4 and 26 August 1789, L00025). D false (end of July, L00021).",
+   "comment": "Followed B: B is the only option containing the trigger given at L00019 (Necker's dismissal worrying Paris), so that paragraph, with the timing of the next one (L00021), singles it out; the bread-price factor of L00009 is a true fact from another part, not needed to choose.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "L00019 narrates rather than states the causal link between the worry over Necker's dismissal and the storming, and D (the Great Fear, L00021) must be placed after 14 July, so the student understands a cause and an order within one local part, which goes beyond recognition; not hard."
+  },
+  "hs-0003": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: on 17 June 1789 the third-estate deputies proclaim themselves National Assembly, claiming to represent the nation; L00025: the Declaration recognises the principle of the sovereignty of the nation. C true. A and D belong to the 1791 Constitution (L00033), not to the Declaration; B is the third estate's May demand about voting (L00015), not a Declaration principle.",
+   "comment": "Neither: not hard (B's view) because the Declaration's principles in L00025 alone single out C, and easy rather than medium (A's view) because C is that sentence's own words ('le principe de la souveraineté de la nation') and the 'Il' opening it plainly refers to the Declaration of the same paragraph; hesitated with medium, took the lower.",
+   "level": "easy",
+   "level_features": [
+    "L00025"
+   ],
+   "level_rationale": "The stem asks which principle is found in the Declaration, L00025 names it in one sentence, and C matches it word for word while A, B and D are absent from that paragraph, so recognition suffices."
+  },
+  "hs-0004": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: during the Great Fear peasants burn the registers recording seigneurial dues; L00007: the third estate bears the dues owed to the lords. D true. A false (the registers record seigneurial dues, L00021, not the deputies elected in spring 1789, L00015). B false (dues paid to the lords are not the tax privileges of the nobility, L00007). C false (complaints and wishes are written in the cahiers de doléances, L00015).",
+   "comment": "Followed B: understanding 'redevances seigneuriales' at L00021 as charges paid to the lords is enough to choose D over B, so L00007 only confirms who pays them and is not needed to pick.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "D restates 'redevances seigneuriales' in other words and the motive is inferred, not stated, from L00021, which goes beyond recognition; that sentence alone picks D, so not hard."
+  },
+  "hs-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00025: the Constituent Assembly abolishes privileges on 4 August and adopts the Declaration on 26 August; L00017: the third-estate deputies proclaim themselves National Assembly on 17 June, claiming to represent the nation, and the Assembly proclaims itself National Constituent Assembly on 9 July. C true. A false (October 1789, L00027). B contradicts L00017 (the oath was sworn by the third-estate deputies, before the other orders joined). D false (June 1791, L00035).",
+   "comment": "Followed A: the stem identifies the assembly by its August acts and L00017 alone gives its origin and rules out B, while A and D are not origins of any assembly in the text; hesitated with hard because L00025 supplies the name 'constituante' that links the two, took the lower.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The student links the first and last sentences of L00017 (self-proclaimed National Assembly, then Constituent Assembly) to trace the origin of the assembly the stem describes, which goes beyond recognition; the stem plus that paragraph picks C, so medium rather than hard (lower level on hesitation)."
+  },
+  "hs-0006": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00025: the Declaration proclaims that men are born and remain free and equal in rights; L00055: women's place remained an open question, defended by figures such as Olympe de Gouges (Declaration of the rights of woman, 1791) without obtaining the vote. C true. A, B and D contradict L00055 (women did not obtain the vote; the Convention itself was elected by male suffrage, L00039).",
+   "comment": "Followed A: L00055 alone rules out A, B and D (no vote for women) and gives C's second half in other words, so the 1789 principle of L00025 is a true fact from another part, not needed to choose.",
+   "level": "medium",
+   "level_features": [
+    "a"
+   ],
+   "level_rationale": "The stem asks for a conclusion, and C restates L00055 in other words (no vote despite the 1791 claims) while D reuses that sentence's words with the opposite meaning, so the student must understand it rather than spot words; that sentence alone picks C, so not hard."
+  },
+  "hs-0007": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00025: the Declaration affirms the sovereignty of the nation; L00035: the flight destroys the trust many French people placed in the king, because it proves he does not adhere to the Revolution. B true. A contradicts L00017 (the deputies swore to give France a constitution; nothing was entrusted to the king). C contradicts L00025 and L00035. D contradicts L00033 and L00039 (constitutional monarchy in 1791, royalty abolished in September 1792).",
+   "comment": "Followed B: B is the only option giving the consequence and reason stated at L00035 (trust destroyed, proof that he rejects the Revolution), which singles it out; the sovereignty clause from L00025 is a true fact from another part.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "The student reads the cause and consequence of L00035, restated in other words inside a longer argument, which goes beyond recognition; that paragraph (with the 1791 monarchy of L00033 beside it) picks B, so not hard."
+  },
+  "hs-0008": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00033: the legislative power belongs to an elected assembly, while the king keeps the executive power and a suspensive veto; L00027: brought back to Paris in October 1789, the king is under the capital's surveillance. A true. B contradicts L00033 (he keeps the executive). C contradicts L00033 (he has a veto) and L00027 (he lives in Paris). D contradicts L00033 (legislative power to the assembly, suspensive veto) and L00027.",
+   "comment": "Followed A: L00033 alone, matched by its words (exécutif, veto suspensif), rules out B, C and D, and L00027 alone would do the same with 'sous la surveillance de la capitale', so neither part is needed beyond one recognised sentence.",
+   "level": "easy",
+   "level_features": [
+    "L00033"
+   ],
+   "level_rationale": "The stem asks directly for the king's powers under the 1791 Constitution, L00033 states them in one sentence, and A matches it by its words, so recognition suffices."
+  },
+  "hs-0145": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "L00156: Dublin Core is the most widely adopted schema for descriptive metadata; L00175: the recommended best practice for the Dublin Core date element is an encoding scheme such as the W3CDTF profile of ISO 8601; L00164: free-form dates like 3/10/15 are ambiguous. D true. A false: Dublin Core fields can be basically free-form text (L00158) and a namespace declares elements and definitions (L00179), it does not fix value formats. B false: MIAPPE is a specific plant phenotyping standard (L00150), not the generic schema. C contradicts L00164.",
+   "comment": "Neither: level as A (L00175 names the recommended encoding for the Dublin Core date element and, with L00164 in the same section, singles out D, B describing itself as a phenotyping standard, so L00156 is not needed to choose), support partial unlike both (the cited fragments stop before 'W3CDTF profile of ISO 8601' and drop the name Dublin Core from the 'most widely adopted' sentence).",
+   "level": "medium",
+   "level_features": [
+    "c",
+    "d"
+   ],
+   "level_rationale": "The student applies the date recommendation of L00175 to the team's need and links it with the ambiguity example of L00164, which goes beyond recognition; that section alone picks D, so not hard."
+  },
+  "hs-0173": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00095: the AI can invent bibliographic references; L00107: base models do not cite their sources, verify independently; L00474 restates it; L00423: for external diffusion, research sources and cite them. C true. A false (L00095, L00474). B false: verification must be independent of the tool (L00107). D false: invented content looks true (L00095) and research is needed besides rereading (L00422-L00423).",
+   "comment": "Followed B: one local list (L00095-L00107), or Principle 5 alone (L00471-L00474), is enough to rule out A, B and D and pick C, so the distant L00423 is not needed and hard does not fit.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c",
+    "d"
+   ],
+   "level_rationale": "The 'limits' list alone (L00095 invented references, L00107 independent verification, about 900 characters apart in one list) yields C applied to the case, which is more than recognition; L00423 only adds the citing step that A and B share."
+  },
+  "hs-0174": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00958-L00967: the guide's prompt for a parliamentary answer gives the four validated notes, a four-part structure and 'N'invente aucun chiffre, utilise uniquement ceux présents dans mes notes' (L00967); L00566 lists the components of a good prompt. D true. A (estimated figures), B (figures the AI knows, no notes) and C (completing with general knowledge) break L00960-L00967.",
+   "comment": "Followed A: the parliamentary-question prompt (L00958-L00967) alone singles out D, and L00566 discriminates no option, since C meets its four components (context, notes, instruction, tone) and fails only on the figures rule.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c",
+    "d"
+   ],
+   "level_rationale": "Picking D means checking each wording against several lines of one prompt (notes, structure, figures rule), which is more than recognising one sentence, and that prompt alone rules out A, B and C."
+  },
+  "hs-0176": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00905: check the exact faithfulness of recommendations, some with reservations; L00906: state that the synthesis was prepared with AI, then reviewed; L00387 (also L00353, L00832): footer mention for an internal note to one's management. B true. A contradicted by L00905 and L00907 (rely on the original). C false: recommendations belong in the synthesis (L00896, L00905). D false: the check is against the original (L00905, L00907) and the mention must state the AI's help (L00906).",
+   "comment": "Followed A: the audit use case alone (L00896, L00905-L00907) leaves B as the only option that checks against the original and mentions the AI; the footer location from L00387 confirms B's wording but is not needed to pick it.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c",
+    "d"
+   ],
+   "level_rationale": "Applying the audit case's vigilance lines (L00905-L00906, one unit) to the stem rules out A, C and D, which is more than recognition, and no distant part is needed to single out B."
+  },
+  "hs-0177": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00878 (Karim, head of unit, decree): no direct basis for a decision without returning to the source text and human validation; L00843: reread the source on sensitive points and compare both documents. C true. A (two AI versions agreeing), B (direct application after a footer mention) and D (formatting check only) skip the return to the source and the human validation of L00878.",
+   "comment": "Followed A: L00878, in the stem's own case, alone rules out A, B and D and singles out C; Élise's advice at L00843 only matches C's extra wording.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "L00878 states the rule in other words than C ('retour au texte source et validation humaine'), so it is more than word matching, and that one sentence suffices; L00843, about 2 500 characters earlier, is not needed."
+  },
+  "hs-0178": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00934 (Camille's budget case): check that gaps are well interpreted, some being calendar shifts and not drifts; L00971-L00972: figures or notes from different periods can be mixed or contradictory. A true. B (the cabinet director's validation belongs to another case, L00969; level of detail, L00936) is not the check asked. C false: it skips the date check L00934 implies. D false (L00934).",
+   "comment": "Followed A: the calendar-shift check of Camille's own case (L00934) alone singles out A and rules out C and D; the different-periods warning of the parliamentary case (L00971-L00972) only backs A's second clause.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "c"
+   ],
+   "level_rationale": "Applying L00934's cause (a gap may be a calendar shift, not a drift) to the stem's gap singles out A and rules out C, whose distractor words come from L00935, so more than recognition but one part suffices."
+  },
+  "hs-0078": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00029: the clergy 'avait suspendu la vérification déjà commencée dans sa propre chambre, et il s'était déclaré non constitué', while the tiers-état 'persista dans son inaction, exigeant toujours la vérification commune'; L00027 (and L00021): the tiers refused any act that would make it a constituted order, refused to open its letters and took no measure. B true. A false (the clergy offered mediation, L00021, L00029; letters left unopened, L00027). C false on the tiers (no separate verification, L00029). D false: the clergy had voted and begun separate verification (L00021, L00029).",
+   "comment": "Followed B: L00029 alone states both halves of B and, with the adjacent L00027, rules out A, C and D, so the distant L00021 is not needed and hard does not fit.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "B links two sentences of one paragraph (L00029, about 600 characters apart: the clergy's suspension and the tiers' inaction), which is more than one sentence, but no separate part is needed."
+  },
+  "hs-0081": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00051: on 17 June, by 491 votes to 90, 'les communes se constituèrent en assemblée nationale'; L00045 and L00053: they had waited and called the other orders in vain. C true. A false (the conferences ended, L00045). B false (going to Paris was proposed later and opposed, L00079). D false (they never yielded on separate verification, L00045).",
+   "comment": "Followed B: L00051 alone singles out C by its words, since no distractor is a decision the communes took; hesitated with A's medium (C's waiting clause links L00045 and L00053) and kept the lower level as the rule asks.",
+   "level": "easy",
+   "level_features": [
+    "L00051"
+   ],
+   "level_rationale": "The stem asks for the communes' decision, one sentence (L00051) states it and C repeats its words, so recognition is enough; the waiting clause is a true extra fact not needed to pick C."
+  },
+  "hs-0088": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00125: the gardes-françaises, 'mêlées tous les jours à lui, elles avaient cédé à ses séductions', their young officers did almost no service, indiscipline broke out; L00161: 'des Français indisciplinés qui ... n'étaient dans la main de personne, et des étrangers disciplinés'. A true. B false (indiscipline, L00125, L00161). C false: they were in Paris (L00125, L00149). D false: the young officers did almost no service (L00125).",
+   "comment": "Followed A: L00125 alone (fraternisation, absent officers, indiscipline) singles out A and rules out B, C and D, and the stem itself states the contrast with foreign regiments, so L00161 is not needed.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "The cause is read in other words from several sentences of one paragraph (L00125), which is more than recognition; no distant part is needed to pick A."
+  },
+  "hs-0091": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00149: the electors, 'la seule autorité établie. Privés de tout pouvoir actif, ils prennent ceux que la circonstance exigeait'; L00151: with the provost they form 'une municipalité revêtue de tous les pouvoirs'; L00157: an elector distributes the seized powders. B true. A false (the militia came from the districts and the gardes-françaises were enrolled in it, L00153; an elector distributed the powders, L00157). C false (the districts adopted the militia plan, L00151-L00153). D false (the provost was requisitioned by the electors, L00151; no delegation).",
+   "comment": "Followed B: the stem itself supplies the elector's distribution (L00157) and the lack of active power, and the explanation sits in one paragraph (L00149-L00151, split by a page break), so hard does not fit.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c",
+    "d"
+   ],
+   "level_rationale": "B links two sentences of one paragraph (L00149, L00151) and applies them to the act the stem describes, an explanation no sentence states for the powders, so more than recognition but local."
+  },
+  "hs-0017": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00029: oceanic-continental subduction creates a trench and a chain of volcanoes on the overriding plate, as in the Andes where the Nazca plate dives under South America; L00041: megathrust earthquakes occur where one plate slides under another. D true. A false (continental collision, neither plate subducts easily, L00029). B false (transform, L00031). C false (divergent, L00027).",
+   "comment": "Followed B: either fact alone singles out D, the only setting with a plate going under another, so the combination of L00029 and L00041 is not needed and hard does not fit.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "Applying the subduction description (L00029) to settings worded differently singles out D, which is more than recognition; the megathrust line (L00041) points to the same option and is not needed."
+  },
+  "hs-0162": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00492: while the product is still a demonstrator, avoid pooling customers' data and access on one centralised environment (e.g. a cloud instance) and prefer duplicating the environments, one per customer: A true. B and C are the pooling L00492 says to avoid, and D keeps one shared demonstrator against the duplication it recommends: all false.",
+   "comment": "B: the stem's case (a product still at demonstrator stage, with customers) is the very condition of L00492 and A repeats its prescription almost word for word, so recognising those two sentences is enough; the growth risk of L00632 is not needed. A's medium (scenario framing) was weighed, but the scenario adds no new case to work out; close call settled by the lower-level rule.",
+   "level": "easy",
+   "level_features": [
+    "L00492"
+   ],
+   "level_rationale": "The two consecutive sentences of L00492 name the stem's condition (démonstrateur) and A's content (duplication, one environment per customer, no pooling of data or access), so the answer is recognised by its words, with no rewording or new case to understand."
+  },
+  "hs-0119": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00169-L00173 and L00180 (Ampère's theorem): the circulation of B along a closed contour equals mu0 times the algebraic sum of the enclosed currents, so a circle enclosing the current I once gives mu0 I: C true. A (I/mu0), B (mu0 I/4pi, the Biot-Savart prefactor of L00152) and D (0, the value with no enclosed current) contradict it.",
+   "comment": "A: the stem asks directly for the circulation along a closed contour that encloses the current once, which is the statement of Ampère's theorem with a single current; the concentric circles (L00553) are given in the stem and not needed. B's medium (application to a specific contour) was weighed, but one enclosed current is the theorem's own case; close call settled by the lower-level rule.",
+   "level": "easy",
+   "level_features": [
+    "L00173"
+   ],
+   "level_rationale": "Ampère's theorem (L00169-L00173) states the circulation in the stem's own terms (closed contour, enclosed current, mu0 times the sum of currents), and one enclosed current reads mu0 I at once, so no new configuration has to be analysed."
+  },
+  "hs-0153": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00269: gaps between expected and collected data may call for methodological adjustments or for specifying the limits of the research; L00205: rejecting a hypothesis opens new lines of explanation: A true. B (ignore the gaps, keep the set-up unchanged) contradicts L00269; C (keep the hypothesis and adapt the materials to confirm it) contradicts L00205, L00311 and L00271; D (close the survey without checking data quality) contradicts L00271 and L00205.",
+   "comment": "Neither: not hard (contra A), because L00269 alone singles out A (its first half repeats L00269 and no other option takes it up), so L00205 is not needed; easy rather than B's medium, because the stem restates L00269's own condition in its words and A repeats its prescription, so picking A is recognition, not application to a new case. Easy versus medium was a close call, settled by the lower-level rule.",
+   "level": "easy",
+   "level_features": [
+    "L00269"
+   ],
+   "level_rationale": "The two consecutive sentences of L00269 match the stem's first finding (collected data departing from expected data) and A's discriminating words (adjust the method, specify the limits), so recognising them picks A; the second half of A (L00205) is a true fact that is not needed."
+  },
+  "hs-0154": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00311: hypotheses may be supported, qualified, reformulated or rejected, by confronting them with all the results rather than seeking only confirmations; L00269: gaps may call for methodological adjustments or for specifying the limits of the research: C true. A contradicts L00311 and L00269 (and L00295); B contradicts L00269; D contradicts L00269 (adjustments) and L00311 (all the results).",
+   "comment": "Neither: not hard (contra A), because L00269 alone singles out C (its second half repeats L00269 almost word for word and A, B, D go against it; L00311 alone would do as well), so the two parts are not each needed; easy rather than B's medium, because the stem restates L00269's condition in its words and C repeats its prescription, so picking C is recognition. Easy versus medium was a close call, settled by the lower-level rule.",
+   "level": "easy",
+   "level_features": [
+    "L00269"
+   ],
+   "level_rationale": "The two consecutive sentences of L00269 match the stem's finding (collected data departing from what was expected) and C's words (ajuster la méthode ou préciser les limites de la recherche), so recognising them picks C; the hypothesis half of C (L00311) is true but not needed."
+  },
+  "hs-0059": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "L00013: Maspero directed Loret, Bouriant and Virey towards hieratic manuscripts; L00017: in November 1880 Maspero went to found the permanent Mission in Cairo and took with him Bouriant and Victor Loret from the École des hautes études: D true. A false (the Pyramid texts are Maspero's, L00021; the Athens school already existed, L00017); B false (Coptic was Amélineau's, and the Mélanges were run by a committee without Loret and ended in 1878, L00013); C false (Edfou was Rochemonteix, L00013; Grébaut stood in for Maspero at the Collège de France, L00017).",
+   "comment": "B for the level: the stem's anchors (after the École des hautes études, from 1880) point to two consecutive sentences of L00017 that send Loret to the Cairo Mission with Maspero, and only D says so; the hieratic step (L00013) is a true fact not needed to pick D (L00013 alone would also single it out), so not hard as A says. Support partial, unlike both: the quotes never mention the Cairo Mission (the second only says 'emmena avec lui'), which only the preceding sentence of L00017 gives.",
+   "level": "easy",
+   "level_features": [
+    "L00017"
+   ],
+   "level_rationale": "Recognising one fact of L00017 (in 1880 Maspero took Victor Loret, from the École des hautes études, to the permanent Mission in Cairo), matched by its words to D, is enough to pick it."
+  },
+  "hs-0060": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00013: the Mélanges were meant to receive the French school's work in opposition to the Berlin Zeitschrift, reserved for the Germans; L00009: Maspero published his study of the Satni romance in the Zeitschrift (1877) and collaborated constantly with it among many other journals: C true. A and D false (Maspero is listed on the Mélanges committee, which ran until 1878, L00013, and published in many other venues, L00009); B false (nothing supports a Berlin journal of his; he led French publications, L00013).",
+   "comment": "A: the stem already gives the anti-Zeitschrift project of L00013, so only the 1877 Zeitschrift publication of L00009 is needed from the document, one local part, hence not hard as B says; it is more than easy because the stem asks for an attitude to deduce and C restates that buried mention in other words. Support partial, unlike both: the second quote does not say who published in the Zeitschrift in 1877.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "C rewords the 1877 mention of L00009 ('ses recherches ... dans la Zeitschrift (1877)' becomes 'il publia en 1877 dans la revue berlinoise') and sets it against the purpose of the French journal given in the stem, which is understanding one paragraph rather than matching a sentence to a direct question."
+  },
+  "hs-0071": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00031: Victor Loret, who replaced de Morgan at the head of the Service in 1897, discovered at Thebes in 1898-1899 the hypogea holding the mummies of eleven pharaohs and princesses; L00019: Loret's Tombeaux appeared in the Mission's Mémoires under Maspero: A true. B, C, D false: Lefébure, Bouriant and Amélineau also published in the Mémoires (L00019), but the 1898-1899 discovery is Loret's (L00031).",
+   "comment": "B for the level: the stem's first clue is matched word for word by L00031, whose subject is Victor Loret named in the sentence just before (two consecutive sentences, within easy), and that clue alone singles him out; the Mémoires clue (L00019) is not needed and would not discriminate (Lefébure also published Theban hypogea there). Support partial, unlike both: the discovery quote says only 'il découvrit', and no quote ties Loret to the discovery.",
+   "level": "easy",
+   "level_features": [
+    "L00031"
+   ],
+   "level_rationale": "Recognising one fact of L00031 (Loret discovered at Thebes in 1898-1899 the hypogea with the mummies of eleven pharaohs and princesses), matched by its words to the stem, gives the name; following 'il' back to Loret in the previous sentence stays within two consecutive sentences."
+  },
+  "hs-0134": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00036: 308 Permanent Redirect keeps the method and the body of the request unchanged, in the permanent-redirect table (L00029-L00031): C true. B false: with 301 non-GET methods may be changed to GET (L00035, L00038). A (304, cache refresh) and D (300, manual choice) are the special redirections of L00056 and L00060-L00061, which do not forward the request to a new address: false.",
+   "comment": "B for the level: the 308 row (L00036) states both requirements of the stem (permanent, method and body unchanged) next to the option's code and name, so it is a direct lookup and the 301/308 comparison is not needed; A for support: no quote names 308 (the method-and-body cell is quoted without its row), so another place of the document is needed.",
+   "level": "easy",
+   "level_features": [
+    "L00036"
+   ],
+   "level_rationale": "One table row (L00036) states the very property the stem asks for (permanent redirect, method and body unchanged) and C repeats its code and name, so recognising that row is enough."
+  },
+  "hs-0135": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00050: 307 Temporary Redirect keeps methods and body unchanged and is better than 302 for non-GET operations: C true. D false: with 302 non-GET methods may be changed to GET (L00048, L00052). A (308) and B (301) are permanent redirections (L00029-L00036), which the stem excludes: false.",
+   "comment": "B for the level: the stem itself states both requirements (method and body unchanged, not permanent), which the 307 row (L00050) gives next to its code and name, so the maintenance line (L00012) is not needed and no comparison is required; A for support: no quote names 307 (the method-and-body cell is quoted without its row).",
+   "level": "easy",
+   "level_features": [
+    "L00050"
+   ],
+   "level_rationale": "One table row (L00050) states the property the stem asks for (temporary redirect, methods and body unchanged) and C repeats its code and name, so recognising that row is enough."
+  }
+ }
+}
