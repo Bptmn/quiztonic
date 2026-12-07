@@ -38,6 +38,13 @@ Par où commencer, selon ce que vous cherchez. Les documents sont en français ;
 | [MVP.md](MVP.md) | Bilan du MVP au 2026-11-27 et premières mesures (historique) |
 | [superpowers/](superpowers/) | Plans et spécifications de chantiers déjà livrés (archivés, à ne pas réexécuter) |
 
+## Publication et essais
+
+| Document | Ce qu'il dit |
+|---|---|
+| [OPEN_SOURCE.md](OPEN_SOURCE.md) | Audit avant de rendre le dépôt public et d'ouvrir une instance d'essai aux proches : ce qui bloque, décisions à prendre, liste d'actions |
+| [drafts/README.en.md](drafts/README.en.md) | Brouillon de la page d'accueil en anglais, qui remplacera le README actuel |
+
 ## Pour les sessions Claude
 
 [`CLAUDE.md`](../CLAUDE.md) donne les règles de travail, les commandes et les erreurs à ne pas répéter ; le skill `.claude/skills/benchmark` donne la procédure de mesure. Les deux renvoient ici et à [STATUS.md](STATUS.md).
