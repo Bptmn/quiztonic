@@ -1,0 +1,41 @@
+name: Bug report / Bug
+description: Something does not work as documented. / Quelque chose ne marche pas comme prévu.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form is public: do not attach your document, a key or the content of your `.env`.
+        Ce formulaire est public : ne joignez ni document, ni clé, ni le contenu de votre `.env`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Ce qui s'est passé
+      description: What you did, what you expected, what you got. / Ce que vous avez fait, attendu, obtenu.
+    validations:
+      required: true
+  - type: input
+    id: request_id
+    attributes:
+      label: request_id
+      description: Shown under the error on the test page, and in the `X-Request-ID` header. / Affiché sous l'erreur, et dans l'en-tête `X-Request-ID`.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `git rev-parse --short HEAD`, or the `version` of `/v1/health`.
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Setup / Lancement
+      options:
+        - make demo
+        - make run
+        - Docker (docker compose)
+        - Other / Autre
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log lines / Lignes du journal du serveur
+      description: The logs never contain document text or keys; check before pasting anyway. / Les journaux ne contiennent ni texte de document ni clé ; vérifiez quand même.
+      render: text
