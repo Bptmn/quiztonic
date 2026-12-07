@@ -48,7 +48,7 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.generation.blind_timeout_s == 60
     assert s.limits.max_chars == 250_000
     assert s.generation.deadline_s == 120
-    # The largest quiz runs its whole first wave at once (DESIGN C-new, docs/research/LATENCY.md).
+    # The largest quiz runs its whole first wave at once (DESIGN C-52, docs/research/LATENCY.md).
     assert s.generation.max_concurrency == 20
     assert s.openrouter_data_collection == "deny"
     assert s.openrouter_zdr is False

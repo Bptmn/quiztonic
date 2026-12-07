@@ -152,7 +152,7 @@ def config_hash(settings: Settings) -> str:
     if generation.quote_faithfulness:  # DESIGN C-50
         payload["verifier_levers"] = {"quote_faithfulness": True}
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")
-    if generation.verification_hedge_s is not None:  # DESIGN C-new
+    if generation.verification_hedge_s is not None:  # DESIGN C-52
         payload["latency_levers"] = {"verification_hedge_s": generation.verification_hedge_s}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 

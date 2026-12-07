@@ -1,4 +1,4 @@
-"""Hedged model calls: a second identical request when the first is slow (DESIGN C-new).
+"""Hedged model calls: a second identical request when the first is slow (DESIGN C-52).
 
 The verification calls have a bimodal tail (docs/research/LATENCY.md): they answer in 5 s at the
 median and under 20 s 99.5 % of the time, while about 1 % of them never answer and run into the

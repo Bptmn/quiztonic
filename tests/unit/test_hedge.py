@@ -1,4 +1,4 @@
-"""Hedged verification calls (DESIGN C-new): a second request when the first is slow."""
+"""Hedged verification calls (DESIGN C-52): a second request when the first is slow."""
 
 import asyncio
 from collections.abc import Sequence

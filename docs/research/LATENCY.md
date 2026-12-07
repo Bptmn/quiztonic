@@ -105,7 +105,7 @@ Un levier par mécanisme, en commençant par le moins cher et le plus éprouvé.
 
 ### 4.1 Toute la première vague d'un coup (adopté)
 
-Le plafond de questions traitées en même temps passe de 10 à 20, la taille du plus grand quiz (`QUIZTONIC_GENERATION__MAX_CONCURRENCY`, DESIGN C-new). Les questions d'un quiz de 20 ne font plus la queue. Rien d'autre ne change : mêmes appels, mêmes réponses, même coût. Le seul risque est la limite de débit du fournisseur, qui n'a donné aucune erreur sur les deux runs payés ; le réglage reste ajustable.
+Le plafond de questions traitées en même temps passe de 10 à 20, la taille du plus grand quiz (`QUIZTONIC_GENERATION__MAX_CONCURRENCY`, DESIGN C-52). Les questions d'un quiz de 20 ne font plus la queue. Rien d'autre ne change : mêmes appels, mêmes réponses, même coût. Le seul risque est la limite de débit du fournisseur, qui n'a donné aucune erreur sur les deux runs payés ; le réglage reste ajustable.
 
 ### 4.2 Doubler une vérification qui ne répond pas (en réglage, éteint)
 

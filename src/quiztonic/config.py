@@ -129,7 +129,7 @@ class GenerationSettings(_NestedSettings):
     deadline_s: float = Field(default=120, gt=0)
     attempt_budget_factor: float = Field(default=2.0, gt=0)
     max_regenerations: int = Field(default=2, ge=0)
-    # DESIGN C-new: the whole first wave of the largest quiz (QuizOptions.count, 20) at once.
+    # DESIGN C-52: the whole first wave of the largest quiz (QuizOptions.count, 20) at once.
     max_concurrency: int = Field(default=20, ge=1)
     min_attempt_s: float = Field(default=15, ge=0)
     llm_timeout_s: float = Field(default=60, gt=0)
@@ -150,7 +150,7 @@ class GenerationSettings(_NestedSettings):
     # DESIGN C-50: the verifier judges faithfulness on the quotes alone, which is what the
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
-    # DESIGN C-new: latency lever. A verification call still unanswered after
+    # DESIGN C-52: latency lever. A verification call still unanswered after
     # ``verification_hedge_s`` seconds gets a second identical request; the first answer wins
     # and the other request is cancelled (``llm.hedge``). None: never hedge.
     verification_hedge_s: float | None = Field(default=None, gt=0)
