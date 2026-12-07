@@ -13,6 +13,7 @@ from quiztonic.llm.catalog import CatalogMonitor as CatalogMonitor  # the API's 
 from quiztonic.llm.catalog import check_catalog
 from quiztonic.llm.openrouter import build_model_set, provider_preferences
 from quiztonic.llm.port import ModelSet
+from quiztonic.observability.tracing import install_trace_masking
 from quiztonic.retrieval.embeddings import (
     CachedEmbeddings,
     OpenRouterEmbeddings,
@@ -41,6 +42,7 @@ async def open_wiring(
     model and embeddings calls; only the measurement commands pass one (DESIGN C-30), never the
     API.
     """
+    install_trace_masking(settings)  # before the first traced call creates the default client
     async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_S) as client:
         monitor = CatalogMonitor(partial(check_catalog, settings, client))
         await monitor.refresh()

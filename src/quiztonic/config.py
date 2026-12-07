@@ -250,6 +250,9 @@ class Settings(BaseSettings):
     demo_enabled: bool = True
     demo: DemoSettings = Field(default_factory=DemoSettings)
     log_format: LogFormat = "auto"
+    # Document text in LangSmith traces (PRD F-31): "masked" keeps the structure, verdicts, codes,
+    # numbers and costs and replaces every other string by its length; "full" sends it all.
+    trace_content: Literal["masked", "full"] = "masked"
 
     @field_validator("api_key_hashes", "cors_origins", mode="before")
     @classmethod
