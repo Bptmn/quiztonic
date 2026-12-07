@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Version** | 0.next (voir l'historique en fin de document) |
+| **Version** | 0.30 (voir l'historique en fin de document) |
 | **Date** | 2026-12-07 |
 | **Auteur** | Baptiste Veyrard |
 | **Statut** | Document vivant : il évolue au fil du développement |
@@ -530,4 +530,4 @@ Calendrier indicatif pour 4 à 6 semaines à temps partiel. Chaque phase se term
 | 0.27 | 2026-12-04 | F-41 livrée : sous-titres SRT et WebVTT, livres EPUB, documents et présentations OpenDocument (ODT, ODP) acceptés en upload. Les citations gagnent deux champs facultatifs : `timestamp` (horodatage dans une vidéo) et `chapter` (chapitre d'un livre). Une diapositive ODP qui ne montre qu'une image est ignorée et signalée, sans OCR *(choix par défaut)*. Livre sous DRM et fichier protégé par mot de passe : 422 `document_unreadable` ; macros, modèles et tableurs OpenDocument : 415. F-3 : horodatage et chapitre comme localisations. §13 : F-41 avancée de la phase 5 à la phase 3. | Priorité de l'auteur du 2026-12-04 (formats d'abord) ; implémentation de F-41 (DESIGN 0.39, C-46) |
 | 0.28 | 2026-12-07 | Niveaux de difficulté vérifiables (F-10, décision déléguée à Claude). Les trois niveaux sont définis par ce que l'élève doit faire : facile = reconnaître un fait qu'une phrase énonce (« reconnaissance » remplace « rappel », « une phrase d'un passage » remplace « un seul passage ») ; moyen = comprendre ou appliquer un passage ; difficile = combiner des faits de deux passages distincts. Une zone ciblée sans deux passages distincts reçoit des questions moyennes à la place des difficiles, avec l'avertissement `hard_as_medium`. Q-13 tranchée. D15 : des questions sur le contenu important du document, sans test de devinabilité pendant la génération. | Phase qualité, niveaux moyen et difficile (`docs/research/DIFFICULTY_LEVELS.md`) |
 | 0.29 | 2026-12-07 | Deux questions ouvertes après la mesure des niveaux de difficulté : Q-15 (une question difficile cite deux passages distincts, mais un seul suffit le plus souvent à choisir la bonne réponse) et Q-16 (un générateur par niveau, écarté tant qu'un modèle fort coûte plus que la borne de 0,005 € la question). | Mesures du 2026-12-07 (`docs/research/DIFFICULTY_LEVELS.md`, §6.6 et §7) |
-| 0.next | 2026-12-07 | Q-15 : troisième correction essayée, la grille des mauvaises réponses construite dans une sortie structurée ; elle ne rend pas les questions plus difficiles et coûte plus : réglage éteint, la question reste ouverte. | Mesure du 2026-12-07 (`docs/research/DIFFICULTY_LEVELS.md`, §7.7) |
+| 0.30 | 2026-12-07 | Q-15 : troisième correction essayée, la grille des mauvaises réponses construite dans une sortie structurée ; elle ne rend pas les questions plus difficiles et coûte plus : réglage éteint, la question reste ouverte. | Mesure du 2026-12-07 (`docs/research/DIFFICULTY_LEVELS.md`, §7.7) |

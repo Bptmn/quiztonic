@@ -240,7 +240,7 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
     )
     if isinstance(outcome, Failure):
         return _rejected(state, [outcome])
-    if ctx.settings.hard_grid and state["slot"].difficulty == "hard":  # DESIGN C-new
+    if ctx.settings.hard_grid and state["slot"].difficulty == "hard":  # DESIGN C-53
         failure = hard_grid(_candidate(state), ctx.document, outcome)
         if failure is not None:
             return _rejected(state, [failure])

@@ -5,7 +5,7 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.next (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.next (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.30 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.47 (comment).
 - **Le jeu `dev` du banc qualité a une base de comparaison récente** (2026-12-07, run mélangé des nouveaux niveaux) : 100 % des questions livrées, 0,0020 € par question, pire temps 97 s. Une règle de génération ajoutée depuis (règle 12) la laisse un peu en arrière du code. Le jeu `test` n'a pas de référence valide (voir « Mesures de référence »).
 - **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Sur nos propres questions, le vérifieur garde 99 % des bonnes questions quand on lit son verdict sur la bonne réponse, 92 % en comptant tous ses motifs. Un premier levier sur les mauvaises réponses n'a rien apporté : il reste éteint. Sur les faits inventés, la devinabilité vient surtout de documents qui suivent le monde réel, pas d'un écho entre l'énoncé et la réponse ; ce chantier est en pause. Les deux indicateurs de la définition de « facile » sont mesurés : l'ancrage (les mots de la bonne réponse sont dans sa citation) sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule vérifie la citation, pas le niveau, et reste une mesure à la demande (0,48 € pour ces quatre mesures). Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Les trois niveaux de difficulté sont définis, contrôlés et mesurés** (2026-12-07, 1,91 €) : reconnaître un fait (facile), comprendre ou appliquer un passage (moyen), combiner deux endroits distincts du document (difficile). Sur le run mélangé final, 55 % des moyennes le sont vraiment selon la référence faite par des modèles (plancher 50 %, objectif 80 %). **Difficile = la bonne réponse cite deux passages distincts (contrôle imposé) ; le vrai raisonnement en plusieurs étapes n'est pas encore atteint (8 % des questions difficiles)** : un seul endroit suffit le plus souvent à choisir la bonne réponse, et trois corrections essayées n'y ont rien changé, la dernière étant une grille des mauvaises réponses que le générateur construit (PRD Q-15). Les citations des difficiles ne prouvent pas toute la réponse dans 16 % des cas (7 % pour les moyennes) ; faire juger les citations seules au vérifieur actuel ne suffit pas (voir « Décisions en attente »). Aucune question ne porte plus sur le document lui-même (règle 12, sans mesure payée). Détail : [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md).
@@ -16,8 +16,8 @@
 
 | Document | Version | Dernier changement |
 |---|---|---|
-| [PRD.md](../PRD.md) | 0.next | Q-15 (questions vraiment difficiles) : troisième correction essayée, la grille des mauvaises réponses, sans effet ; la question reste ouverte |
-| [DESIGN.md](../DESIGN.md) | 0.next | Grille des questions difficiles, en option éteinte : moins de questions vraiment difficiles qu'avant sur un test rapide, et plus chère (0.next, C-new) ; avant, citations élargies aux phrases entières, éteintes aussi (0.45, C-51) |
+| [PRD.md](../PRD.md) | 0.30 | Q-15 (questions vraiment difficiles) : troisième correction essayée, la grille des mauvaises réponses, sans effet ; la question reste ouverte |
+| [DESIGN.md](../DESIGN.md) | 0.47 | Grille des questions difficiles, en option éteinte : moins de questions vraiment difficiles qu'avant sur un test rapide, et plus chère (0.47, C-53) ; avant, citations élargies aux phrases entières, éteintes aussi (0.45, C-51) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -67,7 +67,7 @@ Fidélité jugée par le vérifieur sur les citations seules (`QUIZTONIC_GENERAT
 
 Citations élargies aux phrases entières (`QUIZTONIC_GENERATION__QUOTE_EXTENSION=off`, DESIGN C-51), éteintes : gratuites, mais elles ne réparent que 5 citations fautives sur 28 chez les difficiles, variante prudente `sentence_cut` comprise ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §6).
 
-Grille des questions difficiles (`QUIZTONIC_GENERATION__HARD_GRID=false`, DESIGN C-new), éteinte : sur un test rapide, 6 questions vraiment difficiles sur 28 contre 9 sans grille, et 0,0038 € la question pour un seuil de 0,0035 € ([DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §7.7).
+Grille des questions difficiles (`QUIZTONIC_GENERATION__HARD_GRID=false`, DESIGN C-53), éteinte : sur un test rapide, 6 questions vraiment difficiles sur 28 contre 9 sans grille, et 0,0038 € la question pour un seuil de 0,0035 € ([DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §7.7).
 
 Réglages de qualité des questions faciles (DESIGN C-43), éteints : les mauvaises réponses prises dans le document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) et le contrôle de la longueur de la bonne réponse (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Essayés ensemble le 2026-12-04 : la devinabilité ne baisse pas et le pire temps passe à 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md), §4.6).
 

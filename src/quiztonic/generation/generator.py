@@ -129,7 +129,7 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
     """
     if ctx.settings.easy_distractors:  # DESIGN C-43
         messages = with_system_section(messages, fragment("easy_distractors"))
-    if ctx.settings.hard_grid:  # DESIGN C-new: same text for every slot, hard or not
+    if ctx.settings.hard_grid:  # DESIGN C-53: same text for every slot, hard or not
         messages = with_system_section(messages, fragment("hard_grid"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 

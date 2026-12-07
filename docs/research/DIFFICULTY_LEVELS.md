@@ -419,7 +419,7 @@ La lecture des anciennes questions retrouve les 5 difficiles de la référence c
 
 ### 7.7 Troisième essai : la grille construite
 
-> **État au 2026-12-07** : mesuré sur un test rapide ; la grille ne rend pas les questions plus difficiles et coûte plus. Le réglage `QUIZTONIC_GENERATION__HARD_GRID` reste éteint ; le run d'entraînement n'a pas été payé (DESIGN 0.next, C-new ; PRD Q-15).
+> **État au 2026-12-07** : mesuré sur un test rapide ; la grille ne rend pas les questions plus difficiles et coûte plus. Le réglage `QUIZTONIC_GENERATION__HARD_GRID` reste éteint ; le run d'entraînement n'a pas été payé (DESIGN 0.47, C-53 ; PRD 0.30, Q-15).
 
 **En bref.** Les deux premiers essais demandaient en texte libre des mauvaises réponses « croisées ». Celui-ci les fait **construire** : pour une question difficile, le générateur remplit d'abord une grille, puis écrit la question, et un programme relit la grille sans coût. Sur 28 questions, 6 sont vraiment difficiles, contre 9 pour les anciennes questions des mêmes documents relues à l'aveugle dans les mêmes lots, et le coût passe à 0,0038 € la question, au-dessus du seuil de 0,0035 €. Le générateur déclare des mauvaises réponses « justes sur un fait, fausses sur l'autre » qu'en réalité un seul passage, ou l'énoncé, écarte. Le réglage reste éteint.
 

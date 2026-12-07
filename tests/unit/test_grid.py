@@ -1,4 +1,4 @@
-"""Grid precheck of hard questions (setting ``hard_grid``, DESIGN C-new)."""
+"""Grid precheck of hard questions (setting ``hard_grid``, DESIGN C-53)."""
 
 from typing import Any
 

@@ -32,7 +32,7 @@ class PlannedDistractor(BaseModel):
 
 
 class _HardGrid(BaseModel):
-    """The plan of a hard question, filled before the question itself (DESIGN C-new)."""
+    """The plan of a hard question, filled before the question itself (DESIGN C-53)."""
 
     fact_a: GridFact
     fact_b: GridFact
@@ -41,7 +41,7 @@ class _HardGrid(BaseModel):
 
 
 class HardCandidateQuestion(CandidateQuestion, _HardGrid):
-    """A hard candidate that starts with its grid (setting ``hard_grid``, DESIGN C-new).
+    """A hard candidate that starts with its grid (setting ``hard_grid``, DESIGN C-53).
 
     The base order puts the grid's fields first in the JSON schema, so the model plans the two
     facts, their combination and each distractor's role before it writes the question. It is a
