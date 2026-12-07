@@ -149,7 +149,7 @@ class GenerationSettings(_NestedSettings):
     # DESIGN C-50: the verifier judges faithfulness on the quotes alone, which is what the
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
-    # DESIGN C-new: once a quote resolves, widen it to the sentence(s) it touches (``sentence``),
+    # DESIGN C-51: once a quote resolves, widen it to the sentence(s) it touches (``sentence``),
     # plus the next one (``sentence_next``), inside its passage's section and within
     # ``generation.quotes.QUOTE_EXTENSION_MAX_CHARS`` (generation/quotes.py). Measured, left off.
     quote_extension: Literal["off", "sentence", "sentence_next"] = "off"

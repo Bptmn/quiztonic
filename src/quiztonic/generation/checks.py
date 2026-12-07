@@ -487,7 +487,7 @@ def precheck(
 
     ``key_length_check`` adds ``key_length_cue`` (DESIGN C-43), off by default.
     ``quote_extension`` widens each resolved quote to whole sentences (``sentence_span``, DESIGN
-    C-new), inside the section of its passage; two quotes of one passage that become the same
+    C-51), inside the section of its passage; two quotes of one passage that become the same
     span are merged into one citation. Off by default.
     """
     failure = _check_options(candidate) or _check_key(candidate, slot) or _check_stem(candidate)

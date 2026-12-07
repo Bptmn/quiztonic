@@ -1,4 +1,4 @@
-"""Widen a resolved quote to whole sentences (DESIGN section 9.1, C-new).
+"""Widen a resolved quote to whole sentences (DESIGN section 9.1, C-51).
 
 The generator often quotes a fragment and cuts the words that decide the answer, which sit in
 the same sentence or the next one (docs/research/CITATION_SUPPORT.md). Once a quote resolves to

@@ -17,7 +17,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.29 | Deux questions ouvertes après la mesure des niveaux : les questions vraiment difficiles (Q-15) et un générateur par niveau (Q-16) |
-| [DESIGN.md](../DESIGN.md) | 0.next | Citations élargies aux phrases entières, en option éteinte : mesurée gratuitement, elle ne passe pas la règle de décision (0.next, C-new) ; avant, fidélité jugée par le vérifieur sur les citations seules, éteinte aussi (0.44, C-50) |
+| [DESIGN.md](../DESIGN.md) | 0.45 | Citations élargies aux phrases entières, en option éteinte : mesurée gratuitement, elle ne passe pas la règle de décision (0.45, C-51) ; avant, fidélité jugée par le vérifieur sur les citations seules, éteinte aussi (0.44, C-50) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -65,7 +65,7 @@ Réglages de coût (DESIGN §8.1, C-38) :
 
 Fidélité jugée par le vérifieur sur les citations seules (`QUIZTONIC_GENERATION__QUOTE_FAITHFULNESS`, DESIGN C-50), éteinte : ne passe pas la règle de décision ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md)).
 
-Citations élargies aux phrases entières (`QUIZTONIC_GENERATION__QUOTE_EXTENSION=off`, DESIGN C-new), éteintes : gratuites, mais elles ne réparent que 5 citations fautives sur 28 chez les difficiles ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §6).
+Citations élargies aux phrases entières (`QUIZTONIC_GENERATION__QUOTE_EXTENSION=off`, DESIGN C-51), éteintes : gratuites, mais elles ne réparent que 5 citations fautives sur 28 chez les difficiles ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §6).
 
 Réglages de qualité des questions faciles (DESIGN C-43), éteints : les mauvaises réponses prises dans le document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) et le contrôle de la longueur de la bonne réponse (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Essayés ensemble le 2026-12-04 : la devinabilité ne baisse pas et le pire temps passe à 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md), §4.6).
 
