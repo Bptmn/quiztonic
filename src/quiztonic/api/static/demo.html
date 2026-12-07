@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -200,80 +200,80 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
 <body>
 <main>
   <header>
-    <h1>QuizTonic · interface de test</h1>
-    <p class="muted">Envoie un PDF, un fichier Word, PowerPoint ou OpenDocument, un livre EPUB, des sous-titres, une image de texte, un fichier Markdown, un texte ou l'adresse d'une page web à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
+    <h1>QuizTonic · test page</h1>
+    <p class="muted">Sends a PDF, a Word, PowerPoint or OpenDocument file, an EPUB book, subtitles, an image of text, a Markdown file, plain text or the address of a web page to the API and shows the generated quiz. Generation usually takes 30 to 90 seconds.</p>
   </header>
 
   <section id="review-banner" class="card review-banner" hidden>
-    <h2>Mode relecture</h2>
-    <p>Sous chaque question corrigée, indique ton verdict sur chaque option (la réponse annoncée est pré-remplie : ne clique que sur tes désaccords), la difficulté ressentie et les défauts. Rien n'est enregistré avant le bouton « Enregistrer la relecture ». Le brouillon reste dans ce navigateur d'ici là.</p>
-    <p class="muted">La relecture, le quiz et une copie du document restent sur cette machine, dans le dossier de relecture du serveur ; ils ne sont jamais versionnés.</p>
+    <h2>Review mode</h2>
+    <p>Under each checked question, give your verdict on each option (the stated answer is pre-filled: click only where you disagree), the difficulty you felt and the flaws. Nothing is saved until you press "Save review". Until then the draft stays in this browser.</p>
+    <p class="muted">The review, the quiz and a copy of the document stay on this machine, in the server's review folder; they are never committed.</p>
   </section>
 
   <form id="demo-form" class="card" novalidate>
     <div class="field">
-      <label for="api-key">Clé API client</label>
+      <label for="api-key">Client API key</label>
       <input id="api-key" type="password" autocomplete="off" placeholder="qt_…">
-      <label class="check"><input id="remember" type="checkbox"> Mémoriser la clé dans ce navigateur</label>
-      <p class="muted">La configuration du serveur doit contenir l'empreinte de cette clé (<code>uv run quiztonic hash-key</code>).</p>
+      <label class="check"><input id="remember" type="checkbox"> Remember the key in this browser</label>
+      <p class="muted">The server configuration must hold the hash of this key (<code>uv run quiztonic hash-key</code>).</p>
     </div>
 
     <div class="field">
       <span id="mode-label" style="font-weight:600;font-size:0.92rem">Source</span>
       <div class="tabs" role="radiogroup" aria-labelledby="mode-label">
-        <label><input type="radio" name="mode" value="file" checked><span>Fichier</span></label>
-        <label><input type="radio" name="mode" value="text"><span>Texte</span></label>
-        <label><input type="radio" name="mode" value="url"><span>Page web</span></label>
+        <label><input type="radio" name="mode" value="file" checked><span>File</span></label>
+        <label><input type="radio" name="mode" value="text"><span>Text</span></label>
+        <label><input type="radio" name="mode" value="url"><span>Web page</span></label>
       </div>
     </div>
 
     <div class="field" id="file-field">
-      <label for="file">Fichier PDF (les pages scannées passent par l'OCR), Word (.docx), PowerPoint (.pptx), OpenDocument (.odt, .odp), livre EPUB, sous-titres (.srt, .vtt), image (PNG, JPEG, WebP, lue par OCR), Markdown ou texte</label>
+      <label for="file">PDF file (scanned pages go through OCR), Word (.docx), PowerPoint (.pptx), OpenDocument (.odt, .odp), EPUB book, subtitles (.srt, .vtt), image (PNG, JPEG, WebP, read by OCR), Markdown or text</label>
       <input id="file" name="file" type="file" accept="application/pdf,.pdf,.docx,.pptx,.odt,.odp,.epub,application/epub+zip,.srt,.vtt,text/vtt,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp,text/markdown,.md,.markdown,text/plain,.txt">
-      <p class="muted">Le fichier est envoyé tel quel à <code>/v1/quizzes/from-file</code>, qui reconnaît son format à son contenu. Texte en UTF-8, ou en UTF-16 avec marque d'ordre des octets.</p>
+      <p class="muted">The file is sent as it is to <code>/v1/quizzes/from-file</code>, which recognizes its format from its content. Text in UTF-8, or in UTF-16 with a byte order mark.</p>
     </div>
 
     <div class="field" id="text-field" hidden>
-      <label for="text">Texte ou Markdown</label>
-      <textarea id="text" placeholder="Colle ici au moins quelques paragraphes (500 caractères minimum)."></textarea>
+      <label for="text">Text or Markdown</label>
+      <textarea id="text" placeholder="Paste at least a few paragraphs here (500 characters minimum)."></textarea>
     </div>
 
     <div class="field" id="url-field" hidden>
-      <label for="url">Adresse d'une page web publique</label>
-      <input id="url" type="url" inputmode="url" placeholder="https://fr.wikipedia.org/wiki/Cycle_de_l'eau">
-      <p class="muted">Le serveur lit la page lui-même et n'en garde que le texte principal, sans menus ni pied de page. Les pages construites en JavaScript dans le navigateur ne sont pas lues : copie alors leur texte.</p>
+      <label for="url">Address of a public web page</label>
+      <input id="url" type="url" inputmode="url" placeholder="https://en.wikipedia.org/wiki/Water_cycle">
+      <p class="muted">The server reads the page itself and keeps only its main text, without menus or footer. Pages built by JavaScript in the browser are not read: copy their text instead.</p>
     </div>
 
     <div class="row">
       <div class="field">
-        <label for="count">Nombre de questions</label>
+        <label for="count">Number of questions</label>
         <input id="count" type="number" min="1" max="20" value="5">
       </div>
       <div class="field">
-        <label for="multiple">Dont à réponses multiples</label>
+        <label for="multiple">Of which multiple-answer</label>
         <input id="multiple" type="number" min="0" max="20" value="1">
       </div>
       <div class="field">
-        <label for="difficulty">Difficulté</label>
+        <label for="difficulty">Difficulty</label>
         <select id="difficulty">
-          <option value="mixed">Mixte (défaut)</option>
-          <option value="easy">Toutes faciles</option>
-          <option value="medium">Toutes moyennes</option>
-          <option value="hard">Toutes difficiles</option>
+          <option value="mixed">Mixed (default)</option>
+          <option value="easy">All easy</option>
+          <option value="medium">All medium</option>
+          <option value="hard">All hard</option>
         </select>
       </div>
       <div class="field">
-        <label for="language">Langue du quiz</label>
+        <label for="language">Quiz language</label>
         <select id="language">
-          <option value="auto">Celle du document</option>
-          <option value="fr">Français</option>
-          <option value="en">Anglais</option>
+          <option value="auto">Same as the document</option>
+          <option value="fr">French</option>
+          <option value="en">English</option>
         </select>
       </div>
     </div>
 
     <div class="row">
-      <button id="submit" type="submit">Générer le quiz</button>
+      <button id="submit" type="submit">Generate the quiz</button>
       <div id="status" class="status muted" aria-live="polite" hidden>
         <span class="spinner" aria-hidden="true"></span><span id="status-text"></span>
       </div>
@@ -285,37 +285,37 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
   <section id="result" hidden>
     <div class="card">
       <div class="row" style="justify-content:space-between;align-items:center">
-        <h2>Résultat</h2>
-        <button id="reveal-all" class="secondary" type="button">Afficher toutes les réponses</button>
+        <h2>Result</h2>
+        <button id="reveal-all" class="secondary" type="button">Show all answers</button>
       </div>
       <div id="summary" class="summary"></div>
     </div>
     <div id="questions" style="display:grid;gap:1rem;margin-top:1rem"></div>
     <section id="review-panel" class="card" style="margin-top:1rem" hidden>
-      <h2>Relecture de ce quiz</h2>
-      <p id="review-restored" class="muted" hidden>Relecture en cours restaurée depuis ce navigateur.</p>
+      <h2>Review of this quiz</h2>
+      <p id="review-restored" class="muted" hidden>Review in progress restored from this browser.</p>
       <div class="field">
-        <span style="font-weight:600;font-size:0.92rem">Défauts du quiz dans son ensemble</span>
+        <span style="font-weight:600;font-size:0.92rem">Flaws of the quiz as a whole</span>
         <div id="quiz-tags" class="tags"></div>
       </div>
       <div class="field">
-        <label for="quiz-comment">Commentaire sur le quiz (facultatif)</label>
-        <textarea id="quiz-comment" class="comment review-control" placeholder="Impression générale, ce qui manque, ce qui gêne…"></textarea>
+        <label for="quiz-comment">Comment on the quiz (optional)</label>
+        <textarea id="quiz-comment" class="comment review-control" placeholder="Overall impression, what is missing, what gets in the way…"></textarea>
       </div>
       <div id="repick-field" class="field" hidden>
-        <label for="repick">Rechoisis le fichier pour enregistrer</label>
+        <label for="repick">Choose the file again to save</label>
         <input id="repick" type="file" class="review-control">
         <p id="repick-help" class="muted"></p>
       </div>
       <p id="review-progress" class="muted"></p>
       <div class="row" style="align-items:center">
-        <button id="review-save" type="button" class="review-control">Enregistrer la relecture</button>
-        <button id="review-discard" type="button" class="secondary review-control">Abandonner la relecture</button>
+        <button id="review-save" type="button" class="review-control">Save review</button>
+        <button id="review-discard" type="button" class="secondary review-control">Discard review</button>
         <span id="review-status" aria-live="polite"></span>
       </div>
     </section>
     <details class="card" style="margin-top:1rem">
-      <summary>Réponse brute de l'API (JSON)</summary>
+      <summary>Raw API response (JSON)</summary>
       <pre id="raw"></pre>
     </details>
   </section>
@@ -325,27 +325,27 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
 (() => {
   const KEY_STORE = "quiztonic.apiKey";
   const DRAFT_STORE = "quiztonic.reviewDraft";
-  const DIFFICULTY = { easy: "facile", medium: "moyen", hard: "difficile" };
+  const DIFFICULTY = { easy: "easy", medium: "medium", hard: "hard" };
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   // Review mode (DESIGN C-49): the server turns it on with QUIZTONIC_DEMO__REVIEW_DIR.
   const REVIEW = document.body.dataset.reviewMode === "on";
-  const VERDICTS = [["correct", "vraie"], ["incorrect", "fausse"], ["undeterminable", "indéterminable"]];
-  const FELT = [["easy", "facile"], ["medium", "moyenne"], ["hard", "difficile"]];
+  const VERDICTS = [["correct", "true"], ["incorrect", "false"], ["undeterminable", "undeterminable"]];
+  const FELT = [["easy", "easy"], ["medium", "medium"], ["hard", "hard"]];
   const QUESTION_TAGS = [
-    ["about_document_itself", "porte sur le document lui-même (titre, auteur, genre, métadonnées)"],
-    ["trivial_detail", "détail sans intérêt / pas un vrai sujet"],
-    ["ambiguous", "ambiguë"],
-    ["several_correct", "plusieurs bonnes réponses"],
-    ["citation_does_not_prove", "l'extrait ne prouve pas la réponse"],
-    ["badly_worded", "mal formulée"],
-    ["wrong_language", "mauvaise langue"],
-    ["guessable_without_text", "trop facile à deviner sans le texte"],
+    ["about_document_itself", "about the document itself (title, author, genre, metadata)"],
+    ["trivial_detail", "trivial detail / not a real topic"],
+    ["ambiguous", "ambiguous"],
+    ["several_correct", "several correct answers"],
+    ["citation_does_not_prove", "the quote does not prove the answer"],
+    ["badly_worded", "badly worded"],
+    ["wrong_language", "wrong language"],
+    ["guessable_without_text", "too easy to guess without the text"],
   ];
   const QUIZ_TAGS = [
-    ["repetitive", "questions répétitives"],
-    ["incomplete_coverage", "couverture du document incomplète"],
-    ["too_easy_overall", "trop facile dans l'ensemble"],
-    ["too_hard_overall", "trop dur dans l'ensemble"],
+    ["repetitive", "repetitive questions"],
+    ["incomplete_coverage", "incomplete coverage of the document"],
+    ["too_easy_overall", "too easy overall"],
+    ["too_hard_overall", "too hard overall"],
   ];
   const $ = (id) => document.getElementById(id);
 
@@ -399,16 +399,16 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const count = Number.parseInt($("count").value, 10);
     const multiple = Number.parseInt($("multiple").value, 10) || 0;
     if (!Number.isInteger(count) || count < 1 || count > 20) {
-      throw new Error("Le nombre de questions doit être compris entre 1 et 20.");
+      throw new Error("The number of questions must be between 1 and 20.");
     }
     if (multiple < 0 || multiple > count) {
-      throw new Error("Le nombre de questions à réponses multiples doit être compris entre 0 et le nombre de questions.");
+      throw new Error("The number of multiple-answer questions must be between 0 and the number of questions.");
     }
     const types = {};
     if (count - multiple > 0) types.single = count - multiple;
     if (multiple > 0) types.multiple = multiple;
     const options = { count, types };
-    // "Mixte" keeps the server's default mix; a preset asks every question at one level.
+    // "Mixed" keeps the server's default mix; a preset asks every question at one level.
     if ($("difficulty").value !== "mixed") options.difficulty = { [$("difficulty").value]: 1 };
     if ($("language").value !== "auto") options.language = $("language").value;
     return options;
@@ -418,16 +418,16 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
   function captureSource() {
     if (mode() === "file") {
       const file = $("file").files[0];
-      if (!file) throw new Error("Choisis un fichier PDF, Word, PowerPoint, OpenDocument, EPUB, des sous-titres, une image, un Markdown ou un texte.");
+      if (!file) throw new Error("Choose a PDF, Word, PowerPoint, OpenDocument, EPUB, subtitle, image, Markdown or text file.");
       return { source: { kind: "file", filename: file.name, size: file.size }, file };
     }
     if (mode() === "url") {
       const url = $("url").value.trim();
-      if (!url) throw new Error("Donne l'adresse d'une page web, en https://.");
+      if (!url) throw new Error("Enter the address of a web page, starting with https://.");
       return { source: { kind: "url", url }, file: null };
     }
     const text = $("text").value.trim();
-    if (!text) throw new Error("Colle un texte à transformer en quiz.");
+    if (!text) throw new Error("Paste a text to turn into a quiz.");
     return { source: { kind: "markdown", text }, file: null };
   }
 
@@ -461,13 +461,13 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const items = [
       chip(`${report.delivered} / ${report.requested} questions`, report.delivered < report.requested),
       chip(`${(report.latency_ms / 1000).toFixed(1)} s`),
-      chip(`coût ${Number(cost.total_usd || 0).toFixed(4)} $${cost.complete === false ? " (incomplet)" : ""}`, cost.complete === false),
-      chip(`couverture ${Math.round((report.coverage || 0) * 100)} %`),
-      chip(`${report.attempts} tentatives · ${report.regenerations} régénérations · ${report.replacements} remplacements`),
+      chip(`cost $${Number(cost.total_usd || 0).toFixed(4)}${cost.complete === false ? " (incomplete)" : ""}`, cost.complete === false),
+      chip(`coverage ${Math.round((report.coverage || 0) * 100)}%`),
+      chip(`${report.attempts} attempts · ${report.regenerations} regenerations · ${report.replacements} replacements`),
     ];
-    if (report.partial_reason) items.push(chip(`quiz partiel : ${report.partial_reason}`, true));
+    if (report.partial_reason) items.push(chip(`partial quiz: ${report.partial_reason}`, true));
     const ocrPages = report.ocr_pages || [];
-    if (ocrPages.length) items.push(chip(`OCR : ${ocrPages.length === 1 ? "page" : "pages"} ${ocrPages.join(", ")}`));
+    if (ocrPages.length) items.push(chip(`OCR: ${ocrPages.length === 1 ? "page" : "pages"} ${ocrPages.join(", ")}`));
     const pagesOf = {
       pages_skipped: report.skipped_pages,
       text_layer_damaged: report.damaged_pages,
@@ -476,7 +476,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     for (const warning of report.warnings || []) {
       const pages = pagesOf[warning] || [];
       const where = pages.length ? ` (${pages.length === 1 ? "page" : "pages"} ${pages.join(", ")})` : "";
-      items.push(chip(`avertissement : ${warning}${where}`, true));
+      items.push(chip(`warning: ${warning}${where}`, true));
     }
     items.push(chip(`trace ${report.trace_id}`));
     $("summary").replaceChildren(...items);
@@ -503,7 +503,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     try {
       localStorage.setItem(DRAFT_STORE, JSON.stringify({ result, options, source, review }));
     } catch (_) {
-      $("review-status").textContent = "Brouillon non gardé dans ce navigateur (stockage plein ou indisponible).";
+      $("review-status").textContent = "Draft not kept in this browser (storage full or unavailable).";
     }
   }
 
@@ -559,19 +559,19 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const state = session.review.questions[question.id];
     const claimed = claimedVerdicts(question);
     optionItems.forEach((item, i) => {
-      const mark = el("span", { class: "changed-mark" }, "modifié");
+      const mark = el("span", { class: "changed-mark" }, "changed");
       const refresh = () => {
         const differs = state.verdicts[i] !== claimed[i];
         item.classList.toggle("changed", differs);
         mark.hidden = !differs;
       };
       const control = segmented(VERDICTS, state.verdicts[i], (value) => { state.verdicts[i] = value; refresh(); changed(); });
-      item.append(el("div", { class: "verdicts review-only", hidden: "" }, mark, el("span", { class: "muted" }, "Ton verdict :"), control));
+      item.append(el("div", { class: "verdicts review-only", hidden: "" }, mark, el("span", { class: "muted" }, "Your verdict:"), control));
       refresh();
     });
     card.querySelector(".options").classList.add("reviewing");
 
-    const comment = el("textarea", { class: "comment review-control", placeholder: "Commentaire (facultatif)", "aria-label": `Commentaire sur la question ${question.id}` });
+    const comment = el("textarea", { class: "comment review-control", placeholder: "Comment (optional)", "aria-label": `Comment on question ${question.id}` });
     comment.value = state.comment;
     comment.addEventListener("input", () => { state.comment = comment.value; saveDraft(); });
     const skip = el("input", { type: "checkbox", class: "review-control" });
@@ -581,13 +581,13 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
 
     answer.append(el("div", { class: "review" },
       el("div", { class: "review-line" },
-        el("h3", {}, "Difficulté ressentie"),
+        el("h3", {}, "Felt difficulty"),
         segmented(FELT, state.felt, (value) => { state.felt = value; changed(); }, true)),
       el("div", { class: "field" },
-        el("h3", {}, "Défauts"),
+        el("h3", {}, "Flaws"),
         tagButtons(QUESTION_TAGS, state.tags, (value, on) => { toggleTag(state.tags, value, on); changed(); })),
       comment,
-      el("label", { class: "check" }, skip, "Ne pas compter cette question (pas relue)")));
+      el("label", { class: "check" }, skip, "Do not count this question (not reviewed)")));
   }
 
   function updateProgress() {
@@ -603,7 +603,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     }
     const flagged = counted.filter((s) => s.tags.length).length;
     const skipped = states.length - counted.length;
-    $("review-progress").textContent = `${felt} / ${counted.length} difficultés ressenties · ${modified} option${modified > 1 ? "s" : ""} modifiée${modified > 1 ? "s" : ""} · ${flagged} question${flagged > 1 ? "s" : ""} avec un défaut${skipped ? ` · ${skipped} non comptée${skipped > 1 ? "s" : ""}` : ""}`;
+    $("review-progress").textContent = `${felt} / ${counted.length} felt difficulties · ${modified} option${modified === 1 ? "" : "s"} changed · ${flagged} question${flagged === 1 ? "" : "s"} with a flaw${skipped ? ` · ${skipped} not counted` : ""}`;
   }
 
   function renderReviewPanel(restored) {
@@ -615,11 +615,11 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const needsFile = session.source.kind === "file" && !session.file;
     $("repick-field").hidden = !needsFile;
     $("repick").value = "";
-    if (needsFile) $("repick-help").textContent = `Le fichier « ${session.source.filename} » n'est pas gardé dans le navigateur après un rechargement : rechoisis-le pour l'enregistrer avec la relecture.`;
+    if (needsFile) $("repick-help").textContent = `The file "${session.source.filename}" is not kept by the browser after a reload: choose it again to save it with the review.`;
     $("review-status").textContent = "";
     $("review-status").className = "";
     document.querySelectorAll("#review-panel .review-control").forEach((c) => { c.disabled = false; });
-    $("review-save").textContent = "Enregistrer la relecture";
+    $("review-save").textContent = "Save review";
     $("review-panel").hidden = false;
     updateProgress();
   }
@@ -634,7 +634,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const expected = session.source;
     const sha = expected.sha256 ? await sha256Hex(file) : null;
     if (file.name !== expected.filename || file.size !== expected.size || (sha && sha !== expected.sha256)) {
-      $("repick-help").textContent = `Ce n'est pas le même fichier : il faut « ${expected.filename} » (${expected.size} octets).`;
+      $("repick-help").textContent = `This is not the same file: "${expected.filename}" (${expected.size} bytes) is needed.`;
       return;
     }
     session.file = file;
@@ -642,7 +642,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
   });
 
   $("review-discard").addEventListener("click", () => {
-    if (!session || !window.confirm("Abandonner cette relecture ? Elle ne sera pas enregistrée.")) return;
+    if (!session || !window.confirm("Discard this review? It will not be saved.")) return;
     clearDraft();
     session = null;
     $("result").hidden = true;
@@ -670,31 +670,31 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const status = $("review-status");
     status.className = "";
     const key = $("api-key").value.trim();
-    if (!key) { status.textContent = "Renseigne la clé API client pour enregistrer."; return; }
-    if (session.source.kind === "file" && !session.file) { status.textContent = "Rechoisis d'abord le fichier ci-dessus."; return; }
+    if (!key) { status.textContent = "Enter the client API key to save."; return; }
+    if (session.source.kind === "file" && !session.file) { status.textContent = "Choose the file above again first."; return; }
     const form = new FormData();
     form.append("record", new Blob([JSON.stringify(submission())], { type: "application/json" }), "review.json");
     if (session.source.kind === "file") form.append("source", session.file, session.file.name);
     if (session.source.kind === "markdown") form.append("source", new Blob([session.source.text], { type: "text/markdown" }), "text.md");
     const button = $("review-save");
     button.disabled = true;
-    status.textContent = "Enregistrement…";
+    status.textContent = "Saving…";
     try {
       const response = await fetch("/demo/reviews", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
-        status.textContent = `Échec (${response.status}) : ${(payload && payload.detail) || "réponse inattendue"}`;
+        status.textContent = `Failed (${response.status}): ${(payload && payload.detail) || "unexpected response"}`;
         button.disabled = false;
         return;
       }
       session.saved = true;
       clearDraft();
       document.querySelectorAll("#questions .review-control, #review-panel .review-control").forEach((c) => { c.disabled = true; });
-      button.textContent = "Relecture enregistrée";
-      status.textContent = `Enregistrée sous ${payload.review_id}. Le brouillon est effacé.`;
+      button.textContent = "Review saved";
+      status.textContent = `Saved as ${payload.review_id}. The draft is cleared.`;
       status.className = "saved";
     } catch (error) {
-      status.textContent = `Échec : ${error.message || error}`;
+      status.textContent = `Failed: ${error.message || error}`;
       button.disabled = false;
     }
   });
@@ -713,16 +713,16 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const citations = (question.citations || []).map((citation) => el(
       "div", {},
       el("p", { class: "cite-meta" },
-        citation.timestamp ? `À ${citation.timestamp.replace(/\.\d+$/, "")}` : citation.chapter ? `Chapitre « ${citation.chapter} »` : citation.page ? `Page ${citation.page}` : "Extrait",
-        `${citation.origin === "ocr" ? " (OCR)" : ""} · passage ${citation.passage_id} · justifie ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`,
-        ...(citation.url ? [" · ", el("a", { href: citation.url, target: "_blank", rel: "noopener noreferrer" }, "page web")] : [])),
+        citation.timestamp ? `At ${citation.timestamp.replace(/\.\d+$/, "")}` : citation.chapter ? `Chapter "${citation.chapter}"` : citation.page ? `Page ${citation.page}` : "Quote",
+        `${citation.origin === "ocr" ? " (OCR)" : ""} · passage ${citation.passage_id} · supports ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`,
+        ...(citation.url ? [" · ", el("a", { href: citation.url, target: "_blank", rel: "noopener noreferrer" }, "web page")] : [])),
       el("blockquote", {}, citation.quote),
     ));
     const answer = el("div", { class: "answer", hidden: "" },
       verdict,
-      el("p", {}, el("strong", {}, "Explication : "), question.explanation),
+      el("p", {}, el("strong", {}, "Explanation: "), question.explanation),
       ...citations);
-    const check = el("button", { type: "button", class: "secondary" }, "Corriger");
+    const check = el("button", { type: "button", class: "secondary" }, "Check");
     // In review mode the level stays hidden until the answer is shown, so that it does not
     // colour the felt difficulty.
     const level = el("span", { class: REVIEW ? "badge review-only" : "badge" }, DIFFICULTY[question.difficulty] || question.difficulty);
@@ -731,7 +731,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       el("div", { class: "q-head" },
         el("span", { class: "q-num" }, `Question ${index + 1}`),
         level,
-        el("span", { class: "badge" }, isMultiple ? "plusieurs réponses" : "une réponse")),
+        el("span", { class: "badge" }, isMultiple ? "multiple answers" : "single answer")),
       el("p", { class: "stem" }, question.stem),
       el("ul", { class: "options" }, ...optionItems),
       el("div", {}, check),
@@ -746,9 +746,9 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
         label.classList.toggle("wrong", chosen.has(i) && !correct.has(i));
       });
       const right = chosen.size === correct.size && [...chosen].every((i) => correct.has(i));
-      if (chosen.size === 0) { verdict.textContent = "Réponse affichée."; verdict.className = "verdict"; }
-      else if (right) { verdict.textContent = "Bonne réponse !"; verdict.className = "verdict ok"; }
-      else { verdict.textContent = "Pas tout à fait."; verdict.className = "verdict bad"; }
+      if (chosen.size === 0) { verdict.textContent = "Answer shown."; verdict.className = "verdict"; }
+      else if (right) { verdict.textContent = "Correct!"; verdict.className = "verdict ok"; }
+      else { verdict.textContent = "Not quite."; verdict.className = "verdict bad"; }
       answer.hidden = false;
       check.hidden = true;
       card.querySelectorAll(".review-only").forEach((node) => { node.hidden = false; });
@@ -776,12 +776,12 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     event.preventDefault();
     $("error").hidden = true;
     const key = $("api-key").value.trim();
-    if (!key) { showError("Clé API manquante", "Renseigne la clé client fournie par la commande hash-key."); return; }
+    if (!key) { showError("Missing API key", "Enter the client key given by the hash-key command."); return; }
 
     let options;
     let captured;
-    try { options = buildOptions(); captured = captureSource(); } catch (error) { showError("Options invalides", error.message); return; }
-    if (REVIEW && session && !session.saved && !window.confirm("La relecture en cours n'est pas enregistrée : un nouveau quiz la remplacera. Continuer ?")) return;
+    try { options = buildOptions(); captured = captureSource(); } catch (error) { showError("Invalid options", error.message); return; }
+    if (REVIEW && session && !session.saved && !window.confirm("The review in progress is not saved: a new quiz will replace it. Continue?")) return;
     rememberKey(key);
     $("result").hidden = true;
 
@@ -789,7 +789,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const started = Date.now();
     button.disabled = true;
     $("status").hidden = false;
-    const tick = () => { $("status-text").textContent = `Génération en cours… ${Math.round((Date.now() - started) / 1000)} s`; };
+    const tick = () => { $("status-text").textContent = `Generating… ${Math.round((Date.now() - started) / 1000)} s`; };
     tick();
     const timer = setInterval(tick, 1000);
 
@@ -797,7 +797,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       const response = await callApi(key, options, captured);
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
-        const title = payload && payload.title ? `${response.status} · ${payload.title}` : `Erreur ${response.status}`;
+        const title = payload && payload.title ? `${response.status} · ${payload.title}` : `Error ${response.status}`;
         const detail = payload ? [payload.detail, payload.code && `(code ${payload.code})`].filter(Boolean).join(" ") : "";
         showError(title, detail);
         return;
@@ -810,7 +810,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       renderResult(payload);
       $("result").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (error) {
-      showError("Requête impossible", error.message || String(error));
+      showError("Request failed", error.message || String(error));
     } finally {
       clearInterval(timer);
       button.disabled = false;
