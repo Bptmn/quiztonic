@@ -26,6 +26,9 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_dev-easy-single_e8401df7_nojudge` | 1.2.0 | dev | easy-single | `e8401df7` | `f1881641`* | 98.9% | 16.2% | 86.3% | - | 0.0014 | 120 | 14% |  |
 | 2026-12-07 | `2026-12-07_smoke-medium-single_44748ea0_nojudge` | 1.2.0 | smoke | medium-single | `44748ea0` | `e23357f5` | 100.0% | 10.0% | 75.0% | - | 0.0019 | 79 | 0% |  |
 | 2026-12-07 | `2026-12-07_dev-medium-single_44748ea0_nojudge` | 1.2.0 | dev | medium-single | `44748ea0` | `e23357f5`* | 100.0% | 18.6% | 89.3% | - | 0.0021 | 91 | 13% |  |
+| 2026-12-07 | `2026-12-07_smoke-hard-single_44748ea0_nojudge` | 1.2.0 | smoke | hard-single | `44748ea0` | `3da2a20d`* | 100.0% | 14.2% | 83.3% | - | 0.0030 | 115 | 0% |  |
+| 2026-12-07 | `2026-12-07_smoke-medium-single_ec54b189_nojudge` | 1.2.0 | smoke | medium-single | `ec54b189` | `2a87e106`* | 82.1% | 58.3% | 78.5% | - | 0.0046 | 119 | 0% |  |
+| 2026-12-07 | `2026-12-07_smoke-medium-single_47c6db2c_nojudge` | 1.2.0 | smoke | medium-single | `47c6db2c` | `0afb4ef3`* | 100.0% | 7.5% | 86.7% | - | 0.0021 | 80 | 0% |  |
 
 \* modifications non commitées au moment du run.
 

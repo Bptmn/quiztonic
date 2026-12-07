@@ -1,0 +1,523 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "référence LLM (Claude, deux passes à l'aveugle, arbitrée)",
+ "rule": "docs/research/scripts/levels_reference.py final",
+ "labels": {
+  "m2-0001": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00007: the first two orders enjoy fiscal privileges while the third estate bears most taxes; B true. A reverses the dues (owed to lords by the third estate). C: the clergy is the first order. D: nothing about nobles collecting the gabelle; the stated cause is privileges.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00007"
+   ]
+  },
+  "m2-0002": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00009: bad harvests raise the price of bread, the staple, and urban workers then spend more than half their wage on bread; with an unchanged wage less is left for other spending, B true. A, C, D contradict this consequence.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "b",
+    "d"
+   ]
+  },
+  "m2-0003": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00017: 17 June the deputies proclaim themselves the National Assembly, 20 June the Tennis Court Oath, then the king gives in and orders the other orders to join; B true, A, C, D have the wrong order.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "b",
+    "d"
+   ]
+  },
+  "m2-0004": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "The village framing is a thin new instance; D is nearly verbatim. Hesitated with medium (c).",
+   "rationale": "L00021: fear of aristocratic plots causes the Great Fear; peasants attack castles and burn the registers of seigneurial dues; D true. A is the Bastille in Paris (L00019), B the spring cahiers de doléances (L00015), C is not in the text; none is the rural reaction.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00021"
+   ]
+  },
+  "m2-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Hesitated with medium (d) since C draws on three short sentences; the core is two consecutive sentences matched by their words.",
+   "rationale": "L00027: Parisian women seeking bread march on Versailles, bring the royal family back to the Tuileries, and the king is now under the capital's watch; C true. A, B, D give causes the text does not give (L00025 abolition and Declaration are unrelated to the move).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "low",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_source": "arbitration"
+  },
+  "m2-0006": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00033: suffrage is censitary, only citizens paying a certain amount of tax may vote; a man paying none cannot, A true. B, C, D contradict this rule.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "c"
+   ]
+  },
+  "m2-0007": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00039: Valmy on 20 September 1792, and the next day the Convention abolishes royalty; B true. A: Tuileries on 10 August, Valmy weeks later. C: April 1792, not September, and no 'next day'. D: 1791 events (L00035).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00039"
+   ]
+  },
+  "m2-0008": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "The merchant scenario echoes the sentence closely (plafond de prix, coût de la vie); hesitated with medium (c), kept the lower level.",
+   "rationale": "L00043: the Convention sets a maximum price for goods, the loi du Maximum, against the high cost of living; B true. A, C, D are other measures (L00043, L00041) that do not set prices.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00043"
+   ]
+  },
+  "m2-0009": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "The stem adds that the assemblies 'control' the executive, a nuance the text lacks, but it does not change the answer. Hesitated with medium (a).",
+   "rationale": "L00049: the 1795 Constitution establishes the Directoire, led by five directors and two assemblies; B true. A and D are the two assemblies, not the regime; C is Bonaparte's regime after 1799 (L00051).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00049"
+   ]
+  },
+  "m2-0010": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00055: abolition decreed by the Convention in 1794, slavery re-established by Bonaparte in 1802, then definitively abolished in 1848; A true. B misplaces 1848 and Bonaparte, C says Bonaparte confirmed it, D attributes 1802 to the Convention.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "a"
+   ]
+  },
+  "m2-0011": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "The scenario restates the text's own case ('same pathogen appears again'); B is nearly verbatim.",
+   "rationale": "L00009: a few long-lived memory B and T cells remain and recognise the same pathogen quickly, with a faster, stronger response often before symptoms; B true. A: innate cells have no memory (L00007). C invents innate antibody production. D: most cells die (L00009).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00009"
+   ]
+  },
+  "m2-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00013: the vaccine makes antibodies and memory cells; the secondary response after a second exposure is faster and much larger, a booster reinforces memory; B true. A: the first dose produces antibodies. C: the response is faster, not the same pace. D: same antigen, secondary response.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "a",
+    "d"
+   ]
+  },
+  "m2-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00023: inactivated vaccines contain killed pathogens and are safe for people with weak immune systems; D true. A: several doses needed (L00023). B: live attenuated pathogens are living and need careful storage (L00021). C: live attenuated are not given to severely weakened people (L00021).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "low",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_source": "arbitration"
+  },
+  "m2-0014": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00027: toxoid vaccines are made from chemically inactivated toxins and teach the body to neutralise the toxin; A true. Conjugate, recombinant and subunit vaccines are defined differently at L00025.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "a"
+   ]
+  },
+  "m2-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "B is a light synonym rewording (less/smaller amount, robust/strong); hesitated with medium (a), kept the lower level.",
+   "rationale": "L00033: an adjuvant stimulates the immune system so that a smaller amount of antigen is enough for a strong response; B true. C describes stabilisers (L00033). A and D describe mRNA vaccines wrongly (L00029: mRNA does not enter the nucleus) and are not adjuvant roles.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00033"
+   ]
+  },
+  "m2-0016": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00039: threshold = 1 - 1/R0; with R0 = 8 it is 87.5 %, so B true. A is 1/R0, C is the R0 = 4 example, D is the measles figure.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "a",
+    "c"
+   ]
+  },
+  "m2-0017": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00043: phase 3 involves thousands to tens of thousands of participants, often against a placebo, and measures prevention; D true. Phase 1 is small/safety, phase 2 hundreds/dose, post-licensing monitoring collects adverse events.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "a",
+    "c"
+   ]
+  },
+  "m2-0018": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00049: a continuously mutating virus like influenza requires yearly review of circulating strains and a new composition; B true. A and D apply the measles logic (changes very little), contradicted for a mutating virus; C keeps the formula unchanged, contrary to the need for updates.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "c"
+   ]
+  },
+  "m2-0019": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00003: the archipelago, its inhabitants and all facts are invented, so C is true and A, B, D (field study, real archives, real observations) are contradicted.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00003"
+   ]
+  },
+  "m2-0020": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00003: everything is invented, so D is true; A, B, C (scientific, real, historical) are contradicted.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00003"
+   ]
+  },
+  "m2-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "The visitor framing does not change the task: the option reuses the sentence's words. Hesitated with medium (b, cause); kept the lower level.",
+   "rationale": "L00009: when warm air from the open sea meets the cold water of the Vaskel current, thick fog covers the islands almost every morning from June to September; B true. A, C, D give causes the text does not give and that contradict L00009 (cold current, warm air from the sea).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00009"
+   ]
+  },
+  "m2-0022": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "'presque chaque matin' is kept verbatim in D, which eases matching; hesitated with easy.",
+   "rationale": "L00009: warm sea air meeting the cold current gives thick fog almost every morning; D true. Summers are dry (A false), winters rarely frozen and the scene is summer fog (B false), fog contradicts a clear sky (C false).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "low",
+   "level_features": [
+    "L00009"
+   ],
+   "level_source": "arbitration"
+  },
+  "m2-0023": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00015: verrine survives only above 38 g/L and dies below it; 45 g/L is above, so C true and B false. Harvest is at the end of winter flowering (A false), it flowers in winter (D false).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "c"
+   ]
+  },
+  "m2-0024": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00015: below 38 g/L the stems blacken and the plant dies in one season; 30 g/L is below, so D true and A, B, C contradicted (it flowers in winter and dies, no adaptation).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "c"
+   ]
+  },
+  "m2-0025": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00021: Port-Hélice became capital because its deep port could take Orvade's ships and the largest verrine lagoons were nearby; D true. A adds a road to the continent for an island (L00005-L00007), B gives a wrong use of the port and the rights as reason, C says shallow port; all ruled out.",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "easy",
+   "level_confidence": "high",
+   "level_features": [
+    "L00021"
+   ]
+  },
+  "m2-0026": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "'suivis par une partie de la population' is a loose rewording of the government following; C is still clearly the intended and only defensible answer.",
+   "rationale": "L00029: glassmakers lost their harvests, moved to Ilvèse and Mirande (1744-1750) where new lagoons were planted, and the government followed 'à son tour' in 1752; C true. A: 31 g/L was Port-Hélice, not Mirande (L00027). B reverses the shift (salt water went north, L00027). D: Port-Hélice kept its port (L00029).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "b",
+    "d"
+   ]
+  },
+  "m2-0027": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00035: guardians of the tides may forbid harvesting when salinity falls below 40 g/L; 36 is below, so A true. B: the Council chooses its president (L00033); C: guardians are proportional to lights (L00033); D: measures are weekly (L00035).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "c"
+   ]
+  },
+  "m2-0028": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00039: the 1888 dike flooded the western lagoons with low-salinity sea water, harvest was forbidden for eleven years and production fell by half; D true. B says the lagoons dried up (contradicted), A invents a port closure, C: protection came in 1964 (L00041).",
+   "confidence": "high",
+   "source": "agreement",
+   "level": "medium",
+   "level_confidence": "high",
+   "level_features": [
+    "a",
+    "b"
+   ]
+  }
+ }
+}
