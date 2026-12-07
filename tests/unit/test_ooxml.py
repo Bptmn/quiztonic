@@ -2,6 +2,7 @@
 archive checks before any parser (N-14, DESIGN sections 4.6 and 4.7)."""
 
 import io
+import random
 import struct
 import zipfile
 
@@ -19,8 +20,9 @@ from quiztonic.ingestion.ooxml import (
     parse_xml,
 )
 from quiztonic.ingestion.sources import FileSource, ingest
-from tests.support.office import rezip
+from tests.support.office import docx_bytes, rezip
 from tests.support.open_formats import epub, odt
+from tests.support.timing import assert_fast
 
 DOCX, _ = docx("titre_styles")
 PPTX, _ = pptx("notes_tables")
@@ -371,3 +373,133 @@ def test_an_xml_part_whose_encoding_label_holds_a_nul_is_422_never_500(
 def test_xml_parts_in_utf8_or_utf16_are_read(part: bytes) -> None:
     check_archive(rezip(DOCX, {"word/custom.xml": part}), Limits())
     assert parse_xml(part).tag == "r"
+
+
+# python-docx and python-pptx parse every XML part of the package at once, with no cap of their
+# own: a 6 MB Word file of 1,000,000 paragraphs took 360 MB, and the 100 MB an archive may
+# decompress to would hold 50 million nodes. The node count reads the bytes: each "<" and "=".
+_NODES = b"<" * 410_000  # under 1 MiB: no ratio check, only the node count refuses it
+_CONTENT_TYPES = "[Content_Types].xml"
+
+
+def _with_types(data: bytes, *declarations: str, changes: dict[str, bytes] | None = None) -> bytes:
+    """``data`` with ``declarations`` (``<Override>``, ``<Default>``) added to its content types
+    and ``changes`` made to its entries."""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        types = archive.read(_CONTENT_TYPES).decode()
+    types = types.replace("</Types>", "".join(declarations) + "</Types>")
+    return rezip(data, {_CONTENT_TYPES: types.encode(), **(changes or {})})
+
+
+def test_word_and_powerpoint_xml_past_the_node_cap_are_413_before_any_parser() -> None:
+    rng = random.Random(5)  # noqa: S311 - deterministic test RNG
+    # Paragraphs of random revision ids: 4 times smaller deflated, under the ratio check.
+    body = "".join(f'<w:p w:rsidR="{rng.getrandbits(32):08X}"/>' for _ in range(210_000))
+    word = docx_bytes(body)
+    with pytest.raises(PayloadTooLarge, match="more than 400000 XML or HTML tags"):
+        assert_fast(lambda: check_archive(word, Limits()), before="360 MB for 1,000,000")
+    with pytest.raises(PayloadTooLarge, match="more than 400000"):
+        ingest(FileSource(data=word, filename="cours.docx"), Limits())
+    slides = rezip(
+        PPTX, {f"ppt/slides/slide{n}.xml": b"<p:sld/>" + _NODES[:100_000] for n in (1, 2, 3, 4, 5)}
+    )
+    with pytest.raises(PayloadTooLarge, match="more than 400000"):
+        ingest(FileSource(data=slides, filename="cours.pptx"), Limits())
+
+
+def test_the_node_cap_holds_for_all_the_xml_parts_together() -> None:
+    parts = {f"word/part{n}.xml": _NODES[:100_000] for n in range(3)}
+    check_archive(rezip(DOCX, parts), Limits())  # 300,000 and the parts of the file itself
+    parts["word/part3.xml"] = _NODES[:100_000]
+    with pytest.raises(PayloadTooLarge, match="more than 400000"):
+        check_archive(rezip(DOCX, parts), Limits())
+
+
+_MAIN = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+
+
+def _renamed_main_part(new_name: str) -> bytes:
+    """The Word file of the corpus with its main part moved to ``new_name``, as python-docx
+    still reads it: the relationship and the content type follow the part."""
+    with zipfile.ZipFile(io.BytesIO(DOCX)) as archive:
+        document = archive.read("word/document.xml")
+        rels = archive.read("_rels/.rels").decode()
+        types = archive.read(_CONTENT_TYPES).decode()
+    rels = rels.replace('Target="word/document.xml"', f'Target="{new_name}"')
+    types = types.replace('PartName="/word/document.xml"', f'PartName="/{new_name.upper()}"')
+    return rezip(
+        DOCX,
+        {
+            "word/document.xml": None,
+            new_name: document + b"<!--" + _NODES + b"-->",
+            "_rels/.rels": rels.encode(),
+            _CONTENT_TYPES: types.encode(),
+        },
+    )
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        _renamed_main_part("word/document.bin"),
+        _with_types(
+            DOCX,
+            '<Default Extension="BIN" ContentType="application/xml"/>',
+            changes={"word/extra.bin": _NODES},
+        ),
+        _with_types(
+            DOCX,
+            '<Override PartName="/word/extra.dat" ContentType="text/xml; charset=utf-8"/>',
+            changes={"word/extra.dat": _NODES},
+        ),
+    ],
+    ids=["main-part-renamed", "default-by-extension", "override-with-parameter"],
+)
+def test_a_part_declared_as_xml_counts_whatever_its_name(data: bytes) -> None:
+    # python-docx and python-pptx parse a part by the type its content types declare.
+    with pytest.raises(PayloadTooLarge, match="more than 400000"):
+        check_archive(data, Limits())
+
+
+def test_the_main_part_renamed_is_still_read_as_python_docx_reads_it() -> None:
+    renamed = _renamed_main_part("word/document.bin")
+    with zipfile.ZipFile(io.BytesIO(renamed)) as archive:
+        document = archive.read("word/document.bin")
+    smaller = rezip(renamed, {"word/document.bin": document.split(b"<!--")[0]})
+    check_archive(smaller, Limits())
+    text = ingest(FileSource(data=smaller, filename="cours.docx"), Limits()).text
+    assert text.startswith("Les listes en Python")
+
+
+def test_parts_not_declared_as_xml_are_not_counted() -> None:
+    # A picture holds "<" bytes by chance; python-docx and python-pptx never parse it.
+    picture = _with_types(DOCX, changes={"word/media/image1.png": _NODES * 2})
+    check_archive(picture, Limits())
+    # The type declared for the part's name wins over its extension's, as in python-docx.
+    overridden = _with_types(
+        DOCX,
+        '<Default Extension="bin" ContentType="application/xml"/>',
+        '<Override PartName="/word/extra.bin" ContentType="image/png"/>',
+        changes={"word/extra.bin": _NODES},
+    )
+    check_archive(overridden, Limits())
+
+
+def test_a_part_declared_as_xml_is_checked_like_an_xml_part_whatever_its_name() -> None:
+    typed = '<Override PartName="/word/extra.bin" ContentType="application/xml"/>'
+    with pytest.raises(DocumentUnreadable, match="another encoding than UTF-8 or UTF-16"):
+        check_archive(_with_types(DOCX, typed, changes={"word/extra.bin": UTF7}), Limits())
+    dtd = b'<!DOCTYPE r [<!ENTITY a "a">]><r/>'
+    with pytest.raises(DocumentUnreadable, match="declares a DTD"):
+        check_archive(_with_types(DOCX, typed, changes={"word/extra.bin": dtd}), Limits())
+    # Not declared as XML: never parsed, so neither checked.
+    check_archive(_with_types(DOCX, changes={"word/extra.bin": dtd + UTF7}), Limits())
+
+
+def test_the_corpus_word_and_powerpoint_files_stay_below_the_node_cap() -> None:
+    word = docx_bytes(
+        "".join(f"<w:p>{'<w:r><w:t>mot</w:t></w:r>' * 20}</w:p>" for _ in range(2_000))
+    )
+    check_archive(word, Limits())  # 2,000 paragraphs of 20 runs: about 130,000 nodes
+    check_archive(DOCX, Limits())
+    check_archive(PPTX, Limits())

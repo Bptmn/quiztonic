@@ -8,9 +8,10 @@ import pytest
 
 from quiztonic.config import Limits
 from quiztonic.domain.document import OcrTranscripts
-from quiztonic.domain.errors import DocumentTooShort, PdfNoTextLayer, TooManyPages
+from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort, PdfNoTextLayer, TooManyPages
 from quiztonic.ingestion.normalize import find_quote
 from quiztonic.ingestion.pdf import (
+    PdfPage,
     _is_scan_noise,
     _reads_badly,
     _unmapped_ratio,
@@ -19,6 +20,7 @@ from quiztonic.ingestion.pdf import (
     select_ocr_pages,
 )
 from quiztonic.ingestion.sources import FileSource, build_pdf_document, ingest
+from tests.support.timing import assert_fast
 
 FIXTURES = Path(__file__).parent.parent / "fixtures" / "pdf"
 RESEARCH = Path(__file__).parents[2] / "docs" / "research" / "fixtures"
@@ -263,3 +265,41 @@ def test_half_of_the_pages_lost_still_makes_a_quiz():
     texts = {2: OCR_TEXTS[2] * 3}
     doc = build("drawn.pdf", OcrTranscripts(texts=texts, failed=frozenset({3, 4})), min_chars=10)
     assert doc.stats.ocr_failed_pages == [3, 4] and doc.stats.ocr_pages == [2]
+
+
+# --- bounding the page texts before normalization ------------------------------------------
+
+
+def _pdf(pages: list[PdfPage], ocr: OcrTranscripts | None = None):
+    return build_pdf_document(pages, "f" * 64, Limits(), ocr)
+
+
+@pytest.mark.parametrize(
+    ("pages", "ocr", "message"),
+    [
+        # 4,000,000 characters, the most a text may hold before cleaning; 72 million in NFKC.
+        ([PdfPage(text="ﷺ" * 40_000)] * 100, None, "compatibility characters"),
+        ([PdfPage(text="mot " * 62_500)] * 20, None, "more than 4000000 characters before"),
+        (
+            [PdfPage(text=None, skip_reason="image")] * 30,
+            OcrTranscripts(texts={n: "ﷺ" * 10_000 for n in range(1, 31)}),
+            "compatibility characters",
+        ),
+    ],
+    ids=["text-layers-expanding", "text-layers-long", "transcripts-expanding"],
+)
+def test_page_texts_are_bounded_together_before_any_is_normalized(
+    pages: list[PdfPage], ocr: OcrTranscripts | None, message: str
+) -> None:
+    # Each page was normalized before the length check: 100 pages of 40,000 U+FDFA (a ligated
+    # word, 18 characters in NFKC) took 9 s and grew to 72 million characters.
+    with pytest.raises(DocumentTooLong, match=f"The text of the PDF holds .*{message}"):
+        assert_fast(lambda: _pdf(pages, ocr), before="9 s for 100 pages of 40,000")
+
+
+def test_a_long_pdf_with_ligatures_is_read() -> None:
+    page = "La réﬂexion du maître était déjà commencée. " * 54  # one ligature a sentence
+    document = _pdf([PdfPage(text=page)] * 100)
+    assert len(document.pages) == 100
+    assert 240_000 < document.stats.chars <= 250_000
+    assert "réflexion" in document.text

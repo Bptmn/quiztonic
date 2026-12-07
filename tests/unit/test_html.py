@@ -16,10 +16,14 @@ from quiztonic.ingestion.epub import book_markdown
 from quiztonic.ingestion.html import (
     _CODEC_OF_LABEL,
     _CODEC_OF_PYTHON_CODEC,
+    PAGE_MAX_ELEMENTS,
+    PAGE_MAX_NODES,
+    MarkupCount,
     _codec,
     _python_codec,
     clean,
     count_attributes,
+    count_markup,
     count_visible,
     decode_html,
     guess_codec,
@@ -28,7 +32,7 @@ from quiztonic.ingestion.html import (
     parse_html,
     tag_share,
 )
-from quiztonic.ingestion.sources import TextSource, ingest, ingest_page
+from quiztonic.ingestion.sources import FileSource, TextSource, ingest, ingest_page
 from quiztonic.ingestion.web import WebPage
 from tests.support.timing import assert_fast, assert_grows_linearly, best_time
 
@@ -444,6 +448,165 @@ def test_the_count_is_the_attributes_of_the_tree_libxml2_builds() -> None:
         else:
             built = sum(len(element.attrib) for element in tree.iter())
         assert count_attributes(html) == built, html
+
+
+# Pages that trafilatura reads in minutes, or in gigabytes: a flood of short paragraphs (100,000,
+# 2 MB, took 14 s, growing faster than linearly) and tags of 31 attributes, under the pair
+# budget (5 MB took 2 GB).
+_PARAGRAPHS = "<p>a</p>" * 650_000  # 5.2 MB, what a fetch reads
+_ATTRIBUTES = ("<i " + " ".join(f"a{i}" for i in range(31)) + ">x</i>") * 40_000  # 5 MB
+
+
+def _page_paths(html: str) -> list[Callable[[], object]]:
+    """The ways a page reaches the extractor: an address, pasted text, a text file."""
+    return [
+        lambda: ingest_page(WebPage(url="https://exemple.org/", body=html.encode()), Limits()),
+        lambda: ingest(TextSource(text=html, format="plain"), Limits()),
+        lambda: ingest(FileSource(data=html.encode(), filename="page.txt"), Limits()),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("html", "match", "before"),
+    [
+        (_PARAGRAPHS, "more than 50000 HTML elements,", "minutes"),
+        (_ATTRIBUTES, "more than 200000 HTML elements and attributes", "5.5 s and 2 GB"),
+    ],
+    ids=["paragraphs", "attributes"],
+)
+def test_pages_too_large_for_the_extractor_are_413_on_every_path(
+    html: str, match: str, before: str
+) -> None:
+    for read in _page_paths(html):
+        with pytest.raises(PayloadTooLarge, match=match):
+            assert_fast(read, before=before)
+
+
+def test_a_pasted_flood_of_20_mb_is_refused_as_soon_as_the_count_passes_the_cap() -> None:
+    # The count stops at the first element past the cap: counting 2,500,000 took 0.7 s.
+    html = "<html><body>" + "<p>a</p>" * 2_500_000 + "</body></html>"
+    with pytest.raises(PayloadTooLarge, match="HTML elements"):
+        assert_fast(lambda: html_to_markdown(html), before="minutes", ceiling_s=1.0)
+
+
+def test_the_page_caps_hold_at_their_exact_values() -> None:
+    def page(elements: int, attributes: int = 0) -> str:
+        """``<html>`` and ``<body>``, then tags, the first ``attributes`` of them with one."""
+        plain = elements - 2 - attributes
+        return f"<html><body>{'<b a>x</b>' * attributes}{'<b>x</b>' * plain}</body></html>"
+
+    at_the_cap = page(PAGE_MAX_ELEMENTS)
+    assert count_markup(at_the_cap) == MarkupCount(PAGE_MAX_ELEMENTS, 0)
+    count_markup(at_the_cap, max_elements=PAGE_MAX_ELEMENTS, max_nodes=PAGE_MAX_NODES)
+    with pytest.raises(PayloadTooLarge, match="HTML elements,"):
+        count_markup(page(PAGE_MAX_ELEMENTS + 1), max_elements=PAGE_MAX_ELEMENTS)
+    nodes = page(40_000, attributes=30_000)
+    assert count_markup(nodes) == MarkupCount(40_000, 30_000)
+    count_markup(nodes, max_nodes=70_000)
+    with pytest.raises(PayloadTooLarge, match="elements and attributes"):
+        count_markup(nodes, max_nodes=69_999)
+
+
+def test_real_pages_stay_far_below_the_page_caps() -> None:
+    # The largest real pages measured hold 28,000 elements and 102,000 elements and attributes.
+    for path in (WIKIPEDIA, CREATIVE_COMMONS, PHOTOSYNTHESE):
+        count = count_markup(decode_html(path.read_bytes()))
+        assert count.elements < PAGE_MAX_ELEMENTS / 10
+        assert count.elements + count.attributes < PAGE_MAX_NODES / 10
+        assert page(path)
+
+
+@pytest.mark.parametrize(
+    "template",
+    [
+        "<!--<script>-->{}",
+        '<!-- <a x=" -->{} <i x="">',
+        '</x a="<script>">{}',
+        '<textarea><a x="</textarea>{}"',
+        '<title><a x="</title>{}"',
+        '<script><!--<script></script><a x="</script>{}"',
+        "<?x <script> ?>{}",
+        '<!DOCTYPE x "<script>">{}',
+        "<svg><![CDATA[<script>]]></svg>{}",
+        "</html>{}",
+        "<frameset></frameset>{}",
+    ],
+    ids=[
+        "comment",
+        "quote-in-comment",
+        "end-tag",
+        "textarea",
+        "title",
+        "script-escape",
+        "processing-instruction",
+        "doctype",
+        "cdata",
+        "after-the-end",
+        "frameset",
+    ],
+)
+def test_no_construct_hides_elements_from_the_page_count(template: str) -> None:
+    # The elements are counted by libxml2's tokenizer, which builds the tree from the same
+    # events: what it builds, it counts.
+    html = template.format("<b>x</b>" * (PAGE_MAX_ELEMENTS + 10))
+    with pytest.raises(PayloadTooLarge, match="HTML elements"):
+        assert_fast(lambda: html_to_markdown(html), before="seconds to minutes")
+
+
+_ELEMENT_PIECES = [
+    *_PIECES,
+    "</p>",
+    "<li>",
+    "<table>",
+    "<tr>",
+    "<td x=1>",
+    "</td>",
+    "<html a=1>",
+    "<body>",
+    "<head>",
+    "</body>",
+    "</html>",
+    "<br>",
+    "</br>",
+    "<b>",
+    "</b>",
+    "<frameset>",
+    "<frame>",
+    "<select>",
+    "<option>",
+    "<math>",
+    "<template>",
+    "<a>",
+    "<form>",
+    "<image>",
+    "<nobr>",
+    "<dd>",
+    "<h1>",
+    "</h1>",
+    "<col>",
+    "<caption>",
+    "<base>",
+    "<meta>",
+]
+
+
+def _built(html: str) -> MarkupCount:
+    """The elements and attributes of the tree libxml2 builds, the root's siblings included
+    (what comes after ``</html>``, which ``iter`` from the root never reaches)."""
+    try:
+        root = lxml.html.document_fromstring(html)
+    except etree.ParserError:  # all of it swallowed: a comment never closed, for one
+        return MarkupCount(0, 0)
+    tops = [*reversed(list(root.itersiblings(preceding=True))), root, *root.itersiblings()]
+    elements = [e for top in tops for e in top.iter() if isinstance(e.tag, str)]
+    return MarkupCount(len(elements), sum(len(e.attrib) for e in elements))
+
+
+def test_the_count_is_the_elements_of_the_tree_libxml2_builds() -> None:
+    rng = random.Random(43)  # noqa: S311 - deterministic test RNG
+    for _ in range(1_000):
+        html = "".join(rng.choice(_ELEMENT_PIECES) for _ in range(rng.randint(1, 20)))
+        assert count_markup(html) == _built(html), html
 
 
 def _nested_superscripts(depth: int) -> lxml.html.HtmlElement:

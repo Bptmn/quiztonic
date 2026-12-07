@@ -31,7 +31,11 @@ from quiztonic.ingestion.html import decode_html, html_to_markdown, looks_like_h
 from quiztonic.ingestion.image import read_image
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.lines import mark_text_line_breaks
-from quiztonic.ingestion.normalize import check_length_before_normalizing, normalize_text
+from quiztonic.ingestion.normalize import (
+    check_length_before_normalizing,
+    check_texts_before_normalizing,
+    normalize_text,
+)
 from quiztonic.ingestion.opendocument import read_odp, read_odt
 from quiztonic.ingestion.pdf import (
     IMAGE,
@@ -172,8 +176,18 @@ def build_paged_document(
     A page with an OCR transcript takes it, normalized like plain text (``mark_text_line_breaks``
     then ``normalize_text``), with ``origin="ocr"``. A page OCR did not read keeps its text
     layer when it has one (damaged or poor, but better than nothing), else is skipped.
+
+    Every text that may be normalized, transcripts and text layers, is bounded together before
+    the first is (``check_texts_before_normalizing``, 413 ``document_too_long``): a page of
+    ligated words (U+FDFA, 18 characters once normalized) costs no more than its length allows.
     """
     transcripts = ocr or OcrTranscripts()
+    check_texts_before_normalizing(
+        [transcripts.texts[n] for n in range(1, len(pages) + 1) if n in transcripts.texts]
+        + [raw.text for raw in pages if raw.text is not None],
+        limits.max_chars,
+        what=f"The text of {paged.whole}",
+    )
     parts: list[str] = []
     spans: list[Page] = []
     offset = 0
