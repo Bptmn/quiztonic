@@ -1,4 +1,9 @@
-"""Text normalization (DESIGN section 4.3) and tolerant quote lookup."""
+"""Text normalization (DESIGN section 4.3) and tolerant quote lookup.
+
+Every source ends as one normalized text (NFKC, straight quotes, no control characters,
+wrapped lines joined), the text whose offsets passages and citations point into. Normalizing
+once, before segmentation, is what lets a quote the model copies be found again exactly.
+"""
 
 import re
 import unicodedata
@@ -17,7 +22,7 @@ _LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
 # and the tab; a carriage return is already a newline when this runs.
 _CONTROLS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]")
 
-# choix par défaut (F-41): a text may hold RAW_FACTOR times the maximum characters before
+# default choice (F-41): a text may hold RAW_FACTOR times the maximum characters before
 # normalization, and after its compatibility characters are expanded (NFKC, which makes up to
 # 18 characters of one: U+FDFA). Past it, no cleaning brings it back under the maximum, and
 # normalizing it costs for nothing: 20 MB of U+FDFA took 36 s and 3 GB.

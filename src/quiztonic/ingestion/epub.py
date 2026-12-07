@@ -125,14 +125,14 @@ _MAX_SPAN = 64
 _MAX_LIST_INDENT = 10
 _MAX_START = 1_000_000
 _CELL_COST = 3  # a table cell's " | " separator
-# choix par défaut (F-41): a document holding at least this many links to other documents of
-# the book, which make up this share of its visible characters, is a table of contents.
-# choix par défaut (F-41): the tags and attributes of a whole book, half the cap of an
+# default choice (F-41): the tags and attributes of a whole book, half the cap of an
 # OpenDocument file (``ooxml.MARKUP_MAX_NODES``): a book is walked three times (cleaning, the
 # table of contents check, the writer), and a book of empty elements at this cap is read in
-# about 0.7 s. The corpus' largest book counts 16,000; a book with more would hold more text
-# than twice ``limits.max_chars`` long before.
+# about 0.7 s. The corpus' largest book counts 16,000; a real book would pass twice
+# ``limits.max_chars`` of text long before it reached this cap.
 _BOOK_MAX_NODES = 200_000
+# default choice (F-41): a document holding at least this many links to other documents of
+# the book, which make up this share of its visible characters, is a table of contents.
 _TOC_MIN_LINKS = 5
 _TOC_LINKED_SHARE = 0.8
 
