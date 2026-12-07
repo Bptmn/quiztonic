@@ -3,7 +3,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from quiztonic.config import Settings, model_family
+from quiztonic.config import GenerationSettings, Settings, model_family
+from quiztonic.domain.options import QuizOptions
 
 HASH_A = "a" * 64
 HASH_B = "0123456789abcdef" * 4
@@ -47,8 +48,8 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.generation.blind_timeout_s == 60
     assert s.limits.max_chars == 250_000
     assert s.generation.deadline_s == 120
-    # The 10-question reference quiz runs its whole first wave at once (Task 12b).
-    assert s.generation.max_concurrency == 10
+    # The largest quiz runs its whole first wave at once (DESIGN C-52, docs/research/LATENCY.md).
+    assert s.generation.max_concurrency == 20
     assert s.openrouter_data_collection == "deny"
     assert s.openrouter_zdr is False
     assert s.openrouter_api_key.get_secret_value() == "sk-or-test"
@@ -285,3 +286,9 @@ def test_demo_review_dir_is_off_by_default_and_read_from_its_variable(
     monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIRR", str(tmp_path))
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_largest_quiz_runs_its_first_wave_at_once() -> None:
+    """A slot waiting for a free task delays the whole quiz (docs/research/LATENCY.md)."""
+    largest = next(m.le for m in QuizOptions.model_fields["count"].metadata if hasattr(m, "le"))
+    assert GenerationSettings().max_concurrency >= largest

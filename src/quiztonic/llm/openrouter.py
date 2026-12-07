@@ -30,8 +30,9 @@ from pydantic import SecretStr
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
+from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.ocr import OCR_TEMPERATURE
-from quiztonic.llm.port import ModelOutputError, ModelSet, T
+from quiztonic.llm.port import ModelOutputError, ModelSet, StructuredModel, T
 from quiztonic.llm.upstream import is_credit_limit
 
 logger = structlog.get_logger("quiztonic.llm")
@@ -220,11 +221,14 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         )
 
     reasoning = settings.reasoning
+    verification: StructuredModel = build(
+        settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
+    )
+    if settings.generation.verification_hedge_s is not None:  # DESIGN C-52
+        verification = HedgedModel(verification, after_s=settings.generation.verification_hedge_s)
     return ModelSet(
         generation=build(settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation),
-        verification=build(
-            settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
-        ),
+        verification=verification,
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
         blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
         ocr=build(
