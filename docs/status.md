@@ -5,7 +5,7 @@
 ## In short
 
 - **The MVP shipped** on 2026-11-27. Iteration 1 is about the cost and quality of the questions, and the input formats.
-- **Reference documents:** [PRD](../PRD.md) 0.31 (what and why) and [DESIGN](../DESIGN.md) 0.53 (how), both in French until the [migration](migration.md) splits them into English topic pages.
+- **Reference documents:** [PRD](../PRD.md) 0.31 (what and why) and [DESIGN](../DESIGN.md) 0.54 (how), both in French until the [migration](migration.md) splits them into English topic pages.
 - **The quality bench's `dev` split has a recent reference** (2026-12-07, three runs of configuration `801e2fcf`): 99.8 % of questions delivered, $0.0020 per question, slowest quiz 81 s on average (95, 79 and 69 s), under the 90 s of requirement N-7. The deciding-quotes rule, switched on since and measured on hard and medium questions only, leaves this reference one change behind the code: redo it at the next milestone. The `test` split has no valid reference (see "Bench references").
 - **The quality phase started with easy single-answer questions, and their baseline is measured** (2026-12-04, $0.62): 100 % delivered, 3 defects out of 182 according to a model-made reference, about $0.001 per question, 45 s at worst.
   - The weak point is guessability: 8 questions in 10 can be answered without reading the document.
@@ -25,7 +25,7 @@
 | Document | Version | Latest change |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.31 | F-31: document text masked in traces by default, the full text becomes the option; before that, Q-15 (genuinely hard questions): third fix tried, with no effect (0.30) |
-| [DESIGN.md](../DESIGN.md) | 0.53 | A demo review's figures sent as feedback on the quiz's LangSmith trace (0.53); before that, document text masked in traces by default (0.52, C-57); `quiztonic reviews summary --share`: a tester's review summary without the text of their documents (0.51); before that, real OpenRouter cost and a configuration fingerprint in every LangSmith trace (0.50, C-56); deciding quotes on by default (0.49, C-55); hedged verification calls on by default (0.48, C-54) |
+| [DESIGN.md](../DESIGN.md) | 0.54 | Recorded quality-bench runs mirrored into LangSmith experiments, `quiztonic quality publish` (0.54, C-58); a demo review's figures sent as feedback on the quiz's LangSmith trace (0.53); before that, document text masked in traces by default (0.52, C-57); `quiztonic reviews summary --share`: a tester's review summary without the text of their documents (0.51); before that, real OpenRouter cost and a configuration fingerprint in every LangSmith trace (0.50, C-56); deciding quotes on by default (0.49, C-55); hedged verification calls on by default (0.48, C-54) |
 | Quality bench ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Frozen since 2026-12-03: 33 documents, `dev` and `test` splits; versions 1.1 and 1.2 add the verifier reference and the Belebele questions |
 
 The detailed history is at the end of each document.

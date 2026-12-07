@@ -1,7 +1,7 @@
 .PHONY: install lint format typecheck test run demo \
 	reading-fetch reading-check reading-bench-check \
 	quality-fetch quality-verify quality-estimate quality-smoke quality-dev quality-test \
-	quality-compare \
+	quality-compare quality-publish \
 	eval corpus corpus-check bench-fetch bench-verify bench-check bench-estimate bench-smoke \
 	bench-dev bench-test bench-compare
 
@@ -97,6 +97,11 @@ quality-test:
 quality-compare:
 	uv run quiztonic quality compare $(foreach f,$(BASE),--baseline $(f)) \
 		$(foreach f,$(CAND),--candidate $(f))
+
+# Mirror recorded runs into LangSmith experiments, nothing generated (free; one long-lived trace
+# per document): make quality-publish RUN="evals/results/bench-v1/runs/<a>.json ..." ARGS=--yes
+quality-publish:
+	uv run $(ENV_FILE) quiztonic quality publish $(RUN) $(ARGS)
 
 # Former names, kept for one version (DESIGN C-37). `make eval` ran the retired mini suite; it
 # now runs the quality bench smoke tier, which holds the same kind of documents, under a budget.
