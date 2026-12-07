@@ -288,13 +288,30 @@ class ArchiveRules:
     max_nodes: int | None = None
 
 
+def _xml_name(name: str) -> bool:
+    return name.lower().endswith(_XML_SUFFIXES)
+
+
+def _xml_type(content_type: str) -> bool:
+    """Whether a declared content type is XML: it ends in ``xml``, its parameters left out
+    (``application/xml``, ``...document.main+xml``, ``text/xml; charset=utf-8``)."""
+    return content_type.split(";")[0].strip().lower().endswith("xml")
+
+
+def office_xml_part(name: str, content_type: str) -> bool:
+    """Whether ``check_archive`` bounds and checks the part ``name`` (its archive entry) of a
+    Word or PowerPoint file, declared as ``content_type``, as XML: by its name or by its type.
+    A reader parses no other part as XML: it would read nodes that nothing counted."""
+    return _xml_name(name) or _xml_type(content_type)
+
+
 OFFICE_RULES = ArchiveRules(
     markers=_DTD_MARKERS,
-    scanned=lambda name: name.lower().endswith(_XML_SUFFIXES),
+    scanned=_xml_name,
     what="declares a DTD or an entity, which Office never writes",
     embedded=_EMBEDDED_PACKAGE,
     advice=_SAVE_AGAIN,
-    xml_parts=lambda name: name.lower().endswith(_XML_SUFFIXES),
+    xml_parts=_xml_name,
     typed_parts=True,
     max_nodes=MARKUP_MAX_NODES,
 )
@@ -479,7 +496,7 @@ def _typed_xml_parts(archive: zipfile.ZipFile, names: Iterable[str], advice: str
         kind = overrides.get("/" + name.lower())
         if kind is None:
             kind = defaults.get(_extension(name))
-        if kind is not None and kind.split(";")[0].strip().lower().endswith("xml"):
+        if kind is not None and _xml_type(kind):
             typed.append(name)
     return typed
 

@@ -31,7 +31,12 @@ from lxml import etree
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentUnreadable, QuizTonicError
-from quiztonic.ingestion.ooxml import check_archive, markdown_table, parse_xml
+from quiztonic.ingestion.ooxml import (
+    check_archive,
+    markdown_table,
+    office_xml_part,
+    parse_xml,
+)
 
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 _M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
@@ -366,13 +371,23 @@ def _join(blocks: list[_Block]) -> str:
 
 
 def _part_root(document: docx.document.Document, reltype: str) -> etree._Element | None:
-    """The XML root of the part related to the main document by ``reltype``, if any."""
+    """The XML root of the part related to the main document by ``reltype``, if any.
+
+    python-docx parses the parts of the types it knows (styles, numbering); this parses the
+    others (footnotes, endnotes), but only a part ``check_archive`` counted and checked as XML
+    (``office_xml_part``). Another one, a ``.bin`` part declared as bytes, is left out as if
+    absent: nothing bounded its nodes.
+    """
     for rel in document.part.rels.values():
         if rel.reltype != reltype or rel.is_external:
             continue
         part = rel.target_part
         element = getattr(part, "element", None)
-        return element if element is not None else parse_xml(part.blob)
+        if element is not None:
+            return element
+        if not office_xml_part(str(part.partname).removeprefix("/"), part.content_type):
+            return None
+        return parse_xml(part.blob)
     return None
 
 

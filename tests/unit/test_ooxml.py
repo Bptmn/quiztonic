@@ -16,6 +16,7 @@ from quiztonic.ingestion.ooxml import (
     UnreadPackage,
     check_archive,
     markdown_table,
+    office_xml_part,
     package_format,
     parse_xml,
 )
@@ -459,6 +460,58 @@ def test_a_part_declared_as_xml_counts_whatever_its_name(data: bytes) -> None:
     # python-docx and python-pptx parse a part by the type its content types declare.
     with pytest.raises(PayloadTooLarge, match="more than 400000"):
         check_archive(data, Limits())
+
+
+@pytest.mark.parametrize(
+    ("name", "declarations", "content_type", "xml"),
+    [
+        (
+            "word/f.bin",
+            ['<Default Extension="bin" ContentType="application/octet-stream"/>'],
+            "application/octet-stream",
+            False,
+        ),
+        (
+            "word/f.bin",
+            ['<Default Extension="BIN" ContentType="application/xml"/>'],
+            "application/xml",
+            True,
+        ),
+        (
+            "word/f.bin",
+            ['<Override PartName="/WORD/F.BIN" ContentType="text/xml; charset=utf-8"/>'],
+            "text/xml; charset=utf-8",
+            True,
+        ),
+        (
+            "word/f.bin",
+            [
+                '<Override PartName="/word/f.bin" ContentType="image/png"/>',
+                '<Default Extension="bin" ContentType="application/xml"/>',
+            ],
+            "image/png",
+            False,
+        ),
+        (
+            "word/f.XML",
+            ['<Override PartName="/word/f.XML" ContentType="image/png"/>'],
+            "image/png",
+            True,
+        ),
+    ],
+)
+def test_the_parts_a_reader_may_parse_are_the_parts_check_archive_counts(
+    name: str, declarations: list[str], content_type: str, xml: bool
+) -> None:
+    # word.py parses a part python-docx leaves as bytes only if office_xml_part says so: the
+    # same rule must make check_archive count its nodes, or a reader parses what nothing bounded.
+    assert office_xml_part(name, content_type) is xml
+    flooded = _with_types(DOCX, *declarations, changes={name: _NODES})
+    if xml:
+        with pytest.raises(PayloadTooLarge, match="more than 400000"):
+            check_archive(flooded, Limits())
+    else:
+        check_archive(flooded, Limits())
 
 
 def test_the_main_part_renamed_is_still_read_as_python_docx_reads_it() -> None:
