@@ -52,7 +52,13 @@ from quiztonic.ingestion.web import PageFetcher, safe_host
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import OcrRun, transcribe_pages
 from quiztonic.llm.port import ModelSet, VisionModel
-from quiztonic.observability.tracing import TAGS, graph_config, trace_metadata
+from quiztonic.observability.tracing import (
+    TAGS,
+    config_hash,
+    graph_config,
+    outcome_metadata,
+    trace_metadata,
+)
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
 from quiztonic.retrieval.index import PassageIndex
 
@@ -307,6 +313,8 @@ class QuizService:
         # Fetches web pages by address (F-6); tests give one with a fake resolver.
         self._fetcher = fetcher or PageFetcher(settings.web)
         self._graph = build_graph(settings.generation)
+        # The quality bench's configuration fingerprint, in every trace (DESIGN section 14).
+        self._config_hash = config_hash(settings)
 
     async def generate(
         self,
@@ -408,6 +416,7 @@ class QuizService:
                     models=settings.models,
                     reasoning=settings.reasoning,
                     seed=seed,
+                    config=self._config_hash,
                 )
             )
         language, check_language = quiz_language(options, document)
@@ -457,7 +466,9 @@ class QuizService:
                 state = await self._graph.ainvoke(
                     {},
                     graph_config(
-                        tracker=tracker, max_concurrency=settings.generation.max_concurrency
+                        tracker=tracker,
+                        max_concurrency=settings.generation.max_concurrency,
+                        config=self._config_hash,
                     ),
                     context=ctx,
                 )
@@ -488,12 +499,23 @@ class QuizService:
             if run is not None:
                 run.add_metadata({"cost": cost.model_dump(mode="json"), "requested": options.count})
         if run is not None:
+            report = result.report
             run.add_metadata(
                 {
-                    "delivered": result.report.delivered,
-                    "partial_reason": result.report.partial_reason,
+                    **outcome_metadata(
+                        delivered=report.delivered,
+                        requested=report.requested,
+                        latency_ms=report.latency_ms,
+                        first_pass_rejections=report.first_pass_rejections,
+                    ),
+                    "partial_reason": report.partial_reason,
                     "cost_usd": cost.total_usd,
                     "cost_complete": cost.complete,
                 }
             )
+            # Each model call carries its own cost (CostedChatOpenRouter). The embeddings are
+            # plain HTTP requests without a run: their cost is the root run's own (DESIGN C-7).
+            embeddings = cost.by_task.get("embeddings")
+            if embeddings is not None and embeddings.cost_usd:
+                run.set(usage_metadata={"total_cost": embeddings.cost_usd})
         return result
