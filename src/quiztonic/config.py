@@ -1,4 +1,9 @@
-"""Application settings (DESIGN section 13)."""
+"""Application settings, read from ``QUIZTONIC_*`` environment variables (DESIGN section 13).
+
+Every setting has a working default except the OpenRouter key and the client key hashes. Model
+families are checked at startup: a generator and verifier of the same family would share blind
+spots, which defeats the second check (PRD D7).
+"""
 
 import re
 from pathlib import Path
@@ -27,6 +32,7 @@ _SHA256_HEX = re.compile(r"[0-9a-f]{64}")
 
 
 def _split_commas(value: object) -> object:
+    """Read a comma-separated variable as a list; anything else goes to pydantic unchanged."""
     if isinstance(value, str):
         return [item.strip() for item in value.split(",") if item.strip()]
     return value
@@ -46,6 +52,9 @@ class _NestedSettings(BaseModel):
 
 
 class ModelSettings(_NestedSettings):
+    """OpenRouter model id per task (``QUIZTONIC_MODELS__<TASK>``); the judge serves the
+    measurements only."""
+
     generation: str = "anthropic/claude-haiku-5.5"
     verification: str = "openai/gpt-oss-120b"
     embeddings: str = "openai/text-embedding-3-small"
@@ -104,6 +113,8 @@ class ReasoningSettings(_NestedSettings):
 
 
 class Limits(_NestedSettings):
+    """Input bounds (N-14): a source above one of them is refused before any model call."""
+
     max_file_mb: int = Field(default=20, ge=1)
     max_pages: int = Field(default=100, ge=1)
     max_chars: int = Field(default=250_000, ge=1)
@@ -111,9 +122,10 @@ class Limits(_NestedSettings):
     # Pages sent to OCR in one request (F-35): above it, pages without a usable text layer get
     # a 413 before any spend (DESIGN section 4.6).
     max_ocr_pages: int = Field(default=30, ge=1)
-    # Word and PowerPoint archives, checked before any parsing (N-14, DESIGN section 4.6): the
-    # entries, the bytes decompressed (counted while reading) and the compression ratio of an
-    # entry above 1 MiB decompressed. Above any of them, 413 payload_too_large.
+    # ZIP-based files (Word, PowerPoint, OpenDocument, EPUB), checked before any parsing (N-14,
+    # DESIGN section 4.6): the entries, the bytes decompressed (counted while reading) and the
+    # compression ratio of an entry above 1 MiB decompressed. Above any of them, 413
+    # payload_too_large.
     max_archive_entries: int = Field(default=2000, ge=1)
     max_archive_mb: int = Field(default=100, ge=1)
     max_archive_ratio: int = Field(default=100, ge=1)
@@ -126,6 +138,14 @@ class Limits(_NestedSettings):
 
 
 class GenerationSettings(_NestedSettings):
+    """Graph budgets and quality levers (DESIGN sections 7 to 9).
+
+    ``deadline_s`` bounds a whole request. ``attempt_budget_factor`` times the question count is
+    the number of generation attempts the request may make, regenerations included;
+    ``max_regenerations`` caps the retries of one slot. No attempt starts with less than
+    ``min_attempt_s`` left before the deadline.
+    """
+
     deadline_s: float = Field(default=120, gt=0)
     attempt_budget_factor: float = Field(default=2.0, gt=0)
     max_regenerations: int = Field(default=2, ge=0)
@@ -208,7 +228,7 @@ class DemoSettings(_NestedSettings):
     """The local demo page (``GET /demo``) and its review mode (DESIGN C-49).
 
     ``review_dir`` turns the review mode on: the page then shows a review block under each
-    question and saves the owner's judgments, with a copy of the source, in that folder
+    question and saves the reviewer's judgments, with a copy of the source, in that folder
     (``POST /demo/reviews``). Unset (the default), the page is the plain test page and the
     route does not exist. ``start_demo.sh`` sets it to ``.reviews/`` in the main checkout,
     which git and Docker ignore.
@@ -225,6 +245,8 @@ class DemoSettings(_NestedSettings):
 
 
 class Settings(BaseSettings):
+    """Root settings; nested groups read ``QUIZTONIC_<GROUP>__<NAME>``."""
+
     model_config = SettingsConfigDict(
         env_prefix="QUIZTONIC_",
         env_nested_delimiter="__",

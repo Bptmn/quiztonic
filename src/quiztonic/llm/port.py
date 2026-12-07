@@ -1,4 +1,7 @@
-"""Model-access port: what the generation graph needs from an LLM, independent of the vendor."""
+"""Model-access port: what the generation graph needs from an LLM, independent of the vendor.
+
+``llm.openrouter`` implements it for real; tests pass scripted fakes with the same shape.
+"""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -27,7 +30,14 @@ class StructuredModel(Protocol):
         *,
         timeout_s: float,
         tags: Sequence[str],
-    ) -> T: ...
+    ) -> T:
+        """Return the parsed answer; ``tags`` carry ``task:*`` for cost accounting.
+
+        Raises ``ModelOutputError`` for a cut-off or unparsable answer, ``TimeoutError`` past
+        ``timeout_s``, and a domain error (``UpstreamUnavailable``, ``CreditLimitReached``) for
+        a provider failure.
+        """
+        ...
 
 
 class VisionModel(Protocol):
@@ -53,8 +63,10 @@ class VisionModel(Protocol):
 
 @dataclass(frozen=True)
 class ModelSet:
+    """One model per task, routed by ``QUIZTONIC_MODELS__<TASK>`` (DESIGN section 10.2)."""
+
     generation: StructuredModel
     verification: StructuredModel
     judge: StructuredModel
     blind: StructuredModel  # blind check of undetermined options (DESIGN section 9.3)
-    ocr: VisionModel | None = None  # OCR of PDF pages without usable text (DESIGN section 4.2)
+    ocr: VisionModel | None = None  # OCR of pages without usable text (DESIGN section 4.2)

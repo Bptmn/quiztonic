@@ -7,6 +7,8 @@ from typing import Literal
 
 @dataclass(frozen=True)
 class TextSource:
+    """Text sent in the JSON body; ``format`` says whether Markdown headings make sections."""
+
     text: str
     format: Literal["plain", "markdown"]
 

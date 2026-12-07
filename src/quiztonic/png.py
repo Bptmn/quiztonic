@@ -39,7 +39,7 @@ def encode_png(gray: npt.NDArray[np.uint8]) -> bytes:
 
 
 def decode_png(data: bytes) -> npt.NDArray[np.uint8]:
-    """Decode a PNG written by ``encode_png`` (8-bit grayscale, one IDAT, "Up" filter)."""
+    """Decode a PNG written by ``encode_png`` (8-bit grayscale, "Up" filter on every row)."""
     if not data.startswith(_PNG_SIGNATURE):
         raise ValueError("not a PNG file")
     position, header, compressed = len(_PNG_SIGNATURE), b"", b""

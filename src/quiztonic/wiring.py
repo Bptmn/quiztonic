@@ -1,4 +1,8 @@
-"""Real-world wiring shared by the API lifespan and the evaluation CLI."""
+"""Real dependencies (HTTP client, model catalog, models, embeddings), built once.
+
+The API lifespan and the measurement commands share this wiring; tests skip it and pass fakes
+to ``create_app`` or ``QuizService`` instead.
+"""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -25,6 +29,8 @@ HTTP_TIMEOUT_S = 30.0
 
 @dataclass(frozen=True)
 class Wiring:
+    """What ``open_wiring`` yields: the service and the dependencies it was built from."""
+
     service: QuizService
     models: ModelSet
     embeddings: TrackableEmbeddings
