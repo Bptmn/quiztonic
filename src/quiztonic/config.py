@@ -163,6 +163,11 @@ class GenerationSettings(_NestedSettings):
     # each distractor's role) in its structured output, and a free precheck rejects a grid
     # where one fact alone rules out every distractor (generation.grid, prompts/hard_grid.md).
     hard_grid: bool = False
+    # DESIGN C-55: a rule appended to the generation system prompt: each correct option's quotes
+    # hold the words that decide it, as whole sentences, not the context around them
+    # (prompts/deciding_quotes.md). Same text for every slot, so the prompt cache holds. On by
+    # default: it cuts quotes that do not prove the answer by two thirds on hard questions.
+    deciding_quotes: bool = True
 
 
 class OcrSettings(_NestedSettings):

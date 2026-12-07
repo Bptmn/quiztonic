@@ -138,7 +138,7 @@ def _settings(**generation: Any) -> Settings:
 
 
 def test_the_verification_hedge_is_on_by_default_at_20_s() -> None:
-    """DESIGN C-new: adopted on three paid ``dev`` runs (docs/research/LATENCY.md, section 5.4)."""
+    """DESIGN C-54: adopted on three paid ``dev`` runs (docs/research/LATENCY.md, section 5.4)."""
     assert GenerationSettings().verification_hedge_s == 20
 
 

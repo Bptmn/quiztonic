@@ -45,6 +45,7 @@ async def test_easy_distractor_rule_ends_the_same_system_prompt_for_every_slot(
         ver=always_pass,
         count=3,
         easy_distractors=True,
+        deciding_quotes=False,  # on by default, it would end the prompt instead
         prompt_cache=True,
     )
     systems = {_system_text(p[0]) for p in prompts.values()}
@@ -87,3 +88,16 @@ async def test_key_length_check_rejects_a_conspicuous_key_before_verification(
 async def test_key_length_check_is_off_by_default(run: GraphRunner) -> None:
     r = await run(gen=_long_key_first, ver=always_pass, count=1)
     assert r.report.delivered == 1 and r.report.rejections == {}
+
+
+async def test_deciding_quotes_rule_ends_the_same_system_prompt_for_every_slot(
+    run: GraphRunner,
+) -> None:
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(gen=recording(always_valid, prompts), ver=always_pass, count=3, prompt_cache=True)
+    systems = {_system_text(p[0]) for p in prompts.values()}
+    assert len(systems) == 1  # on by default; one cacheable system prompt per document (C-38)
+    assert systems.pop().endswith(fragment("deciding_quotes"))
+    prompts.clear()
+    await run(gen=recording(always_valid, prompts), ver=always_pass, count=3, deciding_quotes=False)
+    assert all(fragment("deciding_quotes") not in _system_text(p[0]) for p in prompts.values())
