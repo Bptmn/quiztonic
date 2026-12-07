@@ -10,12 +10,17 @@ The splitter is deliberately small and works on French and English text: a sente
 capital letter or a digit, unless the dot ends a known abbreviation or an initial; at a blank
 line; or at a line break, except a wrapped line that goes on in lower case. A decimal number has
 no space after its dot and never ends a sentence.
+
+``sentence_cut`` is the careful variant: it adds the next sentence only when the generator cut
+its quote in mid-sentence, and never widens a side over layout or markup (``_layout``): a table
+row, a code fence, Markdown link syntax, an HTML entity, a formula, a page header or footer, or
+a clause that ends on a colon. That side keeps the generator's own edge.
 """
 
 import re
 from typing import Literal
 
-QuoteExtension = Literal["off", "sentence", "sentence_next"]
+QuoteExtension = Literal["off", "sentence", "sentence_next", "sentence_cut"]
 
 # A widened quote stays a quote, not a paragraph: 600 characters is about three sentences, and
 # above the longest quote of the 268 questions measured (429 characters).
@@ -201,6 +206,30 @@ def _boundaries(text: str, lo: int, hi: int) -> list[tuple[int, int]]:
     return found
 
 
+_MARKUP = ("|", "```", "](", "{{", "}}", "<", ">")
+_ENTITY = re.compile(r"&#?\w+;")
+_MATH = frozenset("=⃗∫∑∏√≤≥⇒⇔∂∞±\u00d7÷∇")
+# Below this share of letters among visible characters, a long added piece is layout, not prose
+# ("2πa (39)", "MIPC -24 (GI-24, GC-24)/ A.U. : 24-25 17").
+_MIN_LETTER_SHARE = 0.6
+_LETTER_SHARE_FROM = 12
+
+
+def _layout(piece: str, *, suffix: bool) -> bool:
+    """Whether text the widening would add is layout or markup rather than prose."""
+    if not piece.strip():
+        return False
+    if any(mark in piece for mark in _MARKUP) or _ENTITY.search(piece):
+        return True
+    if any(char in _MATH for char in piece):
+        return True
+    if suffix and piece.rstrip().endswith(":"):
+        return True  # announces a list, a table or a formula that the quote would not hold
+    visible = [char for char in piece if not char.isspace()]
+    letters = sum(char.isalpha() for char in visible)
+    return len(visible) >= _LETTER_SHARE_FROM and letters < _MIN_LETTER_SHARE * len(visible)
+
+
 def sentence_span(
     text: str,
     start: int,
@@ -214,8 +243,10 @@ def sentence_span(
     """``(start, end)`` widened to whole sentences inside ``[lo, hi)``, or unchanged.
 
     ``sentence`` takes the sentence(s) the quote touches; ``sentence_next`` adds the sentence
-    that follows, when it fits. The span never shrinks, and stays unchanged when the sentence it
-    would become is longer than ``max_chars`` or ends beyond what the search window can see.
+    that follows, when it fits; ``sentence_cut`` adds it only when the quote ended in mid-sentence,
+    and leaves a side unwidened where it would add layout (``_layout``). The span never shrinks,
+    and stays unchanged when the sentence it would become is longer than ``max_chars`` or ends
+    beyond what the search window can see.
     """
     if mode == "off" or not lo <= start < end <= hi:
         return start, end
@@ -241,12 +272,22 @@ def sentence_span(
         new_end -= 1
     if new_end - new_start > max_chars:
         return start, end
-    if mode == "sentence_next" and next_start < hi:
+    add_next = mode == "sentence_next"
+    if mode == "sentence_cut":
+        if _layout(text[new_start:start], suffix=False):
+            new_start = start
+        cut = any(char.isalnum() for char in text[end:new_end])
+        if _layout(text[end:new_end], suffix=True):
+            new_end, cut = end, False
+        add_next = cut
+    if add_next and next_start < hi:
         following = [stop for stop, _ in ends[1:]]
         next_end = following[0] if following else (hi if window_hi == hi else None)
         if next_end is not None:
             while next_end > next_start and text[next_end - 1] in _SPACE:
                 next_end -= 1
-            if next_end - new_start <= max_chars:
+            fits = next_end - new_start <= max_chars
+            clean = mode != "sentence_cut" or not _layout(text[new_end:next_end], suffix=True)
+            if fits and clean:
                 new_end = next_end
     return new_start, new_end

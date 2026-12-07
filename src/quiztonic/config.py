@@ -150,9 +150,10 @@ class GenerationSettings(_NestedSettings):
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
     # DESIGN C-51: once a quote resolves, widen it to the sentence(s) it touches (``sentence``),
-    # plus the next one (``sentence_next``), inside its passage's section and within
+    # plus the next one (``sentence_next``), or the next one only after a quote cut in mid-sentence
+    # and never over layout or markup (``sentence_cut``), inside its passage's section and within
     # ``generation.quotes.QUOTE_EXTENSION_MAX_CHARS`` (generation/quotes.py). Measured, left off.
-    quote_extension: Literal["off", "sentence", "sentence_next"] = "off"
+    quote_extension: Literal["off", "sentence", "sentence_next", "sentence_cut"] = "off"
 
 
 class OcrSettings(_NestedSettings):

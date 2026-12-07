@@ -413,8 +413,10 @@ def test_config_hash_follows_the_quote_extension_only_when_on(settings: Settings
     sentence.generation.quote_extension = "sentence"
     following = settings.model_copy(deep=True)
     following.generation.quote_extension = "sentence_next"
+    cut = settings.model_copy(deep=True)
+    cut.generation.quote_extension = "sentence_cut"
     assert config_hash(explicit_off) == base  # earlier hashes stay valid
-    assert len({base, config_hash(sentence), config_hash(following)}) == 3
+    assert len({base, config_hash(sentence), config_hash(following), config_hash(cut)}) == 4
 
 
 def test_report_counts_anchored_questions_by_difficulty() -> None:

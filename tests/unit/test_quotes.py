@@ -129,3 +129,55 @@ def test_sentence_next_adds_the_following_sentence_when_it_fits() -> None:
 def test_a_quote_at_the_start_of_the_text_starts_there(quote: str) -> None:
     text = "Une phrase entière. Une autre."
     assert widen(text, quote) == "Une phrase entière."
+
+
+def test_sentence_cut_adds_the_next_sentence_only_after_a_cut_quote() -> None:
+    text = "Avant. La plante a besoin de sel. Elle meurt sous 38 g par litre. Après."
+    assert widen(text, "a besoin", mode="sentence_cut") == (
+        "La plante a besoin de sel. Elle meurt sous 38 g par litre."
+    )
+    assert widen(text, "La plante a besoin de sel", mode="sentence_cut") == (
+        "La plante a besoin de sel."
+    )
+    assert widen(text, "La plante a besoin de sel.", mode="sentence_cut") == (
+        "La plante a besoin de sel."
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "quote", "expected"),
+    [
+        (
+            "| `303` | `See Other` | Les autres sont changées en `GET`. | Pour un POST. |",
+            "Les autres sont changées",
+            "Les autres sont changées",  # the sentence runs into the next cell: kept as cut
+        ),
+        (
+            "Le module [`mod_alias`](https://example.org) définit une réponse 302 par défaut. Fin.",
+            "une réponse 302",
+            "une réponse 302 par défaut. Fin.",  # cut quote: next sentence, no link
+        ),
+        (
+            "On calcule B = μ0I/(2πa) (39) On peut noter que le champ tourne autour du fil. Fin.",
+            "le champ tourne",
+            "le champ tourne autour du fil. Fin.",  # no boundary before the formula: kept
+        ),
+        (
+            "Finalement le champ est orienté selon ez, et ne dépend que de r : :\nB = f(r)",
+            "orienté selon ez",
+            "Finalement le champ est orienté selon ez",
+        ),
+    ],
+)
+def test_sentence_cut_never_widens_over_layout(text: str, quote: str, expected: str) -> None:
+    assert widen(text, quote, mode="sentence_cut") == expected
+
+
+def test_sentence_cut_skips_a_next_sentence_that_is_a_footer() -> None:
+    text = (
+        "Le champ diminue avec la distance au fil. "
+        "MIPC -24 (GI-24, GC-24, GP-24)/ A.U. : 24-25 17 Pr. X\n\nSuite du cours."
+    )
+    assert widen(text, "diminue avec", mode="sentence_cut") == (
+        "Le champ diminue avec la distance au fil."
+    )
