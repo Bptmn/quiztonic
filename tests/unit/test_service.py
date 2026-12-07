@@ -23,7 +23,7 @@ from quiztonic.generation.runtime import SlotResult
 from quiztonic.ingestion.sources import FileSource, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
-from quiztonic.observability.tracing import graph_config, trace_metadata
+from quiztonic.observability.tracing import config_hash, graph_config, trace_metadata
 from quiztonic.retrieval.embeddings import EMBEDDINGS_URL, OpenRouterEmbeddings
 from quiztonic.service import QuizService
 from tests.graph.conftest import SECTIONS, markdown_course
@@ -348,6 +348,21 @@ async def test_root_run_carries_trace_id_and_real_cost_metadata(settings: Settin
     assert metadata["delivered"] == 2 and metadata["requested"] == 2
     assert metadata["partial_reason"] is None
     assert marker not in str(roots[0].get("inputs"))  # inputs are summarized, not the document
+    # The quality bench's configuration fingerprint, and numbers to filter and chart on.
+    assert metadata["config_hash"] == config_hash(settings)
+    assert metadata["delivery_rate"] == 1.0
+    assert isinstance(metadata["latency_s"], float) and metadata["latency_s"] >= 0
+    assert isinstance(metadata["first_pass_rejections"], int)
+    # The embeddings send no run: their cost is the root run's own; model calls carry theirs.
+    embeddings = metadata["cost"]["by_task"]["embeddings"]["cost_usd"]
+    assert embeddings > 0
+    assert metadata["usage_metadata"] == {"total_cost": pytest.approx(embeddings)}
+    # Every run of the graph carries the fingerprint too, model calls included.
+    graph_runs = [r for r in client.created if r.get("parent_run_id") is not None]
+    in_graph = [r for r in graph_runs if r["name"] not in {"ingestion", "indexing"}]
+    assert in_graph and all(
+        r["extra"]["metadata"].get("config_hash") == config_hash(settings) for r in in_graph
+    )
 
 
 def test_trace_metadata_carries_reasoning_settings(settings: Settings) -> None:
@@ -361,6 +376,7 @@ def test_trace_metadata_carries_reasoning_settings(settings: Settings) -> None:
         models=settings.models,
         reasoning=reasoning,
         seed=1,
+        config="abcd1234",
     )
     assert metadata["reasoning"] == {
         "generation": None,
@@ -381,13 +397,15 @@ def test_trace_metadata_has_no_document_text(settings: Settings) -> None:
         models=settings.models,
         reasoning=settings.reasoning,
         seed=1,
+        config="abcd1234",
     )
     assert document.text[:50] not in str(metadata)
     assert metadata["models"]["generation"] == settings.models.generation
     tracker = CostTracker()
-    config = graph_config(tracker=tracker, max_concurrency=4)
+    config = graph_config(tracker=tracker, max_concurrency=4, config="abcd1234")
     assert config["run_name"] == "quiz_graph" and config["callbacks"] == [tracker]
     assert config["tags"] == ["quiztonic"] and config["max_concurrency"] == 4
+    assert config["metadata"] == {"config_hash": "abcd1234"}
 
 
 async def test_ingestion_and_indexing_runs_summarize_their_outputs(settings: Settings) -> None:
