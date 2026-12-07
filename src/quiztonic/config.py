@@ -149,6 +149,10 @@ class GenerationSettings(_NestedSettings):
     # DESIGN C-50: the verifier judges faithfulness on the quotes alone, which is what the
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
+    # DESIGN C-new (PRD Q-15): a hard question starts with a grid (two facts, their combination,
+    # each distractor's role) in its structured output, and a free precheck rejects a grid
+    # where one fact alone rules out every distractor (generation.grid, prompts/hard_grid.md).
+    hard_grid: bool = False
 
 
 class OcrSettings(_NestedSettings):

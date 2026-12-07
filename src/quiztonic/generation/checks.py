@@ -19,6 +19,7 @@ FailureCode = Literal[
     "negated_stem",
     "length_cue",
     "hard_one_passage",
+    "hard_grid",
     "citation_not_found",
     "citation_out_of_focus",
     "answer_unsupported",

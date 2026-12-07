@@ -8,6 +8,11 @@ from quiztonic.generation.generator import (
     rubric_version,
     target_definition,
 )
+from quiztonic.generation.schemas import (
+    CandidateQuestion,
+    HardCandidateQuestion,
+    PlannedDistractor,
+)
 from quiztonic.llm.prompts import (
     fragment,
     prompt_version,
@@ -338,3 +343,16 @@ def test_verification_quotes_fragment_judges_the_quotes_alone() -> None:
     ):
         assert needle in text
     assert len(prompt_version("verification_quotes")) == 12
+
+
+def test_hard_grid_fragment_names_every_grid_field_and_the_crossed_cases() -> None:
+    text = fragment("hard_grid")
+    assert text.startswith("## Hard questions: build the grid first")
+    for field in HardCandidateQuestion.model_fields:
+        if field not in CandidateQuestion.model_fields:
+            assert f"`{field}`" in text
+    for flag in PlannedDistractor.model_fields:
+        assert f"`{flag}`" in text
+    assert "wrong only because of fact B" in text and "wrong only because of fact A" in text
+    assert "The stem gives neither fact" in text
+    assert len(prompt_version("hard_grid")) == 12

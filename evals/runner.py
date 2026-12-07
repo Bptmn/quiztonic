@@ -149,6 +149,9 @@ def config_hash(settings: Settings) -> str:
         }
         if generation.easy_distractors:
             payload["prompts"].append(f"easy_distractors={prompt_version('easy_distractors')}")
+    if generation.hard_grid:  # DESIGN C-new
+        payload["hard_levers"] = {"hard_grid": True}
+        payload["prompts"].append(f"hard_grid={prompt_version('hard_grid')}")
     if generation.quote_faithfulness:  # DESIGN C-50
         payload["verifier_levers"] = {"quote_faithfulness": True}
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")

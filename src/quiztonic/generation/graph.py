@@ -84,6 +84,8 @@ def _consume_error(task: asyncio.Task[dict[str, CandidateQuestion]]) -> None:
 
 def start_batches(ctx: GenerationContext, slots: list[Slot]) -> None:
     """Start one batch call per group of slots; each slot awaits its group's task (C-38)."""
+    if ctx.settings.hard_grid:  # a hard slot's grid schema is not the batch's: own call
+        slots = [slot for slot in slots if slot.difficulty != "hard"]
     for group in batch_groups(slots, ctx.settings.batch_size):
         task = asyncio.create_task(generate_batch(ctx, group))
         task.add_done_callback(_consume_error)
