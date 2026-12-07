@@ -16,6 +16,7 @@ from quiztonic.ingestion.epub import book_markdown
 from quiztonic.ingestion.html import (
     _CODEC_OF_LABEL,
     _CODEC_OF_PYTHON_CODEC,
+    PAGE_MAX_DEPTHS,
     PAGE_MAX_ELEMENTS,
     PAGE_MAX_NODES,
     MarkupCount,
@@ -482,6 +483,27 @@ def test_pages_too_large_for_the_extractor_are_413_on_every_path(
             assert_fast(read, before=before)
 
 
+def _blocks(depth: int, leaves: int, leaf: str = "<p>a</p>") -> str:
+    """``leaves`` inside ``depth`` nested blocks."""
+    return f"{'<div>' * depth}{leaf * leaves}{'</div>' * depth}"
+
+
+@pytest.mark.parametrize(
+    ("html", "before"),
+    [
+        (_blocks(250, 40_000), "13 s"),
+        (_blocks(100, 40_000, '<a href="x">a</a> '), "18 s"),
+    ],
+    ids=["paragraphs", "links"],
+)
+def test_deeply_nested_pages_are_413_on_every_path(html: str, before: str) -> None:
+    # Under the element cap, but trafilatura weighs each block by its descendants: its time
+    # follows the depths of the elements added up (10 and 4 million here).
+    for read in _page_paths(html):
+        with pytest.raises(PayloadTooLarge, match="nests its HTML elements too deeply"):
+            assert_fast(read, before=before)
+
+
 def test_a_pasted_flood_of_20_mb_is_refused_as_soon_as_the_count_passes_the_cap() -> None:
     # The count stops at the first element past the cap: counting 2,500,000 took 0.7 s.
     html = "<html><body>" + "<p>a</p>" * 2_500_000 + "</body></html>"
@@ -495,24 +517,41 @@ def test_the_page_caps_hold_at_their_exact_values() -> None:
         plain = elements - 2 - attributes
         return f"<html><body>{'<b a>x</b>' * attributes}{'<b>x</b>' * plain}</body></html>"
 
+    def depths(elements: int) -> int:
+        """``<html>`` at depth 1, ``<body>`` at 2, the tags at 3."""
+        return 1 + 2 + 3 * (elements - 2)
+
     at_the_cap = page(PAGE_MAX_ELEMENTS)
-    assert count_markup(at_the_cap) == MarkupCount(PAGE_MAX_ELEMENTS, 0)
-    count_markup(at_the_cap, max_elements=PAGE_MAX_ELEMENTS, max_nodes=PAGE_MAX_NODES)
+    assert count_markup(at_the_cap) == MarkupCount(PAGE_MAX_ELEMENTS, 0, depths(PAGE_MAX_ELEMENTS))
+    count_markup(
+        at_the_cap,
+        max_elements=PAGE_MAX_ELEMENTS,
+        max_nodes=PAGE_MAX_NODES,
+        max_depths=PAGE_MAX_DEPTHS,
+    )
     with pytest.raises(PayloadTooLarge, match="HTML elements,"):
         count_markup(page(PAGE_MAX_ELEMENTS + 1), max_elements=PAGE_MAX_ELEMENTS)
     nodes = page(40_000, attributes=30_000)
-    assert count_markup(nodes) == MarkupCount(40_000, 30_000)
+    assert count_markup(nodes) == MarkupCount(40_000, 30_000, depths(40_000))
     count_markup(nodes, max_nodes=70_000)
     with pytest.raises(PayloadTooLarge, match="elements and attributes"):
         count_markup(nodes, max_nodes=69_999)
+    deep = f"<html><body>{_blocks(100, 1_000)}</body></html>"  # blocks at 3 to 102, then 103
+    nested = 1 + 2 + sum(range(3, 103)) + 103 * 1_000
+    assert count_markup(deep) == MarkupCount(1_102, 0, nested)
+    count_markup(deep, max_depths=nested)
+    with pytest.raises(PayloadTooLarge, match="too deeply"):
+        count_markup(deep, max_depths=nested - 1)
 
 
 def test_real_pages_stay_far_below_the_page_caps() -> None:
-    # The largest real pages measured hold 28,000 elements and 102,000 elements and attributes.
+    # The largest real pages measured hold 28,000 elements and 102,000 elements and attributes,
+    # and their depths add up to 460,000.
     for path in (WIKIPEDIA, CREATIVE_COMMONS, PHOTOSYNTHESE):
         count = count_markup(decode_html(path.read_bytes()))
         assert count.elements < PAGE_MAX_ELEMENTS / 10
         assert count.elements + count.attributes < PAGE_MAX_NODES / 10
+        assert count.depths < PAGE_MAX_DEPTHS / 10
         assert page(path)
 
 
@@ -591,15 +630,17 @@ _ELEMENT_PIECES = [
 
 
 def _built(html: str) -> MarkupCount:
-    """The elements and attributes of the tree libxml2 builds, the root's siblings included
-    (what comes after ``</html>``, which ``iter`` from the root never reaches)."""
+    """The elements, attributes and depths of the tree libxml2 builds, the root's siblings
+    included (what comes after ``</html>``, which ``iter`` from the root never reaches), at
+    depth 1 like the root."""
     try:
         root = lxml.html.document_fromstring(html)
     except etree.ParserError:  # all of it swallowed: a comment never closed, for one
-        return MarkupCount(0, 0)
+        return MarkupCount(0, 0, 0)
     tops = [*reversed(list(root.itersiblings(preceding=True))), root, *root.itersiblings()]
     elements = [e for top in tops for e in top.iter() if isinstance(e.tag, str)]
-    return MarkupCount(len(elements), sum(len(e.attrib) for e in elements))
+    depths = sum(sum(1 for _ in e.iterancestors()) + 1 for e in elements)
+    return MarkupCount(len(elements), sum(len(e.attrib) for e in elements), depths)
 
 
 def test_the_count_is_the_elements_of_the_tree_libxml2_builds() -> None:
