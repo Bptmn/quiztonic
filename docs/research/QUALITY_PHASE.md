@@ -1,6 +1,6 @@
 # Phase qualité, étape 1 : les questions faciles à une seule bonne réponse
 
-> **État au 2026-12-07** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). Le chantier des mauvaises réponses est en pause. Les deux indicateurs de la définition sont mesurés (§4.8) : l'ancrage sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule ne les sépare pas et reste une mesure à la demande. Aucun des deux ne repère les défauts. Les décisions du §6 ont été prises le 2026-12-07, par délégation de Baptiste : la définition de « facile » et les seuils sont adoptés, et la phase continue avec les niveaux moyen et difficile (DIFFICULTY_LEVELS.md).
+> **État au 2026-12-07** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). Le chantier des mauvaises réponses est en pause. Les deux indicateurs de la définition sont mesurés (§4.8) : l'ancrage sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule ne les sépare pas et reste une mesure à la demande. Aucun des deux ne repère les défauts. Les décisions du §6 ont été prises le 2026-12-07, par délégation de Baptiste : la définition de « facile » et les seuils sont adoptés, et la phase continue avec les niveaux moyen et difficile (DIFFICULTY_LEVELS.md), où le seuil de niveau des moyennes est devenu, après mesure, un plancher de 50 % et un objectif de 80 %.
 
 | | |
 |---|---|
@@ -81,7 +81,10 @@ Ce tableau décrit la configuration par défaut, inchangée. Le levier essayé f
 2. **Le seuil du vérifieur** (#4) se lit sur la bonne réponse seule (99 %, passe) ; ses refus pour des mauvaises réponses trop faciles sont suivis à part.
 3. **La décision produit reportée** : les questions portent sur le contenu important du document ; pas de test de devinabilité pendant la génération. La devinabilité des fictions reste un seuil indicatif, et le chantier des mauvaises réponses reste en pause.
 
-La suite, les niveaux moyen et difficile, est dans [DIFFICULTY_LEVELS.md](DIFFICULTY_LEVELS.md).
+La suite, les niveaux moyen et difficile, est dans [DIFFICULTY_LEVELS.md](DIFFICULTY_LEVELS.md). Ce qui en revient à cette phase :
+
+4. **Le seuil de niveau des moyennes** (décidé le 2026-12-07, après mesure) : un plancher bloquant de 50 % de questions moyennes confirmées par la référence, et un objectif de 80 %, suivi à chaque étape. Le seuil d'avant, 85 %, n'est pas atteignable avec le générateur actuel : la part confirmée plafonne vers 55 % (57 % sur le test rapide, 55 % sur le run mélangé). Les deux voies pour aller plus haut, un vérifieur plus strict ou un générateur plus fort, coûtent plus que le seuil de coût.
+5. **Le niveau des difficiles** est en attente de décision : un seul endroit du document suffit le plus souvent à choisir la bonne réponse (DIFFICULTY_LEVELS.md §7.6).
 
 La proposition elle-même (définition, seuils, ordre des chantiers) n'a pas changé. Les §2 et §3 la détaillent, le §4 donne les résultats des mesures et le §5 l'ordre des chantiers, mis à jour.
 
@@ -520,6 +523,7 @@ Baptiste a délégué ces décisions le 2026-12-07 (bonne pratique d'abord, il t
 | Premier chantier (§5) | Les mauvaises réponses (point 2), en pause depuis le 2026-12-04 | Reste en pause ; la suite de la phase qualité porte sur les niveaux moyen et difficile (DIFFICULTY_LEVELS.md) | 0,28 € pour le levier, 0,05 € pour l'écho |
 | Test de devinabilité pendant la génération (§4.7, §5 point 2) | À décider avec la décision produit reportée | Pas de test pendant la génération : les questions portent sur le contenu important du document, pas sur ce que seul le document dit (Haladyna et al., 2002 : éviter l'anecdote). La devinabilité des fictions reste un seuil indicatif | 0 € |
 | Justesse des réponses : référence faite par des modèles ou juge ? | La référence pour les étapes ; le juge au jalon de sortie | Adopté : la référence faite par des modèles mesure chaque étape, le juge le seul jalon de sortie | 0,22 € contre 3,78 € par run |
+| Seuil de niveau des questions moyennes, après mesure (DIFFICULTY_LEVELS.md §6.6) | 85 % avant mesure | Un plancher bloquant de 50 % et un objectif de 80 % : la part confirmée plafonne vers 55 % avec le générateur actuel | 0 € |
 
 ## 7. Sources
 
