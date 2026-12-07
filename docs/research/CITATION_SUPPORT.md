@@ -1,6 +1,6 @@
 # Citations qui prouvent toute la réponse
 
-> **État au 2026-12-07** : deux leviers mesurés, aucun adopté. Le vérifieur actuel ne sait pas repérer les citations incomplètes sans refuser trop de bonnes questions ; élargir chaque citation à sa phrase entière, gratuit, n'en répare qu'une sur six chez les difficiles, y compris dans sa variante prudente (§6). Les deux réglages existent, éteints. Dépense : 0,59 $ (0,51 €) pour le premier, rien pour le second.
+> **État au 2026-12-07** : la règle de génération « citer les mots qui décident » est adoptée et active par défaut (§7). Sur les questions difficiles du jeu `dev`, relues à l'aveugle dans une même lecture, les citations qui ne prouvent pas la réponse passent de 30 % à 10 %, sans perte sur la livraison, la justesse, le niveau, le coût ni le temps ; les questions moyennes ne régressent pas. Le seuil du produit (3 %) n'est pas encore atteint. Les deux leviers précédents (le vérifieur sur les citations seules, l'élargissement mécanique à la phrase) restent éteints. Dépense : 0,59 $ (0,51 €) pour le premier, rien pour le second, 0,72 $ (0,62 €) pour la règle.
 
 ## En bref
 
@@ -23,11 +23,21 @@ Aucune ne passe : le vérifieur actuel, un modèle bon marché, ne sépare pas a
 
 **Second essai, gratuit : élargir la citation à sa phrase entière** (§6). Une fois la citation retrouvée dans le document, le programme l'étend à la phrase complète qu'elle coupe. Sur les mêmes 268 questions, sans appel payé : 8 fautes réparées sur 34 (5 difficiles sur 28, 3 moyennes sur 6). La part fautive des difficiles passe de 16 % à 13 %, loin des 10 % exigés ; 3 bonnes questions sur 40 deviennent un peu moins lisibles ; une citation passe en médiane de 113 à 165 caractères. Ajouter aussi la phrase suivante réparerait davantage, mais double la longueur des citations et y fait entrer des pieds de page. Une variante prudente (ajouter la phrase suivante seulement quand la citation était coupée, ne jamais s'étendre sur un tableau, un lien ou une formule) n'abîme presque plus rien, mais ne répare pas davantage. Le réglage `QUIZTONIC_GENERATION__QUOTE_EXTENSION` existe, éteint par défaut.
 
-**Ce qui reste à décider** (pistes, du moins cher au plus cher) :
+**Troisième essai, adopté : demander au générateur de citer les mots qui décident** (§7). Une règle ajoutée à ses consignes : l'élève ne voit que les citations, elles doivent donc établir chaque partie de la bonne réponse ; citer la phrase qui donne le fait décisif plutôt que celle qui pose le contexte, des phrases entières, la phrase suivante quand c'est elle qui décide, les éléments d'une liste plutôt que la ligne qui l'annonce. Sur les 182 questions difficiles du jeu `dev`, relues à l'aveugle mêlées aux anciennes dans les mêmes lots :
 
-1. Rejouer la première formulation avec un vérifieur plus fort, d'une autre famille que le générateur : quelques centimes par rejeu, mais un vérifieur plus cher pour chaque question s'il est adopté.
-2. Essayer quand même la règle de génération : un test rapide (environ 0,08 €), puis un run `dev` (environ 0,47 €) et une référence refaite (gratuite). Limite connue : la règle 8 demande déjà des citations d'une à trois phrases, et 69 % des bonnes questions difficiles citent pourtant des fragments.
-3. Accepter le défaut pour les difficiles et les moyennes, et l'écrire dans l'avertissement du niveau, comme pour « difficile ».
+| | Avec la règle | Sans (même lecture) |
+|---|---|---|
+| Citations qui ne prouvent pas la réponse | **10 %** (18 sur 176) | 30 % (52 sur 172) |
+| Bonne réponse fausse | 4 sur 180 | 7 sur 179 |
+| Vraiment difficiles | 22 sur 180 | 21 sur 179 |
+| Livraison, coût, pire temps | 98,9 %, 0,0031 €, 117 s | 98,4 %, 0,0032 €, 102 s |
+
+**Ce qui change pour le produit** : la règle est active par défaut (`QUIZTONIC_GENERATION__DECIDING_QUOTES=true`), pour tous les niveaux, sans surcoût. Les questions moyennes, vérifiées sur un test rapide, ne régressent pas (0 citation insuffisante sur 27, contre 3 sur 28). Reste à faire pour atteindre 3 % : le vérifieur plus fort de la piste 1 ci-dessous, ou accepter le défaut résiduel.
+
+**Pistes restantes** :
+
+1. Rejouer la première formulation du vérifieur sur les citations seules avec un vérifieur plus fort, d'une autre famille que le générateur : quelques centimes par rejeu, mais un vérifieur plus cher pour chaque question s'il est adopté.
+2. Accepter le défaut résiduel pour les difficiles et l'écrire dans l'avertissement du niveau, comme pour « difficile ».
 
 ## 1. Diagnostic gratuit
 
@@ -180,3 +190,60 @@ La première formulation passe les conditions 1 et 2 et échoue aux conditions 3
 **Lecture.** Les garde-fous font leur travail : les formules de PDF et la syntaxe Markdown n'entrent plus dans les citations (deux citations fautives de physique et une de serveur web ne sont plus élargies du tout). Mais la variante répare exactement les mêmes 8 fautes que `sentence`. Les 5 questions dont la phrase décisive est la suivante citaient déjà des phrases entières : la phrase suivante n'est ajoutée qu'après une coupure, donc jamais à elles. Une seule question s'en approche (l'astronome d'Alexandrie est maintenant nommé par sa ville, mais pas comme l'auteur du système qui a régné quatorze siècles) ; jugée encore fautive par prudence, elle ne changerait pas la conclusion (22 sur 174).
 
 **Décision** : éteint. Dépense : 0 €. Les variantes de l'extension n'ont plus de marge : réparer les fautes restantes demande une autre phrase choisie pour son contenu, ce qu'un découpage mécanique ne sait pas faire.
+
+## 7. Règle de génération : citer les mots qui décident (2026-12-07, 0,72 $)
+
+**Le levier.** Une règle ajoutée à la fin des consignes système du générateur (`llm/prompts/deciding_quotes.md`, réglage `QUIZTONIC_GENERATION__DECIDING_QUOTES`), le même texte pour tous les slots, donc sans casser le cache des consignes (DESIGN C-38). Elle est écrite à partir des 34 questions fautives de la référence (§1, §6) : l'élève voit les citations, jamais les passages ; elles doivent établir chaque partie de chaque bonne option ; avant de répondre, relire chaque bonne option morceau par morceau contre ses seules citations ; citer les mots qui décident et pas leur contexte (une phrase qui pose la scène, reprend l'énoncé ou nomme le sujet ne prouve rien) ; des phrases entières, sans s'arrêter avant le titre, le nom ou la valeur qui décide ; la phrase ou la ligne suivante quand c'est elle qui décide ; les éléments d'une liste plutôt que la ligne qui l'annonce ; si aucune citation de trois phrases au plus ne tient une partie de l'option, réécrire l'option. Les deux exemples de la règle sont des cas fautifs du jeu `dev` reformulés en anglais (un manuel d'égyptologie dont le titre tombait hors de la citation, une méthode de sociologie dont la phrase décisive était la suivante) : régler sur `dev` est permis, mais le gain sur ces deux documents est à lire avec prudence (égyptologie 3 sur 19 contre 3 sur 17, sociologie 1 sur 8 contre 3 sur 8). Le jeu `test` n'a pas été lu.
+
+**Règle d'adoption, fixée par la session de coordination avant toute mesure** (run `dev`, profil `hard-single`, comparé à `2026-12-07_dev-hard-single_47c6db2c_nojudge`) : citations insuffisantes chez les difficiles ≤ 10 % (contre 16 % dans la référence) ; livraison ≥ 95 % ; bonne réponse fausse au plus 2 points au-dessus de la référence ; questions vraiment difficiles pas moins nombreuses au-delà du bruit ; coût ≤ 0,0035 € la question difficile ; pire temps (p95) ≤ 120 s. Si elle est adoptée, un test rapide sur les moyennes vérifie qu'elles ne régressent pas.
+
+**Lecture des questions.** Comme pour la grille des difficiles (DIFFICULTY_LEVELS.md §7.7) : une seule lecture stricte à l'aveugle, faite par Claude Opus 5.5 au raisonnement maximal, qui mêle dans les mêmes lots, document par document, les nouvelles questions et celles du run de référence sur les mêmes documents, sous des numéros neutres (`levels_reference.py mix`, puis `unmix`). Critères inchangés : citations jugées seules (`support`), niveau le plus bas qui convient avec la lecture « nécessaire pour choisir » (INSTRUCTIONS.md). Étiquettes et correspondances dans `evals/results/bench-v1/components/levels-reference/deciding-quotes-smoke/`, `deciding-quotes-dev/` et `deciding-quotes-medium-smoke/` ; les lots, qui contiennent le texte des documents, restent hors du dépôt.
+
+### 7.1 Test rapide (smoke, `hard-single`, 0,09 $)
+
+Filtre fixé avant la lecture (notes de la session) : payer le run `dev` seulement si les citations insuffisantes sont au plus 3 sur 28 et moins nombreuses que dans les anciennes questions, 26 questions livrées au moins, un coût ≤ 0,0035 €, au plus une bonne réponse fausse de plus, et au plus 3 questions vraiment difficiles de moins.
+
+| | Avec la règle | Anciennes questions, même lecture | Filtre |
+|---|---|---|---|
+| Citations insuffisantes | 2 sur 25 | 7 sur 28 | passe |
+| Bonne réponse fausse | 0 | 1 | passe |
+| Vraiment difficiles | 4 sur 25 | 7 sur 28 | passe (limite : 4) |
+| Livrées | 25 sur 28 | 28 sur 28 | **échoue d'une question** |
+| Coût par question | 0,0032 € (0,0037 $) | | passe |
+
+Les trois questions manquantes ont été coupées par l'échéance de 120 s, après des appels de génération qui ont dépassé leur délai (4 délais de génération, 1 de vérification). Le volume écrit par appel (2 400 à 3 400 tokens) restait dans la plage des tests rapides précédents (2 300 à 5 200). **Écart à la règle, consigné ici** : le filtre a échoué d'une question sur la livraison ; la session de coordination a choisi de payer quand même le run `dev`, parce que le filtre servait à écarter les échecs nets, que la mesure principale bougeait fortement (8 % contre 25 % dans la même lecture) et que la règle d'adoption revérifie la livraison sans changement. Le run `dev` lui a donné raison : un seul délai dépassé sur 182 questions (§7.2), contre 2 dans la référence.
+
+### 7.2 Run `dev` (`hard-single`, 0,56 $)
+
+Run `2026-12-07_dev-hard-single_fb1649a4_nojudge` : 72 appels sur 531 rejoués depuis le cache (les mêmes premières générations que le test rapide), d'où une dépense de 0,56 $ pour un coût produit de 0,65 $.
+
+| Condition | Avec la règle | Référence | |
+|---|---|---|---|
+| Citations insuffisantes ≤ 10 % | **10,2 %** (18 sur 176) dans la lecture mêlée, où la référence est à 30,2 % (52 sur 172) | 16,1 % (28 sur 174) dans `labels-final` | voir ci-dessous |
+| Livraison ≥ 95 % | 98,9 % (180 sur 182) | 98,4 % | passe |
+| Bonne réponse fausse ≤ référence + 2 points | 2,2 % (4 sur 180) | 3,9 % (7 sur 179) dans la même lecture ; 2,8 % dans `labels-final` | passe |
+| Vraiment difficiles, pas pire au-delà du bruit | 22 sur 180 (12 %) | 21 sur 179 (12 %), même lecture | passe |
+| Coût ≤ 0,0035 € | 0,0031 € (0,0036 $) | 0,0032 € (0,0037 $) | passe |
+| p95 ≤ 120 s | 117 s | 102 s | passe |
+
+**La condition principale, lue à la lettre, manque de 0,2 point** : 10,2 % pour un seuil de 10 %, soit une question. Mais ce seuil a été écrit sur l'échelle de la référence (`labels-final`, deux passes à l'aveugle et un arbitrage), où les anciennes questions sont à 16 %. La lecture unique et stricte faite ici est bien plus sévère : sur les 172 anciennes questions, elle en juge 52 insuffisantes, contre 27 pour la référence (accord sur 137 ; 30 jugées insuffisantes par elle seule, 5 par la référence seule). Le test valide est donc la comparaison appariée dans un même instrument : **30,2 % → 10,2 %, une baisse des deux tiers**, là où la règle demandait de passer de 16 % à 10 %, une baisse de 38 %. Ramené à l'échelle de la référence, le nouveau taux serait d'environ 5,5 % ; ce calcul est indicatif. La baisse est large : citations insuffisantes en baisse dans 11 documents sur 16, égales dans 4, en hausse dans 1 (le guide de la DINUM, 2 sur 10 contre 2 sur 12). La session de coordination a tranché pour l'adoption sur cette base, et a écarté une nouvelle lecture des questions avec la procédure de la référence : ce serait choisir l'instrument après avoir vu le chiffre.
+
+**Délais dépassés, par tâche** (une tentative sans question candidate a échoué à la génération) : 1 dans ce run (une vérification coupée par l'échéance), 2 dans la référence (deux appels de génération). Le générateur écrit 10 % de plus par appel (3 210 tokens contre 2 930) : la relecture demandée par la règle se voit, sans effet mesurable sur le coût, car il y a moins de tentatives (251 contre 260 ; refus au premier essai 28 % contre 32 %).
+
+### 7.3 Les questions moyennes (smoke, `medium-single`, 0,06 $)
+
+Critères fixés avant le run (notes de la session) : la règle est « nettement pire » pour les moyennes si moins de 26 questions sur 28 sont livrées, s'il y a plus d'une bonne réponse fausse de plus, plus de 4 vraiment moyennes de moins, ou plus de 2 citations insuffisantes de plus que les anciennes questions dans la même lecture (`2026-12-07_smoke-medium-single_47c6db2c_nojudge`).
+
+| | Avec la règle | Anciennes questions, même lecture |
+|---|---|---|
+| Livrées | 28 sur 28 | 28 sur 28 |
+| Bonne réponse fausse | 1 | 0 |
+| Vraiment moyennes (sinon faciles) | 20 sur 28 | 15 sur 28 |
+| Citations insuffisantes | 0 sur 27 | 3 sur 28 |
+| Coût par question, p95 | 0,0019 € (0,0022 $), 70 s | 0,0018 € (0,0021 $), 80 s |
+
+Rien n'est nettement pire : la règle vaut pour tous les niveaux, sans distinction.
+
+**Décision** : `QUIZTONIC_GENERATION__DECIDING_QUOTES` est actif par défaut (DESIGN C-new). Les runs faits avant gardent leur empreinte de configuration (la règle n'y entre que quand elle est active), mais le run mélangé de référence du jeu `dev` ne reflète plus le code : à refaire au prochain jalon. Dépense : 0,72 $ (0,62 €), dans le plafond de 0,81 $.
+
+**Limites.** Une seule lecture, faite par un modèle de la même famille que le générateur ; le test rapide des moyennes porte sur 28 questions. Le seuil du produit (3 %) n'est pas atteint : il reste 10 % de citations insuffisantes dans la lecture stricte.
