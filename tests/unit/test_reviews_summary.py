@@ -225,3 +225,64 @@ def test_default_folder_is_in_the_main_checkout() -> None:
     folder = reviews.default_reviews_dir()
     assert folder.name == ".reviews"
     assert (folder.parent / ".git").exists()
+
+
+def _private_record() -> ReviewRecord:
+    """A record whose question, quote, comment and file name must never be shared."""
+    question = _question("q1", "easy", [0]).model_copy(
+        update={"stem": "SECRET-STEM ?", "options": ["SECRET-A", "B", "C", "D"]}
+    )
+    record = _record(
+        "2026-12-07T13-00-00_dddd0004",
+        [question],
+        [_review("q1", AGREE, "easy", comment="SECRET-COMMENT")],
+    )
+    report = record.result.report.model_copy(
+        update={"models": {"generation": "anthropic/m", "verification": "openai/v"}}
+    )
+    return record.model_copy(
+        update={
+            "source": StoredSource(
+                kind="file",
+                filename="Mon-CV-SECRET.PDF",
+                stored_as="source/Mon-CV-SECRET.PDF",
+                sha256="0" * 64,
+                size_bytes=10,
+            ),
+            "result": record.result.model_copy(update={"report": report}),
+            "server": ServerInfo(version="0.1.0", commit="abcdef0123456789"),
+        }
+    )
+
+
+def test_share_prints_aggregates_and_nothing_of_the_documents(tmp_path: Path) -> None:
+    _write(tmp_path, [*_records(), _private_record()])
+    result = runner.invoke(app, ["reviews", "summary", "--dir", str(tmp_path), "--share"])
+    assert result.exit_code == 0, result.output
+    output = plain(result.output)
+    assert "**Reviewed quizzes**: 3" in output
+    assert "0.1.0 (abcdef0)" in output
+    assert "generation anthropic/m 1" in output
+    assert "file .pdf 1" in output and "markdown 2" in output
+    assert "0.0100 $" in output
+    assert "3 reviewed quizzes" in output
+    for private in ("SECRET", "Texte", "Énoncé", str(tmp_path), "Bof", "Commentaire global"):
+        assert private not in output
+
+
+def test_share_adds_comments_only_when_asked(tmp_path: Path) -> None:
+    _write(tmp_path, [_private_record()])
+    result = runner.invoke(
+        app, ["reviews", "summary", "--dir", str(tmp_path), "--share", "--comments"]
+    )
+    assert result.exit_code == 0, result.output
+    output = plain(result.output)
+    assert "SECRET-COMMENT" in output
+    assert "check that none copies a passage" in output
+    assert "SECRET-STEM" not in output and "Mon-CV" not in output
+
+
+def test_share_without_reviews_fails(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["reviews", "summary", "--dir", str(tmp_path), "--share"])
+    assert result.exit_code == 1
+    assert "No review saved yet" in plain(result.output)
