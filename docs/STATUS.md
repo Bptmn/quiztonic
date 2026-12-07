@@ -5,7 +5,7 @@
 ## En bref
 
 - **Le MVP est livré** (2026-11-27). L'itération 1 porte sur le coût et la qualité des questions, et sur les formats d'entrée.
-- **Documents de référence** : [PRD](../PRD.md) 0.29 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.44 (comment).
+- **Documents de référence** : [PRD](../PRD.md) 0.29 (quoi et pourquoi), [DESIGN](../DESIGN.md) 0.next (comment).
 - **Le jeu `dev` du banc qualité a une base de comparaison récente** (2026-12-07, run mélangé des nouveaux niveaux) : 100 % des questions livrées, 0,0020 € par question, pire temps 97 s. Une règle de génération ajoutée depuis (règle 12) la laisse un peu en arrière du code. Le jeu `test` n'a pas de référence valide (voir « Mesures de référence »).
 - **La phase qualité commence par les questions faciles à une seule bonne réponse, et leur mesure de départ est faite** (2026-12-04, 0,53 €) : 100 % livrées, 3 défauts sur 182 selon la référence faite par des modèles, 0,0009 € par question, 45 s au pire. Le point faible est la devinabilité : 8 questions sur 10 se devinent sans lire. Sur nos propres questions, le vérifieur garde 99 % des bonnes questions quand on lit son verdict sur la bonne réponse, 92 % en comptant tous ses motifs. Un premier levier sur les mauvaises réponses n'a rien apporté : il reste éteint. Sur les faits inventés, la devinabilité vient surtout de documents qui suivent le monde réel, pas d'un écho entre l'énoncé et la réponse ; ce chantier est en pause. Les deux indicateurs de la définition de « facile » sont mesurés : l'ancrage (les mots de la bonne réponse sont dans sa citation) sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule vérifie la citation, pas le niveau, et reste une mesure à la demande (0,48 € pour ces quatre mesures). Détail et seuils dans [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
 - **Les trois niveaux de difficulté sont définis, contrôlés et mesurés** (2026-12-07, 1,91 €) : reconnaître un fait (facile), comprendre ou appliquer un passage (moyen), combiner deux endroits distincts du document (difficile). Sur le run mélangé final, 55 % des moyennes le sont vraiment selon la référence faite par des modèles (plancher 50 %, objectif 80 %). **Difficile = la bonne réponse cite deux passages distincts (contrôle imposé) ; le vrai raisonnement en plusieurs étapes n'est pas encore atteint (8 % des questions difficiles)** : un seul endroit suffit le plus souvent à choisir la bonne réponse, et deux corrections essayées n'y ont rien changé (PRD Q-15). Les citations des difficiles ne prouvent pas toute la réponse dans 16 % des cas (7 % pour les moyennes) ; faire juger les citations seules au vérifieur actuel ne suffit pas (voir « Décisions en attente »). Aucune question ne porte plus sur le document lui-même (règle 12, sans mesure payée). Détail : [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md).
@@ -17,7 +17,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.29 | Deux questions ouvertes après la mesure des niveaux : les questions vraiment difficiles (Q-15) et un générateur par niveau (Q-16) |
-| [DESIGN.md](../DESIGN.md) | 0.44 | Fidélité jugée par le vérifieur sur les citations seules, en option éteinte : mesurée, elle ne passe pas la règle de décision (0.44, C-50) ; avant, niveaux de difficulté, deuxième partie (0.43, C-48) |
+| [DESIGN.md](../DESIGN.md) | 0.next | Temps de réponse : 20 questions traitées à la fois au lieu de 10, et doublement des vérifications bloquées en option éteinte (0.next, C-new) ; avant, fidélité jugée par le vérifieur sur les citations seules, en option éteinte (0.44, C-50) ; puis niveaux de difficulté, deuxième partie (0.43, C-48) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -67,6 +67,11 @@ Fidélité jugée par le vérifieur sur les citations seules (`QUIZTONIC_GENERAT
 
 Réglages de qualité des questions faciles (DESIGN C-43), éteints : les mauvaises réponses prises dans le document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) et le contrôle de la longueur de la bonne réponse (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Essayés ensemble le 2026-12-04 : la devinabilité ne baisse pas et le pire temps passe à 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md), §4.6).
 
+Réglages de temps de réponse (DESIGN §7.5, C-new) :
+
+- **20 questions traitées à la fois** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`, 10 avant) : toute la première vague du plus grand quiz part d'un coup. Un `.env` recopié de l'ancien `.env.example` fixe encore 10 et l'emporte sur ce défaut ;
+- **doublement des vérifications bloquées** en option, désactivé (`QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S` vide ; 20 s mesuré) : un run payé ne passe pas la règle de décision ([LATENCY.md](research/LATENCY.md)).
+
 Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages).
 
 ## Mesures de référence
@@ -90,7 +95,7 @@ Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/result
 - **Niveau des questions difficiles** (PRD Q-15 ; [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md), §7.6) : 80 % visés, 8 % mesurés. Décidé le 2026-12-07 : livrées telles quelles, avec ce libellé honnête (deux passages distincts cités, pas encore un vrai raisonnement en plusieurs étapes). Prochain essai possible : une génération qui construit la grille des mauvaises réponses, après un travail de conception.
 - **Un générateur par niveau** (PRD Q-16) : écarté tant qu'un modèle fort coûte plus que 0,005 € la question (Claude Sonnet 5.5 : environ 0,027 € une moyenne) ; à revoir si un modèle fort moins cher paraît.
 - **Citations qui ne prouvent pas toute la réponse** : 16 % des difficiles, 7 % des moyennes, pour un seuil de 3 %. Mesuré le 2026-12-07 (0,51 €, [CITATION_SUPPORT.md](research/CITATION_SUPPORT.md)) : le vérifieur actuel, jugeant la fidélité sur les citations seules, repère 66 % de ces citations mais refuse alors 18 % des bonnes questions, ou n'en refuse que 4,5 % mais n'en repère plus que 27 % ; aucune formulation ne passe la règle fixée d'avance, le réglage reste éteint. Pistes, du moins cher au plus cher : rejouer avec un vérifieur plus fort (quelques centimes), essayer une règle de génération (test rapide 0,08 €, puis run `dev` 0,47 €), ou accepter le défaut et l'écrire dans l'avertissement du niveau.
-- **Pire temps du profil mélangé, écart connu** : 97 s pour les 90 s de N-7. Ce n'est pas une régression : les deux références le dépassaient déjà (106 et 120 s). Le temps de réponse est un chantier à part.
+- **Pire temps du profil mélangé, écart connu** : 95 s au dernier run, pour les 90 s de N-7 (97 s pour la référence). Étudié le 2026-12-07 ([LATENCY.md](research/LATENCY.md), 0,67 €) : la file d'attente des quiz de 20 questions est corrigée ; ce qui reste vient surtout des questions difficiles refusées plusieurs fois de suite, donc de la qualité du premier jet. **À décider** : allumer par défaut le doublement des vérifications bloquées (moins de 1 % de coût, il supprime l'autre cause) ; un seul run payé ne le prouve pas, la proposition est de l'allumer pour le prochain run d'étape du banc.
 - **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :
   - sortir les commandes de mesure du paquet vers `evals/` (point 2, deuxième temps) ;
