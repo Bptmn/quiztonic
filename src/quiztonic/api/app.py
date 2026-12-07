@@ -10,6 +10,7 @@ from quiztonic.api.demo import router as demo_router
 from quiztonic.api.limits import BodyLimitMiddleware
 from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
+from quiztonic.api.review import router as review_router
 from quiztonic.api.routes import router
 from quiztonic.config import Settings
 from quiztonic.observability.logging import configure_logging
@@ -70,4 +71,6 @@ def create_app(
     app.include_router(router, prefix="/v1")
     if settings.demo_enabled:
         app.include_router(demo_router)
+        if settings.demo.review_dir is not None:  # review mode (DESIGN C-49)
+            app.include_router(review_router)
     return app

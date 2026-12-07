@@ -14,6 +14,9 @@ JSON_BYTES_PER_CHAR = 6
 JSON_OVERHEAD_BYTES = 64 * 1024
 QUIZ_PATH_PREFIX = "/v1/quizzes"
 UPLOAD_PATH = f"{QUIZ_PATH_PREFIX}/from-file"
+# The demo's review mode re-sends the source with the review (api/review.py).
+REVIEW_PATH = "/demo/reviews"
+REVIEW_RECORD_ALLOWANCE_BYTES = 8 * 1024 * 1024
 
 
 class _BodyTooLarge(Exception):
@@ -26,7 +29,8 @@ class BodyLimitMiddleware:
     The limit is enforced on ``Content-Length`` up front and on the running byte count of the
     body as it is received, so chunked bodies are cut off too, before the multipart parser or
     ``request.json()`` has buffered them. Limits: upload route, ``max_file_mb`` plus 1 MiB of
-    multipart envelope; JSON route, ``max_chars`` x 6 bytes plus 64 KiB.
+    multipart envelope; JSON route, ``max_chars`` x 6 bytes plus 64 KiB; the demo's review
+    route, the upload limit plus 8 MiB for the review itself.
     """
 
     def __init__(
@@ -39,16 +43,20 @@ class BodyLimitMiddleware:
         self.app = app
         self._upload_limit = max_file_mb * 1024 * 1024 + ENVELOPE_ALLOWANCE_BYTES
         self._json_limit = max_chars * JSON_BYTES_PER_CHAR + JSON_OVERHEAD_BYTES
+        self._review_limit = self._upload_limit + REVIEW_RECORD_ALLOWANCE_BYTES
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http" or scope["method"] != "POST":
             await self.app(scope, receive, send)
             return
         path = scope["path"]
-        if not path.startswith(QUIZ_PATH_PREFIX):
+        if path == REVIEW_PATH:
+            limit = self._review_limit
+        elif path.startswith(QUIZ_PATH_PREFIX):
+            limit = self._upload_limit if path == UPLOAD_PATH else self._json_limit
+        else:
             await self.app(scope, receive, send)
             return
-        limit = self._upload_limit if path == UPLOAD_PATH else self._json_limit
 
         exceeded = False
         received = 0
