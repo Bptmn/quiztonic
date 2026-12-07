@@ -45,6 +45,8 @@ logger = structlog.get_logger("quiztonic.generation")
 
 
 class SlotState(TypedDict, total=False):
+    """State of one ``solve_slot`` run; ``results`` is merged into the parent graph's state."""
+
     slot: Slot
     attempt: int  # generation attempts started so far
     candidate: CandidateQuestion | None  # latest candidate, shown back on regeneration
@@ -203,6 +205,8 @@ async def _batched_candidate(state: SlotState, ctx: GenerationContext) -> Candid
 
 
 async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
+    """Write a candidate: the batch's for a first attempt, else one call that sees the previous
+    candidate and why it failed."""
     attempt = state["attempt"] + 1
     try:
         candidate = await _batched_candidate(state, runtime.context)
@@ -227,6 +231,7 @@ async def generate(state: SlotState, runtime: Runtime[GenerationContext]) -> Slo
 
 
 def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
+    """Free deterministic checks (``checks.precheck``), which also resolve the citations."""
     ctx = runtime.context
     outcome = precheck(
         _candidate(state),
@@ -248,6 +253,7 @@ def run_prechecks(state: SlotState, runtime: Runtime[GenerationContext]) -> Slot
 
 
 async def verify(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
+    """Have the verifier judge every option against the cited and retrieved passages."""
     ctx = runtime.context
     candidate = _candidate(state)
     if ctx.deadline.expired():
@@ -392,6 +398,7 @@ async def accept(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotS
 
 
 def give_up(state: SlotState) -> SlotState:
+    """End the slot without a question; ``replan`` may plan a replacement."""
     return {"results": [_result(state, "failed")]}
 
 

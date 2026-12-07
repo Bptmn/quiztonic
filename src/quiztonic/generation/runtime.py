@@ -31,6 +31,8 @@ from quiztonic.generation.schemas import CandidateQuestion
 from quiztonic.llm.port import ModelSet
 from quiztonic.retrieval.index import PassageIndex
 
+# Cosine similarity of two "stem + correct answers" embeddings above which the later question
+# is a duplicate (§9.4).
 DUPLICATE_THRESHOLD = 0.92
 # One embeddings call answers in well under a second; past this, the check is skipped (§9.4).
 DUPLICATE_CHECK_TIMEOUT_S = 10.0
@@ -51,6 +53,7 @@ class AttemptBudget:
         self._lock = threading.Lock()
 
     def try_acquire(self) -> bool:
+        """Take one attempt from the budget; False once it is spent."""
         with self._lock:
             if self._used >= self._total:
                 return False
@@ -82,6 +85,8 @@ class Deadline:
 
 @dataclass(frozen=True)
 class AcceptedQuestion:
+    """A verified question with its resolved citations, as the collector recorded it."""
+
     slot: Slot
     candidate: CandidateQuestion
     citations: list[Citation]
