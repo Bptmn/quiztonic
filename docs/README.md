@@ -6,7 +6,8 @@ Par où commencer, selon ce que vous cherchez. Les documents sont en français ;
 
 | Document | Ce qu'il dit |
 |---|---|
-| [README](../README.md) | Ce que fait QuizTonic, démarrage rapide, où vont vos données |
+| [README](../README.md) (anglais) et [README.fr](../README.fr.md) | Ce que fait QuizTonic, démarrage rapide, où vont vos données |
+| [TESTER.md](TESTER.md) ([English](TESTER.en.md)) | Guide pas à pas pour essayer QuizTonic avec sa propre clé OpenRouter, et envoyer son avis sans partager ses documents |
 | [STATUS.md](STATUS.md) | Où en est le projet : versions, ce qui est livré, modèles par défaut, mesures de référence, décisions en attente |
 | [PRD.md](../PRD.md) | Le produit : exigences (F-n, N-n), décisions produit (D-n), questions ouvertes (Q-n) |
 | [DESIGN.md](../DESIGN.md) | L'architecture : déroulé d'une requête, ingestion, graphe, vérification, API, configuration ; choix de conception (C-n, §22) |
@@ -17,7 +18,7 @@ Par où commencer, selon ce que vous cherchez. Les documents sont en français ;
 | Document | Ce qu'il dit |
 |---|---|
 | [EXPLOITATION.md](EXPLOITATION.md) | Démarrer, clés client et leur rotation, plafond de crédit OpenRouter, traces LangSmith, journaux, limites, cache |
-| [README § Démarrage rapide](../README.md#démarrage-rapide) | Lancer l'API en local ou dans Docker, et la page de test `/demo` |
+| [README.fr § Démarrage rapide](../README.fr.md#démarrage-rapide) | Lancer l'API en local ou dans Docker, et la page de test `/demo` |
 | `/docs` sur le serveur lancé | Contrat de l'API, interactif (schéma brut : `/openapi.json`) |
 
 ## Pour mesurer la qualité
@@ -42,8 +43,8 @@ Par où commencer, selon ce que vous cherchez. Les documents sont en français ;
 
 | Document | Ce qu'il dit |
 |---|---|
-| [OPEN_SOURCE.md](OPEN_SOURCE.md) | Audit avant de rendre le dépôt public et d'ouvrir une instance d'essai aux proches : ce qui bloque, décisions à prendre, liste d'actions |
-| [drafts/README.en.md](drafts/README.en.md) | Brouillon de la page d'accueil en anglais, qui remplacera le README actuel |
+| [OPEN_SOURCE.md](OPEN_SOURCE.md) | Publication du dépôt : audit, décisions prises, réglages GitHub, liste d'actions |
+| [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md) | Contribuer (en anglais) ; signaler une faille |
 
 ## Pour les sessions Claude
 
