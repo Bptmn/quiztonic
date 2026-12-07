@@ -149,6 +149,10 @@ class GenerationSettings(_NestedSettings):
     # DESIGN C-50: the verifier judges faithfulness on the quotes alone, which is what the
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
+    # DESIGN C-new: latency lever. A single-question generation call still unanswered after
+    # ``hedge_after_s`` seconds gets a second identical request; the first answer wins and the
+    # other request is cancelled (``llm.hedge``). None: never hedge.
+    hedge_after_s: float | None = Field(default=None, gt=0)
 
 
 class OcrSettings(_NestedSettings):
