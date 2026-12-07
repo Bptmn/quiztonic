@@ -167,6 +167,33 @@ details pre {
   border-radius: 8px;
   padding: 0.75rem;
 }
+.review-banner { border-color: var(--accent); background: var(--accent-soft); }
+.options.reviewing li { display: grid; gap: 0.3rem; }
+.verdicts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: flex-end; font-size: 0.85rem; }
+.options li.changed .option { outline: 2px dashed var(--bad); outline-offset: 1px; }
+.changed-mark { color: var(--bad); font-weight: 600; font-size: 0.8rem; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button, button.tag {
+  font-weight: 500;
+  font-size: 0.85rem;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  padding: 0.25rem 0.65rem;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+button.tag { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; text-align: left; }
+button.tag[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.seg button:disabled, button.tag:disabled { cursor: default; }
+.review { display: grid; gap: 0.65rem; border-top: 1px dashed var(--line); padding-top: 0.75rem; }
+.review h3 { margin: 0; font-size: 0.92rem; }
+.review-line { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
+.question.skipped > :not(.q-head):not(.answer) { opacity: 0.5; }
+.saved { color: var(--ok); font-weight: 600; }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -176,6 +203,12 @@ details pre {
     <h1>QuizTonic · interface de test</h1>
     <p class="muted">Envoie un PDF, un fichier Word, PowerPoint ou OpenDocument, un livre EPUB, des sous-titres, une image de texte, un fichier Markdown, un texte ou l'adresse d'une page web à l'API et affiche le quiz généré. La génération prend en général 30 à 90 secondes.</p>
   </header>
+
+  <section id="review-banner" class="card review-banner" hidden>
+    <h2>Mode relecture</h2>
+    <p>Sous chaque question corrigée, indique ton verdict sur chaque option (la réponse annoncée est pré-remplie : ne clique que sur tes désaccords), la difficulté ressentie et les défauts. Rien n'est enregistré avant le bouton « Enregistrer la relecture ». Le brouillon reste dans ce navigateur d'ici là.</p>
+    <p class="muted">La relecture, le quiz et une copie du document restent sur cette machine, dans le dossier de relecture du serveur ; ils ne sont jamais versionnés.</p>
+  </section>
 
   <form id="demo-form" class="card" novalidate>
     <div class="field">
@@ -221,6 +254,15 @@ details pre {
         <input id="multiple" type="number" min="0" max="20" value="1">
       </div>
       <div class="field">
+        <label for="difficulty">Difficulté</label>
+        <select id="difficulty">
+          <option value="mixed">Mixte (défaut)</option>
+          <option value="easy">Toutes faciles</option>
+          <option value="medium">Toutes moyennes</option>
+          <option value="hard">Toutes difficiles</option>
+        </select>
+      </div>
+      <div class="field">
         <label for="language">Langue du quiz</label>
         <select id="language">
           <option value="auto">Celle du document</option>
@@ -249,6 +291,29 @@ details pre {
       <div id="summary" class="summary"></div>
     </div>
     <div id="questions" style="display:grid;gap:1rem;margin-top:1rem"></div>
+    <section id="review-panel" class="card" style="margin-top:1rem" hidden>
+      <h2>Relecture de ce quiz</h2>
+      <p id="review-restored" class="muted" hidden>Relecture en cours restaurée depuis ce navigateur.</p>
+      <div class="field">
+        <span style="font-weight:600;font-size:0.92rem">Défauts du quiz dans son ensemble</span>
+        <div id="quiz-tags" class="tags"></div>
+      </div>
+      <div class="field">
+        <label for="quiz-comment">Commentaire sur le quiz (facultatif)</label>
+        <textarea id="quiz-comment" class="comment review-control" placeholder="Impression générale, ce qui manque, ce qui gêne…"></textarea>
+      </div>
+      <div id="repick-field" class="field" hidden>
+        <label for="repick">Rechoisis le fichier pour enregistrer</label>
+        <input id="repick" type="file" class="review-control">
+        <p id="repick-help" class="muted"></p>
+      </div>
+      <p id="review-progress" class="muted"></p>
+      <div class="row" style="align-items:center">
+        <button id="review-save" type="button" class="review-control">Enregistrer la relecture</button>
+        <button id="review-discard" type="button" class="secondary review-control">Abandonner la relecture</button>
+        <span id="review-status" aria-live="polite"></span>
+      </div>
+    </section>
     <details class="card" style="margin-top:1rem">
       <summary>Réponse brute de l'API (JSON)</summary>
       <pre id="raw"></pre>
@@ -259,9 +324,35 @@ details pre {
 <script>
 (() => {
   const KEY_STORE = "quiztonic.apiKey";
+  const DRAFT_STORE = "quiztonic.reviewDraft";
   const DIFFICULTY = { easy: "facile", medium: "moyen", hard: "difficile" };
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  // Review mode (DESIGN C-new): the server turns it on with QUIZTONIC_DEMO__REVIEW_DIR.
+  const REVIEW = document.body.dataset.reviewMode === "on";
+  const VERDICTS = [["correct", "vraie"], ["incorrect", "fausse"], ["undeterminable", "indéterminable"]];
+  const FELT = [["easy", "facile"], ["medium", "moyenne"], ["hard", "difficile"]];
+  const QUESTION_TAGS = [
+    ["about_document_itself", "porte sur le document lui-même (titre, auteur, genre, métadonnées)"],
+    ["trivial_detail", "détail sans intérêt / pas un vrai sujet"],
+    ["ambiguous", "ambiguë"],
+    ["several_correct", "plusieurs bonnes réponses"],
+    ["citation_does_not_prove", "l'extrait ne prouve pas la réponse"],
+    ["badly_worded", "mal formulée"],
+    ["wrong_language", "mauvaise langue"],
+    ["guessable_without_text", "trop facile à deviner sans le texte"],
+  ];
+  const QUIZ_TAGS = [
+    ["repetitive", "questions répétitives"],
+    ["incomplete_coverage", "couverture du document incomplète"],
+    ["too_easy_overall", "trop facile dans l'ensemble"],
+    ["too_hard_overall", "trop dur dans l'ensemble"],
+  ];
   const $ = (id) => document.getElementById(id);
+
+  // The quiz under review: { result, options, source, file, review, saved }.
+  // ``source`` = { kind: "file"|"markdown"|"url", filename, size, sha256, text, url }; ``file``
+  // is the File object uploaded for this quiz, which a page reload loses (it is re-chosen).
+  let session = null;
 
   function el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);
@@ -317,37 +408,50 @@ details pre {
     if (count - multiple > 0) types.single = count - multiple;
     if (multiple > 0) types.multiple = multiple;
     const options = { count, types };
+    // "Mixte" keeps the server's default mix; a preset asks every question at one level.
+    if ($("difficulty").value !== "mixed") options.difficulty = { [$("difficulty").value]: 1 };
     if ($("language").value !== "auto") options.language = $("language").value;
     return options;
   }
 
-  function postText(headers, type, text, options) {
-    headers["Content-Type"] = "application/json";
-    const body = JSON.stringify({ source: { type, text }, options });
-    return fetch("/v1/quizzes", { method: "POST", headers, body });
-  }
-
-  async function callApi(key, options) {
-    const headers = { Authorization: `Bearer ${key}` };
+  // What the review will need to save the source again, read when the quiz is requested.
+  function captureSource() {
     if (mode() === "file") {
       const file = $("file").files[0];
       if (!file) throw new Error("Choisis un fichier PDF, Word, PowerPoint, OpenDocument, EPUB, des sous-titres, une image, un Markdown ou un texte.");
+      return { source: { kind: "file", filename: file.name, size: file.size }, file };
+    }
+    if (mode() === "url") {
+      const url = $("url").value.trim();
+      if (!url) throw new Error("Donne l'adresse d'une page web, en https://.");
+      return { source: { kind: "url", url }, file: null };
+    }
+    const text = $("text").value.trim();
+    if (!text) throw new Error("Colle un texte à transformer en quiz.");
+    return { source: { kind: "markdown", text }, file: null };
+  }
+
+  function callApi(key, options, captured) {
+    const headers = { Authorization: `Bearer ${key}` };
+    const { source, file } = captured;
+    if (source.kind === "file") {
       // Every file is uploaded: the server reads its format from its content (F-40).
       const form = new FormData();
       form.append("file", file);
       form.append("options", JSON.stringify(options));
       return fetch("/v1/quizzes/from-file", { method: "POST", headers, body: form });
     }
-    if (mode() === "url") {
-      const url = $("url").value.trim();
-      if (!url) throw new Error("Donne l'adresse d'une page web, en https://.");
-      headers["Content-Type"] = "application/json";
-      const body = JSON.stringify({ source: { type: "url", url }, options });
-      return fetch("/v1/quizzes", { method: "POST", headers, body });
-    }
-    const text = $("text").value.trim();
-    if (!text) throw new Error("Colle un texte à transformer en quiz.");
-    return postText(headers, "markdown", text, options);
+    headers["Content-Type"] = "application/json";
+    const body = source.kind === "url"
+      ? JSON.stringify({ source: { type: "url", url: source.url }, options })
+      : JSON.stringify({ source: { type: "markdown", text: source.text }, options });
+    return fetch("/v1/quizzes", { method: "POST", headers, body });
+  }
+
+  async function sha256Hex(blob) {
+    if (!(window.crypto && crypto.subtle)) return null;
+    const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+    return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
   function chip(text, warn = false) { return el("span", { class: warn ? "chip warn" : "chip" }, text); }
@@ -378,6 +482,225 @@ details pre {
     $("summary").replaceChildren(...items);
   }
 
+  // ── Review mode ──────────────────────────────────────────────────────────────────────────
+
+  function claimedVerdicts(question) {
+    const correct = new Set(question.correct_indices);
+    return question.options.map((_, i) => (correct.has(i) ? "correct" : "incorrect"));
+  }
+
+  function newReview(result) {
+    const questions = {};
+    for (const question of result.quiz.questions) {
+      questions[question.id] = { verdicts: claimedVerdicts(question), felt: null, tags: [], comment: "", skipped: false };
+    }
+    return { questions, tags: [], comment: "" };
+  }
+
+  function saveDraft() {
+    if (!REVIEW || !session || session.saved) return;
+    const { result, options, source, review } = session;
+    try {
+      localStorage.setItem(DRAFT_STORE, JSON.stringify({ result, options, source, review }));
+    } catch (_) {
+      $("review-status").textContent = "Brouillon non gardé dans ce navigateur (stockage plein ou indisponible).";
+    }
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_STORE); } catch (_) { /* storage unavailable */ }
+  }
+
+  function loadDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_STORE);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) { return null; }
+  }
+
+  // A row of buttons of which at most one is pressed; ``allowNone`` lets a click unpress it.
+  function segmented(choices, current, onChange, allowNone = false) {
+    const group = el("span", { class: "seg", role: "group" });
+    const buttons = choices.map(([value, label]) => {
+      const button = el("button", { type: "button", class: "review-control", "aria-pressed": String(value === current) }, label);
+      button.addEventListener("click", () => {
+        const next = allowNone && button.getAttribute("aria-pressed") === "true" ? null : value;
+        buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(choices[i][0] === next)));
+        onChange(next);
+      });
+      return button;
+    });
+    group.append(...buttons);
+    return group;
+  }
+
+  function tagButtons(choices, selected, onChange) {
+    return el("div", { class: "tags" }, ...choices.map(([value, label]) => {
+      const button = el("button", { type: "button", class: "tag review-control", "aria-pressed": String(selected.includes(value)) }, label);
+      button.addEventListener("click", () => {
+        const on = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(on));
+        onChange(value, on);
+      });
+      return button;
+    }));
+  }
+
+  function toggleTag(list, value, on) {
+    const index = list.indexOf(value);
+    if (on && index < 0) list.push(value);
+    if (!on && index >= 0) list.splice(index, 1);
+  }
+
+  function changed() { saveDraft(); updateProgress(); }
+
+  // Verdict controls under each option and the review block of one question.
+  function attachReview(question, card, optionItems, answer) {
+    const state = session.review.questions[question.id];
+    const claimed = claimedVerdicts(question);
+    optionItems.forEach((item, i) => {
+      const mark = el("span", { class: "changed-mark" }, "modifié");
+      const refresh = () => {
+        const differs = state.verdicts[i] !== claimed[i];
+        item.classList.toggle("changed", differs);
+        mark.hidden = !differs;
+      };
+      const control = segmented(VERDICTS, state.verdicts[i], (value) => { state.verdicts[i] = value; refresh(); changed(); });
+      item.append(el("div", { class: "verdicts review-only", hidden: "" }, mark, el("span", { class: "muted" }, "Ton verdict :"), control));
+      refresh();
+    });
+    card.querySelector(".options").classList.add("reviewing");
+
+    const comment = el("textarea", { class: "comment review-control", placeholder: "Commentaire (facultatif)", "aria-label": `Commentaire sur la question ${question.id}` });
+    comment.value = state.comment;
+    comment.addEventListener("input", () => { state.comment = comment.value; saveDraft(); });
+    const skip = el("input", { type: "checkbox", class: "review-control" });
+    skip.checked = state.skipped;
+    card.classList.toggle("skipped", state.skipped);
+    skip.addEventListener("change", () => { state.skipped = skip.checked; card.classList.toggle("skipped", skip.checked); changed(); });
+
+    answer.append(el("div", { class: "review" },
+      el("div", { class: "review-line" },
+        el("h3", {}, "Difficulté ressentie"),
+        segmented(FELT, state.felt, (value) => { state.felt = value; changed(); }, true)),
+      el("div", { class: "field" },
+        el("h3", {}, "Défauts"),
+        tagButtons(QUESTION_TAGS, state.tags, (value, on) => { toggleTag(state.tags, value, on); changed(); })),
+      comment,
+      el("label", { class: "check" }, skip, "Ne pas compter cette question (pas relue)")));
+  }
+
+  function updateProgress() {
+    if (!session) return;
+    const states = Object.values(session.review.questions);
+    const counted = states.filter((s) => !s.skipped);
+    const felt = counted.filter((s) => s.felt).length;
+    const byId = Object.fromEntries(session.result.quiz.questions.map((q) => [q.id, q]));
+    let modified = 0;
+    for (const [id, state] of Object.entries(session.review.questions)) {
+      const claimed = claimedVerdicts(byId[id]);
+      modified += state.verdicts.filter((v, i) => v !== claimed[i]).length;
+    }
+    const flagged = counted.filter((s) => s.tags.length).length;
+    const skipped = states.length - counted.length;
+    $("review-progress").textContent = `${felt} / ${counted.length} difficultés ressenties · ${modified} option${modified > 1 ? "s" : ""} modifiée${modified > 1 ? "s" : ""} · ${flagged} question${flagged > 1 ? "s" : ""} avec un défaut${skipped ? ` · ${skipped} non comptée${skipped > 1 ? "s" : ""}` : ""}`;
+  }
+
+  function renderReviewPanel(restored) {
+    $("review-restored").hidden = !restored;
+    $("quiz-tags").replaceWith(Object.assign(
+      tagButtons(QUIZ_TAGS, session.review.tags, (value, on) => { toggleTag(session.review.tags, value, on); changed(); }),
+      { id: "quiz-tags" }));
+    $("quiz-comment").value = session.review.comment;
+    const needsFile = session.source.kind === "file" && !session.file;
+    $("repick-field").hidden = !needsFile;
+    $("repick").value = "";
+    if (needsFile) $("repick-help").textContent = `Le fichier « ${session.source.filename} » n'est pas gardé dans le navigateur après un rechargement : rechoisis-le pour l'enregistrer avec la relecture.`;
+    $("review-status").textContent = "";
+    $("review-status").className = "";
+    document.querySelectorAll("#review-panel .review-control").forEach((c) => { c.disabled = false; });
+    $("review-save").textContent = "Enregistrer la relecture";
+    $("review-panel").hidden = false;
+    updateProgress();
+  }
+
+  $("quiz-comment").addEventListener("input", () => {
+    if (session) { session.review.comment = $("quiz-comment").value; saveDraft(); }
+  });
+
+  $("repick").addEventListener("change", async () => {
+    const file = $("repick").files[0];
+    if (!file || !session) return;
+    const expected = session.source;
+    const sha = expected.sha256 ? await sha256Hex(file) : null;
+    if (file.name !== expected.filename || file.size !== expected.size || (sha && sha !== expected.sha256)) {
+      $("repick-help").textContent = `Ce n'est pas le même fichier : il faut « ${expected.filename} » (${expected.size} octets).`;
+      return;
+    }
+    session.file = file;
+    $("repick-field").hidden = true;
+  });
+
+  $("review-discard").addEventListener("click", () => {
+    if (!session || !window.confirm("Abandonner cette relecture ? Elle ne sera pas enregistrée.")) return;
+    clearDraft();
+    session = null;
+    $("result").hidden = true;
+  });
+
+  function submission() {
+    const review = session.review;
+    return {
+      source_kind: session.source.kind,
+      url: session.source.kind === "url" ? session.source.url : null,
+      options: session.options,
+      result: session.result,
+      review: {
+        questions: session.result.quiz.questions.map((q) => {
+          const state = review.questions[q.id];
+          return { question_id: q.id, skipped: state.skipped, verdicts: state.verdicts, felt_difficulty: state.felt, tags: state.tags, comment: state.comment.trim() };
+        }),
+        tags: review.tags,
+        comment: review.comment.trim(),
+      },
+    };
+  }
+
+  $("review-save").addEventListener("click", async () => {
+    const status = $("review-status");
+    status.className = "";
+    const key = $("api-key").value.trim();
+    if (!key) { status.textContent = "Renseigne la clé API client pour enregistrer."; return; }
+    if (session.source.kind === "file" && !session.file) { status.textContent = "Rechoisis d'abord le fichier ci-dessus."; return; }
+    const form = new FormData();
+    form.append("record", new Blob([JSON.stringify(submission())], { type: "application/json" }), "review.json");
+    if (session.source.kind === "file") form.append("source", session.file, session.file.name);
+    if (session.source.kind === "markdown") form.append("source", new Blob([session.source.text], { type: "text/markdown" }), "text.md");
+    const button = $("review-save");
+    button.disabled = true;
+    status.textContent = "Enregistrement…";
+    try {
+      const response = await fetch("/demo/reviews", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        status.textContent = `Échec (${response.status}) : ${(payload && payload.detail) || "réponse inattendue"}`;
+        button.disabled = false;
+        return;
+      }
+      session.saved = true;
+      clearDraft();
+      document.querySelectorAll("#questions .review-control, #review-panel .review-control").forEach((c) => { c.disabled = true; });
+      button.textContent = "Relecture enregistrée";
+      status.textContent = `Enregistrée sous ${payload.review_id}. Le brouillon est effacé.`;
+      status.className = "saved";
+    } catch (error) {
+      status.textContent = `Échec : ${error.message || error}`;
+      button.disabled = false;
+    }
+  });
+
+  // ── Quiz ─────────────────────────────────────────────────────────────────────────────────
+
   function renderQuestion(question, index) {
     const isMultiple = question.type === "multiple";
     const correct = new Set(question.correct_indices);
@@ -400,19 +723,24 @@ details pre {
       el("p", {}, el("strong", {}, "Explication : "), question.explanation),
       ...citations);
     const check = el("button", { type: "button", class: "secondary" }, "Corriger");
+    // In review mode the level stays hidden until the answer is shown, so that it does not
+    // colour the felt difficulty.
+    const level = el("span", { class: REVIEW ? "badge review-only" : "badge" }, DIFFICULTY[question.difficulty] || question.difficulty);
+    if (REVIEW) level.hidden = true;
     const card = el("article", { class: "card question" },
       el("div", { class: "q-head" },
         el("span", { class: "q-num" }, `Question ${index + 1}`),
-        el("span", { class: "badge" }, DIFFICULTY[question.difficulty] || question.difficulty),
+        level,
         el("span", { class: "badge" }, isMultiple ? "plusieurs réponses" : "une réponse")),
       el("p", { class: "stem" }, question.stem),
       el("ul", { class: "options" }, ...optionItems),
       el("div", {}, check),
       answer);
+    if (REVIEW && session) attachReview(question, card, optionItems, answer);
 
     function reveal() {
       const chosen = new Set();
-      card.querySelectorAll("input").forEach((input) => { if (input.checked) chosen.add(Number(input.value)); });
+      card.querySelectorAll('.option input').forEach((input) => { if (input.checked) chosen.add(Number(input.value)); });
       card.querySelectorAll(".option").forEach((label, i) => {
         label.classList.toggle("correct", correct.has(i));
         label.classList.toggle("wrong", chosen.has(i) && !correct.has(i));
@@ -423,22 +751,26 @@ details pre {
       else { verdict.textContent = "Pas tout à fait."; verdict.className = "verdict bad"; }
       answer.hidden = false;
       check.hidden = true;
+      card.querySelectorAll(".review-only").forEach((node) => { node.hidden = false; });
     }
     check.addEventListener("click", reveal);
     card.reveal = reveal;
     return card;
   }
 
-  function renderResult(result) {
+  function renderResult(result, restored = false) {
     renderSummary(result.report);
     $("questions").replaceChildren(...result.quiz.questions.map(renderQuestion));
     $("raw").textContent = JSON.stringify(result, null, 2);
     $("result").hidden = false;
+    if (REVIEW && session) renderReviewPanel(restored);
+    else $("review-panel").hidden = true;
   }
 
-  $("reveal-all").addEventListener("click", () => {
+  function revealAll() {
     document.querySelectorAll("#questions .question").forEach((card) => card.reveal && card.reveal());
-  });
+  }
+  $("reveal-all").addEventListener("click", revealAll);
 
   $("demo-form").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -447,7 +779,9 @@ details pre {
     if (!key) { showError("Clé API manquante", "Renseigne la clé client fournie par la commande hash-key."); return; }
 
     let options;
-    try { options = buildOptions(); } catch (error) { showError("Options invalides", error.message); return; }
+    let captured;
+    try { options = buildOptions(); captured = captureSource(); } catch (error) { showError("Options invalides", error.message); return; }
+    if (REVIEW && session && !session.saved && !window.confirm("La relecture en cours n'est pas enregistrée : un nouveau quiz la remplacera. Continuer ?")) return;
     rememberKey(key);
     $("result").hidden = true;
 
@@ -460,13 +794,18 @@ details pre {
     const timer = setInterval(tick, 1000);
 
     try {
-      const response = await callApi(key, options);
+      const response = await callApi(key, options, captured);
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
         const title = payload && payload.title ? `${response.status} · ${payload.title}` : `Erreur ${response.status}`;
         const detail = payload ? [payload.detail, payload.code && `(code ${payload.code})`].filter(Boolean).join(" ") : "";
         showError(title, detail);
         return;
+      }
+      if (REVIEW) {
+        session = { result: payload, options, source: captured.source, file: captured.file, review: newReview(payload), saved: false };
+        if (captured.file) captured.source.sha256 = await sha256Hex(captured.file).catch(() => null);
+        saveDraft();
       }
       renderResult(payload);
       $("result").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -478,6 +817,16 @@ details pre {
       $("status").hidden = true;
     }
   });
+
+  if (REVIEW) {
+    $("review-banner").hidden = false;
+    const draft = loadDraft();
+    if (draft && draft.result && draft.review && draft.source) {
+      session = { ...draft, file: null, saved: false };
+      renderResult(draft.result, true);
+      revealAll();
+    }
+  }
 })();
 </script>
 </body>

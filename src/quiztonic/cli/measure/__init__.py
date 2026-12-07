@@ -33,7 +33,16 @@ def import_evals() -> None:
 def register(app: typer.Typer) -> None:
     """Add every measurement command to ``app``."""
     # Importing a module registers its commands on the Typer apps below.
-    from quiztonic.cli.measure import annotate, baseline, belebele, judge, ocr, reading, replays
+    from quiztonic.cli.measure import (
+        annotate,
+        baseline,
+        belebele,
+        judge,
+        ocr,
+        reading,
+        replays,
+        reviews,
+    )
     from quiztonic.cli.measure.quality import quality_app
 
     del annotate, baseline, belebele, judge  # their commands sit on quality_app
@@ -41,5 +50,6 @@ def register(app: typer.Typer) -> None:
     app.add_typer(ocr.ocr_app)
     app.add_typer(quality_app, name="quality")
     app.add_typer(reading.reading_app, name="reading")
+    app.add_typer(reviews.reviews_app, name="reviews")
     # Former name of `quality` (DESIGN C-37), kept hidden for one version.
     app.add_typer(quality_app, name="bench", hidden=True, deprecated=True)
