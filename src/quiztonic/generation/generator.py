@@ -1,4 +1,8 @@
-"""Generator call: zone context (plus related passages for hard slots) to a candidate question."""
+"""Generator call: zone context (plus related passages for hard slots) to a candidate question.
+
+Also the single source of the difficulty definitions (PRD F-10) that the generation,
+verification and judge prompts render.
+"""
 
 import hashlib
 import json
@@ -15,6 +19,7 @@ from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion, HardCandidateQuestion
 from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_system_section
 
+# Passages retrieved near the zone's centroid for a hard slot, the material of its second fact.
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
 
@@ -22,7 +27,8 @@ ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4
 # do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the
 # report can check. The single source of the difficulty rubric: the generation prompt renders
 # all of them (DIFFICULTY_RUBRIC), the verification and judge prompts the target level's text
-# only. No definition names another level: the verifier then checked one level against another.
+# only. No definition names another level: when one did, the verifier judged questions against
+# the level it named.
 DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
     "easy": (
         "recognition of one fact that the passages state explicitly in one sentence (two "
@@ -125,8 +131,8 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
     """Apply the system-prompt settings: the easy-distractor rule, the hard grid, the
     deciding-quotes rule, then the cache breakpoint.
 
-    Both depend on the settings only, so the system prompt stays the same for every slot of a
-    document (DESIGN C-38).
+    All of them depend on the settings only, so the system prompt stays the same for every slot
+    of a document and the provider's prompt cache can serve it (DESIGN C-38).
     """
     if ctx.settings.easy_distractors:  # DESIGN C-43
         messages = with_system_section(messages, fragment("easy_distractors"))

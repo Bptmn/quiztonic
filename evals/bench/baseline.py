@@ -712,15 +712,16 @@ def estimate_markdown(
     rows = []
     for e in estimates:
         if not e.found:
-            rows.append([f"`{e.arm}`", "absent du catalogue", "-", "-", "-", "-", "-", "-"])
+            rows.append([f"`{e.arm}`", "not in the catalog", "-", "-", "-", "-", "-", "-"])
             continue
         rows.append(
             [
                 f"`{e.arm}`",
                 f"{e.price_in * 1e6:.2f} / {e.price_out * 1e6:.2f}",
-                f"{e.documents}" + (f" (hors fenêtre : {', '.join(e.unfit)})" if e.unfit else ""),
+                f"{e.documents}"
+                + (f" (outside the window: {', '.join(e.unfit)})" if e.unfit else ""),
                 f"{e.input_tokens:,} / {e.output_tokens:,}"
-                + (" (raisonnement x3)" if e.reasoning else ""),
+                + (" (reasoning x3)" if e.reasoning else ""),
                 f"{e.generation_usd:.3f} $",
                 f"{e.answer_check_usd:.3f} $",
                 f"{e.judge_usd:.3f} $",
@@ -732,29 +733,29 @@ def estimate_markdown(
     answers = sum(e.answer_check_usd for e in estimates)
     judge = sum(e.judge_usd for e in estimates) + qt_judge
     lines = [
-        f"# Estimation de la ligne de base « LLM seul » (niveau {tier})",
+        f'# Estimate of the "LLM alone" baseline (tier {tier})',
         "",
-        "Estimation majorée (3 caractères par jeton, 450 jetons de sortie par question, x3 pour "
-        "un modèle qui raisonne). Prix OpenRouter du jour, en dollars par million de jetons.",
+        "Overstated estimate (3 characters a token, 450 output tokens a question, x3 for a "
+        "reasoning model). Today's OpenRouter prices, in dollars per million tokens.",
         "",
         *_table(
             [
-                "Modèle",
-                "Prix entrée / sortie",
+                "Model",
+                "Input / output price",
                 "Documents",
-                "Jetons entrée / sortie",
-                "Génération",
-                "Test de réponse",
-                f"Juge ({judge_sample} q.)",
+                "Input / output tokens",
+                "Generation",
+                "Answer check",
+                f"Judge ({judge_sample} q.)",
                 "Total",
             ],
             rows,
         ),
-        f"- Juge sur {judge_sample} questions de la mesure QuizTonic enregistrée : "
-        f"{qt_judge:.3f} $" + ("" if quiztonic_judge else " (non demandé)"),
-        f"- Total génération : {generation:.3f} $ ; tests de réponse : {answers:.3f} $ ; "
-        f"juge : {judge:.3f} $",
-        f"- **Total : {generation + answers + judge:.3f} $**",
+        f"- Judge on {judge_sample} questions of the recorded QuizTonic run: "
+        f"{qt_judge:.3f} $" + ("" if quiztonic_judge else " (not requested)"),
+        f"- Generation total: {generation:.3f} $; answer checks: {answers:.3f} $; "
+        f"judge: {judge:.3f} $",
+        f"- **Total: {generation + answers + judge:.3f} $**",
         "",
     ]
     return "\n".join(lines)
@@ -958,10 +959,10 @@ def to_markdown(
     judged: Mapping[str, JudgeSample] | None = None,
     answers: Mapping[str, float] | None = None,
 ) -> str:
-    """French comparison table: one column per system, free metrics, then the paid ones."""
+    """Comparison table: one column per system, free metrics, then the paid ones."""
     judged = judged or {}
     answers = answers or {}
-    header = ["Mesure", *[f"`{s.name}`" for s in summaries]]
+    header = ["Measure", *[f"`{s.name}`" for s in summaries]]
 
     def row(label: str, cell: Any) -> list[str]:
         return [label, *[cell(s) for s in summaries]]
@@ -974,46 +975,46 @@ def to_markdown(
         if not n:
             return "-"
         low, high = stats.wilson(ok, n)
-        return f"{ok / n:.0%} ({ok}/{n}, IC {low:.0%}-{high:.0%})"
+        return f"{ok / n:.0%} ({ok}/{n}, CI {low:.0%}-{high:.0%})"
 
     rows = [
-        row("Système", lambda s: "QuizTonic" if s.kind == "quiztonic" else "LLM seul"),
-        row("Modèle de génération", lambda s: f"`{s.model}`"),
-        row("Documents (en échec)", lambda s: f"{s.documents} ({s.failed_documents})"),
+        row("System", lambda s: "QuizTonic" if s.kind == "quiztonic" else "LLM alone"),
+        row("Generation model", lambda s: f"`{s.model}`"),
+        row("Documents (failed)", lambda s: f"{s.documents} ({s.failed_documents})"),
         row(
-            "Questions livrées",
+            "Delivered questions",
             lambda s: f"{s.delivered}/{s.requested} ({s.delivered / s.requested:.0%})",
         ),
         row(
-            "Conformes au contrat (contrôles déterministes)",
+            "Meeting the contract (deterministic checks)",
             lambda s: (
                 "-"
                 if s.contract is None
                 else f"{s.contract}/{s.requested} ({s.contract / s.requested:.0%})"
             ),
         ),
-        row("Citations retrouvées mot pour mot", lambda s: _opt(s.citations_valid)),
-        row("Couverture du document", lambda s: _opt(s.coverage)),
-        row("Énoncés inversés (« lequel n'est pas »)", lambda s: _opt(s.negated_stem)),
-        row("Bonne réponse en 1re position (hasard 25 %)", lambda s: _opt(s.first_option)),
-        row("Bonne réponse = option la plus longue", lambda s: _opt(s.longest_option)),
-        row("Répartition demandée respectée", lambda s: _opt(s.mix_matches)),
+        row("Citations found verbatim", lambda s: _opt(s.citations_valid)),
+        row("Document coverage", lambda s: _opt(s.coverage)),
+        row('Inverted stems ("which is not")', lambda s: _opt(s.negated_stem)),
+        row("Correct answer in 1st position (chance 25%)", lambda s: _opt(s.first_option)),
+        row("Correct answer = longest option", lambda s: _opt(s.longest_option)),
+        row("Requested mix met", lambda s: _opt(s.mix_matches)),
         row(
-            "Coût par question livrée",
+            "Cost per delivered question",
             lambda s: f"{s.cost_usd / s.delivered:.4f} $" if s.delivered else "-",
         ),
-        row("Coût total", lambda s: f"{s.cost_usd:.3f} $"),
-        row("Temps moyen par quiz", lambda s: f"{s.latency_mean_s:.0f} s"),
-        row("Temps p95 par quiz", lambda s: f"{s.latency_p95_s:.0f} s"),
+        row("Total cost", lambda s: f"{s.cost_usd:.3f} $"),
+        row("Mean time per quiz", lambda s: f"{s.latency_mean_s:.0f} s"),
+        row("p95 time per quiz", lambda s: f"{s.latency_p95_s:.0f} s"),
         row(
-            "Devinable sans le document (options seules)",
+            "Guessable without the document (options only)",
             lambda s: _opt(answers.get(s.name)),
         ),
-        row("Clé exacte (juge calibré)", lambda s: judge_cell(s, "key_exact")),
-        row("Fidélité des citations (juge calibré)", lambda s: judge_cell(s, "faithfulness")),
+        row("Exact key (calibrated judge)", lambda s: judge_cell(s, "key_exact")),
+        row("Citation faithfulness (calibrated judge)", lambda s: judge_cell(s, "faithfulness")),
         row(
-            "Texte lu (empreinte d'ingestion)",
-            lambda s: f"`{s.ingestion}`" if s.ingestion else "non épinglé",
+            "Read text (ingestion fingerprint)",
+            lambda s: f"`{s.ingestion}`" if s.ingestion else "not pinned",
         ),
     ]
     return "\n".join(_table(header, rows))

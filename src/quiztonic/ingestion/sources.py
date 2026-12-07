@@ -1,4 +1,11 @@
-"""Ingestion entry point: raw source to normalized, segmented ``Document``."""
+"""Ingestion entry point: raw source to normalized, segmented ``Document``.
+
+``ingest`` reads text and uploads offline, without OCR. The service composes the lower-level
+pieces itself when a request needs more: ``read_pages`` then ``build_paged_document`` with the
+OCR transcripts of the pages that lack a text layer (F-35), and ``ingest_page`` for a web page
+it has fetched (F-6). The checks that turn a document into a 413 or a 422 (too long, too short,
+too many pages lost to OCR) live here, so that every source fails the same way.
+"""
 
 import hashlib
 from collections.abc import Callable
@@ -129,7 +136,7 @@ def _single_page_without_text(ocr: OcrTranscripts | None, paged: PagedFormat) ->
 
 
 # A request fails rather than make a quiz from the rest when OCR lost (failed, with no text
-# layer to keep) more than this share of the pages that hold text (choix par défaut, to
+# layer to keep) more than this share of the pages that hold text (default choice, to
 # measure; docs/research/INGESTION_OSS.md, R1).
 MAX_LOST_PAGE_SHARE = 0.5
 
@@ -252,6 +259,7 @@ def build_paged_document(
 
 
 def file_fingerprint(source: FileSource) -> str:
+    """The SHA-256 of the upload's bytes: the ``Document.fingerprint`` of every file format."""
     return hashlib.sha256(source.data).hexdigest()
 
 

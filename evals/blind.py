@@ -322,23 +322,23 @@ def blind_to_markdown(report: BlindReport) -> str:
         by_origin.setdefault(outcome.origin, []).append(outcome)
     errors = len(report.outcomes) - len(judged)
     lines = [
-        "# Solveur à l'aveugle",
+        "# Blind solver",
         "",
-        f"- Date : {report.date}",
-        f"- Modèle : `{report.model}`",
-        f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
-        f"- Graine du mélange des options : {report.seed}",
-        f"- Appels : {len(report.outcomes)} (erreurs ou sorties invalides : {errors})",
-        f"- Coût total : {_usd(report.spent_usd)}",
-        f"- Coût par appel : {_usd(report.cost_per_call_usd)}",
-        f"- Plafond : {report.budget_usd:.4f} $ ("
-        + ("atteint, interrompu" if report.stopped_by_budget else "non atteint")
+        f"- Date: {report.date}",
+        f"- Model: `{report.model}`",
+        f"- Reasoning: {report.reasoning or 'model default'}",
+        f"- Option shuffle seed: {report.seed}",
+        f"- Calls: {len(report.outcomes)} (errors or invalid outputs: {errors})",
+        f"- Total cost: {_usd(report.spent_usd)}",
+        f"- Cost per call: {_usd(report.cost_per_call_usd)}",
+        f"- Budget cap: {report.budget_usd:.4f} $ ("
+        + ("reached, stopped" if report.stopped_by_budget else "not reached")
         + ")",
         "",
-        "Une question passe quand aucune option hors de la clé n'est défendable.",
+        "A question passes when no option outside the key is defensible.",
         "",
         *_table(
-            ["Origine", "Jugées", "Acceptées", "Clé jugée défendable"],
+            ["Origin", "Judged", "Accepted", "Key judged defensible"],
             [
                 [
                     f"`{origin}`",

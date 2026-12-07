@@ -6,8 +6,8 @@ place and prints to the terminal only. Nothing it prints goes into ``evals/resul
 other versioned file.
 
 ``reviews summary --share`` prints the same aggregates as Markdown, for a tester to paste into the
-feedback issue (docs/TESTER.md): counts, models, versions, file types, cost and duration, but no
-question, option, quote, file name, URL or local path; comments only with ``--comments``.
+feedback issue (docs/tester-guide.md): counts, models, versions, file types, cost and duration,
+but no question, option, quote, file name, URL or local path; comments only with ``--comments``.
 """
 
 import statistics
@@ -137,7 +137,7 @@ def load_records(directory: Path) -> tuple[list[ReviewRecord], list[str]]:
 
 
 def _percent(part: int, whole: int) -> str:
-    return f"{100 * part / whole:5.1f} %" if whole else "    —  "
+    return f"{100 * part / whole:5.1f}%" if whole else "    — "
 
 
 def render(summary: Summary) -> list[str]:

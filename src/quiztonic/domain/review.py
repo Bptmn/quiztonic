@@ -1,4 +1,4 @@
-"""The owner's review of a generated quiz, saved by the demo's review mode (DESIGN C-49).
+"""A person's review of a generated quiz, saved by the demo's review mode (DESIGN C-49).
 
 The demo page sends a ``ReviewSubmission``: the API response it received, the options it
 requested, and the reviewer's verdict on every option, felt difficulty, defect tags and
@@ -111,6 +111,60 @@ class ReviewSubmission(_ReviewModel):
             if len(review.verdicts) != len(question.options):
                 raise ValueError(f"question {question.id}: one verdict per option is expected")
         return self
+
+
+def review_scores(submission: ReviewSubmission) -> dict[str, float]:
+    """Aggregate figures of one review, safe to send as feedback on the quiz's trace.
+
+    Numbers only, never a comment or a word of the document. Agreement compares each option's
+    verdict with the answer the quiz claims, as ``quiztonic reviews summary`` does; skipped
+    questions count nowhere. Empty when every question was skipped.
+    """
+    reviewed = [
+        (question, review)
+        for question, review in zip(
+            submission.result.quiz.questions, submission.review.questions, strict=True
+        )
+        if not review.skipped
+    ]
+    if not reviewed:
+        return {}
+    options = agreed = answers_false = distractors_true = undeterminable = 0
+    fully_agreed = felt = felt_matches = tags = 0
+    for question, review in reviewed:
+        correct = set(question.correct_indices)
+        question_agrees = True
+        for index, verdict in enumerate(review.verdicts):
+            options += 1
+            if verdict == "undeterminable":
+                undeterminable += 1
+                question_agrees = False
+            elif (verdict == "correct") == (index in correct):
+                agreed += 1
+            else:
+                question_agrees = False
+                if index in correct:
+                    answers_false += 1
+                else:
+                    distractors_true += 1
+        fully_agreed += question_agrees
+        if review.felt_difficulty is not None:
+            felt += 1
+            felt_matches += review.felt_difficulty == question.difficulty
+        tags += len(review.tags)
+    scores = {
+        "review_questions": float(len(reviewed)),
+        "review_question_agreement": fully_agreed / len(reviewed),
+        "review_option_agreement": agreed / options,
+        "review_answer_judged_false": float(answers_false),
+        "review_distractor_judged_true": float(distractors_true),
+        "review_undeterminable": float(undeterminable),
+        "review_question_tags": float(tags),
+        "review_quiz_tags": float(len(submission.review.tags)),
+    }
+    if felt:
+        scores["review_level_match"] = felt_matches / felt
+    return scores
 
 
 class StoredSource(_ReviewModel):

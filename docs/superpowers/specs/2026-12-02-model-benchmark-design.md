@@ -1,6 +1,6 @@
 # Benchmark des modèles — design (2026-12-02)
 
-> **Archivé** : spécification livrée le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+> **Archivé** : spécification livrée le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/status.md.
 
 Statut : **validé** par l'auteur le 2026-12-02 (garde-fous §5, approche B, budget, bascule par défaut selon la règle).
 Références : PRD 0.7 (O4, O5, F-25, F-38, §10.1, §10.3), DESIGN 0.8 (§10, §11.2, §15, C-17 à C-20), `evals/results/COST.md`.

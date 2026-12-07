@@ -108,7 +108,7 @@ Un recruteur passe moins d'une minute sur la page d'accueil. Avant la PR de publ
 
 **Décision 4 : pas d'instance hébergée.** Chaque testeur lance QuizTonic sur son ordinateur avec sa propre clé OpenRouter. Ses documents ne passent par aucun serveur de Baptiste, et chacun paie ses propres quiz (environ 0,02 € pour 10 questions).
 
-**Le guide** : [`docs/TESTER.md`](TESTER.md) (en français) et [`docs/TESTER.en.md`](TESTER.en.md), pour un non-développeur : créer une clé OpenRouter avec une limite, installer uv, cloner, coller la clé dans `.env`, `make demo` ; ou Docker ; faire un quiz ; relire ; envoyer son avis ; problèmes fréquents.
+**Le guide** : [`docs/tester-guide.md`](tester-guide.md) (en anglais depuis le passage de la documentation en anglais ; les copies françaises sont retirées), pour un non-développeur : créer une clé OpenRouter avec une limite, installer uv, cloner, coller la clé dans `.env`, `make demo` ; ou Docker ; faire un quiz ; relire ; envoyer son avis ; problèmes fréquents.
 
 **Vérifié dans un clone neuf le 2026-12-07** (`git clone` de la branche de publication dans un dossier temporaire, clé OpenRouter passée seule, sans aucune autre variable) :
 
@@ -179,7 +179,7 @@ navigateur du testeur ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ c
 | 11 | *Settings → Advanced Security* (ou *Code security*) | Activer *Private vulnerability reporting*, *Dependency graph*, *Dependabot alerts*, *Dependabot security updates*, *Secret Protection* avec *Push protection*, et *CodeQL analysis* en configuration *Default* (Python et GitHub Actions). |
 | 12 | *Settings → Actions → General* | *Approval for running fork pull request workflows* : *Require approval for all external contributors*. *Workflow permissions* : *Read repository contents and packages permissions*, et laisser décochée la création de PR par Actions. |
 | 13 | Une petite PR de test | Vérifier que la règle exige bien les trois contrôles. |
-| 14 | Message aux testeurs | Leur envoyer le lien du [guide du testeur](TESTER.md) ([English](TESTER.en.md)). |
+| 14 | Message aux testeurs | Leur envoyer le lien du [guide du testeur](tester-guide.md). |
 
 ### Ensuite (sessions Claude)
 

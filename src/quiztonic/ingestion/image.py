@@ -30,7 +30,7 @@ from quiztonic.domain.errors import DocumentUnreadable, PayloadTooLarge
 from quiztonic.ingestion.pdf import PdfPage
 from quiztonic.png import encode_png
 
-MAX_IMAGE_PIXELS = 50_000_000  # choix par défaut (N-14): a 50-megapixel photo is 8,660 px wide
+MAX_IMAGE_PIXELS = 50_000_000  # default choice (N-14): a 50-megapixel photo is 8,660 px wide
 
 Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
 warnings.simplefilter("error", Image.DecompressionBombWarning)

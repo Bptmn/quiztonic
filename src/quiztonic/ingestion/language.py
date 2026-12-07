@@ -1,4 +1,9 @@
-"""Language detection with py3langid (DESIGN section 4.5)."""
+"""Language detection with py3langid (DESIGN section 4.5).
+
+The document's language is the quiz language when the request names none; only French and
+English are told apart, any other language is ``other`` (an English quiz). ``detect_fr_en``
+checks that each generated stem is in the quiz language.
+"""
 
 from typing import Literal, cast
 
@@ -24,7 +29,8 @@ def _windows(text: str) -> list[str]:
 
 
 def detect_language(text: str) -> Language:
-    """Majority vote over evenly spaced windows; anything but fr/en is ``other``."""
+    """Majority vote over evenly spaced windows (a tie goes to the higher summed probability);
+    anything but fr/en is ``other``."""
     votes: dict[str, tuple[int, float]] = {}
     for window in _windows(text):
         lang, prob = _full.classify(window)

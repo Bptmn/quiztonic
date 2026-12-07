@@ -273,9 +273,9 @@ async def test_run_retrieval_check_writes_the_reports(tmp_path: Path, datasets: 
     raw = (tmp_path / "out" / f"{stem}.json").read_text(encoding="utf-8")
     assert raw.endswith("\n") and json.loads(raw)["questions"] == 2
     markdown = (tmp_path / "out" / f"{stem}.md").read_text(encoding="utf-8")
-    for heading in ("Documents réels", "Candidates rejetées", "Fenêtres", "document entier"):
+    for heading in ("Real documents", "Candidates rejected", "Passage windows", "whole-document"):
         assert heading in markdown
-    assert "Aucun rapport fourni." in markdown
+    assert "No report given." in markdown
 
 
 async def test_run_retrieval_check_reads_oracle_evidence_outside_the_citations(

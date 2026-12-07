@@ -442,7 +442,7 @@ async def test_run_replay_writes_reports_and_metrics(tmp_path: Path, datasets: P
     raw = (tmp_path / "out" / f"{name}.json").read_text(encoding="utf-8")
     assert raw.endswith("\n") and json.loads(raw)["metrics"]["items"] == 3
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "run-a" in markdown and "accord" in markdown.lower()
+    assert "run-a" in markdown and "agreement" in markdown.lower()
 
 
 async def test_run_replay_keeps_going_after_a_model_error(tmp_path: Path, datasets: Path) -> None:
@@ -622,7 +622,7 @@ def test_replay_markdown_lists_the_missed_critical_items() -> None:
         }
     )
     md = replay_to_markdown(_replay_report([missed, not_critical], items), total=2)
-    assert "Rejets critiques manqués" in md
+    assert "Missed critical rejections" in md
     line = next(line for line in md.splitlines() if "course-fr" in line)
     assert "`run-a`" in line and "faithfulness" in line
     assert long_stem[:119] + "…" in line and long_stem not in line
@@ -682,10 +682,10 @@ async def test_run_replay_markdown_reports_invalid_outputs_and_unknown_agreement
     assert report.metrics.agreement is None
     [markdown] = (tmp_path / "out").glob("*.md")
     text = markdown.read_text(encoding="utf-8")
-    assert "Sorties invalides du vérifieur : 3" in text
-    assert "Erreurs : 0" in text
-    assert "Accord avec la référence : n/d" in text
-    assert "vérifieur" in text and "vérificateur" not in text
+    assert "Invalid verifier outputs: 3" in text
+    assert "Errors: 0" in text
+    assert "Agreement with the reference: n/a" in text
+    assert "verifier" in text
 
 
 def test_replay_cli_prints_an_unknown_agreement(
@@ -947,10 +947,10 @@ def test_defect_detection_counts_detected_and_expected_code_without_non_verdicts
 
 def test_replay_markdown_has_a_planted_defects_section_only_when_planting() -> None:
     plain = replay_to_markdown(_replay_report([], []), total=0)
-    assert "Défauts plantés" not in plain
+    assert "Planted defects" not in plain
     item = _ritem(False, "key_exact").model_copy(update={"defect": "wrong_key"})
     md = replay_to_markdown(_planted_report([item], [_out(0, False, "key_exact")]), total=1)
-    assert "Défauts plantés" in md
+    assert "Planted defects" in md
     line = next(line for line in md.splitlines() if "wrong_key" in line)
     assert "1" in line
     assert ReplayReport.model_validate_json(plain_json := replay_to_json(_replay_report([], [])))
@@ -971,7 +971,7 @@ async def test_run_replay_with_plant_replays_only_planted_items(
     assert report.defect_detection["wrong_key"]["total"] == 2
     assert report.defect_detection["wrong_key"]["detected"] == 2
     [markdown] = (tmp_path / "out").glob("*.md")
-    assert "Défauts plantés" in markdown.read_text(encoding="utf-8")
+    assert "Planted defects" in markdown.read_text(encoding="utf-8")
     [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert "plant" in name
 
@@ -983,7 +983,7 @@ async def test_run_replay_without_plant_is_unchanged(tmp_path: Path, datasets: P
     names = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert all("plant" not in name for name in names)
     [markdown] = (tmp_path / "out").glob("*.md")
-    assert "Défauts plantés" not in markdown.read_text(encoding="utf-8")
+    assert "Planted defects" not in markdown.read_text(encoding="utf-8")
 
 
 def test_replay_cli_plant_options_validate(tmp_path: Path) -> None:
@@ -1150,7 +1150,7 @@ def test_planted_markdown_states_the_lower_bound_and_the_mean_distance() -> None
         update={"wrong_passage_mean_distance": 1.5}
     )
     md = replay_to_markdown(report, total=1)
-    assert "borne basse" in md
+    assert "lower bound" in md
     assert "1.50" in md
 
 
@@ -1268,8 +1268,8 @@ async def test_run_replay_full_document_records_the_mode_and_input_tokens(
     [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert "_vendor-model_full_" in name
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "Preuves : document entier" in markdown
-    assert "Tokens d'entrée par appel : 100" in markdown
+    assert "Evidence: whole document" in markdown
+    assert "Input tokens per call: 100" in markdown
 
 
 async def test_run_replay_default_evidence_keeps_the_file_name(
@@ -1280,7 +1280,7 @@ async def test_run_replay_default_evidence_keeps_the_file_name(
     [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert "_top3" not in name and "_full" not in name
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "Preuves : 3 passages par option" in markdown
+    assert "Evidence: 3 passages per option" in markdown
 
 
 def test_replay_cli_passes_the_evidence_options(
@@ -1371,7 +1371,7 @@ async def test_run_replay_reports_the_timeout_and_latency_percentiles(
     assert all(o.latency_s is not None for o in report.outcomes)
     [name] = {p.stem for p in (tmp_path / "out").glob("*.md")}
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "Latence de l'appel p50 / p95" in markdown and "délai par appel : 5 s" in markdown
+    assert "Call latency p50 / p95" in markdown and "timeout per call: 5 s" in markdown
 
 
 def test_replay_stem_names_suites_other_than_mini() -> None:
@@ -1528,7 +1528,7 @@ def test_replay_stem_names_the_lever_and_the_filters() -> None:
     )
     assert "_vendor-model_quotes_delivered_medium_" in report_stem(variant)
     markdown = replay_to_markdown(variant, total=0)
-    assert "citations seules" in markdown and "niveaux medium" in markdown
+    assert "quotes alone" in markdown and "levels medium" in markdown
 
 
 def test_replay_cli_passes_the_lever_and_the_filters(

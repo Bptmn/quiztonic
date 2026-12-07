@@ -1,6 +1,6 @@
 # LangSmith : quoi en faire pour la démo, et ce qu'il ne remplace pas
 
-> **Status as of 2026-12-07**: steps 1 to 4 implemented, one PR per step (real cost and configuration fingerprint in traces, merged as DESIGN 0.50 / C-56; document text masked by default; demo review figures as feedback; bench runs mirrored as experiments). Testers' feedback does not go to LangSmith: there is no hosted instance, everyone runs the repository with their own keys. The four `dev` latency runs (reference `47c6db2c`, hedging `801e2fcf` ×3) are published in the dataset `quiztonic-bench-v1-dev`. Workspace settings (usage alert, old datasets, alerts): not applied, awaiting the maintainer's decision. The text below is the original study (in French).
+> **Status as of 2026-12-07**: steps 1 to 4 implemented, one PR per step: real cost and configuration fingerprint in traces (DESIGN 0.50, C-56); document text masked by default (0.52, C-57); demo review figures as feedback (0.53); bench runs mirrored as experiments (0.54, C-58). Testers' feedback does not go to LangSmith: there is no hosted instance, everyone runs the repository with their own keys. The four `dev` latency runs (reference `47c6db2c`, hedging `801e2fcf` ×3) are published in the dataset `quiztonic-bench-v1-dev`. Workspace settings (usage alert, old datasets, alerts): not applied, awaiting the maintainer's decision. The text below is the original study (in French).
 
 | | |
 |---|---|
@@ -173,7 +173,7 @@ Conclusion : LangSmith ne teste pas mieux nos modèles et nos prompts. Il les mo
 
 ## 7. Plan d'intégration par étapes
 
-Chaque étape fait l'objet de sa propre PR, avec `make lint typecheck test` au vert, et met à jour DESIGN (§14, et C-7 ou C-29 si besoin) et `docs/STATUS.md`. L'ordre compte : l'étape 2 doit précéder toute ouverture de la démo à des tiers.
+Chaque étape fait l'objet de sa propre PR, avec `make lint typecheck test` au vert, et met à jour DESIGN (§14, et C-7 ou C-29 si besoin) et `docs/status.md`. L'ordre compte : l'étape 2 doit précéder toute ouverture de la démo à des tiers.
 
 ### Étape 0 : réglages du workspace (Baptiste, 10 minutes, sans code)
 

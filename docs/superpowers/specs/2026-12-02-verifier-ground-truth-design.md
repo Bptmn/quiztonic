@@ -1,6 +1,6 @@
 # Défauts plantés et test de réponse — design court (2026-12-02)
 
-> **Archivé** : spécification livrée le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+> **Archivé** : spécification livrée le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/status.md.
 
 Statut : **validé** par l'auteur le 2026-12-02 (« Oui, lance les étapes 2 et 3 », avec des plafonds de 0,25 $ et de 0,10 $).
 

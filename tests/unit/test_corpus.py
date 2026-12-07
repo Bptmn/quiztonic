@@ -205,5 +205,5 @@ def test_truth_pages_are_joined_in_page_order(
 def test_cer_above_its_limit_is_a_difference() -> None:
     entry = _entry("gen-fr-utf8-bom-md")
     observed = check.Observed("accepted", language="fr", cer=0.02)
-    assert check.compare(entry, observed) == ["CER 2.0 %, attendu au plus 0.0 %"]
+    assert check.compare(entry, observed) == ["CER 2.0%, expected at most 0.0%"]
     assert check.compare(entry, check.Observed("accepted", language="fr", cer=0.0)) == []

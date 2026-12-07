@@ -122,7 +122,7 @@ _ABBREVIATIONS = frozenset(
     }
 )
 _TERMINATOR = re.compile(r"[.!?…]+|\n+")
-# Normalized text has straight quotes only (DESIGN section 4.3).
+# Normalized text has no curly quotes, only straight ones and guillemets (DESIGN section 4.3).
 _CLOSERS = frozenset("»\"')]")
 _OPENERS = frozenset("«\"'([-\u2013\u2014•*")
 _WORD_BEFORE = re.compile(r"([^\s(\[«\"']+)$")

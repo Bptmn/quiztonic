@@ -1,6 +1,6 @@
 # Réduction du coût par question : rejets au premier passage et raisonnement — design
 
-> **Archivé** : spécification livrée le 2026-12-01 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+> **Archivé** : spécification livrée le 2026-12-01 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/status.md.
 
 Statut : approuvé par l'auteur le 2026-12-01 (« Oui, ce paquet »). Branche : `feat/mvp`.
 

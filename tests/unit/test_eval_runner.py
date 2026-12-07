@@ -109,12 +109,12 @@ async def test_evaluated_documents_report_metrics_judge_and_costs(
     assert data["judge_cost_usd"] > 0 and data["total_cost_usd"] > data["generation_cost_usd"]
 
     markdown = to_markdown(report)
-    assert "juge calibré pour la clé exacte et la fidélité" in markdown.lower()
-    assert "## Juge (calibré : clé exacte, fidélité)" in markdown
-    assert "Rejets par raison" in markdown
+    assert "calibrated judge for exact key and citation faithfulness" in markdown.lower()
+    assert "## Judge (calibrated: exact key, faithfulness)" in markdown
+    assert "Rejections by reason" in markdown
     assert (
-        "- Raisonnement : generation = défaut du modèle, verification = défaut du modèle, "
-        "judge = défaut du modèle" in markdown
+        "- Reasoning: generation = model default, verification = model default, "
+        "judge = model default" in markdown
     )
 
 
@@ -171,7 +171,7 @@ def test_only_the_calibrated_judge_configuration_is_marked_calibrated() -> None:
         documents=[],
     )
     assert not report.judge_calibrated
-    assert report.judge_note.startswith("Juge non calibré")
+    assert report.judge_note.startswith("Uncalibrated judge")
 
 
 def test_load_manifest_resolves_options(datasets: Path) -> None:
@@ -188,9 +188,9 @@ async def test_evaluation_without_judge_skips_judging(settings: Settings, datase
     assert report.judge_skipped is True
     assert report.judge_averages == {} and report.judge_cost_usd == 0.0
     markdown = to_markdown(report)
-    assert "Juge non exécuté : désactivé par défaut" in markdown
-    assert "> **Juge non exécuté" in markdown  # the banner says so too, not the calibration
-    assert "Cache des réponses | non utilisé" in markdown
+    assert "Judge not run: off by default" in markdown
+    assert "> **Judge not run" in markdown  # the banner says so too, not the calibration
+    assert "Response cache | not used" in markdown
 
 
 async def test_evaluation_with_judge_is_not_marked_skipped(
@@ -307,10 +307,10 @@ async def test_totals_break_rejections_down_by_difficulty(
     assert totals.tokens_by_task["generation"]["calls"] == 2
     markdown = to_markdown(report)
     for heading in (
-        "Coût par question livrée",
-        "Rejet au premier passage par difficulté",
-        "Rejets par motif et par difficulté",
-        "Tokens par tâche",
+        "Cost per delivered question",
+        "First-attempt rejection by difficulty",
+        "Rejections by reason and difficulty",
+        "Tokens by task",
     ):
         assert heading in markdown
 
@@ -353,11 +353,11 @@ def test_markdown_shows_correct_answer_position_distribution() -> None:
         judge_skipped=True,
     )
     markdown = to_markdown(report)
-    assert "## Position de la bonne réponse (réponse unique)" in markdown
-    assert "| A | 1 | 33.3 % |" in markdown
-    assert "| B | 2 | 66.7 % |" in markdown
-    assert "| C | 0 | 0.0 % |" in markdown
-    assert "Bonne réponse la plus longue : 2 / 3 (66.7 %)" in markdown
+    assert "## Position of the correct answer (single answer)" in markdown
+    assert "| A | 1 | 33.3% |" in markdown
+    assert "| B | 2 | 66.7% |" in markdown
+    assert "| C | 0 | 0.0% |" in markdown
+    assert "Correct answer is the longest: 2 / 3 (66.7%)" in markdown
 
 
 def test_config_hash_follows_the_cost_levers(settings: Settings) -> None:
@@ -482,8 +482,8 @@ def test_report_counts_anchored_questions_by_difficulty() -> None:
         "medium": {"questions": 1, "anchored": 0, "fully_anchored": 0},
     }
     markdown = to_markdown(report)
-    assert "## Ancrage des bonnes réponses par difficulté" in markdown
-    assert "| easy | 3 | 2 (66.7 %) | 1 (33.3 %) |" in markdown
+    assert "## Anchoring of correct answers by difficulty" in markdown
+    assert "| easy | 3 | 2 (66.7%) | 1 (33.3%) |" in markdown
 
 
 def test_report_counts_level_features_by_difficulty() -> None:
@@ -542,9 +542,9 @@ def test_report_counts_level_features_by_difficulty() -> None:
         },
     }
     markdown = to_markdown(report)
-    assert "## Indicateurs de niveau (gratuits)" in markdown
-    assert "| medium | 4 | 2 (100.0 %) | 0 (0.0 %) | 2 (50.0 %) |" in markdown
-    assert "| hard | 2 | 0 (0.0 %) | 1 (100.0 %) | 2 (100.0 %) |" in markdown
+    assert "## Level indicators (free)" in markdown
+    assert "| medium | 4 | 2 (100.0%) | 0 (0.0%) | 2 (50.0%) |" in markdown
+    assert "| hard | 2 | 0 (0.0%) | 1 (100.0%) | 2 (100.0%) |" in markdown
 
 
 def test_reworded_reads_the_stem_and_every_correct_option() -> None:
