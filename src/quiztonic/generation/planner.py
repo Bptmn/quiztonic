@@ -151,7 +151,7 @@ def distinct_passage_count(passages: Sequence[Passage]) -> int:
     """The largest number of ``passages`` that pairwise do not overlap.
 
     Overlapping neighbours count once: a hard question needs facts from at least two distinct
-    passages (DESIGN C-new). Greedy by end offset, which is optimal for intervals.
+    passages (DESIGN C-48). Greedy by end offset, which is optimal for intervals.
     """
     count = 0
     last_end: int | None = None

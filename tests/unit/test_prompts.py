@@ -105,7 +105,7 @@ def test_verifier_and_judge_check_only_the_target_definition(name: str) -> None:
 
 
 def test_levels_are_defined_by_what_the_learner_does() -> None:
-    # DESIGN C-new (docs/research/DIFFICULTY_LEVELS.md): revised Bloom and Webb's DOK 1 to 3,
+    # DESIGN C-48 (docs/research/DIFFICULTY_LEVELS.md): revised Bloom and Webb's DOK 1 to 3,
     # each level with features the prechecks and the report can check.
     easy, medium, hard = (DIFFICULTY_DEFINITIONS[d] for d in ("easy", "medium", "hard"))
     assert easy.startswith("recognition of one fact that the passages state explicitly in one")

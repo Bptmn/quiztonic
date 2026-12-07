@@ -130,7 +130,7 @@ class DocumentReport(BaseModel):
     cache: CacheStats | None = None  # calls replayed from the response cache (DESIGN C-30)
     reading: DocumentReading | None = None  # None: failed, or run before readings were kept
     # Per delivered question, in order: distinct passages behind its correct options, overlapping
-    # neighbours counted once (``checks.answer_passage_count``). Empty before DESIGN C-new.
+    # neighbours counted once (``checks.answer_passage_count``). Empty before DESIGN C-48.
     answer_passages: list[int] = []
 
 
@@ -241,7 +241,7 @@ def anchoring_by_difficulty(documents: Sequence[DocumentReport]) -> dict[str, di
 
 def reworded(question: dict[str, Any]) -> bool:
     """The stem and every correct option copy at most ``MEDIUM_COPIED_RUN_MAX`` consecutive words
-    of the question's quotes (medium feature (a), DESIGN C-new)."""
+    of the question's quotes (medium feature (a), DESIGN C-48)."""
     quotes = [c["quote"] for c in question.get("citations", [])]
     options = question["options"]
     texts = [question.get("stem", ""), *(options[i] for i in question["correct_indices"])]
@@ -251,7 +251,7 @@ def reworded(question: dict[str, Any]) -> bool:
 def level_features_by_difficulty(
     documents: Sequence[DocumentReport],
 ) -> dict[str, dict[str, int]]:
-    """Free level features of delivered questions, keyed by difficulty (DESIGN C-new).
+    """Free level features of delivered questions, keyed by difficulty (DESIGN C-48).
 
     ``reworded`` (medium feature (a)) for every question; ``one_passage`` and ``two_passages``
     (the distinct passages behind the correct options) for the questions of runs that recorded

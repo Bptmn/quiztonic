@@ -439,7 +439,7 @@ def test_precheck_runs_the_key_length_check_only_when_asked(doc: Document) -> No
     assert not isinstance(run(valid_single(), doc, key_length_check=True), Failure)
 
 
-# --- difficulty features (DESIGN C-new) -------------------------------------------------------
+# --- difficulty features (DESIGN C-48) -------------------------------------------------------
 
 SLOT_HARD = Slot(id="s-03", zone_id=0, difficulty="hard", type="single")
 

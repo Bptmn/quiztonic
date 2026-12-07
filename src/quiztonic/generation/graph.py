@@ -65,7 +65,7 @@ class QuizState(TypedDict, total=False):
 
 async def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
     ctx = runtime.context
-    # Hard slots become medium when the focus holds no two distinct passages (DESIGN C-new); the
+    # Hard slots become medium when the focus holds no two distinct passages (DESIGN C-48); the
     # service adds the matching warning.
     difficulty_counts, _ = plannable_difficulty_counts(
         ctx.options.difficulty_counts(), focus_passage_list(ctx)

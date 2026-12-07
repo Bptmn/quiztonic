@@ -145,7 +145,7 @@ def key_length_cue(candidate: CandidateQuestion) -> Failure | None:
     return None
 
 
-# --- difficulty features (DESIGN C-new, docs/research/DIFFICULTY_LEVELS.md) ---------------------
+# --- difficulty features (DESIGN C-48, docs/research/DIFFICULTY_LEVELS.md) ---------------------
 
 
 def key_passage_ids(
@@ -200,7 +200,7 @@ def _run_tokens(text: str) -> list[tuple[str, bool]]:
     """Folded words of ``text`` and whether each is exempt from the copied-run count.
 
     Names (a capital letter that does not start the text) and words with a digit are exempt
-    (DESIGN C-new: "names and technical terms aside"); technical terms are not detected.
+    (DESIGN C-48: "names and technical terms aside"); technical terms are not detected.
     """
     tokens: list[tuple[str, bool]] = []
     for position, match in enumerate(_RUN_TOKEN.finditer(text)):
@@ -217,7 +217,7 @@ def copied_run(text: str, sources: Sequence[str]) -> int:
 
     Exempt words (``_run_tokens``) do not count towards the run's length but do not break it.
     A medium question rephrases when its stem and correct option copy at most
-    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), DESIGN C-new); a report indicator for now.
+    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), DESIGN C-48); a report indicator for now.
     """
     words = _run_tokens(text)
     best = 0

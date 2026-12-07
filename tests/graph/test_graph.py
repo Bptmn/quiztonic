@@ -509,7 +509,7 @@ async def test_hard_slot_gets_related_passages_from_other_zones(run: GraphRunner
 
 
 async def test_related_passages_never_overlap_the_zone(run: GraphRunner) -> None:
-    # DESIGN C-new: with a main passage, a related passage gives a hard question the two
+    # DESIGN C-48: with a main passage, a related passage gives a hard question the two
     # distinct passages its precheck asks for, so it is never the zone's overlapping neighbour.
     body = " ".join(text for _, text in SECTIONS)
     document = ingest_markdown(markdown_course([("Cours", body)]))  # neighbours overlap

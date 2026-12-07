@@ -269,7 +269,7 @@ def quiz_language(options: QuizOptions, document: Document) -> tuple[Literal["fr
 # A call returned no cost or was cut by a timeout: the total is a lower bound (F-26).
 COST_INCOMPLETE_WARNING = "cost_incomplete"
 # The document (or its focus) holds no two distinct passages: hard questions, which combine facts
-# from two of them, were asked as medium (F-10, DESIGN C-new).
+# from two of them, were asked as medium (F-10, DESIGN C-48).
 HARD_AS_MEDIUM_WARNING = "hard_as_medium"
 
 

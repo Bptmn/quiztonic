@@ -6,7 +6,7 @@ the position of the key carries no signal: ``options_only`` (stem and options), 
 question's quotes only, for every question: an easy question should be answerable from its cited
 sentence, QUALITY_PHASE §2.3), ``cited_passages`` (every cited passage together, for the same hard
 questions as ``single_passage``: with both, the necessity indicator of a hard question, DESIGN
-C-new) and ``retrieved_passage`` (the one passage of the whole document closest to the stem, for
+C-48) and ``retrieved_passage`` (the one passage of the whole document closest to the stem, for
 every question: a hurried reader, who should succeed less often from easy to medium to hard). The
 first two run by default.
 """

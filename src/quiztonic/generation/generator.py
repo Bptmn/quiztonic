@@ -18,7 +18,7 @@ from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
 
-# PRD F-10 definitions (DESIGN C-new, docs/research/DIFFICULTY_LEVELS.md): what the learner must
+# PRD F-10 definitions (DESIGN C-48, docs/research/DIFFICULTY_LEVELS.md): what the learner must
 # do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the
 # report can check. The single source of the difficulty rubric: the generation prompt renders
 # all of them (DIFFICULTY_RUBRIC), the verification and judge prompts the target level's text
@@ -105,7 +105,7 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
     if slot.difficulty == "hard":
         # A related passage does not overlap the zone when the focus allows it: with a main
         # passage, it gives the hard question the two distinct passages its precheck asks for
-        # (DESIGN C-new). A tiny focus may hold only the zone's neighbours: they still serve.
+        # (DESIGN C-48). A tiny focus may hold only the zone's neighbours: they still serve.
         centroid = ctx.index.centroid(zone.passage_ids)
         zone_ids = set(zone.passage_ids)
         neighbours = overlapping_neighbours(ctx.document, zone.passage_ids)

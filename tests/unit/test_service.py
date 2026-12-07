@@ -461,7 +461,7 @@ def test_trace_inputs_of_a_web_page_name_its_host_never_its_path_or_query() -> N
 
 
 async def test_hard_questions_become_medium_on_a_one_passage_document(settings: Settings) -> None:
-    # DESIGN C-new: a hard question combines two distinct passages; a document with one cannot
+    # DESIGN C-48: a hard question combines two distinct passages; a document with one cannot
     # give it, so its hard slots are asked as medium and the report says so.
     body = f"{SECTIONS[0][1]} {SECTIONS[1][1]}"  # above the 500-character minimum, one passage
     short = TextSource(text=markdown_course([("Cours", body)]), format="markdown")
