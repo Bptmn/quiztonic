@@ -231,7 +231,7 @@ def test_build_model_set_uses_configured_models_and_temperatures() -> None:
     assert models.verification.model_id == "openai/gpt-oss-120b"
     assert models.judge.model_id == "google/gemini-4-hydrogen"
     assert models.generation._temperature == 0.7
-    assert isinstance(models.verification, HedgedModel)  # DESIGN C-new
+    assert isinstance(models.verification, HedgedModel)  # DESIGN C-54
     assert isinstance(models.verification.inner, OpenRouterStructuredModel)
     assert models.verification.inner._temperature == 0
     assert models.judge._temperature == 0
@@ -328,7 +328,7 @@ def test_reasoning_effort_is_sent_only_when_set(
 
 
 def _adapter(model: object) -> object:
-    """The OpenRouter adapter of a task model, inside the verification hedge (DESIGN C-new)."""
+    """The OpenRouter adapter of a task model, inside the verification hedge (DESIGN C-54)."""
     return model.inner if isinstance(model, HedgedModel) else model
 
 

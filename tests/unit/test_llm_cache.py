@@ -275,7 +275,7 @@ def test_the_product_models_have_no_cache(
 
     monkeypatch.setattr(openrouter_module, "ChatOpenRouter", Recorder)
     models = build_model_set(settings)
-    # The verification model is hedged by default (DESIGN C-new): its adapter is inside.
+    # The verification model is hedged by default (DESIGN C-54): its adapter is inside.
     assert isinstance(models.verification, HedgedModel)
     for task_model in (models.generation, models.verification.inner, models.judge, models.blind):
         assert isinstance(task_model, OpenRouterStructuredModel)

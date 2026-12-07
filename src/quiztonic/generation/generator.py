@@ -122,7 +122,8 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
 
 
 def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[BaseMessage]:
-    """Apply the system-prompt settings: the easy-distractor rule, then the cache breakpoint.
+    """Apply the system-prompt settings: the easy-distractor rule, the hard grid, the
+    deciding-quotes rule, then the cache breakpoint.
 
     Both depend on the settings only, so the system prompt stays the same for every slot of a
     document (DESIGN C-38).
@@ -131,6 +132,8 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
         messages = with_system_section(messages, fragment("easy_distractors"))
     if ctx.settings.hard_grid:  # DESIGN C-53: same text for every slot, hard or not
         messages = with_system_section(messages, fragment("hard_grid"))
+    if ctx.settings.deciding_quotes:  # DESIGN C-55: same text for every slot
+        messages = with_system_section(messages, fragment("deciding_quotes"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 
 

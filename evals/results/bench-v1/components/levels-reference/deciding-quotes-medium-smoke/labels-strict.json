@@ -1,0 +1,925 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-strict",
+ "note": "one strict-reading labelling (support judged on the quotes alone; lowest level that fits) of 56 items, blind and mixed per document: 28 from 2026-12-07_smoke-medium-single_fb1649a4_nojudge (m1, deciding-quotes rule) and the 28 items of 2026-12-07_smoke-medium-single_47c6db2c_nojudge (m2, levels-reference/medium-smoke); mapping.json gives the source of each x id",
+ "labels": {
+  "x-0001": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the 1888 dike floods the western lagoons of Mirande with low-salinity sea water and the tide keepers must ban harvesting for eleven years: D true. A false (they banned harvesting, not the port), B false (flooded, not dried up), C false (protection comes in 1964, L00041, and concerns Ilvèse).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "The cause is stated at L00039 but in other words (eau marine faiblement salée, empêcher le ramassage), so it is more than word matching; one paragraph suffices."
+  },
+  "x-0002": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: the drop to 31 g/l comes from the salty waters leaving the south for the fresher rain and river water; L00029: the glassmakers then lose their harvests. Had the salty waters gone south, salinity would have stayed high and harvests been spared: C true (consistent with L00011 and the 38 g/l threshold at L00015). A, D contradict the counterfactual; B contradicts the salinity-harvest link.",
+   "comment": "The salinity-to-harvest link is implied by the sequence in L00027-L00029 (and the quotes); L00011/L00015 make it explicit but are not needed to choose, hence medium, not hard.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c",
+    "d"
+   ],
+   "level_rationale": "Reversing the cause-consequence chain of the 1743 crisis paragraph (L00027-L00029) is a counterfactual application inside one part, more than recognition; no second part is needed to rule out B."
+  },
+  "x-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00015: below 38 g/l the stems blacken and the plant dies in one season; 30 g/l is below: D true. A false (it flowers in winter and dies), B and C contradicted by L00015.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The learner applies the 38 g/l threshold rule of L00015 to a new value (30 g/l), which goes beyond recognising the sentence."
+  },
+  "x-0004": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00035: tide keepers may ban harvesting when salinity falls below 40 g/l; 38 is below 40: A true. B false (38 does not exceed 40), C and D are not powers of the tide keepers and their premise about the threshold is wrong or irrelevant.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "Applying the 40 g/l rule of the Charter (L00035) to a new value is an application, more than recognition; one paragraph suffices."
+  },
+  "x-0005": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00023: the milky tint softens the flame without reducing its reach: A true (tamise = adoucit, distance qu'elle éclaire = portée). B false (concentrer is not adoucir), C and D false (reach is not reduced).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a"
+   ],
+   "level_rationale": "The answer is one sentence (L00023) but every key word is paraphrased, so it cannot be matched by its words alone."
+  },
+  "x-0006": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00009: from June to September a thick fog covers the islands almost every morning; July falls in that range: D true. A false (summers are dry), B false (winters rarely frozen, and it is summer), C false (the current runs north to south, L00009).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The stem does not name the fog; the learner applies the June-September range of L00009 to July, a small application beyond word matching."
+  },
+  "x-0007": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00009: when warm offshore air meets the cold current, a thick fog covers the islands almost every morning, June to September: D true. A false (summers dry), B false (summer, and winters rarely frozen), C contradicted by the morning fog.",
+   "comment": "The stem restates the condition of the sentence almost word for word; only brouillard becomes brume.",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "The stem paraphrases the condition of one sentence and the correct option matches its consequence nearly verbatim, so recognition suffices."
+  },
+  "x-0008": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: Port-Hélice becomes the first capital because its deep harbour can take Orvade's ships and the largest verrine lagoons are nearby: D true. A false (an island, no road to the continent; reason differs), B false (not the reason given; the hundred-year right concerns the lagoons), C false (deep harbour, not shallow).",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00021"
+   ],
+   "level_rationale": "The stem asks directly for the reason stated in one sentence and D repeats its words."
+  },
+  "x-0009": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: below 38 g/l the stems blacken and the plant dies in one season; 30 g/l is below: C true. A false (white ash comes from burning, L00017), B false (threshold is 38, not 20), D false (it flowers in winter).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The learner applies the threshold rule of L00015 to a new value, more than recognition."
+  },
+  "x-0010": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: the fog forms when warm offshore air meets the cold water of the current (the Vaskel current, named earlier in the same paragraph): B true. A, C, D give causes the text does not give or contradicts (cold air from the coasts).",
+   "comment": "The quote says 'du courant'; naming it Vaskel only designates what the quote refers to.",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "The stem gives the phenomenon and asks for its cause, which the same sentence states in the words of option B."
+  },
+  "x-0011": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00023: the milky tint softens the flame without reducing its reach: D true (tempère la lumière, laisse son rayon). A, C false (reach not reduced, not invisible), B false (it is used for lanterns).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a"
+   ],
+   "level_rationale": "The answer comes from one sentence (L00023) but is fully paraphrased, so it requires understanding, not word matching."
+  },
+  "x-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: June to September, warm offshore air meeting the cold current gives a thick fog almost every morning; August is in range: B true. A, D false (wrong phenomenon), C false (cold air and warm water reversed).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The stem names neither fog nor summer; the learner applies the June-September range to August before matching the cause, a small application beyond recognition."
+  },
+  "x-0013": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00029: glassmakers lose their harvests, move to Ilvèse and Mirande where new lagoons are planted (1744-1750), and in 1752 the government 'à son tour' leaves for Mirande: C true. A false (31 g/l is Port-Hélice, L00027), B false (salty waters went north), D false (Port-Hélice keeps its port).",
+   "comment": "C's clause 'suivis par une partie de la population' is only loosely backed by the population of Port-Hélice being divided by three (L00029, not quoted); the main reason is in the quotes, so C is marked true but support is partial.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The reason is implied by linking sentences of one paragraph (L00029: the glassmakers move, then the government follows 'à son tour'), which is a relation within one part, not a combination of separate parts."
+  },
+  "x-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: the verrine survives only above 38 g/l; 45 is above: C true. A false (harvest at the end of winter flowering), B false (dying is below the threshold), D false (it flowers in winter).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "Applying the minimum-salinity rule of L00015 to a new value (45 g/l) goes beyond recognition."
+  },
+  "x-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the 1888 dike changes the water flow, low-salinity sea water floods the lagoons, harvesting is banned for eleven years: B true. A false (production halved), C false (not stated, contradicted), D false (reserve is 1964, Ilvèse, L00041).",
+   "comment": "The stem's 'récolte de verre de brume' is loose wording (it is the verrine that is harvested).",
+   "level": "easy",
+   "level_features": [
+    "L00039"
+   ],
+   "level_rationale": "B restates two consecutive sentences of L00039 almost verbatim, so recognition suffices."
+  },
+  "x-0016": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00003: the archipelago, its inhabitants and all facts are invented: D true; A, B, C contradicted.",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00003"
+   ],
+   "level_rationale": "The stem asks directly for a fact stated in one sentence, matched by its words (inventés)."
+  },
+  "x-0017": {
+   "options": [
+    "undetermined",
+    "false",
+    "undetermined",
+    "undetermined"
+   ],
+   "support": "no",
+   "rationale": "L00027 links the westward diversion to the northern islands only; the text never says where an eastward diversion would send the water, so C (south lagoons get salt water) is not settled, nor A or D. B false: the current did bathe the southern islands before 1743 (L00011).",
+   "comment": "Flawed question: it assumes east would mean the southern lagoons, which the text does not establish. Probably built for C as the answer, at medium level (counterfactual on the 1743 paragraph). No option is true, so support is no.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c"
+   ],
+   "level_rationale": "As built, the question reverses the cause-consequence of one paragraph (L00027), a medium-level counterfactual, not a combination of separate parts."
+  },
+  "x-0018": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00035: tide keepers may ban harvesting when salinity falls below 40 g/l; 36 is below: A true. B false (the Council elects its president, L00033), C false (not a keeper's power), D false (they measure weekly).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "Applying the 40 g/l rule of L00035 to a new value is more than recognising the sentence."
+  },
+  "x-0019": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00003: all facts described are invented: C true; A, B, D contradicted.",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00003"
+   ],
+   "level_rationale": "The stem asks directly for a fact stated in one sentence, matched by its words."
+  },
+  "x-0020": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: below 38 g/l the stems blacken and the plant dies in one season; 30 is below: C true (s'assombrissent, périt). A false (flowers in winter), B and D contradicted (30 is below the threshold).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "Applying the threshold rule of L00015 to 30 g/l, with the consequence paraphrased, is more than recognition."
+  },
+  "x-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00043: Phase 1 involves a small number of volunteers and looks mainly at safety, so B is true. Phase 2 involves hundreds and tests immune response and dose (C false), Phase 3 thousands and efficacy (D false), and post-approval monitoring comes after licensing, while the stem is before any licence (A false).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "The learner must map a new case (40 volunteers, checking harm) onto the trial phases described in one paragraph (L00043), which is an application in other words rather than recognition of a sentence; no second part of the document is needed."
+  },
+  "x-0022": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00023: inactivated vaccines contain killed pathogens and are safe for people with weak immune systems, so D is true. L00021: live attenuated vaccines are generally not given to people with a severely weakened immune system, so B and C are not suitable and A (all equally safe) is false.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c",
+    "d"
+   ],
+   "level_rationale": "Choosing the most suitable type for a new patient means comparing the safety statements of two neighbouring paragraphs of the same section (L00021, L00023), more than recognition but within one local unit; L00021 alone already rules out every wrong option, so it is not hard."
+  },
+  "x-0023": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: a few long-lived memory B and T cells remain and, if the same pathogen appears again, recognise it quickly and mount a faster, stronger response, often before the person feels sick; B is true. Memory belongs to the adaptive, not the innate, system (L00007, A false); most cells die after infection (L00009, D false); C has no basis and contradicts L00009.",
+   "comment": "Hesitated with medium (b, a cause); the stem and option B reuse the words of two consecutive sentences, so the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "The stem asks for the reason stated almost word for word in two consecutive sentences of L00009, and option B matches them by their words, so no understanding beyond recognition is needed."
+  },
+  "x-0024": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00033: an adjuvant is a substance that stimulates the immune system so that a smaller amount of antigen produces a strong response; D restates it. Stabilisers protect the antigen in storage and manufacturing traces are leftovers (L00033, B and C false); a harmless carrier virus is a viral vector vaccine, not an added ingredient (L00029, A false).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a"
+   ],
+   "level_rationale": "The correct option describes the adjuvant only in other words (boosts the body's defences) without naming it, so the learner must understand the definition at L00033 rather than match its words."
+  },
+  "x-0025": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00007: the adaptive immune system takes days to build a response the first time it meets a pathogen and is highly specific; B restates it. A and C invent conditions not in the text (L00007, L00009); D is ruled out since the pathogen was never met, so no memory cells exist (L00009).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "The learner applies the statement at L00007 to a described case and recognises it in reworded form (targeted response not yet produced), which goes beyond matching words, within one paragraph."
+  },
+  "x-0026": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: toxoid vaccines are made from chemically inactivated toxins and teach the body to neutralise the toxin released by the bacterium; B is true. Subunit and recombinant vaccines contain a piece of the pathogen such as a protein (L00025), conjugate vaccines link a sugar to a protein (L00025); A, C, D false.",
+   "comment": "Hesitated with medium (a, poison for toxin); the stem reuses the words of L00027 almost verbatim, so the lower level is kept. Near-duplicate of x-0028.",
+   "level": "easy",
+   "level_features": [
+    "L00027"
+   ],
+   "level_rationale": "The stem restates the two consecutive sentences of L00027 almost word for word and asks for the category they name, so the answer is found by recognition."
+  },
+  "x-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00013: the body produces antibodies and memory cells; the secondary response is faster and much larger, and a booster reinforces the memory, so B is true. The primary response does produce antibodies, peaking after one or two weeks (A false); the second response is faster (C false); a booster uses the same antigen and is not a restart (D false).",
+   "comment": "Support partial: the quotes give a faster, larger secondary response and a reinforced memory, but not that memory cells formed by the first dose are what cause the faster rise (L00013 first sentences, L00009).",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The stem asks for the cause of the stronger second response, which requires linking several sentences of L00013 (memory cells, primary versus secondary response, booster); that one paragraph rules out every wrong option, so it is not hard."
+  },
+  "x-0028": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: toxoid vaccines are made from chemically inactivated toxins and teach the body to neutralise the toxin released by the bacterium; A is true. Conjugate, recombinant and subunit vaccines are other categories defined at L00025; B, C, D false.",
+   "comment": "Hesitated with medium (a, disabling the poison and counteract are rewordings); kept the lower level. Near-duplicate of x-0026.",
+   "level": "easy",
+   "level_features": [
+    "L00027"
+   ],
+   "level_rationale": "The stem restates the definition of two consecutive sentences of L00027 and asks for the category they name, which is recognition of one stated fact."
+  },
+  "x-0029": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00039: R0 is the average number of people one infected person infects in a fully susceptible population, so here R0 = 8; the threshold is 1 - 1/R0 = 87.5 percent, B true. 12.5 percent is 1/R0 (A false), 75 percent is the R0 4 example (C false), 95 percent is the measles figure (D false).",
+   "comment": "Support partial: the quotes give the rule and an example, but the definition of R0 that turns 'eight people on average in a population where nobody is immune' into R0 = 8 is only elsewhere in L00039.",
+   "level": "medium",
+   "level_features": [
+    "c",
+    "d"
+   ],
+   "level_rationale": "The learner must recognise the stem's figure as R0 from its definition and apply the threshold rule to a new value, linking sentences of one paragraph (L00039); no separate part is needed."
+  },
+  "x-0030": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00049: the influenza virus mutates continuously, and each year experts review circulating strains and recommend the next vaccine composition; B is true. A fixed formulation (C) or decades-long single dose like measles (D) is contradicted by L00049; a one-time eradicating campaign (A) fits smallpox (L00015), not a constantly changing virus.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c"
+   ],
+   "level_rationale": "The learner applies the influenza case of L00049 to a new virus and infers the consequence of constant mutation for the vaccine, more than recognising a sentence, within one paragraph."
+  },
+  "x-0031": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00049: for the continuously mutating influenza virus, experts review the circulating strains each year and recommend the next vaccine composition; B is true. A, C (unchanged formula) and D (one dose for decades, a virus that changes little, as measles) are contradicted by L00049.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c"
+   ],
+   "level_rationale": "The stem transfers the influenza example of L00049 to a new virus and asks for the approach that follows from constant mutation, an application within one paragraph rather than word matching."
+  },
+  "x-0032": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the threshold is one minus one divided by R0, so 1 - 1/6 is about 83 percent, C true. 75 percent is the R0 4 example (A false), 95 percent the measles figure (B false), 17 percent is 1/R0 (D false).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The learner applies the rule given at L00039 to a new value and computes the result, which is an application, not recognition of a stated figure."
+  },
+  "x-0033": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00043: Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo, and measure how well the vaccine prevents disease; D is true. Phase 1 is a small number and safety, Phase 2 hundreds and dose (B, C false); a candidate vaccine is not yet licensed, so post-licensing monitoring does not apply (A false).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "The learner maps a new case (fifty thousand volunteers, control injection, prevention) onto the phases described in L00043, which is an application in other words within one paragraph."
+  },
+  "x-0034": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00033: an adjuvant stimulates the immune system so that a smaller amount of antigen is enough to produce a strong response; B is true. Storage protection is the role of stabilisers (L00033, C false); faster breakdown and genetic instructions reaching the nucleus are unrelated, and mRNA does not enter the nucleus (L00029, A and D false).",
+   "comment": "Hesitated with medium (a, robust for strong, less for smaller); kept the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00033"
+   ],
+   "level_rationale": "The stem asks directly for the purpose of an adjuvant, stated in one sentence at L00033, and option B matches it by its key words (less antigen, produce, immune)."
+  },
+  "x-0035": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00023: inactivated vaccines contain pathogens killed by heat or chemicals and are safe for people with weak immune systems, so D is true; they need several doses (A false). Live attenuated vaccines contain a living pathogen, need careful storage and are generally not given to people with a severely weakened immune system (L00021, B and C false).",
+   "comment": "Hesitated with medium (a, impaired defenses for weak immune systems); the answer and its key distractor are settled by two consecutive sentences of L00023, so the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00023"
+   ],
+   "level_rationale": "The stem asks directly which type suits weak immune systems, and option D matches the two consecutive sentences of L00023 by their words, which also rule out option A."
+  },
+  "x-0036": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00013: the secondary response after a second exposure is faster and much larger, and a booster reinforces the memory; B is true. The slow response peaking after one or two weeks is the primary response (A false); memory is reinforced, not faded (C false); D contradicts L00013.",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00013"
+   ],
+   "level_rationale": "The stem asks directly how the booster response compares, and option B reproduces the words 'faster and much larger' of one sentence of L00013."
+  },
+  "x-0037": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00039: monarchy suspended 10 August 1792; royalty abolished the day after 20 September, i.e. 21 September: 42 days, about six weeks. D true; A and B clearly wrong; C (one month) is further off than D.",
+   "comment": "C 'environ un mois' is loosely close to 42 days, but D matches exactly, so C is ruled out as the answer.",
+   "level": "medium",
+   "level_features": [
+    "d"
+   ],
+   "level_rationale": "The learner must link two dates of one paragraph (including 'le lendemain') and compute the gap; no sentence states the duration, but both facts sit in the same paragraph, so not hard."
+  },
+  "x-0038": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00025: men are born and remain free and equal in rights; reserving civic rights to nobles by birth violates that equality. D true; property, national sovereignty and freedom of opinion are not the principle most directly at stake.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The learner applies a principle stated at L00025 to a new hypothetical decree, which is more than recognising words; one sentence suffices, so not hard."
+  },
+  "x-0039": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00049: the Constitution of year III (1795) establishes the Directoire, a regime led by five directors and two assemblies. B true; A and D are the two assemblies, not the regime; C (Premier consul) comes in 1799 (L00051).",
+   "comment": "Hesitated with medium (the stem paraphrases 'dirigé par' as executive power); chose the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00049"
+   ],
+   "level_rationale": "One sentence answers the stem directly and 'un régime ... le Directoire' matches the stem's 'quel régime' and '1795' by its words."
+  },
+  "x-0040": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: peasants burn the registers recording seigneurial dues. D true; A, B, C (Bastille, troops, fortress registers) are unrelated to the Grande Peur registers (L00019 concerns Paris).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "The purpose is not stated; the learner infers it and must recognise 'redevances seigneuriales' as 'ce que les paysans doivent aux seigneurs', which goes beyond word matching within one local part."
+  },
+  "x-0041": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00043: the Convention sets a maximum price for goods, the loi du Maximum, against the high cost of living. B true; A, C, D are other measures (L00043, L00041) that a price-cap breach does not infringe.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The learner applies the rule of the loi du Maximum to a new case (a merchant over the cap); one sentence suffices, so not hard."
+  },
+  "x-0042": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00033: suffrage is censitaire, only citizens paying a certain amount of tax vote. A true; B (residence), C (all men) and D (oath of the civil constitution) are contradicted or unrelated.",
+   "comment": "Hesitated with medium (light paraphrase 'contribution fiscale'); chose the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00033"
+   ],
+   "level_rationale": "The stem asks directly who can vote and option A matches the sentence by its words ('montant', impôt/contribution fiscale)."
+  },
+  "x-0043": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: Parisian women seeking bread march on Versailles, bring the royal family back to the Tuileries, and the king is now under the capital's watch. C true; A, B, D invent causes (feudal abolition, women leading the Assembly, freedom of opinion).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The learner links three sentences of one paragraph into a cause-consequence chain; it stays within one local part, so not hard."
+  },
+  "x-0044": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: the 1788 harvest raises bread prices, and urban workers spend over half their wage on bread; with the same wage, less money remains for other spending. B true; A, C, D contradict that consequence.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b"
+   ],
+   "level_rationale": "The consequence for the budget is not stated; the learner deduces it from facts of one paragraph, so more than recognition but not hard."
+  },
+  "x-0045": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: 17 June the deputies proclaim themselves the National Assembly representing the nation, 20 June the Jeu de paume oath, then the king yields and orders the other orders to join. B true; A, C, D give wrong orders.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The learner orders events by linking three sentences of one paragraph; a single local part suffices, so not hard."
+  },
+  "x-0046": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00033: only citizens paying a certain amount of tax can vote, so a man paying none cannot. A true; B, C, D give false grounds (church property, universal male suffrage, sworn priests).",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The learner applies the censitaire rule to a new case (a man paying no tax); one sentence suffices, so not hard."
+  },
+  "x-0047": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00007: the first two orders enjoy privileges, notably fiscal, while the third estate bears most taxes. B true; A inverts the dues, C is contradicted (clergy is the first order), D is not the reason the document gives.",
+   "comment": "D (nobles collecting the gabelle) is not mentioned; ruled out as the stated cause. Hesitated with medium for the implicit causal link; chose the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00007"
+   ],
+   "level_rationale": "One sentence answers the stem and option B matches it by its words ('privilèges, notamment fiscaux')."
+  },
+  "x-0048": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: 20 September 1792 Valmy, and the next day the Convention abolishes royalty. B true; A (Valmy is not the day after 10 August), C (patrie en danger not the next day) and D (Champ-de-Mars in July 1791, L00035) are wrong.",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00039"
+   ],
+   "level_rationale": "One sentence states the sequence and option B matches it almost word for word."
+  },
+  "x-0049": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00043: the Convention fixes a maximum price for goods, the loi du Maximum, to fight the high cost of living. C true; A, B, D describe other measures of L00041 and L00043.",
+   "comment": "Light synonym paraphrase ('vie chère' / 'cherté de la vie'); kept easy.",
+   "level": "easy",
+   "level_features": [
+    "L00043"
+   ],
+   "level_rationale": "The stem asks the purpose directly and option C matches the sentence's 'prix maximum' and 'lutter contre la vie chère' by its words."
+  },
+  "x-0050": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: fear of aristocratic plots at the end of July causes the Grande Peur; peasants attack castles and burn registers of dues. D true; A, B, C describe other events or none.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "c",
+    "d"
+   ],
+   "level_rationale": "The learner applies two consecutive sentences to a new village scenario; one paragraph suffices, so not hard."
+  },
+  "x-0051": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00055: slavery abolished by the Convention on 4 February 1794, restored by Bonaparte in 1802, definitively abolished in 1848. A true; B, C, D misplace who acted and when.",
+   "comment": "Hesitated with medium ('n'a pas tenu durablement' is a light conclusion); the stem already gives the 1802 restoration, so chose the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00055"
+   ],
+   "level_rationale": "One clause gives the whole sequence and option A matches it by its words (1802, 'définitivement' 1848)."
+  },
+  "x-0052": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00007: the first two orders have fiscal privileges, the third estate bears most taxes, and 'cette inégalité nourrit un profond ressentiment'. B true; A, C, D are not stated and run against the passage.",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00007"
+   ],
+   "level_rationale": "Two consecutive sentences answer the stem and option B repeats 'nourrit un profond ressentiment' word for word."
+  },
+  "x-0053": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00009: workers spend more than half their wage on bread, the basic food, so a price rise hits them hard. D true; A (the war was costly), B (more than half, not under a quarter) and C (reforms blocked by the privileged) are contradicted.",
+   "comment": "",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The learner links two sentences of one paragraph into a cause-consequence ('réduit fortement leur niveau de vie' is not stated); one local part suffices, so not hard."
+  },
+  "x-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: the third estate wants a vote by head because it has as many deputies as the other two orders together. B true; A false (exactly half, not more), C describes the vote by order, D is contradicted.",
+   "comment": "",
+   "level": "easy",
+   "level_features": [
+    "L00015"
+   ],
+   "level_rationale": "One sentence states the reason ('puisqu'il compte autant de députés que les deux autres ordres réunis') and option B matches it by its words."
+  },
+  "x-0055": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00049: the Directoire, led by five directors, faces financial difficulties, royalist and Jacobin plots and ongoing war, and relies more and more on the army. B true; A contradicted (two assemblies), C not stated and at odds with the royalist plots it faces, D contradicted (war continues).",
+   "comment": "C (directors wanting to restore royalty) is not explicitly contradicted, but nothing supports it and it is not the reason given.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "The learner identifies 'régime des cinq directeurs' as the Directoire and links its difficulties to its reliance on the army across neighbouring sentences of one paragraph; not hard."
+  },
+  "x-0056": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00055: abolition decreed in 1794, slavery restored by Bonaparte in 1802, definitively abolished in 1848. A true; B, C, D contradict the sequence or the actors.",
+   "comment": "Hesitated with medium ('n'a pas duré' is a light conclusion); chose the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00055"
+   ],
+   "level_rationale": "One clause gives the sequence and option A matches it by its words (rétabli en 1802, abolition définitive en 1848)."
+  }
+ }
+}

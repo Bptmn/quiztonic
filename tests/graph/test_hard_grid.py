@@ -81,6 +81,7 @@ async def test_hard_slots_ask_for_the_grid_and_others_do_not(run: GraphRunner) -
         count=6,
         difficulty={"easy": 0.34, "medium": 0.33, "hard": 0.33},
         hard_grid=True,
+        deciding_quotes=False,  # on by default, it would end the prompt instead
     )
     assert r.report.delivered == 6 and r.report.rejections == {}
     assert run.ctx is not None
