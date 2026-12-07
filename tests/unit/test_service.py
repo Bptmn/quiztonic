@@ -17,7 +17,7 @@ from pydantic import SecretStr
 import quiztonic.service as service_module
 from quiztonic.config import ReasoningSettings, Settings
 from quiztonic.domain.errors import FocusEmpty, UpstreamUnavailable
-from quiztonic.domain.options import QuizOptions
+from quiztonic.domain.options import Focus, QuizOptions
 from quiztonic.domain.report import QuizResult
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.ingestion.sources import FileSource, TextSource, ingest
@@ -458,3 +458,33 @@ def test_trace_inputs_of_a_web_page_name_its_host_never_its_path_or_query() -> N
     summary = service_module._summarize_inputs({"source": UrlSource(url=url), "options": None})
     assert summary["source"] == {"type": "url", "host": "cours.example.org"}
     assert "abc123" not in str(summary)
+
+
+async def test_hard_questions_become_medium_on_a_one_passage_document(settings: Settings) -> None:
+    # DESIGN C-new: a hard question combines two distinct passages; a document with one cannot
+    # give it, so its hard slots are asked as medium and the report says so.
+    body = f"{SECTIONS[0][1]} {SECTIONS[1][1]}"  # above the 500-character minimum, one passage
+    short = TextSource(text=markdown_course([("Cours", body)]), format="markdown")
+    options = QuizOptions(count=2, difficulty={"medium": 0.5, "hard": 0.5})
+    result = await generate(build_service(settings), short, options)
+    assert result.report.delivered == 2
+    assert [q.difficulty for q in result.quiz.questions] == ["medium", "medium"]
+    assert "hard_as_medium" in result.report.warnings
+
+
+async def test_a_focus_on_one_passage_turns_hard_into_medium_too(settings: Settings) -> None:
+    options = QuizOptions(count=1, difficulty={"hard": 1.0}, focus=Focus(sections=["Les volcans"]))
+    result = await generate(build_service(settings), options=options)
+    assert [q.difficulty for q in result.quiz.questions] == ["medium"]
+    assert "hard_as_medium" in result.report.warnings
+
+
+async def test_hard_questions_stay_hard_when_two_distinct_passages_exist(
+    settings: Settings,
+) -> None:
+    result = await generate(
+        build_service(settings), options=QuizOptions(count=2, difficulty={"hard": 1.0})
+    )
+    assert [q.difficulty for q in result.quiz.questions] == ["hard", "hard"]
+    assert all(len({c.passage_id for c in q.citations}) == 2 for q in result.quiz.questions)
+    assert "hard_as_medium" not in result.report.warnings

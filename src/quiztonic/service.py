@@ -27,7 +27,7 @@ from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import CostBreakdown, QuizResult
 from quiztonic.generation.assemble import assemble
 from quiztonic.generation.graph import build_graph
-from quiztonic.generation.planner import build_zones, focus_passages
+from quiztonic.generation.planner import build_zones, focus_passages, plannable_difficulty_counts
 from quiztonic.generation.runtime import (
     AttemptBudget,
     Deadline,
@@ -268,6 +268,9 @@ def quiz_language(options: QuizOptions, document: Document) -> tuple[Literal["fr
 
 # A call returned no cost or was cut by a timeout: the total is a lower bound (F-26).
 COST_INCOMPLETE_WARNING = "cost_incomplete"
+# The document (or its focus) holds no two distinct passages: hard questions, which combine facts
+# from two of them, were asked as medium (F-10, DESIGN C-new).
+HARD_AS_MEDIUM_WARNING = "hard_as_medium"
 
 
 def report_warnings(options: QuizOptions, document: Document) -> list[str]:
@@ -425,6 +428,9 @@ class QuizService:
                 "The embeddings provider did not index the document before the deadline."
             ) from None
         focus = focus_passages(document, options.focus)
+        _, hard_as_medium = plannable_difficulty_counts(options.difficulty_counts(), focus)
+        if hard_as_medium:
+            warnings.append(HARD_AS_MEDIUM_WARNING)
         ctx = GenerationContext(
             document=document,
             index=index,

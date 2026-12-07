@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from evals.anchoring import ANCHORED, question_anchoring
 from evals.judge import CRITERIA
 from quiztonic.domain.document import Document, OcrTranscripts
+from quiztonic.generation.checks import MEDIUM_COPIED_RUN_MAX, copied_run
 from quiztonic.llm.cache import CacheStats
 
 JUDGE_NOTE = (
@@ -128,6 +129,9 @@ class DocumentReport(BaseModel):
     usage_by_task: dict[str, dict[str, float]] = {}
     cache: CacheStats | None = None  # calls replayed from the response cache (DESIGN C-30)
     reading: DocumentReading | None = None  # None: failed, or run before readings were kept
+    # Per delivered question, in order: distinct passages behind its correct options, overlapping
+    # neighbours counted once (``checks.answer_passage_count``). Empty before DESIGN C-new.
+    answer_passages: list[int] = []
 
 
 class Totals(BaseModel):
@@ -144,6 +148,8 @@ class Totals(BaseModel):
     rejections_by_difficulty: dict[str, dict[str, int]] = {}
     # Delivered questions whose correct options' words are in a cited quote (evals.anchoring)
     anchoring_by_difficulty: dict[str, dict[str, int]] = {}
+    # Free level features of delivered questions (``level_features_by_difficulty``)
+    level_features_by_difficulty: dict[str, dict[str, int]] = {}
     cost_per_delivered_usd: float | None = None
     tokens_by_task: dict[str, dict[str, float]] = {}
 
@@ -233,6 +239,43 @@ def anchoring_by_difficulty(documents: Sequence[DocumentReport]) -> dict[str, di
     }
 
 
+def reworded(question: dict[str, Any]) -> bool:
+    """The stem and every correct option copy at most ``MEDIUM_COPIED_RUN_MAX`` consecutive words
+    of the question's quotes (medium feature (a), DESIGN C-new)."""
+    quotes = [c["quote"] for c in question.get("citations", [])]
+    options = question["options"]
+    texts = [question.get("stem", ""), *(options[i] for i in question["correct_indices"])]
+    return all(copied_run(text, quotes) <= MEDIUM_COPIED_RUN_MAX for text in texts)
+
+
+def level_features_by_difficulty(
+    documents: Sequence[DocumentReport],
+) -> dict[str, dict[str, int]]:
+    """Free level features of delivered questions, keyed by difficulty (DESIGN C-new).
+
+    ``reworded`` (medium feature (a)) for every question; ``one_passage`` and ``two_passages``
+    (the distinct passages behind the correct options) for the questions of runs that recorded
+    them, counted in ``passages_known``.
+    """
+    counts: dict[str, Counter[str]] = {}
+    for document in documents:
+        known = len(document.answer_passages) == len(document.questions)
+        for n, question in enumerate(document.questions):
+            if not question.get("options") or not question.get("correct_indices"):
+                continue
+            found = counts.setdefault(question.get("difficulty", "?"), Counter())
+            found["questions"] += 1
+            found["reworded"] += reworded(question)
+            if known:
+                found["passages_known"] += 1
+                found["one_passage"] += document.answer_passages[n] <= 1
+                found["two_passages"] += document.answer_passages[n] >= 2
+    names = ("questions", "reworded", "passages_known", "one_passage", "two_passages")
+    return {
+        k: {name: counts[k][name] for name in names} for k in sorted(counts, key=_difficulty_order)
+    }
+
+
 def build_report(
     *,
     suite: str,
@@ -295,6 +338,7 @@ def build_report(
             first_pass_by_difficulty=first_pass_by_difficulty,
             rejections_by_difficulty=rejections_by_difficulty,
             anchoring_by_difficulty=anchoring_by_difficulty(documents),
+            level_features_by_difficulty=level_features_by_difficulty(documents),
             cost_per_delivered_usd=generation_cost / delivered if delivered else None,
             tokens_by_task={
                 t: dict(sorted(tokens_by_task[t].items())) for t in sorted(tokens_by_task)
@@ -546,6 +590,7 @@ def to_markdown(report: SuiteReport) -> str:
     else:
         lines += ["Aucune question livrée.", ""]
 
+    lines += _level_features_section(totals)
     lines += _single_answer_position_section(report.documents)
 
     lines += [
@@ -601,3 +646,35 @@ def to_markdown(report: SuiteReport) -> str:
         ],
     )
     return "\n".join(lines)
+
+
+def _level_features_section(totals: Totals) -> list[str]:
+    lines = ["## Indicateurs de niveau (gratuits)", ""]
+    if not totals.level_features_by_difficulty:
+        return [*lines, "Aucune question livrée.", ""]
+    lines += [
+        "Une question moyenne s'établit avec un passage (son voisin qui le chevauche compte "
+        "avec lui) ; une difficile en combine au moins deux distincts. « Reformulée » : "
+        f"l'énoncé et la bonne réponse ne copient pas plus de {MEDIUM_COPIED_RUN_MAX} mots qui "
+        "se suivent dans les citations, noms et nombres à part (l'une des quatre voies d'une "
+        "question moyenne). Les passages ne sont comptés que pour les runs qui les "
+        "enregistrent (docs/research/DIFFICULTY_LEVELS.md).",
+        "",
+    ]
+
+    def share(count: int, total: int) -> str:
+        return f"{count} ({_pct(count / total)})" if total else "n/d"
+
+    return lines + _table(
+        ["Difficulté", "Questions", "Un passage", "Deux passages distincts ou plus", "Reformulées"],
+        [
+            [
+                d,
+                str(c["questions"]),
+                share(c["one_passage"], c["passages_known"]),
+                share(c["two_passages"], c["passages_known"]),
+                share(c["reworded"], c["questions"]),
+            ]
+            for d, c in totals.level_features_by_difficulty.items()
+        ],
+    )

@@ -11,7 +11,15 @@ from quiztonic.domain.document import (
     Passage,
     Section,
 )
-from quiztonic.generation.checks import Failure, inverted_stem, key_length_cue, precheck
+from quiztonic.generation.checks import (
+    Failure,
+    answer_passage_count,
+    copied_run,
+    inverted_stem,
+    key_length_cue,
+    key_passage_ids,
+    precheck,
+)
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 
@@ -429,3 +437,98 @@ def test_precheck_runs_the_key_length_check_only_when_asked(doc: Document) -> No
     failure = run(long_key, doc, key_length_check=True)
     assert isinstance(failure, Failure) and failure.code == "length_cue"
     assert not isinstance(run(valid_single(), doc, key_length_check=True), Failure)
+
+
+# --- difficulty features (DESIGN C-new) -------------------------------------------------------
+
+SLOT_HARD = Slot(id="s-03", zone_id=0, difficulty="hard", type="single")
+
+
+def _hard(citations: list[tuple[str, str, list[int]]]) -> CandidateQuestion:
+    return valid_single().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id=pid, quote=quote, supports_options=supports)
+                for pid, quote, supports in citations
+            ]
+        }
+    )
+
+
+def _overlapping(doc: Document) -> Document:
+    """``doc`` with p-0001 reaching into p-0002, as neighbours of one section do (§4.4)."""
+    first, second, third = doc.passages
+    widened = first.model_copy(update={"end": second.start + 10})
+    return doc.model_copy(update={"passages": [widened, second, third]})
+
+
+def test_hard_question_citing_two_distinct_passages_passes(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0003", "Le ribosome assemble", [0])]
+    )
+    assert not isinstance(run(candidate, doc, slot=SLOT_HARD), Failure)
+
+
+def test_hard_question_citing_one_passage_is_refused_with_a_retry_message(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0001", "l'essentiel de l'énergie", [0])]
+    )
+    failure = run(candidate, doc, slot=SLOT_HARD)
+    assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
+    assert "(p-0001)" in failure.detail
+    assert "a related passage, or a main passage that is not its neighbour" in failure.detail
+    # The same question is fine at another level: the check is the hard level's only.
+    medium = Slot(id="s-04", zone_id=0, difficulty="medium", type="single")
+    assert not isinstance(run(candidate, doc, slot=medium), Failure)
+
+
+def test_overlapping_neighbours_count_as_one_passage(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0002", "Le noyau contient", [0])]
+    )
+    assert not isinstance(run(candidate, doc, slot=SLOT_HARD), Failure)
+    failure = run(candidate, _overlapping(doc), slot=SLOT_HARD)
+    assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
+
+
+def test_a_quote_that_supports_only_a_distractor_does_not_count(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0003", "Le ribosome assemble", [2])]
+    )
+    failure = run(candidate, doc, slot=SLOT_HARD)
+    assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
+
+
+def test_answer_passage_count_counts_distinct_passages_behind_the_key(doc: Document) -> None:
+    pairs = [("p-0001", [0]), ("p-0002", [0]), ("p-0003", [1])]
+    assert answer_passage_count(doc, pairs, [0]) == 2
+    assert answer_passage_count(_overlapping(doc), pairs, [0]) == 1
+    assert answer_passage_count(doc, pairs, [0, 1]) == 3
+    assert key_passage_ids(pairs, [1]) == ["p-0003"]
+
+
+@pytest.mark.parametrize(
+    ("text", "source", "run_length"),
+    [
+        # "-t-il" breaks the run: "le noyau dirige", then "la cellule".
+        ("Pourquoi le noyau dirige-t-il la cellule ?", "Le noyau dirige la cellule.", 3),
+        (
+            "Quel organite assure la synthèse des protéines ?",
+            "Le ribosome assemble les protéines.",
+            1,
+        ),
+        ("La mitochondrie produit l'essentiel de l'énergie", P1, 8),  # "l'" is a word
+        # Names and numbers are exempt: they neither count nor break the run.
+        ("En 1789, Louis XVI convoque les états", "En 1789 Louis XVI convoque les états.", 4),
+        ("Aucun mot commun ici", "Le ribosome assemble les protéines.", 0),
+    ],
+)
+def test_copied_run_counts_consecutive_copied_words(
+    text: str, source: str, run_length: int
+) -> None:
+    assert copied_run(text, [source]) == run_length
+
+
+def test_copied_run_takes_the_best_source_and_folds_case_and_accents() -> None:
+    assert copied_run("le NOYAU contient l'adn", ["sans rapport", "Le noyau contient l'ADN"]) == 4
+    assert copied_run("energie de la cellule", ["l'énergie de la cellule"]) == 4

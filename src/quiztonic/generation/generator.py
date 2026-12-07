@@ -10,7 +10,7 @@ from langchain_core.messages import BaseMessage
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
-from quiztonic.generation.planner import Slot, zone_context
+from quiztonic.generation.planner import Slot, overlapping_neighbours, zone_context
 from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion
 from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_system_section
@@ -18,18 +18,35 @@ from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_
 RELATED_PASSAGES_K = 3
 ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
 
-# PRD F-10 definitions (easy and medium verbatim, hard made operational), the single source of
-# the difficulty rubric: the generation prompt renders all of them (DIFFICULTY_RUBRIC), the
-# verification and judge prompts the target level's text only.
+# PRD F-10 definitions (DESIGN C-new, docs/research/DIFFICULTY_LEVELS.md): what the learner must
+# do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the
+# report can check. The single source of the difficulty rubric: the generation prompt renders
+# all of them (DIFFICULTY_RUBRIC), the verification and judge prompts the target level's text
+# only. No definition names another level: the verifier then checked one level against another.
 DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
-    "easy": "recall of one explicit fact stated in a single passage",
-    "medium": "comprehension or application (rephrasing, an example)",
+    "easy": (
+        "recognition of one fact that the passages state explicitly in one sentence (two "
+        "consecutive sentences at most): the stem asks for that fact directly and the correct "
+        "option may reuse the sentence's words; no rephrasing, no second fact and no conclusion "
+        "is needed"
+    ),
+    "medium": (
+        "comprehension or application of one passage: the learner must understand the passage, "
+        "not spot its words, through at least one of (a) the fact stated in other words (the "
+        "stem and the correct option copy at most four consecutive words of the passage, names "
+        "and technical terms aside), (b) a relation the passage explains (cause, consequence, "
+        "purpose, comparison or order), (c) a new example or application of a rule or "
+        "definition the passage gives, (d) linking two or more sentences of the passage. One "
+        "passage establishes the answer; a second cited passage may only be its overlapping "
+        "neighbour"
+    ),
     "hard": (
-        "inference or synthesis across several passages, or a fine distinction between close "
-        "notions: answering needs facts from at least two different passages combined, or a "
-        "conclusion that follows from the passages without being stated, or a precise contrast "
-        "between close notions that the passages explain separately. A question whose correct "
-        "option restates a single sentence is not hard, whatever the framing of the stem"
+        "analysis across passages: the learner must combine at least two facts that sit in at "
+        "least two distinct, non-overlapping passages, as a chain of facts, a conclusion that "
+        "no sentence states, or a fine distinction between close notions explained in "
+        "different passages; each of these passages is needed. A conclusion drawn inside a "
+        "single passage does not qualify, and the correct option never restates a single "
+        "sentence"
     ),
 }
 DIFFICULTY_RUBRIC = "\n".join(
@@ -86,11 +103,16 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
     passages = zone_context(ctx.document, zone, window_rng, max_chars=ZONE_CONTEXT_MAX_CHARS)
     related_ids: list[str] = []
     if slot.difficulty == "hard":
+        # A related passage does not overlap the zone when the focus allows it: with a main
+        # passage, it gives the hard question the two distinct passages its precheck asks for
+        # (DESIGN C-new). A tiny focus may hold only the zone's neighbours: they still serve.
+        centroid = ctx.index.centroid(zone.passage_ids)
+        zone_ids = set(zone.passage_ids)
+        neighbours = overlapping_neighbours(ctx.document, zone.passage_ids)
         hits = ctx.index.search(
-            ctx.index.centroid(zone.passage_ids),
-            k=RELATED_PASSAGES_K,
-            allowed=ctx.focus_ids,
-            exclude=set(zone.passage_ids),
+            centroid, k=RELATED_PASSAGES_K, allowed=ctx.focus_ids, exclude=zone_ids | neighbours
+        ) or ctx.index.search(
+            centroid, k=RELATED_PASSAGES_K, allowed=ctx.focus_ids, exclude=zone_ids
         )
         related_ids = [passage_id for passage_id, _ in hits]
     return (

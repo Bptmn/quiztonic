@@ -72,6 +72,18 @@ def test_profile_definitions_never_change() -> None:
             difficulty={"easy": 1.0},
             types={"single": 1.0},
         ),
+        "medium-single": RequestProfile(
+            name="medium-single",
+            label=PROFILES["medium-single"].label,
+            difficulty={"medium": 1.0},
+            types={"single": 1.0},
+        ),
+        "hard-single": RequestProfile(
+            name="hard-single",
+            label=PROFILES["hard-single"].label,
+            difficulty={"hard": 1.0},
+            types={"single": 1.0},
+        ),
     } == PROFILES
 
 
@@ -91,15 +103,18 @@ def test_easy_single_keeps_count_focus_language_and_seed() -> None:
     assert get_profile(MIXED).apply(options) is options
 
 
-def test_easy_single_fits_every_bench_v1_document() -> None:
+@pytest.mark.parametrize(
+    ("name", "level"), [(EASY, "easy"), ("medium-single", "medium"), ("hard-single", "hard")]
+)
+def test_single_level_profiles_fit_every_bench_v1_document(name: str, level: str) -> None:
     manifest = Benchmark.load().manifest
-    profile = get_profile(EASY)
+    profile = get_profile(name)
     for document in manifest.documents:
         options = profile.apply(document.options)
         assert options.count == document.options.count
         assert options.seed == document.options.seed
         assert options.focus == document.options.focus
-        assert options.difficulty_counts()["easy"] == options.count
+        assert options.difficulty_counts()[level] == options.count  # type: ignore[index]
         assert options.type_counts()["single"] == options.count
 
 
@@ -123,7 +138,7 @@ def test_runs_recorded_before_profiles_read_as_mixed(tmp_path: Path) -> None:
     assert profile_of(data) == MIXED
     assert profile_of(data["report"]) == MIXED  # a suite report without pins
     assert profile_of({"pins": {"profile": EASY}}) == EASY
-    assert "profil inconnu" in describe("medium-single")
+    assert "profil inconnu" in describe("hard-multiple")
 
 
 # --- the run record ---------------------------------------------------------------------------

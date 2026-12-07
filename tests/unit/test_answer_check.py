@@ -1,5 +1,6 @@
 import json
 import random
+import re
 from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
@@ -27,7 +28,7 @@ from evals.report import DocumentReport, SuiteReport, build_report
 from quiztonic.config import Settings
 from quiztonic.llm.port import ModelOutputError
 from tests.support.cli import patch_measure_settings
-from tests.support.service import CostedModel
+from tests.support.service import CostedEmbeddings, CostedModel
 
 TODAY = date(2026, 12, 2)
 
@@ -465,7 +466,9 @@ def _patched_cli(monkeypatch: pytest.MonkeyPatch, *, ok: bool, calls: dict[str, 
     @asynccontextmanager
     async def fake_wiring(settings: Settings) -> Any:
         calls["settings"] = settings
-        yield SimpleNamespace(catalog=_Catalog(), models=SimpleNamespace(verification=object()))
+        yield SimpleNamespace(
+            catalog=_Catalog(), models=SimpleNamespace(verification=object()), embeddings=object()
+        )
 
     async def fake_run(**kwargs: Any) -> Any:
         calls["run"] = kwargs
@@ -666,3 +669,97 @@ def test_answer_check_cli_passes_the_conditions(
     assert result.exit_code == 0, result.output
     assert calls["run"]["conditions"] == list(DEFAULT_CONDITIONS)
     assert CliRunner().invoke(app, [*base, "--condition", "nope"]).exit_code == 2
+
+
+# --- necessity and level order (DESIGN C-new) --------------------------------------------------
+
+
+def _key_index(prompt: str, key: str = "aa") -> int:
+    """The number the prompt gives the key option ``key`` after the shuffle."""
+    for line in prompt.splitlines():
+        number, _, text = line.partition(") ")
+        if number.isdigit() and text == key:
+            return int(number)
+    raise AssertionError("key option not in the prompt")
+
+
+def _passage_ids(prompt: str) -> set[str]:
+    return set(re.findall(r'<passage id="([^"]+)"', prompt.split("Passages:")[-1]))
+
+
+async def test_cited_passages_with_single_passage_measure_necessity(
+    tmp_path: Path, datasets: Path
+) -> None:
+    def needs_both(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        prompt = str(messages[-1].content)
+        key = _key_index(prompt)
+        both = _passage_ids(prompt) == {"p-0001", "p-0003"}
+        return Answer(chosen_indices=[key if both else (key + 1) % 4])
+
+    hard = _question(1, difficulty="hard", passages=("p-0001", "p-0003"))
+    report = await _run(
+        tmp_path,
+        datasets,
+        needs_both,
+        [hard, _question(2)],
+        conditions=["single_passage", "cited_passages"],
+    )
+    assert sorted(o.condition for o in report.outcomes) == [
+        "cited_passages",
+        "single_passage",
+        "single_passage",
+    ]
+    m = report.metrics
+    assert (m.cited_passages.correct, m.cited_passages.total) == (1, 1)
+    assert (m.single_passage_calls.correct, m.single_passage_calls.total) == (0, 2)
+    assert (m.necessity_judged, m.necessity_each_needed) == (1, 1)
+    md = answer_to_markdown(report)
+    assert "## Tous les passages cités ensemble (nécessité)" in md
+    assert "Dont aucun passage seul ne suffit (chacun nécessaire) : 1" in md
+
+
+async def test_retrieved_passage_gives_each_question_the_passage_closest_to_its_stem(
+    tmp_path: Path, datasets: Path
+) -> None:
+    prompts: list[str] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        prompt = str(messages[-1].content)
+        prompts.append(prompt)
+        return Answer(chosen_indices=[_key_index(prompt)])
+
+    easy = _question(1)
+    easy["stem"] = "Quel pigment des chloroplastes absorbe la lumière rouge et bleue ?"
+    hard = _question(2, difficulty="hard", passages=("p-0001", "p-0003"))
+    hard["stem"] = "Comment les éruptions explosives projettent-elles des cendres ?"
+    report = await run_answer_check(
+        sources=[_report([easy, hard], tmp_path)],
+        suite="mini",
+        settings=_settings(),
+        model=_model(script),
+        budget_usd=1.0,
+        concurrency=1,
+        timeout_s=5.0,
+        out_dir=tmp_path / "out",
+        conditions=["retrieved_passage"],
+        embeddings=CostedEmbeddings(),
+        today=TODAY,
+        datasets_dir=datasets,
+    )
+    retrieved = {o.item_index: o.passage_id for o in report.outcomes}
+    assert retrieved == {0: "p-0001", 1: "p-0002"}  # photosynthesis, then volcanoes
+    assert all(len(_passage_ids(prompt)) == 1 for prompt in prompts)
+    m = report.metrics
+    assert (m.retrieved_passage.correct, m.retrieved_passage.total) == (2, 2)
+    assert set(m.retrieved_passage_by_difficulty) == {"easy", "hard"}
+    assert report.spent_usd > 0  # the indexing counts against the cap
+    assert "## Lecteur pressé" in answer_to_markdown(report)
+
+
+async def test_retrieved_passage_needs_embeddings(tmp_path: Path, datasets: Path) -> None:
+    with pytest.raises(ValueError, match="retrieved_passage needs embeddings"):
+        await _run(tmp_path, datasets, _answering, [_question(1)], conditions=["retrieved_passage"])

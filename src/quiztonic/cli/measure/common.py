@@ -23,14 +23,17 @@ class ProfileName(StrEnum):
 
     mixed = "mixed"
     easy_single = "easy-single"
+    medium_single = "medium-single"
+    hard_single = "hard-single"
 
 
 ProfileOption = Annotated[
     ProfileName,
     typer.Option(
         "--profile",
-        help="Request profile of the whole run: mixed (the manifest's options) or easy-single "
-        "(every question easy, single answer; count, focus and seed kept).",
+        help="Request profile of the whole run: mixed (the manifest's options), or "
+        "easy-single, medium-single or hard-single (every question at that difficulty, single "
+        "answer; count, focus and seed kept).",
     ),
 ]
 

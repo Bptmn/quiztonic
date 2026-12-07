@@ -15,7 +15,7 @@ from quiztonic.domain.options import QuestionType
 from quiztonic.generation import generator as generator_module
 from quiztonic.generation import graph as graph_module
 from quiztonic.generation.graph import build_graph
-from quiztonic.generation.planner import build_zones
+from quiztonic.generation.planner import build_zones, overlapping_neighbours
 from quiztonic.generation.runtime import AttemptBudget
 from quiztonic.generation.schemas import (
     BlindOption,
@@ -27,7 +27,14 @@ from quiztonic.generation.schemas import (
 )
 from quiztonic.llm.openrouter import OpenRouterStructuredModel
 from quiztonic.llm.port import ModelOutputError, T
-from tests.graph.conftest import FakeClock, GraphRunner, finish
+from tests.graph.conftest import (
+    SECTIONS,
+    FakeClock,
+    GraphRunner,
+    finish,
+    ingest_markdown,
+    markdown_course,
+)
 from tests.support.fakes import (
     Script,
     ScriptedStructuredModel,
@@ -499,6 +506,29 @@ async def test_hard_slot_gets_related_passages_from_other_zones(run: GraphRunner
             assert related_ids <= run.ctx.focus_ids
         else:
             assert related_ids == set()
+
+
+async def test_related_passages_never_overlap_the_zone(run: GraphRunner) -> None:
+    # DESIGN C-new: with a main passage, a related passage gives a hard question the two
+    # distinct passages its precheck asks for, so it is never the zone's overlapping neighbour.
+    body = " ".join(text for _, text in SECTIONS)
+    document = ingest_markdown(markdown_course([("Cours", body)]))  # neighbours overlap
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(
+        gen=recording(always_valid, prompts),
+        ver=always_pass,
+        doc=document,
+        count=4,
+        difficulty={"hard": 1.0},
+    )
+    assert run.ctx is not None
+    zones = {zone.id: zone.passage_ids for zone in run.ctx.zones}
+    for result in run.results:
+        user = str(prompts[int(result.slot.id.removeprefix("s-"))][0][-1].content)
+        related = user.split("Related passages (context):")[1].split("Previous attempt")[0]
+        related_ids = {pid for pid, _ in prompt_passages([HumanMessage(related)])}
+        neighbours = overlapping_neighbours(document, zones[result.slot.zone_id])
+        assert related_ids and not related_ids & neighbours
 
 
 async def test_slot_without_budget_makes_no_model_call(run: GraphRunner) -> None:
