@@ -1,6 +1,6 @@
 # Référence des niveaux moyen et difficile (2026-12-07)
 
-> **État au 2026-12-07** : à jour pour les questions moyennes (`medium/`, `medium-smoke/`, `medium-mixed/`) et difficiles (`hard/`, `hard-smoke/`), détail dans [DIFFICULTY_LEVELS.md](../../../../../docs/research/DIFFICULTY_LEVELS.md) (§6 et §7). Elle est faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
+> **État au 2026-12-07** : à jour pour les questions moyennes (`medium/`, `medium-smoke/`, `medium-mixed/`) et difficiles (`hard/`, `hard-smoke/`, `hard-smoke-pick/`, `hard-grid-smoke/`), détail dans [DIFFICULTY_LEVELS.md](../../../../../docs/research/DIFFICULTY_LEVELS.md) (§6 et §7, §7.7 pour la grille). Elle est faite par des modèles ; aucune étiquette n'a été vérifiée par une personne.
 
 **Ce que c'est.** Les questions livrées d'un run ont été étiquetées d'après le document seul, selon la consigne [INSTRUCTIONS.md](INSTRUCTIONS.md) : chaque option vraie, fausse ou indéterminable, la force des citations, et **le niveau que la question demande vraiment** (facile, moyen, difficile). L'annotateur choisit le niveau le plus bas dont la définition convient entièrement, et le plus bas quand il hésite.
 
@@ -14,6 +14,7 @@
 | `hard/` | `2026-12-07_dev-hard-single_47c6db2c_nojudge` | 179 | 5 (2,8 %) | 28 (16 %) | difficile : 14 (8 %) |
 | `hard-smoke/` | `2026-12-07_smoke-hard-single_cd2a34ce_nojudge` (consigne croisée, retirée) | 28 | 2 | 3 | difficile : 5 (18 %) |
 | `hard-smoke-pick/` | `2026-12-07_smoke-hard-single_67c733bb_nojudge` (« nécessaire pour choisir » dans la définition, retiré), mêlé aux 28 questions de `hard/` sur les mêmes documents ; une seule lecture stricte, `labels-strict.json`, et `mapping.json` pour la source de chaque numéro neutre | 28 + 28 | 0 et 1 | 1 et 5 | difficile : 6 (21 %) contre 5 (18 %) |
+| `hard-grid-smoke/` | `2026-12-07_smoke-hard-single_a1e3387f_nojudge` (grille des difficiles, réglage éteint), mêlé aux 28 questions de `hard/` sur les mêmes documents ; une seule lecture stricte, `labels-strict.json`, et `mapping.json` (§7.7) | 28 + 28 | 0 et 0 | 4 et 5 | difficile : 6 (21 %) contre 9 (32 %) |
 
 Fichiers de chaque dossier :
 
@@ -25,7 +26,7 @@ Fichiers de chaque dossier :
 | `labels-strict-check.json` | `hard/` et `hard-smoke/` seulement : les questions que les deux passes classent difficiles, relues une par une par le même arbitre, au raisonnement maximal, avec la lecture explicite « nécessaire pour **choisir** la bonne réponse » (§7.3 de DIFFICULTY_LEVELS.md) ; les deux séries ont été mêlées document par document dans les mêmes lots |
 | `labels-final.json` | La référence (`levels_reference.py final`) : options et citations selon la règle du guide du vérifieur (§10), niveau commun aux deux passes (confiance `high`) ou celui de l'arbitrage (`low`) ; pour les difficiles, le niveau de la relecture stricte remplace celui des deux passes (`level_source: strict-check`, l'ancien gardé dans `level_before_strict_check`) |
 
-**Comment la refaire**, gratuitement, avec [`docs/research/scripts/levels_reference.py`](../../../../../docs/research/scripts/levels_reference.py) : `items` (avec un niveau en dernier argument, seules les questions de ce niveau, pour un run mélangé), `batches` (lots à l'aveugle, hors du dépôt, jamais commités : ils contiennent le texte des documents), `disputes`, `strict` (lots de relecture stricte), `final` (avec, en quatrième fichier facultatif, la relecture stricte), `score`.
+**Comment la refaire**, gratuitement, avec [`docs/research/scripts/levels_reference.py`](../../../../../docs/research/scripts/levels_reference.py) : `items` (avec un niveau en dernier argument, seules les questions de ce niveau, pour un run mélangé), `batches` (lots à l'aveugle, hors du dépôt, jamais commités : ils contiennent le texte des documents), `disputes`, `strict` (lots de relecture stricte), `mix` et `unmix` (une lecture stricte à l'aveugle qui mêle un essai aux anciennes questions des mêmes documents), `final` (avec, en quatrième fichier facultatif, la relecture stricte), `score`.
 
 **Contrôles d'accès.** Chaque annotateur n'a reçu que la consigne et son lot (ou le lot d'arbitrage), avec l'interdiction d'ouvrir tout autre fichier, et n'a écrit que son fichier d'étiquettes.
 
