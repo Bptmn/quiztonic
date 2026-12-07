@@ -389,6 +389,20 @@ def test_config_hash_follows_the_distractor_levers_only_when_one_is_on(
     assert len({base, config_hash(rule), config_hash(check), config_hash(both)}) == 4
 
 
+def test_config_hash_follows_the_quote_faithfulness_lever_only_when_on(
+    settings: Settings,
+) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.quote_faithfulness = False
+    lever = settings.model_copy(deep=True)
+    lever.generation.quote_faithfulness = True
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert config_hash(lever) != base
+
+
 def test_report_counts_anchored_questions_by_difficulty() -> None:
     from evals.report import DocumentReport
 

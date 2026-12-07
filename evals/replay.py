@@ -78,6 +78,7 @@ class ReplayItem(BaseModel):
     defect: DefectKind | None = None  # set on items planted by ``plant_defects``
     # wrong_passage only: mean distance, in passages, between each cited passage and its swap.
     neighbour_distance: float | None = None
+    delivered: bool = False  # a question of the run's quiz, not a rejected attempt
 
 
 class OptionRecord(BaseModel):
@@ -104,6 +105,8 @@ class ReplayOutcome(BaseModel):
     evidence_ids: list[str] | None = None
     # Per-option verdicts of a returned verification (empty when the call failed).
     option_verdicts: list[OptionRecord] = []
+    # Rationale of each criterion the verifier failed, by failure code (empty when none failed).
+    criterion_rationales: dict[str, str] = {}
     latency_s: float | None = None  # duration of the verification call, failed ones included
 
 
@@ -197,9 +200,25 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
                         candidate=candidate,
                         reference_accepted=True,
                         reference_codes=[],
+                        delivered=True,
                     )
                 )
     return items
+
+
+def filter_items(
+    items: Sequence[ReplayItem],
+    *,
+    delivered_only: bool = False,
+    difficulties: Sequence[Difficulty] = (),
+) -> list[ReplayItem]:
+    """The items to replay: only delivered questions (``delivered``), only these difficulties."""
+    return [
+        item
+        for item in items
+        if (not delivered_only or item.delivered)
+        and (not difficulties or item.difficulty in difficulties)
+    ]
 
 
 async def replay_item(
@@ -211,13 +230,14 @@ async def replay_item(
     timeout_s: float,
     item_index: int,
     evidence_k: int | None = EVIDENCE_K,
+    quote_faithfulness: bool = False,
 ) -> ReplayOutcome:
     """Verify one recorded candidate with ``model``.
 
     ``evidence_k`` passages are retrieved per option from ``index``, as in the product (§5.3);
     ``None`` gives the verifier every passage of the document instead, with the same prompt, and
-    needs no index. Model failures and an invalid verifier output are non-verdicts
-    (``accepted=None``).
+    needs no index. ``quote_faithfulness`` is the verifier lever of DESIGN C-50. Model failures
+    and an invalid verifier output are non-verdicts (``accepted=None``).
     """
     candidate = item.candidate
     identity: dict[str, Any] = {
@@ -246,6 +266,7 @@ async def replay_item(
             evidence,
             difficulty=item.difficulty,
             question_type=item.type,
+            quote_faithfulness=quote_faithfulness,
         )
         started = time.monotonic()
         verification = await model.ainvoke(
@@ -259,6 +280,16 @@ async def replay_item(
             identity["latency_s"] = time.monotonic() - started
         return ReplayOutcome(**identity, accepted=None, codes=[], error=type(exc).__name__)
     identity["latency_s"] = time.monotonic() - started
+    identity["criterion_rationales"] = {
+        code: verdict.rationale
+        for code, verdict in (
+            ("faithfulness", verification.faithfulness),
+            ("distractors_plausible", verification.distractors_plausible),
+            ("difficulty_matches", verification.difficulty_matches),
+            ("self_contained", verification.self_contained),
+        )
+        if not verdict.passed
+    }
     identity["option_verdicts"] = [
         OptionRecord(
             index=verdict.index,
@@ -362,6 +393,11 @@ class ReplayReport(BaseModel):
     seed: int | None = None  # planted runs only
     per_kind: int | None = None  # planted runs only
     wrong_passage_mean_distance: float | None = None
+    # DESIGN C-50: the verifier judged faithfulness on the quotes alone.
+    quote_faithfulness: bool = False
+    # Item filters: only the delivered questions, only these difficulties (empty: all).
+    delivered_only: bool = False
+    difficulties: list[str] = []
 
 
 def replay_stem(
@@ -374,15 +410,19 @@ def replay_stem(
     per_kind: int | None = None,
     evidence: str = DEFAULT_EVIDENCE,
     suite: str = "mini",
+    variant: str = "",
 ) -> str:
     """File stem of a replay report.
 
     Sources of different suites can share file names (``<date>_<config>_r1``), so a suite
-    other than ``mini`` is named; ``mini`` and the default evidence keep earlier names.
+    other than ``mini`` is named; ``mini`` and the default evidence keep earlier names. ``variant``
+    names a verifier lever or an item filter (``replay_variant``), empty for earlier reports.
     """
     slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
     if evidence != DEFAULT_EVIDENCE:
         slug += f"_{evidence}"  # the default keeps the names of earlier reports
+    if variant:
+        slug += f"_{variant}"
     digest = hashlib.sha256("\n".join(sorted(source_stems)).encode()).hexdigest()[:8]
     kinds = f"_plant-{'+'.join(sorted(planted))}" if planted else ""
     if planted and (
@@ -747,6 +787,8 @@ async def run_replay(
     per_kind: int = 50,
     seed: int = 0,
     evidence_k: int | None = EVIDENCE_K,
+    delivered_only: bool = False,
+    difficulties: Sequence[Difficulty] = (),
 ) -> ReplayReport:
     """Replay the recorded candidates of ``sources`` through ``model`` under a spend cap.
 
@@ -754,11 +796,15 @@ async def run_replay(
     verification otherwise). Items are launched while ``spent + mean cost per finished item``
     fits the budget; in-flight items finish. With ``plant``, only the planted items (see
     ``plant_defects``) are replayed and the report counts the defects caught. ``evidence_k``
-    is passed to ``replay_item`` (``None``: the whole document). The Markdown and JSON reports
-    are written to ``out_dir``.
+    is passed to ``replay_item`` (``None``: the whole document), and so is the verifier lever
+    ``settings.generation.quote_faithfulness``. ``delivered_only`` keeps the delivered questions
+    (not the rejected attempts), ``difficulties`` the questions of these difficulties; both filter
+    before planting. The Markdown and JSON reports are written to ``out_dir``.
     """
     stems, reports = read_reports(sources)
-    recorded = extract_replay_items(reports)
+    recorded = filter_items(
+        extract_replay_items(reports), delivered_only=delivered_only, difficulties=difficulties
+    )
     documents = recorded_documents(
         [report for _, report in reports],
         [item.document_id for item in recorded],
@@ -796,6 +842,7 @@ async def run_replay(
                 timeout_s=timeout_s,
                 item_index=index,
                 evidence_k=evidence_k,
+                quote_faithfulness=settings.generation.quote_faithfulness,
             )
 
         stopped = await run_budgeted(
@@ -842,6 +889,9 @@ async def run_replay(
             )
             else None
         ),
+        quote_faithfulness=settings.generation.quote_faithfulness,
+        delivered_only=delivered_only,
+        difficulties=list(difficulties),
     )
     write_replay_reports(report, out_dir, total=len(items))
     return report
@@ -873,6 +923,15 @@ def _check_cited_passages(items: Sequence[ReplayItem], documents: dict[str, Docu
         )
 
 
+def replay_variant(report: ReplayReport) -> str:
+    """``quotes`` for the quote-faithfulness lever, then the item filters, joined by ``_``."""
+    parts = ["quotes"] if report.quote_faithfulness else []
+    if report.delivered_only:
+        parts.append("delivered")
+    parts.extend(report.difficulties)
+    return "_".join(parts)
+
+
 def report_stem(report: ReplayReport) -> str:
     return replay_stem(
         date.fromisoformat(report.date),
@@ -884,6 +943,7 @@ def report_stem(report: ReplayReport) -> str:
         report.per_kind,
         report.evidence,
         report.suite,
+        replay_variant(report),
     )
 
 
@@ -924,6 +984,11 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             if report.evidence == "full"
             else f"{report.evidence.removeprefix('top')} passages par option"
         ),
+        "- Fidélité jugée sur : "
+        + ("les citations seules" if report.quote_faithfulness else "les passages cités"),
+        "- Éléments : "
+        + ("questions livrées" if report.delivered_only else "questions livrées et refusées")
+        + (f", niveaux {', '.join(report.difficulties)}" if report.difficulties else ""),
         f"- Éléments rejoués : {len(report.outcomes)} / {total}",
         f"- Erreurs : {metrics.errors}",
         f"- Sorties invalides du vérifieur : {metrics.invalid_outputs}",

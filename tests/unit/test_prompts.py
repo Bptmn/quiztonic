@@ -14,6 +14,7 @@ from quiztonic.llm.prompts import (
     render,
     with_cache_breakpoint,
     with_system_section,
+    with_user_section,
 )
 
 GENERATION_VARS = {
@@ -314,3 +315,26 @@ def test_system_section_is_appended_to_the_system_text_only() -> None:
     assert extended[1] is msgs[1]
     with pytest.raises(TypeError):
         with_system_section(with_cache_breakpoint(msgs), "## Extra")
+
+
+def test_user_section_is_appended_to_the_user_text_only() -> None:
+    msgs = render("generation", **GENERATION_VARS)
+    extended = with_user_section(msgs, "Extra")
+    assert extended[-1].content == f"{msgs[-1].content}\n\nExtra"
+    assert extended[0] is msgs[0]
+    with pytest.raises(TypeError):
+        with_user_section([msgs[0]], "Extra")
+
+
+def test_verification_quotes_fragment_judges_the_quotes_alone() -> None:
+    text = fragment("verification_quotes")
+    assert text.startswith("## Faithfulness is judged on the quotes alone")
+    assert "---USER---" not in text and "$" not in text
+    for needle in (
+        "Quotes shown to the learner",
+        "faithfulness (a)",
+        "missing element",
+        "another passage",
+    ):
+        assert needle in text
+    assert len(prompt_version("verification_quotes")) == 12
