@@ -439,6 +439,64 @@ def test_precheck_runs_the_key_length_check_only_when_asked(doc: Document) -> No
     assert not isinstance(run(valid_single(), doc, key_length_check=True), Failure)
 
 
+def test_precheck_widens_quotes_to_their_sentence_only_when_asked(doc: Document) -> None:
+    plain = run(valid_single(), doc)
+    assert isinstance(plain, list)
+    assert plain[0].quote == "produit l'essentiel de l'énergie de la cellule"
+    widened = run(valid_single(), doc, quote_extension="sentence")
+    assert isinstance(widened, list)
+    (citation,) = widened
+    assert citation.quote == P1
+    assert (citation.char_start, citation.char_end) == (0, len(P1))
+    assert doc.text[citation.char_start : citation.char_end] == citation.quote
+
+
+def test_precheck_merges_quotes_that_widen_to_the_same_sentence(doc: Document) -> None:
+    q = valid_multi().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(
+                    passage_id="p-0001", quote="La mitochondrie produit", supports_options=[0]
+                ),
+                CandidateCitation(
+                    passage_id="p-0001", quote="sous forme d'ATP", supports_options=[2]
+                ),
+            ]
+        }
+    )
+    plain = run(q, doc, slot=SLOT_MULTI)
+    assert isinstance(plain, list) and len(plain) == 2
+    widened = run(q, doc, slot=SLOT_MULTI, quote_extension="sentence")
+    assert isinstance(widened, list)
+    (citation,) = widened
+    assert citation.quote == P1
+    assert citation.supports_options == [0, 2]
+
+
+def test_precheck_never_widens_past_the_section(doc: Document) -> None:
+    sections = [
+        Section(id="s-1", title=None, level=1, start=0, end=len(P1) + 2),
+        Section(id="s-2", title=None, level=1, start=len(P1) + 2, end=len(TEXT)),
+    ]
+    passages = [
+        p.model_copy(update={"section_id": "s-1" if p.id == "p-0001" else "s-2"})
+        for p in doc.passages
+    ]
+    split = doc.model_copy(update={"sections": sections, "passages": passages})
+    q = valid_single().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(
+                    passage_id="p-0002", quote="Le noyau contient", supports_options=[0]
+                )
+            ]
+        }
+    )
+    widened = run(q, split, quote_extension="sentence_next")
+    assert isinstance(widened, list)
+    assert widened[0].quote == P2
+
+
 # --- difficulty features (DESIGN C-48) -------------------------------------------------------
 
 SLOT_HARD = Slot(id="s-03", zone_id=0, difficulty="hard", type="single")
