@@ -29,6 +29,7 @@ from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Question
+from quiztonic.generation.checks import answer_passage_count
 from quiztonic.generation.generator import rubric_version
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
@@ -312,6 +313,14 @@ class _Evaluator:
                 "metrics": deterministic_metrics(result, document),
                 "slots": [_slot_record(r) for r in slot_results],
                 "questions": [q.model_dump(mode="json") for q in result.quiz.questions],
+                "answer_passages": [
+                    answer_passage_count(
+                        document,
+                        [(c.passage_id, c.supports_options) for c in q.citations],
+                        q.correct_indices,
+                    )
+                    for q in result.quiz.questions
+                ],
                 "reading": DocumentReading.of(document, ocr),
                 "usage_by_task": {
                     task: {

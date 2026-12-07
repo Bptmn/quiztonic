@@ -24,10 +24,15 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-04 | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2` | 1.2.0 | dev | easy-single | `f6d0da0a` | `edbc78d7` | 100.0% | 16.2% | 91.2% | - | 0.0010 | 44 | 0% |  |
 | 2026-12-04 | `2026-12-04_smoke-easy-single_e8401df7_nojudge` | 1.2.0 | smoke | easy-single | `e8401df7` | `f1881641`* | 100.0% | 21.7% | 80.0% | - | 0.0014 | 91 | 0% |  |
 | 2026-12-04 | `2026-12-04_dev-easy-single_e8401df7_nojudge` | 1.2.0 | dev | easy-single | `e8401df7` | `f1881641`* | 98.9% | 16.2% | 86.3% | - | 0.0014 | 120 | 14% |  |
+| 2026-12-07 | `2026-12-07_smoke-medium-single_44748ea0_nojudge` | 1.2.0 | smoke | medium-single | `44748ea0` | `e23357f5` | 100.0% | 10.0% | 75.0% | - | 0.0019 | 79 | 0% |  |
+| 2026-12-07 | `2026-12-07_dev-medium-single_44748ea0_nojudge` | 1.2.0 | dev | medium-single | `44748ea0` | `e23357f5`* | 100.0% | 18.6% | 89.3% | - | 0.0021 | 91 | 13% |  |
+| 2026-12-07 | `2026-12-07_smoke-hard-single_44748ea0_nojudge` | 1.2.0 | smoke | hard-single | `44748ea0` | `3da2a20d`* | 100.0% | 14.2% | 83.3% | - | 0.0030 | 115 | 0% |  |
+| 2026-12-07 | `2026-12-07_smoke-medium-single_ec54b189_nojudge` | 1.2.0 | smoke | medium-single | `ec54b189` | `2a87e106`* | 82.1% | 58.3% | 78.5% | - | 0.0046 | 119 | 0% |  |
+| 2026-12-07 | `2026-12-07_smoke-medium-single_47c6db2c_nojudge` | 1.2.0 | smoke | medium-single | `47c6db2c` | `0afb4ef3`* | 100.0% | 7.5% | 86.7% | - | 0.0021 | 80 | 0% |  |
 
 \* modifications non commitées au moment du run.
 
-« Profil » : profil de requête du run (`--profile`). `mixed` lance les options du manifeste telles quelles ; `easy-single` ne demande que des questions faciles à réponse unique. Deux runs de profils différents ne se comparent pas.
+« Profil » : profil de requête du run (`--profile`). `mixed` lance les options du manifeste telles quelles ; `easy-single`, `medium-single` et `hard-single` ne demandent que des questions de ce niveau (facile, moyen, difficile), à réponse unique. Deux runs de profils différents ne se comparent pas.
 
 « Cache » : part des appels de modèle rejoués depuis le cache des réponses (DESIGN C-30), au coût et à la durée enregistrés ; 100 % veut dire que le run copie un run déjà fait, ce n'est pas un nouvel échantillon. « - » : cache non utilisé.
 

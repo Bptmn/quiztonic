@@ -142,6 +142,54 @@ def plan_slots(
     ]
 
 
+def passages_overlap(a: Passage, b: Passage) -> bool:
+    """Whether two passages share characters (neighbours of one section overlap, §4.4)."""
+    return a.start < b.end and b.start < a.end
+
+
+def distinct_passage_count(passages: Sequence[Passage]) -> int:
+    """The largest number of ``passages`` that pairwise do not overlap.
+
+    Overlapping neighbours count once: a hard question needs facts from at least two distinct
+    passages (DESIGN C-48). Greedy by end offset, which is optimal for intervals.
+    """
+    count = 0
+    last_end: int | None = None
+    for passage in sorted(passages, key=lambda p: (p.end, p.start)):
+        if last_end is None or passage.start >= last_end:
+            count += 1
+            last_end = passage.end
+    return count
+
+
+def overlapping_neighbours(document: Document, passage_ids: Sequence[str]) -> set[str]:
+    """Passages outside ``passage_ids`` that overlap one of them."""
+    wanted = set(passage_ids)
+    members = [document.passage(pid) for pid in wanted]
+    return {
+        other.id
+        for other in document.passages
+        if other.id not in wanted and any(passages_overlap(other, p) for p in members)
+    }
+
+
+def plannable_difficulty_counts(
+    counts: Mapping[Difficulty, int], passages: Sequence[Passage]
+) -> tuple[dict[Difficulty, int], bool]:
+    """``counts`` with hard turned into medium when ``passages`` hold no two distinct passages.
+
+    A hard question combines facts from at least two non-overlapping passages; a document (or a
+    focus) without them cannot give one, so its hard slots are planned as medium (warning
+    ``hard_as_medium``). The second value says whether that happened.
+    """
+    planned: dict[Difficulty, int] = {d: counts.get(d, 0) for d in _DIFFICULTY_ORDER}
+    if planned["hard"] == 0 or distinct_passage_count(passages) >= 2:
+        return planned, False
+    planned["medium"] += planned["hard"]
+    planned["hard"] = 0
+    return planned, True
+
+
 def zone_context(
     document: Document, zone: Zone, rng: random.Random, max_chars: int = 24_000
 ) -> list[Passage]:
@@ -206,9 +254,13 @@ __all__ = [
     "Zone",
     "build_zones",
     "coverage_at_n",
+    "distinct_passage_count",
     "focus_passages",
+    "overlapping_neighbours",
+    "passages_overlap",
     "pick_replacement_zone",
     "plan_slots",
+    "plannable_difficulty_counts",
     "slot_id",
     "zone_context",
 ]

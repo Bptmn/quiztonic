@@ -37,6 +37,8 @@ class AnswerCondition(StrEnum):
     options_only = "options_only"
     single_passage = "single_passage"
     cited_sentence = "cited_sentence"
+    cited_passages = "cited_passages"
+    retrieved_passage = "retrieved_passage"
 
 
 def refuse_mixed_profiles(
@@ -287,7 +289,10 @@ def answer_check_command(
         typer.Option(
             "--condition",
             help="What the model sees (repeatable). Default: options_only and single_passage; "
-            "cited_sentence gives every question its quotes only.",
+            "cited_sentence gives every question its quotes only; cited_passages gives hard "
+            "questions all their cited passages (necessity, with single_passage); "
+            "retrieved_passage gives every question the passage closest to its stem (level "
+            "order).",
         ),
     ] = None,
     langsmith: LangSmithFlag = False,
@@ -336,6 +341,7 @@ def answer_check_command(
                 out_dir=out,
                 seed=seed,
                 conditions=conditions,
+                embeddings=wiring.embeddings,
             )
 
     conditions = cast(

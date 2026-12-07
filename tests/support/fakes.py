@@ -23,6 +23,7 @@ _WORD = re.compile(r"\w+", re.UNICODE)
 _PASSAGE_BLOCK = re.compile(r'<passage id="([^"]+)"[^>]*>(.*?)</passage>', re.DOTALL)
 _FIRST_SENTENCE = re.compile(r".+?[.!?](?=\s|$)", re.DOTALL)
 _QUESTION_TYPE = re.compile(r"Question type: (single|multiple)")
+_HARD_TARGET = re.compile(r"Target difficulty: hard\b")
 _SLOT_TAG = re.compile(r"slot:s-(\d+)")
 # Stems with (almost) disjoint vocabularies, so two variants never look like duplicates.
 _STEMS = (
@@ -125,27 +126,43 @@ def candidate_from_prompt(
     """Build a valid candidate quoting the first sentence of the prompt's first passage.
 
     Correct options are 5-word slices of that sentence; ``variant`` picks the stem, so two
-    variants on the same passage are not near-duplicates.
+    variants on the same passage are not near-duplicates. For a hard target, the first sentence
+    of the prompt's next passage is cited too, so the answer rests on two passages (DESIGN
+    C-48); the fixtures' passages are separate sections, which never overlap.
     """
-    passage_id, text = prompt_passages(messages)[0]
-    body = " ".join(
-        line.strip()
-        for line in text.splitlines()
-        if line.strip() and not line.lstrip().startswith("#")
-    )
-    match = _FIRST_SENTENCE.match(body)
-    quote = match.group(0) if match else body
+    passages = prompt_passages(messages)
+    passage_id, text = passages[0]
+    quote = _first_sentence(text)
     words = quote.rstrip(".!?").split()
     correct = [" ".join(words[k * 5 : (k + 1) * 5]) for k in range(n_correct)]
     indices = list(range(n_correct))
+    citations = [CandidateCitation(passage_id=passage_id, quote=quote, supports_options=indices)]
+    if _HARD_TARGET.search(str(messages[-1].content)):
+        citations += [
+            CandidateCitation(
+                passage_id=pid, quote=_first_sentence(other), supports_options=indices
+            )
+            for pid, other in passages[1:]
+            if pid != passage_id
+        ][:1]
     return CandidateQuestion(
         type=type,
         stem=_STEMS[variant % len(_STEMS)],
         options=correct + list(_DISTRACTORS[: 4 - n_correct]),
         correct_indices=indices,
         explanation=quote,
-        citations=[CandidateCitation(passage_id=passage_id, quote=quote, supports_options=indices)],
+        citations=citations,
     )
+
+
+def _first_sentence(text: str) -> str:
+    body = " ".join(
+        line.strip()
+        for line in text.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    )
+    match = _FIRST_SENTENCE.match(body)
+    return match.group(0) if match else body
 
 
 _PAGE_TAG = re.compile(r"page:(\d+)")

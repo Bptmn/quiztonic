@@ -432,6 +432,81 @@ def test_report_counts_anchored_questions_by_difficulty() -> None:
     assert "| easy | 3 | 2 (66.7 %) | 1 (33.3 %) |" in markdown
 
 
+def test_report_counts_level_features_by_difficulty() -> None:
+    from evals.report import DocumentReport
+
+    quote = "La prise de la Bastille le 14 juillet devient le symbole de la Révolution."
+
+    def question(difficulty: str, stem: str, key: str) -> dict[str, Any]:
+        return {
+            "type": "single",
+            "difficulty": difficulty,
+            "stem": stem,
+            "options": [key, "Autre réponse", "Troisième", "Quatrième"],
+            "correct_indices": [0],
+            "citations": [{"quote": quote, "supports_options": [0]}],
+        }
+
+    recorded = DocumentReport(
+        id="d",
+        language="fr",
+        format="text",
+        requested=3,
+        delivered=3,
+        questions=[
+            # Copies "la prise de la bastille le": 5 words, names aside ("Bastille").
+            question("medium", "Que symbolise la prise de la Bastille le 14 juillet ?", "Un tout"),
+            question("medium", "Quel événement marque l'été 1789 ?", "Un assaut parisien"),
+            question("hard", "Quel lien unit ces deux faits ?", "Une même cause"),
+        ],
+        answer_passages=[1, 1, 2],
+    )
+    older = recorded.model_copy(update={"id": "e", "answer_passages": []})
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[recorded, older],
+        judge_skipped=True,
+    )
+    assert report.totals.level_features_by_difficulty == {
+        "medium": {
+            "questions": 4,
+            "reworded": 2,
+            "passages_known": 2,
+            "one_passage": 2,
+            "two_passages": 0,
+        },
+        "hard": {
+            "questions": 2,
+            "reworded": 2,
+            "passages_known": 1,
+            "one_passage": 0,
+            "two_passages": 1,
+        },
+    }
+    markdown = to_markdown(report)
+    assert "## Indicateurs de niveau (gratuits)" in markdown
+    assert "| medium | 4 | 2 (100.0 %) | 0 (0.0 %) | 2 (50.0 %) |" in markdown
+    assert "| hard | 2 | 0 (0.0 %) | 1 (100.0 %) | 2 (100.0 %) |" in markdown
+
+
+def test_reworded_reads_the_stem_and_every_correct_option() -> None:
+    from evals.report import reworded
+
+    quote = {"quote": "Le noyau contient l'ADN de la cellule.", "supports_options": [0, 1]}
+    question = {
+        "stem": "Que renferme le centre de commande ?",
+        "options": ["Le matériel génétique", "contient l'ADN de la cellule", "C", "D"],
+        "correct_indices": [0],
+        "citations": [quote],
+    }
+    assert reworded(question)
+    assert not reworded({**question, "correct_indices": [0, 1]})  # 5 words copied
+
+
 def test_report_reads_runs_recorded_before_anchoring() -> None:
     report = build_report(
         suite="mini",

@@ -2,12 +2,13 @@
 
 import re
 import unicodedata
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Literal
 
 from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Citation
-from quiztonic.generation.planner import Slot
+from quiztonic.generation.planner import Slot, distinct_passage_count
 from quiztonic.generation.schemas import CandidateQuestion
 from quiztonic.ingestion.language import detect_fr_en
 from quiztonic.ingestion.normalize import find_quote
@@ -17,6 +18,7 @@ FailureCode = Literal[
     "key_invalid",
     "negated_stem",
     "length_cue",
+    "hard_one_passage",
     "citation_not_found",
     "citation_out_of_focus",
     "answer_unsupported",
@@ -141,6 +143,97 @@ def key_length_cue(candidate: CandidateQuestion) -> Failure | None:
             "option or giving the distractors comparable detail",
         )
     return None
+
+
+# --- difficulty features (DESIGN C-48, docs/research/DIFFICULTY_LEVELS.md) ---------------------
+
+
+def key_passage_ids(
+    citations: Sequence[tuple[str, Sequence[int]]], correct_indices: Sequence[int]
+) -> list[str]:
+    """Passage ids, in citation order, of the quotes that support a correct option.
+
+    ``citations`` are ``(passage_id, supports_options)`` pairs. A quote that only rules out a
+    distractor does not make the answer need its passage.
+    """
+    key = set(correct_indices)
+    return list(dict.fromkeys(pid for pid, supports in citations if key.intersection(supports)))
+
+
+def answer_passage_count(
+    document: Document,
+    citations: Sequence[tuple[str, Sequence[int]]],
+    correct_indices: Sequence[int],
+) -> int:
+    """Distinct passages behind the correct options; overlapping neighbours count once."""
+    ids = key_passage_ids(citations, correct_indices)
+    return distinct_passage_count([document.passage(pid) for pid in ids])
+
+
+def hard_one_passage(
+    document: Document, citations: Sequence[Citation], correct_indices: Sequence[int]
+) -> Failure | None:
+    """A hard question whose answer comes from fewer than two distinct passages.
+
+    The cheap fix for "hard judged too simple" (COST_LEVERS point 2): a conclusion drawn inside
+    one passage is medium, so the verifier would reject it at a cost; this rejects it for free.
+    """
+    pairs = [(c.passage_id, c.supports_options) for c in citations]
+    if answer_passage_count(document, pairs, correct_indices) >= 2:
+        return None
+    cited = ", ".join(key_passage_ids(pairs, correct_indices)) or "none"
+    return Failure(
+        "hard_one_passage",
+        f"a hard question combines facts from at least two distinct passages, but the quotes "
+        f"supporting the correct option come from one passage or overlapping neighbours "
+        f"({cited}). Combine a fact of the main passages with a fact of a passage that does not "
+        "overlap it (a related passage, or a main passage that is not its neighbour), and cite "
+        "both as supporting the correct option(s). A conclusion drawn inside one passage is not "
+        "hard",
+    )
+
+
+_RUN_TOKEN = re.compile(r"\w+", re.UNICODE)
+
+
+def _run_tokens(text: str) -> list[tuple[str, bool]]:
+    """Folded words of ``text`` and whether each is exempt from the copied-run count.
+
+    Names (a capital letter that does not start the text) and words with a digit are exempt
+    (DESIGN C-48: "names and technical terms aside"); technical terms are not detected.
+    """
+    tokens: list[tuple[str, bool]] = []
+    for position, match in enumerate(_RUN_TOKEN.finditer(text)):
+        word = match.group(0)
+        decomposed = unicodedata.normalize("NFKD", word.casefold())
+        folded = "".join(c for c in decomposed if not unicodedata.combining(c))
+        exempt = any(c.isdigit() for c in word) or (position > 0 and word[0].isupper())
+        tokens.append((folded, exempt))
+    return tokens
+
+
+def copied_run(text: str, sources: Sequence[str]) -> int:
+    """Longest run of consecutive words of ``text`` copied from one of ``sources``.
+
+    Exempt words (``_run_tokens``) do not count towards the run's length but do not break it.
+    A medium question rephrases when its stem and correct option copy at most
+    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), DESIGN C-48); a report indicator for now.
+    """
+    words = _run_tokens(text)
+    best = 0
+    for source in sources:
+        haystack = " " + " ".join(word for word, _ in _run_tokens(source)) + " "
+        for start in range(len(words)):
+            end = start + 1
+            while end <= len(words) and (
+                " " + " ".join(w for w, _ in words[start:end]) + " " in haystack
+            ):
+                best = max(best, sum(not exempt for _, exempt in words[start:end]))
+                end += 1
+    return best
+
+
+MEDIUM_COPIED_RUN_MAX = 4
 
 
 # --- inverted stems ("which is NOT...", "le moins probable") ----------------------------------
@@ -441,6 +534,11 @@ def precheck(
             return Failure(
                 "answer_unsupported", f"correct option {index} has no supporting citation"
             )
+
+    if slot.difficulty == "hard":
+        failure = hard_one_passage(document, resolved, candidate.correct_indices)
+        if failure is not None:
+            return failure
 
     if language is not None:
         text = candidate.stem + " " + " ".join(candidate.options)

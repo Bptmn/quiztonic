@@ -9,7 +9,7 @@ Ce dossier garde ce que les mesures de QuizTonic ont produit : les rapports brut
 - **Les documents de conclusion** : les fichiers en majuscules (`COST.md`, `OCR.md`…), ici et dans `bench-v1/`. Chacun commence par une ligne « État au … » qui dit s'il est encore valable (tableau ci-dessous).
 - **Le banc qualité**, dans `bench-v1/` :
   - `runs/` : un rapport par run, lisible (`.md`) et complet (`.json`) ;
-  - `components/` : les mesures de pièces séparées, sans générer de quiz : vérifieur rejoué sur des erreurs glissées exprès, questions publiques Belebele, contrôle à l'aveugle, test de réponse sans le document, calibrage du juge ;
+  - `components/` : les mesures de pièces séparées, sans générer de quiz : vérifieur rejoué sur des erreurs glissées exprès, questions publiques Belebele, contrôle à l'aveugle, test de réponse sans le document, calibrage du juge ; et les références faites par des modèles sur des runs entiers : `easy-single-reference/` (questions faciles) et `levels-reference/` (questions moyennes et difficiles, avec le niveau de chaque question ; conclusions dans [`docs/research/DIFFICULTY_LEVELS.md`](../../docs/research/DIFFICULTY_LEVELS.md)) ;
   - `baselines/` : la comparaison avec un modèle seul (voir `PLAIN_LLM.md`) ;
   - `HISTORY.md` : une ligne par run, la colonne « Réf. » marque les références. Il est généré depuis `history.jsonl` : ne pas l'éditer à la main ;
   - `ingestion.json` : l'empreinte du texte lu dans chaque document, pour voir si la lecture des fichiers a changé (`make reading-bench-check`).

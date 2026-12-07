@@ -419,8 +419,9 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
         "\\* modifications non commitées au moment du run.",
         "",
         "« Profil » : profil de requête du run (`--profile`). `mixed` lance les options du "
-        "manifeste telles quelles ; `easy-single` ne demande que des questions faciles à réponse "
-        "unique. Deux runs de profils différents ne se comparent pas.",
+        "manifeste telles quelles ; `easy-single`, `medium-single` et `hard-single` ne demandent "
+        "que des questions de ce niveau (facile, moyen, difficile), à réponse unique. Deux runs "
+        "de profils différents ne se comparent pas.",
         "",
         "« Cache » : part des appels de modèle rejoués depuis le cache des réponses (DESIGN "
         "C-30), au coût et à la durée enregistrés ; 100 % veut dire que le run copie un run déjà "

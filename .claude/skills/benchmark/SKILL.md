@@ -70,6 +70,8 @@ The frozen manifest fixes each document's options: 20–30 % easy questions and 
 |---|---|---|
 | `mixed` (default) | the manifest as is | regression checks, references of the full product |
 | `easy-single` | every question easy, single answer; count, focus, language and seed kept | the quality phase, first step (`docs/research/QUALITY_PHASE.md`) |
+| `medium-single` | every question medium, single answer | the quality phase, medium level (`docs/research/DIFFICULTY_LEVELS.md`) |
+| `hard-single` | every question hard, single answer | the quality phase, hard level (same document) |
 
 ```bash
 make quality-estimate TIER=dev ARGS="--profile easy-single"
@@ -81,7 +83,8 @@ make quality-dev BUDGET=1.0 ARGS="--profile easy-single"
 - `quality compare` refuses runs of different profiles (exit 2), on either side or between repeats, like the ingestion pin. Every replay command (`replay-verifier`, `retrieval-check`, `answer-check`, `key-rules`, `blind-solve`) and `baseline-compare` refuse to read runs of two profiles together, before any call. A replay's profile is the profile of the runs it read. The plain-LLM baseline uses the manifest's options, so it reads as `mixed`.
 - `quality estimate --profile` prices from the latest run of the same configuration and profile, else from the same configuration under another profile (the basis says so; easy questions are usually cheaper, so it is an upper bound).
 - Every profile needs its own baseline: an `easy-single` candidate compares only with an `easy-single` baseline of the same tier.
-- A profile's definition never changes once a run used it (`tests/unit/test_bench_profiles.py` pins them): another mix is another name. Add one (say `medium-single`) with an entry in `PROFILES` and in `ProfileName` (`src/quiztonic/cli/measure/common.py`).
+- A profile's definition never changes once a run used it (`tests/unit/test_bench_profiles.py` pins them): another mix is another name. Add one with an entry in `PROFILES` and in `ProfileName` (`src/quiztonic/cli/measure/common.py`).
+- Level indicators (DESIGN C-48): every run reports, per difficulty, the passages behind the key (one, or two distinct) and the reworded share; `answer-check --condition retrieved_passage` (ordering of the levels, a hurried reader with the top-1 passage) and `--condition single_passage --condition cited_passages` (necessity of each passage of a hard question) are on demand, a few cents each. The medium and hard model references follow `evals/results/bench-v1/components/levels-reference/INSTRUCTIONS.md` and `docs/research/scripts/levels_reference.py`.
 
 ## Verifier reference (version 1.2.0)
 

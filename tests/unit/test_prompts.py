@@ -104,22 +104,34 @@ def test_verifier_and_judge_check_only_the_target_definition(name: str) -> None:
     assert "(easy: recall of one explicit fact)" in system
 
 
-def test_easy_and_medium_definitions_are_the_prd_ones() -> None:
-    assert (
-        DIFFICULTY_DEFINITIONS["easy"] == "recall of one explicit fact stated in a single passage"
-    )
-    assert (
-        DIFFICULTY_DEFINITIONS["medium"] == "comprehension or application (rephrasing, an example)"
-    )
+def test_levels_are_defined_by_what_the_learner_does() -> None:
+    # DESIGN C-48 (docs/research/DIFFICULTY_LEVELS.md): revised Bloom and Webb's DOK 1 to 3,
+    # each level with features the prechecks and the report can check.
+    easy, medium, hard = (DIFFICULTY_DEFINITIONS[d] for d in ("easy", "medium", "hard"))
+    assert easy.startswith("recognition of one fact that the passages state explicitly in one")
+    assert "two consecutive sentences at most" in easy and "reuse the sentence's words" in easy
+    assert medium.startswith("comprehension or application of one passage")
+    for feature in (
+        "at most four consecutive words",
+        "cause, consequence, purpose, comparison or order",
+        "a new example or application",
+        "linking two or more sentences",
+        "One passage establishes the answer",
+        "overlapping neighbour",
+    ):
+        assert feature in medium
+    assert hard.startswith("analysis across passages")
+    assert "at least two distinct, non-overlapping passages" in hard
+    assert "each of these passages is needed" in hard
+    assert "inside a single passage does not qualify" in hard
+    assert "never restates a single sentence" in hard
 
 
-def test_hard_definition_is_operational() -> None:
-    hard = DIFFICULTY_DEFINITIONS["hard"]
-    assert hard.startswith(
-        "inference or synthesis across several passages, or a fine distinction between close "
-        "notions"
-    )
-    assert "different passages" in hard and "restates a single sentence" in hard
+def test_no_definition_names_another_level() -> None:
+    # Shown another level's name, the verifier checked one level against the other.
+    for definition in DIFFICULTY_DEFINITIONS.values():
+        for level in ("easy", "medium", "hard"):
+            assert level not in definition
 
 
 def test_generation_prompt_carries_the_distractor_and_hard_question_rules() -> None:
@@ -129,7 +141,9 @@ def test_generation_prompt_carries_the_distractor_and_hard_question_rules() -> N
         "the passages do not settle",
         "ruled out by the stem's wording",
         "the explanation",
-        "at least one fact from another passage",
+        "at least two facts that sit in at least two distinct passages that do not overlap",
+        "a conclusion drawn inside one passage is not hard",
+        "near-miss conclusions",
     ):
         assert needle in text
 
@@ -174,6 +188,16 @@ def test_generation_prompt_says_how_to_reach_each_level() -> None:
     for level in ("easy", "medium", "hard"):
         assert f"- {level}:" in guidance
     assert "in your own words" in guidance
+    assert "never from trick wording, an ambiguous key or obscure trivia" in text
+    assert "no other passage except its overlapping neighbour" in guidance
+    # The verifier checks the definition; the generator aims higher than its floor: a reworded
+    # stated fact or a stated cause read as easy to the reference (DIFFICULTY_LEVELS.md §6.4).
+    assert "no single sentence of the passages answers, even in other words" in guidance
+    assert (
+        "Do not ask back a cause, a consequence or a fact that one sentence already gives"
+        in guidance
+    )
+    assert "Cite every sentence the answer needs" in guidance
     assert "or equivalents in $language" not in text and "or equivalents in fr" in text
 
 

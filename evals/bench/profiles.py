@@ -57,6 +57,18 @@ PROFILES: dict[str, RequestProfile] = {
         difficulty={"easy": 1.0},
         types={"single": 1.0},
     ),
+    "medium-single": RequestProfile(
+        name="medium-single",
+        label="toutes les questions moyennes, à réponse unique",
+        difficulty={"medium": 1.0},
+        types={"single": 1.0},
+    ),
+    "hard-single": RequestProfile(
+        name="hard-single",
+        label="toutes les questions difficiles, à réponse unique",
+        difficulty={"hard": 1.0},
+        types={"single": 1.0},
+    ),
 }
 
 

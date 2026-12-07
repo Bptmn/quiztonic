@@ -23,6 +23,7 @@ from langgraph.runtime import Runtime
 from langgraph.types import Send, TimeoutPolicy
 
 from quiztonic.config import GenerationSettings
+from quiztonic.domain.document import Passage
 from quiztonic.generation.generator import batch_groups, generate_batch
 from quiztonic.generation.nodes import (
     SlotState,
@@ -37,12 +38,23 @@ from quiztonic.generation.nodes import (
     run_prechecks,
     verify,
 )
-from quiztonic.generation.planner import Slot, pick_replacement_zone, plan_slots, slot_id
+from quiztonic.generation.planner import (
+    Slot,
+    pick_replacement_zone,
+    plan_slots,
+    plannable_difficulty_counts,
+    slot_id,
+)
 from quiztonic.generation.runtime import GenerationContext, SlotResult
 from quiztonic.generation.schemas import CandidateQuestion
 
 # Backstop margin of the LLM nodes' run timeout over the adapter's own call timeout.
 NODE_TIMEOUT_MARGIN_S = 15.0
+
+
+def focus_passage_list(ctx: GenerationContext) -> list[Passage]:
+    """The focus passages, in document order."""
+    return [p for p in ctx.document.passages if p.id in ctx.focus_ids]
 
 
 class QuizState(TypedDict, total=False):
@@ -53,9 +65,12 @@ class QuizState(TypedDict, total=False):
 
 async def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
     ctx = runtime.context
-    slots = plan_slots(
-        ctx.zones, ctx.options.difficulty_counts(), ctx.options.type_counts(), ctx.rng
+    # Hard slots become medium when the focus holds no two distinct passages (DESIGN C-48); the
+    # service adds the matching warning.
+    difficulty_counts, _ = plannable_difficulty_counts(
+        ctx.options.difficulty_counts(), focus_passage_list(ctx)
     )
+    slots = plan_slots(ctx.zones, difficulty_counts, ctx.options.type_counts(), ctx.rng)
     if ctx.settings.batch_size > 1:
         start_batches(ctx, slots)
     return {"slots_pending": slots, "wave": 0}
