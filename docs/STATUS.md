@@ -17,7 +17,7 @@
 | Document | Version | Dernier changement |
 |---|---|---|
 | [PRD.md](../PRD.md) | 0.30 | Q-15 (questions vraiment difficiles) : troisième correction essayée, la grille des mauvaises réponses, sans effet ; la question reste ouverte |
-| [DESIGN.md](../DESIGN.md) | 0.47 | Grille des questions difficiles, en option éteinte : moins de questions vraiment difficiles qu'avant sur un test rapide, et plus chère (0.47, C-53) ; avant, citations élargies aux phrases entières, éteintes aussi (0.45, C-51) |
+| [DESIGN.md](../DESIGN.md) | 0.47 | Grille des questions difficiles, en option éteinte : moins de questions vraiment difficiles qu'avant sur un test rapide, et plus chère (0.47, C-53) ; avant, temps de réponse : 20 questions traitées à la fois au lieu de 10, et doublement des vérifications bloquées en option éteinte (0.46, C-52) |
 | Banc qualité ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Figé depuis le 2026-12-03 : 33 documents, jeux `dev` et `test` ; les versions 1.1 et 1.2 ajoutent la référence du vérifieur et les questions Belebele |
 
 L'historique détaillé est en fin de chaque document.
@@ -71,6 +71,11 @@ Grille des questions difficiles (`QUIZTONIC_GENERATION__HARD_GRID=false`, DESIGN
 
 Réglages de qualité des questions faciles (DESIGN C-43), éteints : les mauvaises réponses prises dans le document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) et le contrôle de la longueur de la bonne réponse (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`). Essayés ensemble le 2026-12-04 : la devinabilité ne baisse pas et le pire temps passe à 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md), §4.6).
 
+Réglages de temps de réponse (DESIGN §7.5, C-52) :
+
+- **20 questions traitées à la fois** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`, 10 avant) : toute la première vague du plus grand quiz part d'un coup. Un `.env` recopié de l'ancien `.env.example` fixe encore 10 et l'emporte sur ce défaut ;
+- **doublement des vérifications bloquées** en option, désactivé (`QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S` vide ; 20 s mesuré) : un run payé ne passe pas la règle de décision ([LATENCY.md](research/LATENCY.md)).
+
 Source : `src/quiztonic/config.py` et DESIGN §10.2 et §13 (tous les réglages).
 
 ## Mesures de référence
@@ -94,7 +99,7 @@ Les runs sont listés dans [`evals/results/bench-v1/HISTORY.md`](../evals/result
 - **Niveau des questions difficiles** (PRD Q-15 ; [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md), §7.6 et §7.7) : 80 % visés, 8 % mesurés. Décidé le 2026-12-07 : livrées telles quelles, avec ce libellé honnête (deux passages distincts cités, pas encore un vrai raisonnement en plusieurs étapes). La grille des mauvaises réponses construite par le générateur a été essayée le 2026-12-07 (0,10 €) : sans effet, réglage éteint. Pistes restantes : faire vérifier chaque case de la grille par le vérifieur (un test rapide, environ 0,10 €), ou un générateur plus fort pour les difficiles, au-dessus de la borne de coût (PRD Q-16).
 - **Un générateur par niveau** (PRD Q-16) : écarté tant qu'un modèle fort coûte plus que 0,005 € la question (Claude Sonnet 5.5 : environ 0,027 € une moyenne) ; à revoir si un modèle fort moins cher paraît.
 - **Citations qui ne prouvent pas toute la réponse** : 16 % des difficiles, 7 % des moyennes, pour un seuil de 3 %. Mesuré le 2026-12-07 (0,51 €, [CITATION_SUPPORT.md](research/CITATION_SUPPORT.md)) : le vérifieur actuel, jugeant la fidélité sur les citations seules, repère 66 % de ces citations mais refuse alors 18 % des bonnes questions, ou n'en refuse que 4,5 % mais n'en repère plus que 27 % ; aucune formulation ne passe la règle fixée d'avance, le réglage reste éteint. Élargir chaque citation à sa phrase entière, essayé ensuite gratuitement, ne ramène les difficiles qu'à 13 % : éteint aussi. Pistes, du moins cher au plus cher : rejouer avec un vérifieur plus fort (quelques centimes), essayer une règle de génération (test rapide 0,08 €, puis run `dev` 0,47 €), ou accepter le défaut et l'écrire dans l'avertissement du niveau.
-- **Pire temps du profil mélangé, écart connu** : 97 s pour les 90 s de N-7. Ce n'est pas une régression : les deux références le dépassaient déjà (106 et 120 s). Le temps de réponse est un chantier à part.
+- **Pire temps du profil mélangé, écart connu** : 95 s au dernier run, pour les 90 s de N-7 (97 s pour la référence). Étudié le 2026-12-07 ([LATENCY.md](research/LATENCY.md), 0,67 €) : la file d'attente des quiz de 20 questions est corrigée ; ce qui reste vient surtout des questions difficiles refusées plusieurs fois de suite, donc de la qualité du premier jet. **À décider** : allumer par défaut le doublement des vérifications bloquées (moins de 1 % de coût, il supprime l'autre cause) ; un seul run payé ne le prouve pas, la proposition est de l'allumer pour le prochain run d'étape du banc.
 - **Génération groupée par défaut ?** Laissée en option : le gain en plus du cache n'est pas net (même document, point 1).
 - **Plus tard, décidé le 2026-12-04** :
   - sortir les commandes de mesure du paquet vers `evals/` (point 2, deuxième temps) ;
