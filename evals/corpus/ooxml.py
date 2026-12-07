@@ -971,7 +971,8 @@ def _ratio_block(rng: random.Random, size: int) -> bytes:
 
 
 def zip_cap(variant: str) -> bytes:
-    """A valid DOCX plus the entries that break one archive rule of DESIGN §4.7."""
+    """A valid DOCX plus the entries that break one archive rule of
+    docs/ingestion.md#upload-formats."""
     parts, _ = docx_parts("titre_styles")
     raw_names: tuple[str, ...] = ()
     if variant == "too_many_entries":

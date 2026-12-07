@@ -1,9 +1,9 @@
-"""CLI commands never trace unless given ``--langsmith`` (DESIGN section 14).
+"""CLI commands never trace unless given ``--langsmith`` (docs/operations.md#5-langsmith-traces).
 
-Every test runs with ``LANGSMITH_TRACING=true`` and a key in the environment, as in Baptiste's
-``.env`` loaded by the make targets. The commands' paid work is replaced by a few model calls
-made the way the tools make them (LangChain runnables outside any quiz), each of which becomes
-a root trace when nothing stops it.
+Every test runs with ``LANGSMITH_TRACING=true`` and a key in the environment, as in a
+developer ``.env`` loaded by the make targets. The commands' paid work is replaced by a few
+model calls made the way the tools make them (LangChain runnables outside any quiz), each of
+which becomes a root trace when nothing stops it.
 """
 
 from collections.abc import AsyncIterator

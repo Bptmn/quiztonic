@@ -1,9 +1,19 @@
-"""PDF text-layer extraction with pypdfium2, page by page (DESIGN section 4.2)."""
+"""PDF text-layer extraction with pypdfium2, page by page (docs/ingestion.md#pdf).
+
+Each page is audited as it is read: a short page with drawings has its content outside the
+text layer (vector text, a scan, a figure), a text layer of unmapped glyphs is damaged, and a
+scan's invisible OCR layer may read as garbage. Those pages are the ones OCR reads
+(``select_ocr_pages``), rendered upright as a reader sees them.
+
+The module also holds what every paged format shares (``PdfPage``, ``PagedFormat`` and its
+instances for PDF pages, PowerPoint and OpenDocument slides and images), and the wording of
+the messages that name skipped pages.
+"""
 
 import re
 import threading
 import unicodedata
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Literal
 
@@ -12,8 +22,11 @@ import pypdfium2.raw as pdfium_c
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import (
+    NoTextDetected,
     PayloadTooLarge,
+    PdfNoTextLayer,
     PdfUnreadable,
+    QuizTonicError,
     TooManyPages,
     UnsupportedMediaType,
 )
@@ -32,7 +45,7 @@ _PDFIUM_LOCK = threading.Lock()
 # better than its text layer, and a higher routing threshold would keep worse text.
 DAMAGED_TEXT_RATIO = 0.01
 _CID = re.compile(r"\(cid:\d+\)")
-# Drawing signals of a short page (thresholds of docs/research/FORMATS.md, section 4.2).
+# Drawing signals of a short page (thresholds of docs/research/formats.md, section 4.2).
 _GLYPH_PATH_MAX_PT = 24  # a letter drawn as a path is at most about 24 pt high and wide
 _VECTOR_TEXT_MIN_PATHS = 100
 _IMAGE_PAGE_COVERAGE = 0.5
@@ -40,10 +53,10 @@ _FIGURE_COVERAGE = 0.1
 _FIGURE_MIN_PATHS = 30
 # A scanned page's invisible OCR layer reads as garbage when fewer than 60 % of its words look
 # like words (2 to 25 letters, a vowel, a normal case) or at least 3 % of its tokens mix
-# letters and digits ("n0yau", "ce11ule"): docs/research/FORMATS.md, section 4.1. Scan noise
+# letters and digits ("n0yau", "ce11ule"): docs/research/formats.md, section 4.1. Scan noise
 # is the third sign: at least 30 characters, under 10 % digits, and not one run of 4 lowercase
 # Latin letters or of 4 non-ASCII letters, which any real sentence holds (RAGFlow's detector,
-# docs/research/INGESTION_OSS.md, R2).
+# docs/research/ingestion-oss.md, R2).
 _PLAUSIBLE_WORD_MIN = 0.6
 _MIXED_TOKEN_MAX = 0.03
 _NOISE_MIN_CHARS = 30
@@ -81,6 +94,90 @@ _SKIP_REASONS: dict[SkipReason, tuple[str, str]] = {
 
 
 @dataclass(frozen=True)
+class PagedFormat:
+    """A format read page by page (PDF pages, presentation slides, an image as its one page):
+    how its messages name the pages and the whole, its ``source_type`` and its error when no
+    page has text. ``single`` marks a format of one page, whose messages name the whole only."""
+
+    source_type: Literal["pdf", "pptx", "odp", "image"]
+    unit: str
+    whole: str
+    # What a page lacks, without OCR and with it.
+    usable: tuple[str, str]
+    reasons: Mapping[SkipReason, tuple[str, str]]
+    advice: str
+    retry_advice: str
+    no_text_error: type[QuizTonicError]
+    single: bool = False
+
+
+PDF = PagedFormat(
+    source_type="pdf",
+    unit="page",
+    whole="the PDF",
+    usable=("a usable text layer", "readable text"),
+    reasons=_SKIP_REASONS,
+    advice=(
+        "Send a PDF exported with its text layer, or the text itself as plain text or Markdown "
+        "to POST /v1/quizzes."
+    ),
+    retry_advice=(
+        "or send fewer pages at a time, a PDF exported with its text layer, or the text itself "
+        "as plain text or Markdown to POST /v1/quizzes."
+    ),
+    no_text_error=PdfNoTextLayer,
+)
+SLIDES = PagedFormat(
+    source_type="pptx",
+    unit="slide",
+    whole="the presentation",
+    usable=("readable text", "readable text"),
+    reasons={
+        **_SKIP_REASONS,
+        "image": (
+            "shows only a picture, whose text is not read",
+            "show only pictures, whose text is not read",
+        ),
+    },
+    advice=(
+        "Send the presentation exported as PDF, or the text itself as plain text or Markdown "
+        "to POST /v1/quizzes."
+    ),
+    retry_advice=(
+        "or send fewer slides at a time, the presentation exported as PDF, or the text itself "
+        "as plain text or Markdown to POST /v1/quizzes."
+    ),
+    no_text_error=NoTextDetected,
+)
+# OpenDocument slides (F-41): read as PowerPoint slides are, but OCR never reads their pictures.
+ODP_SLIDES = replace(
+    SLIDES,
+    source_type="odp",
+    reasons={
+        **_SKIP_REASONS,
+        "image": (
+            "shows only a picture, whose text is not read in an OpenDocument presentation",
+            "show only pictures, whose text is not read in an OpenDocument presentation",
+        ),
+    },
+)
+IMAGE = PagedFormat(
+    source_type="image",
+    unit="image",
+    whole="the image",
+    usable=("readable text", "readable text"),
+    reasons={"image": ("is a picture: only OCR reads its text", "are pictures")},
+    advice=(
+        "Send a sharper photo or scan of the text, or the text itself as plain text or Markdown "
+        "to POST /v1/quizzes."
+    ),
+    retry_advice="or send the text itself as plain text or Markdown to POST /v1/quizzes.",
+    no_text_error=NoTextDetected,
+    single=True,
+)
+
+
+@dataclass(frozen=True)
 class PdfPage:
     """One page: its raw text, or ``None`` with the reason when it has no usable text.
 
@@ -94,7 +191,7 @@ class PdfPage:
     damaged: bool = False
     # No text and nothing drawn at all (no path, no image): a blank page, never sent to OCR.
     blank: bool = False
-    # A scanned page whose invisible OCR layer reads as garbage (DESIGN section 4.2).
+    # A scanned page whose invisible OCR layer reads as garbage (docs/ingestion.md#pdf).
     poor_ocr_layer: bool = False
     image: bytes | None = None
 
@@ -315,7 +412,7 @@ def _reads_badly(text: str) -> bool:
 
 
 def select_ocr_pages(pages: Sequence[PdfPage], max_pages: int) -> list[int]:
-    """The numbers of the pages OCR should read, at most ``max_pages`` (DESIGN section 4.2).
+    """The numbers of the pages OCR should read, at most ``max_pages`` (docs/ingestion.md#pdf).
 
     Every page without a usable text layer goes first; above ``max_pages`` of them, the request
     is refused before any spend (413 ``too_many_pages``). Pages whose text layer is kept but
@@ -361,17 +458,17 @@ def format_page_numbers(numbers: Sequence[int]) -> str:
     return ", ".join(parts)
 
 
-def pages_phrase(numbers: Sequence[int]) -> str:
-    """``"page 4"`` or ``"pages 1-3, 5"``."""
-    return f"{'page' if len(numbers) == 1 else 'pages'} {format_page_numbers(numbers)}"
+def pages_phrase(numbers: Sequence[int], unit: str = "page") -> str:
+    """``"page 4"`` or ``"pages 1-3, 5"`` (``"slides 2, 3"`` with ``unit="slide"``)."""
+    return f"{unit if len(numbers) == 1 else unit + 's'} {format_page_numbers(numbers)}"
 
 
-def describe_skipped_pages(pages: Sequence[PdfPage]) -> str:
+def describe_skipped_pages(pages: Sequence[PdfPage], paged: PagedFormat = PDF) -> str:
     """One sentence per skip reason, naming the pages, e.g. "Pages 1-5 are images ..."."""
     sentences: list[str] = []
-    for reason, (singular, plural) in _SKIP_REASONS.items():
+    for reason, (singular, plural) in paged.reasons.items():
         numbers = [n for n, page in enumerate(pages, start=1) if page.skip_reason == reason]
         if numbers:
             verb = singular if len(numbers) == 1 else plural
-            sentences.append(f"{pages_phrase(numbers).capitalize()} {verb}.")
+            sentences.append(f"{pages_phrase(numbers, paged.unit).capitalize()} {verb}.")
     return " ".join(sentences)

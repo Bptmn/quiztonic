@@ -1,0 +1,9404 @@
+{
+  "budget_usd": 0.15,
+  "calls": 908,
+  "conditions": [
+    "cited_sentence"
+  ],
+  "cost_per_call_usd": 0.00011213132488986791,
+  "date": "2026-12-07",
+  "metrics": {
+    "by_difficulty": {},
+    "by_type": {},
+    "cited_passages": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "cited_sentence": {
+      "accuracy": 0.9757709251101322,
+      "correct": 886,
+      "total": 908
+    },
+    "cited_sentence_by_difficulty": {
+      "easy": {
+        "accuracy": 0.9692307692307692,
+        "correct": 252,
+        "total": 260
+      },
+      "hard": {
+        "accuracy": 0.9704433497536946,
+        "correct": 197,
+        "total": 203
+      },
+      "medium": {
+        "accuracy": 0.9820224719101124,
+        "correct": 437,
+        "total": 445
+      }
+    },
+    "errors": 0,
+    "necessity_each_needed": 0,
+    "necessity_judged": 0,
+    "options_only": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "retrieved_passage": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "retrieved_passage_by_difficulty": {},
+    "single_longest": {},
+    "single_passage_calls": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "single_passage_fully_judged": 0,
+    "single_passage_questions": 0,
+    "single_passage_solved": 0
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 0,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 1,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 2,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 3,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 4,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 5,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 6,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 7,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 8,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 9,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 10,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 11,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 12,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 13,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 14,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 15,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 16,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 17,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 18,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 19,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 20,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 21,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 22,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 23,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 24,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 25,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 26,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 27,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 28,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 29,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 30,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 31,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 32,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 33,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 34,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 35,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 36,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 37,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 38,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 39,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 40,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 41,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 42,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 43,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 44,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 45,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 46,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 47,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 48,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 49,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 50,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 51,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 52,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 53,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 54,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 55,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 56,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 57,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 58,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 59,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 60,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 61,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 62,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 63,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 64,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 65,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 66,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 67,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 68,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 69,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 70,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 71,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 72,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 73,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 74,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 75,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 76,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 77,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 78,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 79,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 80,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 81,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 82,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 83,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 84,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 85,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 86,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 87,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 88,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 89,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 90,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 91,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 92,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 93,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 94,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 95,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 96,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 97,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 98,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 99,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 100,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 101,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 102,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 103,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 104,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 105,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 106,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 107,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 108,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 109,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 110,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 111,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 112,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 113,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 114,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 115,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 116,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 117,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 118,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 119,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 120,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 121,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 122,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 123,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 124,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 125,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 126,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 127,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 128,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 129,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 130,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 131,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 132,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 133,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 134,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 135,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 136,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 137,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 138,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 139,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 140,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 141,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 142,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 143,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 144,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 145,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 146,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 147,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 148,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 149,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 150,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 151,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 152,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 153,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 154,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 155,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 156,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 157,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 158,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 159,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 160,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 161,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 162,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 163,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 164,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 165,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 166,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 167,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 168,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 169,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 170,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 171,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 172,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 173,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 174,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 175,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 176,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 177,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 178,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 179,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 180,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 181,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 182,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 183,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 184,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 185,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 186,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 187,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 188,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 189,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 190,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 191,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 192,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 193,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 194,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 195,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 196,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 197,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 198,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 199,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 200,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 201,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 202,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 203,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 204,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 205,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 206,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 207,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 208,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 209,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 210,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 211,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 212,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 213,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 214,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 215,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 216,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 217,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 218,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 219,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 220,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 221,
+      "passage_id": null
+    },
+    {
+      "chosen": [],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 222,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 223,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 224,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 225,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 226,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 227,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 228,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 229,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 230,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 231,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 232,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 233,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 234,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 235,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 236,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 237,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 238,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 239,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 240,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 241,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 242,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 243,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 244,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 245,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 246,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 247,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 248,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 249,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 250,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 251,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 252,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 253,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 254,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 255,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 256,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 257,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 258,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 259,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 260,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 261,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 262,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 263,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 264,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 265,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 266,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 267,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 268,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 269,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 270,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 271,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 272,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 273,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 274,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 275,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 276,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 277,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 278,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 279,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 280,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 281,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 282,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 283,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 284,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 285,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 286,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 287,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 288,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 289,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 290,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 291,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 292,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 293,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 294,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 295,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 296,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 297,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 298,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 299,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 300,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 301,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 302,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 303,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 304,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 305,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 306,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 307,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 308,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 309,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 310,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 311,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 312,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 313,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 314,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 315,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 316,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 317,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 318,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 319,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 320,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 321,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 322,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 323,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 324,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 325,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 326,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 327,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 328,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 329,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 330,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 331,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 332,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 333,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 334,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 335,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 336,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 337,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 338,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 339,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 340,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 341,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 342,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 343,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 344,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 345,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 346,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 347,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 348,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 349,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 350,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 351,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 352,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 353,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 354,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 355,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 356,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 357,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 358,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 359,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 360,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 361,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 362,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 363,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 364,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 365,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 366,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 367,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 368,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 369,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 370,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 371,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 372,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 373,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 374,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 375,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 376,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 377,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 378,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 379,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 380,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 381,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 382,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 383,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 384,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 385,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 386,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 387,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 388,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 389,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 390,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 391,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 392,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 393,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 394,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 395,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 396,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 397,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 398,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 399,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 400,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 401,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 402,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 403,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 404,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 405,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 406,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 407,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 408,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 409,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 410,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 411,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 412,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 413,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 414,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 415,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 416,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 417,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 418,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 419,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 420,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 421,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 422,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 423,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 424,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 425,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 426,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 427,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 428,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 429,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 430,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 431,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 432,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 433,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 434,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 435,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 436,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 437,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 438,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 439,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 440,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 441,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 442,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 443,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 444,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 445,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 446,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 447,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 448,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 449,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 450,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 451,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 452,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 453,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 454,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 455,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 456,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 457,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 458,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 459,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 460,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 461,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 462,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 463,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 464,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 465,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 466,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 467,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 468,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 469,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 470,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 471,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 472,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 473,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 474,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 475,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 476,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 477,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 478,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 479,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 480,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 481,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 482,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 483,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 484,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 485,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 486,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 487,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 488,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 489,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 490,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 491,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 492,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 493,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 494,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 495,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 496,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 497,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 498,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 499,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 500,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 501,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 502,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 503,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 504,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 505,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 506,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 507,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 508,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 509,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 510,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 511,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 512,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 513,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 514,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 515,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 516,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 517,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 518,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 519,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 520,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 521,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 522,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 523,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 524,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 525,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 526,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 527,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 528,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 529,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 530,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 531,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 532,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 533,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 534,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 535,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 536,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 537,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 538,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 539,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 540,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 541,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 542,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 543,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 544,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 545,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 546,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 547,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 548,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 549,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 550,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 551,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 552,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 553,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 554,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 555,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 556,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 557,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 558,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 559,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 560,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 561,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 562,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 563,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 564,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 565,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 566,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 567,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 568,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 569,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 570,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 571,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 572,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 573,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 574,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 575,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 576,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 577,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 578,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 579,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 580,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 581,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 582,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 583,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 584,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 585,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 586,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 587,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 588,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 589,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 590,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 591,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 592,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 593,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 594,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 595,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 596,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 597,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 598,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 599,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 600,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 601,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 602,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 603,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 604,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 605,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 606,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 607,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 608,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 609,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 610,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 611,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 612,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 613,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 614,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 615,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 616,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 617,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 618,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 619,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 620,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 621,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 622,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 623,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 624,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 625,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 626,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 627,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 628,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 629,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 630,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 631,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 632,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 633,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 634,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 635,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 636,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 637,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 638,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 639,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 640,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 641,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 642,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 643,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 644,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 645,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 646,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 647,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 648,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 649,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 650,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 651,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 652,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 653,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 654,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 655,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 656,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 657,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 658,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 659,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 660,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 661,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 662,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 663,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 664,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 665,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 666,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 667,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 668,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 669,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 670,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 671,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 672,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 673,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 674,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 675,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 676,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 677,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 678,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 679,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 680,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 681,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 682,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 683,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 684,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 685,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 686,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 687,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 688,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 689,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 690,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 691,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 692,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 693,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 694,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 695,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 696,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 697,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 698,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 699,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 700,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 701,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 702,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 703,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 704,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 705,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 706,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 707,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 708,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 709,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 710,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 711,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 712,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 713,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 714,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 715,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 716,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 717,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 718,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 719,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 720,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 721,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 722,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 723,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 724,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 725,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 726,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 727,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 728,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 729,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 730,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 731,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 732,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 733,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 734,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 735,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 736,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 737,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 738,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 739,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 740,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 741,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 742,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 743,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 744,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 745,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 746,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 747,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 748,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 749,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 750,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 751,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 752,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 753,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 754,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 755,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 756,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 757,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 758,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 759,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 760,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 761,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 762,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 763,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 764,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 765,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 766,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 767,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 768,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 769,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 770,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 771,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 772,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 773,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 774,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 775,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 776,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 777,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 778,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 779,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 780,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 781,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 782,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 783,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 784,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 785,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 786,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 787,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 788,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 789,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 790,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 791,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 792,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 793,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 794,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 795,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 796,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 797,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 798,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 799,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 800,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 801,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 802,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 803,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 804,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 805,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 806,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 807,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 808,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 809,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 810,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 811,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 812,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 813,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 814,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 815,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 816,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 817,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 818,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 819,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 820,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 821,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 822,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 823,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 824,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 825,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 826,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 827,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 828,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 829,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 830,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 831,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 832,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 833,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 834,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 835,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 836,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 837,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 838,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 839,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 840,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 841,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 842,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 843,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 844,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 845,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 846,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 847,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 848,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 849,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 850,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 851,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 852,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 853,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 854,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 855,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 856,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 857,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 858,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 859,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 860,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 861,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 862,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": false,
+      "error": null,
+      "item_index": 863,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 864,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 865,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 866,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 867,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 868,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 869,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 870,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 871,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 872,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 873,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 874,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 875,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 876,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 877,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 878,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 879,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 880,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 881,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 882,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 883,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 884,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 885,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 886,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 887,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 888,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 889,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 890,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 891,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 892,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 893,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 894,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 895,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 896,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 897,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 898,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 899,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 900,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 901,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 902,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 903,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 904,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 905,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0,
+        1
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 906,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2,
+        3
+      ],
+      "condition": "cited_sentence",
+      "correct": true,
+      "error": null,
+      "item_index": 907,
+      "passage_id": null
+    }
+  ],
+  "reasoning": null,
+  "seed": 0,
+  "sources": [
+    "2026-12-07_dev_47c6db2c_nojudge",
+    "2026-12-07_dev_3349b5aa_nojudge",
+    "2026-12-07_dev_801e2fcf_nojudge",
+    "2026-12-07_dev_801e2fcf_nojudge-2",
+    "2026-12-07_dev_801e2fcf_nojudge-3"
+  ],
+  "spent_usd": 0.10181524300000007,
+  "stopped_by_budget": false,
+  "suite": "bench-v1"
+}

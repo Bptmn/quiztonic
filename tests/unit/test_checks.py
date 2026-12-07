@@ -2,8 +2,24 @@ from collections.abc import Callable
 
 import pytest
 
-from quiztonic.domain.document import Document, DocumentStats, Page, Passage, Section
-from quiztonic.generation.checks import Failure, inverted_stem, precheck
+from quiztonic.domain.document import (
+    Chapter,
+    CueSpan,
+    Document,
+    DocumentStats,
+    Page,
+    Passage,
+    Section,
+)
+from quiztonic.generation.checks import (
+    Failure,
+    answer_passage_count,
+    copied_run,
+    inverted_stem,
+    key_length_cue,
+    key_passage_ids,
+    precheck,
+)
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 
@@ -118,6 +134,27 @@ def test_resolved_citation_uses_passage_offset_page_and_origin(doc: Document) ->
     assert cits[0].char_start == TEXT.index("Le ribosome")
     assert cits[0].page == 2
     assert cits[0].origin == "ocr"
+
+
+def test_citations_say_when_in_a_video_and_in_which_chapter_of_a_book(doc: Document) -> None:
+    # F-41: the cue holding the quote's first character gives the time, the nearest heading
+    # above it the chapter; both stay None for a source without them.
+    s2 = TEXT.index(P2)
+    timed = doc.model_copy(
+        update={
+            "cues": [
+                CueSpan(start=0, end=10, time_ms=1_500),
+                CueSpan(start=10, end=s2, time_ms=62_000),
+            ],
+            "chapters": [Chapter(title="Les organites", start=0, end=s2)],
+        }
+    )
+    cits = run(valid_single(), timed)
+    assert isinstance(cits, list)
+    assert (cits[0].timestamp, cits[0].chapter) == ("00:01:02.000", "Les organites")
+    plain = run(valid_single(), doc)
+    assert isinstance(plain, list)
+    assert (plain[0].timestamp, plain[0].chapter) == (None, None)
 
 
 def _with_quote(q: CandidateQuestion, quote: str) -> CandidateQuestion:
@@ -342,3 +379,214 @@ def test_stem_check_runs_before_the_citations(doc: Document) -> None:
     )
     result = run(q, doc)
     assert isinstance(result, Failure) and result.code == "negated_stem"
+
+
+# --- key length cue (C-43) ------------------------------------------------------------
+
+
+def _with_options(options: list[str], key: int = 0) -> CandidateQuestion:
+    return valid_single().model_copy(update={"options": options, "correct_indices": [key]})
+
+
+@pytest.mark.parametrize(
+    ("options", "flagged"),
+    [
+        # 10 characters and 10 % longer than every distractor: flagged.
+        (["a" * 50, "b" * 40, "c" * 38, "d" * 30], True),
+        (["a" * 22, "b" * 12, "c" * 12, "d" * 12], True),
+        # 9 characters longer only, or 10 characters but under 10 % on long options.
+        (["a" * 49, "b" * 40, "c" * 38, "d" * 30], False),
+        (["a" * 210, "b" * 200, "c" * 190, "d" * 180], False),
+        # A distractor as long as the key, or longer: no cue on the key.
+        (["a" * 50, "b" * 50, "c" * 20, "d" * 20], False),
+        (["a" * 20, "b" * 60, "c" * 20, "d" * 20], False),
+    ],
+)
+def test_key_length_cue(options: list[str], flagged: bool) -> None:
+    failure = key_length_cue(_with_options(options))
+    assert (failure is not None) is flagged
+    if failure is not None:
+        assert failure.code == "length_cue" and str(len(options[0])) in failure.detail
+
+
+def test_key_length_cue_counts_visible_characters_and_the_key_only() -> None:
+    padded = ["a" * 15 + " " * 10, "b" * 12, "c" * 12, "d" * 12]  # 15 characters once collapsed
+    assert key_length_cue(_with_options(padded)) is None
+    assert key_length_cue(_with_options(["a" * 22, "b" * 12, "c" * 12, "d" * 12], 1)) is None
+
+
+def test_key_length_cue_ignores_multiple_questions() -> None:
+    question = valid_multi().model_copy(
+        update={"options": ["a" * 60, "b" * 10, "c" * 60, "d" * 10]}
+    )
+    assert key_length_cue(question) is None
+
+
+def test_precheck_runs_the_key_length_check_only_when_asked(doc: Document) -> None:
+    long_key = valid_single().model_copy(
+        update={
+            "options": [
+                "La mitochondrie, qui produit l'essentiel de l'ATP",
+                "Le noyau",
+                "Le ribosome",
+                "La membrane",
+            ]
+        }
+    )
+    assert not isinstance(run(long_key, doc), Failure)
+    failure = run(long_key, doc, key_length_check=True)
+    assert isinstance(failure, Failure) and failure.code == "length_cue"
+    assert not isinstance(run(valid_single(), doc, key_length_check=True), Failure)
+
+
+def test_precheck_widens_quotes_to_their_sentence_only_when_asked(doc: Document) -> None:
+    plain = run(valid_single(), doc)
+    assert isinstance(plain, list)
+    assert plain[0].quote == "produit l'essentiel de l'énergie de la cellule"
+    widened = run(valid_single(), doc, quote_extension="sentence")
+    assert isinstance(widened, list)
+    (citation,) = widened
+    assert citation.quote == P1
+    assert (citation.char_start, citation.char_end) == (0, len(P1))
+    assert doc.text[citation.char_start : citation.char_end] == citation.quote
+
+
+def test_precheck_merges_quotes_that_widen_to_the_same_sentence(doc: Document) -> None:
+    q = valid_multi().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(
+                    passage_id="p-0001", quote="La mitochondrie produit", supports_options=[0]
+                ),
+                CandidateCitation(
+                    passage_id="p-0001", quote="sous forme d'ATP", supports_options=[2]
+                ),
+            ]
+        }
+    )
+    plain = run(q, doc, slot=SLOT_MULTI)
+    assert isinstance(plain, list) and len(plain) == 2
+    widened = run(q, doc, slot=SLOT_MULTI, quote_extension="sentence")
+    assert isinstance(widened, list)
+    (citation,) = widened
+    assert citation.quote == P1
+    assert citation.supports_options == [0, 2]
+
+
+def test_precheck_never_widens_past_the_section(doc: Document) -> None:
+    sections = [
+        Section(id="s-1", title=None, level=1, start=0, end=len(P1) + 2),
+        Section(id="s-2", title=None, level=1, start=len(P1) + 2, end=len(TEXT)),
+    ]
+    passages = [
+        p.model_copy(update={"section_id": "s-1" if p.id == "p-0001" else "s-2"})
+        for p in doc.passages
+    ]
+    split = doc.model_copy(update={"sections": sections, "passages": passages})
+    q = valid_single().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(
+                    passage_id="p-0002", quote="Le noyau contient", supports_options=[0]
+                )
+            ]
+        }
+    )
+    widened = run(q, split, quote_extension="sentence_next")
+    assert isinstance(widened, list)
+    assert widened[0].quote == P2
+
+
+# --- difficulty features (C-48) -------------------------------------------------------
+
+SLOT_HARD = Slot(id="s-03", zone_id=0, difficulty="hard", type="single")
+
+
+def _hard(citations: list[tuple[str, str, list[int]]]) -> CandidateQuestion:
+    return valid_single().model_copy(
+        update={
+            "citations": [
+                CandidateCitation(passage_id=pid, quote=quote, supports_options=supports)
+                for pid, quote, supports in citations
+            ]
+        }
+    )
+
+
+def _overlapping(doc: Document) -> Document:
+    """``doc`` with p-0001 reaching into p-0002, as neighbours of one section do (§4.4)."""
+    first, second, third = doc.passages
+    widened = first.model_copy(update={"end": second.start + 10})
+    return doc.model_copy(update={"passages": [widened, second, third]})
+
+
+def test_hard_question_citing_two_distinct_passages_passes(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0003", "Le ribosome assemble", [0])]
+    )
+    assert not isinstance(run(candidate, doc, slot=SLOT_HARD), Failure)
+
+
+def test_hard_question_citing_one_passage_is_refused_with_a_retry_message(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0001", "l'essentiel de l'énergie", [0])]
+    )
+    failure = run(candidate, doc, slot=SLOT_HARD)
+    assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
+    assert "(p-0001)" in failure.detail
+    assert "a related passage, or a main passage that is not its neighbour" in failure.detail
+    # The same question is fine at another level: the check is the hard level's only.
+    medium = Slot(id="s-04", zone_id=0, difficulty="medium", type="single")
+    assert not isinstance(run(candidate, doc, slot=medium), Failure)
+
+
+def test_overlapping_neighbours_count_as_one_passage(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0002", "Le noyau contient", [0])]
+    )
+    assert not isinstance(run(candidate, doc, slot=SLOT_HARD), Failure)
+    failure = run(candidate, _overlapping(doc), slot=SLOT_HARD)
+    assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
+
+
+def test_a_quote_that_supports_only_a_distractor_does_not_count(doc: Document) -> None:
+    candidate = _hard(
+        [("p-0001", "La mitochondrie produit", [0]), ("p-0003", "Le ribosome assemble", [2])]
+    )
+    failure = run(candidate, doc, slot=SLOT_HARD)
+    assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
+
+
+def test_answer_passage_count_counts_distinct_passages_behind_the_key(doc: Document) -> None:
+    pairs = [("p-0001", [0]), ("p-0002", [0]), ("p-0003", [1])]
+    assert answer_passage_count(doc, pairs, [0]) == 2
+    assert answer_passage_count(_overlapping(doc), pairs, [0]) == 1
+    assert answer_passage_count(doc, pairs, [0, 1]) == 3
+    assert key_passage_ids(pairs, [1]) == ["p-0003"]
+
+
+@pytest.mark.parametrize(
+    ("text", "source", "run_length"),
+    [
+        # "-t-il" breaks the run: "le noyau dirige", then "la cellule".
+        ("Pourquoi le noyau dirige-t-il la cellule ?", "Le noyau dirige la cellule.", 3),
+        (
+            "Quel organite assure la synthèse des protéines ?",
+            "Le ribosome assemble les protéines.",
+            1,
+        ),
+        ("La mitochondrie produit l'essentiel de l'énergie", P1, 8),  # "l'" is a word
+        # Names and numbers are exempt: they neither count nor break the run.
+        ("En 1789, Louis XVI convoque les états", "En 1789 Louis XVI convoque les états.", 4),
+        ("Aucun mot commun ici", "Le ribosome assemble les protéines.", 0),
+    ],
+)
+def test_copied_run_counts_consecutive_copied_words(
+    text: str, source: str, run_length: int
+) -> None:
+    assert copied_run(text, [source]) == run_length
+
+
+def test_copied_run_takes_the_best_source_and_folds_case_and_accents() -> None:
+    assert copied_run("le NOYAU contient l'adn", ["sans rapport", "Le noyau contient l'ADN"]) == 4
+    assert copied_run("energie de la cellule", ["l'énergie de la cellule"]) == 4

@@ -1,0 +1,418 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@high",
+ "labels": {
+  "esr-0001": {
+   "rationale": "A : « la Convention crée en avril 1793 le Comité de salut public, qui concentre peu à peu le pouvoir exécutif » (L00043). B : le Tribunal révolutionnaire « prononce de nombreuses condamnations » (L00043), rôle judiciaire. C : le Directoire est établi en 1795 (L00049). D : la loi du Maximum est une loi sur les prix (L00043), pas un organisme.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    3
+   ],
+   "comment": ""
+  },
+  "esr-0002": {
+   "rationale": "A : « The influenza virus mutates continuously, a process called antigenic drift » (L00049). B : vrai en soi (« the measles virus changes very little », L00049) mais n'explique pas la mise à jour du vaccin contre la grippe. C : rien ne dit que le vaccin variolique perd son effet après une saison. D : rien sur la polio et le stockage au froid ; hors sujet.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    1,
+    2,
+    3
+   ],
+   "comment": "B, C et D parlent d'autres maladies que la grippe : la tige seule les écarte. B est une affirmation vraie du document (L00049) mais ne répond pas à la question."
+  },
+  "esr-0003": {
+   "rationale": "A : Albane Corvisart « obtient du conseil d'Orvade le droit d'exploiter les lagunes pendant cent ans » (L00021). B : la durée de cent ans porte sur les lagunes, pas sur une flotte ; aucun droit de fonder une flotte (L00021). C : aucun monopole du sel sur le continent n'est mentionné ; le seul droit accordé est celui des lagunes. D : Sélande est un port lointain où le verre est vendu (L00023), pas une propriété accordée.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0004": {
+   "rationale": "L00031 : « By 1840 the Guild had begun to publish printed tide tables calculated a year in advance » donne 1840. 1859 est l'année où l'horloge fut retirée du hall (L00009, L00031), donc postérieure au début des tables ; 1877 n'apparaît nulle part et est postérieure à 1840. 1809 n'est pas mentionnée ; la lecture naturelle de « by 1840 » situe le début en 1840.",
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": "« By 1840 » laisse en toute rigueur un début antérieur possible ; 1809 jugé faux selon la lecture d'un élève."
+  },
+  "esr-0005": {
+   "rationale": "L00011 : Grébaut soutient sa thèse « Hymne à Ammon Râ des papyrus égyptiens du Musée de Boulaq » (1875) (A vrai). La traduction de la brochure de Lepsius sur les métaux et la thèse sur les monuments du Musée de Florence sont de William Berend (L00011), et les « Monuments égyptiens de la Bibliothèque nationale » sont la thèse d'Eugène Ledrain (L00011).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0006": {
+   "rationale": "L00021 : « M. Grébaut, directeur de l'École française, lui succéda à la direction du Service des Antiquités » ; Grébaut n'est pas parmi les options. Bouriant remplaça Grébaut comme directeur de l'École et Daressy prit le poste de Bouriant au Musée (L00021). Mariette fut le prédécesseur de Maspero, mort en 1881 (L00017). Loret succéda à de Morgan en 1897 (L00031).",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "implausible": [],
+   "comment": "Aucune option correcte : la bonne réponse est Grébaut (L00021) ; aucune citation fournie."
+  },
+  "esr-0007": {
+   "rationale": "L00039 : « M. Jules BAILLET a exposé en détail vers 1912 ses idées sur la Morale » (A vrai). 1867 contredit « vers 1912 » (B faux). « La Vie municipale en Égypte » (1910) est la thèse de Jouguet (L00039) et la « Religion égyptienne » (1909) est l'ouvrage de Virey (L00039).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0008": {
+   "rationale": "A : « La première opération à faire était celle de la vérification des pouvoirs; il s'agissait de savoir si elle aurait lieu en commun ou par ordre » et « dès le premier jour, elle fit éclater une division » (L00019). B : la répartition dans la salle est décrite (L00017) mais n'est pas la question qui divise. C et D : ni le vote des impôts ni un président du clergé ne sont la question préalable ; le texte nomme la seule vérification des pouvoirs (L00019).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0009": {
+   "rationale": "A : « Le clergé accepta le projet purement et simplement » (L00039). B : la noblesse « modifia le projet de conciliation » (L00041, L00043). C : les communes « furent dispensées de s'expliquer » (L00045), elles n'acceptent pas. D : le parlement n'est pas un des trois ordres et n'intervient pas dans ces conférences.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    3
+   ],
+   "comment": ""
+  },
+  "esr-0010": {
+   "rationale": "A : « Les députés des communes devaient entrer par une porte détournée, et différente de celle qui était réservée à la noblesse et au clergé » (L00087). B est contredit par la même phrase. C : la salle du jeu de paume est un autre lieu, retenue par les princes pour le 22 (L00085), pas une porte de la salle de la séance. D : aucune entrée secrète ; la porte détournée est restée fermée sous la pluie (L00087-L00089).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0011": {
+   "rationale": "A : « the stars and the other celestial bodies must all be vast objects » (L00874-L00875). B : c'est la thèse de Ptolémée ; Copernic juge très improbable que toutes les étoiles soient à la même distance et dit qu'elles peuvent être à des distances très variées (L00859-L00864, L00891-L00893). C : Copernic estime que la sphère céleste ne peut avoir d'existence matérielle (L00853-L00857). D : contredit par « vast objects » ; rien sur un mouvement lent.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0012": {
+   "rationale": "1616 : « in 1616 we find him residing at Florence, bearing the title of Mathematician and Philosopher to the Grand Duke » (L01700-L01701). 1625 est la date d'une lettre de Sœur Maria Celeste (L01742) et 1633 celle du procès (L02026), tous deux postérieurs à son installation. 1609 n'apparaît pas dans le document ; la lecture naturelle de L01700 fixe l'installation en 1616.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": "Le texte dit « en 1616 on le trouve à Florence », pas explicitement l'année du déménagement ; 1609 n'est exclu que par cette lecture naturelle."
+  },
+  "esr-0013": {
+   "rationale": "L00338 : le gradient « indique la direction vers laquelle le champ f est croissant », direction de « plus grande pente » ; L00366 : il « pointe dans la direction où la fonction croît le plus rapidement » (A vrai). B contredit « dirigé localement vers les valeurs élevées de f » (L00338). C contredit « orthogonal aux lignes f = cste » (L00338, L00355-L00357). D décrit le rotationnel (L00409), pas le gradient.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0014": {
+   "rationale": "C : « le tiers état, qui regroupe plus de neuf Français sur dix » (L00007). A et B : clergé et noblesse sont les deux premiers ordres privilégiés (L00007). D : la bourgeoisie urbaine n'est pas un ordre du texte, et le groupe des neuf dixièmes est nommément le tiers état.",
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0015": {
+   "rationale": "A : « le 26 août, elle adopte la Déclaration des droits de l'homme et du citoyen » (L00025). B : la Constitution civile du clergé est « votée en juillet 1790 » (L00029). C : le Code civil n'apparaît pas ; l'acte du 26 août est la Déclaration. D : l'Acte de navigation de Cromwell est hors sujet.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    3
+   ],
+   "comment": ""
+  },
+  "esr-0016": {
+   "rationale": "Option 1 : « Slab pull is generally considered the stronger of the two forces » (L00021). Option 0 : ridge push est le second mécanisme, donc le plus faible (L00021). Option 2 : la convection mantellique est l'explication ancienne (« Scientists once attributed the motion mainly to convection », L00021), pas l'un des deux mécanismes gravitaires. Option 3 : la désintégration radioactive est une source de chaleur interne (L00019), pas une force gravitaire qui déplace les plaques.",
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    3
+   ],
+   "comment": ""
+  },
+  "esr-0017": {
+   "rationale": "A : « The influenza virus mutates continuously, a process called antigenic drift » (L00049). B : vrai en soi (« measles virus changes very little, and the vaccine provides protection for decades », L00049) mais ne répond pas à la question sur la grippe. C : rien sur le vaccin variolique stocké au froid. D : la polio est réduite à « a handful of cases each year » (L00053), sans lien avec la grippe.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    1,
+    2,
+    3
+   ],
+   "comment": "Doublon de esr-0002. B, C, D portent sur d'autres maladies : écartés par la tige seule ; B est une affirmation vraie du document (L00049) qui ne répond pas à la question."
+  },
+  "esr-0018": {
+   "rationale": "L00019 : le Recueil de Travaux « ajouta à son titre en 1881 la mention pour servir de Bulletin à la Mission archéologique du Caire ». Aucune option ne reprend cette mention seule : le Bulletin de l'Institut égyptien et la Zeitschrift sont d'autres journaux cités dans la même énumération (L00019), les Mémoires sont une série distincte éditée par la Mission (L00019), le Journal des Débats a financé le dégagement du Sphinx (L00019).",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "implausible": [],
+   "comment": "Aucune option correcte ; D colle « Zeitschrift » (autre revue de l'énumération L00019) devant la vraie mention."
+  },
+  "esr-0019": {
+   "rationale": "L00021 : c'est Grébaut qui succéda à Maspero à la direction du Service des Antiquités en 1886 ; il n'est pas parmi les options. Bouriant prit la direction de l'École et Daressy le poste de Bouriant au Musée (L00021) ; Loret succéda à de Morgan en 1897 (L00031) ; Mariette, mort en 1881, fut le prédécesseur de Maspero (L00017).",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "implausible": [],
+   "comment": "Aucune option correcte : la citation nomme Grébaut, absent des options ; doublon d'esr-0006."
+  },
+  "esr-0020": {
+   "rationale": "A : Bailly préside l'assemblée : « Bailly la retint [la présidence] … présider tous les grands du royaume et de l'église » (L00109), déjà doyen « choisi pour présider » (L00033). B : Bailly est député des communes, pas trésorier de la noblesse. C et D : aucun commandement de garde ni ministère des finances (ministre : Necker, L00071) ; il devient plus tard maire de Paris (L00189).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": "Tige maladroite : Bailly ne « reçoit » pas un titre le 27 juin, il est déjà président et conserve la présidence (L00109)."
+  },
+  "esr-0021": {
+   "rationale": "Ptolémée : première observation en 127 AD et dernière en 151 AD (L00173-L00174), « on the parallel of Alexandria » (L00175-L00176), opinions dominantes pendant quatorze siècles (L00149-L00150). Hipparque vivait à Rhodes vers 160 av. J.-C. (L00042-L00043). Copernic est né en 1473 (L00697) et Galilée en 1564 (L01452).",
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    2,
+    3
+   ],
+   "comment": "Copernic et Galilée sont exclus par le mot « ancient » du libellé pour qui a une culture générale minimale."
+  },
+  "esr-0022": {
+   "rationale": "A : « This proves conclusively that the time of sunset is not the same all over the earth » (L00285-L00286), conclusion tirée des heures d'éclipse lunaire (L00271-L00279). B : la lumière de la lune vient entièrement du soleil (L00265-L00266). C : l'éclipse commence au même instant partout où la lune est visible (L00268-L00270). D : Ptolémée montre au contraire que la terre est un globe sans support, posé dans l'espace (L00294-L00299, L00317-L00318).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0023": {
+   "rationale": "A : la première moitié est vraie (« must all be vast objects », L00874-L00875), mais le document ne dit pas que leur taille empêche de les placer sur une sphère ; il déduit leur grandeur de la taille de la sphère, et c'est l'improbabilité de distances identiques (L00857-L00864) qui fait rejeter la sphère matérielle. Le « so » de A inverse ou invente le lien causal. B : contredit par « vast objects ». C : Copernic juge des distances identiques hautement improbables (L00861-L00864, L00891). D : rien sur une révolution autour de la lune, hors sujet.",
+   "options": [
+    "undetermined",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "implausible": [
+    3
+   ],
+   "comment": "L00873-L00890 : la grandeur des étoiles sert contre la rotation du ciel autour d'une terre fixe, pas contre l'arrangement sur une sphère ; A ajoute un lien de cause que le texte ne porte pas."
+  },
+  "esr-0024": {
+   "rationale": "A : « His first instrument was... a simple pair of compasses », dont l'écart est ensuite reporté sur un « divided circle » (L01110-L01117). B : le cross-staff vient ensuite (« His next advance », L01119-L01120), sans lentilles, puisqu'il n'y avait ni télescope ni aide optique (L01121-L01124). C : le petit globe servait à apprendre le nom des étoiles, pas à mesurer (L01093-L01094). D : il possédait un exemplaire annoté de Ptolémée (L01063-L01068), mais c'est un livre, pas un instrument de mesure.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    1,
+    3
+   ],
+   "comment": "B est contredit par le libellé lui-même (« before... any optical aid ») ; D n'est pas un instrument."
+  },
+  "esr-0025": {
+   "rationale": "A : « Colbert (1619-1683) est le principal artisan de la politique mercantiliste » (L00079) ; « ministre de Louis XIV » n'est pas dans le texte mais n'altère pas l'identification. B : Boisguillebert est présenté comme opposé aux taxes et au protectionnisme, donc critique du mercantilisme (L00079). C : Vauban partage le diagnostic de Boisguillebert contre le mercantilisme (L00079). D : Juan de Mariana est la figure de l'école de Salamanque (L00081), sans lien avec la politique mercantiliste française.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    3
+   ],
+   "comment": "D : « figure de Salamanque » trahit un non-Français alors que l'énoncé demande un économiste français."
+  },
+  "esr-0026": {
+   "rationale": "Le document présente Karl Marx comme « le dernier partisan de l'approche ricardienne » (L00167-L00168), et Marx ne figure pas parmi les options. Jevons est un marginaliste (L00180), Proudhon un anarchiste (L00173), Fourier un socialiste utopique (L00171), Galattin un économiste américain (L00175) : aucun n'est désigné comme dernier ricardien.",
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "implausible": [],
+   "comment": "Question mal formée : la bonne réponse (Marx, L00168) est absente des options."
+  },
+  "esr-0027": {
+   "rationale": "Title : cité parmi les 15 éléments (« including Title, Date, Type, Format, Creator, Coverage and Rights », L00158). Language, Identifier et Subject : la liste de L00158 est explicitement partielle (« including »), le document ne dit pas si ces éléments font partie des 15 ; « Identifier » n'apparaît qu'au titre des métadonnées de citation (L00140), sans lien avec Dublin Core.",
+   "options": [
+    "true",
+    "undetermined",
+    "undetermined",
+    "undetermined"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": "Liste non exhaustive en L00158 : les trois autres options sont vraies hors document mais non établies par lui."
+  },
+  "esr-0028": {
+   "rationale": "A : « some provenance metadata is written at the same time as the photo is taken, e.g. location, time and date » (L00232). B : les droits d'accès relèvent des métadonnées de droits (L00136-L00137), sans rien de généré automatiquement à la capture. C : les vocabulaires contrôlés sont définis localement ou par des standards (L00169), pas capturés par l'appareil. D : les informations de financement proviennent de l'extraction depuis les systèmes de gestion des subventions (L00237), pas d'une génération automatique à la capture.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0029": {
+   "rationale": "Option 0 : « Émile Durkheim désigne par le terme de prénotions les représentations préalables que nous nous faisons du monde social » (L00069). Option 1 : l'objectivation consiste à examiner les conditions d'observation et à mettre à distance ses évidences (L00075), c'est l'inverse. Option 2 : le corpus est l'ensemble des matériaux empiriques retenus (L00087). Option 3 : la reconstruction est le passage au « réel pensé » (L00059), pas une représentation spontanée.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0030": {
+   "rationale": "A : « Mettre à disposition un fichier security.txt ... afin de rendre accessibles les informations et contacts relatifs à la sécurité du produit » (L00499). B : le document parle du pare-feu des postes de travail (L00212, L00233), jamais d'un pare-feu applicatif devant chaque serveur, et rien ne le relie à l'accès des chercheurs aux contacts. C : la signature des artefacts sert à vérifier leur intégrité avant déploiement (L00551), pas à publier des contacts. D : le retour arrière blue/green sert en cas d'incident de déploiement (L00557).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": ""
+  },
+  "esr-0031": {
+   "rationale": "Option 0 : « Ne pas utiliser Transcripts pour des réunions portant sur des données classifiées ou à diffusion restreinte » (L00790). Option 1 : les réunions de coordination réunissant plusieurs services en présentiel sont justement le cas d'usage d'Élodie avec Transcripts (L00798). Option 2 : la réunion mensuelle de pilotage est le cas de Fanny (L00772), traité avec l'Assistant IA, et le guide ne déconseille Transcripts pour rien d'autre que les données classifiées. Option 3 : le compte rendu « directement diffusable aux participants après relecture » est le résultat attendu de Transcripts (L00785), pas une contre-indication.",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [],
+   "comment": "Option 2 jugée false : la seule réunion pour laquelle le guide écarte Transcripts est celle sur données classifiées (L00790) ; la réunion de pilotage (L00772) vient d'un autre cas d'usage."
+  },
+  "esr-0032": {
+   "rationale": "Option 0 : « S'assurer que les commandes, chemins et paramètres sont strictement identiques à ceux utilisés en production » (L01036). Option 1 : aucun registre « soutenu et administratif » n'est demandé, le prompt vise un ton « clair, pédagogique » (L01030) et des commandes ne se rédigent pas en français. Option 2 : aucun nombre d'exemples commentés n'est exigé (L01033-L01038). Option 3 : au contraire, même lors d'une traduction, commandes et paramètres ne doivent pas être modifiés (L01083, L01089).",
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "implausible": [
+    1
+   ],
+   "comment": ""
+  }
+ }
+}

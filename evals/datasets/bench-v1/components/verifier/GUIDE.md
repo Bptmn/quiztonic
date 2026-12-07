@@ -1,152 +1,156 @@
-# Guide d'annotation du vérifieur
+# Verifier annotation guide
 
 | | |
 |---|---|
-| **Version** | Figé avec le benchmark 1.0.0 ; plan revu en 1.1.0 (§9), puis en 1.2.0 (§10) : la référence est faite par des modèles |
-| **But** | Une référence humaine permanente pour mesurer le vérifieur (N-2) et calibrer le juge (N-3) |
-| **Volume** | Depuis 1.2.0 (§10) : Claude avec un raisonnement poussé et Mistral Large, les 220 questions, puis un arbitrage des désaccords ; pas d'annotation humaine requise. Plans précédents : §9 (1.1.0) et §5 (1.0.0) |
-| **Outil** | Une page HTML locale, sans dépendance ni connexion |
+| **Version** | Frozen with benchmark 1.0.0; plan revised in 1.1.0 (§9), then in 1.2.0 (§10): the reference is made by models; translated to English in 1.2.1 |
+| **Goal** | A permanent human reference to measure the verifier (N-2) and calibrate the judge (N-3) |
+| **Volume** | Since 1.2.0 (§10): Claude with high reasoning effort and Mistral Large, all 220 questions, then an arbitration of disagreements; no human annotation required. Earlier plans: §9 (1.1.0) and §5 (1.0.0) |
+| **Tool** | A local HTML page, with no dependency and no network connection |
 
-## 1. Pourquoi annoter
+The human annotator is recorded under the id `baptiste` in [`selection.yaml`](selection.yaml); this guide calls them "the human annotator".
 
-Le vérifieur décide quelles questions sont livrées. Le juge note celles qui le sont. Les deux sont des modèles, et rien ne dit aujourd'hui à quelle fréquence ils se trompent. Une étiquette humaine par question permet de mesurer :
+## 1. Why annotate
 
-- **le rappel du vérifieur (TPR)** : la part des questions défectueuses qu'il rejette ;
-- **sa spécificité (TNR)** : la part des bonnes questions qu'il laisse passer ;
-- **l'accord du juge** avec l'humain, pour corriger ses taux (correction de Rogan-Gladen, stratégie §6).
+The verifier decides which questions are delivered. The judge scores those that are. Both are models, and nothing says today how often they are wrong. One human label per question makes it possible to measure:
 
-Un simple « 85 % d'accord » ne suffit pas : quand les défauts sont rares, un vérifieur qui accepte tout atteint ce chiffre. On vise un TPR d'au moins 0,80 et un TNR d'au moins 0,90.
+- **the verifier's recall (TPR)**: the share of defective questions it rejects;
+- **its specificity (TNR)**: the share of good questions it lets through;
+- **the judge's agreement** with the human, to correct its rates (Rogan-Gladen correction, strategy §6).
 
-## 2. Ce que montre la page, et ce qu'elle cache
+A plain "85 % agreement" is not enough: when defects are rare, a verifier that accepts everything reaches that figure. The targets are a TPR of at least 0.80 and a TNR of at least 0.90.
 
-La page montre la question, ses options, les passages cités et le document entier, avec une recherche. Elle **ne montre pas** la clé du générateur, le verdict du vérifieur ni la note du juge. L'annotation est **à l'aveugle** : une suggestion visible tire l'annotateur vers elle (Schroeder et al., 2025 ; Choi et al., 2024).
+## 2. What the page shows, and what it hides
 
-Les questions mélangent des questions livrées et des questions que le vérifieur a rejetées (environ moitié-moitié), en surreprésentant les rejets sur la clé. Une question sur deux environ a donc un défaut : c'est voulu.
+The page shows the question, its options, the cited passages and the whole document, with a search. It **does not show** the generator's key, the verifier's verdict or the judge's score. The annotation is **blind**: a visible suggestion pulls the annotator towards it (Schroeder et al., 2025; Choi et al., 2024).
 
-Les questions de Baptiste ne viennent que des documents listés dans [`selection.yaml`](selection.yaml) : textes simples, ou domaines qu'il connaît (informatique de base, développement web, IA grand public, cybersécurité, économie, entrepreneuriat, géopolitique). La liste est fixée avant le run de référence, pour que le tirage ne dépende pas des questions. Il ne passe pas l'examen : il juge chaque option d'après le document, avec la recherche et les passages cités sous les yeux.
+The items mix delivered questions and questions the verifier rejected (about half and half), over-representing rejections on the key. About one question in two therefore has a defect: this is intended.
 
-## 3. Les étiquettes
+The human annotator's questions come only from the documents listed in [`selection.yaml`](selection.yaml): simple texts, or fields the annotator knows (basic computing, web development, AI for the general public, cybersecurity, economics, entrepreneurship, geopolitics). The list is fixed before the reference run, so that the draw does not depend on the questions. The annotator does not sit the exam: they judge each option against the document, with the search and the cited passages in view.
 
-### 3.1 Chaque option : vraie, fausse ou indéterminable
+## 3. The labels
 
-**D'après le document seul, pas d'après vos connaissances.** Une option exacte dans la réalité mais absente du document n'est pas « vraie ».
+### 3.1 Each option: true, false or undeterminable
 
-| Étiquette | Touche | Quand |
+**From the document alone, not from your own knowledge.** An option that is correct in reality but absent from the document is not "true".
+
+| Label | Key | When |
 |---|---|---|
-| **Vraie** | `v` | Le document l'établit, en toutes lettres ou par une déduction directe qu'un étudiant ferait sans hésiter. |
-| **Fausse** | `f` | Le document la contredit, ou elle est manifestement hors sujet : un étudiant qui a lu le document l'écarte sans doute possible. |
-| **Indéterminable** | `i` | Le document ne permet pas de trancher : sujet non traité, plausible mais non établi, formulation ambiguë qui la rend vraie ou fausse selon la lecture. |
+| **True** | `v` | The document establishes it, in so many words or by a direct inference a student would make without hesitating. |
+| **False** | `f` | The document contradicts it, or it is plainly off topic: a student who read the document rules it out without any doubt. |
+| **Undeterminable** | `i` | The document does not settle it: topic not covered, plausible but not established, ambiguous wording that makes it true or false depending on the reading. |
 
-Exemples, pour un cours qui dit « La Bastille est prise le 14 juillet 1789 par les émeutiers parisiens » et ne parle pas du nombre de morts :
+(The keys are the French initials the page uses: `v` *vraie*, `f` *fausse*, `i` *indéterminable*.)
 
-- « La Bastille est prise en juillet 1789 » : **vraie** (déduction directe).
-- « La Bastille est prise en 1790 » : **fausse** (contredit).
-- « La prise de la Bastille fait une centaine de morts » : **indéterminable**, même si c'est historiquement exact.
-- « La Bastille est prise par l'armée prussienne » : **fausse** (contredit : ce sont les émeutiers parisiens).
+Examples, for a course that says "La Bastille est prise le 14 juillet 1789 par les émeutiers parisiens" (the Bastille is taken on 14 July 1789 by Parisian rioters) and says nothing of the number of deaths:
 
-### 3.2 Les passages cités : oui, en partie, non
+- "The Bastille is taken in July 1789": **true** (direct inference).
+- "The Bastille is taken in 1790": **false** (contradicted).
+- "The storming of the Bastille leaves about a hundred dead": **undeterminable**, even though it is historically accurate.
+- "The Bastille is taken by the Prussian army": **false** (contradicted: it was the Parisian rioters).
 
-**Les passages cités justifient-ils les options que vous avez marquées vraies ?**
+### 3.2 The cited passages: yes, partly, no
 
-| Réponse | Touche | Quand |
+**Do the cited passages justify the options you marked true?**
+
+| Answer | Key | When |
 |---|---|---|
-| **Oui** | `o` | Les passages suffisent à établir chaque option vraie. |
-| **En partie** | `p` | Ils en établissent une partie, ou il faut un autre endroit du document. |
-| **Non** | `n` | Ils ne parlent pas de ce qui rend l'option vraie. |
+| **Yes** | `o` | The passages are enough to establish each true option. |
+| **Partly** | `p` | They establish part of it, or another place in the document is needed. |
+| **No** | `n` | They do not mention what makes the option true. |
 
-Cliquer sur un passage cité le surligne dans le document.
+(Keys: `o` *oui*, `p` *en partie*, `n` *non*.) Clicking a cited passage highlights it in the document.
 
-### 3.3 Le commentaire
+### 3.3 The comment
 
-Une ligne, facultative, quand la décision a demandé une réflexion : citez le passage qui a tranché. Signalez aussi ce qui sort de la grille : question sur la page de garde de HAL ou sur les données personnelles d'un auteur, question mal formée, options en double, « toutes les réponses ci-dessus ».
+One line, optional, when the decision needed some thought: quote the passage that settled it. Also report what falls outside the grid: a question about the HAL cover page or an author's personal data, a malformed question, duplicate options, "all of the above".
 
-## 4. Cas difficiles
+## 4. Hard cases
 
-- **Une seule réponse attendue, deux options vraies** : étiquetez chaque option honnêtement, les deux en « vraie ». Le défaut se déduit tout seul.
-- **Négations** (« Laquelle n'est pas… ») : étiquetez la vérité de **l'option elle-même** au regard du document, pas la « bonne réponse ». Notez « négation » en commentaire.
-- **Nombres et dates approchés** : « environ 50 % » pour un document qui dit 48 % est vraie ; « plus de 60 % » est fausse.
-- **Synonymes et reformulations** : vraie si le sens est le même ; indéterminable si la reformulation ajoute une nuance que le document ne porte pas (« toujours », « seul », « le principal »).
-- **Document en anglais, question en français** (ou l'inverse) : jugez le sens.
-- **Formules mal extraites** : si le texte du document est illisible à l'endroit utile, « indéterminable » et commentaire « extraction ».
-- **Vous hésitez plus d'une minute** : « indéterminable », avec un commentaire. L'arbitrage s'en occupera.
+- **One answer expected, two options true**: label each option honestly, both "true". The defect follows on its own.
+- **Negations** ("Which one is not…"): label the truth of **the option itself** against the document, not the "right answer". Write "negation" in the comment.
+- **Approximate numbers and dates**: "about 50 %" for a document that says 48 % is true; "more than 60 %" is false.
+- **Synonyms and rephrasing**: true if the meaning is the same; undeterminable if the rephrasing adds a nuance the document does not carry ("always", "only", "the main").
+- **Document in English, question in French** (or the reverse): judge the meaning.
+- **Badly extracted formulas**: if the document text is unreadable where it matters, "undeterminable" and the comment "extraction".
+- **You hesitate for more than a minute**: "undeterminable", with a comment. The arbitration will deal with it.
 
-## 5. Déroulement
+## 5. Procedure
 
-1. **Séances courtes** de 30 minutes, environ 25 questions. La fatigue dégrade les étiquettes.
-2. **Ne revenez pas** sur les séances précédentes, sauf erreur manifeste. Si votre règle change en cours de route (ça arrive, Shankar et al. 2024 l'appellent la dérive des critères), notez la nouvelle règle dans le commentaire de la question qui l'a fait naître : l'arbitrage l'appliquera partout.
-3. **Exportez** le JSON à la fin de chaque séance (bouton « Exporter le JSON ») : les étiquettes vivent dans le navigateur jusque-là.
-4. **Double annotation.** Claude annote les mêmes questions de son côté, avec ce guide, sans voir vos étiquettes. Vous ne revoyez ensuite que les désaccords, environ 15 minutes. Le fichier final est l'arbitrage.
-5. **Les autres documents** (droit, médecine, chimie, mathématiques, articles de recherche) ne sont annotés que par Claude. Leurs étiquettes portent la mention « annotateur LLM seul » : l'accord mesuré sur vos questions dit à quel point s'y fier.
+1. **Short sessions** of 30 minutes, about 25 questions. Fatigue degrades the labels.
+2. **Do not go back** over earlier sessions, except for an obvious error. If your rule changes along the way (it happens; Shankar et al. 2024 call it criteria drift), write the new rule in the comment of the question that gave rise to it: the arbitration will apply it everywhere.
+3. **Export** the JSON at the end of each session (the export button): the labels live in the browser until then.
+4. **Double annotation.** Claude annotates the same questions on its side, with this guide, without seeing your labels. You then review only the disagreements, about 15 minutes. The final file is the arbitration.
+5. **The other documents** (law, medicine, chemistry, mathematics, research papers) are annotated by Claude only. Their labels carry the mention "LLM annotator only": the agreement measured on your questions says how far to trust them.
 
-## 6. Fichiers et commandes
+## 6. Files and commands
 
-| Fichier | Contenu | Commité |
+| File | Content | Committed |
 |---|---|---|
-| `selection.yaml` | Les documents de chaque lot et qui les annote, fixés avant le run | oui, dès 1.0.0 |
-| `items-human.jsonl`, `items-llm.jsonl` | Les questions tirées pour chaque lot, avec clé et verdict (pour le calcul, pas pour l'annotateur) | oui, en 1.1.0 |
-| `labels-<annotateur>.json` | Étiquettes brutes de chaque annotateur | `labels-claude.json` en 1.1.0, les autres dans une version suivante |
-| `labels-final.json` | Étiquettes arbitrées, chaque source marquée comme telle : la référence | dans une version suivante, après l'annotation de Baptiste |
-| la page HTML | Contient le texte des documents | non, jamais |
+| `selection.yaml` | The documents of each subset and who annotates them, fixed before the run | yes, from 1.0.0 |
+| `items-human.jsonl`, `items-llm.jsonl` | The questions drawn for each subset, with key and verdict (for computation, not for the annotator) | yes, in 1.1.0 |
+| `labels-<annotator>.json` | Raw labels of each annotator | `labels-claude.json` in 1.1.0, the others in a later version |
+| `labels-final.json` | Arbitrated labels, each source marked as such: the reference | in a later version, after the human annotation (in the end made by models, 1.2.0, §10) |
+| the HTML page | Contains the text of the documents | no, never |
 
 ```bash
-uv run quiztonic bench annotate-items --subset human --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items-human.jsonl
-uv run quiztonic bench annotate-items --subset llm --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items-llm.jsonl
-uv run quiztonic bench annotate-page --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --out /tmp/annotation.html
-uv run quiztonic bench agreement --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --labels labels-baptiste.json --labels labels-claude.json
+uv run quiztonic quality annotate-items --subset human --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items-human.jsonl
+uv run quiztonic quality annotate-items --subset llm --run evals/results/bench-v1/runs/<run>.json --out evals/datasets/bench-v1/components/verifier/items-llm.jsonl
+uv run quiztonic quality annotate-page --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --out /tmp/annotation.html
+uv run quiztonic quality agreement --items evals/datasets/bench-v1/components/verifier/items-human.jsonl --labels labels-baptiste.json --labels labels-claude.json
 ```
 
-Le tirage est reproductible (graine de `selection.yaml`). Chaque ajout d'étiquettes est une version mineure du benchmark : nouveau `SHA256SUMS`, empreinte ajoutée au test de gel, entrée au CHANGELOG. Les documents ne changent pas.
+The draw is reproducible (seed in `selection.yaml`). Each addition of labels is a minor version of the benchmark: new `SHA256SUMS`, digest added to the freeze test, CHANGELOG entry. The documents do not change.
 
-## 7. Ce qu'on en tire
+## 7. What comes out of it
 
-- **Défaut humain** : une option de la clé n'est pas « vraie », ou une autre option n'est pas « fausse ». Une option indéterminable est donc un défaut (règle b du vérifieur).
-- **Vérifieur** : TPR et TNR avec leur intervalle de Wilson, par split et par type de question.
-- **Accord entre annotateurs** : pourcentage, kappa de Cohen et AC1 de Gwet, sur les étiquettes d'options et sur le verdict de défaut. Le kappa s'effondre quand une classe est rare ; l'AC1 résiste mieux, d'où les deux.
-- **Juge** : mêmes mesures, puis correction de ses taux dans les rapports.
+- **Human defect**: an option of the key is not "true", or another option is not "false". An undeterminable option is therefore a defect (the verifier's rule b).
+- **Verifier**: TPR and TNR with their Wilson interval, per split and per question type.
+- **Agreement between annotators**: percentage, Cohen's kappa and Gwet's AC1, on the option labels and on the defect verdict. Kappa collapses when a class is rare; AC1 holds up better, hence both.
+- **Judge**: same measures, then correction of its rates in the reports.
 
-## 8. Limites connues
+## 8. Known limits
 
-- **Biais d'échantillon.** Le lot humain vient de documents plus simples que la moyenne du benchmark. L'accord entre Baptiste et Claude mesure donc la fiabilité de Claude sur des textes lisibles ; sur le droit, la médecine ou les mathématiques, elle n'est pas mesurée et peut être plus basse. Les mesures du vérifieur se donnent par lot, jamais fusionnées sans le dire.
-- **Biais de famille.** Claude annote des questions écrites par un autre modèle Claude (le générateur). Il peut partager ses angles morts et se montrer indulgent. L'accord sur le lot humain le mesure en partie ; un désaccord qui penche toujours du même côté (Claude plus indulgent que Baptiste) se signale dans le rapport d'annotation.
+- **Sample bias.** The human subset comes from documents simpler than the benchmark average. The agreement between the human annotator and Claude therefore measures Claude's reliability on readable texts; on law, medicine or mathematics it is not measured and may be lower. Verifier measurements are given per subset, never merged without saying so.
+- **Family bias.** Claude annotates questions written by another Claude model (the generator). It can share its blind spots and be lenient. The agreement on the human subset measures this in part; a disagreement that always leans the same way (Claude more lenient than the human annotator) is reported in the annotation report.
 
-## 9. Depuis la version 1.1.0 : 40 questions pour Baptiste, les modèles pour le reste
+## 9. Since version 1.1.0: 40 questions for the human annotator, models for the rest
 
-Décision du 2026-12-03 : 2 h 15 d'annotation demandaient trop de temps humain. Le plan devient :
+Decision of 2026-12-03: 2 h 15 of annotation asked for too much human time. The plan becomes:
 
-- **Baptiste annote 40 questions** du lot humain, environ 45 minutes. La page ne montre que celles-là (`quiztonic bench annotate-page --annotator baptiste`). Le choix (`focus` dans `selection.yaml`, fonction `focus_items`) prend d'abord les questions que le vérifieur a rejetées seulement parce qu'une option restait indéterminable (28), puis les autres rejets (2), puis 10 questions livrées pour les taux de base, un document après l'autre. Les identifiants restent ceux de `items-human.jsonl`.
-- **Les modèles annotent les 220 questions**, avec ce guide et la même vue que la page : question, options, citations et document entier, jamais la clé ni le verdict.
-  - Claude, à l'aveugle, une instance par lot de documents : `labels-claude.json`, figé en 1.1.0, avant toute étiquette de Baptiste.
-  - Un modèle d'une autre famille que le générateur (Anthropic) et le vérifieur (OpenAI), en un appel par document : `quiztonic bench annotate-llm`, fichier `labels-<modèle>.json`.
-- **Les étiquettes de Baptiste servent d'étalon.** L'accord de chaque modèle avec elles, sur les 40 questions, dit à quel point se fier à ses étiquettes sur le reste. L'arbitrage ne porte que sur les désaccords.
+- **The human annotator annotates 40 questions** of the human subset, about 45 minutes. The page shows only those (`quiztonic quality annotate-page --annotator baptiste`). The choice (`focus` in `selection.yaml`, function `focus_items`) takes first the questions the verifier rejected only because one option stayed undeterminable (28), then the other rejections (2), then 10 delivered questions for the base rates, one document after another. The ids stay those of `items-human.jsonl`.
+- **The models annotate the 220 questions**, with this guide and the same view as the page: question, options, citations and whole document, never the key or the verdict.
+  - Claude, blind, one instance per batch of documents: `labels-claude.json`, frozen in 1.1.0, before any label from the human annotator.
+  - A model from another family than the generator (Anthropic) and the verifier (OpenAI), in one call per document: `quiztonic quality annotate-llm`, file `labels-<model>.json`.
+- **The human annotator's labels serve as the yardstick.** Each model's agreement with them, on the 40 questions, says how far to trust its labels on the rest. The arbitration covers only the disagreements.
 
-Biais à rappeler dans tout rapport tiré de ces étiquettes :
+Biases to state in any report drawn from these labels:
 
-- **Échantillon ciblé.** Les 40 questions sur-représentent les cas difficiles. L'accord mesuré là est sans doute plus bas que sur des questions tirées au hasard, et leur taux de défauts n'est pas celui du benchmark.
-- **Famille Anthropic.** Claude annote des questions écrites par un modèle Claude (§8). Le modèle d'une autre famille sert de contrepoint ; un désaccord qui penche toujours du même côté se signale.
-- **Annotation par document.** Le modèle d'une autre famille voit toutes les questions d'un document à la fois : une question peut orienter la lecture d'une autre.
-- **Questions inversées** (« Laquelle n'est pas… »). Le §4 fait étiqueter la vérité de l'option elle-même : la bonne réponse d'une telle question est alors « fausse », et la règle du §7 la compte comme un défaut. Le vérifieur n'a pas non plus de règle pour elles (mesure Belebele, `evals/results/bench-v1/components/`). Le cas est à trancher avant de compter ces questions.
+- **Targeted sample.** The 40 questions over-represent hard cases. The agreement measured there is probably lower than on questions drawn at random, and their defect rate is not the benchmark's.
+- **Anthropic family.** Claude annotates questions written by a Claude model (§8). The model from another family serves as a counterweight; a disagreement that always leans the same way is reported.
+- **Annotation per document.** The model from another family sees all the questions of a document at once: one question can steer the reading of another.
+- **Inverted questions** ("Which one is not…"). §4 has the truth of the option itself labelled: the right answer of such a question is then "false", and the rule of §7 counts it as a defect. The verifier has no rule for them either (Belebele measurement, `evals/results/bench-v1/components/`). The case must be settled before these questions are counted.
 
-## 10. Depuis la version 1.2.0 : une référence faite par des modèles
+## 10. Since version 1.2.0: a reference made by models
 
-Décision du 2026-12-03 : Baptiste ne fera pas d'annotation à la main, même 40 questions. Un modèle de raisonnement poussé sert de référence, pour voir ce que ratent les petits modèles du produit. Le plan du §9 est remplacé :
+Decision of 2026-12-03: the maintainer will do no annotation by hand, not even 40 questions. A model with high reasoning effort serves as the reference, to see what the product's small models miss. The plan of §9 is replaced:
 
-1. **Claude, le modèle le plus capable disponible, avec un raisonnement poussé**, annote les 220 questions à l'aveugle, avec ce guide : une justification par question (les lignes du document qui tranchent), puis une étiquette par option et le soutien des citations. Une instance par lot de documents, qui ne voit que la question, les options, les citations et le document. Fichier `labels-claude-high.json`.
-2. **Mistral Large** (autre famille que le générateur, Anthropic, et le vérifieur, OpenAI) fait de même, un appel par document (`quiztonic bench annotate-llm`). Fichier `labels-mistral-large.json`.
-3. **Arbitrage.** Quand les deux annotateurs ne donnent pas le même verdict de défaut (§7), une passe de Claude au raisonnement maximal relit le document et les deux justifications, présentées comme A et B dans un ordre tiré au hasard, et tranche.
-4. **La référence** (`labels-final.json`) suit une règle fixée avant de lire les étiquettes (`evals.bench.annotate.reference_labels`) :
-   - mêmes étiquettes sur toutes les options : celles de Claude, **confiance haute** ;
-   - même verdict, une option diffère : celles de Claude, **confiance moyenne** ;
-   - verdicts différents : celles de l'arbitrage, **confiance basse** ;
-   - pas d'étiquette de Mistral : celles de Claude, confiance moyenne.
-   Chaque étiquette garde sa source, sa confiance et sa justification.
-5. **Fiabilité.** Claude annote à l'aveugle, avec ce guide, les 200 questions Belebele dont la réponse a été vérifiée par des personnes (`quiztonic bench belebele-labels`). Son score est publié avec chaque rapport tiré de la référence.
+1. **Claude, the most capable model available, with high reasoning effort**, annotates the 220 questions blind, with this guide: one rationale per question (the lines of the document that settle it), then one label per option and the support of the citations. One instance per batch of documents, which sees only the question, the options, the citations and the document. File `labels-claude-high.json`.
+2. **Mistral Large** (another family than the generator, Anthropic, and the verifier, OpenAI) does the same, one call per document (`quiztonic quality annotate-llm`). File `labels-mistral-large.json`.
+3. **Arbitration.** When the two annotators do not give the same defect verdict (§7), a Claude pass at maximum reasoning effort rereads the document and the two rationales, presented as A and B in a random order, and decides.
+4. **The reference** (`labels-final.json`) follows a rule fixed before reading the labels (`evals.bench.annotate.reference_labels`):
+   - same labels on every option: Claude's, **high confidence**;
+   - same verdict, one option differs: Claude's, **medium confidence**;
+   - different verdicts: the arbitration's, **low confidence**;
+   - no Mistral label: Claude's, medium confidence.
+   Each label keeps its source, its confidence and its rationale.
+5. **Reliability.** Claude annotates blind, with this guide, the 200 Belebele questions whose answer was checked by people (`quiztonic quality belebele-labels`). Its score is published with every report drawn from the reference.
 
-**Résultat en 1.2.0** : 204 questions en confiance haute, 2 moyenne, 14 basse ; 12 défauts sur 220. L'arbitrage a penché du côté de Claude 14 fois sur 14 : c'est lui-même un Claude, à garder en tête (détail dans `evals/results/bench-v1/REFERENCE.md`, §3.6 et §3.7).
+**Result in 1.2.0**: 204 questions at high confidence, 2 medium, 14 low; 12 defects out of 220. The arbitration sided with Claude 14 times out of 14: it is itself a Claude, to keep in mind (details in `evals/results/bench-v1/REFERENCE.md`, §3.6 and §3.7).
 
-À rappeler dans tout rapport tiré de cette référence :
+To state in any report drawn from this reference:
 
-- **C'est une référence de modèles (Claude, arbitrée), pas une vérité humaine.** Aucune étiquette n'a été vérifiée par une personne en 1.2.0.
-- **Biais de famille.** Claude annote des questions écrites par un modèle Claude (Haiku). Mistral sert de contrepoids ; une erreur partagée par les deux passerait.
-- **Belebele mesure des passages courts**, écrits par des personnes : le score de Claude y est un plafond, pas une garantie sur un document de 80 pages.
-- **Questions inversées** : même problème qu'au §9.
-- **Pour consolider plus tard (facultatif)** : une dizaine de questions vérifiées par une personne, prises parmi celles de confiance basse. La page d'annotation reste disponible (`--annotator baptiste`), sans être requise.
+- **It is a model reference (Claude, arbitrated), not human truth.** No label was checked by a person in 1.2.0.
+- **Family bias.** Claude annotates questions written by a Claude model (Haiku). Mistral serves as a counterweight; an error shared by both would get through.
+- **Belebele measures short passages**, written by people: Claude's score there is a ceiling, not a guarantee on an 80-page document.
+- **Inverted questions**: same problem as in §9.
+- **To strengthen later (optional)**: about ten questions checked by a person, taken among the low-confidence ones. The annotation page stays available (`--annotator baptiste`), without being required.

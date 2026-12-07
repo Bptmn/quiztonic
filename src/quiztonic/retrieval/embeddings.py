@@ -3,6 +3,10 @@
 Each batch is retried on transient failures (transport errors, timeouts, HTTP 408, 429 and
 5xx) with a short exponential backoff (N-10); other failures (400, 401, 402, 403, malformed
 body) are not retried.
+
+The embeddings endpoint is plain HTTP, outside LangChain's callbacks, so the adapter records its
+cost on the request's ``CostTracker`` itself: the cost OpenRouter returns, else the tokens times
+the catalog price (flagged as estimated), else unknown.
 """
 
 import asyncio
@@ -17,7 +21,7 @@ from pydantic import SecretStr
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.llm.cache import EmbeddingsEntry, ResponseCache
 from quiztonic.llm.costs import CostTracker
-from quiztonic.llm.upstream import is_credit_limit
+from quiztonic.llm.upstream import error_message, is_credit_limit
 
 EMBEDDINGS_URL = "https://openrouter.ai/api/v1/embeddings"
 RETRY_BACKOFF_S = (0.5, 1.0)  # one delay per retry: 2 retries after the first attempt
@@ -43,6 +47,13 @@ class TrackableEmbeddings(Protocol):
 
 
 class OpenRouterEmbeddings(Embeddings):
+    """Embeddings over OpenRouter's ``/embeddings`` endpoint, in batches of ``batch_size``.
+
+    One instance is built at startup and shared; ``with_tracker`` gives each request a copy
+    that records its costs. ``price_per_token`` may be a callable, so that a price the catalog
+    monitor reads later is picked up.
+    """
+
     def __init__(
         self,
         *,
@@ -67,6 +78,7 @@ class OpenRouterEmbeddings(Embeddings):
         self._sleep = sleep
 
     def with_tracker(self, tracker: CostTracker | None) -> Self:
+        """A shallow copy that records its calls on ``tracker`` (shares the HTTP client)."""
         clone = copy.copy(self)
         clone._tracker = tracker
         return clone
@@ -119,7 +131,7 @@ class OpenRouterEmbeddings(Embeddings):
             return response
         detail = f"Embeddings model {self._model} returned HTTP {status}."
         # The body is read only to tell a credit limit apart; it never reaches the error.
-        if is_credit_limit(status, response.text):
+        if is_credit_limit(status, error_message(response.text)):
             raise CreditLimitReached(detail)
         if status in _RETRYABLE_STATUSES or status >= 500:
             raise _Transient(UpstreamUnavailable(detail))
@@ -197,7 +209,7 @@ class _RequestRecorder(CostTracker):
 
 
 class CachedEmbeddings(Embeddings):
-    """Embeddings replayed from the measurement commands' ``ResponseCache`` (DESIGN C-30).
+    """Embeddings replayed from the measurement commands' ``ResponseCache`` (C-30).
 
     A hit returns the recorded vectors after the recorded duration and records each recorded
     request's cost and tokens on the tracker, as the live call did; a miss calls ``inner`` and

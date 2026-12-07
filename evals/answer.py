@@ -1,20 +1,27 @@
 """Answer check: can a cheap model answer delivered questions without understanding the document?
 
-Two conditions, both with the options shuffled per item (``random.Random(f"{seed}:{index}")``) so
-the position of the key carries no signal: ``options_only`` (stem and options) and
-``single_passage`` (one cited passage at a time, for hard questions citing at least two).
+Five conditions, all with the options shuffled per item (``random.Random(f"{seed}:{index}")``) so
+the position of the key carries no signal: ``options_only`` (stem and options), ``single_passage``
+(one cited passage at a time, for hard questions citing at least two), ``cited_sentence`` (the
+question's quotes only, for every question: an easy question should be answerable from its cited
+sentence, docs/research/quality-phase.md §2.3), ``cited_passages`` (every cited passage together,
+for the same hard questions as ``single_passage``: with both, the necessity indicator of a hard
+question, C-48) and ``retrieved_passage`` (the one passage of the whole document closest to the
+stem, for every question: a hurried reader, who should succeed less often from easy to medium to
+hard). The first two run by default.
 """
 
 import hashlib
 import json
 import random
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast, get_args
 
-from pydantic import BaseModel
+from langchain_core.embeddings import Embeddings
+from pydantic import BaseModel, Field
 
 from evals.replay import _usd, read_reports, recorded_documents, run_budgeted
 from evals.report import SuiteReport, _pct, _table
@@ -27,9 +34,16 @@ from quiztonic.generation.generator import format_passage
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
 from quiztonic.llm.prompts import render
+from quiztonic.retrieval.embeddings import TrackableEmbeddings
+from quiztonic.retrieval.index import PassageIndex
 
-Condition = Literal["options_only", "single_passage"]
+Condition = Literal[
+    "options_only", "single_passage", "cited_sentence", "cited_passages", "retrieved_passage"
+]
+CONDITIONS: tuple[Condition, ...] = get_args(Condition)
+DEFAULT_CONDITIONS: tuple[Condition, ...] = ("options_only", "single_passage")
 CHANCE_SINGLE = 0.25
+RETRIEVED_K = 1  # the hurried reader reads one passage
 
 
 class Answer(BaseModel):
@@ -49,6 +63,7 @@ class AnswerItem(BaseModel):
     options: list[str]
     correct_indices: list[int]
     cited_passage_ids: list[str]  # distinct, in citation order
+    cited_quotes: list[tuple[str, str]] = []  # (passage id, quote), distinct, in citation order
 
 
 class AnswerOutcome(BaseModel):
@@ -78,6 +93,17 @@ class AnswerMetrics(BaseModel):
     single_passage_solved: int  # of those, answered correctly with at least one passage
     single_passage_fully_judged: int = 0  # of those, every cited passage's call was judged
     single_passage_calls: Tally
+    cited_sentence: Tally = Field(default_factory=Tally)  # answered with the quotes only
+    cited_sentence_by_difficulty: dict[str, Tally] = Field(default_factory=dict)
+    # Hard questions citing at least two passages, every cited passage given together
+    cited_passages: Tally = Field(default_factory=Tally)
+    # Of those solved with all their passages and judged with each one alone: how many no single
+    # passage solves (each passage needed), against how many were judged that way
+    necessity_judged: int = 0
+    necessity_each_needed: int = 0
+    # Every question, with the one passage of the document closest to its stem
+    retrieved_passage: Tally = Field(default_factory=Tally)
+    retrieved_passage_by_difficulty: dict[str, Tally] = Field(default_factory=dict)
 
 
 class AnswerReport(BaseModel):
@@ -87,6 +113,7 @@ class AnswerReport(BaseModel):
     reasoning: str | None
     sources: list[str]
     seed: int
+    conditions: list[Condition] = Field(default_factory=lambda: list(DEFAULT_CONDITIONS))
     budget_usd: float
     spent_usd: float
     stopped_by_budget: bool
@@ -108,6 +135,9 @@ def extract_answer_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Ans
             options=list(question["options"]),
             correct_indices=list(question["correct_indices"]),
             cited_passage_ids=list(dict.fromkeys(c["passage_id"] for c in question["citations"])),
+            cited_quotes=list(
+                dict.fromkeys((c["passage_id"], c["quote"]) for c in question["citations"])
+            ),
         )
         for source, report in reports
         for document in report.documents
@@ -166,9 +196,18 @@ def answer_metrics(items: Sequence[AnswerItem], outcomes: Sequence[AnswerOutcome
     judged = [o for o in outcomes if o.correct is not None]
     options_only = [o for o in judged if o.condition == "options_only"]
     passage_calls = [o for o in judged if o.condition == "single_passage"]
+    sentence_calls = [o for o in judged if o.condition == "cited_sentence"]
+    together_calls = [o for o in judged if o.condition == "cited_passages"]
+    retrieved_calls = [o for o in judged if o.condition == "retrieved_passage"]
     by_question: dict[int, list[bool]] = defaultdict(list)
     for outcome in passage_calls:
         by_question[outcome.item_index].append(bool(outcome.correct))
+    solved_together = {o.item_index for o in together_calls if o.correct}
+    necessity = [
+        not any(values)
+        for index, values in by_question.items()
+        if index in solved_together and len(values) == len(items[index].cited_passage_ids)
+    ]
     singles = [o for o in options_only if items[o.item_index].type == "single"]
     return AnswerMetrics(
         errors=errors,
@@ -193,7 +232,23 @@ def answer_metrics(items: Sequence[AnswerItem], outcomes: Sequence[AnswerOutcome
             for index, values in by_question.items()
         ),
         single_passage_calls=_tally([bool(o.correct) for o in passage_calls]),
+        cited_sentence=_tally([bool(o.correct) for o in sentence_calls]),
+        cited_sentence_by_difficulty=_group(
+            [(items[o.item_index].difficulty, bool(o.correct)) for o in sentence_calls]
+        ),
+        cited_passages=_tally([bool(o.correct) for o in together_calls]),
+        necessity_judged=len(necessity),
+        necessity_each_needed=sum(necessity),
+        retrieved_passage=_tally([bool(o.correct) for o in retrieved_calls]),
+        retrieved_passage_by_difficulty=_group(
+            [(items[o.item_index].difficulty, bool(o.correct)) for o in retrieved_calls]
+        ),
     )
+
+
+def _format_quotes(item: AnswerItem) -> str:
+    """The question's quotes as passages: what the reader sees is the cited sentences only."""
+    return "\n\n".join(f'<passage id="{pid}">{quote}</passage>' for pid, quote in item.cited_quotes)
 
 
 async def answer_call(
@@ -210,9 +265,14 @@ async def answer_call(
 ) -> AnswerOutcome:
     """One answering call; a failed call is a non-verdict (``correct=None``)."""
     identity = {"item_index": item_index, "condition": condition, "passage_id": passage_id}
-    passages = (
-        format_passage(document, passage_id) if document and passage_id is not None else "(none)"
-    )
+    if condition == "cited_sentence":
+        passages = _format_quotes(item)
+    elif condition == "cited_passages" and document:
+        passages = "\n\n".join(format_passage(document, pid) for pid in item.cited_passage_ids)
+    elif document and passage_id is not None:
+        passages = format_passage(document, passage_id)
+    else:
+        passages = "(none)"
     messages = render(
         "answer",
         question_type=item.type,
@@ -237,20 +297,51 @@ async def answer_call(
 def _interleave(
     jobs: list[tuple[int, Condition, str | None]],
 ) -> list[tuple[int, Condition, str | None]]:
-    """Spread the ``single_passage`` jobs evenly among the ``options_only`` ones (stable sort)."""
-    groups = {c: [j for j in jobs if j[1] == c] for c in ("options_only", "single_passage")}
+    """Spread each condition's jobs evenly over the run, ``options_only`` first on ties (stable)."""
+    rank = {c: n for n, c in enumerate(CONDITIONS)}
+    groups = {c: [j for j in jobs if j[1] == c] for c in CONDITIONS}
     keyed = [
-        ((n + 0.5) / len(group), c != "options_only", job)
+        ((n + 0.5) / len(group), rank[c], job)
         for c, group in groups.items()
         for n, job in enumerate(group)
     ]
     return [job for _, _, job in sorted(keyed, key=lambda k: (k[0], k[1]))]
 
 
-def answer_stem(day: date, model: str, reasoning: str | None, source_stems: Sequence[str]) -> str:
+async def retrieve_passages(
+    items: Sequence[AnswerItem], documents: dict[str, Document], embeddings: Embeddings
+) -> dict[int, str]:
+    """Item index -> the passage of its document closest to its stem (one embeddings call per
+    document for the passages, one for the stems)."""
+    retrieved: dict[int, str] = {}
+    for document_id, document in documents.items():
+        indices = [i for i, item in enumerate(items) if item.document_id == document_id]
+        if not indices:
+            continue
+        index = await PassageIndex.build(document, embeddings)
+        vectors = await index.embed_many([items[i].stem for i in indices])
+        for item_index, vector in zip(indices, vectors, strict=True):
+            hits = index.search(vector, RETRIEVED_K)
+            if hits:
+                retrieved[item_index] = hits[0][0]
+    return retrieved
+
+
+def answer_stem(
+    day: date,
+    model: str,
+    reasoning: str | None,
+    source_stems: Sequence[str],
+    conditions: Collection[Condition] = DEFAULT_CONDITIONS,
+) -> str:
+    """Report name; conditions other than the default ones add a suffix, so they never overwrite
+    a default report."""
     slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
     digest = hashlib.sha256("\n".join(sorted(source_stems)).encode()).hexdigest()[:8]
-    return f"{day.isoformat()}_answer_{slug}_{digest}"
+    suffix = ""
+    if set(conditions) != set(DEFAULT_CONDITIONS):
+        suffix = "_" + "+".join(c.replace("_", "-") for c in CONDITIONS if c in conditions)
+    return f"{day.isoformat()}_answer_{slug}_{digest}{suffix}"
 
 
 async def run_answer_check(
@@ -264,22 +355,38 @@ async def run_answer_check(
     timeout_s: float,
     out_dir: Path,
     seed: int = 0,
+    conditions: Collection[Condition] = DEFAULT_CONDITIONS,
+    embeddings: TrackableEmbeddings | None = None,
     today: date | None = None,
     datasets_dir: Path = DATASETS_DIR,
 ) -> AnswerReport:
     """Ask ``model`` to answer the delivered questions of ``sources`` under a spend cap.
 
-    Every ``options_only`` call comes first, then one ``single_passage`` call per cited passage
-    of each hard question citing at least two. Documents are re-ingested only for the latter; a
-    cited passage they lack raises ``ValueError`` before any call. The spend cap works as in
-    ``run_replay``. The Markdown and JSON reports are written to ``out_dir``.
+    Per condition asked: one ``options_only`` call per question, one ``single_passage`` call per
+    cited passage of each hard question citing at least two, one ``cited_sentence`` call per
+    question with a quote, one ``cited_passages`` call per hard question citing at least two,
+    one ``retrieved_passage`` call per question; the calls of each condition are spread over the
+    run. Documents are re-ingested only for the conditions that show passages; a cited passage
+    they lack raises ``ValueError`` before any call. ``retrieved_passage`` needs ``embeddings``
+    to index each document (``ValueError`` otherwise); that cost counts against the cap. The
+    spend cap works as in ``run_replay``. The Markdown and JSON reports are written to
+    ``out_dir``.
     """
+    if not conditions or not set(conditions) <= set(CONDITIONS):
+        raise ValueError(f"conditions must be among {', '.join(CONDITIONS)}")
+    if "retrieved_passage" in conditions and embeddings is None:
+        raise ValueError("retrieved_passage needs embeddings to index the documents")
     stems, reports = read_reports(sources)
     items = extract_answer_items(reports)
-    multi = [i for i, item in enumerate(items) if _is_multi_passage_hard(item)]
+    multi = [
+        i
+        for i, item in enumerate(items)
+        if {"single_passage", "cited_passages"} & set(conditions) and _is_multi_passage_hard(item)
+    ]
+    retrieved_items = list(range(len(items))) if "retrieved_passage" in conditions else []
     documents = recorded_documents(
         [report for _, report in reports],
-        [items[i].document_id for i in multi],
+        [items[i].document_id for i in [*multi, *retrieved_items]],
         suite,
         settings,
         datasets_dir,
@@ -297,14 +404,29 @@ async def run_answer_check(
             f"cited passages absent from the re-ingested documents: {', '.join(missing)}"
         )
 
-    jobs: list[tuple[int, Condition, str | None]] = [
-        (i, "options_only", None) for i in range(len(items))
-    ]
-    jobs += [(i, "single_passage", pid) for i in multi for pid in items[i].cited_passage_ids]
+    tracker = CostTracker()
+    retrieved: dict[int, str] = {}
+    if retrieved_items and embeddings is not None:
+        with tracked(tracker):
+            retrieved = await retrieve_passages(
+                items,
+                documents,
+                cast("Embeddings", embeddings.with_tracker(tracker)),
+            )
+
+    jobs: list[tuple[int, Condition, str | None]] = []
+    if "options_only" in conditions:
+        jobs += [(i, "options_only", None) for i in range(len(items))]
+    if "single_passage" in conditions:
+        jobs += [(i, "single_passage", pid) for i in multi for pid in items[i].cited_passage_ids]
+    if "cited_sentence" in conditions:
+        jobs += [(i, "cited_sentence", None) for i, item in enumerate(items) if item.cited_quotes]
+    if "cited_passages" in conditions:
+        jobs += [(i, "cited_passages", None) for i in multi]
+    jobs += [(i, "retrieved_passage", retrieved[i]) for i in retrieved_items if i in retrieved]
     jobs = _interleave(jobs)
     shuffled = {i: shuffle_item(item, i, seed=seed) for i, item in enumerate(items)}
 
-    tracker = CostTracker()
     outcomes: dict[int, AnswerOutcome] = {}
 
     async def run_one(job_index: int) -> None:
@@ -338,6 +460,7 @@ async def run_answer_check(
         reasoning=settings.reasoning.verification,
         sources=stems,
         seed=seed,
+        conditions=[c for c in CONDITIONS if c in conditions],
         budget_usd=budget_usd,
         spent_usd=breakdown.total_usd,
         stopped_by_budget=stopped,
@@ -352,7 +475,11 @@ async def run_answer_check(
 
 def report_stem(report: AnswerReport) -> str:
     return answer_stem(
-        date.fromisoformat(report.date), report.model, report.reasoning, report.sources
+        date.fromisoformat(report.date),
+        report.model,
+        report.reasoning,
+        report.sources,
+        report.conditions,
     )
 
 
@@ -371,7 +498,7 @@ def answer_to_json(report: AnswerReport) -> str:
 
 
 def _acc(tally: Tally) -> str:
-    return "n/d" if tally.accuracy is None else _pct(tally.accuracy)
+    return "n/a" if tally.accuracy is None else _pct(tally.accuracy)
 
 
 def _rows(groups: dict[str, Tally]) -> list[list[str]]:
@@ -380,53 +507,103 @@ def _rows(groups: dict[str, Tally]) -> list[list[str]]:
 
 def answer_to_markdown(report: AnswerReport) -> str:
     m = report.metrics
-    header = ["Groupe", "Appels", "Justes", "Exactitude"]
+    header = ["Group", "Calls", "Correct", "Accuracy"]
     cost = report.cost_per_call_usd
-    longest = m.single_longest
-    return "\n".join(
-        [
-            f"# Test de réponse, suite `{report.suite}`",
+    lines = [
+        f"# Answer check, suite `{report.suite}`",
+        "",
+        f"- Date: {report.date}",
+        f"- Model: `{report.model}`",
+        f"- Reasoning: {report.reasoning or 'model default'}",
+        "- Sources: " + ", ".join(f"`{s}`" for s in report.sources),
+        f"- Shuffle seed: {report.seed}",
+        "- Conditions: " + ", ".join(f"`{c}`" for c in report.conditions),
+        f"- Calls: {report.calls}",
+        f"- Errors: {m.errors}",
+        f"- Total cost: {_usd(report.spent_usd)}",
+        f"- Cost per call: {_usd(cost)}",
+        f"- Budget cap: {report.budget_usd:.4f} $ ("
+        + ("reached, check stopped" if report.stopped_by_budget else "not reached")
+        + ")",
+        "",
+    ]
+    if "options_only" in report.conditions:
+        lines += [
+            "## Options only",
             "",
-            f"- Date : {report.date}",
-            f"- Modèle : `{report.model}`",
-            f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
-            "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
-            f"- Graine du mélange : {report.seed}",
-            f"- Appels : {report.calls}",
-            f"- Erreurs : {m.errors}",
-            f"- Coût total : {_usd(report.spent_usd)}",
-            f"- Coût par appel : {_usd(cost)}",
-            f"- Plafond : {report.budget_usd:.4f} $ ("
-            + ("atteint, test interrompu" if report.stopped_by_budget else "non atteint")
-            + ")",
+            "Caution: a score above chance mixes how guessable the questions are with the "
+            "model's general knowledge.",
             "",
-            "## Options seules",
+            f"Overall accuracy: {_acc(m.options_only)} over {m.options_only.total} calls. "
+            f"Chance gives {_pct(CHANCE_SINGLE)} for a single-answer question "
+            "with four options.",
             "",
-            "Attention : un score au-dessus du hasard mêle la devinabilité des questions et la "
-            "culture générale du modèle.",
-            "",
-            f"Exactitude globale : {_acc(m.options_only)} sur {m.options_only.total} appels. "
-            f"Le hasard donne {_pct(CHANCE_SINGLE)} pour une question à réponse unique "
-            "à quatre options.",
-            "",
-            "### Par type",
+            "### By type",
             "",
             *_table(header, _rows(m.by_type)),
-            "### Par difficulté",
+            "### By difficulty",
             "",
             *_table(header, _rows(m.by_difficulty)),
-            "### Réponse unique : la bonne réponse est-elle l'option la plus longue ?",
+            "### Single answer: is the correct answer the longest option?",
             "",
-            "Égalités comprises dans « longest ».",
+            "Ties count as `longest`.",
             "",
-            *_table(header, _rows(longest)),
-            "## Un seul passage",
+            *_table(header, _rows(m.single_longest)),
+        ]
+    if "single_passage" in report.conditions:
+        lines += [
+            "## A single passage",
             "",
-            f"- Questions difficiles citant au moins deux passages : {m.single_passage_questions}",
-            f"- Dont tous les appels ont été jugés : {m.single_passage_fully_judged}",
-            f"- Résolues avec au moins un passage seul : {m.single_passage_solved}",
-            f"- Exactitude par appel : {_acc(m.single_passage_calls)} "
+            f"- Hard questions citing at least two passages: {m.single_passage_questions}",
+            f"- Of which every call was judged: {m.single_passage_fully_judged}",
+            f"- Solved with at least one passage alone: {m.single_passage_solved}",
+            f"- Accuracy per call: {_acc(m.single_passage_calls)} "
             f"({m.single_passage_calls.correct} / {m.single_passage_calls.total})",
             "",
         ]
-    )
+    if "cited_passages" in report.conditions:
+        lines += [
+            "## All cited passages together (necessity)",
+            "",
+            "Hard questions citing at least two passages, with all their cited passages. "
+            "A hard question combines facts from distinct passages: with only one of "
+            "its passages, the model should fail more often than with all of them.",
+            "",
+            f"- Accuracy with all passages: {_acc(m.cited_passages)} "
+            f"({m.cited_passages.correct} / {m.cited_passages.total})",
+            f"- Accuracy with a single passage, per call: {_acc(m.single_passage_calls)} "
+            f"({m.single_passage_calls.correct} / {m.single_passage_calls.total})",
+            f"- Solved with all passages and judged with each alone: {m.necessity_judged}",
+            f"- Of which no passage alone is enough (each needed): {m.necessity_each_needed}",
+            "",
+        ]
+    if "retrieved_passage" in report.conditions:
+        lines += [
+            "## Hurried reader: the passage closest to the stem",
+            "",
+            "The model gets the stem, the options and the single document passage closest "
+            "to the stem (embeddings). It should succeed less often from one level to the "
+            "next: easy, medium, hard.",
+            "",
+            f"Overall accuracy: {_acc(m.retrieved_passage)} over {m.retrieved_passage.total} "
+            "calls.",
+            "",
+            "### By difficulty",
+            "",
+            *_table(header, _rows(m.retrieved_passage_by_difficulty)),
+        ]
+    if "cited_sentence" in report.conditions:
+        lines += [
+            "## Cited sentence alone",
+            "",
+            "The model gets the stem, the options and only the question's quotes. "
+            "An easy question should be solved this way: a failure flags a quote that "
+            "does not hold the answer, or an ambiguous question.",
+            "",
+            f"Overall accuracy: {_acc(m.cited_sentence)} over {m.cited_sentence.total} calls.",
+            "",
+            "### By difficulty",
+            "",
+            *_table(header, _rows(m.cited_sentence_by_difficulty)),
+        ]
+    return "\n".join(lines)

@@ -88,6 +88,23 @@ async def test_unhandled_exception_is_generic_500(tclient: httpx.AsyncClient) ->
     assert errors[0]["log_level"] == "error"
 
 
+async def test_unhandled_exception_is_logged_once_and_stays_inside_the_app() -> None:
+    # Starlette's ServerErrorMiddleware re-raises after its handler: uvicorn then logged the
+    # same error a second time, as multiline plain text in the middle of the JSON log.
+    s = Settings(
+        _env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=[hash_api_key(KEY)]
+    )
+    transport = httpx.ASGITransport(app=_build(s))  # raises whatever escapes the app
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        with structlog.testing.capture_logs() as logs:
+            r = await c.get("/crash")
+    assert r.status_code == 500 and r.json()["code"] == "internal_error"
+    assert r.headers["x-request-id"] == r.json()["instance"]
+    assert [e["event"] for e in logs if e["log_level"] == "error"] == ["unhandled_exception"]
+    [access] = [e for e in logs if e["event"] == "request"]
+    assert access["status"] == 500
+
+
 async def test_validation_error_does_not_echo_input(tclient: httpx.AsyncClient) -> None:
     r = await tclient.post("/echo", json={"n": "DOCUMENT-TEXT-SECRET"})
     assert r.status_code == 422
@@ -113,7 +130,7 @@ async def test_protected_route_requires_bearer(tclient: httpx.AsyncClient) -> No
     assert ok.json() == {"key_id": hash_api_key(KEY)[:8]}
 
 
-# Every domain error of DESIGN section 12.4, with its stable code and HTTP status.
+# Every domain error of docs/api.md#errors, with its stable code and HTTP status.
 DOMAIN_ERRORS = [
     ("InvalidRequest", "invalid_request", 400),
     ("PayloadTooLarge", "payload_too_large", 413),
@@ -123,10 +140,15 @@ DOMAIN_ERRORS = [
     ("DocumentTooShort", "document_too_short", 422),
     ("PdfNoTextLayer", "pdf_no_text_layer", 422),
     ("PdfUnreadable", "pdf_unreadable", 422),
+    ("DocumentUnreadable", "document_unreadable", 422),
+    ("NoTextDetected", "no_text_detected", 422),
+    ("UrlNotAllowed", "url_not_allowed", 422),
     ("FocusEmpty", "focus_empty", 422),
     ("NoValidQuestion", "no_valid_question", 422),
+    ("UrlFetchFailed", "url_fetch_failed", 502),
     ("UpstreamUnavailable", "upstream_unavailable", 503),
     ("CreditLimitReached", "credit_limit_reached", 503),
+    ("UrlTimeout", "url_timeout", 504),
 ]
 
 

@@ -1,4 +1,4 @@
-"""Run-scoped control objects of the generation graph (DESIGN section 7.3).
+"""Run-scoped control objects of the generation graph (docs/architecture.md#control-objects).
 
 They live in the LangGraph run context, never in the graph state: they are shared by every
 slot of a run and are not serializable. The graph only touches them from async callables, which
@@ -7,6 +7,7 @@ defense in depth for any caller running in a worker thread.
 """
 
 import asyncio
+import math
 import random
 import threading
 import time
@@ -30,7 +31,11 @@ from quiztonic.generation.schemas import CandidateQuestion
 from quiztonic.llm.port import ModelSet
 from quiztonic.retrieval.index import PassageIndex
 
+# Cosine similarity of two "stem + correct answers" embeddings above which the later question
+# is a duplicate (§9.4).
 DUPLICATE_THRESHOLD = 0.92
+# One embeddings call answers in well under a second; past this, the check is skipped (§9.4).
+DUPLICATE_CHECK_TIMEOUT_S = 10.0
 
 
 class AttemptBudget:
@@ -48,6 +53,7 @@ class AttemptBudget:
         self._lock = threading.Lock()
 
     def try_acquire(self) -> bool:
+        """Take one attempt from the budget; False once it is spent."""
         with self._lock:
             if self._used >= self._total:
                 return False
@@ -79,6 +85,8 @@ class Deadline:
 
 @dataclass(frozen=True)
 class AcceptedQuestion:
+    """A verified question with its resolved citations, as the collector recorded it."""
+
     slot: Slot
     candidate: CandidateQuestion
     citations: list[Citation]
@@ -92,7 +100,7 @@ class SlotResult(BaseModel):
     attempts: int
     failures: list[FailureCode]
     upstream_errors: int  # provider-side failures: upstream errors and model-call timeouts
-    blind_checks: int = 0  # candidates sent to the blind solver (DESIGN section 9.3)
+    blind_checks: int = 0  # candidates sent to the blind solver (docs/verification.md#blind-check)
     blind_failures: int = 0  # blind calls that failed, timed out or returned unusable output
     history: list[AttemptRecord] = []  # every failed attempt, in order
 
@@ -101,27 +109,42 @@ class ResultCollector:
     """Records questions as soon as they are accepted and rejects near-duplicates (§9.4).
 
     A hard deadline can stop the graph at any time: the questions recorded here are never lost.
+    ``check_timeout_s`` bounds the embeddings call of the duplicate check, as does the time left.
     """
 
-    def __init__(self, index: PassageIndex, threshold: float = DUPLICATE_THRESHOLD) -> None:
+    def __init__(
+        self,
+        index: PassageIndex,
+        threshold: float = DUPLICATE_THRESHOLD,
+        check_timeout_s: float = DUPLICATE_CHECK_TIMEOUT_S,
+    ) -> None:
         self._index = index
         self._threshold = threshold
+        self.check_timeout_s = check_timeout_s
         self._lock = asyncio.Lock()
         self._vectors: list[NDArray[np.float64]] = []
         self.accepted: list[AcceptedQuestion] = []
+        self.unchecked = 0  # questions accepted without the duplicate check (§9.4)
 
     async def try_accept(
-        self, slot: Slot, candidate: CandidateQuestion, citations: list[Citation]
+        self,
+        slot: Slot,
+        candidate: CandidateQuestion,
+        citations: list[Citation],
+        *,
+        remaining_s: float = math.inf,
     ) -> bool:
         """Accept the question unless its "stem + correct answers" is too close to one accepted.
 
         The embedding is computed before taking the lock so that slots do not wait on each
-        other's embedding calls; the lock covers the compare-then-append section.
+        other's embedding calls; the lock covers the compare-then-append section. The call gets
+        ``check_timeout_s``, or ``remaining_s`` (the deadline's time left) if that is shorter:
+        it raises ``TimeoutError`` past it, and the provider's errors as they come.
         """
         correct = " ".join(candidate.options[i] for i in candidate.correct_indices)
-        vector = np.asarray(
-            await self._index.embed(f"{candidate.stem} {correct}"), dtype=np.float64
-        )
+        async with asyncio.timeout(max(min(self.check_timeout_s, remaining_s), 0.0)):
+            raw = await self._index.embed(f"{candidate.stem} {correct}")
+        vector = np.asarray(raw, dtype=np.float64)
         norm = float(np.linalg.norm(vector))
         if norm > 0:
             vector = vector / norm
@@ -131,6 +154,14 @@ class ResultCollector:
             self._vectors.append(vector)
             self.accepted.append(AcceptedQuestion(slot, candidate, citations))
             return True
+
+    async def accept_unchecked(
+        self, slot: Slot, candidate: CandidateQuestion, citations: list[Citation]
+    ) -> None:
+        """Accept a verified question whose duplicate check could not run (§9.4)."""
+        async with self._lock:
+            self.accepted.append(AcceptedQuestion(slot, candidate, citations))
+            self.unchecked += 1
 
     def accepted_per_zone(self) -> dict[int, int]:
         return dict(Counter(question.slot.zone_id for question in self.accepted))
@@ -156,7 +187,7 @@ class GenerationContext:
     rng: random.Random  # seeded: drives the initial slot plan only
     # First credit-limit error of the run: no attempt starts after it (it cannot be retried).
     credit_limit_error: CreditLimitReached | None = None
-    # Batch generation (DESIGN C-38): slot id -> the task writing the first candidates of its
+    # Batch generation (C-38): slot id -> the task writing the first candidates of its
     # group. Filled by ``plan`` for the initial wave only; empty when ``batch_size`` is 1.
     first_candidates: dict[str, asyncio.Task[dict[str, CandidateQuestion]]] = field(
         default_factory=dict, repr=False, compare=False

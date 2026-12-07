@@ -1,8 +1,8 @@
 """Offline retrieval check: does the verifier's top-k evidence hold what a question needs?
 
 The verifier gets the cited passages plus the top-k passages of the whole document for each
-"stem + option" query (DESIGN §5.3). This module measures, on recorded questions and with
-embeddings only (no chat model), how often that evidence holds:
+"stem + option" query (docs/retrieval.md#three-uses-of-search). This module measures, on
+recorded questions and with embeddings only (no chat model), how often that evidence holds:
 
 - the passages the question cites (citation recall, per question and per correct option);
 - the passages a verifier that saw the whole document used to judge each option (oracle
@@ -510,26 +510,26 @@ def write_retrieval_reports(report: RetrievalReport, out_dir: Path) -> None:
 
 
 def _rate(value: float | None) -> str:
-    return "n/d" if value is None else _pct(value)
+    return "n/a" if value is None else _pct(value)
 
 
 def _num(value: float | None, digits: int = 1) -> str:
-    return "n/d" if value is None else f"{value:,.{digits}f}".replace(",", " ")
+    return "n/a" if value is None else f"{value:,.{digits}f}".replace(",", " ")
 
 
 def _recall_table(rows: Sequence[RecallRow], first: str) -> list[str]:
     return _table(
         [
             first,
-            "Méthode",
+            "Method",
             "k",
             "Questions",
-            "Citations trouvées",
-            "Questions couvertes",
-            "Bonne réponse trouvée par sa requête",
-            "Passages envoyés",
-            "Caractères envoyés",
-            "Caractères du document",
+            "Citations found",
+            "Questions covered",
+            "Correct answer found by its query",
+            "Passages sent",
+            "Characters sent",
+            "Document characters",
         ],
         [
             [
@@ -551,66 +551,65 @@ def _recall_table(rows: Sequence[RecallRow], first: str) -> list[str]:
 
 def retrieval_to_markdown(report: RetrievalReport) -> str:
     lines = [
-        f"# Rappel des preuves du vérifieur, suite `{report.suite}`",
+        f"# Verifier evidence recall, suite `{report.suite}`",
         "",
-        f"- Date : {report.date}",
-        f"- Modèle d'embeddings : `{report.embeddings_model}`",
-        "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
-        f"- Questions acceptées analysées : {report.questions}",
-        f"- Candidates rejetées analysées : {report.rejected_questions}",
-        f"- Coût (embeddings) : {report.spent_usd:.6f} $",
+        f"- Date: {report.date}",
+        f"- Embeddings model: `{report.embeddings_model}`",
+        "- Sources: " + ", ".join(f"`{s}`" for s in report.sources),
+        f"- Accepted questions analysed: {report.questions}",
+        f"- Rejected candidates analysed: {report.rejected_questions}",
+        f"- Cost (embeddings): {report.spent_usd:.6f} $",
         "",
-        "Une citation est trouvée si son passage, ou un autre passage qui contient l'extrait, "
-        "figure dans l'union des k premiers passages des requêtes « énoncé + option ». Les "
-        "passages cités sont toujours fournis au vérifieur à part : une citation manquée ne le "
-        "prive donc pas de cette preuve, mais mesure ce que la recherche retrouve seule.",
+        "A citation is found if its passage, or another passage that holds the quote, is in "
+        'the union of the top k passages of the "stem + option" queries. The cited passages '
+        "are always given to the verifier separately: a missed citation therefore does not "
+        "deprive it of that evidence, but measures what retrieval finds on its own.",
         "",
         "## Documents",
         "",
         *_table(
-            ["Document", "Passages", "Caractères", "Questions"],
+            ["Document", "Passages", "Characters", "Questions"],
             [
                 [f"`{d}`", str(v["passages"]), str(v["chars"]), str(v["questions"])]
                 for d, v in report.documents.items()
             ],
         ),
-        "## Documents réels",
+        "## Real documents",
         "",
-        *_recall_table(report.rows, "Portée"),
-        "## Candidates rejetées par le vérifieur de référence",
+        *_recall_table(report.rows, "Scope"),
+        "## Candidates rejected by the reference verifier",
         "",
-        f"{report.rejected_questions} candidates, toutes, puis celles rejetées sur `key_exact`. "
-        "Une recherche qui retrouve moins bien leurs citations que celles des questions "
-        "acceptées suggère que des preuves manquées causent des rejets.",
+        f"{report.rejected_questions} candidates, all of them, then those rejected on "
+        "`key_exact`. A retrieval that finds their citations less well than those of the "
+        "accepted questions suggests that missed evidence causes rejections.",
         "",
-        *_recall_table(report.rejected_rows, "Portée"),
-        "## Fenêtres de passages (documents plus courts simulés)",
+        *_recall_table(report.rejected_rows, "Scope"),
+        "## Passage windows (shorter documents simulated)",
         "",
-        "Chaque question est rejouée sur une fenêtre de N passages contigus qui contient tous ses "
-        "passages cités, à une position tirée au hasard ; les questions dont les citations "
-        "débordent la fenêtre en sont exclues, comme les documents qui ne la dépassent pas.",
+        "Each question is replayed on a window of N contiguous passages that holds all its "
+        "cited passages, at a random position; questions whose citations overflow the window "
+        "are excluded, as are documents that do not exceed it.",
         "",
-        *_recall_table(report.windows, "Fenêtre (passages)"),
+        *_recall_table(report.windows, "Window (passages)"),
     ]
-    lines += ["## Preuves du vérifieur en mode document entier", ""]
+    lines += ["## Verifier evidence in whole-document mode", ""]
     if report.oracle:
         lines += [
-            f"Rapports : {', '.join(f'`{s}`' for s in report.oracle_sources)} "
-            f"({report.oracle_questions} questions et candidates). Pour chaque verdict d'option, "
-            "les passages "
-            "que le vérifieur cite comme preuve hors des passages cités de la question : part "
-            "présente dans les k premiers passages (borne basse : un passage voisin peut porter "
-            "le même fait).",
+            f"Reports: {', '.join(f'`{s}`' for s in report.oracle_sources)} "
+            f"({report.oracle_questions} questions and candidates). For each option verdict, "
+            "the passages the verifier cites as evidence outside the question's cited "
+            "passages: share present in the top k passages (lower bound: a neighbouring "
+            "passage can hold the same fact).",
             "",
             *_table(
                 [
-                    "Méthode",
+                    "Method",
                     "k",
                     "Verdict",
                     "Verdicts",
                     "Passages",
-                    "Passages présents",
-                    "Verdicts entièrement couverts",
+                    "Passages present",
+                    "Verdicts fully covered",
                 ],
                 [
                     [
@@ -627,5 +626,5 @@ def retrieval_to_markdown(report: RetrievalReport) -> str:
             ),
         ]
     else:
-        lines += ["Aucun rapport fourni.", ""]
+        lines += ["No report given.", ""]
     return "\n".join(lines)

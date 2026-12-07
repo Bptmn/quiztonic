@@ -1,167 +1,160 @@
+<div align="center">
+
 # QuizTonic
 
-QuizTonic est une API Python qui génère des quiz à choix multiples vérifiés à partir d'un document (PDF, texte ou Markdown).
+[![CI](https://github.com/Bptmn/quiztonic/actions/workflows/ci.yml/badge.svg)](https://github.com/Bptmn/quiztonic/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)
 
-Chaque question cite le passage du document qui la justifie. Un second modèle, d'une autre famille, revérifie les réponses avant livraison.
-Quand ce vérifieur ne peut pas trancher sur une mauvaise réponse, un troisième modèle, qui ne connaît pas la bonne réponse, s'assure qu'aucune autre option n'est défendable ([DESIGN](DESIGN.md) §9.3).
-Le rapport de génération indique le coût réel, la couverture et les éventuels avertissements.
+**Verified multiple-choice quizzes from your documents, each answer backed by a quote.**
 
-- [PRD](PRD.md) : le produit (quoi et pourquoi)
-- [DESIGN](DESIGN.md) : l'architecture (comment)
-- [docs/STATUS.md](docs/STATUS.md) : où en est le projet ; [docs/README.md](docs/README.md) : index de toute la documentation
-- Documentation interactive de l'API : `/docs` (schéma brut : `/openapi.json`) une fois le serveur lancé
+A FastAPI + LangGraph service that turns a PDF, an office file, a book, subtitles, an image or a web page into a quiz whose every answer is quoted from the document and re-checked by a second model, for about two cents per ten questions.
 
-## Prérequis
+[Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
 
-- Docker (ou Python 3.14 et [uv](https://docs.astral.sh/uv/) pour lancer sans conteneur)
-- Une clé OpenRouter : `OPENROUTER_API_KEY` est **obligatoire**. Créez-la sur [openrouter.ai](https://openrouter.ai/keys) et fixez-lui une limite de crédit.
+</div>
 
-## Démarrage rapide
+## ✨ Features
 
-1. **Générer une clé client** (celle que vos intégrateurs enverront dans `Authorization: Bearer …`) :
+Unlike asking a chatbot for a quiz, QuizTonic proves each answer from the text, spreads the questions over the whole document, and tells you what each quiz cost.
 
-   ```bash
-   uv run quiztonic hash-key
-   ```
+- 📌 **Every answer is quoted**: the passage that proves it, word for word, located by page, slide, chapter or timestamp. A quote that is not in the document is rejected before anything else is paid for.
+- 🔍 **A second opinion on every question**: a model from another vendor family re-checks each answer, and a third one, blind to the answer key, checks the options the verifier could not settle.
+- 🗺️ **The whole document, not its first pages**: the document is split into as many zones as questions, so coverage is guaranteed by construction.
+- 🎚️ **Three difficulty levels**: recognize a fact, understand or apply a passage, combine two distinct places in the document.
+- 📄 **Many formats**: PDF (scans read by OCR), Word, PowerPoint, OpenDocument, EPUB, SRT and WebVTT subtitles, PNG, JPEG and WebP images, Markdown, plain text, a public web page. French and English documents.
+- 💸 **About $0.02 for 10 questions**, with the cost of each quiz reported per task, in real provider dollars, never a silent zero.
+- ⏱️ **Graceful limits**: a 120 s deadline yields a partial quiz with the questions already accepted; errors are RFC 9457 problems with stable codes.
+- 🐳 **One container, nothing stored**: no database, no document or quiz kept; your own OpenRouter key pays the model calls.
 
-   La commande affiche la clé (à transmettre au client, elle n'est montrée qu'une fois) et son empreinte SHA-256.
-   Ne mettez dans la configuration **que l'empreinte**, jamais la clé.
+## 🧭 How it works
 
-2. **Configurer** : copiez `.env.example` vers `.env`, puis renseignez au minimum :
+A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The models never choose the steps, so every stage's cost and failure mode are known:
 
-   ```dotenv
-   OPENROUTER_API_KEY=sk-or-...
-   QUIZTONIC_API_KEY_HASHES=<empreinte-1>,<empreinte-2>
-   ```
+1. **Read** (`ingestion/`): the text layer of each page, OCR by a vision model for pages without one, then sections and passages of 1,200 characters with absolute offsets.
+2. **Index** (`retrieval/`): an in-memory embeddings index of the passages, built for this request and thrown away after.
+3. **Plan** (`planner.py`): N equal zones for N questions, deterministic and seeded.
+4. **Solve each slot**, all in parallel (`solve_slot`):
+   - **generate** a question with its quotes;
+   - **precheck** in code: quotes exist verbatim, options are well formed, no reversed stem;
+   - **verify** with a model from another family, option by option, then aggregate the verdicts in code;
+   - **blind check** the options left undecided;
+   - **accept**, unless it duplicates another question, or **regenerate** with the reasons of the refusal.
+5. **Replan** (`replan`): replacement waves for the slots that failed, within a budget.
+6. **Assemble**: the quiz and its generation report (cost per task, coverage, warnings).
 
-   Les autres variables (modèles, échéance, plafonds, CORS, LangSmith) sont décrites dans `.env.example` et dans DESIGN §13.
+## 🧱 Architecture
 
-3. **Lancer** :
+One stateless API in one container:
 
-   ```bash
-   docker compose up -d --build
-   curl http://localhost:8000/v1/ready   # {"status":"ready"} une fois le catalogue OpenRouter validé
-   ```
+- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and a `/demo` test page with a review mode that keeps reviews on your machine.
+- **`service`**: `QuizService` chains ingestion, index and graph for one request.
+- **`generation`**: the LangGraph graph, prechecks, verifier, blind check, assembly.
+- **`ingestion`**, **`retrieval`**, **`llm`**: one reader per format, the passage index, the model port and OpenRouter adapter with routing per task and cost tracking.
 
-   Sans Docker : `make run` (ou `uv run --env-file .env uvicorn quiztonic.api.app:create_app --factory`).
-   Pour essayer la page de démo avec une clé jetable, sans toucher à `.env` : `make demo` (voir « Interface de test »).
-   Les variables `QUIZTONIC_*` et `OPENROUTER_API_KEY` sont lues dans `.env` par l'application elle-même, mais le SDK LangSmith ne lit que les vraies variables d'environnement :
-   hors Docker, chargez `.env` avec `uv run --env-file .env …` (ce que font `make run` et les cibles payantes `make quality-*` quand `.env` existe), sinon les `LANGSMITH_*` sont ignorées.
-   Avec Docker, `compose.yaml` charge déjà `.env`.
+Layers are enforced by a test: `domain` depends on nothing, the core never imports the API. The measurement tooling (`evals/`) is left out of the Docker image.
 
-4. **Générer un quiz** (remplacez `$KEY` par la clé client) :
+| Part | Built with |
+|---|---|
+| Graph | Python 3.14, LangGraph 1.x, LangChain core, Pydantic |
+| Models | OpenRouter, one model per task (generation, verification, blind check, OCR, embeddings); optional traces in LangSmith |
+| Reading | pypdfium2, python-docx, python-pptx, trafilatura, py3langid, Pillow |
+| Index | numpy (cosine similarity, per request) |
+| API | FastAPI, uvicorn, structlog |
+| Tooling | uv, ruff, mypy `--strict`, pytest (about 2,000 offline tests), Typer, Docker, gitleaks |
 
-   ```bash
-   # Depuis du Markdown ou du texte
-   curl -X POST http://localhost:8000/v1/quizzes \
-     -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
-     -d '{"source": {"type": "markdown", "text": "# Photosynthèse\n..."},
-          "options": {"count": 5, "difficulty": {"easy": 2, "medium": 2, "hard": 1}}}'
+## 📏 How quality is measured
 
-   # Depuis un fichier : PDF, Markdown (.md) ou texte (.txt)
-   curl -X POST http://localhost:8000/v1/quizzes/from-file \
-     -H "Authorization: Bearer $KEY" \
-     -F "file=@cours.pdf;type=application/pdf" \
-     -F 'options={"count": 5, "focus": {"pages": {"from": 1, "to": 3}}}'
-   ```
+Quality is not asserted, it is measured, and the unflattering results are published too.
 
-   Le format du fichier est reconnu à son contenu, pas à son type déclaré. Un format reconnu mais pas encore lu (Word, PowerPoint, image, RTF, HTML, sous-titres) reçoit une erreur 415 qui le nomme et liste les formats acceptés.
+| Bench | What it measures | Cost |
+|---|---|---|
+| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | about $0.08 (smoke) to $0.55 (dev) per run |
+| **Reading bench** ([`evals/datasets/corpus/`](evals/datasets/corpus/README.md)) | Reads files in every supported format, with no model, and flags any change in the extracted text. | free, offline |
 
-   La réponse contient `quiz` et `report`. L'en-tête `X-Trace-ID` (repris dans `report.trace_id`) identifie la trace LangSmith ; il figure aussi sur les réponses d'erreur dès que la génération a commencé.
-   Les erreurs suivent la RFC 9457 (`application/problem+json`) avec un champ `code` stable (DESIGN §12.4). Un champ inconnu dans la requête est refusé (422 `validation_error`), un corps qui n'est pas du JSON aussi (400 `invalid_request`).
+Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays model calls already paid for, and every conclusion lives in a dated report in [`evals/results/`](evals/results/README.md).
 
-La génération est synchrone : une requête peut durer plusieurs dizaines de secondes (échéance serveur : 120 s par défaut).
+**Current `dev` reference** (2026-12-07, default configuration, three runs of 16 documents):
 
-## Interface de test
+| Metric | Value |
+|---|---|
+| Questions delivered | 544 / 545 |
+| Cost per delivered question | about $0.002 |
+| Slowest quiz of a run | 81 s on average (target: 90 s) |
 
-Une page minimale est servie par l'API elle-même sur `/demo` (la racine `/` y redirige).
+**Against a single LLM call** given the whole document and the same rules ([PLAIN_LLM.md](evals/results/bench-v1/PLAIN_LLM.md), 2026-12-04):
 
-### En une commande
+| | QuizTonic | Claude Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
+|---|---|---|---|---|
+| Correct key (judge, 20 questions, ±15 pts) | 95 % | 100 % | 100 % | 95 % |
+| Quotes found verbatim | 100 % | 99.6 % | 99.0 % | 93.8 % |
+| Document coverage | **88 %** | 74 % | 84 % | 72 % |
+| Correct answer in first position (chance: 25 %) | 14 % | 39 % | 87 % | 24 % |
+| Cost per question | $0.0025 | $0.0007 | $0.0003 | $0.0048 |
 
-```bash
-make demo
-```
+What this says: a good small model with good instructions already writes correct, well-cited questions, for 3 to 8 times less. QuizTonic's measured edge is coverage, guaranteed quotes, no position bias, and resilience to a weaker model. Whether verification makes answers more correct is **not yet proven** at this sample size.
 
-`make demo` lance `./start_demo.sh`, qui :
+**Known weaknesses**, measured:
 
-1. vérifie que `uv` est installé, que `.env` existe (sans en lire le contenu) et que le port est libre. Si le port est pris, le script dit qui l'occupe, par exemple le conteneur `docker compose`, et propose de l'arrêter ou de changer de port ;
-2. génère une **clé client éphémère** avec `quiztonic hash-key --plain`. Seule son empreinte est transmise au serveur, par variable d'environnement : elle remplace pour ce serveur les empreintes de `.env`, qui n'est jamais modifié ;
-3. lance uvicorn sur `127.0.0.1`, avec rechargement à chaque modification de `src/`. Le serveur reçoit `.env` par `uv run --env-file`, donc les `LANGSMITH_*` sont prises en compte ;
-4. attend `/v1/ready`, puis vérifie gratuitement que la clé est acceptée : une requête vide est refusée en 422, sans appel de modèle ;
-5. affiche l'adresse de la page et la clé, qu'il copie aussi dans le presse-papiers (`pbcopy` sur macOS), puis ouvre la page dans le navigateur ;
-6. affiche les journaux du serveur en direct, en lignes lisibles et colorées ;
-7. au **Ctrl+C**, arrête uvicorn et tous ses processus, puis libère le port. La clé éphémère cesse alors de fonctionner.
+- **Hard questions** cite two distinct passages, as required, but only about 8 % need genuine multi-step reasoning.
+- **Quotes do not fully prove the answer** in about 10 % of hard questions, down from 30 % with the current generation rule; the target is 3 %.
+- **Easy questions are guessable**: about 8 in 10 can be answered from the options alone.
 
-Options : `make demo PORT=8001` (ou `./start_demo.sh --port 8001`) pour un autre port, `ARGS=--no-open` (ou `--no-open`) pour ne pas ouvrir le navigateur. La variable `READY_TIMEOUT` règle le délai d'attente du serveur (60 s par défaut) et `NO_COLOR=1` retire les couleurs.
+Current figures and pending decisions: [docs/status.md](docs/status.md).
 
-### À la main
+## 🚀 Quick start
 
-Lancez le serveur (`make run` ou `docker compose up`), puis ouvrez <http://localhost:8000/demo>. Il vous faut alors une clé client dont l'empreinte figure dans `QUIZTONIC_API_KEY_HASHES` (étape 1 du démarrage rapide).
+**Not a developer?** The [tester guide](docs/tester-guide.md) walks you through it step by step, and explains how to send feedback without sharing your documents.
 
-### Utiliser la page
-
-1. Collez la **clé client** : celle qu'affiche `make demo`, ou la vôtre.
-2. Choisissez un fichier : un **PDF** (ses pages scannées ou sans texte sont lues par OCR, 30 au plus), ou un fichier **Markdown** (`.md`) ou **texte** (`.txt`), que la page lit et envoie en JSON à `POST /v1/quizzes`. Vous pouvez aussi coller un texte ou du Markdown (500 caractères minimum).
-3. Réglez le nombre de questions, la part de questions à réponses multiples et la langue, puis cliquez sur **Générer le quiz**.
-
-Le quiz s'affiche avec un résumé du rapport (questions livrées, coût réel, latence, couverture, avertissements avec les pages PDF concernées, trace). Pour chaque question, cochez vos réponses puis **Corriger** : la page montre les bonnes réponses, l'explication et les extraits cités avec leur page. La réponse brute de l'API reste consultable en JSON.
-
-La page n'est qu'un client de l'API : elle appelle `POST /v1/quizzes` et `POST /v1/quizzes/from-file` avec votre clé, sans logique côté serveur. Elle ne charge aucune ressource externe et n'apparaît pas dans le contrat OpenAPI. Pour la désactiver (par exemple sur une instance publique) : `QUIZTONIC_DEMO_ENABLED=false`.
-
-## État du projet
-
-Le MVP est livré : ses critères de sortie ([PRD](PRD.md) §10.2) ont été vérifiés le 2026-11-27, et la CI (lint, typage, tests, scan de secrets, build Docker) tourne sur chaque pull request.
-L'état à jour (versions du PRD et de DESIGN, modèles par défaut, mesures de référence, décisions en attente) est dans [`docs/STATUS.md`](docs/STATUS.md).
-Le bilan du MVP et ses premières mesures sont archivés dans [`docs/MVP.md`](docs/MVP.md).
-
-### Deux bancs de mesure
-
-Depuis le 2026-12-04, deux outils mesurent QuizTonic, chacun nommé par ce qu'il teste :
-
-| Banc | Ce qu'il mesure | Commandes | Coût |
-|---|---|---|---|
-| **Banc qualité** | Génère des quiz sur un jeu figé de documents et mesure leur qualité | `make quality-verify`, `make quality-estimate` ; `make quality-smoke`, `make quality-dev`, `make quality-test` ; `make quality-compare` (`quiztonic quality …`) | gratuit pour vérifier et comparer ; ≈ 0,08 $ (smoke) à ≈ 0,55 $ (dev) par mesure |
-| **Banc lecture** | Lit des fichiers de tous formats, sans modèle, et vérifie que le texte extrait n'a pas changé | `make reading-fetch`, `make reading-check`, `make reading-bench-check` (`quiztonic reading check`) | gratuit, hors ligne |
-
-Les anciens noms (`make bench-*`, `make corpus`, `make corpus-check`, `quiztonic bench`, `make eval`) marchent encore pendant une version, avec un avertissement. Les suites d'évaluation `mini`, `fiction` et `long` sont retirées : leurs documents font partie du banc qualité.
-
-Le banc qualité est un **benchmark figé**, en service depuis le 2026-12-03 : [`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md), 33 documents (75 % des questions en français, 2 à 86 pages), un jeu `dev` pour régler et un jeu `test` réservé aux jalons. Chaque fichier est épinglé par son empreinte, et une modification fait échouer les tests. `make quality-compare` dit si l'écart entre deux runs dépasse le bruit. L'approche est expliquée simplement dans [`docs/BENCHMARK.md`](docs/BENCHMARK.md). La méthode et ses sources sont dans [`docs/research/BENCHMARK_STRATEGY.md`](docs/research/BENCHMARK_STRATEGY.md), l'historique des runs dans `evals/results/bench-v1/HISTORY.md` et la première mesure dans [`evals/results/bench-v1/REFERENCE.md`](evals/results/bench-v1/REFERENCE.md).
-Depuis le 2026-12-04, les mesures coûtent moins cher : `quiztonic quality run` n'appelle le juge qu'avec `--judge` (≈ 0,024 $ par question), et rejouent depuis un cache local (`.cache/quiztonic/`) les appels de modèle déjà payés, avec leur coût et leur durée d'origine. Les rapports gardent ainsi le coût réel du produit et donnent à côté la dépense effective du run ; `--no-cache` repaie chaque appel. Après un changement du seul vérifieur, une relance ne paie que la vérification ([DESIGN](DESIGN.md) C-30).
-
-## Où vont vos données
-
-QuizTonic ne stocke rien : ni le document, ni le quiz, ni les clés en clair. Le contenu du document transite néanmoins par des tiers :
-
-- **OpenRouter**, qui le transmet aux fournisseurs des modèles configurés (génération, vérification, contrôle à l'aveugle, embeddings, et OCR, qui reçoit l'image des pages PDF sans texte exploitable).
-  QuizTonic envoie par défaut la politique `data_collection: deny` (les fournisseurs qui conservent ou entraînent sur les données sont exclus) ;
-  `QUIZTONIC_OPENROUTER_ZDR=true` restreint en plus aux fournisseurs en rétention zéro (ZDR).
-- **LangSmith**, uniquement si le traçage est actif (`LANGSMITH_TRACING=true`) : les prompts (extraits du document) et les réponses des modèles y sont enregistrés,
-  avec une conservation de 14 jours sur l'offre gratuite, à raison d'une trace par quiz généré. Sans cette variable, aucun appel n'est fait vers LangSmith.
-  Les commandes de mesure (`quiztonic quality`, rejeux) ne tracent jamais, même avec cette variable, sauf si on leur passe `--langsmith`.
-  Les étapes d'ingestion et d'indexation n'y envoient qu'un résumé (type, tailles, empreinte), jamais le texte complet du document.
-- Les logs de QuizTonic (JSON sur la sortie standard) ne contiennent ni texte de document ni clé.
-
-### Configurer LangSmith
-
-```dotenv
-LANGSMITH_TRACING=true
-LANGSMITH_API_KEY=lsv2_...
-LANGSMITH_PROJECT=quiztonic
-# Région UE uniquement ; laisser vide pour la région US par défaut (https://api.smith.langchain.com)
-LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com
-```
-
-La clé doit appartenir à la région de `LANGSMITH_ENDPOINT` : une clé créée sur `eu.smith.langchain.com` est refusée (HTTP 401) par le point d'accès US, et inversement.
-Hors Docker, ces variables ne sont prises en compte que si `.env` est chargé dans l'environnement (`uv run --env-file .env …`, `make run`, `make quality-*`).
-`LANGSMITH_TRACING=true` trace l'API, une trace par quiz. Les commandes `quiztonic` qui appellent des modèles ne tracent que si on leur passe `--langsmith` (par exemple `make quality-smoke ARGS=--langsmith`) : une trace par document pour les runs du banc qualité, une par commande pour les rejeux.
-Sans cette option, elles n'envoient rien, ce qui évite d'épuiser le quota gratuit (environ 5 000 traces par mois).
-
-## Développement
+You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 itself) or Docker, and an [OpenRouter](https://openrouter.ai/keys) key **with a credit limit**: every quiz is paid with it.
 
 ```bash
-make install               # dépendances, puis hooks pre-commit (ruff, gitleaks)
-make lint typecheck test   # ruff, shellcheck, mypy --strict, pytest (aucun appel réseau)
+git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
+cp .env.example .env         # then set OPENROUTER_API_KEY, nothing else
+make demo                    # throwaway client key, opens http://127.0.0.1:8000/demo
 ```
 
-Le contrat OpenAPI est figé dans `tests/api/openapi.snapshot.json` ; après un changement voulu :
-`UPDATE_SNAPSHOT=1 uv run pytest tests/api/test_openapi_contract.py`.
+`make demo` creates a client key that lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace.
+
+With Docker, or to call the API directly:
+
+```bash
+docker compose run --rm api quiztonic hash-key   # prints a client key once, and its SHA-256
+# put only the hash in .env: QUIZTONIC_API_KEY_HASHES=<hash>
+docker compose up -d --build
+curl -X POST http://localhost:8000/v1/quizzes/from-file \
+  -H "Authorization: Bearer $KEY" \
+  -F "file=@course.pdf;type=application/pdf" \
+  -F 'options={"count": 5}'
+```
+
+The interactive API contract is served at `/docs`. A quiz takes tens of seconds and costs about $0.02 for 10 questions, plus about $0.0015 per page read by OCR.
+
+## 🔒 Security
+
+- **Nothing stored**: no document, no quiz, no client key in clear (only SHA-256 hashes, in the environment).
+- **Models asked to keep nothing**: every call goes through OpenRouter with `data_collection: deny`; `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers. LangSmith tracing is off by default; when on, traces keep steps, models, verdicts, tokens and costs, and every text that may come from the document is replaced by its length (`QUIZTONIC_TRACE_CONTENT=masked`; `full` sends it whole, for debugging on your own documents).
+- **Hostile files**: archive checks before any office or book parser, caps on pages, characters, XML nodes and HTML tags, DRM refused.
+- **Web pages**: public addresses only (SSRF guard on every redirect), HTML only, 5 MB and 10 s at most, no cookies.
+- **Document text is untrusted**: delimited as data in the prompts; logs never contain document content or keys, and tests check it.
+- **Secrets out of the repository**: gitleaks in pre-commit and CI; spend capped by your OpenRouter key's credit limit.
+
+Report a vulnerability privately: [SECURITY.md](SECURITY.md).
+
+## 📚 Documentation
+
+Start with the guide; the other pages are exhaustive on purpose, for the AI agents that work on the project.
+
+| Doc | Contents |
+|---|---|
+| [`docs/README.md`](docs/README.md) | The guide: each part explained, with its choices |
+| [`docs/index.md`](docs/index.md) | The agents' map: every page and the code's layout |
+| [`docs/status.md`](docs/status.md) | Where the project stands: defaults, references, pending decisions |
+| [`docs/decisions.md`](docs/decisions.md) | Each lasting choice and its reason |
+| [`docs/tester-guide.md`](docs/tester-guide.md) | Trying QuizTonic as a non-developer |
+| [`evals/results/`](evals/results/README.md) | Every measurement and its conclusion |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) | Contributing, with or without a coding agent |
+
+## 📝 License
+
+Code: [MIT](LICENSE). Benchmark and corpus documents keep their own licences (CC0, CC BY, CC BY-SA for some data files, Licence Ouverte, public domain), with attribution in each dataset's `LICENSE.md`.

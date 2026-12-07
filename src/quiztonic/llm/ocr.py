@@ -8,7 +8,7 @@ image turned upright when the model said the page was turned, else at a slightly
 temperature, which breaks most loops. A page with no usable answer after that, or still
 running when the budget runs out, is reported as failed and adds no text: the request goes on
 with the other pages. Only a credit limit stops the whole OCR, as it stops the whole request
-elsewhere (DESIGN C-13). Network retries (5xx, connection errors) happen inside the client;
+elsewhere (C-13). Network retries (5xx, connection errors) happen inside the client;
 the second call also covers a rate limit (429) or a provider error, never another 4xx.
 """
 
@@ -33,7 +33,7 @@ from quiztonic.png import rotate_png
 
 logger = structlog.get_logger("quiztonic.ocr")
 
-OCR_TEMPERATURE = 0.0  # a transcription, not a creation (PRD D13)
+OCR_TEMPERATURE = 0.0  # a transcription, not a creation (D13)
 # The second call of a rejected page: a little randomness breaks a repetition loop, while
 # staying a transcription (olmOCR raises it step by step up to 1.0 over 8 tries).
 RETRY_TEMPERATURE = 0.3
@@ -110,6 +110,8 @@ def ocr_messages(image_png: bytes) -> list[BaseMessage]:
 
 @dataclass(frozen=True)
 class OcrRun:
+    """The transcripts of an OCR phase and how long it took (for logs and traces)."""
+
     transcripts: OcrTranscripts
     elapsed_s: float
 

@@ -140,6 +140,15 @@ async def test_with_tracker_returns_copy_using_new_tracker() -> None:
         (402, "secret input text", CreditLimitReached, 1),
         (403, '{"error": {"message": "Key limit exceeded"}}', CreditLimitReached, 1),
         (403, "secret input text", UpstreamUnavailable, 1),
+        # Only the error message counts, never the input a moderation refusal echoes back.
+        (
+            403,
+            '{"error": {"message": "Input flagged", "metadata": {"flagged_input": '
+            '"secret input text: the key limit and credit limit of a card"}}}',
+            UpstreamUnavailable,
+            1,
+        ),
+        (403, "Key limit exceeded, but not as JSON", UpstreamUnavailable, 1),
         (408, "secret input text", UpstreamUnavailable, 3),
         (429, "secret input text", UpstreamUnavailable, 3),
         (503, "secret input text", UpstreamUnavailable, 3),

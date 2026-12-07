@@ -20,8 +20,37 @@ class CandidateQuestion(BaseModel):
     citations: list[CandidateCitation]
 
 
+class GridFact(BaseModel):
+    passage_id: str
+    fact: str
+
+
+class PlannedDistractor(BaseModel):
+    option: str
+    ruled_out_by_fact_a: bool
+    ruled_out_by_fact_b: bool
+
+
+class _HardGrid(BaseModel):
+    """The plan of a hard question, filled before the question itself (C-53)."""
+
+    fact_a: GridFact
+    fact_b: GridFact
+    bridge: str
+    distractor_plan: list[PlannedDistractor]
+
+
+class HardCandidateQuestion(CandidateQuestion, _HardGrid):
+    """A hard candidate that starts with its grid (setting ``hard_grid``, C-53).
+
+    The base order puts the grid's fields first in the JSON schema, so the model plans the two
+    facts, their combination and each distractor's role before it writes the question. It is a
+    ``CandidateQuestion``: everything after the grid precheck reads it as one.
+    """
+
+
 class CandidateBatch(BaseModel):
-    """Batch generation (DESIGN C-38): one question per slot of the request, in slot order."""
+    """Batch generation (C-38): one question per slot of the request, in slot order."""
 
     questions: list[CandidateQuestion]
 

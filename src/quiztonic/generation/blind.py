@@ -1,4 +1,4 @@
-"""Blind check of undetermined options (rule (b), DESIGN section 9.3).
+"""Blind check of undetermined options (rule (b), docs/verification.md#blind-check).
 
 When the verifier confirms the key but cannot determine a distractor, a model of a third family
 reads the stem, the type, the options (shuffled, so the position of the key carries no signal) and

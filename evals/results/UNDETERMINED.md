@@ -1,372 +1,374 @@
-# Options indéterminables : que faire quand le vérifieur ne tranche pas ? (2026-12-03)
+# Undeterminable options: what to do when the verifier cannot decide? (2026-12-03)
 
-> **État au 2026-12-04** : historique — cette étude a conduit à la règle (b), en production depuis DESIGN 0.18 (C-26) ; sa mesure sur le banc qualité est dans [`bench-v1/RULE_B.md`](bench-v1/RULE_B.md). Les chiffres d'ici portent sur les suites `mini`, `fiction` et `long`, retirées depuis.
+> **Status as of 2026-12-04:** historical. This study led to rule (b), in production since DESIGN 0.18 ([C-26](../../docs/decisions.md)); its measurement on the quality bench is in [`bench-v1/RULE_B.md`](bench-v1/RULE_B.md). The figures here concern the `mini`, `fiction` and `long` suites, since retired.
 
-> **Décision (2026-12-04).** Baptiste a retenu la règle (b) le 2026-12-03. Elle est en production depuis DESIGN 0.18 et PRD 0.17 (C-26, F-13(b)), avec un délai propre de 60 s pour le solveur. La mesure sur le jeu `dev` de bench-v1 est dans `evals/results/bench-v1/RULE_B.md` : le rejet au premier passage passe de 34 % à 21 % et le coût par question livrée de 0,0028 $ à 0,0022 $. La section « Texte proposé » ci-dessous est l'état avant application : le texte retenu est celui du PRD et de DESIGN. Le rapport n'est pas réécrit.
+> **Decision (2026-12-04).** The maintainer chose rule (b) on 2026-12-03. It has been in production since DESIGN 0.18 and PRD 0.17 (C-26, F-13(b)), with its own 60 s timeout for the solver. The measurement on the bench-v1 `dev` split is in `evals/results/bench-v1/RULE_B.md`: first-pass rejection drops from 34 % to 21 % and the cost per delivered question from $0.0028 to $0.0022. The "Proposed text" section below is the state before it was applied: the adopted text is the one in the PRD and DESIGN. The report is not rewritten.
 
-Le vérifieur juge chaque option `correct`, `incorrect` ou `not_determinable` (DESIGN §9.2). Aujourd'hui, le code rejette la question avec le motif `key_exact` dès qu'une option est `not_determinable`, même quand la clé est exacte (DESIGN §9.3). Ce rapport mesure ce que coûte cette règle, ce que cachent ces options, et ce que donneraient trois autres règles. Il les compare aussi à l'escalade que recommande RETRIEVAL.md : revérifier avec le document entier quand une option reste indéterminable.
+The verifier judges each option `correct`, `incorrect` or `not_determinable` ([verification.md](../../docs/verification.md)). Today, the code rejects the question with reason `key_exact` as soon as one option is `not_determinable`, even when the key is exact ([verification.md](../../docs/verification.md)). This report measures what this rule costs, what these options hide, and what three other rules would give. It also compares them with the escalation that [`RETRIEVAL.md`](RETRIEVAL.md) recommends: re-verify with the whole document when an option stays undeterminable.
 
-Configuration mesurée `4627ea8a` : génération `anthropic/claude-haiku-5.5`, vérification `openai/gpt-oss-120b` (effort par défaut), preuves top-3 dense.
+Measured configuration `4627ea8a`: generation `anthropic/claude-haiku-5.5`, verification `openai/gpt-oss-120b` (default effort), dense top-3 evidence.
 
-## Résumé
+## Summary
 
-- **La règle stricte coûte cher.** Une option indéterminable explique 36 % des rejets au premier passage : 36 sur 99 sur les trois suites. La part est stable d'une suite à l'autre (37 % sur `mini`, 35 % sur `fiction`, 37 % sur `long`), mais le taux de rejet, lui, monte avec la taille du document.
-- **Les options indéterminables sont fausses.** Sur 48 distracteurs indéterminables classés à la main (35 questions des trois suites) :
-  - 39 sont faux et contredits par le document ;
-  - 9 sont faux et absents du document ;
-  - aucun n'est vrai sans que la recherche l'ait trouvé, et aucun n'est ambigu.
+- **The strict rule is expensive.** An undeterminable option explains 36 % of first-pass rejections: 36 out of 99 across the three suites. The share is stable from one suite to another (37 % on `mini`, 35 % on `fiction`, 37 % on `long`), but the rejection rate itself rises with document size.
+- **Undeterminable options are false.** Of 48 undeterminable distractors classified by hand (35 questions from the three suites):
+  - 39 are false and contradicted by the document;
+  - 9 are false and absent from the document;
+  - none is true without retrieval having found it, and none is ambiguous.
 
-  Le même vérifieur, quand il voit tout le document, tranche 59 des 97 distracteurs indéterminables des rejeux top-3 des trois suites. Il les juge tous `incorrect`, aucun `correct` : la part de distracteurs vrais est au plus d'environ 3 % (intervalle à 95 %).
-- **Accepter une option indéterminable (a) fait baisser le rejet au premier passage et le coût par question livrée :**
+  The same verifier, when it sees the whole document, decides 59 of the 97 undeterminable distractors of the top-3 replays of the three suites. It judges them all `incorrect`, none `correct`: the share of true distractors is at most about 3 % (95 % interval).
+- **Accepting an undeterminable option (a) lowers first-pass rejection and the cost per delivered question:**
 
-  | Suite | Rejet au 1er passage | Coût par question livrée |
+  | Suite | First-pass rejection | Cost per delivered question |
   |---|---|---|
-  | `mini` | de 25,0 % à 15,7 % | −9 % |
-  | `fiction` | de 33,3 % à 21,7 % | −15 % |
-  | `long` | de 43,3 % à 27,5 % | −19 % |
+  | `mini` | from 25.0 % to 15.7 % | −9 % |
+  | `fiction` | from 33.3 % to 21.7 % | −15 % |
+  | `long` | from 43.3 % to 27.5 % | −19 % |
 
-  Elle livre aussi 7 questions de plus sur 288 créneaux.
-- **Aucune règle ne laisse passer une mauvaise clé ou un vrai distracteur cité.** Les clés fausses plantées (160) et les vrais distracteurs plantés (99) restent détectés au même taux sous toutes les règles : 100 % et 99 %. Le seul vrai distracteur raté l'est aussi par la règle stricte.
-- **Le cas que (a) laisse passer, mesuré par un nouveau défaut planté.** `uncited_true_distractor` est une option vraie présentée comme distracteur, sans citation qui la soutienne. Sur 178 éléments (top-3 et document entier), il en passe 6 sous (a) (3,4 %) contre 1 sous la règle stricte.
-- **Un solveur à l'aveugle d'une autre famille (b) referme ce trou.**
-  - `deepseek/deepseek-v4-flash-0731`, effort `low`, est appelé seulement quand une option reste indéterminable.
-  - Il ramène les défauts `uncited_true_distractor` qui passent à 1 sur 178, comme la règle stricte.
-  - Il accepte les 87 candidates réelles qu'il a jugées.
-  - Il coûte 0,00044 $ par appel, soit 3 à 10 % du coût par question livrée.
-  - Il garde l'essentiel de la baisse de coût : −3 % sur `mini`, −5 % sur `fiction`, −17 % sur `long`.
-- **La règle selon le type (c) n'apporte rien :** elle est identique à (a) sur les questions `single`, un peu plus chère sur `long` (−17 % au lieu de −19 %), et elle ne protège pas contre le défaut planté, qui est une question `single`.
-- **L'escalade (RETRIEVAL.md) arrête aussi bien le défaut planté, mais coûte plus cher que la règle actuelle.**
-  - Sur les mêmes 88 éléments `uncited_true_distractor` vérifiés dans les deux modes, il en passe 1 sous l'escalade, comme sous la règle actuelle et sous (b). Il en passe 3 sous (a).
-  - Simulée sur les runs, l'escalade coûte +8 % (`mini`), +12 % (`fiction`) et +11 % (`long`) par question livrée par rapport à la règle actuelle. L'escalade coûte 11 à 33 % de plus que (b).
-  - L'escalade abaisse moins le rejet au premier passage : 27,4 %, contre 22,2 % pour (b).
-  - Combinée à (a), elle revient au coût actuel (−1 à +3 %), avec le rejet au premier passage le plus bas (20,8 %) ; 2 défauts plantés sur 88 passent.
-- **Recommandation :** (b), avec deux conditions :
-  - une erreur ou un délai dépassé du solveur rejette la question ;
-  - la latence du solveur est mesurée avant de changer le défaut.
+  It also delivers 7 more questions out of 288 slots.
+- **No rule lets a wrong key or a cited true distractor through.** The planted wrong keys (160) and planted true distractors (99) stay detected at the same rate under every rule: 100 % and 99 %. The only true distractor missed is missed by the strict rule too.
+- **The case that (a) lets through, measured by a new planted defect.** `uncited_true_distractor` is a true option presented as a distractor, with no citation supporting it. Out of 178 items (top-3 and whole document), 6 get through under (a) (3.4 %) against 1 under the strict rule.
+- **A blind solver from another family (b) closes this gap.**
+  - `deepseek/deepseek-v4-flash-0731`, effort `low`, is called only when an option stays undeterminable.
+  - It brings the `uncited_true_distractor` defects that get through down to 1 out of 178, like the strict rule.
+  - It accepts all 87 real candidates it judged.
+  - It costs $0.00044 per call, 3 to 10 % of the cost per delivered question.
+  - It keeps most of the cost reduction: −3 % on `mini`, −5 % on `fiction`, −17 % on `long`.
+- **The per-type rule (c) brings nothing:** it is identical to (a) on `single` questions, slightly more expensive on `long` (−17 % instead of −19 %), and it does not protect against the planted defect, which is a `single` question.
+- **Escalation (RETRIEVAL.md) stops the planted defect just as well, but costs more than the current rule.**
+  - On the same 88 `uncited_true_distractor` items verified in both modes, 1 gets through under escalation, as under the current rule and under (b). 3 get through under (a).
+  - Simulated on the runs, escalation costs +8 % (`mini`), +12 % (`fiction`) and +11 % (`long`) per delivered question compared with the current rule. Escalation costs 11 to 33 % more than (b).
+  - Escalation lowers first-pass rejection less: 27.4 %, against 22.2 % for (b).
+  - Combined with (a), it comes back to the current cost (−1 to +3 %), with the lowest first-pass rejection (20.8 %); 2 planted defects out of 88 get through.
+- **Recommendation:** (b), with two conditions:
+  - a solver error or timeout rejects the question;
+  - the solver's latency is measured before changing the default.
 
-  Deux alternatives défendables :
-  - l'escalade, si Baptiste ne veut pas de quatrième modèle et veut que le texte de F-13(b) reste vrai à la lettre (chaque option contrôlée contre le document entier). Elle coûte 11 à 33 % de plus que (b) par question livrée ;
-  - (a) seule, la moins chère. Sur les données réelles, elle ne s'est jamais trompée. Son risque est borné à environ 0,7 % des questions livrées sur les documents longs.
-- **La décision revient à Baptiste.** Aucun défaut du produit n'a changé. Le texte proposé pour PRD F-13(b) et DESIGN §9.3 est en fin de rapport.
+  Two defensible alternatives:
+  - escalation, if the maintainer does not want a fourth model and wants the text of F-13(b) to stay literally true (each option checked against the whole document). It costs 11 to 33 % more than (b) per delivered question;
+  - (a) alone, the cheapest. On real data it was never wrong. Its risk is bounded at about 0.7 % of delivered questions on long documents.
+- **The decision is the maintainer's.** No product default has changed. The proposed text for F-13(b) and [verification](../../docs/verification.md#aggregation-in-code) is at the end of the report.
 
-## Protocole
+## Protocol
 
-### Données
+### Data
 
-| Source | Contenu | Rapports |
+| Source | Content | Reports |
 |---|---|---|
-| Runs | 3 runs `mini`, 3 runs `fiction`, 2 runs `long` sans juge, configuration `4627ea8a` : 288 créneaux initiaux, 430 tentatives | `evals/results/{,fiction/,long/}2026-12-02_4627ea8a_nojudge_r*` |
-| Rejeux du 2026-12-02 (RETRIEVAL.md) | 175 candidates `long` en top-3, top-8 et document entier, défauts plantés `long`, rejeux `mini` et `fiction` | `evals/benchmark/2026-12-02_replay_*` |
-| Rejeux du 2026-12-03 (ce rapport) | Défauts plantés `wrong_key`, `true_distractor` et `uncited_true_distractor` sur `mini` et `fiction`, `uncited_true_distractor` sur `long`, en top-3 et en document entier | `evals/benchmark/2026-12-03_replay_*` |
-| Solveur à l'aveugle | 2 modèles sur les mêmes 94 candidates ; rappel du meilleur sur 90 défauts plantés | `evals/benchmark/2026-12-03_blind_*` |
-| Recalcul | Toutes les règles et l'escalade, sur toutes les sources | `evals/benchmark/2026-12-03_key_rules_082e2199.md` (`5bbbad9e` : la même chose, sans l'escalade) |
+| Runs | 3 `mini` runs, 3 `fiction` runs, 2 `long` runs without judge, configuration `4627ea8a`: 288 initial slots, 430 attempts | `evals/results/{,fiction/,long/}2026-12-02_4627ea8a_nojudge_r*` |
+| Replays of 2026-12-02 (RETRIEVAL.md) | 175 `long` candidates in top-3, top-8 and whole document, `long` planted defects, `mini` and `fiction` replays | `evals/benchmark/2026-12-02_replay_*` |
+| Replays of 2026-12-03 (this report) | Planted defects `wrong_key`, `true_distractor` and `uncited_true_distractor` on `mini` and `fiction`, `uncited_true_distractor` on `long`, in top-3 and whole document | `evals/benchmark/2026-12-03_replay_*` |
+| Blind solver | 2 models on the same 94 candidates; recall of the better one on 90 planted defects | `evals/benchmark/2026-12-03_blind_*` |
+| Recomputation | Every rule and escalation, on every source | `evals/benchmark/2026-12-03_key_rules_082e2199.md` (`5bbbad9e`: the same, without escalation) |
 
-### Recalcul hors ligne (`quiztonic key-rules`)
+### Offline recomputation (`quiztonic key-rules`)
 
-Les verdicts par option du vérifieur ne dépendent pas de la règle d'agrégation. Chaque règle se recalcule donc sans appel de modèle sur les verdicts enregistrés.
+The verifier's per-option verdicts do not depend on the aggregation rule. Each rule can therefore be recomputed without a model call from the recorded verdicts.
 
-- **Rejeux** : les verdicts sont lus dans `option_verdicts`. Les autres critères ((a), (c), (d), (e)) gardent leur résultat enregistré.
-- **Runs** : le détail du motif `key_exact` donne les options en désaccord et les options indéterminables, ce qui suffit à reconstituer les verdicts (test d'aller-retour avec `aggregate`). L'historique de chaque créneau est tronqué à la première tentative que la règle accepte. Un créneau livré plus tôt n'a plus besoin de ses remplacements, que la simulation retire.
-- **Coût d'une règle** = tentatives × coût moyen mesuré d'une tentative (génération + vérification) + embeddings + appels du solveur × coût mesuré d'un appel.
-- **Contrôle** : la règle stricte retrouve exactement les tentatives et les questions livrées enregistrées dans les rapports.
+- **Replays:** verdicts are read from `option_verdicts`. The other criteria ((a), (c), (d), (e)) keep their recorded result.
+- **Runs:** the detail of the `key_exact` reason gives the disagreeing options and the undeterminable options, which is enough to rebuild the verdicts (round-trip test with `aggregate`). Each slot's history is truncated at the first attempt the rule accepts. A slot delivered earlier no longer needs its replacements, which the simulation removes.
+- **Cost of a rule** = attempts × measured average cost of an attempt (generation + verification) + embeddings + solver calls × measured cost of a call.
+- **Check:** the strict rule finds exactly the attempts and delivered questions recorded in the reports.
 
-La simulation suppose que les tentatives gardées auraient reçu les mêmes verdicts. Une régénération provoquée par une autre règle aurait reçu un autre retour : c'est une approximation, la même pour toutes les règles.
+The simulation assumes the kept attempts would have received the same verdicts. A regeneration triggered by another rule would have received different feedback: it is an approximation, the same for every rule.
 
-### Règles comparées
+### Rules compared
 
-| Règle | Clé exacte si… |
+| Rule | Key exact if… |
 |---|---|
-| stricte (produit) | les options `correct` sont exactement la clé, **et** aucune option n'est `not_determinable` |
-| (a) indéterminable accepté (règle de medquiz) | les options `correct` sont exactement la clé ; une option indéterminable compte comme fausse |
-| (b) (a) + solveur à l'aveugle | (a), puis, si une option est indéterminable et que rien d'autre n'a échoué, aucune option hors de la clé n'est jugée défendable par le solveur |
-| (c) selon le type | (a) pour `single` (le distracteur indéterminable est faux par exclusion), stricte pour `multiple` |
+| strict (product) | the `correct` options are exactly the key, **and** no option is `not_determinable` |
+| (a) undeterminable accepted (medquiz's rule) | the `correct` options are exactly the key; an undeterminable option counts as false |
+| (b) (a) + blind solver | (a), then, if an option is undeterminable and nothing else failed, no option outside the key is judged defensible by the solver |
+| (c) per type | (a) for `single` (the undeterminable distractor is false by exclusion), strict for `multiple` |
 
-Une bonne réponse jugée `not_determinable` fait échouer la clé sous toutes les règles, puisque l'ensemble des options `correct` ne contient plus toute la clé.
+A right answer judged `not_determinable` makes the key fail under every rule, since the set of `correct` options no longer contains the whole key.
 
-### Solveur à l'aveugle (`quiztonic blind-solve`)
+### Blind solver (`quiztonic blind-solve`)
 
-- Modèle d'une autre famille que le générateur (Anthropic) et le vérifieur (OpenAI). La commande refuse les deux familles.
-- Il reçoit l'énoncé, le type, les options mélangées (`random.Random(f"{seed}:{clé de la candidate}")`) et les passages cités et de preuve top-3, fusionnés dans l'ordre du document. Il ne reçoit jamais la clé ni l'explication.
-- Il marque chaque option `defensible` (vrai ou faux) avec une justification d'une phrase. Le prompt (`src/quiztonic/llm/prompts/blind.md`) lui demande de ne pas forcer une seule option défendable.
-- La candidate passe si aucune option hors de la clé n'est défendable. Ne pas trouver la clé défendable ne la rejette pas : ce rôle est celui du vérifieur.
-- Il n'est appelé que si le vérifieur a laissé une option indéterminable et que rien d'autre n'a échoué. Une erreur ou un délai dépassé compte comme un rejet.
+- A model from a different family than the generator (Anthropic) and the verifier (OpenAI). The command refuses both families.
+- It receives the stem, the type, the shuffled options (`random.Random(f"{seed}:{clé de la candidate}")`) and the cited and top-3 evidence passages, merged in document order. It never receives the key or the explanation.
+- It marks each option `defensible` (true or false) with a one-sentence justification. The prompt (`src/quiztonic/llm/prompts/blind.md`) asks it not to force a single defensible option.
+- The candidate passes if no option outside the key is defensible. Not finding the key defensible does not reject it: that is the verifier's role.
+- It is called only if the verifier left an option undeterminable and nothing else failed. An error or timeout counts as a rejection.
 
-### Nouveau défaut planté : `uncited_true_distractor`
+### New planted defect: `uncited_true_distractor`
 
-Les défauts plantés existants ne testent pas le cas que la règle (a) risque de laisser passer : un distracteur vrai que le vérifieur ne trouve pas dans ses preuves. `true_distractor` garde la citation de l'option vraie, qui reste sous les yeux du vérifieur.
+The existing planted defects do not test the case that rule (a) risks letting through: a true distractor that the verifier does not find in its evidence. `true_distractor` keeps the true option's citation, which stays in front of the verifier.
 
-`uncited_true_distractor` part d'une question `multiple` acceptée qui a au moins deux bonnes réponses. Il garde une bonne réponse comme clé unique et la transforme en question `single`. L'autre bonne réponse devient un distracteur. Il ne garde que les citations de la clé (une citation au moins doit disparaître), et l'explication devient le texte des extraits gardés. L'option vraie n'est alors plus citée : le vérifieur ne la voit que si la recherche top-3, ou le document entier, la lui apporte. Résultat attendu : `key_exact`.
+`uncited_true_distractor` starts from an accepted `multiple` question with at least two right answers. It keeps one right answer as the only key and turns it into a `single` question. The other right answer becomes a distractor. It keeps only the key's citations (at least one citation must disappear), and the explanation becomes the text of the kept excerpts. The true option is then no longer cited: the verifier only sees it if top-3 retrieval, or the whole document, brings it. Expected result: `key_exact`.
 
-### Classement à la main
+### Hand classification
 
-48 distracteurs indéterminables tirés des rejeux du 2026-12-02 :
-- 12 de `mini` ;
-- 12 de `fiction` ;
-- 24 de `long`.
+48 undeterminable distractors drawn from the 2026-12-02 replays:
+- 12 from `mini`;
+- 12 from `fiction`;
+- 24 from `long`.
 
-Les 48 distracteurs viennent de 35 questions : 45 distracteurs de questions `single`, 3 de questions `multiple`. Pour chacun, j'ai lu les passages cités, les preuves et, au besoin, le document. Chaque distracteur est classé dans l'une de quatre catégories : faux et contredit par le document ; faux et non mentionné ; vrai mais non trouvé par la recherche ; ambigu.
+The 48 distractors come from 35 questions: 45 distractors from `single` questions, 3 from `multiple` questions. For each, the cited passages, the evidence and, when needed, the document were read. Each distractor is classified into one of four categories: false and contradicted by the document; false and not mentioned; true but not found by retrieval; ambiguous.
 
-Les annotations sont dans `evals/results/UNDETERMINED_sample.csv`. Ce classement a été fait par Claude, pas par un annotateur humain. L'annotation humaine prévue par N-2 le remplacera.
+The annotations are in `evals/results/UNDETERMINED_sample.csv`. This classification was done by Claude, not by a human annotator. The human annotation planned by N-2 will replace it.
 
-## Résultats
+## Results
 
-### 1. Ce que cachent les options indéterminables
+### 1. What undeterminable options hide
 
-| Classe | Distracteurs | Verdict du vérifieur avec le document entier |
+| Class | Distractors | Verifier verdict with the whole document |
 |---|---|---|
-| Faux, contredit par le document | 39 | 30 `incorrect`, 9 `not_determinable` |
-| Faux, non mentionné | 9 | 9 `not_determinable` |
-| Vrai, non trouvé par la recherche | 0 | — |
-| Ambigu | 0 | — |
+| False, contradicted by the document | 39 | 30 `incorrect`, 9 `not_determinable` |
+| False, not mentioned | 9 | 9 `not_determinable` |
+| True, not found by retrieval | 0 | — |
+| Ambiguous | 0 | — |
 
-- Le cas limite est le n° 9 (`photosynthese`). À la question de savoir pourquoi la combustion des énergies fossiles réchauffe le climat, le distracteur répond qu'elle réduit la photosynthèse du phytoplancton. Ce mécanisme est évoqué hors du document, mais il ne répond pas à la question.
-- Les 9 distracteurs non mentionnés sont surtout des inventions plausibles sur la suite `fiction`, où aucune connaissance générale ne peut trancher. C'est le cas que le vérifieur a raison de laisser indéterminable.
-- Les rejeux top-3 du 2026-12-02 comptent 97 distracteurs indéterminables qui ont aussi un verdict avec le document entier : 73 sur `long`, 12 sur `mini`, 12 sur `fiction`. Avec le document entier, 59 deviennent `incorrect`, 38 restent indéterminables et aucun ne devient `correct`. Avec 0 sur 97, la règle de trois borne la part de distracteurs vrais à environ 3,1 % (intervalle à 95 %).
-- Le classement à la main donne 0 sur 48, soit une borne d'environ 6 %. Ces deux vues ne sont pas indépendantes : c'est le même vérifieur.
-- Le solveur à l'aveugle, d'une autre famille, donne une troisième vue : il n'a trouvé défendable aucun distracteur indéterminable des 87 candidates réelles qu'il a jugées.
+- The borderline case is no. 9 (`photosynthese`). To the question of why burning fossil fuels warms the climate, the distractor answers that it reduces phytoplankton photosynthesis. This mechanism is mentioned outside the document, but it does not answer the question.
+- The 9 unmentioned distractors are mostly plausible inventions on the `fiction` suite, where no general knowledge can decide. This is the case the verifier is right to leave undeterminable.
+- The top-3 replays of 2026-12-02 count 97 undeterminable distractors that also have a whole-document verdict: 73 on `long`, 12 on `mini`, 12 on `fiction`. With the whole document, 59 become `incorrect`, 38 stay undeterminable and none becomes `correct`. With 0 out of 97, the rule of three bounds the share of true distractors at about 3.1 % (95 % interval).
+- The hand classification gives 0 out of 48, a bound of about 6 %. These two views are not independent: it is the same verifier.
+- The blind solver, from another family, gives a third view: it found no undeterminable distractor defensible among the 87 real candidates it judged.
 
-### 2. Rejet au premier passage, tentatives et coût (runs)
+### 2. First-pass rejection, attempts and cost (runs)
 
-| Suite | Règle | Rejet au 1er passage | Tentatives | Livrées | Livrées avec une option indéterminable | Appels du solveur | Coût / question livrée |
+| Suite | Rule | First-pass rejection | Attempts | Delivered | Delivered with an undeterminable option | Solver calls | Cost / delivered question |
 |---|---|---|---|---|---|---|---|
-| `mini` (108 créneaux) | stricte | 27 (25,0 %) | 147 | 108 | 0 | 0 | 0,00075 $ |
-| | (a) | 17 (15,7 %) | 133 | 108 | 12 | 0 | 0,00068 $ (−9 %) |
-| | (c) | 17 (15,7 %) | 133 | 108 | 12 | 0 | 0,00068 $ (−9 %) |
-| | (b) | 17 (15,7 %) | 133 | 108 | 12 | 12 | 0,00073 $ (−3 %) |
-| `fiction` (60) | stricte | 20 (33,3 %) | 92 | 59 | 0 | 0 | 0,00078 $ |
-| | (a) | 13 (21,7 %) | 79 | 60 | 10 | 0 | 0,00066 $ (−15 %) |
-| | (c) | 13 (21,7 %) | 79 | 60 | 10 | 0 | 0,00066 $ (−15 %) |
-| | (b) | 14 (23,3 %) | 80 | 60 | 9 | 10 (1 délai dépassé) | 0,00074 $ (−5 %) |
-| `long` (120) | stricte | 52 (43,3 %) | 191 | 110 | 0 | 0 | 0,00347 $ |
-| | (a) | 33 (27,5 %) | 162 | 116 | 26 | 0 | 0,00279 $ (−19 %) |
-| | (c) | 34 (28,3 %) | 166 | 116 | 23 | 0 | 0,00286 $ (−17 %) |
-| | (b) | 33 (27,5 %) | 162 | 116 | 26 | 26 | 0,00289 $ (−17 %) |
+| `mini` (108 slots) | strict | 27 (25.0 %) | 147 | 108 | 0 | 0 | $0.00075 |
+| | (a) | 17 (15.7 %) | 133 | 108 | 12 | 0 | $0.00068 (−9 %) |
+| | (c) | 17 (15.7 %) | 133 | 108 | 12 | 0 | $0.00068 (−9 %) |
+| | (b) | 17 (15.7 %) | 133 | 108 | 12 | 12 | $0.00073 (−3 %) |
+| `fiction` (60) | strict | 20 (33.3 %) | 92 | 59 | 0 | 0 | $0.00078 |
+| | (a) | 13 (21.7 %) | 79 | 60 | 10 | 0 | $0.00066 (−15 %) |
+| | (c) | 13 (21.7 %) | 79 | 60 | 10 | 0 | $0.00066 (−15 %) |
+| | (b) | 14 (23.3 %) | 80 | 60 | 9 | 10 (1 timeout) | $0.00074 (−5 %) |
+| `long` (120) | strict | 52 (43.3 %) | 191 | 110 | 0 | 0 | $0.00347 |
+| | (a) | 33 (27.5 %) | 162 | 116 | 26 | 0 | $0.00279 (−19 %) |
+| | (c) | 34 (28.3 %) | 166 | 116 | 23 | 0 | $0.00286 (−17 %) |
+| | (b) | 33 (27.5 %) | 162 | 116 | 26 | 26 | $0.00289 (−17 %) |
 
-- Sur les trois suites, le rejet au premier passage passe de 99 sur 288 (34,4 %) à 63 (21,9 %) avec (a), et à 64 avec (b). Les tentatives passent de 430 à 374 (−13 %).
-- Avec (b) sur `fiction`, un délai dépassé du solveur (180 s) a coûté un rejet et une tentative. C'est la politique « erreur = rejet ».
-- Le solveur coûte 0,00044 $ par appel, presque une tentative entière sur `mini` (0,00054 $) mais un quart de tentative sur `long` (0,00197 $). C'est pourquoi (b) garde l'essentiel de la baisse sur les documents longs, mais peu sur les petits.
-- Avec la règle « document entier sous 20 000 caractères » recommandée par RETRIEVAL.md, il y aurait moins d'options indéterminables sur les petits documents, donc moins d'appels du solveur.
-- 11 % (`mini`) à 22 % (`long`) des questions livrées sous (a) portent une option indéterminable : c'est la part exposée au risque. Avec une part de distracteurs vrais d'au plus 3,1 %, au plus 0,7 % des questions livrées sur `long` auraient un distracteur vrai (22 % × 3,1 %). L'estimation ponctuelle est nulle.
+- Across the three suites, first-pass rejection goes from 99 out of 288 (34.4 %) to 63 (21.9 %) with (a), and to 64 with (b). Attempts go from 430 to 374 (−13 %).
+- With (b) on `fiction`, a solver timeout (180 s) cost one rejection and one attempt. This is the "error = rejection" policy.
+- The solver costs $0.00044 per call, almost a whole attempt on `mini` ($0.00054) but a quarter of an attempt on `long` ($0.00197). This is why (b) keeps most of the reduction on long documents, but little on small ones.
+- With the "whole document under 20,000 characters" rule recommended by RETRIEVAL.md, there would be fewer undeterminable options on small documents, hence fewer solver calls.
+- 11 % (`mini`) to 22 % (`long`) of questions delivered under (a) carry an undeterminable option: this is the share exposed to the risk. With a share of true distractors of at most 3.1 %, at most 0.7 % of delivered questions on `long` would have a true distractor (22 % × 3.1 %). The point estimate is zero.
 
-### 3. Candidates rejouées
+### 3. Replayed candidates
 
-Candidates acceptées par chaque règle (vérifieur rejoué sur les candidates enregistrées) :
+Candidates accepted by each rule (verifier replayed on the recorded candidates):
 
-| Rejeu | Candidates | stricte | (a) | (c) | (b) | Appels du solveur |
+| Replay | Candidates | strict | (a) | (c) | (b) | Solver calls |
 |---|---|---|---|---|---|---|
 | `long` top-3 | 175 | 109 | 142 | 140 | 142 | 33 |
 | `long` top-8 | 174 | 115 | 143 | 140 | 143 | 28 |
-| `long` document entier | 169 | 127 | 142 | 138 | 142 | 15 |
+| `long` whole document | 169 | 127 | 142 | 138 | 142 | 15 |
 | `mini` top-3 | 48 | 37 | 42 | 42 | 42 | 5 |
-| `mini` document entier | 48 | 40 | 41 | 41 | 41 | 1 |
+| `mini` whole document | 48 | 40 | 41 | 41 | 41 | 1 |
 | `fiction` top-3 | 33 | 21 | 25 | 25 | 25 | 4 |
-| `fiction` document entier | 33 | 19 | 24 | 24 | 24 | 5 |
+| `fiction` whole document | 33 | 19 | 24 | 24 | 24 | 5 |
 
-- Avec le document entier, l'écart entre la règle stricte et (a) se réduit : 15 candidates sur `long` au lieu de 33 en top-3. Le vérifieur tranche plus d'options. L'écart ne disparaît pas.
-- Sur tous les rejeux de candidates réelles, (b) accepte exactement les mêmes candidates que (a).
+- With the whole document, the gap between the strict rule and (a) narrows: 15 candidates on `long` instead of 33 in top-3. The verifier decides more options. The gap does not disappear.
+- On every replay of real candidates, (b) accepts exactly the same candidates as (a).
 
-### 4. Défauts plantés
+### 4. Planted defects
 
-Défauts plantés qui passent la vérification (moins il y en a, mieux c'est) :
+Planted defects that pass verification (the fewer, the better):
 
-| Défaut | Preuves | Éléments | stricte | (a) | (c) | (b) |
+| Defect | Evidence | Items | strict | (a) | (c) | (b) |
 |---|---|---|---|---|---|---|
-| `wrong_key` | top-3 et document entier | 160 | 0 | 0 | 0 | 0 |
-| `true_distractor` | top-3 et document entier | 99 | 1 | 1 | 1 | 1 |
+| `wrong_key` | top-3 and whole document | 160 | 0 | 0 | 0 | 0 |
+| `true_distractor` | top-3 and whole document | 99 | 1 | 1 | 1 | 1 |
 | `uncited_true_distractor` | top-3 | 89 | 1 | 3 | 3 | 1 |
-| `uncited_true_distractor` | document entier | 89 | 0 | 3 | 3 | 0 |
+| `uncited_true_distractor` | whole document | 89 | 0 | 3 | 3 | 0 |
 | `wrong_passage` (`long`) | top-3 | 30 | 23 | 25 | 25 | 25 |
-| `wrong_passage` (`long`) | document entier | 29 | 29 | 29 | 29 | 29 |
+| `wrong_passage` (`long`) | whole document | 29 | 29 | 29 | 29 | 29 |
 
-Détail des sources :
-- `wrong_key` : 30 + 30 sur `long`, 50 sur `mini`, 50 sur `fiction`.
-- `true_distractor` : 30 + 30 sur `long`, 21 sur `mini`, 18 sur `fiction`.
-- `uncited_true_distractor`, par mode : 26 sur `long`, 51 sur `mini`, 12 sur `fiction`.
+Sources in detail:
+- `wrong_key`: 30 + 30 on `long`, 50 on `mini`, 50 on `fiction`.
+- `true_distractor`: 30 + 30 on `long`, 21 on `mini`, 18 on `fiction`.
+- `uncited_true_distractor`, per mode: 26 on `long`, 51 on `mini`, 12 on `fiction`.
 
-- **Clés fausses et vrais distracteurs cités** : aucune règle ne change rien. Les distracteurs vrais restent détectés, que le vérifieur les juge `correct` ou indéterminables. Le seul `true_distractor` qui passe, en top-3, passe sous toutes les règles : le vérifieur l'a jugé `incorrect`.
-- **`uncited_true_distractor`** : la règle stricte en arrête 177 sur 178 ; le seul qu'elle laisse passer a été jugé `incorrect` par le vérifieur. (a) et (c) laissent passer 5 éléments de plus : le vérifieur n'a pas trouvé la vérité de l'option et l'a laissée indéterminable. (b) les arrête tous les 5 : le solveur juge défendable l'option vraie. Il n'est pas appelé quand le vérifieur juge `incorrect` l'option vraie, et aucune règle n'aide dans ce cas.
-- **(c) ne protège pas contre ce défaut** : chaque élément planté est une question `single`, et c'est justement là que (c) relâche la règle. Sa justification, « faux par exclusion », suppose la question bien formée, alors que c'est ce qu'on cherche à vérifier.
-- **`wrong_passage`** : en top-3, (a) perd 2 détections sur 7, car un passage cité mal choisi rend parfois une option indéterminable. Ce défaut garde les extraits mais les déplace vers un passage qui ne les contient pas : en production, le pré-contrôle déterministe `citation_not_found` l'arrête avant le vérifieur. La perte n'a donc pas d'effet en production.
+- **Wrong keys and cited true distractors:** no rule changes anything. True distractors stay detected, whether the verifier judges them `correct` or undeterminable. The only `true_distractor` that gets through, in top-3, gets through under every rule: the verifier judged it `incorrect`.
+- **`uncited_true_distractor`:** the strict rule stops 177 out of 178; the only one it lets through was judged `incorrect` by the verifier. (a) and (c) let 5 more items through: the verifier did not find the option's truth and left it undeterminable. (b) stops all 5: the solver judges the true option defensible. It is not called when the verifier judges the true option `incorrect`, and no rule helps in that case.
+- **(c) does not protect against this defect:** every planted item is a `single` question, which is exactly where (c) relaxes the rule. Its justification, "false by exclusion", assumes the question is well formed, which is precisely what is being checked.
+- **`wrong_passage`:** in top-3, (a) loses 2 detections out of 7, because a badly chosen cited passage sometimes makes an option undeterminable. This defect keeps the excerpts but moves them to a passage that does not contain them: in production, the deterministic precheck `citation_not_found` stops it before the verifier. The loss therefore has no effect in production.
 
-### 5. Solveur à l'aveugle
+### 5. Blind solver
 
-Même lot de 94 candidates pour les deux modèles :
-- 88 candidates réelles à option indéterminable, issues des runs et des rejeux ;
-- 4 `uncited_true_distractor` indéterminables ;
+Same batch of 94 candidates for both models:
+- 88 real candidates with an undeterminable option, from the runs and replays;
+- 4 undeterminable `uncited_true_distractor`;
 - 2 `wrong_passage`.
 
-| Solveur | Coût / appel | Tokens entrée / sortie | Défauts plantés rejetés | Candidates réelles acceptées | Erreurs |
+| Solver | Cost / call | Input / output tokens | Planted defects rejected | Real candidates accepted | Errors |
 |---|---|---|---|---|---|
-| `mistralai/mistral-small-3.2-24b-instruct` | 0,00020 $ | 1 706 / 238 | 4 / 4 | 71 / 88 | 0 |
-| `deepseek/deepseek-v4-flash-0731`, effort `low` | 0,00044 $ | 1 839 / 945 | 4 / 4 | 87 / 88, la 88ᵉ sans verdict | 1 délai dépassé à 180 s |
+| `mistralai/mistral-small-3.2-24b-instruct` | $0.00020 | 1,706 / 238 | 4 / 4 | 71 / 88 | 0 |
+| `deepseek/deepseek-v4-flash-0731`, effort `low` | $0.00044 | 1,839 / 945 | 4 / 4 | 87 / 88, the 88th without a verdict | 1 timeout at 180 s |
 
-- **mistral-small est trop faible.** Il rejette 17 candidates réelles sur 88. Les justifications relues montrent surtout des erreurs de lecture : par exemple, il juge défendable « le baron de Besenval » comme commandant général des troupes, alors qu'il cite lui-même un passage qui lui donne le commandement particulier des troupes autour de Paris. Le n° 9 ci-dessus est l'un de ces rejets, et c'est un cas limite. Avec lui, (b) coûte plus de rejets au premier passage : 20 au lieu de 17 sur `mini`, 35 au lieu de 33 sur `long`, et une question livrée en moins sur `long`.
-- **deepseek-v4-flash@low** désigne la bonne option sur les 4 défauts plantés, et n'en rejette aucune réelle.
-- Pour mesurer son rappel, il a jugé les 90 `uncited_true_distractor` plantés, quel que soit le verdict du vérifieur (`--all-planted`). Il en rejette 83 sur les 85 jugés (97,6 %), avec 5 délais dépassés à 180 s. Les 2 qu'il manque (`halvren-tide-clock` dans `fiction`, une question sur Tycho Brahe dans `long`) étaient de toute façon rejetés par le vérifieur.
-- Des modèles moins chers ont été essayés sans succès :
-  - `qwen/qwen3.7-flash` ne gère pas la sortie structurée sur OpenRouter ;
-  - `qwen/qwen3.5-flash-02-23` a répondu 404 à chaque appel sous notre politique de données.
-- **Délais dépassés.** 6 appels de deepseek sur 184 ont dépassé 180 s. La latence n'a pas été mesurée appel par appel. C'est un risque pour l'échéance de 120 s (F-16), à mesurer avant d'activer (b).
+- **mistral-small is too weak.** It rejects 17 real candidates out of 88. The justifications, once reread, mostly show reading errors: for example, it judges "le baron de Besenval" (the Baron de Besenval) defensible as general commander of the troops, while it itself cites a passage giving him the particular command of the troops around Paris. No. 9 above is one of these rejections, and it is a borderline case. With it, (b) costs more first-pass rejections: 20 instead of 17 on `mini`, 35 instead of 33 on `long`, and one fewer delivered question on `long`.
+- **deepseek-v4-flash@low** points to the right option on all 4 planted defects, and rejects no real one.
+- To measure its recall, it judged the 90 planted `uncited_true_distractor`, whatever the verifier's verdict (`--all-planted`). It rejects 83 of the 85 judged (97.6 %), with 5 timeouts at 180 s. The 2 it misses (`halvren-tide-clock` in `fiction`, a question about Tycho Brahe in `long`) were rejected by the verifier anyway.
+- Cheaper models were tried without success:
+  - `qwen/qwen3.7-flash` does not handle structured output on OpenRouter;
+  - `qwen/qwen3.5-flash-02-23` answered 404 to every call under our data policy.
+- **Timeouts.** 6 deepseek calls out of 184 exceeded 180 s. Latency was not measured call by call. This is a risk for the 120 s deadline (F-16), to be measured before enabling (b).
 
-### 6. Comparaison avec l'escalade (RETRIEVAL.md, section 7)
+### 6. Comparison with escalation (RETRIEVAL.md, section 7)
 
-L'escalade garde la règle stricte. Elle vérifie avec le top-3, puis revérifie une fois avec le document entier une candidate dont une option reste indéterminable, et retient ce second verdict.
+Escalation keeps the strict rule. It verifies with the top-3, then re-verifies once with the whole document a candidate where an option stays undeterminable, and keeps that second verdict.
 
-Elle est simulée comme dans RETRIEVAL.md (`quiztonic key-rules --escalate`). On apparie le rejeu top-3 et le rejeu en document entier des mêmes candidates. Le verdict retenu est celui du document entier si le verdict top-3 a une option indéterminable, sinon celui du top-3.
+It is simulated as in RETRIEVAL.md (`quiztonic key-rules --escalate`). The top-3 replay and the whole-document replay of the same candidates are paired. The verdict kept is the whole-document one if the top-3 verdict has an undeterminable option, otherwise the top-3 one.
 
-Sur les runs, chaque tentative escaladée est jugée sur son verdict en document entier, et l'historique est tronqué comme pour les autres règles. Il fallait donc les verdicts en document entier de toutes les candidates des runs. Deux rejeux ont été ajoutés pour les runs r2 et r3 de `mini` et `fiction` (`--whole`, 0,073 $). Ceux des runs `long` et des runs r1 existaient déjà.
+On the runs, each escalated attempt is judged on its whole-document verdict, and the history is truncated as for the other rules. This required whole-document verdicts for every candidate of the runs. Two replays were added for runs r2 and r3 of `mini` and `fiction` (`--whole`, $0.073). Those of the `long` runs and of the r1 runs already existed.
 
-Coût d'une revérification, mesuré sur ces rejeux : 0,00057 $ sur `mini`, 0,00050 $ sur `fiction`, 0,00251 $ sur `long`. Sur `long`, c'est plus qu'une tentative entière (0,00197 $).
+Cost of a re-verification, measured on these replays: $0.00057 on `mini`, $0.00050 on `fiction`, $0.00251 on `long`. On `long`, that is more than a whole attempt ($0.00197).
 
-Les combinaisons appliquent (a) ou (b) au verdict que l'escalade retient :
-- « escalade + (a) » accepte une option encore indéterminable avec le document entier ;
-- « escalade + (b) » soumet cette option au solveur.
+The combinations apply (a) or (b) to the verdict that escalation keeps:
+- "escalation + (a)" accepts an option still undeterminable with the whole document;
+- "escalation + (b)" submits that option to the solver.
 
-**Runs** (288 créneaux, mêmes runs que la section 2) :
+**Runs** (288 slots, same runs as section 2):
 
-| Stratégie | Rejet au 1er passage | Livrées | Revérifications | Coût / question livrée `mini` | `fiction` | `long` |
+| Strategy | First-pass rejection | Delivered | Re-verifications | Cost / delivered question `mini` | `fiction` | `long` |
 |---|---|---|---|---|---|---|
-| actuelle (stricte) | 99 (34,4 %) | 277 | 0 | 0,00075 $ | 0,00078 $ | 0,00347 $ |
-| (a) | 63 (21,9 %) | 284 | 0 | −9 % | −15 % | −19 % |
-| (b) | 64 (22,2 %) | 284 | 0 | −3 % | −5 % | −17 % |
-| escalade (stricte) | 79 (27,4 %) | 281 | 77 | +8 % | +12 % | +11 % |
-| escalade + (a) | 60 (20,8 %) | 285 | 72 | +3 % | −1 % | 0 % |
-| escalade + (b) | 64 (22,2 %) | 285 | 72 | +8 % | +10 % | +1 % |
+| current (strict) | 99 (34.4 %) | 277 | 0 | $0.00075 | $0.00078 | $0.00347 |
+| (a) | 63 (21.9 %) | 284 | 0 | −9 % | −15 % | −19 % |
+| (b) | 64 (22.2 %) | 284 | 0 | −3 % | −5 % | −17 % |
+| escalation (strict) | 79 (27.4 %) | 281 | 77 | +8 % | +12 % | +11 % |
+| escalation + (a) | 60 (20.8 %) | 285 | 72 | +3 % | −1 % | 0 % |
+| escalation + (b) | 64 (22.2 %) | 285 | 72 | +8 % | +10 % | +1 % |
 
-- 3 revérifications sur 77 n'ont pas de verdict en document entier enregistré : elles gardent leur verdict top-3.
-- L'escalade se déclenche ici, comme dans RETRIEVAL.md, dès qu'une option est indéterminable, même si un autre critère échoue.
-- Si elle ne se déclenche que lorsque l'option indéterminable est le seul échec, elle revérifie moins et coûte moins :
-  - escalade seule : +6 % (`mini`), +8 % (`fiction`), +7 % (`long`) ;
-  - escalade + (a) : +2 %, −3,5 %, −1 %.
+- 3 re-verifications out of 77 have no recorded whole-document verdict: they keep their top-3 verdict.
+- Escalation triggers here, as in RETRIEVAL.md, as soon as an option is undeterminable, even if another criterion fails.
+- If it triggers only when the undeterminable option is the only failure, it re-verifies less and costs less:
+  - escalation alone: +6 % (`mini`), +8 % (`fiction`), +7 % (`long`);
+  - escalation + (a): +2 %, −3.5 %, −1 %.
 
-  Elle reste plus chère que (b) dans les deux cas.
-- Ces chiffres confirment l'estimation de RETRIEVAL.md (environ +11 % vers 40 pages) sur les documents longs, mais pas sur les petits. RETRIEVAL.md y prévoyait un surcoût quasi nul ; la simulation sur les runs donne +8 % sur `mini`.
+  It stays more expensive than (b) in both cases.
+- These figures confirm RETRIEVAL.md's estimate (about +11 % around 40 pages) on long documents, but not on small ones. RETRIEVAL.md expected a near-zero extra cost there; the simulation on the runs gives +8 % on `mini`.
 
-**Candidates rejouées, `long`** (169 candidates vérifiées dans les deux modes, 43 escaladées, soit 25 %) :
+**Replayed candidates, `long`** (169 candidates verified in both modes, 43 escalated, i.e. 25 %):
 
-| Stratégie | Acceptées | Coût / vérification |
+| Strategy | Accepted | Cost / verification |
 |---|---|---|
-| actuelle (stricte) | 108 (63,9 %) | 0,00062 $ |
-| (a) et (b) | 137 (81,1 %) | 0,00062 $, plus le solveur pour (b) |
-| document entier partout (stricte) | 127 (75,1 %) | 0,00251 $ |
-| escalade (stricte) | 128 (75,7 %) | 0,00125 $ |
-| escalade + (a) ou + (b) | 140 (82,8 %) | 0,00125 $ |
+| current (strict) | 108 (63.9 %) | $0.00062 |
+| (a) and (b) | 137 (81.1 %) | $0.00062, plus the solver for (b) |
+| whole document everywhere (strict) | 127 (75.1 %) | $0.00251 |
+| escalation (strict) | 128 (75.7 %) | $0.00125 |
+| escalation + (a) or + (b) | 140 (82.8 %) | $0.00125 |
 
-Ces chiffres retrouvent ceux de RETRIEVAL.md (63,9 %, 75,1 %, 75,7 %). L'écart entre (a) et l'escalade vient des options qui restent indéterminables même avec le document entier : l'escalade les rejette, (a) les accepte. D'après le classement à la main (section 1), ces options sont fausses.
+These figures match those of RETRIEVAL.md (63.9 %, 75.1 %, 75.7 %). The gap between (a) and escalation comes from options that stay undeterminable even with the whole document: escalation rejects them, (a) accepts them. According to the hand classification (section 1), these options are false.
 
-**Défauts plantés**, sur les éléments vérifiés dans les deux modes. Chaque cellule compte les défauts qui passent la vérification :
+**Planted defects**, on the items verified in both modes. Each cell counts the defects that pass verification:
 
-| Défaut | Éléments | actuelle | (a) | (b) | document entier partout | escalade | escalade + (a) | escalade + (b) |
+| Defect | Items | current | (a) | (b) | whole document everywhere | escalation | escalation + (a) | escalation + (b) |
 |---|---|---|---|---|---|---|---|---|
 | `wrong_key` (`long`) | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `true_distractor` (`long`) | 30 | 1 | 1 | 1 | 0 | 1 | 1 | 1 |
-| `uncited_true_distractor`, toutes suites | 88 | 1 | 3 | 1 | 0 | 1 | 2 | 1 |
-| dont `long` | 26 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `uncited_true_distractor`, all suites | 88 | 1 | 3 | 1 | 0 | 1 | 2 | 1 |
+| of which `long` | 26 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `wrong_passage` (`long`) | 29 | 22 | 24 | 24 | 29 | 29 | 29 | 29 |
 
-- **Sur le test clé, l'escalade fait aussi bien que (b), et pas mieux.**
-  - Sur `long`, elle revérifie 7 des 26 défauts plantés, et le document entier les rejette tous. Elle arrête ainsi le défaut que (a) laisse passer.
-  - Le seul défaut qui passe l'escalade, la règle actuelle et (b) est une question `mini` dont le vérifieur top-3 a jugé l'option vraie `incorrect`. Elle n'est donc pas escaladée. Seul le document entier partout l'arrête.
-- **`wrong_passage`** : l'escalade, comme le document entier partout, ne repère plus les citations déplacées. En production, le pré-contrôle `citation_not_found` les arrête avant le vérifieur (section 4).
-- Un des 6 défauts `mini` du rejeu `ada56fef` n'a pas de jumeau dans le rejeu en document entier, d'où 88 éléments et non 89.
+- **On the key test, escalation does as well as (b), not better.**
+  - On `long`, it re-verifies 7 of the 26 planted defects, and the whole document rejects them all. It thus stops the defect that (a) lets through.
+  - The only defect that gets through escalation, the current rule and (b) is a `mini` question whose true option the top-3 verifier judged `incorrect`. It is therefore not escalated. Only the whole document everywhere stops it.
+- **`wrong_passage`:** escalation, like the whole document everywhere, no longer spots moved citations. In production, the `citation_not_found` precheck stops them before the verifier (section 4).
+- One of the 6 `mini` defects of replay `ada56fef` has no twin in the whole-document replay, hence 88 items and not 89.
 
-**Ce qui distingue (b) et l'escalade, à sécurité égale sur les défauts plantés :**
+**What distinguishes (b) and escalation, at equal safety on planted defects:**
 
-| | (b) solveur à l'aveugle | escalade |
+| | (b) blind solver | escalation |
 |---|---|---|
-| Coût / question livrée par rapport à aujourd'hui | −3 à −17 % | +8 à +12 % |
-| Rejet au premier passage | 22,2 % | 27,4 % |
-| Modèles en production | un de plus (troisième famille, prompt et schéma propres) | aucun de plus |
-| Ce qui est vérifié | une option non tranchée passe si un lecteur indépendant ne peut pas la défendre | chaque option non tranchée est revue contre le document entier : F-13(b) à la lettre |
-| Coût selon la taille du document | constant : le solveur ne voit que les passages | croissant ; RETRIEVAL.md l'estime à environ 1,4 × au plafond de 250 000 caractères |
-| Délais dépassés | 6 appels sur 184 à 180 s | 2,6 % des appels en document entier sur `long` (RETRIEVAL.md) |
+| Cost / delivered question compared with today | −3 to −17 % | +8 to +12 % |
+| First-pass rejection | 22.2 % | 27.4 % |
+| Models in production | one more (third family, its own prompt and schema) | none more |
+| What is checked | an undecided option passes if an independent reader cannot defend it | each undecided option is reviewed against the whole document: F-13(b) to the letter |
+| Cost by document size | constant: the solver sees only the passages | growing; RETRIEVAL.md estimates it at about 1.4 × at the 250,000-character cap |
+| Timeouts | 6 calls out of 184 at 180 s | 2.6 % of whole-document calls on `long` (RETRIEVAL.md) |
 
-## Recommandation
+## Recommendation
 
-1. **Adopter (b)** :
-   - une option `not_determinable` ne rejette plus la question à elle seule ;
-   - un solveur à l'aveugle d'une troisième famille est appelé, seulement dans ce cas ;
-   - la question est rejetée s'il trouve défendable une option hors de la clé, ou s'il échoue.
-   - Modèle : `deepseek/deepseek-v4-flash-0731`, effort `low`.
-   - Gain : −17 % de coût par question livrée sur les documents longs, −3 à −5 % sur les petits, et 7 questions livrées de plus sur 288 créneaux.
-   - Le seul trou mesuré de (a) est refermé.
-2. **Conditions avant de changer le défaut :**
-   - mesurer la latence du solveur sur un run `long` de 3 répétitions ;
-   - fixer son délai propre (court, par exemple 30 à 60 s) d'après cette mesure ;
-   - vérifier que le taux de délais dépassés reste sous 2 %.
-3. **Si Baptiste préfère ne pas ajouter de modèle :**
-   - **l'escalade** (RETRIEVAL.md) arrête les défauts plantés aussi bien que (b) et applique F-13(b) à la lettre. Elle coûte +8 à +12 % par question livrée par rapport à aujourd'hui, et 11 à 33 % de plus que (b) ;
-   - **(a) seule** donne la plus forte baisse de coût (−9 à −19 %) avec le code le plus simple, et elle ne s'est jamais trompée sur les données réelles. Son risque mesuré : 3 défauts plantés sur 88 passent, soit au plus environ 0,7 % des questions livrées sur les documents longs ;
-   - **escalade + (a)** est un compromis : le coût d'aujourd'hui, le rejet au premier passage le plus bas (20,8 %), 2 défauts plantés sur 88.
-4. **Ne pas combiner l'escalade et (b)** : cette combinaison coûte plus que (b) seule (+1 à +10 % par rapport à aujourd'hui), sans gain mesuré sur les défauts plantés.
-5. **Écarter (c)** : aucun gain mesurable, et sa justification est circulaire.
-6. Suites possibles, hors de ce rapport :
-   - essayer deepseek sans raisonnement, ou un autre solveur moins cher, pour réduire les 945 tokens de sortie par appel ;
-   - remplacer le classement à la main par l'annotation humaine de N-2.
+1. **Adopt (b):**
+   - a `not_determinable` option no longer rejects the question on its own;
+   - a blind solver from a third family is called, only in that case;
+   - the question is rejected if it finds an option outside the key defensible, or if it fails.
+   - Model: `deepseek/deepseek-v4-flash-0731`, effort `low`.
+   - Gain: −17 % cost per delivered question on long documents, −3 to −5 % on small ones, and 7 more delivered questions out of 288 slots.
+   - The only measured gap of (a) is closed.
+2. **Conditions before changing the default:**
+   - measure the solver's latency on a `long` run with 3 repetitions;
+   - set its own timeout (short, for example 30 to 60 s) based on that measurement;
+   - check that the timeout rate stays under 2 %.
+3. **If the maintainer prefers not to add a model:**
+   - **escalation** (RETRIEVAL.md) stops planted defects as well as (b) and applies F-13(b) to the letter. It costs +8 to +12 % per delivered question compared with today, and 11 to 33 % more than (b);
+   - **(a) alone** gives the largest cost reduction (−9 to −19 %) with the simplest code, and it was never wrong on real data. Its measured risk: 3 planted defects out of 88 get through, at most about 0.7 % of delivered questions on long documents;
+   - **escalation + (a)** is a compromise: today's cost, the lowest first-pass rejection (20.8 %), 2 planted defects out of 88.
+4. **Do not combine escalation and (b):** this combination costs more than (b) alone (+1 to +10 % compared with today), with no measured gain on planted defects.
+5. **Drop (c):** no measurable gain, and its justification is circular.
+6. Possible follow-ups, outside this report:
+   - try deepseek without reasoning, or another cheaper solver, to cut the 945 output tokens per call;
+   - replace the hand classification with the human annotation of N-2.
 
-## Texte proposé (appliqué le 2026-12-04, sous une forme revue : voir PRD 0.17 et DESIGN 0.18)
+## Proposed text (applied on 2026-12-04, in a revised form: see PRD 0.17 and DESIGN 0.18)
 
-### PRD F-13, critère (b)
+### F-13, criterion (b) (now in [product.md](../../docs/product.md))
 
-> (b) **clé exacte** : la vérité de **chaque option** est contrôlée contre le document **entier**, et pas seulement contre le passage cité. Pour `single`, exactement une option est vraie ; pour `multiple`, l'ensemble des options vraies est exactement l'ensemble déclaré. Une option que le vérifieur ne peut pas trancher ne rejette pas la question à elle seule : un second modèle, d'une autre famille et qui ne connaît pas la clé, juge alors si une option hors de la clé est défendable. La question est rejetée s'il en trouve une, ou s'il ne répond pas.
+> (b) **exact key**: the truth of **each option** is checked against the **whole** document, not only against the cited passage. For `single`, exactly one option is true; for `multiple`, the set of true options is exactly the declared set. An option the verifier cannot decide does not reject the question on its own: a second model, from another family and that does not know the key, then judges whether an option outside the key is defensible. The question is rejected if it finds one, or if it does not answer.
 
-Si Baptiste choisit l'escalade, le texte à reprendre est celui de RETRIEVAL.md (« Changements proposés »).
+If the maintainer chooses escalation, the text to use is RETRIEVAL.md's ("Proposed changes").
 
-Critère d'acceptation, à compléter :
+Acceptance criterion, to complete:
 
-> … et pour (b) le verdict option par option, ainsi que le verdict du contrôle à l'aveugle quand il a lieu.
+> … and for (b) the option-by-option verdict, as well as the verdict of the blind check when it takes place.
 
-### DESIGN §9.3 Agrégation en code
+### Aggregation in code (now in [verification.md](../../docs/verification.md))
 
-> - **Clé exacte (b)** = l'ensemble des options `correct` est égal à `correct_indices`. Une option `not_determinable` hors de la clé ne fait pas échouer la clé à elle seule ; une bonne réponse `not_determinable` la fait échouer. C'est calculé par le code à partir des verdicts par option, pas demandé au modèle.
-> - **Contrôle à l'aveugle (v0.15)** : si la clé est exacte, qu'au moins une option est `not_determinable` et que (a), (c), (d) et (e) passent, le code appelle la tâche `blind`, un modèle d'une autre famille que le générateur et le vérifieur. Il reçoit l'énoncé, le type, les options mélangées par `random.Random(f"{seed}:blind:{slot.id}")` et les mêmes passages que le vérifieur, jamais la clé ni l'explication. Il marque chaque option `defensible`. La question passe si aucune option hors de la clé n'est défendable. Sinon elle échoue avec le motif `key_exact` et le détail `blind check: options [i] defensible`, accompagné de la justification du solveur, qui alimente la régénération. Une erreur, une sortie invalide ou un délai dépassé fait échouer la question avec le même motif (détail `blind check failed`).
-> - **Acceptée** = clé exacte ∧ contrôle à l'aveugle (quand il a lieu) ∧ (a) ∧ (c) ∧ (d) ∧ (e). Le critère (f) est couvert par les pré-contrôles.
-> - Les motifs d'échec (critère, justification, options en désaccord) alimentent la régénération (F-14) et le rapport (F-17). La trace marque une question livrée avec une option indéterminable.
+> - **Exact key (b)** = the set of `correct` options equals `correct_indices`. A `not_determinable` option outside the key does not make the key fail on its own; a `not_determinable` right answer does. This is computed by the code from the per-option verdicts, not asked of the model.
+> - **Blind check (v0.15)**: if the key is exact, at least one option is `not_determinable` and (a), (c), (d) and (e) pass, the code calls the `blind` task, a model from a different family than the generator and the verifier. It receives the stem, the type, the options shuffled by `random.Random(f"{seed}:blind:{slot.id}")` and the same passages as the verifier, never the key or the explanation. It marks each option `defensible`. The question passes if no option outside the key is defensible. Otherwise it fails with reason `key_exact` and detail `blind check: options [i] defensible`, along with the solver's justification, which feeds regeneration. An error, an invalid output or a timeout makes the question fail with the same reason (detail `blind check failed`).
+> - **Accepted** = exact key ∧ blind check (when it takes place) ∧ (a) ∧ (c) ∧ (d) ∧ (e). Criterion (f) is covered by the prechecks.
+> - The failure reasons (criterion, justification, disagreeing options) feed regeneration (F-14) and the report (F-17). The trace marks a question delivered with an undeterminable option.
 
-### DESIGN §10.2, nouvelle ligne du routage
+### Model routing, new row (now in [models-and-costs.md](../../docs/models-and-costs.md))
 
-> | `blind` | contrôle à l'aveugle des options indéterminables (§9.3) | `deepseek/deepseek-v4-flash-0731` (effort `low`) | coût mesuré : 0,00044 $ par appel (`evals/results/UNDETERMINED.md`) |
+> | `blind` | blind check of undeterminable options (§9.3) | `deepseek/deepseek-v4-flash-0731` (effort `low`) | measured cost: $0.00044 per call (`evals/results/UNDETERMINED.md`) |
 
-### DESIGN §15, commandes du benchmark
+### Benchmark commands (now in [quality-bench.md](../../docs/quality-bench.md))
 
-> - `quiztonic key-rules --runs <rapport.json> --replay <rejeu.json> --blind <solveur.json>` recalcule hors ligne, sans appel de modèle, le rejet au premier passage, les tentatives, les questions livrées et le coût par question livrée sous plusieurs règles de clé, à partir des verdicts enregistrés. `--escalate <top3.json>=<entier.json>` et `--whole <entier.json>` y ajoutent l'escalade vers le document entier, simulée sur les rejeux appariés et sur les runs.
-> - `quiztonic blind-solve --model <modèle> --budget-usd <plafond>` demande à un modèle d'une autre famille, qui ne voit ni la clé ni l'explication, quelles options sont défendables ; `--all-planted <défaut>` mesure son rappel sur des défauts plantés.
-> - `--plant uncited_true_distractor` plante un distracteur vrai sans citation.
+> - `quiztonic key-rules --runs <rapport.json> --replay <rejeu.json> --blind <solveur.json>` recomputes offline, with no model call, first-pass rejection, attempts, delivered questions and cost per delivered question under several key rules, from the recorded verdicts. `--escalate <top3.json>=<entier.json>` and `--whole <entier.json>` add escalation to the whole document, simulated on the paired replays and on the runs.
+> - `quiztonic blind-solve --model <modèle> --budget-usd <plafond>` asks a model from another family, which sees neither the key nor the explanation, which options are defensible; `--all-planted <défaut>` measures its recall on planted defects.
+> - `--plant uncited_true_distractor` plants a true distractor without a citation.
 
-### DESIGN §22, nouvelle décision
+### Design decisions, new decision (now in [decisions.md](../../docs/decisions.md))
 
-> | C-25 | Une option indéterminable ne rejette pas seule ; contrôle à l'aveugle par un modèle d'une troisième famille | Règle stricte ; option indéterminable acceptée sans contrôle ; règle selon le type ; escalade vers le document entier (RETRIEVAL.md) | Étude du 2026-12-03 (`evals/results/UNDETERMINED.md`) : la règle stricte explique 36 % des rejets au premier passage ; 0 distracteur indéterminable vrai sur 48 classés et 97 rejoués ; le contrôle à l'aveugle arrête les distracteurs vrais non cités que l'acceptation seule laisse passer, comme l'escalade, pour 3 à 10 % du coût par question livrée, contre +8 à +12 % pour l'escalade |
+The number below is the one proposed at the time; the decision was adopted as C-26, since C-25 went to the frozen benchmark.
 
-## Limites
+> | C-25 | An undeterminable option does not reject on its own; blind check by a model from a third family | Strict rule; undeterminable option accepted without check; per-type rule; escalation to the whole document (RETRIEVAL.md) | Study of 2026-12-03 (`evals/results/UNDETERMINED.md`): the strict rule explains 36 % of first-pass rejections; 0 true undeterminable distractor out of 48 classified and 97 replayed; the blind check stops the uncited true distractors that acceptance alone lets through, like escalation, for 3 to 10 % of the cost per delivered question, against +8 to +12 % for escalation |
 
-- **Taille des échantillons.** Le classement à la main porte sur 48 distracteurs. L'écart entre (a) et (c) tient à 3 livraisons sur `long`, et l'écart entre (a) et (b) à 5 défauts plantés. Un run unique varie d'environ 10 points sur le rejet au premier passage (DESIGN §15) ; les tendances sont nettes, mais les petits écarts ne le sont pas.
-- **Défaut synthétique.** `uncited_true_distractor` est construit à partir de questions `multiple` : l'option vraie vient du même document, souvent d'un passage voisin. Un distracteur vrai par la seule connaissance générale n'est pas testé. Le solveur, qui accepte les faits bien établis, devrait mieux le repérer que le vérifieur, mais ce n'est pas mesuré.
-- **Simulation des runs.** Elle suppose que les tentatives gardées auraient reçu les mêmes verdicts et que les régénérations n'auraient pas changé (voir le protocole).
-- **Solveur.** Il n'a pas été rejoué plusieurs fois : son bruit d'un appel à l'autre n'est pas mesuré. Sa latence ne l'est pas non plus. Son coût est mesuré sur des candidates d'évaluation, avec environ 1 800 tokens d'entrée par appel ; en production, avec le document entier pour les petits documents, l'entrée serait plus longue.
-- **Escalade simulée**, pas exécutée. Elle combine deux vérifications indépendantes : elle ne capte ni l'effet d'un second appel sur la même question, ni la latence réelle. Revérifier une question rejetée lui donne aussi une seconde chance, et une part du gain peut venir du bruit du vérifieur (RETRIEVAL.md, section 7).
-- **Classement fait par Claude**, pas par un humain.
+## Limits
 
-## Dépenses
+- **Sample size.** The hand classification covers 48 distractors. The gap between (a) and (c) rests on 3 deliveries on `long`, and the gap between (a) and (b) on 5 planted defects. A single run varies by about 10 points on first-pass rejection ([quality-bench.md](../../docs/quality-bench.md)); the trends are clear, but the small gaps are not.
+- **Synthetic defect.** `uncited_true_distractor` is built from `multiple` questions: the true option comes from the same document, often from a neighbouring passage. A distractor true by general knowledge alone is not tested. The solver, which accepts well-established facts, should spot it better than the verifier, but this is not measured.
+- **Run simulation.** It assumes the kept attempts would have received the same verdicts and that regenerations would not have changed (see the protocol).
+- **Solver.** It was not replayed several times: its call-to-call noise is not measured. Nor is its latency. Its cost is measured on evaluation candidates, with about 1,800 input tokens per call; in production, with the whole document for small documents, the input would be longer.
+- **Escalation simulated**, not executed. It combines two independent verifications: it captures neither the effect of a second call on the same question nor the real latency. Re-verifying a rejected question also gives it a second chance, and part of the gain may come from the verifier's noise (RETRIEVAL.md, section 7).
+- **Classification done by Claude**, not by a human.
 
-| Poste | Coût |
+## Spend
+
+| Item | Cost |
 |---|---|
-| Rejeux du vérifieur avec défauts plantés (7 runs, 317 éléments) | 0,241 $ |
-| Rejeux en document entier des runs r2 et r3 de `mini` et `fiction`, pour l'escalade (156 éléments) | 0,073 $ |
-| Solveur à l'aveugle (mistral-small, 2 runs de deepseek, 1 essai qwen raté) | 0,110 $ |
-| Recalculs `key-rules` | 0 $ |
-| **Total** | **0,42 $** |
+| Verifier replays with planted defects (7 runs, 317 items) | $0.241 |
+| Whole-document replays of runs r2 and r3 of `mini` and `fiction`, for escalation (156 items) | $0.073 |
+| Blind solver (mistral-small, 2 deepseek runs, 1 failed qwen trial) | $0.110 |
+| `key-rules` recomputations | $0 |
+| **Total** | **$0.42** |
 
-Aucun run n'a dépassé 0,10 $.
+No run exceeded $0.10.
 
-## Reproduire
+## Reproduce
 
-Les commandes s'exécutent depuis la racine du repo, en zsh. Délai par appel porté à 180 s :
+The commands run from the repository root, in zsh. Per-call timeout raised to 180 s:
 
 ```bash
 export QUIZTONIC_GENERATION__LLM_TIMEOUT_S=180
 ```
 
-Défauts plantés sur `mini` et `fiction` (top-3), et `uncited_true_distractor` sur `long` :
+Planted defects on `mini` and `fiction` (top-3), and `uncited_true_distractor` on `long`:
 
 ```bash
 uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/2026-12-02_4627ea8a_nojudge_r1.json --from evals/results/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/2026-12-02_4627ea8a_nojudge_r3.json --plant wrong_key --plant true_distractor --plant uncited_true_distractor --per-kind 50
@@ -380,11 +382,11 @@ uv run --env-file .env quiztonic replay-verifier --suite fiction --model openai/
 uv run --env-file .env quiztonic replay-verifier --suite long --model openai/gpt-oss-120b --budget-usd 0.05 --from evals/results/long/2026-12-02_4627ea8a_nojudge_r1.json --from evals/results/long/2026-12-02_4627ea8a_nojudge_r2.json --plant uncited_true_distractor --per-kind 30
 ```
 
-Les mêmes avec `--full-document` donnent les rejeux en document entier. Sur `mini`, il y a deux différences :
-- le rejeu en document entier porte sur les 6 runs plus anciens et les 3 runs `4627ea8a`, avec `--per-kind 60` ;
-- le rejeu `ae17f0ae` porte sur les seuls runs plus anciens (`evals/results/2026-12-0[12]_*_nojudge_r[123].json`, hors `4627ea8a`).
+The same with `--full-document` give the whole-document replays. On `mini`, there are two differences:
+- the whole-document replay covers the 6 older runs and the 3 `4627ea8a` runs, with `--per-kind 60`;
+- replay `ae17f0ae` covers only the older runs (`evals/results/2026-12-0[12]_*_nojudge_r[123].json`, excluding `4627ea8a`).
 
-Solveur à l'aveugle (les variables `RUNS` et `REPS` listent les 8 runs et les rejeux du tableau « Données ») :
+Blind solver (the `RUNS` and `REPS` variables list the 8 runs and the replays of the "Data" table):
 
 ```bash
 uv run --env-file .env quiztonic blind-solve --model deepseek/deepseek-v4-flash-0731 --reasoning low --budget-usd 0.10 ${=RUNS} ${=REPS}
@@ -394,31 +396,31 @@ uv run --env-file .env quiztonic blind-solve --model deepseek/deepseek-v4-flash-
 uv run --env-file .env quiztonic blind-solve --model deepseek/deepseek-v4-flash-0731 --reasoning low --budget-usd 0.08 $(for f in evals/benchmark/2026-12-03_replay_*uncited*.json; do echo --replay $f; done) --all-planted uncited_true_distractor
 ```
 
-Rejeux en document entier des runs r2 et r3, pour l'escalade sur les runs (de même sur `fiction` avec `--suite fiction`) :
+Whole-document replays of runs r2 and r3, for escalation on the runs (likewise on `fiction` with `--suite fiction`):
 
 ```bash
 uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/2026-12-02_4627ea8a_nojudge_r3.json --full-document
 ```
 
-Recalcul de toutes les règles et de l'escalade, hors ligne :
-- `ESC` apparie chaque rejeu top-3 à son rejeu en document entier (`--escalate TOP3.json=FULL.json`, 8 paires) ;
-- `ESC` ajoute aussi les deux rejeux r2 et r3 (`--whole`) ;
-- les 8 paires sont les titres des tables d'escalade du rapport `evals/benchmark/2026-12-03_key_rules_082e2199.md`.
+Recomputation of every rule and of escalation, offline:
+- `ESC` pairs each top-3 replay with its whole-document replay (`--escalate TOP3.json=FULL.json`, 8 pairs);
+- `ESC` also adds the two r2 and r3 replays (`--whole`);
+- the 8 pairs are the titles of the escalation tables of report `evals/benchmark/2026-12-03_key_rules_082e2199.md`.
 
 ```bash
 uv run quiztonic key-rules ${=RUNS} ${=REPS} ${=ESC} --blind evals/benchmark/2026-12-03_blind_deepseek-deepseek-v4-flash-0731@low_c07361bb.json
 ```
 
-`--dry-run` sur `blind-solve` compte les éléments sans appeler de modèle.
+`--dry-run` on `blind-solve` counts the items without calling a model.
 
-## Décision attendue de Baptiste
+## Decision expected from the maintainer
 
-1. **Règle de clé** :
-   - (b), le contrôle à l'aveugle (recommandé) ;
-   - l'escalade de RETRIEVAL.md, ou l'escalade combinée à (a) ;
-   - (a), l'option indéterminable acceptée sans contrôle ;
-   - ou la règle stricte actuelle.
-2. **Si (b)** :
-   - accord pour une quatrième tâche de modèle en production (`blind`, deepseek, effort `low`) ;
-   - accord pour une mesure de latence sur `long` avant d'en faire le défaut.
-3. **Lien avec RETRIEVAL.md** : (b) et l'escalade répondent au même problème. En choisir une rend l'autre inutile, sauf « escalade + (a) ».
+1. **Key rule:**
+   - (b), the blind check (recommended);
+   - RETRIEVAL.md's escalation, or escalation combined with (a);
+   - (a), the undeterminable option accepted without check;
+   - or the current strict rule.
+2. **If (b):**
+   - agreement to a fourth model task in production (`blind`, deepseek, effort `low`);
+   - agreement to a latency measurement on `long` before making it the default.
+3. **Link with RETRIEVAL.md:** (b) and escalation answer the same problem. Choosing one makes the other unnecessary, except "escalation + (a)".

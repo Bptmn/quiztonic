@@ -14,3 +14,8 @@ evals/datasets/corpus/downloads/
 evals/datasets/corpus/generated/
 evals/datasets/bench-v*/downloads/
 .cache/
+.reviews/
+# Claude Code: local launch settings, personal settings and worktrees (never shared).
+.claude/launch.json
+.claude/settings.local.json
+.claude/worktrees/

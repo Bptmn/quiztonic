@@ -1,4 +1,4 @@
-"""Cost levers of DESIGN C-38: batch generation of first attempts and the prompt-cache marker."""
+"""Cost levers of C-38: batch generation of first attempts and the prompt-cache marker."""
 
 import re
 from collections.abc import Sequence

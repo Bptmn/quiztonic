@@ -1,4 +1,4 @@
-"""The plain-LLM baseline (evals/bench/baseline.py, DESIGN C-35), offline with scripted models."""
+"""The plain-LLM baseline (evals/bench/baseline.py, C-35), offline with scripted models."""
 
 import json
 from collections.abc import Sequence
@@ -202,7 +202,7 @@ def test_estimate_counts_tokens_prices_unfit_documents_and_reasoning(bench: Benc
     markdown = bl.estimate_markdown(
         [plain, absent], tier="dev", judge_sample=3, quiztonic_judge=True
     )
-    assert "absent du catalogue" in markdown and "**Total :" in markdown
+    assert "not in the catalog" in markdown and "**Total:" in markdown
     assert bl.catalog_problem(None, arm) is not None
     assert bl.catalog_problem({"supported_parameters": []}, arm) is not None
     assert bl.catalog_problem(_row(0, 0, 1, False), arm) is None
@@ -368,7 +368,7 @@ def test_the_comparison_table_names_each_system(bench: Benchmark) -> None:
     summary = bl.summarize(quiztonic, "qt")
     assert summary.kind == "quiztonic" and summary.contract == 2 and summary.ingestion is None
     table = bl.to_markdown([summary], answers={"qt": 0.75})
-    assert "QuizTonic" in table and "75.0 %" in table and "non épinglé" in table
+    assert "QuizTonic" in table and "75.0%" in table and "not pinned" in table
 
 
 def test_baseline_command_refuses_the_test_split_and_runs_dry(
@@ -388,7 +388,7 @@ def test_baseline_command_refuses_the_test_split_and_runs_dry(
         cli_module.app, ["bench", "baseline", "--tier", "dev", "--dry-run", "--model", "m/x"]
     )
     assert dry.exit_code == 0, dry.output
-    assert "`m/x`" in dry.output and "**Total :" in dry.output
+    assert "`m/x`" in dry.output and "**Total:" in dry.output
     refused = CliRunner().invoke(
         cli_module.app, ["bench", "baseline", "--tier", "dev", "--model", "m/y", "--dry-run"]
     )

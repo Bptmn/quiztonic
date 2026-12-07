@@ -1,4 +1,5 @@
-"""What to do with an option the verifier cannot determine: rules compared offline (DESIGN §9.3).
+"""What to do with an option the verifier cannot determine: rules compared offline
+(docs/verification.md#aggregation-in-code).
 
 The verifier's per-option verdicts do not depend on how the code aggregates them, so a key rule is
 measured by re-aggregating recorded verdicts, without calling any model:
@@ -40,10 +41,12 @@ from evals.replay import (
     ReplayItem,
     ReplayOutcome,
     ReplayReport,
+    check_one_profile,
     extract_replay_items,
     plant_defects,
     read_reports,
     recorded_documents,
+    run_profiles,
 )
 from evals.report import AttemptRow, SlotRecord, SuiteReport, _pct, _table
 from quiztonic.config import Settings
@@ -70,14 +73,14 @@ RUN_ESCALATIONS: tuple[EscalatedRule, ...] = (
     "escalate_blind",
 )
 RULE_LABELS: dict[str, str] = {
-    "strict": "actuelle (stricte)",
-    "lenient": "(a) indéterminable accepté",
-    "by_type": "(c) selon le type",
-    "lenient_blind": "(b) (a) + solveur à l'aveugle",
-    "full_strict": "document entier partout (stricte)",
-    "escalate_strict": "escalade (stricte)",
-    "escalate_lenient": "escalade + (a)",
-    "escalate_blind": "escalade + (b)",
+    "strict": "current (strict)",
+    "lenient": "(a) undetermined accepted",
+    "by_type": "(c) by type",
+    "lenient_blind": "(b) (a) + blind solver",
+    "full_strict": "whole document everywhere (strict)",
+    "escalate_strict": "escalation (strict)",
+    "escalate_lenient": "escalation + (a)",
+    "escalate_blind": "escalation + (b)",
 }
 
 _DISAGREES = re.compile(r"verifier disagrees on options \[([0-9, ]*)\]")
@@ -484,6 +487,23 @@ def replay_sources(report: ReplayReport, results_dir: Path) -> list[Path]:
     return paths
 
 
+def check_inputs_profile(runs: Sequence[Path], replays: Sequence[Path], results_dir: Path) -> None:
+    """Refuse runs and replays that do not share one request profile (``ValueError``).
+
+    A replay's profile is the profile of the runs it read (``replay_sources``); a source that
+    is no longer on disk is left to the loader, which names it.
+    """
+    sources = [
+        path
+        for replay in replays
+        for path in replay_sources(
+            ReplayReport.model_validate_json(replay.read_text(encoding="utf-8")), results_dir
+        )
+        if path.is_file()
+    ]
+    check_one_profile(run_profiles([*runs, *sources]))
+
+
 def replay_items(
     report: ReplayReport,
     results_dir: Path,
@@ -708,43 +728,43 @@ def write_key_rules(report: KeyRulesReport, out_dir: Path) -> Path:
 
 
 def _ratio(part: int, whole: int) -> str:
-    return "n/d" if not whole else f"{part} / {whole} ({_pct(part / whole)})"
+    return "n/a" if not whole else f"{part} / {whole} ({_pct(part / whole)})"
 
 
 def key_rules_to_markdown(report: KeyRulesReport) -> str:
     lines = [
-        "# Règles de clé : options indéterminables (recalcul hors ligne)",
+        "# Key rules: undetermined options (offline recomputation)",
         "",
-        f"- Date : {report.date}",
-        f"- Solveur à l'aveugle : {f'`{report.blind_model}`' if report.blind_model else 'aucun'}"
-        f" ({report.blind_cost_per_call_usd:.6f} $ par appel)",
+        f"- Date: {report.date}",
+        f"- Blind solver: {f'`{report.blind_model}`' if report.blind_model else 'none'}"
+        f" ({report.blind_cost_per_call_usd:.6f} $ per call)",
         "",
-        "Les verdicts du vérifieur ne dépendent pas de la règle d'agrégation : chaque règle "
-        "est recalculée sur les verdicts enregistrés. Pour les runs, l'historique de chaque "
-        "créneau est tronqué à la première tentative acceptée par la règle ; un créneau livré "
-        "plus tôt économise ses remplacements.",
+        "The verifier's verdicts do not depend on the aggregation rule: each rule is "
+        "recomputed on the recorded verdicts. For runs, the history of each slot is cut at "
+        "the first attempt the rule accepts; a slot delivered earlier saves its "
+        "replacements.",
         "",
     ]
     for suite in report.suites:
         escalating = any(rule in ESCALATED_RULES for rule in suite.rules)
         header = [
-            "Règle",
-            "Rejet au 1er passage",
-            "Tentatives",
-            "Livrées",
-            "dont avec une option indéterminable",
-            "Appels du solveur",
+            "Rule",
+            "First-attempt rejection",
+            "Attempts",
+            "Delivered",
+            "of which with an undetermined option",
+            "Solver calls",
         ]
         lines += [
             f"## Runs `{suite.suite}`",
             "",
-            "- Sources : " + ", ".join(f"`{s}`" for s in suite.sources),
-            f"- Coût mesuré par tentative (génération + vérification) : "
-            f"{suite.cost_per_attempt_usd:.5f} $ ; embeddings : {suite.fixed_cost_usd:.4f} $",
+            "- Sources: " + ", ".join(f"`{s}`" for s in suite.sources),
+            f"- Measured cost per attempt (generation + verification): "
+            f"{suite.cost_per_attempt_usd:.5f} $; embeddings: {suite.fixed_cost_usd:.4f} $",
         ]
         if escalating:
             lines.append(
-                f"- Coût mesuré d'une revérification avec le document entier : "
+                f"- Measured cost of a re-verification with the whole document: "
                 f"{_cost(suite.escalation_cost_usd)}"
             )
         rows = []
@@ -756,13 +776,13 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
                 str(run.delivered),
                 str(run.relaxed_deliveries),
                 str(run.blind_calls)
-                + (f" ({run.missing_blind} sans verdict)" if run.missing_blind else ""),
+                + (f" ({run.missing_blind} without verdict)" if run.missing_blind else ""),
             ]
             if escalating:
                 row.append(
                     str(run.escalations)
                     + (
-                        f" ({run.missing_escalation} sans verdict)"
+                        f" ({run.missing_escalation} without verdict)"
                         if run.missing_escalation
                         else ""
                     )
@@ -770,10 +790,10 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
             row.append(_cost(cost_per_delivered(suite, rule, report.blind_cost_per_call_usd)))
             rows.append(row)
         if escalating:
-            header.append("Revérifications")
-        lines += ["", *_table([*header, "Coût / question livrée"], rows)]
+            header.append("Re-verifications")
+        lines += ["", *_table([*header, "Cost / delivered question"], rows)]
     if report.replays:
-        lines += ["## Rejeux", ""]
+        lines += ["## Replays", ""]
     for replay in report.replays:
         if replay.escalated is not None:
             lines += _escalation_markdown(replay)
@@ -782,13 +802,17 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
         lines += [
             f"### `{replay.name}`",
             "",
-            f"Suite `{replay.suite}`, preuves `{replay.evidence}`. Appels du solveur nécessaires : "
+            f"Suite `{replay.suite}`, evidence `{replay.evidence}`. Solver calls needed: "
             f"{replay.blind_calls}"
-            + (f" (dont {replay.missing_blind} sans verdict)" if replay.missing_blind else "")
+            + (
+                f" (of which {replay.missing_blind} without verdict)"
+                if replay.missing_blind
+                else ""
+            )
             + ".",
             "",
             *_table(
-                ["Groupe", "Jugés", *[RULE_LABELS[r] for r in rules]],
+                ["Group", "Judged", *[RULE_LABELS[r] for r in rules]],
                 [
                     [f"`{group}`", str(row.judged), *[str(row.accepted[r]) for r in rules]]
                     for group, row in replay.groups.items()
@@ -803,22 +827,22 @@ def _escalation_markdown(replay: ReplayRules) -> list[str]:
     groups = list(replay.groups)
     strategies = list(replay.groups[groups[0]].accepted) if groups else []
     paired = sum(row.judged for row in replay.groups.values())
-    calls = f"(b) {replay.blind_calls}, escalade + (b) {replay.escalate_blind_calls}"
+    calls = f"(b) {replay.blind_calls}, escalation + (b) {replay.escalate_blind_calls}"
     missing = replay.missing_blind + replay.escalate_missing_blind
     return [
         f"### `{replay.name}`",
         "",
-        f"Suite `{replay.suite}`, preuves `{replay.evidence}`. Candidates jugées dans les deux "
-        f"modes : {paired} ; escaladées : {_ratio(replay.escalated or 0, paired)}. "
-        f"Appels du solveur : {calls}"
-        + (f" (dont {missing} sans verdict)" if missing else "")
+        f"Suite `{replay.suite}`, evidence `{replay.evidence}`. Candidates judged in both "
+        f"modes: {paired}; escalated: {_ratio(replay.escalated or 0, paired)}. "
+        f"Solver calls: {calls}"
+        + (f" (of which {missing} without verdict)" if missing else "")
         + ".",
         "",
         *_table(
             [
-                "Stratégie",
+                "Strategy",
                 *[f"`{group}` ({replay.groups[group].judged})" for group in groups],
-                "Coût / vérification",
+                "Cost / verification",
             ],
             [
                 [
@@ -833,7 +857,7 @@ def _escalation_markdown(replay: ReplayRules) -> list[str]:
 
 
 def _cost(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.5f} $"
+    return "n/a" if value is None else f"{value:.5f} $"
 
 
 # --- orchestration (CLI) ----------------------------------------------------------------------

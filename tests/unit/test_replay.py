@@ -130,7 +130,7 @@ async def test_build_verification_messages_matches_verify_candidate() -> None:
         index=index,
         document=document,
         models=SimpleNamespace(verification=model),
-        settings=SimpleNamespace(llm_timeout_s=10.0),
+        settings=SimpleNamespace(llm_timeout_s=10.0, quote_faithfulness=False),
         deadline=_Deadline(),
     )
     slot = Slot(id="s-01", zone_id=0, difficulty="easy", type="single")
@@ -442,7 +442,7 @@ async def test_run_replay_writes_reports_and_metrics(tmp_path: Path, datasets: P
     raw = (tmp_path / "out" / f"{name}.json").read_text(encoding="utf-8")
     assert raw.endswith("\n") and json.loads(raw)["metrics"]["items"] == 3
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "run-a" in markdown and "accord" in markdown.lower()
+    assert "run-a" in markdown and "agreement" in markdown.lower()
 
 
 async def test_run_replay_keeps_going_after_a_model_error(tmp_path: Path, datasets: Path) -> None:
@@ -622,7 +622,7 @@ def test_replay_markdown_lists_the_missed_critical_items() -> None:
         }
     )
     md = replay_to_markdown(_replay_report([missed, not_critical], items), total=2)
-    assert "Rejets critiques manqués" in md
+    assert "Missed critical rejections" in md
     line = next(line for line in md.splitlines() if "course-fr" in line)
     assert "`run-a`" in line and "faithfulness" in line
     assert long_stem[:119] + "…" in line and long_stem not in line
@@ -682,10 +682,10 @@ async def test_run_replay_markdown_reports_invalid_outputs_and_unknown_agreement
     assert report.metrics.agreement is None
     [markdown] = (tmp_path / "out").glob("*.md")
     text = markdown.read_text(encoding="utf-8")
-    assert "Sorties invalides du vérifieur : 3" in text
-    assert "Erreurs : 0" in text
-    assert "Accord avec la référence : n/d" in text
-    assert "vérifieur" in text and "vérificateur" not in text
+    assert "Invalid verifier outputs: 3" in text
+    assert "Errors: 0" in text
+    assert "Agreement with the reference: n/a" in text
+    assert "verifier" in text
 
 
 def test_replay_cli_prints_an_unknown_agreement(
@@ -947,10 +947,10 @@ def test_defect_detection_counts_detected_and_expected_code_without_non_verdicts
 
 def test_replay_markdown_has_a_planted_defects_section_only_when_planting() -> None:
     plain = replay_to_markdown(_replay_report([], []), total=0)
-    assert "Défauts plantés" not in plain
+    assert "Planted defects" not in plain
     item = _ritem(False, "key_exact").model_copy(update={"defect": "wrong_key"})
     md = replay_to_markdown(_planted_report([item], [_out(0, False, "key_exact")]), total=1)
-    assert "Défauts plantés" in md
+    assert "Planted defects" in md
     line = next(line for line in md.splitlines() if "wrong_key" in line)
     assert "1" in line
     assert ReplayReport.model_validate_json(plain_json := replay_to_json(_replay_report([], [])))
@@ -971,7 +971,7 @@ async def test_run_replay_with_plant_replays_only_planted_items(
     assert report.defect_detection["wrong_key"]["total"] == 2
     assert report.defect_detection["wrong_key"]["detected"] == 2
     [markdown] = (tmp_path / "out").glob("*.md")
-    assert "Défauts plantés" in markdown.read_text(encoding="utf-8")
+    assert "Planted defects" in markdown.read_text(encoding="utf-8")
     [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert "plant" in name
 
@@ -983,7 +983,7 @@ async def test_run_replay_without_plant_is_unchanged(tmp_path: Path, datasets: P
     names = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert all("plant" not in name for name in names)
     [markdown] = (tmp_path / "out").glob("*.md")
-    assert "Défauts plantés" not in markdown.read_text(encoding="utf-8")
+    assert "Planted defects" not in markdown.read_text(encoding="utf-8")
 
 
 def test_replay_cli_plant_options_validate(tmp_path: Path) -> None:
@@ -1150,7 +1150,7 @@ def test_planted_markdown_states_the_lower_bound_and_the_mean_distance() -> None
         update={"wrong_passage_mean_distance": 1.5}
     )
     md = replay_to_markdown(report, total=1)
-    assert "borne basse" in md
+    assert "lower bound" in md
     assert "1.50" in md
 
 
@@ -1268,8 +1268,8 @@ async def test_run_replay_full_document_records_the_mode_and_input_tokens(
     [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert "_vendor-model_full_" in name
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "Preuves : document entier" in markdown
-    assert "Tokens d'entrée par appel : 100" in markdown
+    assert "Evidence: whole document" in markdown
+    assert "Input tokens per call: 100" in markdown
 
 
 async def test_run_replay_default_evidence_keeps_the_file_name(
@@ -1280,7 +1280,7 @@ async def test_run_replay_default_evidence_keeps_the_file_name(
     [name] = {p.stem for p in (tmp_path / "out").glob("*.json")}
     assert "_top3" not in name and "_full" not in name
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "Preuves : 3 passages par option" in markdown
+    assert "Evidence: 3 passages per option" in markdown
 
 
 def test_replay_cli_passes_the_evidence_options(
@@ -1371,7 +1371,7 @@ async def test_run_replay_reports_the_timeout_and_latency_percentiles(
     assert all(o.latency_s is not None for o in report.outcomes)
     [name] = {p.stem for p in (tmp_path / "out").glob("*.md")}
     markdown = (tmp_path / "out" / f"{name}.md").read_text(encoding="utf-8")
-    assert "Latence de l'appel p50 / p95" in markdown and "délai par appel : 5 s" in markdown
+    assert "Call latency p50 / p95" in markdown and "timeout per call: 5 s" in markdown
 
 
 def test_replay_stem_names_suites_other_than_mini() -> None:
@@ -1419,3 +1419,158 @@ def test_plant_uncited_true_distractor_needs_a_passage_cited_only_for_the_other_
     assert (
         plant_defects(items, {"d": document}, ["uncited_true_distractor"], per_kind=5, seed=0) == []
     )
+
+
+async def test_quote_faithfulness_lists_the_quotes_and_overrides_the_rule() -> None:
+    from quiztonic.generation.verifier import format_quotes
+    from quiztonic.llm.prompts import fragment
+
+    document, index = await _item_env()
+    candidate = _candidate()
+    evidence = await gather_evidence(index, document, candidate.stem, candidate.options)
+    plain = build_verification_messages(
+        document, candidate, ["p-0001"], evidence, difficulty="easy", question_type="single"
+    )
+    quotes = build_verification_messages(
+        document,
+        candidate,
+        ["p-0001"],
+        evidence,
+        difficulty="easy",
+        question_type="single",
+        quote_faithfulness=True,
+    )
+    assert str(quotes[0].content) == f"{plain[0].content}\n\n{fragment('verification_quotes')}"
+    assert str(quotes[-1].content) == f"{plain[-1].content}\n\n{format_quotes(candidate)}"
+    assert "quotes alone" in fragment("verification_quotes")
+    listed = format_quotes(candidate)
+    for citation in candidate.citations:
+        line = f"[{citation.passage_id}] options {citation.supports_options}: «{citation.quote}»"
+        assert line in listed
+
+
+async def test_replay_item_passes_the_quote_faithfulness_lever() -> None:
+    document, index = await _item_env()
+    seen: list[str] = []
+
+    def script(
+        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
+    ) -> BaseModel:
+        seen.append(str(messages[-1].content))
+        return _verification()
+
+    model = ScriptedStructuredModel("m", script)
+    for lever in (False, True):
+        await replay_item(
+            model, document, index, _item(), timeout_s=5.0, item_index=0, quote_faithfulness=lever
+        )
+    assert "Quotes shown to the learner" not in seen[0]
+    assert "Quotes shown to the learner" in seen[1]
+
+
+def test_filter_items_keeps_delivered_questions_of_the_given_difficulties() -> None:
+    from evals.replay import filter_items
+
+    attempt = _item()
+    delivered_easy = _item().model_copy(update={"delivered": True})
+    delivered_hard = _item().model_copy(update={"delivered": True, "difficulty": "hard"})
+    items = [attempt, delivered_easy, delivered_hard]
+    assert filter_items(items) == items
+    assert filter_items(items, delivered_only=True) == [delivered_easy, delivered_hard]
+    assert filter_items(items, difficulties=["hard"]) == [delivered_hard]
+    assert filter_items(items, delivered_only=True, difficulties=["easy", "medium"]) == [
+        delivered_easy
+    ]
+
+
+def test_extract_replay_items_marks_delivered_questions() -> None:
+    document = DocumentReport(
+        id="doc",
+        language="fr",
+        format="plain",
+        requested=1,
+        slots=[
+            SlotRecord(
+                id="s-01",
+                zone_id=0,
+                difficulty="medium",
+                type="single",
+                replacement_of=None,
+                status="accepted",
+                attempts=2,
+                history=[_row(1, True, "faithfulness")],
+            )
+        ],
+        questions=[_question_dict()],
+    )
+    report = SuiteReport.model_construct(
+        suite="s",
+        date="2026-12-02",
+        config_hash="h",
+        judge_calibrated=False,
+        judge_note="",
+        judge_skipped=True,
+        models={},
+        prompt_versions={},
+        documents=[document],
+    )
+    attempt, delivered = extract_replay_items([("stem", report)])
+    assert not attempt.delivered and delivered.delivered
+
+
+def test_replay_stem_names_the_lever_and_the_filters() -> None:
+    from evals.replay import report_stem
+
+    base = _replay_report([], [])
+    assert "_quotes" not in report_stem(base) and "_delivered" not in report_stem(base)
+    variant = base.model_copy(
+        update={"quote_faithfulness": True, "delivered_only": True, "difficulties": ["medium"]}
+    )
+    assert "_vendor-model_quotes_delivered_medium_" in report_stem(variant)
+    markdown = replay_to_markdown(variant, total=0)
+    assert "quotes alone" in markdown and "levels medium" in markdown
+
+
+def test_replay_cli_passes_the_lever_and_the_filters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+
+    import evals.replay as replay_module
+    import quiztonic.cli as cli_module
+    import quiztonic.wiring as wiring_module
+
+    class _Catalog:
+        async def current(self) -> Any:
+            return SimpleNamespace(ok=True, errors=[])
+
+    @asynccontextmanager
+    async def fake_wiring(settings: Settings) -> Any:
+        yield SimpleNamespace(
+            catalog=_Catalog(),
+            models=SimpleNamespace(verification=object()),
+            embeddings=object(),
+        )
+
+    captured: dict[str, Any] = {}
+
+    async def fake_run_replay(**kwargs: Any) -> ReplayReport:
+        captured.update(kwargs)
+        return _replay_report([], [])
+
+    source = tmp_path / "run-a.json"
+    source.write_text("{}")
+    monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
+    monkeypatch.setattr(replay_module, "run_replay", fake_run_replay)
+    patch_measure_settings(monkeypatch, _settings)
+    base = ["replay-verifier", "--from", str(source), "--model", "m/x", "--budget-usd", "1"]
+    result = CliRunner().invoke(cli_module.app, base)
+    assert result.exit_code == 0, result.output
+    assert not captured["settings"].generation.quote_faithfulness
+    assert (captured["delivered_only"], captured["difficulties"]) == (False, [])
+    options = ["--quote-faithfulness", "--delivered-only", "--difficulty", "medium"]
+    result = CliRunner().invoke(cli_module.app, [*base, *options, "--difficulty", "hard"])
+    assert result.exit_code == 0, result.output
+    assert captured["settings"].generation.quote_faithfulness
+    assert (captured["delivered_only"], captured["difficulties"]) == (True, ["medium", "hard"])

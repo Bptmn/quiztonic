@@ -1,5 +1,5 @@
 """Replays and checks on stored runs: replay-verifier, retrieval-check, answer-check, key-rules,
-blind-solve, plus the hidden stubs of the retired ``eval`` and ``benchmark`` (DESIGN C-37).
+blind-solve, plus the hidden stubs of the retired ``eval`` and ``benchmark`` (C-37).
 """
 
 import asyncio
@@ -31,15 +31,47 @@ class DefectKind(StrEnum):
     uncited_true_distractor = "uncited_true_distractor"
 
 
+class Difficulty(StrEnum):
+    """Mirrors ``quiztonic.domain.options.Difficulty`` for Typer."""
+
+    easy = "easy"
+    medium = "medium"
+    hard = "hard"
+
+
+class AnswerCondition(StrEnum):
+    """Mirrors ``evals.answer.Condition`` (``evals`` is imported only when a command runs)."""
+
+    options_only = "options_only"
+    single_passage = "single_passage"
+    cited_sentence = "cited_sentence"
+    cited_passages = "cited_passages"
+    retrieved_passage = "retrieved_passage"
+
+
+def refuse_mixed_profiles(
+    runs: list[Path], replays: list[Path] | None = None, results_dir: Path = Path("evals/results")
+) -> None:
+    """Exit 2 before any spend when the runs (and the runs the replays read) do not share one
+    request profile: they asked different questions (``evals.bench.profiles``)."""
+    from evals.key_rules import check_inputs_profile
+
+    try:
+        check_inputs_profile(runs, replays or [], results_dir)
+    except ValueError as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(code=2) from None
+
+
 RETIRED_EVAL = (
     "`quiztonic eval` is retired: the eval suites mini, fiction and long now live in the quality "
-    "bench (bench-v1, DESIGN C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
+    "bench (bench-v1, C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
     "(or `make quality-smoke`); `--judge`, `--repeat`, `--no-cache` and `--langsmith` work there."
 )
 
 
 RETIRED_BENCHMARK = (
-    "`quiztonic benchmark` is retired with the eval suites (DESIGN C-37). To compare models, run "
+    "`quiztonic benchmark` is retired with the eval suites (C-37). To compare models, run "
     "the quality bench once per configuration (QUIZTONIC_MODELS__GENERATION=... quiztonic quality "
     "run --tier dev --budget-usd 1) and compare the runs with `quiztonic quality compare`."
 )
@@ -52,7 +84,7 @@ RETIRED_BENCHMARK = (
     context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
 )
 def eval_command() -> None:
-    """Retired (DESIGN C-37): use ``quiztonic quality run --tier smoke``."""
+    """Retired (C-37): use ``quiztonic quality run --tier smoke``."""
     typer.echo(RETIRED_EVAL, err=True)
     raise typer.Exit(code=2)
 
@@ -63,7 +95,7 @@ def eval_command() -> None:
     context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
 )
 def benchmark_command() -> None:
-    """Retired (DESIGN C-37): run the quality bench per model, then ``quality compare``."""
+    """Retired (C-37): run the quality bench per model, then ``quality compare``."""
     typer.echo(RETIRED_BENCHMARK, err=True)
     raise typer.Exit(code=2)
 
@@ -103,6 +135,21 @@ def replay_verifier_command(
             "--full-document", help="Give the verifier every passage instead of retrieved evidence."
         ),
     ] = False,
+    quote_faithfulness: Annotated[
+        bool,
+        typer.Option(
+            "--quote-faithfulness",
+            help="Judge faithfulness on the quotes alone (C-50).",
+        ),
+    ] = False,
+    delivered_only: Annotated[
+        bool,
+        typer.Option("--delivered-only", help="Replay only the delivered questions."),
+    ] = False,
+    difficulty: Annotated[
+        list[Difficulty] | None,
+        typer.Option(help="Replay only the questions of this difficulty (repeatable)."),
+    ] = None,
     langsmith: LangSmithFlag = False,
 ) -> None:
     """Replay recorded candidates through another verifier model (costs real money)."""
@@ -125,10 +172,14 @@ def replay_verifier_command(
     missing = [path for path in sources if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
+    refuse_mixed_profiles(sources)
     configure_logging()
     settings = apply_candidate(
         eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
     )
+    if quote_faithfulness:
+        generation = settings.generation.model_copy(update={"quote_faithfulness": True})
+        settings = settings.model_copy(update={"generation": generation})
 
     async def _run() -> object:
         from quiztonic.wiring import open_wiring
@@ -154,6 +205,8 @@ def replay_verifier_command(
                 per_kind=per_kind,
                 seed=seed,
                 evidence_k=None if full_document else (evidence_k or EVIDENCE_K),
+                delivered_only=delivered_only,
+                difficulties=[level.value for level in difficulty or []],
             )
 
     inputs = {"model": model, "suite": suite, "sources": [path.name for path in sources]}
@@ -209,6 +262,7 @@ def retrieval_check_command(
     missing = [path for path in [*sources, *oracle] if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from/--oracle")
+    refuse_mixed_profiles(sources)
     configure_logging()
     settings = eval_settings()
 
@@ -258,13 +312,24 @@ def answer_check_command(
     out: Annotated[Path, typer.Option(help="Directory of the reports.")] = Path("evals/benchmark"),
     concurrency: Annotated[int, typer.Option(min=1, help="Parallel calls.")] = 10,
     seed: Annotated[int, typer.Option(help="Seed of the option shuffle.")] = 0,
+    condition: Annotated[
+        list[AnswerCondition] | None,
+        typer.Option(
+            "--condition",
+            help="What the model sees (repeatable). Default: options_only and single_passage; "
+            "cited_sentence gives every question its quotes only; cited_passages gives hard "
+            "questions all their cited passages (necessity, with single_passage); "
+            "retrieved_passage gives every question the passage closest to its stem (level "
+            "order).",
+        ),
+    ] = None,
     langsmith: LangSmithFlag = False,
 ) -> None:
     """Measure whether delivered questions can be guessed (costs real money)."""
     if budget_usd <= 0:
         raise typer.BadParameter("must be greater than 0", param_hint="--budget-usd")
     import_evals()
-    from evals.answer import report_stem, run_answer_check
+    from evals.answer import DEFAULT_CONDITIONS, Condition, report_stem, run_answer_check
     from evals.candidates import Candidate, apply_candidate
     from evals.runner import load_manifest
 
@@ -275,6 +340,7 @@ def answer_check_command(
     missing = [path for path in sources if not path.is_file()]
     if missing:
         raise typer.BadParameter(f"not a file: {missing[0]}", param_hint="--from")
+    refuse_mixed_profiles(sources)
     configure_logging()
     # The answering model is the verification-task model of these settings, so the catalog
     # check below covers the model id given on the command line.
@@ -302,8 +368,13 @@ def answer_check_command(
                 timeout_s=settings.generation.llm_timeout_s,
                 out_dir=out,
                 seed=seed,
+                conditions=conditions,
+                embeddings=wiring.embeddings,
             )
 
+    conditions = cast(
+        "list[Condition]", [c.value for c in condition] if condition else list(DEFAULT_CONDITIONS)
+    )
     inputs = {"model": model, "suite": suite, "sources": [path.name for path in sources]}
     with command_tracing(langsmith, root="answer-check", inputs=inputs):
         report = asyncio.run(_run())
@@ -319,6 +390,7 @@ def answer_check_command(
         f"{metrics.options_only.total} calls, errors {metrics.errors}, "
         f"hard multi-passage solved with one passage {metrics.single_passage_solved}"
         f"/{metrics.single_passage_questions}, "
+        f"cited sentence only {metrics.cited_sentence.correct}/{metrics.cited_sentence.total}, "
         f"cost per call {'n/a' if cost is None else f'{cost:.6f} USD'}"
     )
 
@@ -381,6 +453,7 @@ def key_rules_command(
     from evals.key_rules import build_key_rules_report, group_runs, load_replays, write_key_rules
     from evals.runner import DATASETS_DIR
 
+    refuse_mixed_profiles(runs, list(dict.fromkeys([*replays, *paired, *whole])), results_dir)
     settings = offline_settings()
     blind_reports = [BlindReport.model_validate_json(p.read_text(encoding="utf-8")) for p in blind]
     costs = [r.cost_per_call_usd for r in blind_reports if r.cost_per_call_usd is not None]
@@ -458,6 +531,7 @@ def blind_solve_command(
     from evals.runner import DATASETS_DIR
     from quiztonic.config import model_family
 
+    refuse_mixed_profiles(runs, replays, results_dir)
     configure_logging()
     base = offline_settings() if dry_run else eval_settings()
     family = model_family(model)

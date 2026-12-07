@@ -152,7 +152,7 @@ async def transcribe(
         return {"error": f"HTTP {response.status_code}: {error.get('message', '')[:200]}"}
     usage = payload.get("usage", {})
     # With the operator's own provider key (BYOK), ``cost`` is OpenRouter's fee only and the
-    # provider bills ``upstream_inference_cost`` directly (PRD F-26, v0.10).
+    # provider bills ``upstream_inference_cost`` directly (F-26, v0.10).
     upstream = (usage.get("cost_details") or {}).get("upstream_inference_cost")
     real_cost = float(usage.get("cost") or 0.0)
     if usage.get("is_byok") and upstream is not None:

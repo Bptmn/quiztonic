@@ -5,7 +5,8 @@ import pytest
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort
-from quiztonic.ingestion.sources import TextSource, ingest
+from quiztonic.ingestion.sources import FileSource, TextSource, ingest
+from tests.support.timing import assert_fast
 
 PARAGRAPH = (
     "La photosynthèse est le processus par lequel les plantes vertes transforment la "
@@ -73,3 +74,32 @@ def test_plain_text_keeps_list_items_and_one_paragraph_per_line() -> None:
     doc = ingest(TextSource(text=raw, format="plain"), Limits())
     assert doc.text == raw
     assert all(doc.text[p.start - 1] == "\n" for p in doc.passages if p.start)
+
+
+@pytest.mark.parametrize(
+    ("source", "before"),
+    [
+        (TextSource(text="\ufdfa" * 500_000, format="plain"), "2.3 s"),  # 9 million in NFKC
+        (FileSource(data=("\ufdfa" * 6_600_000).encode(), filename="a.txt"), "36 s, 3 GB"),
+        (FileSource(data=b"word " * 4_000_000, filename="a.txt"), "3.9 s"),  # 20 MB
+        (TextSource(text="<p>" + "\ufdfa" * 400_000 + "</p>", format="plain"), "2 s"),  # HTML
+    ],
+    ids=["expanding-json", "expanding-upload", "long-upload", "html"],
+)
+def test_texts_too_long_to_end_under_the_maximum_are_413_before_normalizing(
+    source: TextSource | FileSource, before: str
+) -> None:
+    # The message says the refusal came before normalizing; the old path normalized first.
+    with pytest.raises(DocumentTooLong, match=r"before cleaning|compatibility characters"):
+        assert_fast(lambda: ingest(source, Limits()), before=before)
+
+
+def test_pasted_html_is_judged_on_its_text_not_on_its_markup() -> None:
+    # A page saved whole holds its pictures inline: far more markup than text, as a fetched
+    # page may, which is judged on its extracted text too.
+    picture = "<img src='data:image/png;base64," + "A" * 4_100_000 + "'>"
+    article = f"<article><h1>Titre</h1><p>{PARAGRAPH * 4}</p></article>"
+    page = f"<html><body>{picture}{article}</body></html>"
+    document = ingest(TextSource(text=page, format="plain"), Limits())
+    assert document.source_type == "html"
+    assert "photosynthèse" in document.text

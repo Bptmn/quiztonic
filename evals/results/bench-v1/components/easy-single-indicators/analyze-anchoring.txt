@@ -1,0 +1,56 @@
+== 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1: 182 questions
+  [easy single] anchored 165/182 (91%, 83%-95%); fully 121/182 (66%, 56%-75%)
+      distribution: 0: 5, <0.5: 12, 0.5-<1: 44, 1: 121
+== 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2: 182 questions
+  [easy single] anchored 165/182 (91%, 83%-95%); fully 124/182 (68%, 58%-77%)
+      distribution: 0: 8, <0.5: 9, 0.5-<1: 41, 1: 124
+== 2026-12-04_dev-easy-single_e8401df7_nojudge: 180 questions
+  [easy single] anchored 168/180 (93%, 86%-97%); fully 151/180 (84%, 75%-90%)
+      distribution: 0: 6, <0.5: 6, 0.5-<1: 17, 1: 151
+== 2026-12-04_dev_f6d0da0a_nojudge-3: 178 questions
+  [easy single] anchored 32/36 (89%, 67%-97%); fully 25/36 (69%, 46%-86%)
+      distribution: 0: 2, <0.5: 2, 0.5-<1: 7, 1: 25
+  [easy multiple] anchored 12/15 (80%, 44%-95%); fully 3/15 (20%, 5%-56%)
+      distribution: 0: 0, <0.5: 3, 0.5-<1: 9, 1: 3
+  [medium single] anchored 45/66 (68%, 51%-81%); fully 13/66 (20%, 10%-36%)
+      distribution: 0: 3, <0.5: 18, 0.5-<1: 32, 1: 13
+  [medium multiple] anchored 15/22 (68%, 39%-88%); fully 0/22 (0%, 0%-26%)
+      distribution: 0: 0, <0.5: 7, 0.5-<1: 15, 1: 0
+  [hard single] anchored 10/26 (38%, 18%-64%); fully 1/26 (4%, 0%-28%)
+      distribution: 0: 1, <0.5: 15, 0.5-<1: 9, 1: 1
+  [hard multiple] anchored 4/13 (31%, 9%-67%); fully 0/13 (0%, 0%-37%)
+      distribution: 0: 1, <0.5: 8, 0.5-<1: 4, 1: 0
+  easy vs medium: +18 points, Fisher p = 0.0249
+  easy vs hard: +50 points, Fisher p = 1.42e-06
+  medium vs hard: +32 points, Fisher p = 0.00089
+written: evals/results/bench-v1/components/easy-single-indicators/anchoring.jsonl
+== anchoring against the model reference (defect: key or support)
+  [easy-single r1] defects among flagged 0/17 (0%, 0%-31%), among the others 3/165 (2%, 0%-8%); ratio 0.0, Fisher p = 1
+  [lever sample] defects among flagged 0/6 (0%, 0%-56%), among the others 1/84 (1%, 0%-10%); ratio 0.0, Fisher p = 1
+  [verifier reference] defects among flagged 4/59 (7%, 2%-22%), among the others 8/161 (5%, 2%-12%); ratio 1.4, Fisher p = 0.738
+  [pooled] defects among flagged 4/82 (5%, 1%-16%), among the others 12/410 (3%, 1%-6%); ratio 1.7, Fisher p = 0.32
+  [pooled, easy only] defects among flagged 0/27 (0%, 0%-22%), among the others 6/310 (2%, 1%-6%); ratio 0.0, Fisher p = 1
+  by difficulty (all reference items):
+  [easy] anchored 310/337 (92%, 87%-95%); fully 240/337 (71%, 64%-78%)
+      distribution: 0: 8, <0.5: 19, 0.5-<1: 70, 1: 240
+  [medium] anchored 80/112 (71%, 59%-82%); fully 26/112 (23%, 14%-36%)
+      distribution: 0: 6, <0.5: 26, 0.5-<1: 54, 1: 26
+  [hard] anchored 20/43 (47%, 28%-66%); fully 2/43 (5%, 1%-22%)
+      distribution: 0: 0, <0.5: 23, 0.5-<1: 18, 1: 2
+  every defect:
+    easy-single r1      es-0073     easy   single   accepted=True  option_defect=True  support=no      anchoring=1.00
+    easy-single r1      es-0074     easy   single   accepted=True  option_defect=True  support=partial anchoring=1.00
+    easy-single r1      es-0090     easy   single   accepted=True  option_defect=True  support=yes     anchoring=1.00
+    lever sample        esl-0027    easy   single   accepted=True  option_defect=True  support=yes     anchoring=1.00
+    verifier reference  v1-h-0002   medium single   accepted=False option_defect=True  support=yes     anchoring=0.33
+    verifier reference  v1-h-0010   medium multiple accepted=False option_defect=True  support=yes     anchoring=0.60
+    verifier reference  v1-h-0028   hard   multiple accepted=False option_defect=True  support=yes     anchoring=0.44
+    verifier reference  v1-h-0031   easy   single   accepted=False option_defect=True  support=yes     anchoring=0.75
+    verifier reference  v1-h-0039   medium single   accepted=False option_defect=True  support=yes     anchoring=0.69
+    verifier reference  v1-h-0071   easy   single   accepted=False option_defect=True  support=yes     anchoring=1.00
+    verifier reference  v1-h-0096   hard   multiple accepted=True  option_defect=True  support=yes     anchoring=0.35
+    verifier reference  v1-l-0002   medium single   accepted=False option_defect=True  support=yes     anchoring=1.00
+    verifier reference  v1-l-0026   medium single   accepted=False option_defect=True  support=yes     anchoring=0.75
+    verifier reference  v1-l-0053   hard   single   accepted=False option_defect=True  support=yes     anchoring=0.47
+    verifier reference  v1-l-0058   medium multiple accepted=False option_defect=True  support=yes     anchoring=0.75
+    verifier reference  v1-l-0082   medium single   accepted=True  option_defect=True  support=no      anchoring=1.00

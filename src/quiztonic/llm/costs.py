@@ -1,4 +1,8 @@
-"""Per-request cost tracking fed by LangChain callbacks and the embeddings adapter."""
+"""Per-request cost tracking fed by LangChain callbacks and the embeddings adapter.
+
+Costs come from OpenRouter itself (the ``cost`` it returns with each answer), never from a price
+table kept here, and are summed per ``task:*`` tag (docs/models-and-costs.md#cost-tracking, C-7).
+"""
 
 from collections import Counter
 from typing import Any
@@ -84,6 +88,7 @@ class CostTracker(AsyncCallbackHandler):
                 self._estimated.add(task)
 
     def breakdown(self) -> CostBreakdown:
+        """The costs so far; calls still open count as cut, at an unknown cost."""
         cut = Counter(self._tasks_by_run.values())  # started, never ended nor failed
         tasks = [*self._calls, *(task for task in cut if task not in self._calls)]
         by_task = {

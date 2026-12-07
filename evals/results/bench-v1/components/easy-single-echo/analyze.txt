@@ -1,0 +1,72 @@
+== cosine
+  [fiction] cosine: 59 questions, guessed 32/59 (54%)
+    key closest to the stem: 11/59 (19%), Wilson 9%-36%
+    guessed when key closest 7/11 (64%), otherwise 25/48 (52%); Fisher p = 0.526
+    excess over chance 17.2, left on the others 13.0: echo accounts for 25%
+    guesser picks the closest option 11/59 (19%); when wrong 4/27 (15%)
+  [mini] cosine: 107 questions, guessed 105/107 (98%)
+    key closest to the stem: 54/107 (50%), Wilson 37%-63%
+    guessed when key closest 52/54 (96%), otherwise 53/53 (100%); Fisher p = 0.495
+    excess over chance 78.2, left on the others 39.8: echo accounts for 49%
+    guesser picks the closest option 52/106 (49%); when wrong 0/1 (0%)
+  [other] cosine: 371 questions, guessed 292/371 (79%)
+    key closest to the stem: 154/371 (42%), Wilson 35%-49%
+    guessed when key closest 138/154 (90%), otherwise 154/217 (71%); Fisher p = 0.000
+    excess over chance 199.2, left on the others 99.8: echo accounts for 50%
+    guesser picks the closest option 155/371 (42%); when wrong 17/79 (22%)
+  [fiction, 2026-12-04_dev-easy-single_e8401df7_nojudge] cosine: 19 questions, guessed 12/19 (63%)
+    key closest to the stem: 4/19 (21%), Wilson 6%-53%
+    guessed when key closest 3/4 (75%), otherwise 9/15 (60%); Fisher p = 1.000
+    excess over chance 7.2, left on the others 5.2: echo accounts for 28%
+    guesser picks the closest option 5/19 (26%); when wrong 2/7 (29%)
+  [fiction, 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1] cosine: 20 questions, guessed 10/20 (50%)
+    key closest to the stem: 5/20 (25%), Wilson 8%-56%
+    guessed when key closest 3/5 (60%), otherwise 7/15 (47%); Fisher p = 1.000
+    excess over chance 5.0, left on the others 3.2: echo accounts for 35%
+    guesser picks the closest option 3/20 (15%); when wrong 0/10 (0%)
+  [fiction, 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2] cosine: 20 questions, guessed 10/20 (50%)
+    key closest to the stem: 2/20 (10%), Wilson 2%-40%
+    guessed when key closest 1/2 (50%), otherwise 9/18 (50%); Fisher p = 1.000
+    excess over chance 5.0, left on the others 4.5: echo accounts for 10%
+    guesser picks the closest option 3/20 (15%); when wrong 2/10 (20%)
+== shared_words
+  [fiction] shared_words: 59 questions, guessed 32/59 (54%)
+    key closest to the stem: 1/59 (2%), Wilson 0%-14%
+    guessed when key closest 1/1 (100%), otherwise 31/58 (53%); Fisher p = 1.000
+    excess over chance 17.2, left on the others 16.5: echo accounts for 4%
+    guesser picks the closest option 1/59 (2%); when wrong 0/27 (0%)
+  [mini] shared_words: 107 questions, guessed 105/107 (98%)
+    key closest to the stem: 8/107 (7%), Wilson 3%-18%
+    guessed when key closest 8/8 (100%), otherwise 97/99 (98%); Fisher p = 1.000
+    excess over chance 78.2, left on the others 72.2: echo accounts for 8%
+    guesser picks the closest option 8/106 (8%); when wrong 0/1 (0%)
+  [other] shared_words: 371 questions, guessed 292/371 (79%)
+    key closest to the stem: 41/371 (11%), Wilson 7%-16%
+    guessed when key closest 39/41 (95%), otherwise 253/330 (77%); Fisher p = 0.004
+    excess over chance 199.2, left on the others 170.5: echo accounts for 14%
+    guesser picks the closest option 44/371 (12%); when wrong 5/79 (6%)
+  [fiction, 2026-12-04_dev-easy-single_e8401df7_nojudge] shared_words: 19 questions, guessed 12/19 (63%)
+    key closest to the stem: 1/19 (5%), Wilson 1%-36%
+    guessed when key closest 1/1 (100%), otherwise 11/18 (61%); Fisher p = 1.000
+    excess over chance 7.2, left on the others 6.5: echo accounts for 10%
+    guesser picks the closest option 1/19 (5%); when wrong 0/7 (0%)
+  [fiction, 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1] shared_words: 20 questions, guessed 10/20 (50%)
+    key closest to the stem: 0/20 (0%), Wilson 0%-28%
+    guessed when key closest 0/0, otherwise 10/20 (50%); Fisher p = 1.000
+    excess over chance 5.0, left on the others 5.0: echo accounts for 0%
+    guesser picks the closest option 0/20 (0%); when wrong 0/10 (0%)
+  [fiction, 2026-12-04_dev-easy-single_f6d0da0a_nojudge_r2] shared_words: 20 questions, guessed 10/20 (50%)
+    key closest to the stem: 0/20 (0%), Wilson 0%-28%
+    guessed when key closest 0/0, otherwise 10/20 (50%); Fisher p = 1.000
+    excess over chance 5.0, left on the others 5.0: echo accounts for 0%
+    guesser picks the closest option 0/20 (0%); when wrong 0/10 (0%)
+  precheck simulation (cosine margin of the key over the closest distractor):
+    margin >= 0.02: 152/537 questions flagged (28%); fiction 2/59, guessed 2/2
+    margin >= 0.05: 111/537 questions flagged (21%); fiction 2/59, guessed 2/2
+    margin >= 0.08: 80/537 questions flagged (15%); fiction 1/59, guessed 1/1
+    margin >= 0.10: 64/537 questions flagged (12%); fiction 1/59, guessed 1/1
+    margin >= 0.15: 31/537 questions flagged (6%); fiction 0/59, guessed 0/0
+== guessed with two option orders (chance: both 6 %, once 38 %, never 56 %)
+  [fiction] 58 questions: both 29 (50%), once 8, never 21
+  [mini] 106 questions: both 103 (97%), once 3, never 0
+  [other] 370 questions: both 275 (74%), once 33, never 62

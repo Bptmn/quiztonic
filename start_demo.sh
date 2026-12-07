@@ -8,8 +8,12 @@
 # environment win over `.env`, both in uv and in pydantic-settings, so the ephemeral hash replaces
 # the hashes of `.env` for this server only.
 #
-# Usage: ./start_demo.sh [--port N | N] [--no-open] [--help]
-# Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR.
+# The review mode is on (C-49): the owner's reviews go to .reviews/ in the main checkout,
+# which git and Docker ignore; --no-review turns it off, QUIZTONIC_DEMO__REVIEW_DIR moves it.
+#
+# Usage: ./start_demo.sh [--port N | N] [--no-open] [--no-review] [--help]
+# Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
+# QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews).
 
 set -euo pipefail
 
@@ -38,18 +42,20 @@ clear_line() { if ((is_tty)); then printf '\r\033[K'; fi; }
 
 usage() {
   cat <<'EOF'
-Lance la démo locale de QuizTonic : clé client éphémère, serveur uvicorn (rechargement
-automatique), page /demo ouverte dans le navigateur, journaux en direct. Ctrl+C arrête tout.
+Starts the local QuizTonic demo: ephemeral client key, uvicorn server (auto reload),
+/demo page opened in the browser, live logs. Ctrl+C stops everything.
 
-Usage : ./start_demo.sh [--port N | N] [--no-open]
-        make demo [PORT=N] [ARGS=--no-open]
+Usage: ./start_demo.sh [--port N | N] [--no-open] [--no-review]
+       make demo [PORT=N] [ARGS=--no-open]
 
-Options :
-  -p, --port N   Port d'écoute sur 127.0.0.1 (défaut : $PORT, sinon 8000)
-  --no-open      Ne pas ouvrir le navigateur
-  -h, --help     Afficher cette aide
+Options:
+  -p, --port N   Port to listen on at 127.0.0.1 (default: $PORT, else 8000)
+  --no-open      Do not open the browser
+  --no-review    Without review mode (quiz reviews saved on this machine)
+  -h, --help     Show this help
 
-Variables : PORT, READY_TIMEOUT (secondes d'attente du serveur, défaut 60), NO_COLOR.
+Variables: PORT, READY_TIMEOUT (seconds to wait for the server, default 60), NO_COLOR,
+QUIZTONIC_DEMO__REVIEW_DIR (review folder, default: .reviews/ in the main checkout).
 EOF
 }
 
@@ -57,12 +63,14 @@ EOF
 
 port=${PORT:-8000}
 open_browser=1
+review=1
 while (($#)); do
   case $1 in
     --no-open) open_browser=0 ;;
+    --no-review) review=0 ;;
     -p | --port)
       if (($# < 2)); then
-        fail "$1 attend un numéro de port."
+        fail "$1 expects a port number."
         exit 2
       fi
       port=$2
@@ -74,7 +82,7 @@ while (($#)); do
       exit 0
       ;;
     '' | *[!0-9]*)
-      fail "Argument inconnu : $1"
+      fail "Unknown argument: $1"
       usage >&2
       exit 2
       ;;
@@ -85,18 +93,30 @@ done
 
 number_re='^[0-9]+$'
 if ! [[ $port =~ $number_re ]] || ((10#$port < 1 || 10#$port > 65535)); then
-  fail "Port invalide : $port (attendu : un entier entre 1 et 65535)."
+  fail "Invalid port: $port (expected an integer between 1 and 65535)."
   exit 2
 fi
 port=$((10#$port))
 ready_timeout=${READY_TIMEOUT:-60}
 if ! [[ $ready_timeout =~ $number_re ]]; then
-  fail "READY_TIMEOUT invalide : $ready_timeout (attendu : un nombre de secondes)."
+  fail "Invalid READY_TIMEOUT: $ready_timeout (expected a number of seconds)."
   exit 2
 fi
 ready_timeout=$((10#$ready_timeout))
 
 base_url="http://127.0.0.1:$port"
+
+# Review mode: .reviews/ in the main checkout, shared by its git worktrees, unless told otherwise.
+review_dir=''
+if ((review)); then
+  if [[ -n ${QUIZTONIC_DEMO__REVIEW_DIR:-} ]]; then
+    review_dir=$QUIZTONIC_DEMO__REVIEW_DIR
+  elif common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
+    review_dir="$(dirname -- "$common_dir")/.reviews"
+  else
+    review_dir="$PWD/.reviews"
+  fi
+fi
 
 # ── Cleanup: stop the whole server process group, whatever ends the script ────────────────────
 
@@ -129,7 +149,7 @@ group_alive() { kill -0 -- "-$server_pid" 2>/dev/null; }
 stop_server() {
   # uvicorn --reload runs a supervisor and a worker under `uv run`: all of them share the
   # process group created for the server (set -m below), so one signal reaches them all.
-  info "Arrêt de uvicorn et de ses processus…"
+  info "Stopping uvicorn and its processes…"
   kill -TERM -- "-$server_pid" 2>/dev/null || kill -TERM "$server_pid" 2>/dev/null
   local i
   for ((i = 0; i < 50; i++)); do
@@ -137,19 +157,19 @@ stop_server() {
     sleep 0.2
   done
   if group_alive; then
-    warn "Arrêt trop lent : processus tués (SIGKILL)."
+    warn "Too slow to stop: processes killed (SIGKILL)."
     kill -KILL -- "-$server_pid" 2>/dev/null
   fi
   { wait "$server_pid"; } 2>/dev/null
-  ok "Serveur arrêté, clé éphémère révoquée."
+  ok "Server stopped, ephemeral key revoked."
   for ((i = 0; i < 25; i++)); do
     port_in_use || break
     sleep 0.2
   done
   if port_in_use; then
-    warn "Le port $port est encore occupé : $(port_owners | paste -sd ' ' -)"
+    warn "Port $port is still in use: $(port_owners | paste -sd ' ' -)"
   else
-    ok "Port $port libéré."
+    ok "Port $port freed."
   fi
 }
 
@@ -174,9 +194,9 @@ cleanup() {
 on_signal() {
   trap '' INT TERM HUP # an impatient second Ctrl+C must not cut the cleanup short
   clear_line
-  section "🛑 Arrêt demandé"
+  section "🛑 Stop requested"
   cleanup
-  printf '\n👋 À bientôt sur QuizTonic !\n'
+  printf '\n👋 See you soon on QuizTonic!\n'
   exit 0
 }
 
@@ -185,27 +205,27 @@ trap cleanup EXIT
 
 # ── 1. Checks ───────────────────────────────────────────────────────────────────────────────────
 
-printf '\n%s🧠 QuizTonic · démo locale%s\n' "$bold" "$reset"
+printf '\n%s🧠 QuizTonic · local demo%s\n' "$bold" "$reset"
 
-section "🔎 Vérifications"
+section "🔎 Checks"
 if ! command -v uv >/dev/null 2>&1; then
-  fail "uv est introuvable."
-  hint "Installez-le : https://docs.astral.sh/uv/getting-started/installation/" >&2
+  fail "uv not found."
+  hint "Install it: https://docs.astral.sh/uv/getting-started/installation/" >&2
   exit 1
 fi
 ok "uv $(uv --version | cut -d ' ' -f 2)"
 if ! command -v curl >/dev/null 2>&1; then
-  fail "curl est introuvable : il sert à attendre que le serveur soit prêt."
+  fail "curl not found: it is needed to wait until the server is ready."
   exit 1
 fi
 if [[ ! -f .env ]]; then
-  fail "Le fichier .env est introuvable."
-  hint "Copiez .env.example vers .env, puis renseignez au moins OPENROUTER_API_KEY." >&2
+  fail "The .env file was not found."
+  hint "Copy .env.example to .env, then set at least OPENROUTER_API_KEY." >&2
   exit 1
 fi
-ok ".env présent (son contenu n'est pas lu par ce script)"
+ok ".env found (this script does not read its content)"
 if port_in_use; then
-  fail "Le port $port est déjà occupé."
+  fail "Port $port is already in use."
   owners=$(port_owners)
   containers=''
   if command -v docker >/dev/null 2>&1; then
@@ -214,48 +234,48 @@ if port_in_use; then
       --format '{{.Names}}|{{.Label "com.docker.compose.project.working_dir"}}' 2>/dev/null ||
       true)
   fi
-  other_port="./start_demo.sh --port $((port + 1))  (ou make demo PORT=$((port + 1)))"
+  other_port="./start_demo.sh --port $((port + 1))  (or make demo PORT=$((port + 1)))"
   {
     if [[ -n $containers ]]; then
       names=$(cut -d '|' -f 1 <<<"$containers" | paste -sd ' ' -)
-      info "Occupé par le conteneur Docker : $names"
+      info "Used by the Docker container: $names"
       if cut -d '|' -f 2 <<<"$containers" | grep -qxF "$PWD"; then
-        hint "Arrêtez-le : docker compose down"
+        hint "Stop it: docker compose down"
       else
-        hint "Arrêtez-le : docker stop $names"
+        hint "Stop it: docker stop $names"
       fi
-      hint "Ou lancez la démo sur un autre port : $other_port"
+      hint "Or start the demo on another port: $other_port"
     elif [[ -n $owners ]]; then
-      info "Occupé par : $(paste -sd ' ' - <<<"$owners")"
-      hint "Arrêtez-le : kill $(lsof -t -iTCP:"$port" -sTCP:LISTEN 2>/dev/null | sort -u | paste -sd ' ' -)"
-      hint "Ou lancez la démo sur un autre port : $other_port"
+      info "Used by: $(paste -sd ' ' - <<<"$owners")"
+      hint "Stop it: kill $(lsof -t -iTCP:"$port" -sTCP:LISTEN 2>/dev/null | sort -u | paste -sd ' ' -)"
+      hint "Or start the demo on another port: $other_port"
     else
-      hint "Lancez la démo sur un autre port : $other_port"
+      hint "Start the demo on another port: $other_port"
     fi
   } >&2
   exit 1
 fi
-ok "Port $port libre"
+ok "Port $port free"
 
 # ── 2. Ephemeral key ────────────────────────────────────────────────────────────────────────────
 
-section "🔑 Clé client éphémère"
+section "🔑 Ephemeral client key"
 if ! key_lines=$(uv run --quiet quiztonic hash-key --plain); then
-  fail "La génération de la clé a échoué (uv run quiztonic hash-key --plain)."
+  fail "Key generation failed (uv run quiztonic hash-key --plain)."
   exit 1
 fi
 api_key=${key_lines%%$'\n'*}
 key_hash=${key_lines#*$'\n'}
 hash_re='^[0-9a-f]{64}$'
 if [[ $api_key != qt_* ]] || ! [[ $key_hash =~ $hash_re ]]; then
-  fail "Sortie inattendue de quiztonic hash-key --plain."
+  fail "Unexpected output from quiztonic hash-key --plain."
   exit 1
 fi
-ok "Clé générée ; seule son empreinte est transmise au serveur."
+ok "Key generated; only its hash is passed to the server."
 
 # ── 3. Server ───────────────────────────────────────────────────────────────────────────────────
 
-section "🚀 Démarrage du serveur"
+section "🚀 Starting the server"
 tmp_root=${TMPDIR:-/tmp}
 log_dir=$(mktemp -d "${tmp_root%/}/quiztonic-demo.XXXXXX")
 log_file="$log_dir/server.log"
@@ -264,13 +284,14 @@ if ((use_color)); then
 else
   uvicorn_colors=--no-use-colors server_no_color=1
 fi
-info "uvicorn sur $base_url, rechargé à chaque modification de src/"
+info "uvicorn on $base_url, reloaded on every change to src/"
 
 # Job control gives the server its own process group: Ctrl+C reaches only this script, whose
 # trap then stops the whole group (uv, the reload supervisor and the worker) and frees the port.
 set -m
 QUIZTONIC_API_KEY_HASHES="$key_hash" \
   QUIZTONIC_DEMO_ENABLED=true \
+  QUIZTONIC_DEMO__REVIEW_DIR="$review_dir" \
   QUIZTONIC_LOG_FORMAT="${QUIZTONIC_LOG_FORMAT:-console}" \
   NO_COLOR="$server_no_color" \
   PYTHONUNBUFFERED=1 \
@@ -284,7 +305,7 @@ startup_failed() {
   clear_line
   fail "$1"
   {
-    printf '\n   %sDernières lignes du journal du serveur :%s\n' "$dim" "$reset"
+    printf '\n   %sLast lines of the server log:%s\n' "$dim" "$reset"
     tail -n 30 "$log_file" | sed 's/^/   │ /'
   } >&2
   exit 1
@@ -293,40 +314,40 @@ startup_failed() {
 # ── 4. Readiness ────────────────────────────────────────────────────────────────────────────────
 
 frames=('⠋' '⠙' '⠹' '⠸' '⠼' '⠴' '⠦' '⠧' '⠇' '⠏')
-((is_tty)) || info "⏳ Attente de /v1/ready (${ready_timeout} s au plus)…"
+((is_tty)) || info "⏳ Waiting for /v1/ready (${ready_timeout} s at most)…"
 started=$SECONDS
 tick=0
 while :; do
   if ! kill -0 "$server_pid" 2>/dev/null; then
-    startup_failed "Le serveur s'est arrêté pendant le démarrage."
+    startup_failed "The server stopped during startup."
   fi
   # With --reload, the supervisor outlives a worker that crashed while loading the app (bad
   # setting, broken import): a Python traceback before readiness fails fast instead of waiting
   # for the timeout.
   if grep -q '^Traceback (most recent call last):' "$log_file"; then
     sleep 0.5 # let the rest of the traceback reach the log
-    startup_failed "Le serveur a planté au démarrage."
+    startup_failed "The server crashed at startup."
   fi
   status=$(curl -s -o "$log_dir/ready.json" -w '%{http_code}' --max-time 1 "$base_url/v1/ready" ||
     true)
   [[ $status == 200 ]] && break
   if [[ $status == 503 ]]; then
     # The catalog check runs before the server accepts requests: a 503 will not fix itself.
-    startup_failed "Le serveur répond, mais le contrôle du catalogue OpenRouter échoue : $(cat "$log_dir/ready.json")"
+    startup_failed "The server responds, but the OpenRouter catalog check fails: $(cat "$log_dir/ready.json")"
   fi
   elapsed=$((SECONDS - started))
   if ((elapsed >= ready_timeout)); then
-    startup_failed "Le serveur n'est pas prêt après ${ready_timeout} s (READY_TIMEOUT)."
+    startup_failed "The server is not ready after ${ready_timeout} s (READY_TIMEOUT)."
   fi
   if ((is_tty)); then
-    printf '\r   %s%s%s Attente de /v1/ready… %s%2d s%s' \
+    printf '\r   %s%s%s Waiting for /v1/ready… %s%2d s%s' \
       "$cyan" "${frames[tick % 10]}" "$reset" "$dim" "$elapsed" "$reset"
   fi
   tick=$((tick + 1))
   sleep 0.2
 done
 clear_line
-ok "Serveur prêt en $((SECONDS - started)) s (/v1/ready)"
+ok "Server ready in $((SECONDS - started)) s (/v1/ready)"
 
 # Free check that the server accepts the ephemeral key: an empty quiz request is refused by
 # validation (422) after authentication, before any model call; a 401 means the hash was ignored.
@@ -334,9 +355,9 @@ auth_status=$(printf 'Authorization: Bearer %s\n' "$api_key" |
   curl -s -o /dev/null -w '%{http_code}' --max-time 5 -X POST "$base_url/v1/quizzes" \
     -H @- -H 'Content-Type: application/json' -d '{}' || true)
 if [[ $auth_status != 422 ]]; then
-  startup_failed "Le serveur refuse la clé éphémère (HTTP $auth_status au lieu de 422)."
+  startup_failed "The server refuses the ephemeral key (HTTP $auth_status instead of 422)."
 fi
-ok "Clé acceptée par le serveur (contrôle gratuit, sans appel de modèle)"
+ok "Key accepted by the server (free check, no model call)"
 # The live logs start after the startup lines and the access line of this check; counting lines
 # (not following from the end) keeps every request made from here on.
 sleep 0.3
@@ -357,38 +378,42 @@ fi
 
 rule='════════════════════════════════════════════════════════════════════'
 printf '\n%s%s%s\n\n' "$green" "$rule" "$reset"
-printf '   %s🎉 QuizTonic est prêt !%s\n\n' "$bold" "$reset"
-printf '   🌐 Page de démo   %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
-printf '   📖 API            %s/docs\n\n' "$base_url"
-printf '   🔑 Clé client     %s%s%s\n' "$bold" "$api_key" "$reset"
-if ((copied)); then
-  printf '                     📋 copiée dans le presse-papiers : collez-la dans la page\n'
-else
-  printf '                     collez-la dans le champ « Clé client » de la page\n'
+printf '   %s🎉 QuizTonic is ready!%s\n\n' "$bold" "$reset"
+printf '   🌐 Demo page      %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
+printf '   📖 API            %s/docs\n' "$base_url"
+if [[ -n $review_dir ]]; then
+  printf '   📝 Reviews        %s (on this machine only)\n' "$review_dir"
 fi
-printf '\n   ⏳ Cette clé ne vaut que pour ce serveur : elle meurt à son arrêt.\n'
-printf '   💸 Chaque quiz généré consomme des crédits OpenRouter.\n'
-printf '   🛑 Pour arrêter : %sCtrl+C%s\n' "$bold" "$reset"
+printf '\n'
+printf '   🔑 Client key     %s%s%s\n' "$bold" "$api_key" "$reset"
+if ((copied)); then
+  printf '                     📋 copied to the clipboard: paste it into the page\n'
+else
+  printf '                     paste it into the "Client API key" field of the page\n'
+fi
+printf '\n   ⏳ This key is valid for this server only: it dies when the server stops.\n'
+printf '   💸 Each generated quiz uses OpenRouter credits.\n'
+printf '   🛑 To stop: %sCtrl+C%s\n' "$bold" "$reset"
 printf '\n%s%s%s\n' "$green" "$rule" "$reset"
 
 # ── 6. Browser ──────────────────────────────────────────────────────────────────────────────────
 
 if ((open_browser)); then
   if [[ $(uname -s) == Darwin ]] && command -v open >/dev/null 2>&1; then
-    open "$base_url/demo" >/dev/null 2>&1 || warn "Impossible d'ouvrir le navigateur."
+    open "$base_url/demo" >/dev/null 2>&1 || warn "Could not open the browser."
   elif command -v xdg-open >/dev/null 2>&1; then
-    xdg-open "$base_url/demo" >/dev/null 2>&1 || warn "Impossible d'ouvrir le navigateur."
+    xdg-open "$base_url/demo" >/dev/null 2>&1 || warn "Could not open the browser."
   fi
 fi
 
 # ── 7. Live logs until Ctrl+C ───────────────────────────────────────────────────────────────────
 
-section "📜 Journaux du serveur"
-printf '   %s(requêtes et rechargements, en direct ; Ctrl+C pour arrêter)%s\n\n' "$dim" "$reset"
+section "📜 Server logs"
+printf '   %s(requests and reloads, live; Ctrl+C to stop)%s\n\n' "$dim" "$reset"
 tail -n "+$logs_from" -f "$log_file" &
 tail_pid=$!
 
 server_status=0
 { wait "$server_pid"; } 2>/dev/null || server_status=$?
-fail "Le serveur s'est arrêté de lui-même (code $server_status)."
+fail "The server stopped by itself (code $server_status)."
 exit 1

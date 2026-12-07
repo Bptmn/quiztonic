@@ -22,11 +22,14 @@ from quiztonic.domain.report import (
 from quiztonic.generation.planner import coverage_at_n
 from quiztonic.generation.runtime import AcceptedQuestion, GenerationContext, SlotResult
 
+# Appended to a multiple-answer stem, in the quiz language, so that the learner knows.
 MULTIPLE_SUFFIX: dict[Literal["fr", "en"], str] = {
     "fr": " (plusieurs réponses possibles)",
     "en": " (select all that apply)",
 }
 CREDIT_LIMIT_WARNING = "credit_limit_reached"
+# Some question was accepted without the duplicate check, whose embeddings call failed (§9.4).
+DUPLICATE_CHECK_WARNING = "duplicate_check_skipped"
 _DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
 _TYPES: tuple[QuestionType, ...] = ("single", "multiple")
 
@@ -75,6 +78,11 @@ def _first_attempt_failed(result: SlotResult) -> bool:
     return result.attempts > 1 or (result.attempts == 1 and result.status == "failed")
 
 
+def _out_of_time(ctx: GenerationContext) -> bool:
+    """The deadline has passed, or too little time is left for another attempt."""
+    return ctx.deadline.expired() or ctx.deadline.remaining() < ctx.settings.min_attempt_s
+
+
 def _models_used(ctx: GenerationContext) -> dict[str, str]:
     """The model of each task; the OCR model only when some page went through OCR."""
     models = {
@@ -101,11 +109,14 @@ def assemble(
 ) -> QuizResult:
     """Build the quiz and its report.
 
+    Questions follow the document: they are ordered by their first citation, and their options
+    are shuffled with the seed so that the key's position carries no signal.
+
     When nothing was delivered, raises ``CreditLimitReached`` if a credit limit was hit, else
     ``UpstreamUnavailable`` if more than half of the attempts hit an upstream error or a model
-    timeout, else
-    ``NoValidQuestion`` (including after a hard timeout, where ``results`` is empty). A partial
-    quiz cut short by a credit limit carries the ``credit_limit_reached`` warning.
+    timeout, else ``NoValidQuestion`` (including after a hard timeout, where ``results`` is
+    empty). A partial quiz cut short by a credit limit carries the ``credit_limit_reached``
+    warning.
     """
     attempts = ctx.budget.used
     seed = ctx.options.seed
@@ -124,6 +135,10 @@ def assemble(
                 f"The model provider failed or timed out on {provider_failures} of {attempts} "
                 "attempts."
             )
+        if _out_of_time(ctx):
+            raise NoValidQuestion(
+                f"No question passed verification before the deadline ({attempts} attempts)."
+            )
         raise NoValidQuestion(f"No question passed verification after {attempts} attempts.")
 
     requested = ctx.options.count
@@ -131,20 +146,23 @@ def assemble(
     if delivered < requested:
         if credit_limit is not None:
             partial_reason = "credit_limit_reached"
-        elif ctx.deadline.expired() or ctx.deadline.remaining() < ctx.settings.min_attempt_s:
+        elif _out_of_time(ctx):
             partial_reason = "deadline_exceeded"  # includes the cooperative stop (too little time)
         else:
             partial_reason = "budget_exhausted"
 
     focus = [p for p in ctx.document.passages if p.id in ctx.focus_ids]
     span = (min(p.start for p in focus), max(p.end for p in focus))
-    # PRD §10.1: a zone is covered when at least one cited passage lies in it, whichever citation.
+    # docs/product.md#101-definitions: a zone is covered when at least one cited passage lies in it,
+    # whichever citation.
     cited_offsets = [c.char_start for q in questions for c in q.citations]
     coverage = coverage_at_n(span, cited_offsets, delivered)
     rejections = Counter(code for result in results for code in result.failures)
     warnings = list(warnings)
     if credit_limit is not None and CREDIT_LIMIT_WARNING not in warnings:
         warnings.append(CREDIT_LIMIT_WARNING)
+    if ctx.collector.unchecked and DUPLICATE_CHECK_WARNING not in warnings:
+        warnings.append(DUPLICATE_CHECK_WARNING)
 
     report = GenerationReport(
         requested=requested,

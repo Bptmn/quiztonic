@@ -109,12 +109,12 @@ async def test_evaluated_documents_report_metrics_judge_and_costs(
     assert data["judge_cost_usd"] > 0 and data["total_cost_usd"] > data["generation_cost_usd"]
 
     markdown = to_markdown(report)
-    assert "juge calibré pour la clé exacte et la fidélité" in markdown.lower()
-    assert "## Juge (calibré : clé exacte, fidélité)" in markdown
-    assert "Rejets par raison" in markdown
+    assert "calibrated judge for exact key and citation faithfulness" in markdown.lower()
+    assert "## Judge (calibrated: exact key, faithfulness)" in markdown
+    assert "Rejections by reason" in markdown
     assert (
-        "- Raisonnement : generation = défaut du modèle, verification = défaut du modèle, "
-        "judge = défaut du modèle" in markdown
+        "- Reasoning: generation = model default, verification = model default, "
+        "judge = model default" in markdown
     )
 
 
@@ -171,7 +171,7 @@ def test_only_the_calibrated_judge_configuration_is_marked_calibrated() -> None:
         documents=[],
     )
     assert not report.judge_calibrated
-    assert report.judge_note.startswith("Juge non calibré")
+    assert report.judge_note.startswith("Uncalibrated judge")
 
 
 def test_load_manifest_resolves_options(datasets: Path) -> None:
@@ -188,9 +188,9 @@ async def test_evaluation_without_judge_skips_judging(settings: Settings, datase
     assert report.judge_skipped is True
     assert report.judge_averages == {} and report.judge_cost_usd == 0.0
     markdown = to_markdown(report)
-    assert "Juge non exécuté : désactivé par défaut" in markdown
-    assert "> **Juge non exécuté" in markdown  # the banner says so too, not the calibration
-    assert "Cache des réponses | non utilisé" in markdown
+    assert "Judge not run: off by default" in markdown
+    assert "> **Judge not run" in markdown  # the banner says so too, not the calibration
+    assert "Response cache | not used" in markdown
 
 
 async def test_evaluation_with_judge_is_not_marked_skipped(
@@ -226,7 +226,9 @@ def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
     legacy_hash = hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest()[:8]
     unset = settings.model_copy(deep=True)
     unset.reasoning.blind = None  # the only effort set by default (blind check, ``low``)
-    unset.generation.prompt_cache = False  # cost lever on by default since DESIGN 0.29 (C-38)
+    unset.generation.prompt_cache = False  # cost lever on by default since C-38
+    unset.generation.verification_hedge_s = 0  # latency lever on by default since C-54
+    unset.generation.deciding_quotes = False  # quality rule on by default since C-55
     assert config_hash(unset) == legacy_hash
     tuned = unset.model_copy(deep=True)
     tuned.reasoning.verification = "low"
@@ -305,10 +307,10 @@ async def test_totals_break_rejections_down_by_difficulty(
     assert totals.tokens_by_task["generation"]["calls"] == 2
     markdown = to_markdown(report)
     for heading in (
-        "Coût par question livrée",
-        "Rejet au premier passage par difficulté",
-        "Rejets par motif et par difficulté",
-        "Tokens par tâche",
+        "Cost per delivered question",
+        "First-attempt rejection by difficulty",
+        "Rejections by reason and difficulty",
+        "Tokens by task",
     ):
         assert heading in markdown
 
@@ -351,11 +353,11 @@ def test_markdown_shows_correct_answer_position_distribution() -> None:
         judge_skipped=True,
     )
     markdown = to_markdown(report)
-    assert "## Position de la bonne réponse (réponse unique)" in markdown
-    assert "| A | 1 | 33.3 % |" in markdown
-    assert "| B | 2 | 66.7 % |" in markdown
-    assert "| C | 0 | 0.0 % |" in markdown
-    assert "Bonne réponse la plus longue : 2 / 3 (66.7 %)" in markdown
+    assert "## Position of the correct answer (single answer)" in markdown
+    assert "| A | 1 | 33.3% |" in markdown
+    assert "| B | 2 | 66.7% |" in markdown
+    assert "| C | 0 | 0.0% |" in markdown
+    assert "Correct answer is the longest: 2 / 3 (66.7%)" in markdown
 
 
 def test_config_hash_follows_the_cost_levers(settings: Settings) -> None:
@@ -368,3 +370,207 @@ def test_config_hash_follows_the_cost_levers(settings: Settings) -> None:
     batched.generation.batch_size = 4
     assert len({base, config_hash(cached), config_hash(batched)}) == 3
     assert config_hash(settings.model_copy(deep=True)) == base
+
+
+def test_config_hash_follows_the_distractor_levers_only_when_one_is_on(
+    settings: Settings,
+) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.easy_distractors = False
+    explicit_off.generation.key_length_check = False
+    rule = settings.model_copy(deep=True)
+    rule.generation.easy_distractors = True
+    check = settings.model_copy(deep=True)
+    check.generation.key_length_check = True
+    both = settings.model_copy(deep=True)
+    both.generation.easy_distractors = both.generation.key_length_check = True
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert len({base, config_hash(rule), config_hash(check), config_hash(both)}) == 4
+
+
+def test_config_hash_follows_the_quote_faithfulness_lever_only_when_on(
+    settings: Settings,
+) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.quote_faithfulness = False
+    lever = settings.model_copy(deep=True)
+    lever.generation.quote_faithfulness = True
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert config_hash(lever) != base
+
+
+def test_config_hash_follows_the_quote_extension_only_when_on(settings: Settings) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.quote_extension = "off"
+    sentence = settings.model_copy(deep=True)
+    sentence.generation.quote_extension = "sentence"
+    following = settings.model_copy(deep=True)
+    following.generation.quote_extension = "sentence_next"
+    cut = settings.model_copy(deep=True)
+    cut.generation.quote_extension = "sentence_cut"
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert len({base, config_hash(sentence), config_hash(following), config_hash(cut)}) == 4
+
+
+def test_config_hash_follows_the_hard_grid_lever_only_when_on(settings: Settings) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.hard_grid = False
+    lever = settings.model_copy(deep=True)
+    lever.generation.hard_grid = True
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert config_hash(lever) != base
+
+
+def test_config_hash_follows_the_deciding_quotes_rule_only_when_on(settings: Settings) -> None:
+    from evals.runner import config_hash
+
+    assert settings.generation.deciding_quotes  # on by default (C-55)
+    off = settings.model_copy(deep=True)
+    off.generation.deciding_quotes = False
+    # Off leaves no trace, so runs made before the rule keep their hash (see the legacy test).
+    assert config_hash(settings) != config_hash(off)
+
+
+def test_report_counts_anchored_questions_by_difficulty() -> None:
+    from evals.report import DocumentReport
+
+    def question(difficulty: str, key: str, quote: str) -> dict[str, Any]:
+        return {
+            "type": "single",
+            "difficulty": difficulty,
+            "options": [key, "Autre réponse", "Troisième", "Quatrième"],
+            "correct_indices": [0],
+            "citations": [{"quote": quote, "supports_options": [0]}],
+        }
+
+    document = DocumentReport(
+        id="d",
+        language="fr",
+        format="text",
+        requested=4,
+        delivered=4,
+        questions=[
+            question("easy", "Louis XVI", "Louis XVI règne depuis 1774."),
+            question("easy", "Le roi Louis XVI", "Louis XVI règne depuis 1774."),
+            question("easy", "Necker", "Louis XVI règne depuis 1774."),
+            question("medium", "Le souverain", "Louis XVI règne depuis 1774."),
+        ],
+    )
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[document],
+        judge_skipped=True,
+    )
+    assert report.totals.anchoring_by_difficulty == {
+        "easy": {"questions": 3, "anchored": 2, "fully_anchored": 1},
+        "medium": {"questions": 1, "anchored": 0, "fully_anchored": 0},
+    }
+    markdown = to_markdown(report)
+    assert "## Anchoring of correct answers by difficulty" in markdown
+    assert "| easy | 3 | 2 (66.7%) | 1 (33.3%) |" in markdown
+
+
+def test_report_counts_level_features_by_difficulty() -> None:
+    from evals.report import DocumentReport
+
+    quote = "La prise de la Bastille le 14 juillet devient le symbole de la Révolution."
+
+    def question(difficulty: str, stem: str, key: str) -> dict[str, Any]:
+        return {
+            "type": "single",
+            "difficulty": difficulty,
+            "stem": stem,
+            "options": [key, "Autre réponse", "Troisième", "Quatrième"],
+            "correct_indices": [0],
+            "citations": [{"quote": quote, "supports_options": [0]}],
+        }
+
+    recorded = DocumentReport(
+        id="d",
+        language="fr",
+        format="text",
+        requested=3,
+        delivered=3,
+        questions=[
+            # Copies "la prise de la bastille le": 5 words, names aside ("Bastille").
+            question("medium", "Que symbolise la prise de la Bastille le 14 juillet ?", "Un tout"),
+            question("medium", "Quel événement marque l'été 1789 ?", "Un assaut parisien"),
+            question("hard", "Quel lien unit ces deux faits ?", "Une même cause"),
+        ],
+        answer_passages=[1, 1, 2],
+    )
+    older = recorded.model_copy(update={"id": "e", "answer_passages": []})
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[recorded, older],
+        judge_skipped=True,
+    )
+    assert report.totals.level_features_by_difficulty == {
+        "medium": {
+            "questions": 4,
+            "reworded": 2,
+            "passages_known": 2,
+            "one_passage": 2,
+            "two_passages": 0,
+        },
+        "hard": {
+            "questions": 2,
+            "reworded": 2,
+            "passages_known": 1,
+            "one_passage": 0,
+            "two_passages": 1,
+        },
+    }
+    markdown = to_markdown(report)
+    assert "## Level indicators (free)" in markdown
+    assert "| medium | 4 | 2 (100.0%) | 0 (0.0%) | 2 (50.0%) |" in markdown
+    assert "| hard | 2 | 0 (0.0%) | 1 (100.0%) | 2 (100.0%) |" in markdown
+
+
+def test_reworded_reads_the_stem_and_every_correct_option() -> None:
+    from evals.report import reworded
+
+    quote = {"quote": "Le noyau contient l'ADN de la cellule.", "supports_options": [0, 1]}
+    question = {
+        "stem": "Que renferme le centre de commande ?",
+        "options": ["Le matériel génétique", "contient l'ADN de la cellule", "C", "D"],
+        "correct_indices": [0],
+        "citations": [quote],
+    }
+    assert reworded(question)
+    assert not reworded({**question, "correct_indices": [0, 1]})  # 5 words copied
+
+
+def test_report_reads_runs_recorded_before_anchoring() -> None:
+    report = build_report(
+        suite="mini",
+        day=TODAY,
+        config_hash="abcd1234",
+        models={},
+        prompt_versions={},
+        documents=[],
+        judge_skipped=True,
+    )
+    data = report.model_dump(mode="json")
+    del data["totals"]["anchoring_by_difficulty"]
+    assert SuiteReport.model_validate(data).totals.anchoring_by_difficulty == {}

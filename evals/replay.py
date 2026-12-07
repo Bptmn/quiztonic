@@ -17,6 +17,7 @@ from typing import Any, Literal, cast, get_args
 from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
 
+from evals.bench.profiles import profile_of
 from evals.report import DocumentReport, SuiteReport, _pct, _table, text_sha256
 from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
 from quiztonic.config import Limits, Settings
@@ -32,13 +33,15 @@ from quiztonic.generation.verifier import (
     build_verification_messages,
     gather_evidence,
 )
-from quiztonic.ingestion.pdf import extract_pdf_pages
+from quiztonic.ingestion.detect import detect_file
 from quiztonic.ingestion.sources import (
+    PAGED_FORMATS,
     FileSource,
     Source,
-    build_pdf_document,
+    build_paged_document,
     file_fingerprint,
     ingest,
+    read_pages,
 )
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
@@ -75,6 +78,7 @@ class ReplayItem(BaseModel):
     defect: DefectKind | None = None  # set on items planted by ``plant_defects``
     # wrong_passage only: mean distance, in passages, between each cited passage and its swap.
     neighbour_distance: float | None = None
+    delivered: bool = False  # a question of the run's quiz, not a rejected attempt
 
 
 class OptionRecord(BaseModel):
@@ -101,6 +105,8 @@ class ReplayOutcome(BaseModel):
     evidence_ids: list[str] | None = None
     # Per-option verdicts of a returned verification (empty when the call failed).
     option_verdicts: list[OptionRecord] = []
+    # Rationale of each criterion the verifier failed, by failure code (empty when none failed).
+    criterion_rationales: dict[str, str] = {}
     latency_s: float | None = None  # duration of the verification call, failed ones included
 
 
@@ -194,9 +200,25 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
                         candidate=candidate,
                         reference_accepted=True,
                         reference_codes=[],
+                        delivered=True,
                     )
                 )
     return items
+
+
+def filter_items(
+    items: Sequence[ReplayItem],
+    *,
+    delivered_only: bool = False,
+    difficulties: Sequence[Difficulty] = (),
+) -> list[ReplayItem]:
+    """The items to replay: only delivered questions (``delivered``), only these difficulties."""
+    return [
+        item
+        for item in items
+        if (not delivered_only or item.delivered)
+        and (not difficulties or item.difficulty in difficulties)
+    ]
 
 
 async def replay_item(
@@ -208,13 +230,14 @@ async def replay_item(
     timeout_s: float,
     item_index: int,
     evidence_k: int | None = EVIDENCE_K,
+    quote_faithfulness: bool = False,
 ) -> ReplayOutcome:
     """Verify one recorded candidate with ``model``.
 
     ``evidence_k`` passages are retrieved per option from ``index``, as in the product (§5.3);
     ``None`` gives the verifier every passage of the document instead, with the same prompt, and
-    needs no index. Model failures and an invalid verifier output are non-verdicts
-    (``accepted=None``).
+    needs no index. ``quote_faithfulness`` is the verifier lever of C-50. Model failures
+    and an invalid verifier output are non-verdicts (``accepted=None``).
     """
     candidate = item.candidate
     identity: dict[str, Any] = {
@@ -243,6 +266,7 @@ async def replay_item(
             evidence,
             difficulty=item.difficulty,
             question_type=item.type,
+            quote_faithfulness=quote_faithfulness,
         )
         started = time.monotonic()
         verification = await model.ainvoke(
@@ -256,6 +280,16 @@ async def replay_item(
             identity["latency_s"] = time.monotonic() - started
         return ReplayOutcome(**identity, accepted=None, codes=[], error=type(exc).__name__)
     identity["latency_s"] = time.monotonic() - started
+    identity["criterion_rationales"] = {
+        code: verdict.rationale
+        for code, verdict in (
+            ("faithfulness", verification.faithfulness),
+            ("distractors_plausible", verification.distractors_plausible),
+            ("difficulty_matches", verification.difficulty_matches),
+            ("self_contained", verification.self_contained),
+        )
+        if not verdict.passed
+    }
     identity["option_verdicts"] = [
         OptionRecord(
             index=verdict.index,
@@ -359,6 +393,11 @@ class ReplayReport(BaseModel):
     seed: int | None = None  # planted runs only
     per_kind: int | None = None  # planted runs only
     wrong_passage_mean_distance: float | None = None
+    # C-50: the verifier judged faithfulness on the quotes alone.
+    quote_faithfulness: bool = False
+    # Item filters: only the delivered questions, only these difficulties (empty: all).
+    delivered_only: bool = False
+    difficulties: list[str] = []
 
 
 def replay_stem(
@@ -371,15 +410,19 @@ def replay_stem(
     per_kind: int | None = None,
     evidence: str = DEFAULT_EVIDENCE,
     suite: str = "mini",
+    variant: str = "",
 ) -> str:
     """File stem of a replay report.
 
     Sources of different suites can share file names (``<date>_<config>_r1``), so a suite
-    other than ``mini`` is named; ``mini`` and the default evidence keep earlier names.
+    other than ``mini`` is named; ``mini`` and the default evidence keep earlier names. ``variant``
+    names a verifier lever or an item filter (``replay_variant``), empty for earlier reports.
     """
     slug = model.replace("/", "-") + (f"@{reasoning}" if reasoning else "")
     if evidence != DEFAULT_EVIDENCE:
         slug += f"_{evidence}"  # the default keeps the names of earlier reports
+    if variant:
+        slug += f"_{variant}"
     digest = hashlib.sha256("\n".join(sorted(source_stems)).encode()).hexdigest()[:8]
     kinds = f"_plant-{'+'.join(sorted(planted))}" if planted else ""
     if planted and (
@@ -614,18 +657,47 @@ async def run_budgeted(
     return stopped
 
 
-def read_report(path: Path) -> SuiteReport:
-    """A suite report, or the report inside a recorded benchmark run (pins and report)."""
-    raw = json.loads(path.read_text(encoding="utf-8"))
+def _suite_report(raw: object) -> SuiteReport:
     if isinstance(raw, dict) and {"pins", "report"} <= raw.keys():
         raw = raw["report"]
     return SuiteReport.model_validate(raw)
 
 
+def read_report(path: Path) -> SuiteReport:
+    """A suite report, or the report inside a recorded benchmark run (pins and report)."""
+    return _suite_report(json.loads(path.read_text(encoding="utf-8")))
+
+
+def check_one_profile(profiles: Sequence[tuple[str, str]]) -> None:
+    """Refuse runs of different request profiles (``(stem, profile)`` pairs) read together.
+
+    The profiles asked different questions (another difficulty and type mix): replaying them
+    together would average two workloads. ``ValueError`` naming the runs of each profile.
+    """
+    by_profile: dict[str, list[str]] = {}
+    for stem, profile in profiles:
+        by_profile.setdefault(profile, []).append(stem)
+    if len(by_profile) > 1:
+        detail = "; ".join(f"{p}: {', '.join(stems)}" for p, stems in sorted(by_profile.items()))
+        raise ValueError(
+            f"the runs were recorded under different request profiles ({detail}); "
+            "replay the runs of one profile at a time"
+        )
+
+
+def run_profiles(sources: Sequence[Path]) -> list[tuple[str, str]]:
+    """``(stem, request profile)`` of each run file (``mixed`` for runs before profiles)."""
+    return [
+        (path.stem, profile_of(json.loads(path.read_text(encoding="utf-8")))) for path in sources
+    ]
+
+
 def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, SuiteReport]]]:
+    """The reports of ``sources``, which must share one request profile (``ValueError``)."""
     stems = [path.stem for path in sources]
-    reports = [(stem, read_report(path)) for stem, path in zip(stems, sources, strict=True)]
-    return stems, reports
+    raws = [json.loads(path.read_text(encoding="utf-8")) for path in sources]
+    check_one_profile([(stem, profile_of(raw)) for stem, raw in zip(stems, raws, strict=True)])
+    return stems, [(stem, _suite_report(raw)) for stem, raw in zip(stems, raws, strict=True)]
 
 
 def recorded_documents(
@@ -677,10 +749,17 @@ def _read_as_recorded(
         )
     if reading is not None and reading.ocr is not None:
         if not isinstance(source, FileSource):
-            raise ValueError(f"{document_id}: OCR transcripts recorded for a file that is no PDF")
-        pages = extract_pdf_pages(source.data, limits)
+            raise ValueError(f"{document_id}: OCR transcripts recorded for a text source")
+        file_format = detect_file(source.data, source.filename, limits).format
+        if file_format not in PAGED_FORMATS:
+            raise ValueError(
+                f"{document_id}: OCR transcripts recorded for a file that has no pages"
+            )
+        pages, paged = read_pages(source, file_format, limits)
         transcripts = reading.ocr.transcripts()
-        document = build_pdf_document(pages, file_fingerprint(source), limits, transcripts)
+        document = build_paged_document(
+            pages, file_fingerprint(source), limits, transcripts, paged=paged
+        )
     else:
         document = ingest(source, limits)
     if reading is not None and text_sha256(document.text) != reading.text_sha256:
@@ -708,6 +787,8 @@ async def run_replay(
     per_kind: int = 50,
     seed: int = 0,
     evidence_k: int | None = EVIDENCE_K,
+    delivered_only: bool = False,
+    difficulties: Sequence[Difficulty] = (),
 ) -> ReplayReport:
     """Replay the recorded candidates of ``sources`` through ``model`` under a spend cap.
 
@@ -715,11 +796,15 @@ async def run_replay(
     verification otherwise). Items are launched while ``spent + mean cost per finished item``
     fits the budget; in-flight items finish. With ``plant``, only the planted items (see
     ``plant_defects``) are replayed and the report counts the defects caught. ``evidence_k``
-    is passed to ``replay_item`` (``None``: the whole document). The Markdown and JSON reports
-    are written to ``out_dir``.
+    is passed to ``replay_item`` (``None``: the whole document), and so is the verifier lever
+    ``settings.generation.quote_faithfulness``. ``delivered_only`` keeps the delivered questions
+    (not the rejected attempts), ``difficulties`` the questions of these difficulties; both filter
+    before planting. The Markdown and JSON reports are written to ``out_dir``.
     """
     stems, reports = read_reports(sources)
-    recorded = extract_replay_items(reports)
+    recorded = filter_items(
+        extract_replay_items(reports), delivered_only=delivered_only, difficulties=difficulties
+    )
     documents = recorded_documents(
         [report for _, report in reports],
         [item.document_id for item in recorded],
@@ -757,6 +842,7 @@ async def run_replay(
                 timeout_s=timeout_s,
                 item_index=index,
                 evidence_k=evidence_k,
+                quote_faithfulness=settings.generation.quote_faithfulness,
             )
 
         stopped = await run_budgeted(
@@ -803,6 +889,9 @@ async def run_replay(
             )
             else None
         ),
+        quote_faithfulness=settings.generation.quote_faithfulness,
+        delivered_only=delivered_only,
+        difficulties=list(difficulties),
     )
     write_replay_reports(report, out_dir, total=len(items))
     return report
@@ -834,6 +923,15 @@ def _check_cited_passages(items: Sequence[ReplayItem], documents: dict[str, Docu
         )
 
 
+def replay_variant(report: ReplayReport) -> str:
+    """``quotes`` for the quote-faithfulness lever, then the item filters, joined by ``_``."""
+    parts = ["quotes"] if report.quote_faithfulness else []
+    if report.delivered_only:
+        parts.append("delivered")
+    parts.extend(report.difficulties)
+    return "_".join(parts)
+
+
 def report_stem(report: ReplayReport) -> str:
     return replay_stem(
         date.fromisoformat(report.date),
@@ -845,6 +943,7 @@ def report_stem(report: ReplayReport) -> str:
         report.per_kind,
         report.evidence,
         report.suite,
+        replay_variant(report),
     )
 
 
@@ -863,7 +962,7 @@ def replay_to_json(report: ReplayReport) -> str:
 
 
 def _usd(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.6f} $"
+    return "n/a" if value is None else f"{value:.6f} $"
 
 
 def _short(stem: str) -> str:
@@ -873,52 +972,57 @@ def _short(stem: str) -> str:
 def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
     metrics = report.metrics
     lines = [
-        f"# Rejeu du vérifieur, suite `{report.suite}`",
+        f"# Verifier replay, suite `{report.suite}`",
         "",
-        f"- Date : {report.date}",
-        f"- Modèle : `{report.model}`",
-        f"- Raisonnement : {report.reasoning or 'défaut du modèle'}",
-        "- Sources : " + ", ".join(f"`{s}`" for s in report.sources),
-        "- Preuves : "
+        f"- Date: {report.date}",
+        f"- Model: `{report.model}`",
+        f"- Reasoning: {report.reasoning or 'model default'}",
+        "- Sources: " + ", ".join(f"`{s}`" for s in report.sources),
+        "- Evidence: "
         + (
-            "document entier"
+            "whole document"
             if report.evidence == "full"
-            else f"{report.evidence.removeprefix('top')} passages par option"
+            else f"{report.evidence.removeprefix('top')} passages per option"
         ),
-        f"- Éléments rejoués : {len(report.outcomes)} / {total}",
-        f"- Erreurs : {metrics.errors}",
-        f"- Sorties invalides du vérifieur : {metrics.invalid_outputs}",
-        "- Accord avec la référence : "
-        + ("n/d" if metrics.agreement is None else _pct(metrics.agreement)),
-        f"- Rejets critiques manqués : {metrics.missed_critical}",
-        f"- Rejets en plus : {metrics.extra_rejections}",
-        f"- Coût total : {_usd(report.spent_usd)}",
-        f"- Coût par vérification : {_usd(report.cost_per_verification_usd)}",
-        "- Tokens d'entrée par appel : "
+        "- Faithfulness judged on: "
+        + ("the quotes alone" if report.quote_faithfulness else "the cited passages"),
+        "- Items: "
+        + ("delivered questions" if report.delivered_only else "delivered and rejected questions")
+        + (f", levels {', '.join(report.difficulties)}" if report.difficulties else ""),
+        f"- Replayed items: {len(report.outcomes)} / {total}",
+        f"- Errors: {metrics.errors}",
+        f"- Invalid verifier outputs: {metrics.invalid_outputs}",
+        "- Agreement with the reference: "
+        + ("n/a" if metrics.agreement is None else _pct(metrics.agreement)),
+        f"- Missed critical rejections: {metrics.missed_critical}",
+        f"- Extra rejections: {metrics.extra_rejections}",
+        f"- Total cost: {_usd(report.spent_usd)}",
+        f"- Cost per verification: {_usd(report.cost_per_verification_usd)}",
+        "- Input tokens per call: "
         + (
-            "n/d" if report.input_tokens_per_call is None else f"{report.input_tokens_per_call:.0f}"
+            "n/a" if report.input_tokens_per_call is None else f"{report.input_tokens_per_call:.0f}"
         ),
-        "- Tokens de sortie par appel : "
+        "- Output tokens per call: "
         + (
-            "n/d"
+            "n/a"
             if report.output_tokens_per_call is None
             else f"{report.output_tokens_per_call:.0f}"
         ),
-        "- Latence de l'appel p50 / p95 : "
+        "- Call latency p50 / p95: "
         + (
-            "n/d"
+            "n/a"
             if report.latency_p50_s is None or report.latency_p95_s is None
             else f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"
         )
-        + ("" if report.timeout_s is None else f" (délai par appel : {report.timeout_s:.0f} s)"),
-        f"- Plafond : {report.budget_usd:.4f} $ ("
-        + ("atteint, rejeu interrompu" if report.stopped_by_budget else "non atteint")
+        + ("" if report.timeout_s is None else f" (timeout per call: {report.timeout_s:.0f} s)"),
+        f"- Budget cap: {report.budget_usd:.4f} $ ("
+        + ("reached, replay stopped" if report.stopped_by_budget else "not reached")
         + ")",
         "",
-        "## Rejets de référence par motif",
+        "## Reference rejections by reason",
         "",
         *_table(
-            ["Motif", "Rejets de référence", "Rattrapés"],
+            ["Reason", "Reference rejections", "Caught"],
             [
                 [f"`{code}`", str(c["total"]), str(c["rejected"])]
                 for code, c in metrics.caught_by_code.items()
@@ -927,15 +1031,15 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
     ]
     if report.defect_detection:
         lines += [
-            "## Défauts plantés",
+            "## Planted defects",
             "",
-            "Le taux de détection de `wrong_passage` est une borne basse : le passage voisin peut "
-            "encore étayer la réponse (les passages se recouvrent de 150 caractères et seuls les "
-            "extraits sont exclus, pas les paraphrases) et les preuves que le vérifieur récupère "
-            "dans tout le document peuvent contenir le passage d'origine.",
+            "The detection rate of `wrong_passage` is a lower bound: the neighbouring passage can "
+            "still support the answer (passages overlap by 150 characters and only the quotes "
+            "are excluded, not paraphrases) and the evidence the verifier retrieves from the "
+            "whole document can contain the original passage.",
             "",
             *_table(
-                ["Défaut", "Éléments", "Détectés", "Détectés avec le motif attendu"],
+                ["Defect", "Items", "Detected", "Detected with the expected reason"],
                 [
                     [f"`{kind}`", str(c["total"]), str(c["detected"]), str(c["expected_code"])]
                     for kind, c in report.defect_detection.items()
@@ -943,7 +1047,7 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             ),
             *(
                 [
-                    "Distance moyenne du passage voisin pour `wrong_passage` : "
+                    "Mean distance of the neighbouring passage for `wrong_passage`: "
                     f"{report.wrong_passage_mean_distance:.2f} passage(s).",
                     "",
                 ]
@@ -953,17 +1057,18 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         ]
     if metrics.extra_by_code:
         lines += [
-            "## Rejets en plus par motif",
+            "## Extra rejections by reason",
             "",
             *_table(
-                ["Motif", "Rejets"], [[f"`{k}`", str(v)] for k, v in metrics.extra_by_code.items()]
+                ["Reason", "Rejections"],
+                [[f"`{k}`", str(v)] for k, v in metrics.extra_by_code.items()],
             ),
         ]
     missed = [o for o in report.outcomes if _missed_critical(o.accepted, o.reference_codes)]
-    lines += ["## Rejets critiques manqués", ""]
+    lines += ["## Missed critical rejections", ""]
     if missed:
         lines += _table(
-            ["Source", "Document", "Motifs de référence", "Énoncé"],
+            ["Source", "Document", "Reference reasons", "Stem"],
             [
                 [
                     f"`{o.source}`",
@@ -975,5 +1080,5 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             ],
         )
     else:
-        lines += ["Aucun.", ""]
+        lines += ["None.", ""]
     return "\n".join(lines)

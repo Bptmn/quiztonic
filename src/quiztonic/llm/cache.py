@@ -1,4 +1,4 @@
-"""On-disk response cache for the model calls of the measurement commands (DESIGN C-30).
+"""On-disk response cache for the model calls of the measurement commands (C-30).
 
 Only the measurement commands of the CLI (``quality run``, ``quality baseline`` and
 ``quality baseline-judge``) build one and hand it to ``open_wiring``. The API and ``QuizService``
@@ -220,7 +220,7 @@ class ResponseCache(BaseCache):
     def _connection(self) -> sqlite3.Connection:
         if self._db is None:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            # Autocommit, and a wait on the lock: parallel sessions may share the file.
+            # Autocommit, and a wait on the lock: several processes (worktrees) may share the file.
             db = sqlite3.connect(
                 self.path, timeout=30.0, isolation_level=None, check_same_thread=False
             )

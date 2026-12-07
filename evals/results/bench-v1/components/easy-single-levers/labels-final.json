@@ -1,0 +1,1177 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "référence LLM (Claude, arbitrée)",
+ "rule": "evals.bench.annotate.reference_labels",
+ "labels": {
+  "esl-0011": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00007 : rejet « because Wegener could not explain what force was strong enough to move continents through the solid rock of the ocean floor ». Il avait au contraire observé l'emboîtement des côtes et des fossiles identiques (L00007) ; la preuve d'un supercontinent n'est pas la raison donnée du rejet.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0012": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "« By the late 1960s » est littéralement compatible (au plus tard), mais comme réponse à « quand », il désigne une autre date : faux.",
+   "rationale": "L00009 : « In 1960 the American geologist Harry Hess proposed the hypothesis of seafloor spreading ». 1960 n'est ni dans les années 1950 ni « juste après » la guerre ; la fin des années 1960 est le moment où les idées sont réunies en tectonique des plaques.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00015 : la lithosphère « is roughly 100 kilometres thick ». 7 km est l'épaisseur de la croûte océanique, 30 km le minimum de la croûte continentale, 2 900 km la profondeur du manteau (L00013).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0014": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00021 : « Slab pull is generally considered the stronger of the two forces ». La convection était l'explication ancienne, le ridge push est la force plus faible, la désintégration radioactive est une source de chaleur (L00019), pas une force poussant les plaques vers le haut.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0015": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00027 : à une frontière divergente « two plates move apart » ; « Iceland sits on the Mid-Atlantic Ridge, which is why it has so many volcanoes and geysers ». La dorsale n'est pas une zone de collision avec subduction ; l'Islande n'est ni au milieu d'un continent stable ni sur le rift est-africain.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0016": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00029 : « as in the Andes, where the Nazca plate dives under South America ». Les plaques indienne et eurasienne concernent l'Himalaya, la plaque pacifique n'est pas citée pour les Andes.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0017": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00035 : « The lithosphere is divided into seven major plates and several smaller ones ». Aucune mention de cinq, neuf ou douze plaques majeures.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0018": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00041 : « About 90 percent of the world's earthquakes occur along the Ring of Fire ». Les trois quarts (75 %) concernent les volcans actifs, pas les séismes ; 25 % et 40 % ne figurent pas.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0019": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00047 : la zone de Wadati-Benioff sert « to trace the path of the descending slab into the mantle ». L'écartement Amérique du Nord-Europe se mesure par GPS, la datation des roches et la formation de croûte aux dorsales sont d'autres éléments sans lien avec cette zone.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0020": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00051 : la tectonique « concentrates valuable mineral resources, such as copper and gold, along ancient boundaries ». Aucune mention de fonds océaniques, d'évents volcaniques ou de hautes montagnes pour les minerais.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00009 : « Les animaux et les champignons sont hétérotrophes ». Plantes vertes, algues et certaines bactéries réalisent la photosynthèse (L00007) et sont donc autotrophes ; les cyanobactéries libèrent du dioxygène (L00009), donc photosynthétiques.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0022": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00015 : « des empilements de petits sacs aplatis, les thylakoïdes » dont les membranes contiennent la chlorophylle. Le stroma est le liquide du chloroplaste ; stomates et cellules de garde appartiennent à l'épiderme de la feuille (L00013).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0023": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Hydrogène non mentionné ; le document nomme le seul gaz libéré (dioxygène).",
+   "rationale": "L00021 : la photolyse de l'eau « libère du dioxygène ». Le document précise que le dioxygène vient de l'eau et non du dioxyde de carbone, qui est absorbé ; ni hydrogène ni azote ne sont mentionnés comme gaz libéré.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0024": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00025 : le CO2 est fixé sur une molécule à cinq carbones par une enzyme appelée Rubisco, « probablement la protéine la plus abondante ». ATP et NADPH sont des molécules énergétiques (L00023), le stroma un compartiment.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0025": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00037 : la méthode la plus ancienne place « un brin d'élodée, une plante d'aquarium » sous un entonnoir et l'on voit des bulles. Maïs et canne à sucre sont des plantes en C4, le cactus une plante CAM (L00033), sans lien avec l'expérience.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0026": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00039 : les mesures satellitaires montrent que « les forêts tropicales et le phytoplancton des océans sont parmi les plus gros contributeurs ». Les plantes cultivées sont citées pour leur faible rendement (L00041) ; Rubisco, C4, CO2 et satellites ne sont pas des milieux.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes",
+   "comment": "Distracteur tiré des rejets de la respiration (L00045), rendu défendable par la transpiration par les stomates (L00013).",
+   "rationale": "L00045 établit le dioxygène (« le jour, la photosynthèse l'emporte et la plante rejette du dioxygène ») ; les sucres sont fabriqués puis distribués aux autres organes par le phloème (L00007, L00013) et le dioxyde de carbone entre par les stomates et est consommé le jour (L00007, L00013, L00039), deux options qu'un lecteur écarte sans doute. Pour l'eau, le bilan de L00007 et L00045 (la photosynthèse consomme l'eau que rejette la respiration) la rend fausse quand la photosynthèse l'emporte, mais L00013 dit que les stomates qui laissent entrer le CO2 laissent aussi sortir la vapeur d'eau, et L00031 et L00033 lient leur ouverture à la photosynthèse et à une perte d'eau le jour : l'option est défendable sans être établie. Je suis B : A s'en tient au seul gaz nommé en L00045 sans tenir compte de L00013, qui interdit d'écarter l'eau sans doute, tandis que le cadre de la question (bilan photosynthèse/respiration) et l'absence d'énoncé direct empêchent de la tenir pour vraie.",
+   "confidence": "low",
+   "source": "arbitration"
+  },
+  "esl-0028": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00055 : Melvin Calvin « reçut le prix Nobel de chimie en 1961 ». 1771 est l'expérience de Priestley ; 1905 et 1787 n'ont aucun rapport avec Calvin.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0037": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00003 : « Texte original écrit pour QuizTonic et publié sous CC0 ». GPL, CC BY-NC et CC BY-SA sont donc exclus.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0038": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00003 : « L'archipel, ses habitants et tous les faits décrits ici sont inventés ». Toutes les options affirmant que l'archipel est réel sont contredites.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0039": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00007 : « la petite île de Ténu, qui n'abrite qu'un phare et une trentaine d'habitants ». Calbe a des fours à verre et des plages (L00017, L00023), Orne-Haute et Sarnes sont citées sans cette description, qui est réservée à Ténu.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0040": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00007 : « Mirande, la plus vaste, couvre à elle seule près d'un tiers des terres émergées ». Orne-Haute, Calbe et Ilvèse ne sont donc pas la plus vaste.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0041": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00017 : les tiges de verrine séchées puis brûlées donnent une cendre blanche, la « cendre de lune ». Les tiges translucides sont la plante (L00015), le verre de brume est le verre obtenu, le sable de Calbe l'ingrédient ajouté.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0042": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00017 : cendre mélangée au sable fin de Calbe → verre légèrement laiteux, que les marchands étrangers ont baptisé « verre de brume ». Le sable et la cendre de lune sont des ingrédients, la verrine est la plante (L00015).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0043": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00021 : « Port-Hélice devient la première capitale de l'archipel ». Orvade est une ville du continent (L00021), Sélande des ports lointains (L00023), Calbe une île à fours mais jamais capitale.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0044": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00029 : « En 1752, le gouvernement de l'archipel quitte à son tour Port-Hélice pour Mirande ». 1743 est la crise (L00027), 1744-1750 la migration des verriers (L00029).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0045": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00033 : « Mirande en compte trois, Ténu un seul ». Quatre est la durée du mandat du président, douze le nom du Conseil, un le nombre de Ténu.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0046": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00041 : « En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée ». L'interdiction de récolte pendant onze ans et la digue datent de 1888 (L00039) ; le verre n'est plus vendu pour l'éclairage (L00041).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0047": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00009 : « The prize was won in 1771 by Mara Telloway, a clockmaker's widow ». Le trésorier et l'horloger au cadran solaire n'apparaissent pas, et le prix est attribué à Telloway seule. Le capitaine du Corran Belle (L00007) a causé le naufrage, il n'a pas gagné le prix.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0048": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00009 : « installed in the pilots' hall in the spring of 1772 ». 1771 est l'année du prix, 1764 celle du naufrage (L00007), 1859 celle du retrait (L00009, L00031).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0049": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00015 : « the slow wheel, which has exactly four times as many teeth ». Égal, six fois et un quart sont contredits par ce rapport.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0050": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00015 : « The slow wheel carries the main hand of the dial ». La roue de mémoire porte la petite aiguille rouge (L00017) ; la roue montante et le cliquet ne portent pas l'aiguille principale.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0051": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00017 : « The ratchet lets the memory wheel turn only forwards, so its small red hand stays at the highest level ». La roue montante, la roue lente (aiguille principale, L00015) et le flotteur (L00013) ont d'autres rôles.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0052": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00023 : « the copper had turned green and brittle, because the river water at Brelwick is brackish ». Le poids concerne la pewterine et le nouveau cadre (L00025) ; les vagues sont filtrées par le tuyau étroit (L00019), sans lien avec le cuivre ; la « conduction » des engrenages est hors sujet.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0053": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00025 : « an alloy of tin and lead that the Brelwick foundries called pewterine ». Le laiton, le cadre de chêne (conséquence, pas matériau de la chambre) et un cuivre plus épais sont contredits.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00025 : « Pewterine resists brackish water far better than copper, but it is soft. The float chamber had to be made twice as thick ». Le cadre de chêne est une conséquence de l'épaississement, pas sa cause ; le cuivre fissuré ne concerne plus la chambre en pewterine ; la pewterine résiste à l'eau saumâtre.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0055": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00029 : « The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal ». Brelwick est sur l'estuaire de la Halvren (L00007), Marrow Sound et Esk Point ne sont pas décrits ainsi.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0056": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00031 : « taken out of the pilots' hall in 1859 and is now kept in the town museum ». La salle des pilotes est explicitement quittée ; Marrow Sound et Esk Point ont reçu d'autres horloges (L00029).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0076": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00017 : « L'ouverture des états-généraux eut lieu le lendemain, 5 mai 1789 ». Le 4 mai est la procession, veille de l'ouverture (L00013) ; le 23 juin est la séance royale (L00087) ; le 14 juillet la prise de la Bastille.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00027 : le tiers « déclarait former non un ordre, mais une assemblée de citoyens réunis par une autorité légitime ». « Un ordre constitué à part » est directement nié ; les autres ordres n'étaient pas réunis dans la salle commune ; la commission de conciliation est celle proposée par le clergé (L00021), pas l'assemblée du tiers.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0078": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00029 : « Le député Target se mit en marche à la tête d'une députation nombreuse, et se rendit dans la salle du clergé ». Mirabeau a proposé la sommation mais ne conduisait pas la députation ; Bailly et Louis XVI n'y figurent pas.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0079": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00039 : « Le clergé accepta le projet purement et simplement. » La noblesse le modifia (L00039-L00041) ; ses commissaires avaient élevé des difficultés ; les communes attendaient la communication sans accepter (L00043).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0080": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00047 : « le député Legrand, celui d'assemblée nationale. Ce dernier fut adopté ». Mirabeau proposa « représentans du peuple français », Mounier « la majorité délibérant en l'absence de la minorité » ; Bailly ne proposa pas de titre.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0081": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00067 : « la réunion avait été votée à la majorité de 149 voix sur 115 ». Les autres combinaisons (96/149, 115/149, 149/96) ne correspondent pas au texte.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0082": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00079 : « Alors Mounier propose aux députés de s'engager par serment à ne pas se séparer avant l'établissement d'une constitution. » Martin d'Auch fut le seul opposant ; Lafayette et Duport sont cités dans la minorité noble (L00081), pas pour le serment.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0083": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00091 : après l'ordre de se séparer, « Mirabeau, qui toujours s'avançait le premier, se lève ». Bailly ne répond qu'ensuite au marquis de Brézé (L00093) ; Necker était absent (L00083) ; l'archevêque de Vienne ne parle pas.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0084": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00093 : « Mirabeau reparaît à la tribune et propose de décréter l'inviolabilité de chaque député ». Barnave parle du maintien des arrêtés, Sieyès dit « délibérons », d'Espréménil est dans la noblesse.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0085": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00109 : « On voulut aussi lui disputer la présidence... Bailly la retint, non par ambition, mais par devoir ». Le duc de Luxembourg parlait au nom des nobles arrivés (L00107) ; Mounier et Mirabeau ne présidaient pas.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0086": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00119 : « Mounier, esprit sage, quoique opiniâtre, en était le membre le plus laborieux et le plus influent ». Sieyès et Lally-Tolendal ne sont pas désignés ainsi pour ce comité ; Louis XVI n'en est pas membre.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0087": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00125 : « L'indiscipline se manifesta, et quelques soldats furent enfermés à l'Abbaye. » Au Palais-Royal le peuple les gardait après les avoir libérés (L00127), ils n'y étaient pas enfermés ; Versailles et l'Hôtel-de-ville ne sont pas des lieux de détention ici.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0088": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00133 : « le vieux maréchal de Broglie en avait reçu le commandement général, et le baron de Besenval avait reçu le commandement particulier ». Besenval n'a que le commandement particulier ; Clermont-Tonnerre et le roi ne commandent pas les régiments.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0089": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00147 : « Camille Desmoulins, monte sur une table, montre des pistolets en criant aux armes, arrache une feuille d'arbre ». Necker vient d'être renvoyé, Lambesc charge la foule (L00149), Mirabeau est à Versailles.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0090": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00155 : Flesselles « promettait 12,000 fusils pour le jour même ». Les 50 000 sont des piques fabriquées ensuite (L00157), les 48 000 sont les hommes de la milice (L00153) ; « 12 000 piques » change l'objet.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0091": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00161 : l'assemblée « nomme M. de Lafayette vice-président, pour soulager le respectable archevêque de Vienne ». Clermont-Tonnerre, Mounier et Virieu interviennent dans la même séance mais ne sont pas nommés vice-président.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0092": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00169 : M. de Sombreuil « disant qu'il doit demander des ordres à Versailles ». Le Champ-de-Mars, l'Hôtel-de-Ville et la Bastille ne sont pas cités pour cette demande d'ordres.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00171 : « Delaunay, commandant de la Bastille ». Besenval lui écrivait de l'extérieur, Moreau de Saint-Méry était électeur à l'Hôtel-de-Ville (L00159), Flesselles prévôt des marchands.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0094": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00189 : « Bailly fut désigné... nommé successeur de Flesselles, sous le titre de maire de Paris ». Le duc d'Aumont avait refusé le commandement de la milice, Lafayette devint commandant, Lally fut couronné de fleurs mais pas nommé maire.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0095": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Les citations, lues avec le passage autour (L00189-L00191), suffisent à identifier Lafayette.",
+   "rationale": "L00189-L00191 : Moreau de Saint-Méry montra le buste, « c'était celui du marquis de Lafayette. Un cri général le proclama commandant ». Moreau désigne le buste mais n'est pas proclamé ; les Polignac et le comte d'Artois émigrent (L00193).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0141": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00079-L00081 : l'accès demande « contact information metadata for the data manager for mediated access ». Le lien de téléchargement direct concerne l'accès ouvert ; publications et marque domaine public relèvent de la valeur et de la réutilisation (L00074, L00090).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0142": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "Quasi-doublon de esl-0141.",
+   "rationale": "L00081 : « contact information metadata for the data manager for mediated access ». Le lien direct (L00080) vaut pour l'accès ouvert ; licence et droits d'usage (L00090) et publications (L00074) servent à la réutilisation et à l'évaluation, pas à l'accès médié.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0143": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00102 : « Dataset level metadata describes individual objects ... the soil measurements of a specific year are on dataset level » ; L00115 : ce niveau « describes a specific trial year at a location ». Le niveau collection décrit l'ensemble, le niveau composant les parties (couches, parcelles) ; « sample level » n'existe pas dans le document.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0144": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00132 : « Provenance metadata. This relates to the origins and processing of the data ». Les métadonnées descriptives servent à la découverte, techniques à la lecture, droits et accès à l'accès et aux licences (L00130-L00137).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0145": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00175 : pour l'élément date de Dublin Core, utiliser « an encoding scheme, such as the W3CDTF ... profile of ISO 8601 ». XML est une syntaxe d'encodage des éléments (L00154), MPEG-7 un standard vidéo (L00160), AGROVOC un thésaurus (L00169).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0146": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00193 : « ISO 19115 - international standard for geographic information » (aussi L00150). MIAPPE concerne le phénotypage végétal, Darwin Core la biodiversité, MCPD la génétique végétale (L00197-L00203).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0147": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00232 : pour les appareils photo numériques, des métadonnées sont écrites « at the same time as the photo is taken, e.g. location, time and date ». Les notes de terrain relèvent de la collecte manuelle (L00241), les chercheurs et subventions de l'extraction (L00237), vocabulaires et structures des formulaires (L00241).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0148": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "Le changement en un seul enregistrement est dit pour la base de données ; le tableur est cité juste avant comme même approche d'agrégation.",
+   "rationale": "L00274-L00276 : agréger les métadonnées dans « a single spreadsheet or database » ; « Only one record (the collection-level record) in the database has to be changed ». Écrire une référence de collection dans chaque fichier oblige à modifier chaque fichier (L00262) ; fichiers XML/JSON séparés demandent toujours d'ouvrir autant de fichiers (L00270).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0157": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00051-L00052 : « l'ANSSI a traité 4386 évènements de sécurité en 2024, dont 1361 incidents ». 1361 désigne les incidents, pas les évènements ; 17 100 est le nombre de cas nationaux d'atteintes aux SI (L00049) ; 56 est le nombre de NATINF (L00043).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0158": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00154 : protéger « en disponibilité (elles sont accessibles sans difficultés) ». La confidentialité (seules les personnes légitimes y ont accès) et l'intégrité (préservées de toute modification) sont définies autrement ; la criticité (L00151) est une estimation, pas une propriété de sécurité de ce type.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0159": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "L'énoncé recopie la bonne réponse mot pour mot.",
+   "rationale": "L00202 : « Indisponibilité de l'outil de travail et impact sur la production ». Les trois autres options sont d'autres risques listés (propagation L00196, vol ou perte L00198, fuite L00200) qui ne correspondent pas à la description de l'énoncé.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0160": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00265 : « exemples : HDS pour les données de santé, RGPD pour les données personnelles ». L'IA Act, le Cyber Resilience Act et DORA sont cités L00289 comme réglementations sectorielles, sans lien avec des types de données ; NIS2 n'est pas une norme pour données industrielles ; le guide logiciels libres et le label ISO ne sont pas présentés ainsi.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0161": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00339-L00340 : l'environnement « centralise des données sensibles : le code source du produit et les données d'identification » et « le code source dévoile des savoir-faire de l'entreprise ». Rien sur l'impossibilité de relire le code (la relecture par un pair est au contraire recommandée L00367), le coût de licence ou la lenteur de compilation.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0162": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00419 : « Outil de gestion des composants logiciels tiers (SCA/SBOM) » ; L00323 : SBOM analysée par un outil SCA pour les dépendances. SAST (L00418) et DAST (L00425) testent le code, la gestion des secrets (L00421) concerne coffre-fort et PKI.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0163": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00521 : « le Cloud permet désormais d'automatiser tout ou partie des déploiements. Cette démarche d'Infrastructure as Code (IaC) ». NHI désigne les comptes techniques, security.txt (L00499) et CVD (L00501) relèvent de la valorisation de la sécurité.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0164": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00609 : « Disposer d'un outil de supervision et de détection centralisé des incidents de sécurité, même minimaliste (collecteur de journaux, SIEM) ». La documentation (L00613), l'architecture de référence (L00600) et le déploiement massif de correctifs (L00604) sont d'autres recommandations, sans rôle de détection centralisée.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0165": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00721, fiche 11 sur l'hébergement : Guide « Recommandations pour l'hébergement des SI sensibles dans le cloud ». Les guides nomadisme numérique (L00690), administration sécurisée (L00688) et passerelle Internet (L00692) sont cités pour d'autres fiches.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0166": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00774 : « Instaurer une revue des rôles et des droits d'accès, idéalement au moins une fois tous les six mois ». Le document cite aussi six mois L00168 et L00539 ; aucune mention d'un an, deux ans ou une semaine.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0167": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00836-L00839 : MonAideCyber, « Service de l'ANSSI offrant un diagnostic cyber personnalisé rapide et gratuit, ainsi que des propositions de mesures de sécurité priorisées ». PM'up est une aide régionale (L00871), le NCC-FR renseigne sur les financements européens (L00834), 17cyber est une plateforme d'assistance aux victimes avec un outil de diagnostic intégrable (L00845), pas ce service.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0168": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00905 : la Mission French Tech est « Rattachée à la Direction Générale des Entreprises ». Le SGPI (L00913-L00915), la DGSI (L00895) et l'AID (L00932) sont d'autres structures citées.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0169": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00005 : « rédigé par la direction interministérielle du numérique (DINUM), en lien avec la DITP et la DGAFP ». DINUM est donc le rédacteur ; DITP et DGAFP sont les deux services associés, pas les rédacteurs. Le ministre de l'Action et des Comptes publics signe l'édito (L00009, L00039), pas la rédaction.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0170": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "La première limite listée (L00095) : « Elle peut inventer des informations de toutes pièces », contenus qui paraissent vrais mais faux. Le refus systématique et la langue étrangère ne figurent nulle part. La consommation de ressources (L00111) porte sur l'énergie et l'eau, pas la mémoire des postes, et arrive en dernier.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0171": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00155 : « Visio : transcription automatique et résumé de réunions en visioconférence ». L00153 : l'Assistant IA interministériel est l'« assistant conversationnel sécurisé » pour rédaction et résumé. L00154 : Assistant Transcripts sert aux réunions en présentiel.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0172": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00220 : « Principe 1 : L'agent public reste responsable » ; L00225 : toute production ou décision doit être validée par l'agent. Les outils commerciaux doivent rester exceptionnels (L00269), publier directement sans relecture est à ne jamais faire (L00252), et la validation n'est pas confiée à l'IA (L00225).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0173": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00346-L00348 : production de contenu par l'IA, même ajusté ensuite → « Mention obligatoire : Généré partiellement par intelligence artificielle ». Les autres formules (DPD, correcteur automatique, service juridique) n'apparaissent pas comme mention obligatoire ; L00353 propose une autre formule (« assistance d'un outil d'IA générative »), différente de B.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0174": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00450 : « Stéréotypes de genre : associer automatiquement certains métiers à un sexe (infirmière = femme, ingénieur = homme) ». Biais culturels (L00451) et socio-économiques (L00452) sont d'autres catégories avec d'autres exemples ; la surreprésentation de points de vue (L00448) est aussi distincte.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0175": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00595-L00596 : règle 5 « Demandez à l'IA de vous poser des questions », si le besoin est complexe, laissez l'IA vous aider à clarifier. Règle 4 (L00587) : affiner par révisions ; règle 1 (L00553) : précision ; règle 3 (L00579) : format. Aucune ne parle de clarification par l'IA.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0176": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00698 : « Le service de Marc dispose d'un règlement interne détaillé sur le télétravail » ; L00679 : FAQ créée à partir de ce règlement. Le compte rendu synthétique et la transcription relèvent du cas de Daniel (L00714-L00715), la circulaire RH nationale du cas de Sophie (L00648, L00670).",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0177": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00766 : conseil de Fanny, « la hiérarchisation finale des sujets relève de moi » ; L00770 : Fanny prépare la réunion de pilotage. L00761 : l'IA ne peut pas hiérarchiser les enjeux. Élodie (L00797) et Élise (L00836) sont dans d'autres cas d'usage.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0178": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L00878 : « Ne pas utiliser la note produite par l'IA comme fondement direct d'une décision sans retour au texte source et validation humaine ». La comparaison à une autre synthèse IA, la diffusion avec l'auteur du prompt et la transmission sans relecture sont contraires à l'esprit du guide (L00252, L00225) et absentes.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0179": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L01013 : « Préparer des retours constructifs pour les entretiens annuels de ses douze collaborateurs ». Quatre, trois et six sont contredits.",
+   "confidence": "high",
+   "source": "agreement"
+  },
+  "esl-0180": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "comment": "",
+   "rationale": "L01043 : « Sébastien, chef de projet numérique à la DNUM des ministères sociaux ». Le service numérique du ministère de la culture est celui de Thomas (L01098), l'ANCT celui de Nadia (L01071), et la DINUM (rédactrice, L01101) n'est pas le service de Sébastien.",
+   "confidence": "high",
+   "source": "agreement"
+  }
+ }
+}

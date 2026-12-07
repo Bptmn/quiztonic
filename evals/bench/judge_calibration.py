@@ -1,4 +1,4 @@
-"""Calibration of the evaluation judge against the bench-v1 verifier reference (PRD N-3).
+"""Calibration of the evaluation judge against the bench-v1 verifier reference (N-3).
 
 The reference (``components/verifier/labels-final.json``, bench-v1 1.2.0) labels every option of
 220 candidate questions true, false or undetermined, and says whether the cited passages support
@@ -6,8 +6,8 @@ the options labelled true. It therefore covers two of the judge's five criteria:
 
 * ``key_exact``: a key option not true, or another option not false, is a defect (GUIDE §7, the
   ``strict`` rule, which the judge applies since it recomputes the criterion from its option
-  verdicts). The ``lenient`` rule is the definition of PRD §10.1: the options true by the
-  document are exactly the key, so an undetermined distractor is no defect.
+  verdicts). The ``lenient`` rule is the definition of docs/product.md#101-definitions: the options
+  true by the document are exactly the key, so an undetermined distractor is no defect.
 * ``faithfulness``: the cited passages do not support every true option (``support`` not
   ``yes``).
 
@@ -64,7 +64,7 @@ from quiztonic.retrieval.index import PassageIndex
 COMPONENT = "verifier"
 ITEM_FILES = ("items-human.jsonl", "items-llm.jsonl")
 LABELS_FILE = "labels-final.json"
-REFERENCE_NAME = "référence LLM (Claude, arbitrée)"
+REFERENCE_NAME = "LLM reference (Claude, adjudicated)"
 
 Kind = Literal["natural", "wrong_key", "true_distractor", "wrong_passage"]
 PlantedKind = Literal["wrong_key", "true_distractor", "wrong_passage"]
@@ -118,7 +118,8 @@ class CalibrationItem(BaseModel):
             elif criterion == "key_exact":
                 if label != "false":  # an undetermined distractor is a defect (GUIDE §7)
                     return True
-            elif label == "true":  # PRD §10.1: only a true distractor breaks the key
+            elif label == "true":
+                # docs/product.md#101-definitions: only a true distractor breaks the key
                 return True
         return False
 
@@ -552,23 +553,23 @@ def read_report(path: Path) -> CalibrationReport:
 
 
 _CRITERION_NAMES: dict[Criterion, str] = {
-    "key_exact": "Clé exacte (règle stricte, GUIDE §7)",
-    "key_exact_lenient": "Clé exacte (définition du PRD §10.1)",
-    "faithfulness": "Fidélité des citations",
+    "key_exact": "Exact key (strict rule, GUIDE §7)",
+    "key_exact_lenient": "Exact key (docs/product.md#101-definitions definition)",
+    "faithfulness": "Citation faithfulness",
 }
 _KIND_NAMES = {
-    "natural": "défauts de la référence",
-    "wrong_key": "clé fausse plantée",
-    "true_distractor": "distracteur vrai planté",
-    "wrong_passage": "citation décalée plantée",
+    "natural": "reference defects",
+    "wrong_key": "planted wrong key",
+    "true_distractor": "planted true distractor",
+    "wrong_passage": "planted shifted citation",
 }
-_STRATUM_NAMES = {"high": "confiance haute", "all": "tous les items"}
+_STRATUM_NAMES = {"high": "high confidence", "all": "all items"}
 
 
 def _rate(value: float | None, interval: tuple[float, float] | None, part: int, whole: int) -> str:
     if value is None or interval is None:
         return "n/a (0)"
-    return f"{value:.0%} [{interval[0]:.0%} ; {interval[1]:.0%}] ({part}/{whole})"
+    return f"{value:.0%} [{interval[0]:.0%}; {interval[1]:.0%}] ({part}/{whole})"
 
 
 def to_markdown(report: CalibrationReport) -> str:
@@ -578,29 +579,29 @@ def to_markdown(report: CalibrationReport) -> str:
     planted = ", ".join(f"{_KIND_NAMES[k]} {n}" for k, n in sorted(kinds.items()) if k != "natural")
     cost = report.cost_per_call_usd
     lines = [
-        f"# Calibrage du juge : {report.dataset} {report.dataset_version}, split `{report.split}`",
+        f"# Judge calibration: {report.dataset} {report.dataset_version}, split `{report.split}`",
         "",
-        f"- Date : {report.date} ; juge : `{report.model}`"
-        f"{f' (effort `{report.reasoning}`)' if report.reasoning else ''} ; prompt "
+        f"- Date: {report.date}; judge: `{report.model}`"
+        f"{f' (effort `{report.reasoning}`)' if report.reasoning else ''}; prompt "
         f"`{report.prompt}` (`{report.prompt_version}`)",
-        f"- Référence : {report.reference}, `components/{COMPONENT}/{LABELS_FILE}`",
-        *([f"- Lecture du split `test` : {report.reason}"] if report.reason else []),
-        f"- Items jugés : {len(items)} ({kinds['natural']} de la référence, "
-        f"{planted or 'aucun planté'}) ; graine {report.seed}, {report.clean} items sains "
-        "de confiance haute demandés"
-        + (f", {report.limit} premiers items de l'ordre tiré" if report.limit else ""),
-        f"- Appels sans verdict : {sum(errors.values())}"
+        f"- Reference: {report.reference}, `components/{COMPONENT}/{LABELS_FILE}`",
+        *([f"- Read of the `test` split: {report.reason}"] if report.reason else []),
+        f"- Items judged: {len(items)} ({kinds['natural']} from the reference, "
+        f"{planted or 'none planted'}); seed {report.seed}, {report.clean} sound "
+        "high-confidence items requested"
+        + (f", first {report.limit} items of the drawn order" if report.limit else ""),
+        f"- Calls without a verdict: {sum(errors.values())}"
         + (f" ({', '.join(f'{e} {n}' for e, n in sorted(errors.items()))})" if errors else ""),
-        f"- Dépense : {report.spent_usd:.4f} $ (plafond {report.budget_usd:.2f} $"
-        f"{', arrêt sur le plafond' if report.stopped_by_budget else ''}) ; "
-        f"{'n/a' if cost is None else f'{cost:.4f} $'} par appel, "
-        f"{report.input_tokens_per_call or 0:.0f} jetons en entrée et "
-        f"{report.output_tokens_per_call or 0:.0f} en sortie par appel",
+        f"- Spend: {report.spent_usd:.4f} $ (budget {report.budget_usd:.2f} $"
+        f"{', stopped on budget' if report.stopped_by_budget else ''}); "
+        f"{'n/a' if cost is None else f'{cost:.4f} $'} per call, "
+        f"{report.input_tokens_per_call or 0:.0f} input tokens and "
+        f"{report.output_tokens_per_call or 0:.0f} output tokens per call",
         "",
-        "## Sensibilité et spécificité (intervalles de Wilson à 95 %)",
+        "## Sensitivity and specificity (95% Wilson intervals)",
         "",
-        "Sensibilité : part des défauts que le juge signale. Spécificité : part des items sains "
-        "qu'il laisse passer. PRD N-3 : au moins 0,80 et 0,90.",
+        "Sensitivity: share of the defects the judge flags. Specificity: share of the sound items "
+        "it lets through. N-3: at least 0.80 and 0.90.",
         "",
     ]
     rows: list[list[str]] = []
@@ -615,18 +616,18 @@ def to_markdown(report: CalibrationReport) -> str:
                     _rate(r.specificity, r.specificity_interval, r.passed, r.negatives),
                 ]
             )
-    lines += _table(["Critère", "Items", "Sensibilité", "Spécificité"], rows)
-    lines += ["", "## Défauts signalés, par origine", ""]
+    lines += _table(["Criterion", "Items", "Sensitivity", "Specificity"], rows)
+    lines += ["", "## Flagged defects, by origin", ""]
     rows = []
     for criterion in SCORED:
         for kind, (n, caught) in sorted(detection_by_kind(items, outcomes, criterion).items()):
             rows.append([_CRITERION_NAMES[criterion], _KIND_NAMES[kind], f"{caught}/{n}"])
-    lines += _table(["Critère", "Origine", "Signalés"], rows)
-    lines += ["", "## Options : statut du juge contre l'étiquette de la référence", ""]
+    lines += _table(["Criterion", "Origin", "Flagged"], rows)
+    lines += ["", "## Options: judge status against the reference label", ""]
     for stratum in STRATA:
         agreement = option_agreement(items, outcomes, stratum=stratum)
         lines.append(
-            f"- {_STRATUM_NAMES[stratum]} : {agreement.options} options, accord "
+            f"- {_STRATUM_NAMES[stratum]}: {agreement.options} options, agreement "
             f"{agreement.percent:.0%}, kappa {agreement.kappa:.2f}"
         )
     agreement = option_agreement(items, outcomes)
@@ -635,17 +636,17 @@ def to_markdown(report: CalibrationReport) -> str:
         [label, *(str(agreement.confusion.get(label, {}).get(s, 0)) for s in labels)]
         for label in labels
     ]
-    lines += ["", *_table(["Référence \\ juge", *labels], confusion)]
+    lines += ["", *_table(["Reference \\ judge", *labels], confusion)]
     lines += [
         "",
-        "## Critères pédagogiques (sans référence)",
+        "## Pedagogical criteria (no reference)",
         "",
-        "Part des items sains de la référence que le juge fait passer : aucune sensibilité ni "
-        "spécificité possible sans étiquettes.",
+        "Share of the reference's sound items the judge passes: no sensitivity or "
+        "specificity is possible without labels.",
         "",
     ]
     lines += _table(
-        ["Critère", "Passés"],
+        ["Criterion", "Passed"],
         [[c, f"{p}/{n}"] for c, (n, p) in pedagogical_rates(items, outcomes).items()],
     )
     disputed = [
@@ -657,6 +658,6 @@ def to_markdown(report: CalibrationReport) -> str:
         and outcome.flagged("key_exact", item.replay.candidate.correct_indices)
     ]
     if disputed:
-        lines += ["", "## Items sains dont le juge conteste la clé (règle stricte)", ""]
-        lines += _table(["Item", "Confiance", "Statuts du juge", "Référence"], disputed)
+        lines += ["", "## Sound items whose key the judge disputes (strict rule)", ""]
+        lines += _table(["Item", "Confidence", "Judge statuses", "Reference"], disputed)
     return "\n".join(lines) + "\n"

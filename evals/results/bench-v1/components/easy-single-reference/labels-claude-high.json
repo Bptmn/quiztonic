@@ -1,0 +1,2008 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@high",
+ "labels": {
+  "es-0001": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007 : « Louis XVI, qui règne depuis 1774 » : A vraie. 1789 (états généraux), 1799 (fin de la Révolution) et 1792 (chute de la monarchie) sont d'autres dates du texte, contredites comme début du règne.",
+   "support": "yes"
+  },
+  "es-0002": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00011 : « Montesquieu défend la séparation des pouvoirs dans De l'esprit des lois, publié en 1748 » : B vraie. Turgot est un ministre (L00009), Rousseau a écrit Du contrat social et Voltaire critique l'intolérance (L00011) : A, C, D fausses.",
+   "support": "yes"
+  },
+  "es-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00017 : « Le 17 juin 1789, les députés du tiers état se proclament Assemblée nationale » : D vraie. Le 5 mai est l'ouverture des états généraux (L00015), le 20 juin le serment du Jeu de paume et le 9 juillet la proclamation de l'Assemblée constituante (L00017) : A, B, C fausses.",
+   "support": "yes"
+  },
+  "es-0004": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00019 : la Bastille tombe le 14 juillet 1789 et « cet événement, devenu le symbole de la Révolution » : D vraie. Les attaques contre les redevances relèvent de la Grande Peur fin juillet et du 4 août (L00021, L00025), la fuite du roi date de juin 1791 (L00035) ; la dissolution des états généraux n'est pas décrite : A, B, C fausses.",
+   "support": "yes"
+  },
+  "es-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00025 : le 26 août l'Assemblée adopte la Déclaration des droits de l'homme et du citoyen, qui « proclame que les hommes naissent et demeurent libres et égaux en droits » : C vraie. Les cahiers de doléances datent du printemps 1789 (L00015), la Constitution de l'an III de 1795 (L00049) ; la nuit du 4 août abolit les privilèges mais ce n'est pas ce texte qui fait cette proclamation : A, B, D fausses.",
+   "support": "yes"
+  },
+  "es-0006": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Énoncé un peu maladroit (« Quel département administratif ») mais sans ambiguïté.",
+   "rationale": "L00029 : « En 1790, elle divise le royaume en quatre-vingt-trois départements, dotés d'une administration uniforme » : A vraie. B (provinces à privilèges), C (75, administration particulière) et D (cent, intendants) sont contredites.",
+   "support": "yes"
+  },
+  "es-0007": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00039 : « le calendrier révolutionnaire prend pour point de départ le 22 septembre 1792 » : B vraie. Le 21 juin 1791 est la fuite à Varennes (L00035), le 10 août 1792 la prise des Tuileries et le 20 septembre 1792 Valmy (L00039) : A, C, D fausses.",
+   "support": "yes"
+  },
+  "es-0008": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00043 : « En septembre 1793, la Convention décrète que la terreur est à l'ordre du jour » : D vraie. Le Directoire date de 1795 (L00049) ; le Comité de sûreté générale et l'Assemblée législative ne sont pas l'auteur de ce décret : A, B, C fausses.",
+   "support": "yes"
+  },
+  "es-0009": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00049 : « La Constitution de l'an III, adoptée en 1795, établit le Directoire, un régime dirigé par cinq directeurs et par deux assemblées » : B vraie. La Convention précède (L00039-L00047), le Consulat suit le 18 brumaire (L00051) ; la Restauration n'est pas évoquée : A, C, D fausses.",
+   "support": "yes"
+  },
+  "es-0010": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00055 : « elle a adopté le système métrique en 1795 pour unifier les poids et mesures » : D vraie. 1802 et 1848 concernent l'esclavage (L00055), 1791 la Constitution : A, B, C fausses.",
+   "support": "yes"
+  },
+  "es-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007 : « rejected his idea because Wegener could not explain what force was strong enough to move continents through the solid rock of the ocean floor » : A vrai. Les fossiles ne sont pas dits réfutés et la raison donnée est autre (B faux) ; Wegener proposait un supercontinent unique, la Pangée (C contredit) ; les côtes d'Amérique du Sud et d'Afrique s'emboîtent (D contredit).",
+   "support": "yes"
+  },
+  "es-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00009 : « new oceanic crust forms at the ridges » : B vrai. Les côtes et les plateaux continentaux ne sont pas mentionnés ; les fosses océaniques sont des zones de subduction (L00029), pas de création.",
+   "support": "yes"
+  },
+  "es-0013": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00013 : « oceanic crust is about 7 kilometres thick on average » : B vrai. 2 900 km est la profondeur du manteau, 100 km l'épaisseur de la lithosphère (L00015), 30 km le minimum de la croûte continentale.",
+   "support": "yes"
+  },
+  "es-0014": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00021 : « Slab pull is generally considered the stronger of the two forces » : C vrai, D (ridge push, la plus faible) faux. La convection est l'ancienne explication, remplacée par la gravité (L00021) ; la désintégration radioactive alimente la chaleur interne (L00019) mais n'est pas présentée comme le moteur le plus fort.",
+   "support": "yes"
+  },
+  "es-0015": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00027 : « At a divergent boundary, two plates move apart. Magma rises to fill the gap and creates new crust » : C vrai. Aux limites convergentes et de subduction les plaques se rapprochent (L00029) ; aux limites transformantes elles coulissent (L00031).",
+   "support": "yes"
+  },
+  "es-0016": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00031 : « crust is neither created nor destroyed » : C vrai. La création (A) relève des limites divergentes, la subduction (B) et la formation de montagnes (D) des limites convergentes (L00027-L00029).",
+   "support": "yes"
+  },
+  "es-0017": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Les distracteurs A, C et D reprennent des faits vrais du texte, mais le Pacifique est dit « the largest of all ».",
+   "rationale": "L00035 : « The Pacific plate is the largest of all and lies almost entirely beneath the ocean » : B vrai. Les descriptions des plaques eurasienne, africaine et nord-américaine sont exactes (L00035) mais ces plaques ne sont pas la plus grande, donc fausses comme réponse.",
+   "support": "yes"
+  },
+  "es-0018": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00041 : « About 90 percent of the world's earthquakes occur along the Ring of Fire » : A vrai. 40 renvoie à la longueur (40 000 km), 65 à la dorsale (65 000 km) ; 10 % est contredit.",
+   "support": "yes"
+  },
+  "es-0019": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00047 : « the oldest oceanic crust, about 180 million years old, found far from any ridge » : D vrai ; 1,8 milliard, 18 millions et 18 000 ans sont contredits.",
+   "support": "yes"
+  },
+  "es-0020": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00051 : « concentrates valuable mineral resources, such as copper and gold, along ancient boundaries » : C vrai. Sel et calcaire, quartz et mica, fer et charbon ne sont pas cités ; le texte nomme cuivre et or comme exemples, ce qui écarte ces paires comme réponse.",
+   "support": "yes"
+  },
+  "es-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007 : la photosynthèse « libère du dioxygène » (B vraie). Le dioxyde de carbone est consommé, pas libéré ; le méthane et l'azote ne sont pas des produits selon le bilan (L00007).",
+   "support": "yes"
+  },
+  "es-0022": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00015 : la photosynthèse se déroule « dans des organites appelés chloroplastes » (B vraie). Les cellules de garde et les stomates sont des structures de l'épiderme, le xylème est un vaisseau (L00013).",
+   "support": "yes"
+  },
+  "es-0023": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00021 : « Le dioxygène rejeté par les plantes provient donc de l'eau, et non du dioxyde de carbone » (D vraie, B fausse). Le NADPH est un produit de la phase claire (L00023) ; la chlorophylle capte l'énergie lumineuse sans être la source de l'oxygène.",
+   "support": "yes"
+  },
+  "es-0024": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00025 : le CO2 est fixé sur une molécule à cinq carbones « par une enzyme appelée Rubisco » (D vraie). L'amylase, la NADPH déshydrogénase et l'ATP synthase ne sont pas désignées comme assurant cette fixation.",
+   "support": "yes"
+  },
+  "es-0025": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00037 : la méthode la plus ancienne utilise « un brin d'élodée, une plante d'aquarium » (C vraie). La canne à sucre et le maïs (C4) et le cactus (CAM) sont cités L00033 comme adaptations, pas pour cette mesure.",
+   "support": "yes"
+  },
+  "es-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00041 : « environ un à deux pour cent de l'énergie solaire reçue » (A vraie). Les autres proportions contredisent ce chiffre.",
+   "support": "yes"
+  },
+  "es-0027": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00045 : « Les mitochondries sont le siège de la respiration, alors que les chloroplastes sont celui de la photosynthèse » (B vraie, C fausse). Les vacuoles et le noyau ne sont pas désignés comme siège de la respiration.",
+   "support": "yes"
+  },
+  "es-0028": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00055 : « En 1771, […] Joseph Priestley montra qu'une plante pouvait renouveler l'air vicié » (D vraie). Van Helmont fit l'expérience du saule au XVIIe siècle ; Ingenhousz montra le rôle de la lumière ; Calvin reçut le Nobel en 1961.",
+   "support": "yes"
+  },
+  "es-0029": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00009 : « B cells produce antibodies » (B vraie). Les lymphocytes T auxiliaires coordonnent la réponse, les T cytotoxiques détruisent les cellules infectées, et les neutrophiles relèvent de l'immunité innée (L00007).",
+   "support": "yes"
+  },
+  "es-0030": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00013 : « a booster dose reinforces the memory and often raises the level of protection » (B vraie). A contredit le texte, qui dit que la mémoire est renforcée (L00009, L00013). C et D ne figurent pas dans la raison donnée et la déforment.",
+   "support": "yes"
+  },
+  "es-0031": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00023 : « Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals » (D vraie). Les vaccins vivants atténués contiennent un pathogène vivant (L00021) ; les sous-unitaires ou recombinants ne contiennent qu'un fragment (L00025) ; les anatoxines viennent de toxines (L00027).",
+   "support": "yes"
+  },
+  "es-0032": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00027 : les anatoxines (toxoid vaccines) sont faites de toxines inactivées, ce qui inclut le tétanos et la diphtérie (D vraie). Les vaccins sous-unitaires, recombinants et conjugués contiennent un fragment du pathogène (L00025).",
+   "support": "yes"
+  },
+  "es-0033": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00033 : l'adjuvant « stimulates the immune system so that a smaller amount of antigen is enough » (C vraie). A décrit les vecteurs viraux, B l'ARN messager ou les vecteurs viraux (L00029), et D les stabilisants (L00033).",
+   "support": "yes"
+  },
+  "es-0034": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00037 : « This indirect protection is called herd immunity » (A vraie). R0 mesure la contagiosité (L00039) ; le seuil de couverture n'est pas le nom de la protection ; le traçage des contacts n'est pas mentionné.",
+   "support": "yes"
+  },
+  "es-0035": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00043 : « Phase 1 trials involve a small number of volunteers and look mainly at safety » (C vraie). D décrit la phase 2, B la phase 3 ; la comparaison au placebo a lieu en phase 3, avant l'autorisation (A fausse).",
+   "support": "yes"
+  },
+  "es-0036": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00049 : le virus de la grippe « mutates continuously, a process called antigenic drift » (D vraie). A décrit la rougeole ; la variole est la seule maladie éradiquée (L00015) ; la diphtérie et la coqueluche ne sont pas causées par la grippe.",
+   "support": "yes"
+  },
+  "es-0037": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00003 : « Texte original écrit pour QuizTonic et publié sous CC0 » : C vraie. BY-NC, BY-SA et GPL sont contredites par cette seule licence déclarée.",
+   "support": "yes"
+  },
+  "es-0038": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00003 : « L'archipel, ses habitants et tous les faits décrits ici sont inventés » : D vraie. A, B et C (chronique ancienne, témoignages réels, relevés authentiques) sont contredites par cette déclaration.",
+   "support": "yes"
+  },
+  "es-0039": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007 : Ténu « n'abrite qu'un phare et une trentaine d'habitants » : A vraie. Dizaine, centaine et vingtaine sont contredites.",
+   "support": "yes"
+  },
+  "es-0040": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00009 : « le courant de Vaskel, un courant marin froid qui longe les îles du nord au sud » : B vraie. Mirande et Ténu sont des îles (L00007), Grise-Mer désigne des hauts-fonds d'où viennent les eaux salées (L00011) : aucun n'est le nom du courant, A, C, D fausses.",
+   "support": "yes"
+  },
+  "es-0041": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00015 : la verrine « ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre » : D vraie. 58, 28 et 48 g/l sont contredits par ce seuil.",
+   "support": "yes"
+  },
+  "es-0042": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00015 : salinité qui « dépasse trente-huit grammes par litre » : C vraie. A (25 g) et B (50 g) sont contredites par le seuil de 38 g ; D se trompe d'unité (milligrammes).",
+   "support": "yes"
+  },
+  "es-0043": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00023 : « sa teinte laiteuse adoucit la flamme sans en réduire la portée » : D vraie. A (aucun effet), B (plus vive, portée réduite) et C (portée réduite) sont contredites.",
+   "support": "yes"
+  },
+  "es-0044": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00027 : « En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre » : C vraie. 90, 12 et 62 g/l sont contredits.",
+   "support": "yes"
+  },
+  "es-0045": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00035 : les gardiens des marées peuvent interdire la récolte « si sa salinité descend sous quarante grammes par litre » : C vraie. 20, 60 et 100 g/l sont contredits.",
+   "support": "yes"
+  },
+  "es-0046": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00041 : « En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée » : C vraie. 1888 est l'année de la digue de Mirande (L00039) ; 1988 et 1975 n'apparaissent pas : A, B, D fausses.",
+   "support": "yes"
+  },
+  "es-0047": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00009 : « The prize was won in 1771 by Mara Telloway » : 1771 vrai. 1764 est l'année du naufrage (L00007), 1772 celle de l'installation, 1859 celle du retrait (L00009).",
+   "support": "yes"
+  },
+  "es-0048": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00009 : prix gagné « in 1771 » : D vrai. 1859 (fin de service), 1772 (installation) et 1764 (naufrage, L00007) sont d'autres dates.",
+   "support": "yes"
+  },
+  "es-0049": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00009 : prix gagné « in 1771 » : D vrai. 1772 (installation), 1764 (naufrage, L00007) et 1859 (fin de service) sont faux.",
+   "support": "yes"
+  },
+  "es-0050": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00017 : la petite aiguille rouge « stays at the highest level reached during the day » et est remise à zéro chaque matin à six heures : « le plus haut niveau depuis la dernière remise à zéro » est une reformulation directe (D). La hauteur actuelle est donnée par l'aiguille principale (L00015) ; le nombre de dents et le moment prévu de l'inversion ne sont pas indiqués par l'aiguille rouge (on compare les deux aiguilles pour savoir si la marée a déjà tourné).",
+   "support": "yes"
+  },
+  "es-0051": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00017 : l'aiguille rouge « stays at the highest level reached during the day » : D vrai. La hauteur actuelle est l'aiguille principale (L00015) ; compter les marées ou indiquer la vitesse de montée n'est pas décrit.",
+   "support": "yes"
+  },
+  "es-0052": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : « Pilots reset the red hand by hand every morning at six » : C vrai. Le soir à six heures et le matin à neuf heures sont contredits ; la remise à zéro est manuelle, pas automatique par la roue lente (le cliquet ne fait tourner la roue que vers l'avant).",
+   "support": "yes"
+  },
+  "es-0053": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00023 : « the copper had turned green and brittle, because the river water at Brelwick is brackish » : B vrai. Le bateau de pêche a heurté le vieux quai, sans endommager le cuivre (A faux) ; le retard de six minutes vient du tuyau plus étroit (L00019, C faux) ; rien sur un cuivre trop léger, la chambre en pewterine a dû être plus épaisse parce que ce métal est mou (L00025, D faux).",
+   "support": "yes"
+  },
+  "es-0054": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00025 : « an alloy of tin and lead [...] called pewterine. Pewterine resists brackish water far better than copper » : B vrai. Ferrowen, galvanine et bronzeline n'existent pas dans le texte.",
+   "support": "yes"
+  },
+  "es-0055": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00031 : les tables « were less exact than the clock on stormy days, but they could be carried on board » : D vrai, B contredit. Les tables imprimées n'ont pas de tuyaux (A hors sujet) et étaient calculées « a year in advance » (C contredit).",
+   "support": "yes"
+  },
+  "es-0056": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00031 : « taken out of the pilots' hall in 1859 and is now kept in the town museum » : 1859 vrai. 1840 est le début des tables imprimées ; 1865 et 1790 n'apparaissent pas et sont contredits par la date donnée.",
+   "support": "yes"
+  },
+  "es-0057": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00003 : « CHAMPOLLION le Jeune (1790-1832) en fut le fondateur » (B vraie). E. de Rougé (1811-1872) et Mariette (1821-1881) appartiennent à la génération suivante (L00005) ; Maspero est l'auteur et appartient à une génération plus tardive.",
+   "support": "yes"
+  },
+  "es-0058": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00007 : « nommé, en 1869, répétiteur du cours d'archéologie égyptienne à l'École pratique des hautes études » (C vraie). 1867 et 1868 sont les dates de ses deux mémoires ; 1871 ne correspond pas.",
+   "support": "yes"
+  },
+  "es-0059": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00009 : « une Histoire ancienne des peuples de l'Orient (1875) à l'usage des lycées » (C vraie). Les autres années ne correspondent pas à cet ouvrage.",
+   "support": "yes"
+  },
+  "es-0060": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00011 : Wilbour « passa les vingt dernières années de sa vie alternativement en Égypte et en France » (D vraie). Bonn et Turin sont les postes de Wiedemann et Schiaparelli ; la Suède est celle de Berend ; aucune de ces alternances ne concerne Wilbour.",
+   "support": "yes"
+  },
+  "es-0061": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00013 : « la Revue égyptologique que M. REVILLOUT édita depuis 1880 jusqu'à sa mort, en 1912 » (D vraie). La Zeitschrift est berlinoise ; les Mélanges (1871-1878) avaient un comité ; le Recueil de travaux fut ressuscité par Maspero.",
+   "support": "yes"
+  },
+  "es-0062": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : « en 1873, M. Maspero avait proposé au gouvernement français de créer au Caire une école analogue à celle […] d'Athènes » (A vraie). Xavier Charmes reprit le projet plus tard ; Jules Ferry était ministre en 1880 ; Mariette n'est pas l'auteur de la proposition.",
+   "support": "yes"
+  },
+  "es-0063": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : « nommé le 8 février suivant Directeur général des fouilles d'Égypte » (B vraie). M. de Saurma était le consul général d'Allemagne ; Maspero tenta de créer un musée gréco-romain à Alexandrie sans en être conservateur ; aucune direction parisienne n'est mentionnée à cette date.",
+   "support": "yes"
+  },
+  "es-0064": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "Le journal a lancé la souscription plutôt que financé sur ses fonds, mais la question est posée dans ce sens.",
+   "rationale": "L00019 : le dégagement du Sphinx fut fait « avec l'argent provenant d'une souscription provoquée en France par le Journal des Débats » (D vraie au sens de la question). Le gouvernement égyptien manquait de ressources (L00019) ; ni la Mission ni l'Institut égyptien ne sont cités comme financeurs.",
+   "support": "yes"
+  },
+  "es-0065": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00021 : « le 1er décembre, M. Urbain Bouriant […] le remplaça comme directeur de l'École » (C vraie). Grébaut prit la direction du Service des antiquités, Daressy prit le poste de Bouriant au musée ; Loret n'est pas nommé à cette direction.",
+   "support": "yes"
+  },
+  "es-0066": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00023 : ouvrages de vulgarisation, « les Lectures historiques de Maspero (1888) » (D vraie). Le Guide de Boulaq date de 1883, le Catalogue de Marseille de 1889, et les Moines égyptiens (1889) sont d'Amélineau.",
+   "support": "yes"
+  },
+  "es-0067": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00027 : « Il eut pour successeur à la Direction générale des antiquités M. Jacques DE MORGAN » (A vraie). Clément de Rome est un titre d'ouvrage de Bouriant ; Maspero avait précédé Grébaut et revint en 1899 après Loret ; Bouriant dirigeait la Mission.",
+   "support": "yes"
+  },
+  "es-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00027 : « M. Amélineau […] y découvrait dans la région d'Omm-el-Gaab […] les hypogées des rois de la Ire, de la IIe et de la IIIe dynasties (1895) » (C vraie). Petrie fouilla Haggadah et Ballas, de Morgan Négadah et Dahshour ; Maspero n'est pas cité pour cette découverte.",
+   "support": "yes"
+  },
+  "es-0069": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Deir-el-Bahari est présenté L00031 comme le lieu d'une trouvaille distincte, faite dix-sept ans plus tôt.",
+   "rationale": "L00031 : « surtout à Thèbes où, de 1898 à 1899, il découvrit les hypogées de Thoutmôsis Ier, de Thoutmôsis III » (C vraie). À Saqqarah, Loret découvrit la pyramide d'Apet ; Deir-el-Bahari est le lieu de la trouvaille antérieure dont celle-ci est le « complément » ; Edfou n'est pas lié.",
+   "support": "yes"
+  },
+  "es-0070": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00031 : « Annales du Service des Antiquités, fondées en 1899 par M. Loret » (A vraie). Barsanti, Baraize et Legrain sont cités comme chargés de dégagements, pas comme fondateurs.",
+   "support": "yes"
+  },
+  "es-0071": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00033 : « il fut mis à la retraite et Chassinat lui succéda comme directeur en 1898 » (B vraie). Clédat, Guilmant et Gauthier sont des membres de l'Institut sous Chassinat.",
+   "support": "yes"
+  },
+  "es-0072": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00035 : transfert de Gizéh au Kasr-en-Nil « du 13 février au 13 juillet 1902 » (C vraie). 1897 est le début de la construction, 1907 celui de la réfection des terrasses, et 1912 ne correspond pas au transfert.",
+   "support": "yes"
+  },
+  "es-0073": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "comment": "Question mal fondée : le texte ne dit pas quel volume ouvrit la série en 1900 ; les Momies royales figurent parmi les volumes de continuation (troisième cité).",
+   "rationale": "L00035 : Daressy « ouvrit la série en 1900, et la continua […] par ses volumes de Dessins et de textes magiques, du Tombeau de Maherprâ […], des Momies royales de Deir-el-Baharî » : le volume d'ouverture n'est pas nommé, donc C n'est pas établie. Les Cercueils du Moyen Empire sont de Lacau, les Papyrus byzantins de Jean Maspero, le Papyrus de Ménandre de Lefebvre.",
+   "support": "no"
+  },
+  "es-0074": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Distracteur B synonyme de la bonne réponse : L00035 emploie « Institut archéologique » et « Institut d'archéologie orientale » pour le même établissement.",
+   "rationale": "L00037 : Foucart est « depuis janvier 1915, directeur de l'Institut archéologique du Caire » (A vraie). Le texte nomme la même institution « Institut français d'Archéologie orientale » (L00033) et « Institut D'archéologie orientale » (L00035), et appelle ses membres « membres de l'Institut archéologique » (L00035) : B désigne donc le même poste. Bordeaux, c'était 1898-1906 (D fausse) ; aucun enseignement à l'École des hautes études n'est attribué à Foucart (C).",
+   "support": "partial"
+  },
+  "es-0075": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00037 : Sottas « conçut en 1913 une thèse pour l'obtention du diplôme, la Préservation de la propriété funéraire dans l'ancienne Égypte » (D vraie). Les Décrets royaux et l'Art de la fortification sont de Weill, l'Armée byzantine de Jean Maspero.",
+   "support": "yes"
+  },
+  "es-0076": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00039 : « Jouguet en écrivant sa thèse sur la Vie municipale en Égypte (1910) » (C vraie). L'Armée ptolémaïque est de Lesquier, l'Art copte de Gayet, la Religion égyptienne de Virey.",
+   "support": "yes"
+  },
+  "es-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : Necker « accusa un déficit de 56 millions ». Les chiffres 65, 16 et 560 millions sont contredits par ce passage.",
+   "support": "yes"
+  },
+  "es-0078": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00021 : « la noblesse à la majorité de 188 sur 114 », donc 188 voix contre 114. « 133 contre 114 » est le score du clergé (même ligne). Les ordres inversés (114 contre 188, 114 contre 133) sont faux.",
+   "support": "yes"
+  },
+  "es-0079": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00029 : « Le même jour, la noblesse prit un arrêté [...] que, pour cette session, on vérifierait séparément, en laissant aux états le soin de déterminer un autre mode pour l'avenir ». Aucun renvoi au roi, pas de vérification commune (refusée), pas de délégation au clergé.",
+   "support": "yes"
+  },
+  "es-0080": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00039 : « Le clergé accepta le projet purement et simplement. » La noblesse « modifia le projet de conciliation » (L00041) ; les communes furent « dispensées de s'expliquer » (L00045) ; le « tiers-état des provinces » n'intervient pas.",
+   "support": "yes"
+  },
+  "es-0081": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00051 : le 17 juin, « les communes se constituèrent en assemblée nationale » (titre proposé par Legrand, L00047). « Représentans du peuple français » (Mirabeau) et « la majorité délibérant en l'absence de la minorité » (Mounier) furent proposés mais non adoptés ; « Assemblée constituante du royaume » n'apparaît pas.",
+   "support": "yes"
+  },
+  "es-0082": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "Le clergé ne rejoint l'assemblée que le 22 juin (L00085), la question l'associe au 20 juin, mais la réponse reste claire.",
+   "rationale": "L00067 : « la réunion avait été votée à la majorité de 149 voix sur 115 ». Ni unanimité des assemblées provinciales, ni score inversé, ni rejet.",
+   "support": "yes"
+  },
+  "es-0083": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Option 3 jugée fausse : la cour (L00075) sert à rédiger une protestation, pas à la réunion des députés.",
+   "rationale": "L00075 : « d'autres proposent la salle du jeu de paume; on s'y rend aussitôt ». La cour où Bailly rédige une protestation n'est pas le lieu de réunion ; la séance « sous les fenêtres mêmes du roi » fut seulement évoquée et ne concerne pas Marly ; l'hôtel de ville n'est pas en cause.",
+   "support": "yes"
+  },
+  "es-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00089 : « Il maintenait tous les droits féodaux, tant utiles, qu'honorifiques, comme propriétés inviolables ». Il ne les présente ni comme supprimés, ni comme provisoires soumis à l'assemblée, ni comme abus à abandonner.",
+   "support": "yes"
+  },
+  "es-0085": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "La réponse est de Bailly au nom de l'assemblée ; la reformulation « ne recevra que » reste fidèle au sens.",
+   "rationale": "L00093 : Bailly répond à Brézé « Je vais prendre ceux de l'assemblée » et Mirabeau ajoute qu'on ne les arrachera que « par la puissance des baïonnettes » : l'assemblée oppose ses propres ordres à ceux du roi. Elle ne se disperse pas, ne demande pas au roi de présider, ne déclare pas suivre la volonté du roi.",
+   "support": "yes"
+  },
+  "es-0086": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "Question mal formée : le stem demande un « titre » que reçoit Bailly, aucune option n'y répond.",
+   "rationale": "L00107 : « La famille est complète, répondit Bailly », puis « nous pourrons nous occuper [...] de la régénération du royaume et du bonheur public ». Il ne demande pas la dissolution de la noblesse, ne lève pas la séance et ne parle pas d'absence du roi.",
+   "support": "yes"
+  },
+  "es-0087": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00119 : les cahiers avaient « unanimement prescrit le gouvernement monarchique, l'hérédité de mâle en mâle ». Rotation entre parlements, désignation par le clergé et élection par les états-généraux sont contraires à ce principe héréditaire.",
+   "support": "yes"
+  },
+  "es-0088": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00123 : « Le jardin du Palais-Royal était le lieu des plus fréquens rassemblemens », « entouré des plus riches magasins de l'Europe », « dépendance du palais du duc d'Orléans ». L'Hôtel-de-ville est le lieu des électeurs, les Tuileries un jardin chargé par Lambesc (L00149), l'Abbaye une prison (L00125).",
+   "support": "yes"
+  },
+  "es-0089": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00131 : « le 3 juillet on avait compté 138 membres présens; le 10 ils n'étaient plus que 93, et le 11, 80 ». Donc 80 le 11 ; 93 et 138 correspondent à d'autres dates ; 62 n'apparaît pas.",
+   "support": "yes"
+  },
+  "es-0090": {
+   "options": [
+    "false",
+    "undetermined",
+    "false",
+    "true"
+   ],
+   "comment": "Montmorin : renvoyé dans la même nouvelle (L00147), mais le texte centre la colère sur Necker ; non tranché.",
+   "rationale": "L00147 : « Le bruit se répandit à Paris que Necker avait été renvoyé, ainsi que MM. de Montmorin, [...] » puis « L'alarme se répand dans Paris » ; les bustes de Necker sont promenés (L00149). Montmorin fut aussi renvoyé et inclus dans la nouvelle, sans que le texte lui attribue la colère. Breteuil et Foulon sont les remplaçants annoncés, non des renvoyés.",
+   "support": "yes"
+  },
+  "es-0091": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00153 : « au lieu de la cocarde verte, la cocarde parisienne, rouge et bleue ». Pas de tricolore, ni blanche et or, ni noire et argent dans le plan.",
+   "support": "yes"
+  },
+  "es-0092": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00161 : l'assemblée « se déclare en permanence, et nomme M. de Lafayette vice-président, pour soulager le respectable archevêque de Vienne ». Il n'est pas président à sa place ; aucune conduite de députation ne lui est confiée ; le commandement de la milice vient plus tard de l'Hôtel-de-Ville (L00191), non de l'assemblée.",
+   "support": "yes"
+  },
+  "es-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00169 : « Le commandant, M. de Sombreuil, en fait défendre l'entrée ». Le gouverneur de la Bastille (Delaunay), le prince de Lambesc (Tuileries) et un électeur ne sont pas liés aux Invalides.",
+   "support": "yes"
+  },
+  "es-0094": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00175 : « c'était celle du gouverneur Delaunay qui venait d'être décapité ». Besenval écrivit le billet (L00171), Moreau de Saint-Méry est un électeur (L00159), Flesselles le prévôt des marchands tué au quai Pelletier.",
+   "support": "yes"
+  },
+  "es-0095": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "La première citation ne nomme pas Mirabeau, mais la phrase qui l'entoure (L00177) le fait.",
+   "rationale": "L00177 : la cinquième députation « allait se mettre en marche, lorsque Mirabeau, plus véhément que jamais, l'arrête : « Dites au roi... » ». Le duc de Liancourt réveille le roi (L00177), Bailly et Lafayette n'interviennent pas ici.",
+   "support": "yes"
+  },
+  "es-0096": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00189-L00191 : Moreau de Saint-Méry montre le buste, « c'était celui du marquis de Lafayette. Un cri général le proclama commandant ». Bailly est nommé maire de Paris ; Polignac et le comte d'Artois émigrent (L00193).",
+   "support": "yes"
+  },
+  "es-0097": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Hipparque, à Rhodes vers 160 av. J.-C. (L00042-L00043), « compiled a catalogue of the principal fixed stars ... the earliest work of its kind which has been handed down » (L00051-L00053) : B vrai. Ptolémée vit en 127-151 apr. J.-C. (L00173-L00174), pas à la même période, et n'est pas crédité du catalogue : A faux. Babylone a observé des éclipses (L00034-L00035) et les annales chinoises sont les plus anciens relevés (L00035-L00037), mais aucun n'a dressé le catalogue : C et D faux.",
+   "support": "yes"
+  },
+  "es-0098": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "Le texte dit « There was no argument in favour of this notion, other than ... circular movement alone, was \"perfect\" » et qu'on jugeait impossible d'autres mouvements que les parfaits (L00196-L00201) : D vrai. A (preuve expérimentale) est contredit par « no argument » (L00196-L00197). B et C (mesure par les instruments) sont exclus par la même phrase, qui pose la perfection comme seule raison.",
+   "support": "yes"
+  },
+  "es-0099": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the observers to the west made the time earlier and earlier the further away their stations were from Alexandria » (L00273-L00275) : B vrai. A (seulement à quelques milles) contredit par « earlier and earlier the further away ». C contredit : les heures notées diffèrent. D contredit : ce sont les observateurs de l'est qui notent plus tard (L00275-L00277).",
+   "support": "yes"
+  },
+  "es-0100": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« bright points attached to the inside of a tremendous globe », globe en mouvement dont la terre occupe le centre (L00336-L00340), sphère qui tourne autour de la terre chaque jour (L00358-L00360) : D vrai. A contredit : Ptolémée rejette la rotation de la terre (L00460-L00468). B (orbite autour du soleil) contredit par le modèle géocentrique. C (plaine plate) contredit : étoiles sur une sphère, terre globulaire (L00317-L00320, L00482).",
+   "support": "yes"
+  },
+  "es-0101": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« a stationary earth poised at the centre of the celestial sphere » (L00466-L00468) : C vrai. A contredit : Ptolémée conclut que la terre ne tourne pas (L00460-L00462). B contredit par la position centrale. D contredit : terre immobile, sans mouvement de translation (L00526-L00527).",
+   "support": "yes"
+  },
+  "es-0102": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« The earth, argued Ptolemy, lies at the centre of the celestial sphere » (L00521-L00522) : A vrai. B contredit : le petit cercle de Vénus a pour centre un point P sur le bras terre-soleil (L00595-L00597), pas la terre. C contredit par la position centrale. D contredit : c'est le soleil qui décrit son orbite autour de la terre au centre (L00645-L00647).",
+   "support": "yes"
+  },
+  "es-0103": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "B dit « small circle », le texte dit seulement « a circle » pour Mars ; le sens reste celui de l'épicycle, jugé vrai.",
+   "rationale": "Le point M tourne autour de la terre sur le DEFERENT et est le centre d'un cercle « carried onwards with M, and around the circumference of which Mars revolves » (L00648-L00653) : B vrai (centre porté sur le déférent). A contredit : rien d'un point fixe à la surface de la terre. C contredit : la terre est au centre, fixe (L00645-L00646). D décrit l'orbite du soleil (L00646-L00647), pas le cercle de Mars : faux comme réponse.",
+   "support": "yes"
+  },
+  "es-0104": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« had given up the notion of becoming a medical practitioner, and had resolved to devote himself to science » (L00727-L00729) : D vrai. A : Allenstein n'est que le lieu de sa maison d'observation (L00748-L00749), et son père était le commerçant (L00709-L00710) : faux. B : la peinture l'intéressait (L00723-L00725) mais il y renonce ensuite (L00741-L00743), rien de religieux : faux. C : il prend les ordres sur suggestion de l'évêque (L00731-L00733), pas une cour royale : faux.",
+   "support": "yes"
+  },
+  "es-0105": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Copernicus deduced the important fact that the stars and the other celestial bodies must all be vast objects » (L00873-L00875) : B vrai. A contredit : Copernic juge que la sphère ne peut avoir d'existence matérielle (L00853-L00857). C contredit par « vast objects ». D contredit : il juge improbable l'égale distance (L00857-L00864) et les voit à des distances variées (L00891-L00893).",
+   "support": "yes"
+  },
+  "es-0106": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« Tycho was no more than thirteen years old at the time he entered the University of Copenhagen » (L01028-L01029) : C vrai. A (dix ans), B (vingt ans) et D (dix-sept ans) contredits ; dix-sept ans est l'âge avant lequel il commence ses calculs planétaires (L01100), pas l'entrée à l'université.",
+   "support": "yes"
+  },
+  "es-0107": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« His first instrument was ... a simple pair of compasses », ramené ensuite à « a divided circle » (L01110-L01117) : A vrai. B : le petit globe servait à apprendre le nom des étoiles (L01093-L01094), pas à mesurer : faux. C : le pendule n'apparaît qu'avec Galilée (L01501-L01512) : faux. D contredit : « in those days there were no telescopes » (L01121-L01122).",
+   "support": "yes"
+  },
+  "es-0108": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "En 1572, nouvelle étoile « in the constellation of Cassiopeia » (L01223-L01228) : A vrai. Grande Ourse, Orion et Lyre ne sont pas le lieu de cette étoile (la Grande Ourse n'apparaît que chez Ptolémée, L00231-L00232) : B, C, D faux.",
+   "support": "yes"
+  },
+  "es-0109": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the king offered him the Island of Hven, in the Sound near Elsinore » (L01348-L01349), en 1576 (L01345) : B vrai. Bornholm, Fionie et Seeland ne sont jamais citées ; l'île offerte est Hven, donc A, C, D faux.",
+   "support": "yes"
+  },
+  "es-0110": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« His father, however, decided that he should study medicine » puis entrée à Pise « when Galileo was seventeen years of age » (L01463-L01467) : D vrai. A (quatorze ans) faux. B : la peinture fut une idée abandonnée sur décision du père (L01462-L01464) : faux. C : vingt ans faux, et la géométrie vient après, à sa demande (L01469-L01471).",
+   "support": "yes"
+  },
+  "es-0111": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the two bodies fell side by side, and reached the ground at the same time » (L01537-L01539) : B vrai. A et C contredits par cette phrase. D est la prédiction d'Aristote, « but such was found not to be the case » (L01535-L01536) : faux.",
+   "support": "yes"
+  },
+  "es-0112": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« to show an object at a distance of say fifty miles, as if it were but five miles » (L01611-L01613) : C vrai. A : deux milles est la portée rapportée de la lunette flamande (L01598-L01599), pas la réponse : faux. B (cinq cents) et D (dix) contredits.",
+   "support": "yes"
+  },
+  "es-0113": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« The elder daughter Polissena, took the name of Sister Maria Celeste, while Virginia became Sister Arcangela » (L01711-L01712) : C vrai. A est le nom de Virginia : faux. B est son nom de naissance, pas son nom religieux : faux. D : Ursula est l'abbesse qui fait la liqueur (L01786-L01787) : faux.",
+   "support": "yes"
+  },
+  "es-0114": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "« as if the planet consisted of three bodies, a large globe in the centre, and a smaller one on each side » (L01804-L01806) : D vrai. A contredit : « Saturn did not exhibit a simple circular disc like Jupiter, or like Mars » (L01803-L01804). B : les quatre lunes sont celles de Jupiter (L01656-L01657) : faux. C : aucune bande sombre ; le texte décrit entièrement l'aspect vu (trois corps) : faux.",
+   "support": "yes"
+  },
+  "es-0115": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« the Master of The Sacred Palace ... issued a peremptory order to sequestrate every copy in Italy » (L01929-L01932) : B vrai. A : Niccolini est l'ambassadeur qui accueille Galilée en 1633 (L01975-L01977) : faux. C : le Grand-Duc proteste contre cette saisie (L01932-L01934) : faux. D : Bellarmin intervient en 1616 (L01840-L01843) : faux.",
+   "support": "yes"
+  },
+  "es-0116": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "« from which he died on the 8th January, 1643 » (L02138-L02139) : B vrai. 1616 (admonestation, L01841), 1638 (lettre sur sa cécité, L02129) et 1633 (procès, L02026) ne sont pas l'année de sa mort : A, C, D faux.",
+   "support": "yes"
+  },
+  "es-0117": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00084 : « F = q(E + v ∧ B) C'est la formule de Lorentz » rend B vraie. A (signe moins, attribuée à Coulomb) contredit L00084. C n'est pas homogène et contredit la formule. D : la loi de Laplace est dF = I dl ∧ B (L00112), pas q(v ∧ E).",
+   "support": "yes"
+  },
+  "es-0118": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00094 : « l'unité du champ d'induction magnétique est le Tesla, symbole T » rend B vraie. Gauss, Henry et Weber ne sont pas l'unité SI du champ selon le document, qui nomme le Tesla.",
+   "support": "yes"
+  },
+  "es-0119": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00173/L00196 : circulation = μ0ΣI(algébrique enlacé), et L00180 « somme algébrique des courants enlacés par le contour » rendent B vraie. Inductance (A), variation temporelle du flux (C) et somme des flux (D) contredisent la formule.",
+   "support": "yes"
+  },
+  "es-0120": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "A jugée fausse grâce à « localement » (L00338) : la direction est locale, pas vers le maximum global.",
+   "rationale": "L00338 : « dirigé localement vers les valeurs élevées de f, et orthogonal aux lignes f = cste » et L00366 « pointe dans la direction où la fonction croît le plus rapidement » rendent D vraie. C (valeurs décroissantes) et B (le long des lignes f = cste) sont contredites. A (maximum global) est contredite par « localement ».",
+   "support": "yes"
+  },
+  "es-0121": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00528-L00530 : « la divergence de B est toujours nulle », ∇·B = 0, rend C vraie. D est l'équation de Maxwell-Gauss pour E (L00541). B correspond au rotationnel de B (L00561), pas à la divergence. A (laplacien) n'apparaît pas et contredit ∇·B = 0.",
+   "support": "yes"
+  },
+  "es-0122": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "La citation est la phrase d'introduction ; la formule (L00705) suit immédiatement.",
+   "rationale": "L00697 et L00703-L00705 : B = μ0I/(2πa) eθ pour un fil infini, donc C vraie. A (μ0I/4πa) est le préfacteur du segment fini (L00686), pas le fil infini. B (a²) et D (μ0I/2a, forme du centre de la spire L00865) contredisent le résultat.",
+   "support": "yes"
+  },
+  "es-0123": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00772 : « Cette force est vers la gauche. Le cadre est donc attiré par le fil infini » rend B vraie. A, C et D (bas, droite/repoussé, haut) contredisent L00772.",
+   "support": "yes"
+  },
+  "es-0124": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L01041 : « le champ B est orthoradial porté par eθ » et L01055 B = B(r) eθ rendent B vraie. A (er et ez), C (ez) et D (er) contredisent ces lignes.",
+   "support": "yes"
+  },
+  "es-0125": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L01084-L01087 : B int = μ0 I r / (2π R²) eθ rend B vraie. A omet R² et contredit la formule ; C est fausse ; D est le champ extérieur (L01101), pas l'intérieur.",
+   "support": "yes"
+  },
+  "es-0126": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L01216 : B int = B0 = μ0 n I ez, et L01129 sur l'axe, rendent C vraie. A (μ0nI/2) et B (nI/μ0) contredisent ce résultat ; D est le champ d'un fil (L00705).",
+   "support": "yes"
+  },
+  "es-0127": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00023 : « Volume horaire 27 heures » : A vrai ; 18, 36 et 45 heures sont contredits.",
+   "support": "yes"
+  },
+  "es-0128": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00048 : « Les sciences se séparent de la philosophie au XVIIème siècle » (aussi L00044) : B vrai ; XIIIe, XVIIIe et XVe siècles sont contredits.",
+   "support": "yes"
+  },
+  "es-0129": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00079 : « Colbert (1619-1683) est le principal artisan de la politique mercantiliste » : B vrai. Boisguillebert s'oppose aux taxes et au protectionnisme, Vauban partage son diagnostic (L00079), Juan de Mariana est la figure de l'école de Salamanque (L00081).",
+   "support": "yes"
+  },
+  "es-0130": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "« Chef de file » n'est pas écrit, mais le tableau économique est attribué sans ambiguïté à Quesnay.",
+   "rationale": "L00096-L00098 : « Les physiocrates dont Quesnay », « La tableau économique de Quesnay : un précurseur de la présentation macroéconomique de la formation des richesses » : C vrai. John Law (L00089), Gournay et Turgot (libéraux réformateurs, L00100-L00101) n'ont pas élaboré ce tableau.",
+   "support": "yes"
+  },
+  "es-0131": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00135 : « JB Say (1767-1832) » : 1767 vrai. 1813 (Courcelle Seneuil), 1806 (Chevalier, Mill) et 1801 (Bastiat, Cournot) sont d'autres naissances (L00131, L00118, L00155).",
+   "support": "yes"
+  },
+  "es-0132": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00173 : « Le mouvement anarchiste « Ni dieux ni maîtres » [...] Proudhon (1809-1865), le crédit gratuit » : A vrai. Fourier et Owen sont les socialistes utopiques (L00171), Marx a sa propre section (L00167).",
+   "support": "yes"
+  },
+  "es-0133": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00193 : « Pareto (1848-1923) », L00199 : « L'optimum de Pareto », L00224 : « La loi de Pareto » : B vrai. Wicksell, Marshall et Böhm-Bawerk sont associés à d'autres notions (effet Wicksell, équilibre partiel, capital).",
+   "support": "yes"
+  },
+  "es-0134": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00243 : « En 1936, Keynes publie la théorie générale et toute la LSE est devenue keynésienne » : C vrai. Hayek est associé aux conférences de 1931 ; Kaldor et Hicks n'ont pas publié la Théorie générale (Hicks : article de 1937, L00247).",
+   "support": "yes"
+  },
+  "es-0135": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : redirection « déclenchée par le serveur en envoyant une réponse spéciale de redirection », avec un en-tête Location contenant l'URL, rend A vraie. B (navigateur, Host), C (200 OK, Referer) et D (client, Cookie) contredisent L00017.",
+   "support": "yes"
+  },
+  "es-0136": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00036 : 308 Permanent Redirect, « Méthode et corps de la requête inchangés », réorganisation avec liens non-GET, donc D vraie. 301 peut changer les méthodes non-GET (L00035) ; 302 et 303 sont temporaires (L00048-L00049).",
+   "support": "yes"
+  },
+  "es-0137": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00061 : 304 Not Modified, « la valeur dans le cache est encore correcte et peut être utilisée », donc B vraie. 200 n'est pas une redirection et n'est pas associé au cache ; 307 est une redirection temporaire (L00050) ; 300 est un choix manuel (L00056).",
+   "support": "yes"
+  },
+  "es-0138": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00080 : « Toujours le mettre à 0, pour une meilleure accessibilité » rend D vraie ; 30, 10 et 5 sont contredits.",
+   "support": "yes"
+  },
+  "es-0139": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00114 : « des redirections vers www.example.com sont mises en place, pour les pages de example.com », donc C vraie. A (HTML vers un alias), B (JavaScript vers le domaine d'origine) et D (page de secours) ne correspondent pas : la cible est www.example.com.",
+   "support": "yes"
+  },
+  "es-0140": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00135 : « le serveur peut retourner une réponse 303 (See Other) pour une URL qui contient les bonnes informations », sans rejouer la requête, donc A vraie. 404 est hors sujet ; 301 n'est pas le code indiqué pour ce cas ; 500 sert aux boucles de redirection (L00203).",
+   "support": "yes"
+  },
+  "es-0141": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00147 : Redirect et RedirectMatch « définissent une réponse 302 par défaut », donc C vraie. 301 n'est obtenu qu'avec le paramètre permanent (L00166-L00171) ; 307 et 303 ne sont pas mentionnés comme défaut.",
+   "support": "yes"
+  },
+  "es-0142": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00188 : « Pour appliquer une redirection pour un dossier ou un sous-ensemble de pages uniquement, utilisez la directive rewrite », donc D vraie. return sert au bloc server entier (L00184) ; listen et server_name ne redirigent pas.",
+   "support": "yes"
+  },
+  "es-0143": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00045 : métadonnées pour objets physiques (échantillons de sol, matériel végétal, semences) et numériques, donc A vraie. B et C (« seulement ») contredisent L00045 ; D (pas de fichiers) aussi.",
+   "support": "yes"
+  },
+  "es-0144": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00079-L00081 : accès médié via les coordonnées du gestionnaire de données, donc D vraie. B (lien direct) ne vaut que pour l'accès ouvert en ligne ; A (publications, L00074) et C (licence, L00090) ne sont pas cités comme condition d'accès.",
+   "support": "yes"
+  },
+  "es-0145": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00100 : « Collection level metadata describes the collection as a whole », avec objectif, couverture géographique, instituts, licences, donc B vraie. Le niveau « sample » n'existe pas parmi les trois niveaux (L00098) ; dataset (L00102) et component (L00104) décrivent des objets individuels ou leurs parties.",
+   "support": "yes"
+  },
+  "es-0146": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00140 : « Citation metadata. Information required for someone to cite the data, e.g. Creator(s), Publication Year, Title, Publisher, Identifier », donc B vraie. Preservation (L00138), Provenance (L00132) et Descriptive (L00130) ont d'autres fonctions.",
+   "support": "yes"
+  },
+  "es-0147": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00164 : ces règles « improves accuracy and machine-readability of metadata, and hence discoverability », donc C vraie. A (conversion automatique des dates) n'est pas affirmée ; B est contredite par le rôle propre des namespaces (L00179) ; D contredit l'idée même de règles.",
+   "support": "yes"
+  },
+  "es-0148": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00197 : « Darwin Core - standard for information about biological diversity », donc A vraie. MIAPPE est pour le phénotypage (L00201), ISO 19115 et INSPIRE pour l'information géographique (L00193, L00195).",
+   "support": "yes"
+  },
+  "es-0149": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00230-L00232 : sous « Automatic metadata collection », les instruments génèrent des métadonnées avec la donnée, par exemple la photo numérique (lieu, heure, date), donc B vraie. A (cachées dans des bases, L00243), C (saisie manuelle, L00239) et D (extraites de systèmes universitaires, L00237) sont d'autres catégories.",
+   "support": "yes"
+  },
+  "es-0150": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00271 : « it increases the risk of separating the data and the metadata when files are moved », donc D vraie. A est contredite (XML ou JSON, L00266) ; B concerne les métadonnées dans le fichier (L00262) ; C contredit « infinite flexibility » (L00266).",
+   "support": "yes"
+  },
+  "es-0151": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00041 : « trois grandes phases : la pré-enquête, l'enquête et l'analyse » rend B vraie. A (observation, publication) et C (formulation, collecte, diffusion) ne correspondent pas à cette liste. D cite des éléments de la pré-enquête (L00043), pas les phases.",
+   "support": "yes"
+  },
+  "es-0152": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00069 : Durkheim désigne par « prénotions » les représentations préalables, donc B vraie. A (« évidences » apparaît L00065 mais n'est pas le terme de Durkheim), C (corpus, L00087) et D (objectivation, L00075) désignent autre chose.",
+   "support": "yes"
+  },
+  "es-0153": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00087 donne mot pour mot la définition de B. A (rapport final) et C (liste d'hypothèses) ne sont pas le corpus. D est contredite par L00093 : le corpus « ne se confond pas avec la simple accumulation de données ».",
+   "support": "yes"
+  },
+  "es-0154": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00120-L00123 listent les trois objectifs : définition et délimitation de l'objet (D vraie), problématique, hypothèses. A, B et C ne figurent pas parmi ces trois objectifs ; la collecte relève de l'enquête (L00045).",
+   "support": "yes"
+  },
+  "es-0155": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00185 : « proposition provisoire formulée pour apporter une réponse possible à une question de recherche » rend C vraie. B est contredite par L00187 (pas un résultat déjà démontré) ; A est une technique de collecte ; D correspond à ce que la problématique dépasse (L00164).",
+   "support": "yes"
+  },
+  "es-0156": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00193 : une variable est « une caractéristique susceptible de prendre différentes valeurs » (A vraie). C est la définition de l'indicateur (L00195), B celle des hypothèses qualitatives (L00197), D celle du dispositif d'enquête (L00244).",
+   "support": "yes"
+  },
+  "es-0157": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le questionnaire figure dans les listes L00101 et L00255 (B vraie). L'analyse bayésienne, le sondage téléphonique automatisé et l'expérimentation en laboratoire n'apparaissent dans aucune des deux listes.",
+   "support": "yes"
+  },
+  "es-0158": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00295 : l'exploitation des données comprend « examiner les résultats inattendus et les observations qui contredisent les premières interprétations » (B vraie). A, C et D sont contraires à L00295 et L00311 (confronter les hypothèses à l'ensemble des résultats, pas chercher seulement à les confirmer).",
+   "support": "yes"
+  },
+  "es-0159": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : « les petites ou jeunes entreprises constituent la catégorie d'entités la plus affectée par les compromissions par rançongiciel ». Les grandes entreprises cotées, les administrations locales et les établissements de santé ne sont donc pas la catégorie la plus touchée selon ce passage.",
+   "support": "yes"
+  },
+  "es-0160": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00154 : protéger en confidentialité « mais également en disponibilité » et « en intégrité » : B vrai. Accélérer la transmission aux incubateurs, limiter la diffusion aux partenaires commerciaux (la confidentialité vise les « personnes légitimes », L00154) et réduire le coût de stockage ne sont pas des objectifs énoncés et sont hors sujet.",
+   "support": "yes"
+  },
+  "es-0161": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00224 : « Configurer une durée courte (5 minutes maximum) de verrouillage automatique » : B vrai. 24 heures, 1 heure et 30 minutes dépassent ce maximum et sont contredits.",
+   "support": "yes"
+  },
+  "es-0162": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00323 : « générer systématiquement une SBOM par build et l'analyser à l'aide d'un outil de Software Composition Analysis (SCA) » : D vrai. L'audit RGPD et l'inventaire annuel des licences par le juridique ne sont pas cet outil ; la fusion manuelle est contredite par L00319 (« fusion automatique des correctifs mineurs »).",
+   "support": "yes"
+  },
+  "es-0163": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "Le risque n'est pas énoncé mot pour mot ; B se déduit directement de la recommandation L00363 et du contexte L00339-L00342.",
+   "rationale": "L00363 : « Ne jamais stocker des données sensibles de production dans l'environnement de développement (en particulier des secrets) », dans une fiche où cet environnement centralise des données sensibles (L00339-L00340) et où l'on limite la propagation d'une attaque (L00361) : l'exposition des secrets en cas de compromission est une déduction directe (B). Commits signés (L00365), mise à jour des outils et vitesse de compilation n'ont pas de lien avec ce risque.",
+   "support": "yes"
+  },
+  "es-0164": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "A (vérifier le code généré par IA, L00441) est recommandé par le guide mais ne répond pas à la question « avant de transmettre des données ».",
+   "rationale": "L00443 : « Ne pas transmettre d'informations sensibles (clés API, données métiers) aux modèles d'IA » : C vrai. A est une recommandation réelle (L00441) mais porte sur le code produit après génération, pas sur ce qu'on fait avant de transmettre des données. B est contredit par L00425 (DAST une fois les autres outils éprouvés) ; D est contredit par L00427 (sécuriser l'ensemble des composants techniques autres que le code).",
+   "support": "yes"
+  },
+  "es-0165": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "La question contient la réponse.",
+   "rationale": "L00499 : « Mettre à disposition un fichier security.txt (RFC 9116) sur le site Internet de l'entreprise » : B vrai. Former les administrateurs, installer un pare-feu applicatif et chiffrer les sauvegardes ne correspondent pas à cette mesure.",
+   "support": "yes"
+  },
+  "es-0166": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00602 : « Limiter la coexistence de versions différentes en production » : D vrai. A est contredit par L00609 (supervision centralisée) ; B par L00599 (« Limiter la diversité des environnements techniques ») ; C par L00604 (déploiement massif de correctif en urgence).",
+   "support": "yes"
+  },
+  "es-0167": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Fiche 11 sur l'hébergement, L00721 : Guide « Recommandations pour l'hébergement des SI sensibles dans le cloud » : B vrai. « Passerelle d'interconnexion à Internet » (L00692) et « nomadisme numérique » (L00690) sont listés dans la fiche 10 sur le passage à l'échelle ; ISO 27001 (L00695) est classée dans « AUTRES », ce n'est pas un guide ANSSI.",
+   "support": "yes"
+  },
+  "es-0168": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00742 : « restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts », puis L00744-L00745 : « le principe de « moindre privilège » » ; aussi L00355 : C vrai. Le chiffrement, la double authentification et la sauvegarde sont d'autres mesures, pas ce principe.",
+   "support": "yes"
+  },
+  "es-0169": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "17cyber « propose un outil de diagnostic » (L00845), mais il n'est ni présenté comme service de l'ANSSI ni décrit comme personnalisé avec des mesures priorisées.",
+   "rationale": "L00836-L00839 : MonAideCyber, « Service de l'ANSSI offrant un diagnostic cyber personnalisé rapide et gratuit, ainsi que des propositions de mesures de sécurité priorisées » : A vrai. Le NCC-FR sert aux financements européens (L00834). Cyber malveillance et 17cyber sont des plateformes d'aide aux victimes (L00845), pas présentées comme services de l'ANSSI.",
+   "support": "yes"
+  },
+  "es-0170": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00895 : « La Direction générale de la sécurité intérieure (DGSI) partage régulièrement des « flashs ingérences » » : A vrai. Le SGPI pilote France 2030 (L00915), la DGE publie 28 fiches thématiques (L00897), l'AID offre un guichet unique (L00932).",
+   "support": "yes"
+  },
+  "es-0171": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00017 : « Elle doit d'abord leur redonner du temps » rend B vraie. A est contredite par « Notre IA ne remplacera pas les agents publics » (L00017). C est contredite par « ne doit pas non plus standardiser le service rendu » (L00019). D est contredite par L00023 (les données n'ont pas vocation à transiter par des serveurs non contrôlés).",
+   "support": "yes"
+  },
+  "es-0172": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00057 : la charte « s'applique en priorité et vient préciser ou compléter les principes généraux » rend B vraie. A est fausse : aucune condition de validation, les représentants du personnel sont seulement associés « selon les modalités » à la définition des règles (L00057). C est fausse : l'Éducation nationale n'est qu'un exemple parmi d'autres (L00055) et la règle vaut pour toute charte. D est contredite par la priorité de la charte (L00057).",
+   "support": "yes"
+  },
+  "es-0173": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00150-L00151 : les outils des administrations publiques, « développées ou déployées par l'État », sont « le premier choix pour les usages professionnels » : B vraie. A et C sont fausses : les outils commerciaux payants sont une catégorie à « usage avec précautions » (L00160-L00161). D est fausse : les outils gratuits sont à « usage très limité voire interdit » (L00170-L00171).",
+   "support": "yes"
+  },
+  "es-0174": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00267-L00268 : « La règle simple à retenir : utilisez les outils mis à disposition par votre administration. Ils sont conçus pour répondre aux exigences de sécurité » : D vraie. A et C sont contredites : le recours à un outil commercial « doit rester exceptionnel » (L00269). B est contredite par « Adaptez votre choix à la nature de vos données » (L00265).",
+   "support": "yes"
+  },
+  "es-0175": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le tableau L00346-L00348 associe « Production de contenu par l'IA (analyse, note, courrier, synthèse), même ajusté ensuite » à « Mention obligatoire : « Généré partiellement par intelligence artificielle » » : C vraie. A, B et D ne figurent nulle part comme mention et A contredit l'usage de l'IA.",
+   "support": "yes"
+  },
+  "es-0176": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "D écartée : la consommation d'énergie est un sujet du document mais sans lien avec la diffusion externe non vérifiée.",
+   "rationale": "L00419-L00421 : l'IA « peut reproduire involontairement du contenu sous droit d'auteur. Pour une diffusion externe, vérifiez que le contenu n'est pas copié » : A vraie. B et C sont hors sujet. D est fausse : l'impact énergétique est évoqué (L00404, L00428) mais pas comme risque lié à une diffusion externe sans vérification, ni pour des « serveurs de l'administration ».",
+   "support": "yes"
+  },
+  "es-0177": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "D écartée : les « forums internes » de L00518 ne sont pas une démarche nommée « Forums IA ».",
+   "rationale": "L00524 : « la démarche des Cafés IA », et L00530-L00531 « Organiser un Café IA » : B vraie. « Clubs IA », « Ateliers IA » et « Forums IA » ne sont pas des noms de démarche dans le document ; seuls des « forums internes » (L00518) et un « Kit atelier prompting » (L00510) sont cités, sans être la démarche proposée.",
+   "support": "yes"
+  },
+  "es-0178": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "comment": "",
+   "rationale": "L00693 : « Mettre à jour la FAQ à chaque évolution du règlement » : D vraie. B est contredite par cette même ligne. A confond avec la relecture par un référent juridique de la circulaire RH (L00663), qui ne concerne pas la mise à jour de la FAQ. C est sans rapport (transcriptions de réunion, autre cas d'usage).",
+   "support": "yes"
+  },
+  "es-0179": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00790 : « Ne pas utiliser Transcripts pour des réunions portant sur des données classifiées ou à diffusion restreinte » : B vraie. A et C sont des bonnes pratiques recommandées (L00789 informer les participants, L00793 relire les décisions), pas des cas déconseillés. D est précisément le cas d'usage de Transcripts (réunions en présentiel réunissant plusieurs services, L00798).",
+   "support": "yes"
+  },
+  "es-0180": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00878 : « Ne pas utiliser la note produite par l'IA comme fondement direct d'une décision sans retour au texte source et validation humaine » : C vraie. B (comparer uniquement avec d'autres synthèses IA) et D (sans relecture) contredisent cette exigence. A n'est demandée nulle part et ne répond pas à la précaution exigée.",
+   "support": "yes"
+  },
+  "es-0181": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "L00934 : « Vérifier que les écarts sont bien interprétés (certains peuvent être liés à des décalages calendaires et non à des dérives) » : A vraie. B est contredite par cette même ligne. C est contredite par « Situation globale de l'exécution (AE et CP) » (L00923) et L00933. D est contredite par L00935 (cohérence avec les commentaires qualitatifs).",
+   "support": "yes"
+  },
+  "es-0182": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "comment": "",
+   "rationale": "Le cas de Sébastien (L01041-L01045) indique « Outil : Assistant IA interministériel » : A vraie. Aucun logiciel de traduction, plateforme de tickets ou environnement de test automatisé n'est l'outil de ce cas : B, C, D fausses.",
+   "support": "yes"
+  }
+ }
+}

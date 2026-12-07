@@ -1,0 +1,64 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-arbitration",
+ "labels": {
+  "m2-0022": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00009: when warm air from the open sea meets the cold water of the current, a thick fog covers the islands almost every morning from June to September; D true. A false: summers are dry (L00009). B false: a July frost is ruled out, winters are rarely frozen and summer mornings bring fog (L00009). C false: the morning fog contradicts a perfectly clear sky all day (L00009).",
+   "comment": "Followed A: I hesitated with medium (a) because the stem and D paraphrase the sentence, but they keep its anchors (air chaud, eau froide, habitants, îles, brumes, presque chaque matin) and a July morning is the very case the sentence describes, not a new one, so easy fits and the lower level wins.",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "One sentence of L00009 states the consequence of warm sea air meeting the cold current; the stem asks for it directly and D is matched to that sentence by its words with light synonyms (brume, presque chaque matin), so nothing beyond recognition is needed."
+  },
+  "m2-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00023: inactivated vaccines contain pathogens killed by heat or chemicals and are safe for people with weak immune systems; D true. A false: several doses are needed (L00023). B false: live attenuated vaccines contain a living pathogen and need careful storage (L00021). C false: they are generally not given to people with a severely weakened immune system (L00021).",
+   "comment": "Followed B: A's easy relies on two consecutive sentences, but the suitability (third sentence of L00023, subject 'They') and the definition that D repeats (first sentence) are separated by the examples sentence, and the stem rewords the condition, so easy does not fit fully.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "The suitability is stated in the third sentence of L00023 in other words than the stem ('safe for people with weak immune systems' for 'suits a patient whose immune defenses are severely impaired') while D repeats the first sentence, so the student links two non-consecutive sentences of one paragraph instead of matching one sentence by its words; one paragraph suffices."
+  },
+  "m2-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: thousands of Parisian women, leaving the markets to demand bread, march on Versailles and bring the royal family back to Paris, to the Tuileries, and the king is from then on under the capital's watch; C true. A, B and D give causes the document does not give: the night of 4 August abolishes privileges and the feudal regime, not crown rights around Versailles (L00025); the women march on Versailles, they do not lead the Assembly; the Declaration's freedom of opinion (L00025) has no link to the king's movements. Given the account at L00027, a reader rules them out.",
+   "comment": "Followed A on the level, without feature a: B's easy overlooks that C draws on all three sentences of L00027 and that the why-link between the return to Paris and the surveillance comes from narrative order ('désormais'), not from a stated cause, while C's rewording is light.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The stem asks why; L00027 narrates the bread march, the return to the Tuileries and the surveillance in three sentences without a causal connective, so the student must link them as cause and consequence, which exceeds recognising one fact in at most two consecutive sentences; one paragraph suffices."
+  }
+ },
+ "order": {
+  "seed": 20261208,
+  "order": {
+   "m2-0005": "pass1=B",
+   "m2-0013": "pass1=B",
+   "m2-0022": "pass1=B"
+  }
+ }
+}

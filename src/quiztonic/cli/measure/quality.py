@@ -1,4 +1,4 @@
-"""``quiztonic quality``: the quality bench, the frozen ``evals/datasets/bench-v1`` (DESIGN C-25,
+"""``quiztonic quality``: the quality bench, the frozen ``evals/datasets/bench-v1`` (C-25,
 C-37). Free: verify, fetch, estimate, compare, reference. Paid: run (always with
 ``--budget-usd``). Building a new version only: build-variants, record, seal, pack. The other
 commands of ``quality`` live in annotate, belebele, judge and baseline.
@@ -7,13 +7,18 @@ commands of ``quality`` live in annotate, belebele, judge and baseline.
 """
 
 import asyncio
+import os
 from pathlib import Path
 from typing import Annotated
 
+import httpx
 import typer
 
+from quiztonic.cli.measure import import_evals
 from quiztonic.cli.measure.common import (
     DatasetOption,
+    ProfileName,
+    ProfileOption,
     TierOption,
     eval_settings,
     load_bench,
@@ -23,6 +28,7 @@ from quiztonic.cli.measure.costs import CacheFlag, cache_summary, response_cache
 from quiztonic.cli.tracing import LangSmithFlag, command_tracing
 from quiztonic.observability.logging import configure_logging
 
+DEFAULT_LANGSMITH_ENDPOINT = "https://api.smith.langchain.com"  # the SDK's default (US region)
 quality_app = typer.Typer(
     help="Quality bench (frozen bench-v1): generate quizzes and measure them.",
     no_args_is_help=True,
@@ -77,14 +83,15 @@ def estimate_command(
     dataset: DatasetOption = "bench-v1",
     judge: Annotated[bool, typer.Option(help="Include the LLM judge.")] = False,
     repeat: Annotated[int, typer.Option(min=1)] = 1,
+    profile: ProfileOption = ProfileName.mixed,
 ) -> None:
     """Expected cost of a run (free)."""
     bench = load_bench(dataset)
     from evals.bench.run import estimate
 
-    planned = estimate(bench, tier, judge=judge, settings=offline_settings())
+    planned = estimate(bench, tier, judge=judge, settings=offline_settings(), profile=profile.value)
     typer.echo(
-        f"{tier}: {planned.questions} questions x {repeat} run(s): generation "
+        f"{tier} ({profile.value}): {planned.questions} questions x {repeat} run(s): generation "
         f"{planned.generation_usd * repeat:.2f} $, judge {planned.judge_usd * repeat:.2f} $, "
         f"total {planned.total_usd * repeat:.2f} $ ({planned.basis})"
     )
@@ -102,6 +109,7 @@ def run_command(
     ] = None,
     langsmith: LangSmithFlag = False,
     use_cache: CacheFlag = True,
+    profile: ProfileOption = ProfileName.mixed,
 ) -> None:
     """Run a tier against the real models and record it (paid: estimate first)."""
     bench = load_bench(dataset)
@@ -122,6 +130,7 @@ def run_command(
                     repeat=repeat,
                     reason=reason,
                     cache=cache,
+                    profile=profile.value,
                 )
             )
     except (BudgetExceeded, SplitReadRefused) as exc:
@@ -171,6 +180,61 @@ def compare_command(
         typer.echo(markdown)
     if result.blocking_failures:
         raise typer.Exit(code=1)
+
+
+@quality_app.command("publish")
+def publish_command(
+    runs: Annotated[list[Path], typer.Argument(help="Run JSON files, one experiment each.")],
+    yes: Annotated[
+        bool, typer.Option("--yes", help="Send them; without it, only show what would be sent.")
+    ] = False,
+) -> None:
+    """Mirror recorded runs into LangSmith experiments, without generating anything (free).
+
+    Each document becomes one row, and each row one long-lived LangSmith trace. A run whose
+    experiment name already exists in LangSmith is refused.
+    """
+    import_evals()
+    from evals.bench.publish import UPLOAD_PATH, dataset_name, experiment_body, experiment_url
+    from evals.bench.run import load_run
+
+    bodies = [(path, experiment_body(load_run(path), path)) for path in runs]
+    for _, body in bodies:
+        typer.echo(
+            f"{body['experiment_name']}: {len(body['results'])} rows (= long-lived traces) into "
+            f"dataset {body['dataset_name']}"
+        )
+    total = sum(len(body["results"]) for _, body in bodies)
+    if not yes:
+        typer.echo(f"Dry run: {total} traces would be sent. Add --yes to send them.")
+        return
+    api_key = os.environ.get("LANGSMITH_API_KEY")
+    if not api_key:
+        raise typer.BadParameter(
+            "needs LANGSMITH_API_KEY in the environment (uv run --env-file .env, or make "
+            "quality-publish, loads it from .env)",
+            param_hint="--yes",
+        )
+    api_url = os.environ.get("LANGSMITH_ENDPOINT") or DEFAULT_LANGSMITH_ENDPOINT
+    headers = {"x-api-key": api_key}
+    with httpx.Client(base_url=api_url, headers=headers, timeout=60.0) as client:
+        for path, body in bodies:
+            name = body["experiment_name"]
+            existing = client.get("/api/v1/sessions", params={"name": name})
+            existing.raise_for_status()
+            if existing.json():
+                typer.echo(f"Refused: experiment {name} already exists in LangSmith", err=True)
+                raise typer.Exit(code=2)
+            response = client.post(UPLOAD_PATH, json=body)
+            if response.is_error:
+                typer.echo(
+                    f"LangSmith refused {path.name} (HTTP {response.status_code}): "
+                    f"{response.text[:300]}",
+                    err=True,
+                )
+                raise typer.Exit(code=1)
+            typer.echo(f"{name}: {experiment_url(api_url, response.json())}")
+    typer.echo(f"Sent {total} traces to dataset {dataset_name(load_run(runs[0]))}.")
 
 
 @quality_app.command("reference")

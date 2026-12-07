@@ -1,4 +1,4 @@
-"""The frozen benchmark versions (evals/datasets/bench-v*, DESIGN C-25) never change silently.
+"""The frozen benchmark versions (evals/datasets/bench-v*, C-25) never change silently.
 
 Two pins per version:
 
@@ -31,6 +31,7 @@ RELEASES: dict[str, dict[str, str]] = {
         "1.0.0": "0e1463ad6ad27342576c63702267cbb2ded521f261d6aa504ee2ccb59267550a",
         "1.1.0": "a690ab50714696c4b38ed8d228f5d820551c117050882fe7df3150af613291ef",
         "1.2.0": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
+        "1.2.1": "325803d0cf39b44e01cecc0682e23b6e8581181f7eaca7534ed2d995d66027d6",
     },
 }
 CORES: dict[str, str] = {

@@ -1,0 +1,30 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-arbitration",
+ "note": "arbitration of the 1 item whose level differs, seed 20261211",
+ "order": {
+  "seed": 20261211,
+  "order": {
+   "h2-0004": "pass1=A"
+  }
+ },
+ "labels": {
+  "h2-0004": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: during the Grande Peur peasants burn 'les registres où sont consignées les redevances seigneuriales', and L00007: the tiers état bears 'les redevances dues aux seigneurs', so D (records of those charges, burnt to be rid of them, an immediate deduction) is true. A (the troops the king brings around Paris, L00019) and C (the cahiers de doléances, the electors' complaints, L00015) do not describe these registers and are false. B is false: the registers hold dues owed to the lords (L00021), not charges the nobles would pay, and taille and gabelle are taxes listed apart from the seigneurial dues, from which the privileged are exempt (L00007, 'ainsi que').",
+   "comment": "Followed B: both labels agree on options and support, and for the level A counts the true extra fact of L00007 (the tiers état pays the dues) whereas the brief's reading asks whether it is needed to pick D, which it is not, since L00021 with the stem settles all four options (and any residual doubt over distractor B sends the level to the lower one).",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "No sentence states the peasants' motive, so D must be understood as the purpose of burning registers of dues owed to the lords, restated in other words (more than recognition, so not easy), and that one paragraph with the stem ('charges féodales') singles out D and rules out A, B (charges the nobles would pay, no peasant motive) and C, so L00007, which only adds who paid the dues and is contested by no option, is not needed and hard does not fit fully."
+  }
+ }
+}

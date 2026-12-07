@@ -15,7 +15,7 @@ from quiztonic.domain.options import QuestionType
 from quiztonic.generation import generator as generator_module
 from quiztonic.generation import graph as graph_module
 from quiztonic.generation.graph import build_graph
-from quiztonic.generation.planner import build_zones
+from quiztonic.generation.planner import build_zones, overlapping_neighbours
 from quiztonic.generation.runtime import AttemptBudget
 from quiztonic.generation.schemas import (
     BlindOption,
@@ -27,7 +27,14 @@ from quiztonic.generation.schemas import (
 )
 from quiztonic.llm.openrouter import OpenRouterStructuredModel
 from quiztonic.llm.port import ModelOutputError, T
-from tests.graph.conftest import FakeClock, GraphRunner, finish
+from tests.graph.conftest import (
+    SECTIONS,
+    FakeClock,
+    GraphRunner,
+    finish,
+    ingest_markdown,
+    markdown_course,
+)
 from tests.support.fakes import (
     Script,
     ScriptedStructuredModel,
@@ -298,16 +305,19 @@ async def test_budget_exhausted_gives_partial_quiz(run: GraphRunner) -> None:
 
 
 async def test_deadline_stops_new_attempts(run: GraphRunner, clock: FakeClock) -> None:
-    # One slot at a time: the first generation jumps past the deadline, so no other slot starts.
-    r = await run(
-        gen=valid_but_clock_jumps(clock, 200),
-        ver=always_pass,
-        count=4,
-        clock=clock,
-        max_concurrency=1,
-    )
-    assert r.report.partial_reason == "deadline_exceeded"
-    assert r.report.delivered == 1 and r.report.attempts == 1 and r.report.replacements == 0
+    # One slot at a time: the first generation jumps past the deadline, so no other slot starts
+    # and its own verification is not sent either (docs/architecture.md#three-level-deadline).
+    with pytest.raises(NoValidQuestion, match="deadline"):
+        await run(
+            gen=valid_but_clock_jumps(clock, 200),
+            ver=always_pass,
+            count=4,
+            clock=clock,
+            max_concurrency=1,
+        )
+    assert run.ctx is not None and run.ctx.budget.used == 1
+    verifier = run.ctx.models.verification
+    assert isinstance(verifier, ScriptedStructuredModel) and verifier.calls == []
 
 
 async def test_upstream_errors_map_to_503(run: GraphRunner) -> None:
@@ -496,6 +506,29 @@ async def test_hard_slot_gets_related_passages_from_other_zones(run: GraphRunner
             assert related_ids <= run.ctx.focus_ids
         else:
             assert related_ids == set()
+
+
+async def test_related_passages_never_overlap_the_zone(run: GraphRunner) -> None:
+    # C-48: with a main passage, a related passage gives a hard question the two
+    # distinct passages its precheck asks for, so it is never the zone's overlapping neighbour.
+    body = " ".join(text for _, text in SECTIONS)
+    document = ingest_markdown(markdown_course([("Cours", body)]))  # neighbours overlap
+    prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
+    await run(
+        gen=recording(always_valid, prompts),
+        ver=always_pass,
+        doc=document,
+        count=4,
+        difficulty={"hard": 1.0},
+    )
+    assert run.ctx is not None
+    zones = {zone.id: zone.passage_ids for zone in run.ctx.zones}
+    for result in run.results:
+        user = str(prompts[int(result.slot.id.removeprefix("s-"))][0][-1].content)
+        related = user.split("Related passages (context):")[1].split("Previous attempt")[0]
+        related_ids = {pid for pid, _ in prompt_passages([HumanMessage(related)])}
+        neighbours = overlapping_neighbours(document, zones[result.slot.zone_id])
+        assert related_ids and not related_ids & neighbours
 
 
 async def test_slot_without_budget_makes_no_model_call(run: GraphRunner) -> None:
@@ -719,27 +752,29 @@ async def test_credit_limit_after_some_questions_gives_partial_quiz_with_warning
 
 
 @pytest.mark.parametrize(
-    ("error", "attempts", "raised"),
+    ("error", "warnings"),
     [
-        (CREDIT, 1, CreditLimitReached),
-        (UpstreamUnavailable("embeddings returned HTTP 503."), 2, UpstreamUnavailable),
+        (CREDIT, {"credit_limit_reached", "duplicate_check_skipped"}),
+        (UpstreamUnavailable("embeddings returned HTTP 503."), {"duplicate_check_skipped"}),
     ],
 )
-async def test_embedding_errors_in_duplicate_check_fail_the_attempt(
-    run: GraphRunner, error: Exception, attempts: int, raised: type[Exception]
+async def test_embedding_errors_in_duplicate_check_keep_the_verified_question(
+    run: GraphRunner, monkeypatch: pytest.MonkeyPatch, error: Exception, warnings: set[str]
 ) -> None:
+    # docs/verification.md#duplicates: the duplicate check is best effort, it never discards a
+    # verified question; a credit limit is still recorded, so that no attempt starts after it.
     ctx = await run.context(gen=always_valid, ver=always_pass, count=1)
 
-    async def failing_embedding(*args: object) -> bool:
+    async def failing_embedding(text: str) -> list[float]:
         raise error
 
-    ctx.collector.try_accept = failing_embedding  # type: ignore[method-assign]
+    monkeypatch.setattr(ctx.collector._index, "embed", failing_embedding)
     state = await build_graph(ctx.settings).ainvoke({}, {}, context=ctx)
     [result] = state["results"]
-    # A credit limit stops the slot at once; an unavailable upstream is retried (budget 2).
-    assert result.attempts == attempts and result.failures == ["upstream_error"] * attempts
-    with pytest.raises(raised):
-        finish(ctx, state["results"])
+    assert result.status == "accepted" and result.attempts == 1 and result.failures == []
+    assert (ctx.credit_limit_error is not None) == isinstance(error, CreditLimitReached)
+    report = finish(ctx, state["results"]).report
+    assert report.delivered == 1 and warnings <= set(report.warnings)
 
 
 class _ScriptedRunnable:
@@ -831,7 +866,9 @@ async def test_zone_windows_replay_from_the_seed_whatever_the_completion_order(
     monkeypatch.setattr(generator_module, "ZONE_CONTEXT_MAX_CHARS", 700)
     windows: list[dict[int, list[list[str]]]] = []
     orders: list[list[str]] = []
-    for delay, concurrency in ((lambda n: 0.0, 1), (lambda n: 0.01 * (5 - n), 8)):
+    # Later slots answer sooner in the second run. Steps of 50 ms stay far above the scheduling
+    # jitter of a busy CI runner (10 ms steps once swapped two slots there).
+    for delay, concurrency in ((lambda n: 0.0, 1), (lambda n: 0.05 * (5 - n), 8)):
         generator = DelayedGenerator(delay)
         # Every slot is regenerated once, so draws interleave differently in the two runs.
         await run(
@@ -842,7 +879,10 @@ async def test_zone_windows_replay_from_the_seed_whatever_the_completion_order(
         windows.append(
             {n: [main_passage_ids(m) for m in calls] for n, calls in generator.prompts.items()}
         )
-    assert orders == [["s-01", "s-02", "s-03", "s-04"], ["s-04", "s-03", "s-02", "s-01"]]
+    # The property under test is that the windows do not depend on the completion order; the
+    # second run only has to complete in another order than the first.
+    assert orders[0] == ["s-01", "s-02", "s-03", "s-04"]
+    assert orders[1] != orders[0]
     assert windows[0] == windows[1]
     assert run.ctx is not None
     zone_sizes = {len(zone.passage_ids) for zone in run.ctx.zones}

@@ -1,4 +1,4 @@
-"""Page images for OCR: a PDF page rendered in grayscale and encoded as PNG (DESIGN section 4.2).
+"""Page images for OCR: a PDF page rendered in grayscale and encoded as PNG (docs/ingestion.md#pdf).
 
 The page is sized on its longest side in pixels, whatever its paper size, so an A3 page or a
 poster costs no more image tokens than an A4 page.

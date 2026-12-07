@@ -33,6 +33,9 @@ def test_error_responses_are_declared_with_the_media_type_they_are_sent_with() -
     ]
     assert errors and all(types == {"application/problem+json"} for _, _, types in errors)
     assert app.openapi() is schema  # built and patched once
-    # A JSON body cannot be "not a PDF": only the upload declares a 415.
-    assert "415" not in schema["paths"]["/v1/quizzes"]["post"]["responses"]
-    assert "415" in schema["paths"]["/v1/quizzes/from-file"]["post"]["responses"]
+    # Both declare a 415: an upload in a refused format, or an address that leads to a file
+    # that is not a web page (F-6). Only the JSON route fetches, so only it declares 502 and 504.
+    text_route = schema["paths"]["/v1/quizzes"]["post"]["responses"]
+    file_route = schema["paths"]["/v1/quizzes/from-file"]["post"]["responses"]
+    assert "415" in text_route and "415" in file_route
+    assert {"502", "504"} <= set(text_route) and not {"502", "504"} & set(file_route)

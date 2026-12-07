@@ -1,7 +1,7 @@
 """Spend controls of the measurement commands: the judge is opt-in, model calls are replayed.
 
 The LLM judge costs about 0.024 $ a question, several times the generation: ``quality run``
-calls it only with ``--judge`` (DESIGN C-30). The response cache (DESIGN C-30) is on by default
+calls it only with ``--judge`` (C-30). The response cache (C-30) is on by default
 for ``quality run``, ``baseline`` and ``baseline-judge``, and off everywhere else, the API
 included: ``--no-cache`` calls every model afresh.
 """
@@ -18,7 +18,7 @@ JudgeFlag = Annotated[
     bool,
     typer.Option(
         "--judge/--no-judge",
-        help="Run the LLM judge (~0.024 $ a question). Off by default (DESIGN C-30): turn it on "
+        help="Run the LLM judge (~0.024 $ a question). Off by default (C-30): turn it on "
         "for a change that affects correctness, or for a version's milestone run.",
     ),
 ]
@@ -41,6 +41,11 @@ def default_cache_path(cwd: Path | None = None) -> Path:
 
     Outside git, the same path under ``cwd``.
     """
+    return main_checkout(cwd) / CACHE_RELATIVE_PATH
+
+
+def main_checkout(cwd: Path | None = None) -> Path:
+    """The main checkout of the repository ``cwd`` is in, worktrees included; else ``cwd``."""
     base = cwd or Path.cwd()
     try:
         common = subprocess.run(  # noqa: S603 - fixed argv, no shell
@@ -50,8 +55,8 @@ def default_cache_path(cwd: Path | None = None) -> Path:
             text=True,
         ).stdout.strip()
     except OSError, subprocess.CalledProcessError:
-        return base / CACHE_RELATIVE_PATH
-    return Path(common).parent / CACHE_RELATIVE_PATH
+        return base
+    return Path(common).parent
 
 
 def response_cache(enabled: bool) -> ResponseCache | None:

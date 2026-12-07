@@ -21,7 +21,8 @@ import httpx
 import structlog
 from langchain_core.caches import BaseCache
 from langchain_core.callbacks import BaseCallbackHandler
-from langchain_core.messages import BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatResult
 from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_openrouter import ChatOpenRouter
 from openrouter.errors import NoResponseError, OpenRouterError
@@ -30,8 +31,10 @@ from pydantic import SecretStr
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
+from quiztonic.llm.costs import openrouter_call_cost
+from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.ocr import OCR_TEMPERATURE
-from quiztonic.llm.port import ModelOutputError, ModelSet, T
+from quiztonic.llm.port import ModelOutputError, ModelSet, StructuredModel, T
 from quiztonic.llm.upstream import is_credit_limit
 
 logger = structlog.get_logger("quiztonic.llm")
@@ -68,10 +71,46 @@ def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> Qu
 COMPLETE_FINISH_REASONS = frozenset({"stop", "tool_calls"})
 
 
+class CostedChatOpenRouter(ChatOpenRouter):
+    """``ChatOpenRouter`` whose messages carry OpenRouter's real cost in ``usage_metadata``.
+
+    ``ChatOpenRouter`` leaves the cost in ``response_metadata``, which LangSmith does not read;
+    its price table does not know OpenRouter's model ids either, so every call showed a zero
+    cost (docs/research/langsmith.md). LangChain's tracer copies the message's
+    ``usage_metadata`` into the LLM run, where LangSmith takes ``total_cost`` as sent
+    (C-7, docs/operations.md#5-langsmith-traces). Same serialization id as the parent class, so the
+    response cache keys (C-30) do not change.
+    """
+
+    @classmethod
+    def lc_id(cls) -> list[str]:
+        return ChatOpenRouter.lc_id()
+
+    def get_name(self, suffix: str | None = None, *, name: str | None = None) -> str:
+        return super().get_name(suffix, name=name or self.name or "ChatOpenRouter")
+
+    def _create_chat_result(self, response: Any) -> ChatResult:
+        result = super()._create_chat_result(response)
+        for generation in result.generations:
+            with_cost(generation.message)
+        return result
+
+
+def with_cost(message: BaseMessage) -> None:
+    """Add the call's real cost to the message's ``usage_metadata``, when both are known."""
+    if not isinstance(message, AIMessage) or message.usage_metadata is None:
+        return
+    cost, _ = openrouter_call_cost(message.response_metadata)
+    if cost is not None:
+        usage = cast("dict[str, Any]", dict(message.usage_metadata))
+        usage["total_cost"] = cost
+        message.usage_metadata = cast("Any", usage)
+
+
 class OpenRouterStructuredModel:
     """``StructuredModel`` backed by ``ChatOpenRouter`` (one client per schema, built lazily).
 
-    ``cache`` is the measurement commands' response cache (DESIGN C-30); the API never sets it.
+    ``cache`` is the measurement commands' response cache (C-30); the API never sets it.
     With ``require_complete`` (OCR), an answer whose finish reason says it was cut or broken is
     a ``ModelOutputError`` even when it parses: a page cut by ``max_tokens`` lost its end.
     """
@@ -127,7 +166,7 @@ class OpenRouterStructuredModel:
             extra["cache"] = self._cache
         if self._max_tokens is not None:
             extra["max_tokens"] = self._max_tokens
-        chat = ChatOpenRouter(
+        chat = CostedChatOpenRouter(
             model_name=self.model_id,
             api_key=self._api_key,
             temperature=temperature,
@@ -198,7 +237,7 @@ def provider_preferences(settings: Settings) -> dict[str, Any]:
 
 
 def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> ModelSet:
-    """The models of each task; ``cache`` only from the measurement commands (DESIGN C-30)."""
+    """The models of each task; ``cache`` only from the measurement commands (C-30)."""
     provider = provider_preferences(settings)
 
     def build(
@@ -220,11 +259,14 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
         )
 
     reasoning = settings.reasoning
+    verification: StructuredModel = build(
+        settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
+    )
+    if settings.generation.verification_hedge_s > 0:  # C-52, C-54
+        verification = HedgedModel(verification, after_s=settings.generation.verification_hedge_s)
     return ModelSet(
         generation=build(settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation),
-        verification=build(
-            settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
-        ),
+        verification=verification,
         judge=build(settings.models.judge, JUDGE_TEMPERATURE, reasoning.judge),
         blind=build(settings.models.blind, BLIND_TEMPERATURE, reasoning.blind),
         ocr=build(

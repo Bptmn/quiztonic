@@ -1,9 +1,23 @@
-"""Application settings (DESIGN section 13)."""
+"""Application settings, read from ``QUIZTONIC_*`` environment variables (docs/configuration.md).
+
+Every setting has a working default except the OpenRouter key and the client key hashes. Model
+families are checked at startup: a generator and verifier of the same family would share blind
+spots, which defeats the second check (D7).
+"""
 
 import re
+from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import AliasChoices, BaseModel, Field, SecretStr, field_validator, model_validator
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    SecretStr,
+    field_validator,
+    model_validator,
+)
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 from quiztonic.observability.logging import LogFormat
@@ -18,20 +32,37 @@ _SHA256_HEX = re.compile(r"[0-9a-f]{64}")
 
 
 def _split_commas(value: object) -> object:
+    """Read a comma-separated variable as a list; anything else goes to pydantic unchanged."""
     if isinstance(value, str):
         return [item.strip() for item in value.split(",") if item.strip()]
     return value
 
 
-class ModelSettings(BaseModel):
+class _NestedSettings(BaseModel):
+    """A group of settings read from ``QUIZTONIC_<GROUP>__<NAME>`` (docs/configuration.md).
+
+    An unknown name fails at startup (``QUIZTONIC_MODELS__GENERATON``) instead of leaving the
+    default in use without a word. pydantic-settings passes every variable under a known group to
+    that group's model, so ``extra="forbid"`` here is what catches it; a misspelled group name
+    (``QUIZTONIC_MODLES__GENERATION``) matches no field and stays ignored, as pydantic-settings
+    documents for any unknown top-level name.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class ModelSettings(_NestedSettings):
+    """OpenRouter model id per task (``QUIZTONIC_MODELS__<TASK>``); the judge serves the
+    measurements only."""
+
     generation: str = "anthropic/claude-haiku-5.5"
     verification: str = "openai/gpt-oss-120b"
     embeddings: str = "openai/text-embedding-3-small"
     judge: str = "google/gemini-4-hydrogen"
-    # Blind check of undetermined options (DESIGN section 9.3): a third family, unlike both the
-    # generator and the verifier (evals/results/UNDETERMINED.md).
+    # Blind check of undetermined options (docs/verification.md#blind-check): a third family, unlike
+    # both the generator and the verifier (evals/results/UNDETERMINED.md).
     blind: str = "deepseek/deepseek-v4-flash-0731"
-    # OCR of PDF pages without a usable text layer (DESIGN section 4.2, C-36): any family, as
+    # OCR of PDF pages without a usable text layer (docs/ingestion.md#pdf, C-36): any family, as
     # long as the model reads images (checked against the catalog at startup).
     ocr: str = "google/gemini-3.1-flash-lite"
 
@@ -60,7 +91,7 @@ def family_errors(models: ModelSettings) -> list[str]:
 ReasoningEffort = Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"]
 
 
-class ReasoningSettings(BaseModel):
+class ReasoningSettings(_NestedSettings):
     """Per-task OpenRouter reasoning effort; unset keeps the model's own default.
 
     The blind solver defaults to ``low``, the effort measured in evals/results/UNDETERMINED.md.
@@ -81,14 +112,23 @@ class ReasoningSettings(BaseModel):
         return value
 
 
-class Limits(BaseModel):
+class Limits(_NestedSettings):
+    """Input bounds (N-14): a source above one of them is refused before any model call."""
+
     max_file_mb: int = Field(default=20, ge=1)
     max_pages: int = Field(default=100, ge=1)
     max_chars: int = Field(default=250_000, ge=1)
     min_chars: int = Field(default=500, ge=0)
     # Pages sent to OCR in one request (F-35): above it, pages without a usable text layer get
-    # a 413 before any spend (DESIGN section 4.6).
+    # a 413 before any spend (docs/ingestion.md#caps).
     max_ocr_pages: int = Field(default=30, ge=1)
+    # ZIP-based files (Word, PowerPoint, OpenDocument, EPUB), checked before any parsing (N-14,
+    # docs/ingestion.md#caps): the entries, the bytes decompressed (counted while reading) and the
+    # compression ratio of an entry above 1 MiB decompressed. Above any of them, 413
+    # payload_too_large.
+    max_archive_entries: int = Field(default=2000, ge=1)
+    max_archive_mb: int = Field(default=100, ge=1)
+    max_archive_ratio: int = Field(default=100, ge=1)
 
     @model_validator(mode="after")
     def _min_below_max(self) -> Self:
@@ -97,24 +137,62 @@ class Limits(BaseModel):
         return self
 
 
-class GenerationSettings(BaseModel):
+class GenerationSettings(_NestedSettings):
+    """Graph budgets and quality levers (docs/architecture.md#the-graph, docs/generation.md
+    and docs/verification.md).
+
+    ``deadline_s`` bounds a whole request. ``attempt_budget_factor`` times the question count is
+    the number of generation attempts the request may make, regenerations included;
+    ``max_regenerations`` caps the retries of one slot. No attempt starts with less than
+    ``min_attempt_s`` left before the deadline.
+    """
+
     deadline_s: float = Field(default=120, gt=0)
     attempt_budget_factor: float = Field(default=2.0, gt=0)
     max_regenerations: int = Field(default=2, ge=0)
-    max_concurrency: int = Field(default=10, ge=1)
+    # C-52: the whole first wave of the largest quiz (QuizOptions.count, 20) at once.
+    max_concurrency: int = Field(default=20, ge=1)
     min_attempt_s: float = Field(default=15, ge=0)
     llm_timeout_s: float = Field(default=60, gt=0)
     blind_timeout_s: float = Field(default=60, gt=0)
-    # DESIGN C-38: cost levers. ``prompt_cache`` marks the generation system prompt, identical
+    # C-38: cost levers. ``prompt_cache`` marks the generation system prompt, identical
     # for every slot of a document, as a provider cache breakpoint (Anthropic: reads at 0.1x).
     # ``batch_size`` > 1 writes the first attempt of the initial wave in one call per group of
     # that many slots; regenerations and replacements stay one call per slot.
     prompt_cache: bool = True
     batch_size: int = Field(default=1, ge=1, le=10)
+    # C-43: distractor levers of the quality phase, off until a measure adopts them.
+    # ``easy_distractors`` adds a rule to the generation system prompt: easy questions take every
+    # distractor from the passages (prompts/easy_distractors.md). ``key_length_check`` rejects,
+    # before verification, a single-answer question whose correct option is conspicuously the
+    # longest (``generation.checks.key_length_cue``).
+    easy_distractors: bool = False
+    key_length_check: bool = False
+    # C-50: the verifier judges faithfulness on the quotes alone, which is what the
+    # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
+    quote_faithfulness: bool = False
+    # C-51: once a quote resolves, widen it to the sentence(s) it touches (``sentence``),
+    # plus the next one (``sentence_next``), or the next one only after a quote cut in mid-sentence
+    # and never over layout or markup (``sentence_cut``), inside its passage's section and within
+    # ``generation.quotes.QUOTE_EXTENSION_MAX_CHARS`` (generation/quotes.py). Measured, left off.
+    quote_extension: Literal["off", "sentence", "sentence_next", "sentence_cut"] = "off"
+    # C-52, C-54: latency lever, on by default. A verification call still unanswered
+    # after ``verification_hedge_s`` seconds gets a second identical request; the first answer
+    # wins and the other request is cancelled (``llm.hedge``). 0: never hedge.
+    verification_hedge_s: float = Field(default=20.0, ge=0)
+    # C-53 (Q-15): a hard question starts with a grid (two facts, their combination,
+    # each distractor's role) in its structured output, and a free precheck rejects a grid
+    # where one fact alone rules out every distractor (generation.grid, prompts/hard_grid.md).
+    hard_grid: bool = False
+    # C-55: a rule appended to the generation system prompt: each correct option's quotes
+    # hold the words that decide it, as whole sentences, not the context around them
+    # (prompts/deciding_quotes.md). Same text for every slot, so the prompt cache holds. On by
+    # default: it cuts quotes that do not prove the answer by two thirds on hard questions.
+    deciding_quotes: bool = True
 
 
-class OcrSettings(BaseModel):
-    """OCR of PDF pages without a usable text layer by a vision model (DESIGN section 4.2).
+class OcrSettings(_NestedSettings):
+    """OCR of PDF pages without a usable text layer by a vision model (docs/ingestion.md#pdf).
 
     ``budget_s`` bounds the whole OCR phase inside the request deadline: a page still running
     when it runs out is reported in ``ocr_failed_pages`` and the quiz is made from the rest.
@@ -132,7 +210,44 @@ class OcrSettings(BaseModel):
     max_output_tokens: int = Field(default=8000, ge=256)
 
 
+class WebSettings(_NestedSettings):
+    """Web pages fetched by address (F-6, docs/ingestion.md#web-pages).
+
+    ``max_mb`` bounds the body, counted after decompression; ``timeout_s`` the whole fetch
+    (resolution, connections, redirects and body), not each read, so that a server sending one
+    byte a second cannot hold a request. ``enabled`` turns the URL source off, as on a server
+    whose outbound traffic does not go through an egress filter yet (docs/ingestion.md#web-pages).
+    """
+
+    enabled: bool = True
+    max_mb: int = Field(default=5, ge=1, le=20)
+    timeout_s: float = Field(default=10, gt=0, le=60)
+    max_redirects: int = Field(default=3, ge=0, le=10)
+
+
+class DemoSettings(_NestedSettings):
+    """The local demo page (``GET /demo``) and its review mode (C-49).
+
+    ``review_dir`` turns the review mode on: the page then shows a review block under each
+    question and saves the reviewer's judgments, with a copy of the source, in that folder
+    (``POST /demo/reviews``). Unset (the default), the page is the plain test page and the
+    route does not exist. ``start_demo.sh`` sets it to ``.reviews/`` in the main checkout,
+    which git and Docker ignore.
+    """
+
+    review_dir: Path | None = None
+
+    @field_validator("review_dir", mode="before")
+    @classmethod
+    def _blank_means_unset(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+
 class Settings(BaseSettings):
+    """Root settings; nested groups read ``QUIZTONIC_<GROUP>__<NAME>``."""
+
     model_config = SettingsConfigDict(
         env_prefix="QUIZTONIC_",
         env_nested_delimiter="__",
@@ -153,9 +268,14 @@ class Settings(BaseSettings):
     generation: GenerationSettings = Field(default_factory=GenerationSettings)
     limits: Limits = Field(default_factory=Limits)
     ocr: OcrSettings = Field(default_factory=OcrSettings)
+    web: WebSettings = Field(default_factory=WebSettings)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     demo_enabled: bool = True
+    demo: DemoSettings = Field(default_factory=DemoSettings)
     log_format: LogFormat = "auto"
+    # Document text in LangSmith traces (F-31): "masked" keeps the structure, verdicts, codes,
+    # numbers and costs and replaces every other string by its length; "full" sends it all.
+    trace_content: Literal["masked", "full"] = "masked"
 
     @field_validator("api_key_hashes", "cors_origins", mode="before")
     @classmethod

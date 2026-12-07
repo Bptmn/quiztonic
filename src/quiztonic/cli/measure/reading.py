@@ -1,4 +1,4 @@
-"""``quiztonic reading``: the reading bench, files only and no model (DESIGN C-37).
+"""``quiztonic reading``: the reading bench, files only and no model (C-37).
 
 ``reading check`` compares today's ingestion of the quality bench's files with the recorded
 fingerprints. The multi-format corpus half runs from the Makefile (``make reading-fetch``,

@@ -10,9 +10,13 @@ from quiztonic.generation.planner import (
     Zone,
     build_zones,
     coverage_at_n,
+    distinct_passage_count,
     focus_passages,
+    overlapping_neighbours,
+    passages_overlap,
     pick_replacement_zone,
     plan_slots,
+    plannable_difficulty_counts,
     slot_id,
     zone_context,
 )
@@ -244,3 +248,46 @@ def test_coverage_at_n_uses_exact_bucket_boundaries():
     # 8 * 14 // 18 == 6 and 9 * 14 // 18 == 7: two distinct zones. Float bucketing puts offset 9
     # in zone 6 (9 / (18 / 14) == 6.999999999999999) and would count only one.
     assert coverage_at_n((0, 18), [8, 9], 14) == pytest.approx(2 / 14)
+
+
+# --- distinct passages and the short-document rule (C-48) ------------------------------
+
+
+def overlapping(lengths: list[int], overlap: int) -> list[Passage]:
+    """Passages of one section whose neighbours share ``overlap`` characters (§4.4)."""
+    passages = passages_of_lengths(lengths)
+    return [
+        p.model_copy(update={"start": p.start - overlap * index}) if index else p
+        for index, p in enumerate(passages)
+    ]
+
+
+def test_distinct_passage_count_counts_overlapping_neighbours_once():
+    assert distinct_passage_count([]) == 0
+    assert distinct_passage_count(passages_of_lengths([100])) == 1
+    assert distinct_passage_count(passages_of_lengths([100, 100])) == 2
+    two = overlapping([100, 100], 20)
+    assert passages_overlap(two[0], two[1])
+    assert distinct_passage_count(two) == 1
+    # p-0001 and p-0003 never touch: three overlapping neighbours still give two.
+    assert distinct_passage_count(overlapping([100, 100, 100], 20)) == 2
+
+
+def test_overlapping_neighbours_of_a_zone():
+    document = make_document()
+    passages = overlapping([100, 100, 100, 100], 20)
+    document = document.model_copy(update={"passages": passages})
+    assert overlapping_neighbours(document, ["p-0002"]) == {"p-0001", "p-0003"}
+    assert overlapping_neighbours(document, ["p-0002", "p-0003"]) == {"p-0001", "p-0004"}
+    assert overlapping_neighbours(make_document(), ["p-0002"]) == set()
+
+
+def test_hard_becomes_medium_without_two_distinct_passages():
+    counts = {"easy": 1, "medium": 2, "hard": 3}
+    planned, downgraded = plannable_difficulty_counts(counts, passages_of_lengths([100]))
+    assert (planned, downgraded) == ({"easy": 1, "medium": 5, "hard": 0}, True)
+    planned, downgraded = plannable_difficulty_counts(counts, overlapping([100, 100], 20))
+    assert downgraded and planned["hard"] == 0
+    assert plannable_difficulty_counts(counts, passages_of_lengths([100, 100])) == (counts, False)
+    no_hard = {"easy": 1, "medium": 2, "hard": 0}
+    assert plannable_difficulty_counts(no_hard, passages_of_lengths([100])) == (no_hard, False)

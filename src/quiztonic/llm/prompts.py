@@ -1,4 +1,9 @@
-"""Versioned prompt files (package data), rendered with ``string.Template``."""
+"""Versioned prompt files (package data), rendered with ``string.Template``.
+
+A prompt is a Markdown file in ``llm/prompts/``: the system part, a ``---USER---`` line, then the
+user part, with ``$name`` placeholders. Its version is the hash of the file, which reports and
+traces carry, so that a measurement always says which prompt text it measured.
+"""
 
 import hashlib
 from importlib import resources
@@ -40,6 +45,29 @@ def render(
     return render_text(_read(name), name=name, **variables)
 
 
+def fragment(
+    name: Literal["easy_distractors", "verification_quotes", "hard_grid", "deciding_quotes"],
+) -> str:
+    """A prompt fragment (no ``---USER---`` part), appended to a system prompt by its setting."""
+    return _read(name).strip()
+
+
+def with_system_section(messages: list[BaseMessage], section: str) -> list[BaseMessage]:
+    """Append ``section`` to the system message, after a blank line."""
+    system, *rest = messages
+    if not isinstance(system, SystemMessage) or not isinstance(system.content, str):
+        raise TypeError("the first message must be a plain-text system message")
+    return [SystemMessage(f"{system.content}\n\n{section}"), *rest]
+
+
+def with_user_section(messages: list[BaseMessage], section: str) -> list[BaseMessage]:
+    """Append ``section`` to the last (user) message, after a blank line."""
+    *rest, user = messages
+    if not isinstance(user, HumanMessage) or not isinstance(user.content, str):
+        raise TypeError("the last message must be a plain-text user message")
+    return [*rest, HumanMessage(f"{user.content}\n\n{section}")]
+
+
 def render_text(text: str, *, name: str = "prompt", **variables: str) -> list[BaseMessage]:
     """``render`` for a prompt given as text, such as a candidate prompt tried offline."""
     system, separator, user = text.partition(_SEPARATOR)
@@ -52,7 +80,7 @@ def render_text(text: str, *, name: str = "prompt", **variables: str) -> list[Ba
 
 
 def with_cache_breakpoint(messages: list[BaseMessage]) -> list[BaseMessage]:
-    """Mark the system message as a prompt-cache breakpoint (DESIGN C-38).
+    """Mark the system message as a prompt-cache breakpoint (C-38).
 
     The system text becomes one content block carrying ``cache_control``, which OpenRouter passes
     to providers that need it (Anthropic) and others ignore. The text itself is unchanged.

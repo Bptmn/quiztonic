@@ -1,4 +1,8 @@
-"""Real-world wiring shared by the API lifespan and the evaluation CLI."""
+"""Real dependencies (HTTP client, model catalog, models, embeddings), built once.
+
+The API lifespan and the measurement commands share this wiring; tests skip it and pass fakes
+to ``create_app`` or ``QuizService`` instead.
+"""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -13,6 +17,7 @@ from quiztonic.llm.catalog import CatalogMonitor as CatalogMonitor  # the API's 
 from quiztonic.llm.catalog import check_catalog
 from quiztonic.llm.openrouter import build_model_set, provider_preferences
 from quiztonic.llm.port import ModelSet
+from quiztonic.observability.tracing import install_trace_masking
 from quiztonic.retrieval.embeddings import (
     CachedEmbeddings,
     OpenRouterEmbeddings,
@@ -25,6 +30,8 @@ HTTP_TIMEOUT_S = 30.0
 
 @dataclass(frozen=True)
 class Wiring:
+    """What ``open_wiring`` yields: the service and the dependencies it was built from."""
+
     service: QuizService
     models: ModelSet
     embeddings: TrackableEmbeddings
@@ -38,9 +45,10 @@ async def open_wiring(
     """Create the shared HTTP client, run the catalog check and build the ``QuizService``.
 
     A failed catalog check does not prevent startup (see ``CatalogMonitor``). ``cache`` replays
-    model and embeddings calls; only the measurement commands pass one (DESIGN C-30), never the
+    model and embeddings calls; only the measurement commands pass one (C-30), never the
     API.
     """
+    install_trace_masking(settings)  # before the first traced call creates the default client
     async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_S) as client:
         monitor = CatalogMonitor(partial(check_catalog, settings, client))
         await monitor.refresh()

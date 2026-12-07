@@ -1,4 +1,4 @@
-"""API key authentication (DESIGN section 12.5)."""
+"""API key authentication (docs/api.md#authentication)."""
 
 from typing import Annotated
 

@@ -1,6 +1,17 @@
+import sys
+import unicodedata
+
+import pytest
+
+from quiztonic.domain.errors import DocumentTooLong
 from quiztonic.ingestion.normalize import LINE_BREAK as LB
 from quiztonic.ingestion.normalize import PARAGRAPH_BREAK as PB
-from quiztonic.ingestion.normalize import find_quote, normalize_text
+from quiztonic.ingestion.normalize import (
+    check_length_before_normalizing,
+    find_quote,
+    normalize_text,
+)
+from tests.support.timing import assert_fast
 
 
 def test_normalize_ligatures_quotes_and_hyphenation():
@@ -70,3 +81,49 @@ def test_separators_are_folded_with_the_surrounding_whitespace():
 def test_dehyphenation_does_not_cross_a_kept_line_break():
     assert normalize_text("exem-\nple") == "exemple"
     assert normalize_text(f"Mill (1806-{LB}1873)") == "Mill (1806-\n1873)"
+
+
+def test_spaces_next_to_newlines_are_removed_in_linear_time() -> None:
+    # The former "[ ]*\n[ ]*" retried from each space of a run that no newline ends: a few
+    # hundred thousand spaces took minutes (security review of 2026-12-04).
+    assert normalize_text("a" + " " * 400_000 + "b") == "a b"
+    assert normalize_text("a \n  \n b\n  c  ", keep_line_breaks=True) == "a\n\nb\nc "
+    assert normalize_text("  \nx\n  ", keep_line_breaks=True) == "\nx\n"
+
+
+def test_every_control_character_but_newline_and_tab_is_removed() -> None:
+    controls = [chr(c) for c in range(sys.maxunicode + 1) if unicodedata.category(chr(c)) == "Cc"]
+    assert len(controls) == 65
+    cleaned = normalize_text("a".join(controls) + "a", keep_line_breaks=True)
+    assert cleaned.count("a") == 65
+    assert {char for char in cleaned if unicodedata.category(char) == "Cc"} == {"\n"}
+    assert normalize_text("a\tb\x0bc\x85d\x9fe") == "a bcde"
+
+
+@pytest.mark.parametrize(
+    ("raw", "message"),
+    [
+        ("mot " * 1_001, "more than 4000 characters before cleaning"),
+        ("\ufdfa" * 300, "compatibility characters"),  # 18 characters each under NFKC
+    ],
+    ids=["long", "expanding"],
+)
+def test_a_text_that_cannot_end_under_the_maximum_is_413_before_normalizing(
+    raw: str, message: str
+) -> None:
+    with pytest.raises(DocumentTooLong, match=message):
+        check_length_before_normalizing(raw, max_chars=250)
+
+
+def test_texts_that_normalization_does_not_grow_pass_the_check_fast() -> None:
+    korean = "".join(chr(0xAC00 + i % 11_000) for i in range(1_000_000))  # 3 jamo each in NFKD
+    french = "La leçon du maître était déjà commencée. " * 25_000
+    ligatures = "\ufb01" * 1_000  # fi: twice as long, within the limit
+    for text in (korean, french, ligatures, "a" * 4_000_000):
+        # Counting 4 million characters one by one in Python would take seconds.
+        assert_fast(
+            lambda: check_length_before_normalizing(text, max_chars=250_000),  # noqa: B023
+            before="new check",
+        )
+    with pytest.raises(DocumentTooLong):
+        check_length_before_normalizing("\ufb01" * 1_000, max_chars=100)

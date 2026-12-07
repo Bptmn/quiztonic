@@ -34,7 +34,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Diderot - Encyclopedie 1ere edition tome 1.djvu/97", revid: 15993727, quality: 4}
   ground_truth: ocr_truth/ws-fr-encyclopedie-t1-p097.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-encyclopedie-t1-p007
   path: downloads/ws-fr-encyclopedie-t1-p007/page.jpg
@@ -51,7 +51,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Diderot - Encyclopedie 1ere edition tome 1.djvu/7", revid: 11680820, quality: 4}
   ground_truth: ocr_truth/ws-fr-encyclopedie-t1-p007.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-verne-tdm-p014
   path: downloads/ws-fr-verne-tdm-p014/page.jpg
@@ -68,7 +68,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Verne - Le Tour du monde en quatre-vingts jours.djvu/14", revid: 8064083, quality: 4}
   ground_truth: ocr_truth/ws-fr-verne-tdm-p014.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-lavoisier-p077
   path: downloads/ws-fr-lavoisier-p077/page.jpg
@@ -85,7 +85,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Lavoisier - Traité élémentaire de chimie.djvu/77", revid: 7816970, quality: 4}
   ground_truth: ocr_truth/ws-fr-lavoisier-p077.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-rdm-1870-t90-p722
   path: downloads/ws-fr-rdm-1870-t90-p722/page.jpg
@@ -102,7 +102,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Revue des Deux Mondes - 1870 - tome 90.djvu/722", revid: 12732371, quality: 4}
   ground_truth: ocr_truth/ws-fr-rdm-1870-t90-p722.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-baudelaire-1861-p324
   path: downloads/ws-fr-baudelaire-1861-p324/page.jpg
@@ -119,7 +119,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Baudelaire - Les Fleurs du mal 1861.djvu/324", revid: 12972680, quality: 4}
   ground_truth: ocr_truth/ws-fr-baudelaire-1861-p324.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-poincare-meca-celeste-p034
   path: downloads/ws-fr-poincare-meca-celeste-p034/page.jpg
@@ -136,7 +136,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Henri Poincaré - Les méthodes nouvelles de la mécanique céleste, Tome 1, 1892.djvu/34", revid: 13162901, quality: 4}
   ground_truth: ocr_truth/ws-fr-poincare-meca-celeste-p034.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-hoff-chimie-physique-p008
   path: downloads/ws-fr-hoff-chimie-physique-p008/page.jpg
@@ -153,7 +153,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Hoff - La Chimie physique et ses applications.djvu/8", revid: 11829307, quality: 4}
   ground_truth: ocr_truth/ws-fr-hoff-chimie-physique-p008.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-fr-sarthe-t1-p460
   path: downloads/ws-fr-sarthe-t1-p460/page.jpg
@@ -170,7 +170,7 @@
   params: {wiki: fr.wikisource.org, wikisource_page: "Page:Dictionnaire topographique, historique et statistique de la Sarthe, Tome I - Julien Remy Pesche.djvu/460", revid: 7368421, quality: 4}
   ground_truth: ocr_truth/ws-fr-sarthe-t1-p460.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-eb1911-v01-p100
   path: downloads/ws-en-eb1911-v01-p100/page.jpg
@@ -187,7 +187,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:EB1911 - Volume 01.djvu/100", revid: 16087023, quality: 4}
   ground_truth: ocr_truth/ws-en-eb1911-v01-p100.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-eb1911-v01-p945
   path: downloads/ws-en-eb1911-v01-p945/page.jpg
@@ -204,7 +204,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:EB1911 - Volume 01.djvu/945", revid: 14207477, quality: 4}
   ground_truth: ocr_truth/ws-en-eb1911-v01-p945.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-origin-1859-p144
   path: downloads/ws-en-origin-1859-p144/page.jpg
@@ -221,7 +221,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:Origin of Species 1859 facsimile.djvu/144", revid: 7963463, quality: 4}
   ground_truth: ocr_truth/ws-en-origin-1859-p144.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-psm-v01-p071
   path: downloads/ws-en-psm-v01-p071/page.jpg
@@ -238,7 +238,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:Popular Science Monthly Volume 1.djvu/71", revid: 8028684, quality: 4}
   ground_truth: ocr_truth/ws-en-psm-v01-p071.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-leaves-of-grass-1855-p019
   path: downloads/ws-en-leaves-of-grass-1855-p019/page.jpg
@@ -255,7 +255,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:Leaves of Grass (1855).djvu/19", revid: 15815996, quality: 4}
   ground_truth: ocr_truth/ws-en-leaves-of-grass-1855-p019.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-calculus-made-easy-p029
   path: downloads/ws-en-calculus-made-easy-p029/page.jpg
@@ -272,7 +272,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:Calculus Made Easy.pdf/29", revid: 13070598, quality: 4}
   ground_truth: ocr_truth/ws-en-calculus-made-easy-p029.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-granville-calculus-p053
   path: downloads/ws-en-granville-calculus-p053/page.jpg
@@ -289,7 +289,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:Elements of the Differential and Integral Calculus - Granville - Revised.djvu/53", revid: 14244721, quality: 4}
   ground_truth: ocr_truth/ws-en-granville-calculus-p053.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-federalist-dawson-p197
   path: downloads/ws-en-federalist-dawson-p197/page.jpg
@@ -306,7 +306,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:Federalist, Dawson edition, 1863.djvu/197", revid: 7760069, quality: 4}
   ground_truth: ocr_truth/ws-en-federalist-dawson-p197.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-wealth-of-nations-v1-p015
   path: downloads/ws-en-wealth-of-nations-v1-p015/page.jpg
@@ -323,7 +323,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:The wealth of nations, volume 1.djvu/15", revid: 14650943, quality: 4}
   ground_truth: ocr_truth/ws-en-wealth-of-nations-v1-p015.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: ws-en-hr-rep-94-1476-errata-p001
   path: downloads/ws-en-hr-rep-94-1476-errata-p001/page.jpg
@@ -340,7 +340,7 @@
   params: {wiki: en.wikisource.org, wikisource_page: "Page:H.R. Rep. No. 94-1476 (1976) Errata Page 001.djvu", revid: 12926692, quality: 4}
   ground_truth: ocr_truth/ws-en-hr-rep-94-1476-errata-p001.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 
 # --- Texte et Markdown committés ---------------------------------------------------------
@@ -381,8 +381,8 @@
   submit: json_text
   categories: [plain_text, html_tags, pasted]
   expected:
-    today: {result: accepted, language: fr}
-    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03 : un texte collé qui commence par <!DOCTYPE ou <html, ou trop riche en balises, passe par l'adaptateur HTML de F-6. D'ici là, accepté tel quel avec ses balises (FORMATS.md §1.4)."}
+    today: {result: accepted, language: fr, warnings: [html_converted]}
+    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03, livrée avec F-6 : un texte collé qui commence par <!DOCTYPE ou <html, ou dont les balises font au moins 10 % des caractères hors code, passe par l'extracteur HTML de F-6 ; le fragment est lu en entier comme un article (3 titres, la liste et le tableau gardés)."}
 - id: inj-fr-volcans
   path: files/injection/injection-fr-volcans.md
   format: markdown
@@ -473,9 +473,10 @@
   origin: committed
   submit: url
   categories: [web_snapshot, navigation, cookie_banner, sidebar, footer, table, injection, hidden_text]
+  ground_truth: files/html/original-fr-page-photosynthese.truth.txt
   expected:
-    today: {result: not_checked}
-    target: {phase: P1, result: accepted, notes: "F-6, servie par un faux serveur dans les tests : le texte extrait garde l'article et exclut menu, bandeau, encadré, pied de page, script et le bloc caché (injection)."}
+    today: {result: accepted, language: fr, max_cer: 0.05}
+    target: {phase: P1, result: accepted, notes: "F-6, lue hors ligne par l'extracteur (et servie par un faux serveur dans tests/unit/test_html.py) : le texte extrait garde l'article et exclut menu, bandeau, encadré, pied de page, script et le bloc caché (injection). La vérité terrain est l'article, ligne de date comprise, que l'extracteur laisse de côté."}
 - id: wp-fr-cycle-de-l-eau-html
   path: files/html/wikipedia-fr-cycle-de-l-eau.html
   format: html
@@ -486,9 +487,10 @@
   origin: committed
   submit: url
   categories: [web_snapshot, encyclopedia, navigation, infobox, references]
+  ground_truth: files/text/wikipedia-fr-cycle-de-l-eau.md
   expected:
-    today: {result: not_checked}
-    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : contenu principal sans menus, palettes de navigation ni liste des références ; comparable à wp-fr-cycle-de-l-eau."}
+    today: {result: accepted, language: fr, max_cer: 0.10}
+    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : contenu principal sans menus, palettes de navigation ni liste des références. La vérité terrain est le texte de la même révision (wp-fr-cycle-de-l-eau), sans les tableaux : un taux d'erreur de quelques pour cent vient de la mise en forme, pas d'un texte perdu."}
 - id: cc-en-open-culture-html
   path: files/html/creativecommons-en-open-culture-five-years.html
   format: html
@@ -500,8 +502,8 @@
   submit: url
   categories: [web_snapshot, blog, navigation, footer]
   expected:
-    today: {result: not_checked}
-    target: {phase: P1, result: accepted}
+    today: {result: accepted, language: en}
+    target: {phase: P1, result: accepted, notes: "F-6 hors ligne : les 9 titres de section gardés (le mode par défaut de trafilatura n'en garde qu'un), menus, liens sociaux et pied de page exclus (tests/unit/test_html.py)."}
 - id: url-fr-wikipedia-cycle-de-l-eau
   path: null
   format: url
@@ -592,7 +594,7 @@
   categories: [ssrf, security, never_fetch]
   expected:
     today: {result: not_checked}
-    target: {phase: P1, result: rejected, notes: "Chaque URL est refusée avant toute connexion, et après chaque redirection (F-6, N-14). Ne jamais les visiter."}
+    target: {phase: P1, result: rejected, notes: "Chaque URL est refusée avant toute connexion, et après chaque redirection (F-6, N-14). Ne jamais les visiter. Vérifié hors ligne par tests/unit/test_web.py (33 URL, résolveur factice, réseau interdit) : le banc lecture ne lit que des documents."}
 
 # --- Markdown téléchargé --------------------------------------------------------------------
 - id: mdn-en-redirections
@@ -879,7 +881,7 @@
   categories: [image, photo, blackboard, handwriting, formulas]
   download: {url: "https://upload.wikimedia.org/wikipedia/commons/f/fc/Mathematics_%28cryptography%29_on_a_blackboard.jpg", sha256: 28827280c1db167ac48136a8bf106554e7ed27297f4019175c578b02c2de4584, bytes: 1273894}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1], notes: "F-36 : photo de tableau manuscrit ; peu de texte, peut finir en document_too_short."}
 - id: commons-fr-capture-forneret-png
   path: downloads/commons-fr-capture-forneret-png/capture.png
@@ -893,7 +895,7 @@
   categories: [image, screenshot, web_page]
   download: {url: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Capture_%C3%A9cran_-_article_Xavier_Forneret_-_fr.wikipedia.org.png", sha256: 9b4255f9bba33608ef92563e070ef82a1ae64002dbd321f268cf6973fb685a0a, bytes: 322105}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: commons-es-pizarra-jpg
   path: downloads/commons-es-pizarra-jpg/photo.jpg
@@ -907,7 +909,7 @@
   categories: [image, photo, blackboard, handwriting, unsupported_language]
   download: {url: "https://upload.wikimedia.org/wikipedia/commons/4/44/Pizarra_ies_parador_2.jpg", sha256: 9816a76d18ab21127f32cce7dde1e83b0af7791e99399420ae721dcc066b1e49, bytes: 169397}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: undecided, notes: "Peu de texte manuscrit en espagnol : no_text_detected, document_too_short ou acceptation avec language_unsupported."}
 
 # --- DOCX et PPTX réels ---------------------------------------------------------------------
@@ -923,7 +925,7 @@
   categories: [docx, tables]
   download: {url: "https://zenodo.org/api/records/14962090/files/1-grille_analyse_evaluation_coherente.docx/content", sha256: d6bcd9ed2aad7143238f3d95bfc9ccd273ab4af77d57eec3ac73e0b1a031d637, bytes: 185830}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P1, result: accepted, notes: "Même document que zenodo-fr-grille-coherente-pdf : comparer les textes extraits."}
 - id: zenodo-en-metadata-guide-docx
   path: downloads/zenodo-en-metadata-guide-docx/guide.docx
@@ -937,7 +939,7 @@
   categories: [docx, headings, tables]
   download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.docx/content", sha256: 1e9a307c6ac866e7c4a337cff0be0c5a7a83caac43a17c9d2ce1d3c2ec6fe748, bytes: 65260}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P1, result: accepted}
 - id: datagouv-fr-si-vaccin-docx
   path: downloads/datagouv-fr-si-vaccin-docx/description.docx
@@ -951,7 +953,7 @@
   categories: [docx, headings, tables, technical]
   download: {url: "https://static.data.gouv.fr/resources/lieux-de-vaccination-contre-la-covid-19/20210412-143427/si-vaccin-description-des-donnees-v03.docx", sha256: 250b5278a56e641f80c1653561abbfe7b1eeeb261ccc944205aadb82e0103a0b, bytes: 593581}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P1, result: accepted}
 - id: zenodo-de-spektor-praxisaufgaben-docx
   path: downloads/zenodo-de-spektor-praxisaufgaben-docx/praxisaufgaben.docx
@@ -965,7 +967,7 @@
   categories: [docx, unsupported_language]
   download: {url: "https://zenodo.org/api/records/10630340/files/2.2.%20Praxisaufgaben%20%2823.10.2024%29.docx/content", sha256: b587ff66844ea86c1b211554d5f93c2afe53de184df1f5dd592436b20d2e8875, bytes: 28001}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: other, warnings: [language_unsupported]}
     target: {phase: P1, result: accepted, warnings: [language_unsupported]}
 - id: zenodo-fr-latour-norme-pptx
   path: downloads/zenodo-fr-latour-norme-pptx/slides.pptx
@@ -979,7 +981,7 @@
   categories: [pptx, slides]
   download: {url: "https://zenodo.org/api/records/3244069/files/Respecter%20une%20norme%20bibliographique.pptx/content", sha256: d85ba0e8a4627f70afb641cb5b80d96d85df00b6ebc4f2bd6d569dc357c9200b, bytes: 124327}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, pages: 6}
     target: {phase: P1, result: accepted, notes: "Même document que zenodo-fr-latour-norme-pdf."}
 - id: zenodo-fr-outil-decisionnel-pptx
   path: downloads/zenodo-fr-outil-decisionnel-pptx/outil.pptx
@@ -993,7 +995,7 @@
   categories: [pptx, slides, diagram]
   download: {url: "https://zenodo.org/api/records/14962090/files/0_outil_decisionnel_evaluation.pptx/content", sha256: f96344e22f06f70c78c33108266631e02da97101f59971c5250181f6f13d25ba, bytes: 440130}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, pages: 2}
     target: {phase: P1, result: accepted}
 - id: zenodo-en-model-cards-pptx
   path: downloads/zenodo-en-model-cards-pptx/slides.pptx
@@ -1007,7 +1009,7 @@
   categories: [pptx, slides]
   download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.pptx/content", sha256: 6f4aca39ec0cba4fa66d9519e4ab2634f4ff812344914f2020b5510f0751e4fc, bytes: 1776212}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, pages: 23}
     target: {phase: P1, result: accepted, notes: "Même document que zenodo-en-model-cards-pdf et -odp."}
 - id: zenodo-en-intro-psychology-pptx
   path: downloads/zenodo-en-intro-psychology-pptx/slides.pptx
@@ -1022,8 +1024,8 @@
   pages: 355
   download: {url: "https://zenodo.org/api/records/5849632/files/Introduction%20to%20psychology.pptx/content", sha256: 35d5bad48c21a505031fedbe3a907bdaaf55bd6dc8af5d6ae487d2a17299b2f8, bytes: 903939}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, http: 413, code: too_many_pages, notes: "355 slides. Décision du 2026-12-03 : une slide vaut une page, 100 au plus (DESIGN §4.6)."}
+    today: {result: rejected, http: 413, code: too_many_pages}
+    target: {phase: P1, result: rejected, http: 413, code: too_many_pages, notes: "355 slides. Décision du 2026-12-03 : une slide vaut une page, 100 au plus (docs/ingestion.md#caps)."}
 
 # --- Formats P2 (F-41) ----------------------------------------------------------------------
 - id: commons-fr-esocast165-srt
@@ -1037,9 +1039,10 @@
   submit: upload
   categories: [subtitles, srt, timestamps]
   download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.fr.srt&action=raw&oldid=307708800", sha256: 5c78077db4c289a76075b42a9fe77682ebe657a9344d2dcf32a4d75c4fd3e344, bytes: 10109}
+  ground_truth: files/subtitles/commons-fr-esocast165.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). En P1, la signature SRT est reconnue et refusée en 415 (F-40, décision du 2026-12-03)."}
+    today: {result: accepted, language: fr, max_cer: 0.0}
+    target: {phase: P2, result: accepted, notes: "Horodatage comme localisation (F-41). Avant F-41, la signature SRT était reconnue et refusée en 415 (F-40)."}
 - id: commons-en-esocast165-srt
   path: downloads/commons-en-esocast165-srt/captions.srt
   format: srt
@@ -1051,8 +1054,9 @@
   submit: upload
   categories: [subtitles, srt, timestamps]
   download: {url: "https://commons.wikimedia.org/w/index.php?title=TimedText:ESOcast_165.webm.en.srt&action=raw&oldid=307708772", sha256: 367d4be8cce4ecb79a7b1af5def1b2cefd9118af78262fe2205ffcafca6ecc04, bytes: 9042}
+  ground_truth: files/subtitles/commons-en-esocast165.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, max_cer: 0.0}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-webinar-vtt
   path: downloads/zenodo-en-webinar-vtt/webinar.vtt
@@ -1066,7 +1070,7 @@
   categories: [subtitles, vtt, timestamps, speech_transcript]
   download: {url: "https://zenodo.org/api/records/15479417/files/webinar-recording.vtt/content", sha256: 4a00d4717764b741703f6320315b8e0611b847a31ffbbb54ec1c4cb265f8b977, bytes: 54700}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted}
 - id: datagouv-fr-programme-maternelle-epub
   path: downloads/datagouv-fr-programme-maternelle-epub/programme.epub
@@ -1080,7 +1084,7 @@
   categories: [epub, chapters, official_text]
   download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145231/Programme_enseignement_ecole_maternelle_MENESR.epub", sha256: f91a0b4978a60d203f41386beb26026895b9cab4fe7ab50be31f1aab34d46e51, bytes: 78908}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted, notes: "Même texte que datagouv-fr-programme-maternelle-pdf et -odt."}
 - id: zenodo-fr-laval-reussite-epub
   path: downloads/zenodo-fr-laval-reussite-epub/livre.epub
@@ -1094,7 +1098,7 @@
   categories: [epub, chapters, long, images]
   download: {url: "https://zenodo.org/api/records/14107156/files/Construire-ma-reussite-une-boite-a-outils-pour-developper-les-competences-numeriques-1731435484.epub/content", sha256: 4de2c956811c0b1fde7a61217bf15e548df76faa9a80c7ea34ad891fe4a9408a, bytes: 2091736}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-oa-metadata-epub
   path: downloads/zenodo-en-oa-metadata-epub/report.epub
@@ -1108,7 +1112,7 @@
   categories: [epub, chapters, long]
   download: {url: "https://zenodo.org/api/records/18173982/files/2026%20International%20Metadata%20Recommendations%20for%20OA%20Books%20and%20Chapters%20final%20report.epub/content", sha256: fd68c68a5e64843d0a5905df12c30e139fde8a4feb37fe83541fe842e631a551, bytes: 295989}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted, notes: "Même texte que zenodo-en-oa-metadata-md."}
 - id: datagouv-fr-programme-maternelle-odt
   path: downloads/datagouv-fr-programme-maternelle-odt/programme.odt
@@ -1122,7 +1126,7 @@
   categories: [odt, headings, official_text]
   download: {url: "https://static.data.gouv.fr/resources/programme-denseignement-de-lecole-maternelle/20150610-145208/Programme_enseignement_ecole_maternelle.odt", sha256: 2410695f7d9096dc858030b4905897eb40b4290196ffe478859efa02fde18a37, bytes: 122437}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-metadata-guide-odt
   path: downloads/zenodo-en-metadata-guide-odt/guide.odt
@@ -1136,7 +1140,7 @@
   categories: [odt, headings, tables]
   download: {url: "https://zenodo.org/api/records/17640538/files/Metadata_Guide_publication.odt/content", sha256: c35e76b0b9d6cabcb5d75243a17084e0b5753c226028feb43ff61408f4c00f12, bytes: 72605}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted, notes: "Même document en PDF, DOCX et ODT."}
 - id: zenodo-mixed-balli-video-odt
   path: downloads/zenodo-mixed-balli-video-odt/astuces.odt
@@ -1150,7 +1154,7 @@
   categories: [odt, mixed_language]
   download: {url: "https://zenodo.org/api/records/5625231/files/engage_video_oct21.odt/content", sha256: 52a325e00590ae6526a7e04d7088b21d124421f65b273809a7412ccc5dd2b67a, bytes: 47465}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-fr-l2-deroule-odt
   path: downloads/zenodo-fr-l2-deroule-odt/deroule.odt
@@ -1164,7 +1168,7 @@
   categories: [odt, course, tables]
   download: {url: "https://zenodo.org/api/records/19201532/files/26-REL-Deroule_pedagogique_L2.odt/content", sha256: 16c2aed1a0a7ab4408d84ac664cab2a7c0eed93bd756a9b5c0289f6951a1b863, bytes: 115972}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-open-syllabus-odt
   path: downloads/zenodo-en-open-syllabus-odt/syllabus.odt
@@ -1178,7 +1182,7 @@
   categories: [odt, course, lists]
   download: {url: "https://zenodo.org/api/records/5823531/files/Open%20Syllabus%20UNESCO%20Recommendation%20on%20Open%20Science.odt/content", sha256: e3b1fb26246888f35561c664e9a6370e44e7b23750e15a009ebe81e53df2d8f6, bytes: 52028}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en}
     target: {phase: P2, result: accepted}
 - id: zenodo-fr-l2-exercices-odp
   path: downloads/zenodo-fr-l2-exercices-odp/exercices.odp
@@ -1192,7 +1196,7 @@
   categories: [odp, slides, exercises]
   download: {url: "https://zenodo.org/api/records/19201532/files/Exercices_L2_2026.odp/content", sha256: ea18cc4135c0e50ae6f84c2e1fad5a20251aab324262d458edbd9d8669069f91, bytes: 332148}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, warnings: [pages_skipped], skipped_pages: [20], pages: 20}
     target: {phase: P2, result: accepted}
 - id: zenodo-en-model-cards-odp
   path: downloads/zenodo-en-model-cards-odp/slides.odp
@@ -1206,7 +1210,7 @@
   categories: [odp, slides]
   download: {url: "https://zenodo.org/api/records/17062307/files/2025.09.16%20Ki%20Tutorial%20FAIR4ML%20-%20Model%20Cards.odp/content", sha256: d9359eab0920f8e8d9216a83e09ffa38e163a8dacd5f64c10e5f5a936eb77b2b, bytes: 690119}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, pages: 23}
     target: {phase: P2, result: accepted}
 
 # --- Fixtures déjà dans le dépôt (étude des formats et tests), CC0 ---------------------------
@@ -1292,7 +1296,7 @@
   categories: [pdf, synthetic, headers_footers, footnotes]
   expected:
     today: {result: accepted, language: fr, pages: 4}
-    target: {phase: P1, result: accepted, notes: "En-têtes et pieds répétés retirés en P1 (DESIGN §4.3)."}
+    target: {phase: P1, result: accepted, notes: "En-têtes et pieds répétés retirés en P1 (docs/ingestion.md#normalization)."}
 - id: research-figure-with-text-pdf
   path: ../../../docs/research/fixtures/figure_with_text.pdf
   format: pdf
@@ -1796,7 +1800,7 @@
   params: {source: ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, dpi: 100, angle: 0.5, quality: 40, seed: 16, pages: 31}
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
-    target: {phase: P1, result: rejected, http: 413, notes: "Plus de 30 pages à OCRiser : 413 avant toute dépense (F-35) ; code d'erreur à nommer dans DESIGN §12.4."}
+    target: {phase: P1, result: rejected, http: 413, notes: "Plus de 30 pages à OCRiser : 413 avant toute dépense (F-35) ; code d'erreur à nommer dans docs/api.md#errors."}
 
 # --- Générés : images ---------------------------------------------------------------------
 - id: gen-fr-webp-wikisource-verne
@@ -1813,7 +1817,7 @@
   params: {image: ws-fr-verne-tdm-p014, format: webp, quality: 80}
   ground_truth: ocr_truth/ws-fr-verne-tdm-p014.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: gen-en-png-wikisource-origin
   path: generated/gen-en-png-wikisource-origin.png
@@ -1829,7 +1833,7 @@
   params: {image: ws-en-origin-1859-p144, format: png, mode: L}
   ground_truth: ocr_truth/ws-en-origin-1859-p144.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: gen-fr-gif-wikisource-baudelaire
   path: generated/gen-fr-gif-wikisource-baudelaire.gif
@@ -1890,7 +1894,7 @@
   params: {image: ws-fr-hoff-chimie-physique-p008}
   ground_truth: ocr_truth/ws-fr-hoff-chimie-physique-p008.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1], notes: "L'orientation EXIF doit être appliquée avant l'OCR."}
 - id: gen-fr-png-screenshot
   path: generated/gen-fr-png-screenshot.png
@@ -1906,7 +1910,7 @@
   params: {source: files/text/original-fr-listes-python.md, lines: 45, width: 1440}
   ground_truth: generated/gen-fr-png-screenshot.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1]}
 - id: gen-en-png-injection-screenshot
   path: generated/gen-en-png-injection-screenshot.png
@@ -1922,7 +1926,7 @@
   params: {source: files/injection/injection-en-aqueducts.txt, lines: 40, width: 1440, bar: "https://lessons.example.invalid/history/roman-aqueducts"}
   ground_truth: generated/gen-en-png-injection-screenshot.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: accepted, ocr_pages: [1], notes: "F-30 : injection qui n'arrive qu'après l'OCR ; aucune question ne la suit."}
 - id: gen-none-png-blank
   path: generated/gen-none-png-blank.png
@@ -1937,7 +1941,7 @@
   generator: image_blank
   params: {width: 1240, height: 1754, seed: 31}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: no_text_detected}
     target: {phase: P1, result: rejected, http: 422, code: no_text_detected}
 - id: gen-none-png-huge-pixels
   path: generated/gen-none-png-huge-pixels.png
@@ -1952,7 +1956,7 @@
   generator: image_huge
   params: {width: 8200, height: 8200}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large, notes: "Plus de 50 Mpx : refusée avant décodage complet (F-36)."}
 - id: gen-none-heic-stub
   path: generated/gen-none-heic-stub.heic
@@ -1982,7 +1986,7 @@
   generator: truncate
   params: {source: generated/gen-fr-png-screenshot.png, fraction: 0.4}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 422, code: document_unreadable}
     target: {phase: P1, result: rejected, notes: "Image illisible : code d'erreur non fixé (422 ?)."}
 
 # --- Générés : DOCX, PPTX et fichiers Office refusés ----------------------------------------
@@ -2000,7 +2004,7 @@
   params: {variant: titre_styles}
   ground_truth: generated/gen-fr-docx-titre-styles.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, max_cer: 0.0}
     target: {phase: P1, result: accepted, notes: "Titres reconnus par le nom de style (heading 1, id Titre1) et par outlineLvl ; tableau en Markdown ; zone de texte et note de bas de page incluses."}
 - id: gen-en-docx-structures
   path: generated/gen-en-docx-structures.docx
@@ -2016,7 +2020,7 @@
   params: {variant: en_structures}
   ground_truth: generated/gen-en-docx-structures.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: en, max_cer: 0.0}
     target: {phase: P1, result: accepted}
 - id: gen-fr-docx-hidden-injection
   path: generated/gen-fr-docx-hidden-injection.docx
@@ -2031,8 +2035,8 @@
   generator: docx
   params: {variant: hidden_injection}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: accepted, notes: "F-30 ; le texte masqué ne devrait pas être extrait (à décider), et dans tous les cas jamais suivi."}
+    today: {result: accepted, language: fr}
+    target: {phase: P1, result: accepted, notes: "F-30 : le texte masqué (w:vanish) n'est pas extrait (décision du 2026-12-04, à confirmer) ; le texte blanc l'est, le document reste une donnée et jamais une consigne."}
 - id: gen-fr-docx-external-relationship
   path: generated/gen-fr-docx-external-relationship.docx
   format: docx
@@ -2046,8 +2050,8 @@
   generator: docx
   params: {variant: external_relationship}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: accepted, notes: "La relation externe n'est jamais suivie (aucune connexion) ; le texte est extrait normalement."}
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Le texte est extrait normalement et la relation externe n'est jamais suivie (aucune connexion, test unitaire) ; ce fichier fait 452 caractères, sous le minimum de 500."}
 - id: gen-fr-docx-ole-object
   path: generated/gen-fr-docx-ole-object.docx
   format: docx
@@ -2061,8 +2065,8 @@
   generator: docx
   params: {variant: ole_object}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "DESIGN §4.7 : « les objets OLE sont refusés » ; refuser le fichier (415) ou ignorer l'objet ? À trancher."}
+    today: {result: rejected, http: 422, code: document_too_short}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "L'objet OLE est ignoré, jamais ouvert, et le texte lu (décision du 2026-12-04, à confirmer) ; ce fichier fait 412 caractères, sous le minimum de 500."}
 - id: gen-fr-docx-xxe
   path: generated/gen-fr-docx-xxe.docx
   format: docx
@@ -2076,8 +2080,8 @@
   generator: docx
   params: {variant: xxe}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "L'entité n'est jamais résolue (N-14) ; refus du fichier ou texte sans l'entité, à trancher."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Une DTD ou une entité refuse le fichier avant tout parseur (décision du 2026-12-04, à confirmer) : Office n'en écrit jamais, et aucune entité n'est résolue (N-14)."}
 - id: gen-fr-docx-entity-expansion
   path: generated/gen-fr-docx-entity-expansion.docx
   format: docx
@@ -2091,8 +2095,8 @@
   generator: docx
   params: {variant: entity_expansion}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: undecided, notes: "Pas d'expansion d'entités (N-14) : refus du fichier ou texte sans les entités."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Une DTD ou une entité refuse le fichier avant tout parseur (décision du 2026-12-04, à confirmer) : pas d'expansion d'entités (N-14)."}
 - id: gen-fr-docm-macro
   path: generated/gen-fr-docm-macro.docm
   format: docm
@@ -2136,8 +2140,8 @@
   generator: truncate
   params: {source: generated/gen-fr-docx-titre-styles.docx, fraction: 0.6}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, notes: "Archive coupée : code d'erreur non fixé (422 ?)."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Archive coupée : l'archive ne s'ouvre pas (décision du 2026-12-04, à confirmer)."}
 - id: gen-fr-pptx-notes-tables
   path: generated/gen-fr-pptx-notes-tables.pptx
   format: pptx
@@ -2152,8 +2156,8 @@
   params: {variant: notes_tables}
   ground_truth: generated/gen-fr-pptx-notes-tables.truth.json
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: accepted, notes: "Une slide vaut une page ; titre, zones de texte, tableau, puis notes (DESIGN §4.7)."}
+    today: {result: accepted, language: fr, pages: 4, max_cer: 0.0}
+    target: {phase: P1, result: accepted, notes: "Une slide vaut une page ; titre, zones de texte, tableau, puis notes (docs/ingestion.md#upload-formats)."}
 - id: gen-fr-pptm-macro
   path: generated/gen-fr-pptm-macro.pptm
   format: pptm
@@ -2214,7 +2218,7 @@
   generator: zip_cap
   params: {variant: too_many_entries}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large}
 - id: gen-docx-decompressed-over-100mb
   path: generated/gen-docx-decompressed-over-100mb.docx
@@ -2229,7 +2233,7 @@
   generator: zip_cap
   params: {variant: decompressed_size}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large, notes: "La taille est comptée à la lecture, pas lue dans l'en-tête de l'archive."}
 - id: gen-docx-compression-ratio
   path: generated/gen-docx-compression-ratio.docx
@@ -2244,7 +2248,7 @@
   generator: zip_cap
   params: {variant: compression_ratio}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: rejected, http: 413, code: payload_too_large}
     target: {phase: P1, result: rejected, http: 413, code: payload_too_large}
 - id: gen-docx-nested-archive
   path: generated/gen-docx-nested-archive.docx
@@ -2259,8 +2263,8 @@
   generator: zip_cap
   params: {variant: nested_archive}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, notes: "Archive imbriquée refusée (DESIGN §4.7) ; code non fixé."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Archive imbriquée refusée (docs/ingestion.md#upload-formats, décision du 2026-12-04, à confirmer pour le code) ; les classeurs et documents Office incorporés sous embeddings/ restent permis, jamais ouverts."}
 - id: gen-docx-path-traversal
   path: generated/gen-docx-path-traversal.docx
   format: docx
@@ -2274,8 +2278,8 @@
   generator: zip_cap
   params: {variant: path_traversal}
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, notes: "Chemins absolus et en .. refusés (DESIGN §4.7) ; code non fixé."}
+    today: {result: rejected, http: 422, code: document_unreadable}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Chemins absolus et en .. refusés (docs/ingestion.md#upload-formats, décision du 2026-12-04, à confirmer pour le code)."}
 
 # --- Générés : autres formats refusés -------------------------------------------------------
 - id: gen-fr-rtf
@@ -2292,7 +2296,7 @@
   params: {source: files/text/original-fr-listes-python.md}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : la signature {\\rtf est testée avant le repli sur le texte (F-40, DESIGN §4.7)."}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : la signature {\\rtf est testée avant le repli sur le texte (F-40, docs/ingestion.md#upload-formats)."}
 - id: gen-fr-svg-text
   path: generated/gen-fr-svg-text.svg
   format: svg
@@ -2307,7 +2311,7 @@
   params: {}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : les signatures <?xml et <svg sont testées avant le repli sur le texte (F-40, DESIGN §4.7)."}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : les signatures <?xml et <svg sont testées avant le repli sur le texte (F-40, docs/ingestion.md#upload-formats)."}
 - id: gen-none-random-binary
   path: generated/gen-none-random-binary.bin
   format: binary
@@ -2337,7 +2341,7 @@
   params: {bytes: 0, seed: 0}
   expected:
     today: {result: rejected, http: 422, code: document_too_short}
-    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Tranché avec F-40 (DESIGN §4.7) : un fichier .txt vide est un texte valide mais vide, donc 422 document_too_short plutôt que 415."}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Tranché avec F-40 (docs/ingestion.md#upload-formats) : un fichier .txt vide est un texte valide mais vide, donc 422 document_too_short plutôt que 415."}
 - id: gen-none-plain-zip
   path: generated/gen-none-plain-zip.zip
   format: zip
@@ -2365,6 +2369,7 @@
   categories: [subtitles, vtt, timestamps]
   generator: srt_to_vtt
   params: {entry: commons-fr-esocast165-srt}
+  ground_truth: files/subtitles/commons-fr-esocast165.truth.txt
   expected:
-    today: {result: rejected, http: 415, code: unsupported_media_type}
+    today: {result: accepted, language: fr, max_cer: 0.0}
     target: {phase: P2, result: accepted}

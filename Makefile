@@ -1,7 +1,7 @@
 .PHONY: install lint format typecheck test run demo \
 	reading-fetch reading-check reading-bench-check \
 	quality-fetch quality-verify quality-estimate quality-smoke quality-dev quality-test \
-	quality-compare \
+	quality-compare quality-publish \
 	eval corpus corpus-check bench-fetch bench-verify bench-check bench-estimate bench-smoke \
 	bench-dev bench-test bench-compare
 
@@ -11,7 +11,7 @@
 # never trace unless given --langsmith (ARGS=--langsmith): traces cost a monthly quota.
 ENV_FILE := $(if $(wildcard .env),--env-file .env)
 
-# --locked: never rewrite uv.lock behind your back (several sessions share the checkout).
+# --locked: never rewrite uv.lock behind your back (local runs must match CI exactly).
 # The git hooks run ruff and gitleaks on each commit (.pre-commit-config.yaml).
 install:
 	uv sync --locked
@@ -44,9 +44,9 @@ run:
 demo:
 	@./start_demo.sh $(ARGS)
 
-# Two measurement benches (DESIGN C-25, C-37):
-# - reading bench (banc lecture): how files are read, no model, free and offline;
-# - quality bench (banc qualité): the frozen bench-v1 generates quizzes and measures them.
+# Two measurement benches (C-25, C-37):
+# - reading bench: how files are read, no model, free and offline;
+# - quality bench: the frozen bench-v1 generates quizzes and measures them.
 
 # Reading bench, multi-format corpus (evals/datasets/corpus): download the listed files and check
 # their SHA-256, then generate the synthetic ones. No model, no .env: python -I, files as data.
@@ -75,12 +75,14 @@ quality-verify:
 	uv run quiztonic quality verify
 
 # Expected spend of a tier: make quality-estimate TIER=dev ARGS="--judge --repeat 2"
+# (add --profile easy-single to price a run of easy single-answer questions only).
 quality-estimate:
 	uv run quiztonic quality estimate --tier $(or $(TIER),smoke) $(ARGS)
 
 # Paid (OpenRouter): each run checks its estimate against BUDGET (dollars) before any call.
 # smoke ~0.08 $, dev ~0.55 $, test ~0.55 $ without judge. The test split also needs REASON.
-# ARGS: --judge, --repeat N, --no-cache, --langsmith.
+# ARGS: --judge, --repeat N, --no-cache, --langsmith, --profile easy-single (every question
+# easy, single answer; default mixed, the manifest's options). Compare runs of one profile only.
 quality-smoke:
 	uv run $(ENV_FILE) quiztonic quality run --tier smoke --budget-usd $(or $(BUDGET),0.2) $(ARGS)
 
@@ -96,7 +98,12 @@ quality-compare:
 	uv run quiztonic quality compare $(foreach f,$(BASE),--baseline $(f)) \
 		$(foreach f,$(CAND),--candidate $(f))
 
-# Former names, kept for one version (DESIGN C-37). `make eval` ran the retired mini suite; it
+# Mirror recorded runs into LangSmith experiments, nothing generated (free; one long-lived trace
+# per document): make quality-publish RUN="evals/results/bench-v1/runs/<a>.json ..." ARGS=--yes
+quality-publish:
+	uv run $(ENV_FILE) quiztonic quality publish $(RUN) $(ARGS)
+
+# Former names, kept for one version (C-37). `make eval` ran the retired mini suite; it
 # now runs the quality bench smoke tier, which holds the same kind of documents, under a budget.
 define deprecated
 	@echo "warning: 'make $@' is deprecated, use 'make $(1)'" >&2

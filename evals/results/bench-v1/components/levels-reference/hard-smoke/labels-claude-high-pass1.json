@@ -1,0 +1,481 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@high",
+ "note": "pass1: blind batch (1 batch), INSTRUCTIONS.md",
+ "labels": {
+  "h2-0001": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00007: the third estate bears most taxes and the seigneurial dues; L00021: peasants burn the registers of those dues; L00009: urban workers spend over half their wage on bread. C true. A and B contradicted by L00007 (privileges belong to the first two orders); D contradicted by L00009 (urban wages).",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00007",
+    "L00021"
+   ],
+   "level_rationale": "Why peasants target the registers needs the burden of seigneurial dues (origins section) joined with the Great Fear (Bastille section), plus the urban bread fact."
+  },
+  "h2-0002": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: the third estate demands a vote by head, favourable because it has as many deputies as the two other orders together. B true. A and D contradicted (privileged orders defend vote by order); C has no basis (no tax relief mentioned).",
+   "comment": "B's wording 'qui lui donnerait autant de députés' is loose: the third estate already has that many deputies, the vote by head makes them count. The tax clause of the stem is decorative.",
+   "level": "easy",
+   "level_features": [
+    "L00015"
+   ],
+   "level_rationale": "The correct option is matched by its words to one sentence of L00015 ('vote par tête', 'autant de députés que les deux autres ordres réunis')."
+  },
+  "h2-0003": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00017: the deputies declare themselves National Assembly, claiming to represent the nation; L00025: the Declaration recognises the sovereignty of the nation. D true. A is the 1791 Constitution (L00033); B and C are voting modes of the Estates-General (L00015), not principles of the Declaration.",
+   "comment": "L00025 alone allows elimination, since only D is in the Declaration.",
+   "level": "hard",
+   "level_features": [
+    "L00017",
+    "L00025"
+   ],
+   "level_rationale": "Linking the claim of representing the nation (June 1789 section) to the principle in the Declaration (end of the Ancien Régime section) joins two separate parts."
+  },
+  "h2-0004": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: peasants burn the registers of seigneurial dues; L00007: the third estate owes dues to the lords. D true. A, C have no basis; B contradicted: the registers hold seigneurial dues, and the nobility is privileged, not refusing taille (L00007).",
+   "comment": "'dont il voulait se libérer' is a natural inference, not stated.",
+   "level": "hard",
+   "level_features": [
+    "L00007",
+    "L00021"
+   ],
+   "level_rationale": "Who paid the dues (origins section) must be joined with the burning of registers (Great Fear, separate section)."
+  },
+  "h2-0005": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00025: men are born and remain free and equal in rights; L00033: only active citizens paying a certain tax can vote. A true. B and C contradicted by L00025 (property and opinion are recognised rights); D contradicted by L00033.",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00025",
+    "L00033"
+   ],
+   "level_rationale": "A joins the equality of rights of the 1789 Declaration and the census suffrage of 1791, stated in different sections."
+  },
+  "h2-0006": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "no",
+   "rationale": "L00055: the place of women remained an open question, defended by Olympe de Gouges without obtaining the vote; L00025: 'les hommes naissent et demeurent libres et égaux'. A contradicted (the Convention abolished slavery in 1794, Bonaparte restored it, L00055); B contradicted ('ont défendue', L00055); D has no basis as a reason. C: the document never says the Declaration excluded women nor why the question stayed open.",
+   "comment": "No option is established: C reads 'hommes' as males and gives a cause the document does not state, though de Gouges's counter-declaration hints at it. Built as hard (L00025 + L00055).",
+   "level": "hard",
+   "level_features": [
+    "L00025",
+    "L00055"
+   ],
+   "level_rationale": "The intended answer joins the wording of the 1789 Declaration with the legacy section on women; no option is fully supported."
+  },
+  "h2-0007": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: the royal family is brought back to Paris and the king is under the capital's surveillance; L00035: he flees Paris to join loyal troops at the border. C true. A and D contradicted ('s'enfuir de Paris', L00035); B contradicted (loyal troops, not fédérés, who appear in 1792, L00039).",
+   "comment": "L00035 alone allows elimination; C's 'sous la surveillance de la capitale' needs L00027.",
+   "level": "hard",
+   "level_features": [
+    "L00027",
+    "L00035"
+   ],
+   "level_rationale": "C joins the king's situation since October 1789 (end of Ancien Régime section) with the goal of the 1791 flight (Varennes section)."
+  },
+  "h2-0008": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: in October 1789 the royal family is brought back from Versailles to Paris and the king is henceforth ('désormais') under the capital's surveillance; L00035 confirms he flees from Paris. B true; A, C, D contradicted by L00027.",
+   "comment": "Hesitated with hard (L00035 confirms Paris), but all of B is in L00027.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "Everything in B comes from one paragraph (L00027), read as lasting until 1791 through 'désormais'; more than word matching, but no separate part is needed."
+  },
+  "h2-0009": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "undetermined"
+   ],
+   "support": "no",
+   "rationale": "L00041: the execution provokes the European coalition; the Vendée insurrection follows the levy of 300,000 men; L00043: facing these dangers the Convention creates the Committee in April 1793. A contradicted (royalty abolished in September 1792, L00039); B contradicted (order reversed); C contradicted (Robespierre falls in 1794, L00047). D attributes the Vendée insurrection to the execution, whereas L00041 attributes it to the levy.",
+   "comment": "D is the intended answer but misstates the cause of the Vendée insurrection. Built as a causal chain; the facts are in two neighbouring paragraphs of one section.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The chain links neighbouring paragraphs L00041 and L00043 in the same section, so it is a local causal relation, not two separate parts."
+  },
+  "h2-0010": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00049: the Constitution of year III (1795) establishes the Directory, five directors and two councils; L00051: the 18 brumaire coup ends the Directory. B true. A comes after the coup (L00051); C contradicted (the Thermidorian Convention dismantles the Terror institutions, L00047); D is the 1791 regime (L00033).",
+   "comment": "Strictly, the Thermidorian Convention governed from July 1794 to 1795, before the Directory; B is the best answer.",
+   "level": "medium",
+   "level_features": [
+    "d"
+   ],
+   "level_rationale": "Linking the sentences of neighbouring paragraphs L00047 to L00051 in one section places the Directory between the two events; no separate part is needed."
+  },
+  "h2-0011": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00023: inactivated vaccines are safe for weak immune systems and need several doses; L00013: a booster reinforces memory. A true. B and C contradicted by L00021 (live vaccines not given to severely weakened patients, multiply only slightly); D contradicted by L00023 (weaker response).",
+   "comment": "The quoted L00009 sentence speaks of memory cells responding to a pathogen again, which only loosely supports 'repeated doses build memory'; L00013 is the direct support.",
+   "level": "hard",
+   "level_features": [
+    "L00013",
+    "L00023"
+   ],
+   "level_rationale": "Safety and the need for several doses come from the vaccine-types section, while the lasting-protection mechanism of repeated doses comes from the vaccination-principle section; A needs both."
+  },
+  "h2-0012": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00023: inactivated vaccines provoke a weaker response; L00013: primary response slow, secondary faster and much larger, a booster reinforces memory. B true. A contradicted by L00013; C contradicted (first exposure gives primary response, L00013); D contradicted (killed pathogens cannot multiply, L00023).",
+   "comment": "The 'reinforces memory' clause is in an unquoted sentence of L00013.",
+   "level": "hard",
+   "level_features": [
+    "L00013",
+    "L00023"
+   ],
+   "level_rationale": "The weak single-dose response of inactivated vaccines (types section) must be joined with the primary/secondary response mechanism (principle section)."
+  },
+  "h2-0013": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00021: live attenuated vaccines are generally not given to severely weakened patients; L00023: inactivated vaccines are safe for them and need several doses; L00013: boosters reinforce memory. D true; A contradicted by L00023; B and C contradicted by L00021.",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00013",
+    "L00023"
+   ],
+   "level_rationale": "D's reason joins the safety and multi-dose facts of the types section with the booster-memory mechanism of the principle section."
+  },
+  "h2-0014": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00027: toxoid vaccines teach the body to neutralise the toxin, which causes the disease; L00009: memory cells mount a faster, stronger response, often before the person feels sick. D true. A has no basis (antibodies do not multiply in bacteria); B and C target the bacterium or infected cells, whereas the toxoid vaccine targets the toxin (L00027).",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00009",
+    "L00027"
+   ],
+   "level_rationale": "The target of a toxoid vaccine (types section) must be combined with the memory-response mechanism (immune-system section)."
+  },
+  "h2-0015": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "undetermined"
+   ],
+   "support": "yes",
+   "rationale": "L00033: an adjuvant stimulates the immune system so that less antigen gives a strong response; L00023: inactivated vaccines need several doses because of a weaker response. C true. B: stabilisers only protect the antigen in storage (L00033). A: the document does not say more antigen reduces doses. D: L00021 says live vaccines give strong, long-lasting immunity, which suggests fewer doses, but it changes the vaccine type rather than its formulation.",
+   "comment": "D is arguably also correct (L00021 vs L00023); the item relies on 'formulation' to exclude it.",
+   "level": "hard",
+   "level_features": [
+    "L00023",
+    "L00033"
+   ],
+   "level_rationale": "The reason for several doses (types section) and the effect of an adjuvant (ingredients section) must be chained to conclude fewer doses; no sentence states it."
+  },
+  "h2-0016": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: an R0 of 4 gives a 75 percent threshold; L00049: a continuously mutating virus needs a yearly updated vaccine (influenza). A true; B wrong threshold; C and D a one-time dose contradicts L00049, and 95 percent is the measles figure.",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00039",
+    "L00049"
+   ],
+   "level_rationale": "The threshold (herd-immunity section) and the need for yearly updates (vaccine-updates section) come from separate parts and both are needed."
+  },
+  "h2-0017": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00045: serious allergic reactions are very rare and occur within minutes, which is why people wait after the injection; common side effects are mild (pain, low fever). B true. D contradicted by L00045 (hives and breathing trouble within minutes are not the mild effects listed); A and C contradicted by L00013 (a booster is not a first exposure; antibody peaks take weeks, not minutes).",
+   "comment": "The stem invokes the immune response to repeated doses, but L00045 alone identifies the correct option.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "Recognising hives and breathing difficulty within minutes as the rare serious allergic reaction applies one paragraph (L00045) to a new case; L00013 is only needed to rule out distractors."
+  },
+  "h2-0018": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00049: pathogens that change need updated vaccines (influenza yearly); L00039: R0 of 4 gives a 75 percent threshold. D true; A, B contradict L00049; C uses the measles figure (L00039).",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00039",
+    "L00049"
+   ],
+   "level_rationale": "Each half of D comes from a different section (herd immunity, vaccine updates) and both are needed."
+  },
+  "h2-0019": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00027: the salty Grise-Mer water now runs along the northern islands (Orne-Haute to Mirande) while the southern lagoons get much fresher water; L00029: the glassmakers move to Ilvèse and Mirande. C true; A, B, D contradicted by L00027 and L00029.",
+   "comment": "The quotes give the southern freshening and the move to Ilvèse/Mirande, but not that the north now receives the salty water (first half of L00027, unquoted).",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The consequence and the move are linked across two neighbouring paragraphs of the same section on the 1743 crisis (L00027, L00029); L00011 only adds background, so no separate part is needed."
+  },
+  "h2-0020": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: Port-Hélice salinity falls to 31 g/L; L00015: the verrine needs more than 38 g/L and dies in one season below it. B true; A, C, D contradicted by L00015.",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00027"
+   ],
+   "level_rationale": "The fate of the plant requires combining the 31 g/L figure (crisis section) with the 38 g/L survival threshold (verrine section); neither sentence alone states that it dies."
+  },
+  "h2-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00011: before the mid-18th century the salty water bathed mainly the southern islands, Calbe to Ténu, with lagoon salinity above 42 g/L; L00015: survival needs more than 38 g/L. B true. A contradicted by L00015; C contradicted by 'surtout les îles du sud' (L00011); D refers to 1888 low-salt water (L00039).",
+   "comment": "The two parts are close in characters but sit in different sections.",
+   "level": "hard",
+   "level_features": [
+    "L00011",
+    "L00015"
+   ],
+   "level_rationale": "Comparing the southern salinity (L00011, climate section) with the plant's threshold (L00015, verrine section) yields a conclusion no sentence states."
+  },
+  "h2-0022": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the western Mirande lagoons are flooded with low-salt seawater and harvest is banned for eleven years; L00015: below 38 g/L the plant dies. D true. C contradicted by 'peu salée' (L00039); A and B have no basis and contradict the cause given at L00039.",
+   "comment": "L00039 alone lets a student pick D by its words ('eau de mer peu salée'); the 'seuil vital' clause of D needs L00015. The exact salinity in 1888 is not given, only 'peu salée'.",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00039"
+   ],
+   "level_rationale": "D as stated explains the ban by the plant's vital threshold, which lives in the verrine section, far from the 1888 dike paragraph; L00039 alone gives the low-salt flooding but not the threshold."
+  },
+  "h2-0023": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: a sand bank diverts the salty water and Port-Hélice salinity falls to 31 g/L; L00015: survival needs more than 38 g/L. B true. A: the government move (L00029) is a later consequence, no ovens carried; C contradicted (salinity fell, L00027); D is the 1888 event (L00039).",
+   "comment": "L00027 to L00029 alone already link the diversion to lost harvests; the 'seuil de survie' clause of B needs L00015.",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00027"
+   ],
+   "level_rationale": "B's full explanation chains the 1743 diversion and salinity drop (crisis section) with the survival threshold (verrine section)."
+  },
+  "h2-0024": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: salinity at Port-Hélice falls to 31 g/L; L00015: below 38 g/L the plant dies in one season. B true. C and D contradicted by L00027; A has no basis (the plant flowers in winter, L00015, and dies below the threshold).",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00027"
+   ],
+   "level_rationale": "That the plant can no longer survive is a conclusion from two figures in different sections (31 g/L and the 38 g/L threshold)."
+  },
+  "h2-0025": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00035: tide keepers may ban harvest below 40 g/L, so at 39 they can; L00015: the plant survives above 38 g/L, so at 39 it survives. B true; A, C, D each contradict one of the two rules.",
+   "comment": "",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00035"
+   ],
+   "level_rationale": "Applying two thresholds stated in separate sections (charter 40 g/L, plant 38 g/L) to a new value; each is needed for one half of the answer."
+  },
+  "h2-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: Port-Hélice salinity falls to 31 g/L; L00035: tide keepers may ban harvest below 40 g/L. A true. B contradicted (31 < 40); C contradicted (salinity fell, not rose); D has no basis under the counterfactual.",
+   "comment": "The charter says keepers 'peuvent interdire', A says the harvest 'aurait été interdite'; given the charter was made in reaction to 1743 (L00035), a student deduces it at once.",
+   "level": "hard",
+   "level_features": [
+    "L00027",
+    "L00035"
+   ],
+   "level_rationale": "The counterfactual combines the 1743 salinity figure with the 1801 charter threshold, stated in different sections."
+  },
+  "h2-0027": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00035: below 40 g/L the keeper may ban harvest; L00015: above 38 g/L the plant survives, stems blacken only below. D true; A, B, C each contradict one rule.",
+   "comment": "Same content as h2-0025.",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00035"
+   ],
+   "level_rationale": "Two thresholds from separate sections must both be applied to 39 g/L."
+  },
+  "h2-0028": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the dike floods the western Mirande lagoons with low-salt seawater and harvest is banned eleven years; L00015: below 38 g/L the plant dies. C true. A is the 1743 event (L00027); B contradicts 'peu salée' and L00015; D contradicts the seawater flooding of L00039.",
+   "comment": "As in h2-0022, L00039 alone lets a student pick C by elimination; the threshold clause needs L00015.",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00039"
+   ],
+   "level_rationale": "C explains the ban through the plant's salinity threshold (verrine section) applied to the 1888 flooding (decline section)."
+  }
+ }
+}

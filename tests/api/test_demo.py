@@ -16,12 +16,18 @@ async def test_demo_page_is_served_as_html(api_client: httpx.AsyncClient) -> Non
     assert 'name="file"' in page
     assert "/v1/quizzes/from-file" in page
     assert "/v1/quizzes" in page
+    assert 'value="url"' in page and 'id="url"' in page  # a web page by address (F-6)
 
 
-async def test_demo_file_field_accepts_markdown_and_text(api_client: httpx.AsyncClient) -> None:
-    # .md and .txt files are uploaded as they are: the server reads their format (F-40).
+async def test_demo_file_field_accepts_every_upload_format(api_client: httpx.AsyncClient) -> None:
+    # Every file is uploaded as it is: the server reads its format (F-36, F-39, F-40, F-41).
     page = (await api_client.get("/demo")).text
-    assert 'accept="application/pdf,.pdf,text/markdown,.md,.markdown,text/plain,.txt"' in page
+    accept = (
+        'accept="application/pdf,.pdf,.docx,.pptx,.odt,.odp,.epub,application/epub+zip,.srt,.vtt,'
+        "text/vtt,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp,text/markdown,.md,"
+        '.markdown,text/plain,.txt"'
+    )
+    assert accept in page
     assert "textFileType" not in page
 
 

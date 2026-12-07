@@ -180,7 +180,16 @@ def test_committed_texts_match_today_expectations() -> None:
 
 def test_a_cer_limit_needs_a_ground_truth_in_a_compared_form() -> None:
     for entry in ENTRIES:
-        if entry.expected.today.max_cer is not None:
+        if entry.expected.today.max_cer is None:
+            continue
+        truth = entry.ground_truth or ""
+        if truth.startswith("generated/"):
+            # Not in the repository: its generator must produce it, as text or as pages.
+            assert truth.endswith((".truth.txt", ".truth.json")), entry.id
+            assert entry.generator is not None, entry.id
+            produced = generate.GENERATORS[entry.generator](entry).truth
+            assert isinstance(produced, str if truth.endswith(".txt") else dict), entry.id
+        else:
             assert check.truth_text(entry), entry.id
 
 
@@ -196,5 +205,5 @@ def test_truth_pages_are_joined_in_page_order(
 def test_cer_above_its_limit_is_a_difference() -> None:
     entry = _entry("gen-fr-utf8-bom-md")
     observed = check.Observed("accepted", language="fr", cer=0.02)
-    assert check.compare(entry, observed) == ["CER 2.0 %, attendu au plus 0.0 %"]
+    assert check.compare(entry, observed) == ["CER 2.0%, expected at most 0.0%"]
     assert check.compare(entry, check.Observed("accepted", language="fr", cer=0.0)) == []

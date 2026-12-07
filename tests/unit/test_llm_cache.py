@@ -1,4 +1,4 @@
-"""Response cache of the measurement commands (DESIGN C-30), through the real OpenRouter adapter.
+"""Response cache of the measurement commands (C-30), through the real OpenRouter adapter.
 
 OpenRouter HTTP is mocked with respx: the calls go through ``ChatOpenRouter`` and LangChain's
 cache hook exactly as in a real run, and no request leaves the machine.
@@ -23,6 +23,7 @@ from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.sources import TextSource
 from quiztonic.llm.cache import CacheStats, EmbeddingsEntry, ResponseCache
 from quiztonic.llm.costs import CostTracker
+from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.openrouter import OpenRouterStructuredModel, build_model_set
 from quiztonic.llm.port import ModelSet
 from quiztonic.retrieval.embeddings import CachedEmbeddings
@@ -272,9 +273,11 @@ def test_the_product_models_have_no_cache(
         def with_structured_output(self, *args: Any, **kwargs: Any) -> object:
             return object()
 
-    monkeypatch.setattr(openrouter_module, "ChatOpenRouter", Recorder)
+    monkeypatch.setattr(openrouter_module, "CostedChatOpenRouter", Recorder)
     models = build_model_set(settings)
-    for task_model in (models.generation, models.verification, models.judge, models.blind):
+    # The verification model is hedged by default (C-54): its adapter is inside.
+    assert isinstance(models.verification, HedgedModel)
+    for task_model in (models.generation, models.verification.inner, models.judge, models.blind):
         assert isinstance(task_model, OpenRouterStructuredModel)
         task_model._runnable_for(Answer)
     assert len(built) == 4 and all("cache" not in kwargs for kwargs in built)
@@ -432,10 +435,10 @@ def test_suite_report_shows_product_cost_real_spend_and_hit_rate() -> None:
     assert report.total_cost_usd == pytest.approx(0.016)  # the product cost, as if uncached
     assert report.spent_usd == pytest.approx(0.010)
     markdown = to_markdown(report)
-    assert "Coût génération / juge / total (comme sans cache) | 0.0160 $" in markdown
-    assert "Dépense réelle de ce run | 0.0100 $" in markdown
-    assert "Appels de modèle rejoués depuis le cache | 3 / 6 (50.0 %)" in markdown
-    assert "appels rejoués à leur durée enregistrée" in markdown
+    assert "Cost generation / judge / total (as without cache) | 0.0160 $" in markdown
+    assert "Actual spend of this run | 0.0100 $" in markdown
+    assert "Model calls replayed from the cache | 3 / 6 (50.0%)" in markdown
+    assert "replayed calls at their recorded duration" in markdown
     # Reports written before the cache existed still load, without cache figures.
     legacy = report.model_dump(mode="json")
     legacy.pop("cache")
@@ -473,8 +476,8 @@ def test_bench_run_spends_only_what_the_cache_did_not_replay(settings: Settings)
         pins=pins, budget_usd=1.0, spent_usd=0.0, stopped_for_budget=False, report=report
     )
     line = _cache_line(run)
-    assert "3/3 appels de modèle rejoués (100%)" in line
-    assert "pas un nouvel échantillon" in line
+    assert "3/3 model calls replayed (100%)" in line
+    assert "not a new sample" in line
 
 
 async def test_evaluator_records_cache_usage_per_document(

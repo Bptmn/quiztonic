@@ -2,9 +2,10 @@
 
     uv run --env-file .env quiztonic ocr-check --budget-usd 0.10 [--model ID] [--set NAME ...]
 
-Each case is a PDF that goes through the product path: ``extract_pdf_pages`` chooses and
-renders the pages to read, ``transcribe_pages`` reads them in parallel under the OCR budget, and
-``normalize_ocr_text`` normalizes each transcript as ``build_pdf_document`` does. A page the
+Each case is a PDF or an image that goes through the product path: ``read_pages`` chooses and
+renders the pages to read (``extract_pdf_pages``, or ``read_image`` for an image, one page),
+``transcribe_pages`` reads them in parallel under the OCR budget, and ``normalize_ocr_text``
+normalizes each transcript as ``build_paged_document`` does. A page the
 product does not send to OCR is scored on its text layer, so the error rate is the one of the
 text the quiz would be built from.
 
@@ -15,6 +16,11 @@ Sets of cases (the files are those of ``make reading-fetch``, git-ignored, hence
 * ``synthetic``: the generated scans (copier, skewed, low resolution, sideways, phone photo),
   the PDF with a poor invisible OCR layer, the mixed text and scan PDF, and a three-page PDF
   whose text is drawn as glyph outlines (``vector_text_pdf``), each with its truth;
+* ``images``: the image uploads of the corpus as they are sent (F-36): the 19 Wikisource scans
+  as JPEG files, not wrapped in a PDF (decoded and scaled by Pillow, not rendered by PDFium);
+  their WebP and grayscale PNG conversions; the photo saved sideways with its EXIF
+  orientation; the two synthetic screenshots; the blank page; the three Wikimedia Commons
+  pictures (blackboards, a web page), whose text has no truth and is only timed;
 * ``latency``: the first 30 pages of ``gen-fr-pdf-31-scanned-pages``, the OCR cap, timed only.
 
 The character error rate (CER) is the edit distance between the transcript and the truth over
@@ -56,17 +62,19 @@ from quiztonic.config import Settings
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.normalize import normalize_text
-from quiztonic.ingestion.pdf import expected_text_pages, extract_pdf_pages
-from quiztonic.ingestion.sources import FileSource, normalize_ocr_text
+from quiztonic.ingestion.pdf import expected_text_pages
+from quiztonic.ingestion.sources import FileSource, normalize_ocr_text, read_pages
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import transcribe_pages
 from quiztonic.llm.port import VisionModel
 from quiztonic.llm.prompts import prompt_version
 from quiztonic.service import QuizService
 
-CaseSet = Literal["wikisource", "synthetic", "latency"]
-CASE_SETS: tuple[CaseSet, ...] = ("wikisource", "synthetic", "latency")
-TARGET_CER = 0.03  # N-2, PRD section 10.3: readable printed pages
+CaseSet = Literal["wikisource", "synthetic", "images", "latency"]
+CASE_SETS: tuple[CaseSet, ...] = ("wikisource", "synthetic", "images", "latency")
+CaseFormat = Literal["pdf", "image"]
+IMAGE_FORMATS = frozenset({"png", "jpeg", "webp"})  # those an upload may be (F-36)
+TARGET_CER = 0.03  # N-2 (v1 target, docs/product.md): readable printed pages
 WRAP_DPI = 150  # the scale of the corpus image PDFs: a 1,280 px scan is a 614 pt page
 LATENCY_SOURCE = "gen-fr-pdf-31-scanned-pages"
 LATENCY_PAGES = 30
@@ -141,14 +149,20 @@ def cer(truth: str, hypothesis: str) -> tuple[float, int, int]:
 
 @dataclass(frozen=True)
 class OcrCase:
-    """A PDF to read, and the expected text of its pages (1-based; empty: timed only)."""
+    """A PDF or an image to read, and the expected text of its pages (1-based; empty: timed
+    only)."""
 
     id: str
     set: CaseSet
     language: str
     categories: tuple[str, ...]
-    pdf: bytes
+    data: bytes
     truth: Mapping[int, str] = field(default_factory=dict)
+    file_format: CaseFormat = "pdf"
+
+    @property
+    def filename(self) -> str:
+        return f"{self.id}.{'pdf' if self.file_format == 'pdf' else 'img'}"
 
 
 def jpeg_pdf(jpeg: bytes, dpi: int = WRAP_DPI) -> bytes:
@@ -225,6 +239,16 @@ def _truth(corpus_dir: Path, entry: Entry) -> dict[int, str]:
     return {1: path.read_text(encoding="utf-8")}
 
 
+def _readable_image(entry: Entry) -> bool:
+    """An image upload the product decodes and sends to OCR: today a 422 ``no_text_detected``
+    without OCR (the reading bench has none), not a 413 or a damaged file."""
+    return (
+        entry.format in IMAGE_FORMATS
+        and entry.submit == "upload"
+        and entry.expected.today.code == "no_text_detected"
+    )
+
+
 def parse_sets(names: Sequence[str]) -> list[CaseSet]:
     """The case sets named, in their usual order; an unknown name is a ``ValueError``."""
     unknown = sorted(set(names) - set(CASE_SETS))
@@ -246,7 +270,7 @@ def load_cases(sets: Sequence[CaseSet], corpus_dir: Path = CORPUS_DIR) -> list[O
                         set="wikisource",
                         language=entry.language,
                         categories=tuple(entry.categories),
-                        pdf=jpeg_pdf(_file(corpus_dir, entry).read_bytes()),
+                        data=jpeg_pdf(_file(corpus_dir, entry).read_bytes()),
                         truth=_truth(corpus_dir, entry),
                     )
                 )
@@ -259,7 +283,7 @@ def load_cases(sets: Sequence[CaseSet], corpus_dir: Path = CORPUS_DIR) -> list[O
                     set="synthetic",
                     language=entry.language,
                     categories=tuple(entry.categories),
-                    pdf=_file(corpus_dir, entry).read_bytes(),
+                    data=_file(corpus_dir, entry).read_bytes(),
                     truth=_truth(corpus_dir, entry),
                 )
             )
@@ -270,10 +294,24 @@ def load_cases(sets: Sequence[CaseSet], corpus_dir: Path = CORPUS_DIR) -> list[O
                 set="synthetic",
                 language="fr",
                 categories=("pdf", "synthetic", "vector_text"),
-                pdf=data,
+                data=data,
                 truth=truth,
             )
         )
+    if "images" in sets:
+        for entry in entries.values():
+            if _readable_image(entry):
+                cases.append(
+                    OcrCase(
+                        id=entry.id,
+                        set="images",
+                        language=entry.language,
+                        categories=tuple(entry.categories),
+                        data=_file(corpus_dir, entry).read_bytes(),
+                        truth=_truth(corpus_dir, entry),
+                        file_format="image",
+                    )
+                )
     if "latency" in sets:
         entry = entries[LATENCY_SOURCE]
         cases.append(
@@ -282,7 +320,7 @@ def load_cases(sets: Sequence[CaseSet], corpus_dir: Path = CORPUS_DIR) -> list[O
                 set="latency",
                 language=entry.language,
                 categories=tuple(entry.categories),
-                pdf=first_pages(_file(corpus_dir, entry).read_bytes(), LATENCY_PAGES),
+                data=first_pages(_file(corpus_dir, entry).read_bytes(), LATENCY_PAGES),
             )
         )
     return cases
@@ -389,8 +427,12 @@ async def _run_case(
     case: OcrCase, model: VisionModel, settings: Settings
 ) -> tuple[CaseResult, list[PageResult]]:
     started = time.monotonic()
-    pages = await asyncio.to_thread(
-        extract_pdf_pages, case.pdf, settings.limits, ocr_side_px=settings.ocr.side_px
+    pages, _ = await asyncio.to_thread(
+        read_pages,
+        FileSource(data=case.data, filename=case.filename),
+        case.file_format,
+        settings.limits,
+        ocr_side_px=settings.ocr.side_px,
     )
     render_s = time.monotonic() - started
     images = {n: p.image for n, p in enumerate(pages, start=1) if p.image is not None}
@@ -522,15 +564,15 @@ def report_stem(report: OcrReport) -> str:
 
 
 def _pct(value: float | None) -> str:
-    return "n/d" if value is None else f"{value * 100:.1f} %"
+    return "n/a" if value is None else f"{value * 100:.1f}%"
 
 
 def _usd(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.5f} $"
+    return "n/a" if value is None else f"{value:.5f} $"
 
 
 def _seconds(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.1f} s"
+    return "n/a" if value is None else f"{value:.1f} s"
 
 
 def _p95(values: Sequence[float]) -> float | None:
@@ -543,7 +585,7 @@ def _p95(values: Sequence[float]) -> float | None:
 class GroupStats(BaseModel):
     pages: int
     scored: int
-    micro_cer: float | None  # total distance over total truth length, failed pages at 100 %
+    micro_cer: float | None  # total distance over total truth length, failed pages at 100%
     micro_cer_read: float | None  # the same over the pages read (failures set apart)
     median_cer: float | None
     within_target: int  # scored pages with CER <= TARGET_CER
@@ -579,43 +621,46 @@ def group_stats(pages: Sequence[PageResult]) -> GroupStats:
 def _groups(report: OcrReport) -> dict[str, list[PageResult]]:
     groups: dict[str, list[PageResult]] = defaultdict(list)
     for page in report.pages:
+        special = SPECIAL_CATEGORIES.intersection(page.categories)
+        name = "formulas, tables, figure" if special else "running text"
         if page.set == "wikisource":
-            special = SPECIAL_CATEGORIES.intersection(page.categories)
-            name = "formules, tableaux, figure" if special else "texte courant"
             groups[f"Wikisource, {name}"].append(page)
         elif page.set == "synthetic":
-            groups["Scans générés"].append(page)
+            groups["Generated scans"].append(page)
+        elif page.set == "images" and "ocr_truth" in page.categories:
+            groups[f"Images of Wikisource pages, {name}"].append(page)
+        elif page.set == "images":
+            groups["Other images (screenshots, photos, blank page)"].append(page)
         else:
-            groups["Latence (30 pages)"].append(page)
+            groups["Latency (30 pages)"].append(page)
     return groups
 
 
 def report_to_markdown(report: OcrReport) -> str:
     lines = [
-        f"# OCR : {report.model}" + (f" (effort {report.reasoning})" if report.reasoning else ""),
+        f"# OCR: {report.model}" + (f" (effort {report.reasoning})" if report.reasoning else ""),
         "",
-        f"Le {report.day}, prompt {report.prompt or 'n/d'}, "
+        f"On {report.day}, prompt {report.prompt or 'n/a'}, "
         + (
-            f"sortie plafonnée à {report.max_output_tokens} jetons"
+            f"output capped at {report.max_output_tokens} tokens"
             if report.max_output_tokens
-            else "sortie non plafonnée"
+            else "output not capped"
         )
         + (
-            f", rendu à {report.side_px} pixels sur le plus grand côté,"
+            f", rendered at {report.side_px} pixels on the longest side,"
             if report.side_px
-            else f", rendu à {report.dpi} dpi,"
+            else f", rendered at {report.dpi} dpi,"
         )
-        + f" {report.max_concurrency} pages en parallèle, budget OCR de {report.budget_s:g} s par"
-        f" document. Dépense : {report.spent_usd:.4f} $"
-        f" sur un plafond de {report.budget_usd:g} $"
-        + (" (arrêt au plafond)." if report.stopped_by_budget else "."),
+        + f" {report.max_concurrency} pages in parallel, OCR budget of {report.budget_s:g} s per"
+        f" document. Spent: {report.spent_usd:.4f} $"
+        f" out of a cap of {report.budget_usd:g} $"
+        + (" (stopped at the cap)." if report.stopped_by_budget else "."),
         "",
-        "CER : distance d'édition sur la longueur de la vérité, après normalisation du produit ;"
-        " casse, espaces, barres de tableau et points de conduite mis de côté. Une page échouée"
-        " compte pour 100 % dans le CER global. Une page non envoyée à l'OCR est notée sur sa"
-        " couche texte.",
+        "CER: edit distance over the truth length, after the product's normalization;"
+        " case, spaces, table bars and leader dots set aside. A failed page counts as"
+        " 100% in the overall CER. A page not sent to OCR is scored on its text layer.",
         "",
-        "## Par groupe",
+        "## By group",
         "",
     ]
     rows = []
@@ -638,23 +683,23 @@ def report_to_markdown(report: OcrReport) -> str:
         )
     lines += _table(
         [
-            "Groupe",
+            "Group",
             "Pages",
-            "CER global",
-            "CER des pages lues",
-            "CER médian",
+            "Overall CER",
+            "CER of pages read",
+            "Median CER",
             f"Pages ≤ {TARGET_CER:.0%}",
-            "Échecs",
-            "Seconds appels",
-            "Coût par page OCR",
-            "Durée médiane d'une page",
+            "Failures",
+            "Second calls",
+            "Cost per OCR page",
+            "Median page duration",
             "p95",
         ],
         rows,
     )
-    lines += ["## Par document", ""]
+    lines += ["## By document", ""]
     lines += _table(
-        ["Document", "Pages", "Pages OCR", "Échecs", "Rendu", "Phase OCR", "Coût", "Erreur"],
+        ["Document", "Pages", "OCR pages", "Failures", "Rendering", "OCR phase", "Cost", "Error"],
         [
             [
                 c.case,
@@ -669,11 +714,11 @@ def report_to_markdown(report: OcrReport) -> str:
             for c in report.cases
         ],
     )
-    lines += ["## Par page", ""]
+    lines += ["## By page", ""]
     lines += _table(
         [
-            *("Document", "Page", "Statut", "Appels", "CER"),
-            *("Caractères", "Durée", "Coût", "Catégories"),
+            *("Document", "Page", "Status", "Calls", "CER"),
+            *("Characters", "Duration", "Cost", "Categories"),
         ],
         [
             [
@@ -768,7 +813,7 @@ async def run_quiz_check(
         started = time.monotonic()
         try:
             quiz = await service.generate(
-                FileSource(data=case.pdf, filename=f"{case.id}.pdf"),
+                FileSource(data=case.data, filename=case.filename),
                 QuizOptions(count=count, seed=seed),
                 request_id=f"ocr-check-{case.id}",
                 trace_id=uuid.uuid7(),
@@ -830,13 +875,13 @@ async def run_quiz_check(
 
 def quiz_report_to_markdown(report: QuizCheckReport) -> str:
     lines = [
-        f"# Quiz de bout en bout avec OCR : {report.model}"
+        f"# End-to-end quiz with OCR: {report.model}"
         + (f" (effort {report.reasoning})" if report.reasoning else ""),
         "",
-        f"Le {report.day}, génération {report.generation_model}, vérification"
-        f" {report.verification_model}, échéance {report.deadline_s:g} s. Dépense :"
-        f" {report.spent_usd:.4f} $ sur un plafond de {report.budget_usd:g} $"
-        + (" (arrêt au plafond)." if report.stopped_by_budget else "."),
+        f"On {report.day}, generation {report.generation_model}, verification"
+        f" {report.verification_model}, deadline {report.deadline_s:g} s. Spent:"
+        f" {report.spent_usd:.4f} $ out of a cap of {report.budget_usd:g} $"
+        + (" (stopped at the cap)." if report.stopped_by_budget else "."),
         "",
     ]
     rows = []
@@ -849,7 +894,7 @@ def quiz_report_to_markdown(report: QuizCheckReport) -> str:
                 f"{case.delivered}/{case.requested}",
                 _seconds(case.latency_s),
                 str(len(case.ocr_pages)),
-                ", ".join(map(str, case.ocr_failed_pages)) or "aucune",
+                ", ".join(map(str, case.ocr_failed_pages)) or "none",
                 f"{case.ocr_citations}/{case.citations}",
                 _usd(case.cost_usd),
                 _usd(ocr_cost),
@@ -861,16 +906,16 @@ def quiz_report_to_markdown(report: QuizCheckReport) -> str:
     lines += _table(
         [
             "Document",
-            "Livrées",
-            "Latence",
-            "Pages OCR",
-            "Pages OCR échouées",
-            "Citations OCR",
-            "Coût du quiz",
-            "dont OCR",
-            "Part OCR",
-            "Avertissements",
-            "Erreur",
+            "Delivered",
+            "Latency",
+            "OCR pages",
+            "Failed OCR pages",
+            "OCR citations",
+            "Quiz cost",
+            "of which OCR",
+            "OCR share",
+            "Warnings",
+            "Error",
         ],
         rows,
     )

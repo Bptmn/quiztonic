@@ -1,4 +1,9 @@
-"""In-memory passage index: cosine similarity over L2-normalized vectors."""
+"""In-memory passage index: cosine similarity over L2-normalized vectors (docs/retrieval.md#index).
+
+Built for each request from the document's passages and never persisted. It serves related
+passages for hard questions, evidence for each option for the verifier, and the duplicate check.
+A numpy matrix is enough: a document holds at most a few hundred passages.
+"""
 
 from collections.abc import Sequence
 from typing import Self
@@ -17,6 +22,8 @@ def _normalize(matrix: NDArray[np.float64]) -> NDArray[np.float64]:
 
 
 class PassageIndex:
+    """The passage vectors of one document, and the embeddings model to embed queries with."""
+
     def __init__(
         self,
         embeddings: Embeddings,
@@ -30,6 +37,7 @@ class PassageIndex:
 
     @classmethod
     async def build(cls, document: Document, embeddings: Embeddings) -> Self:
+        """Embed every passage of ``document`` (in as few calls as the batch size allows)."""
         ids = [p.id for p in document.passages]
         texts = [document.passage_text(pid) for pid in ids]
         vectors = await embeddings.aembed_documents(texts)
@@ -61,6 +69,7 @@ class PassageIndex:
         return [float(x) for x in self._matrix[self._rows[passage_id]]]
 
     def centroid(self, passage_ids: Sequence[str]) -> list[float]:
+        """Normalized mean vector of ``passage_ids``: the query for a zone's related passages."""
         rows = [self._rows[pid] for pid in passage_ids]
         mean = self._matrix[rows].mean(axis=0, keepdims=True)
         return [float(x) for x in _normalize(mean)[0]]
@@ -73,6 +82,11 @@ class PassageIndex:
         allowed: set[str] | None = None,
         exclude: set[str] | None = None,
     ) -> list[tuple[str, float]]:
+        """The ``k`` passages most similar to ``vector``, best first, as ``(id, cosine)``.
+
+        Only ids in ``allowed`` (when given) and not in ``exclude`` are candidates; ties keep
+        document order.
+        """
         candidates = [
             i
             for i, pid in enumerate(self._ids)

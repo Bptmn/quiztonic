@@ -1,3 +1,10 @@
+"""Public API routes: health, readiness and quiz generation from text, URL or file.
+
+Routes only translate HTTP into a ``Source`` and ``QuizOptions`` and hand them to
+``QuizService.generate``; every domain error becomes an RFC 9457 problem (``problems.py``).
+Uploads are read in chunks so the size cap applies before the whole file is in memory.
+"""
+
 import uuid
 from typing import Annotated, Any
 
@@ -9,11 +16,11 @@ from pydantic import ValidationError
 from quiztonic import __version__
 from quiztonic.api.auth import require_api_key
 from quiztonic.api.deps import CatalogDep, ServiceDep, SettingsDep
-from quiztonic.api.schemas import Problem, QuizFromTextRequest
+from quiztonic.api.schemas import Problem, QuizFromTextRequest, UrlSourceIn
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
-from quiztonic.domain.sources import FileSource, TextSource
+from quiztonic.domain.sources import FileSource, Source, TextSource, UrlSource
 
 router = APIRouter()
 
@@ -32,16 +39,24 @@ def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
 _TEXT_PROBLEMS = _problems(
     {
         400: "The JSON body is not valid JSON.",
-        413: "Payload or document length above the limits.",
+        413: "Payload, web page or document length above the limits.",
+        415: "The address leads to a file that is not a web page, such as a PDF to send to "
+        "POST /v1/quizzes/from-file.",
         **_COMMON_PROBLEMS,
+        422: "Invalid request, address refused (not a public web page), unusable document or "
+        "no valid question.",
+        502: "The web page could not be fetched.",
+        504: "The web page did not arrive in time.",
     }
 )
 _FILE_PROBLEMS = _problems(
     {
         400: "The options field is not valid JSON, or the multipart form is malformed.",
-        413: "File size, page count, pages to read by OCR or document length above the limits.",
+        413: "File size, page or slide count, pages to read by OCR, image pixels, archive "
+        "(Word, PowerPoint, OpenDocument, EPUB) or document length above the limits.",
         415: "The file format is not accepted; the message names it and lists the accepted "
-        "formats (PDF, Markdown, plain text).",
+        "formats (PDF, Word, PowerPoint, OpenDocument text or presentation, EPUB, SRT or "
+        "WebVTT subtitles, PNG, JPEG or WebP image, Markdown, plain text).",
         **_COMMON_PROBLEMS,
     }
 )
@@ -76,10 +91,15 @@ async def create_quiz(
     service: ServiceDep,
     api_key_id: ApiKeyId,
 ) -> QuizResult:
-    """Generate a quiz from plain text or Markdown."""
-    source = TextSource(
-        text=body.source.text, format="markdown" if body.source.type == "markdown" else "plain"
-    )
+    """Generate a quiz from plain text, Markdown or the address of a public web page."""
+    source: Source
+    if isinstance(body.source, UrlSourceIn):
+        source = UrlSource(url=body.source.url)
+    else:
+        source = TextSource(
+            text=body.source.text,
+            format="markdown" if body.source.type == "markdown" else "plain",
+        )
     return await _generate(service, source, body.options, request, api_key_id)
 
 
@@ -92,15 +112,19 @@ async def create_quiz_from_file(
     file: Annotated[
         UploadFile,
         File(
-            description="The document: a PDF, or a Markdown (.md) or plain-text (.txt) file in "
-            "UTF-8 or in UTF-16 with a byte order mark. The format is read from the content."
+            description="The document: a PDF, a Word (.docx) or PowerPoint (.pptx) file, an "
+            "OpenDocument text or presentation (.odt, .odp), an EPUB book, a subtitle file "
+            "(.srt, .vtt), an image of text (PNG, JPEG or WebP, read by OCR), or a Markdown "
+            "(.md) or plain-text (.txt) file; text files in UTF-8 or in UTF-16 with a byte "
+            "order mark. The format is read from the content."
         ),
     ],
     options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",
 ) -> QuizResult:
-    """Generate a quiz from an uploaded file: PDF, Markdown or plain text."""
+    """Generate a quiz from an uploaded file: PDF, Word, PowerPoint, OpenDocument, EPUB,
+    subtitles, image, Markdown or plain text."""
     parsed = _parse_options(options)
-    data = await _read_limited(file, settings.limits.max_file_mb)
+    data = await read_limited(file, settings.limits.max_file_mb)
     return await _generate(
         service, FileSource(data=data, filename=file.filename), parsed, request, api_key_id
     )
@@ -108,14 +132,14 @@ async def create_quiz_from_file(
 
 async def _generate(
     service: ServiceDep,
-    source: TextSource | FileSource,
+    source: Source,
     options: QuizOptions,
     request: Request,
     api_key_id: str,
 ) -> QuizResult:
     trace_id = uuid.uuid7()
     # RequestContextMiddleware puts it in the X-Trace-ID header of the response, errors
-    # included, and every later log line of the request carries it (DESIGN section 14).
+    # included, and every later log line of the request carries it (docs/operations.md#6-logs).
     request.state.trace_id = str(trace_id)
     structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
     return await service.generate(
@@ -142,7 +166,7 @@ def _parse_options(raw: str) -> QuizOptions:
         raise RequestValidationError(errors) from None
 
 
-async def _read_limited(file: UploadFile, max_file_mb: int) -> bytes:
+async def read_limited(file: UploadFile, max_file_mb: int) -> bytes:
     """Read the upload in chunks, stopping as soon as the limit is exceeded."""
     limit = max_file_mb * 1024 * 1024
     chunks: list[bytes] = []

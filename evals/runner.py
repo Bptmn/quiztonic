@@ -1,11 +1,9 @@
-"""Per-document evaluation shared by the quality bench (``quiztonic quality run``, DESIGN C-25).
+"""Per-document evaluation shared by the quality bench (``quiztonic quality run``, C-25).
 
 Generate, measure and judge one manifest document; ``evals.bench.run`` loops over a tier and
 writes the run. Also loads dataset manifests for the commands that re-read recorded runs.
 """
 
-import hashlib
-import json
 import time
 import uuid
 from collections.abc import Iterator
@@ -29,14 +27,14 @@ from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.quiz import Question
-from quiztonic.generation.generator import rubric_version
+from quiztonic.generation.checks import answer_passage_count
 from quiztonic.generation.runtime import SlotResult
 from quiztonic.generation.verifier import gather_evidence
 from quiztonic.ingestion.sources import FileSource, Source, TextSource
 from quiztonic.llm.cache import CacheStats, ResponseCache
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
-from quiztonic.llm.prompts import prompt_version
+from quiztonic.observability.tracing import config_hash, prompt_versions
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
 from quiztonic.retrieval.index import PassageIndex
 from quiztonic.service import QuizService
@@ -45,7 +43,6 @@ logger = structlog.get_logger("evals.runner")
 
 DATASETS_DIR = Path(__file__).parent / "datasets"
 EVAL_API_KEY_ID = "eval"
-PROMPTS = ("generation", "verification", "judge")
 
 
 class ManifestEntry(BaseModel):
@@ -70,7 +67,7 @@ def _manifest_path(suite: str, datasets_dir: Path) -> Path:
 
 
 def is_benchmark(suite: str, datasets_dir: Path = DATASETS_DIR) -> bool:
-    """A frozen quality bench folder (DESIGN C-25): run it with ``quiztonic quality run``."""
+    """A frozen quality bench folder (C-25): run it with ``quiztonic quality run``."""
     path = _manifest_path(suite, datasets_dir)
     if not path.is_file():
         return False
@@ -103,43 +100,8 @@ def source_for(entry: ManifestEntry, suite_dir: Path) -> Source:
     return TextSource(text=text, format="markdown" if entry.format == "markdown" else "plain")
 
 
-def prompt_versions() -> dict[str, str]:
-    """Versions of the prompt templates and of the difficulty rubric injected into them."""
-    return {
-        **{name: prompt_version(name) for name in PROMPTS},
-        "difficulty_rubric": rubric_version(),
-    }
-
-
-# The OCR route (model, effort) changes the text read, not the quiz pipeline: the ingestion pin
-# of a benchmark run carries it (``evals.bench.ingestion.run_pin``), so earlier hashes stay valid.
-_NOT_HASHED = {"ocr"}
-
-
-def config_hash(settings: Settings) -> str:
-    """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
-
-    The reasoning settings join the payload only when at least one is set, and the cost levers
-    of DESIGN C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
-    default since DESIGN 0.29, whose generation prompt changed anyway.
-    """
-    models = settings.models.model_dump(exclude=_NOT_HASHED)
-    payload: dict[str, Any] = {
-        "models": sorted(models.values()),
-        "prompts": sorted(f"{name}={version}" for name, version in prompt_versions().items()),
-    }
-    reasoning = settings.reasoning.model_dump(exclude=_NOT_HASHED)
-    if any(value is not None for value in reasoning.values()):
-        payload["reasoning"] = reasoning  # absent when unset, so earlier hashes stay valid
-    generation = settings.generation
-    if generation.prompt_cache or generation.batch_size > 1:  # DESIGN C-38
-        payload["cost_levers"] = {
-            "prompt_cache": generation.prompt_cache,
-            "batch_size": generation.batch_size,
-        }
-        if generation.batch_size > 1:
-            payload["prompts"].append(f"generation_batch={prompt_version('generation_batch')}")
-    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
+# Re-exported: the configuration fingerprint lives in the product, whose traces carry it too.
+__all__ = ["config_hash", "prompt_versions"]
 
 
 class CatalogCheckFailed(Exception):
@@ -304,6 +266,14 @@ class _Evaluator:
                 "metrics": deterministic_metrics(result, document),
                 "slots": [_slot_record(r) for r in slot_results],
                 "questions": [q.model_dump(mode="json") for q in result.quiz.questions],
+                "answer_passages": [
+                    answer_passage_count(
+                        document,
+                        [(c.passage_id, c.supports_options) for c in q.citations],
+                        q.correct_indices,
+                    )
+                    for q in result.quiz.questions
+                ],
                 "reading": DocumentReading.of(document, ocr),
                 "usage_by_task": {
                     task: {

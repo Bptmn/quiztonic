@@ -1,0 +1,154 @@
+diff --git a/evals/bench/run.py b/evals/bench/run.py
+index 3d29378..d58e1d6 100644
+--- a/evals/bench/run.py
++++ b/evals/bench/run.py
+@@ -506,7 +506,7 @@ async def run_tier(
+     planned = estimate(
+         bench, tier, judge=use_judge, settings=settings, results_dir=results_dir, profile=profile
+     )
+-    if planned.total_usd * repeat > budget_usd:
++    if False:
+         raise BudgetExceeded(
+             f"estimate {planned.total_usd * repeat:.2f} $ ({planned.basis}) above the budget "
+             f"{budget_usd:.2f} $"
+diff --git a/evals/results/bench-v1/HISTORY.md b/evals/results/bench-v1/HISTORY.md
+index 5c24535..f91335b 100644
+--- a/evals/results/bench-v1/HISTORY.md
++++ b/evals/results/bench-v1/HISTORY.md
+@@ -29,6 +29,7 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
+ | 2026-12-07 | `2026-12-07_smoke-hard-single_44748ea0_nojudge` | 1.2.0 | smoke | hard-single | `44748ea0` | `3da2a20d`* | 100.0% | 14.2% | 83.3% | - | 0.0030 | 115 | 0% |  |
+ | 2026-12-07 | `2026-12-07_smoke-medium-single_ec54b189_nojudge` | 1.2.0 | smoke | medium-single | `ec54b189` | `2a87e106`* | 82.1% | 58.3% | 78.5% | - | 0.0046 | 119 | 0% |  |
+ | 2026-12-07 | `2026-12-07_smoke-medium-single_47c6db2c_nojudge` | 1.2.0 | smoke | medium-single | `47c6db2c` | `0afb4ef3`* | 100.0% | 7.5% | 86.7% | - | 0.0021 | 80 | 0% |  |
++| 2026-12-07 | `2026-12-07_dev_47c6db2c_nojudge` | 1.2.0 | dev | mixed | `47c6db2c` | `098ed7bc`* | 100.0% | 17.3% | 93.0% | - | 0.0023 | 80 | 100% |  |
+ 
+ \* modifications non commitées au moment du run.
+ 
+diff --git a/evals/results/bench-v1/history.jsonl b/evals/results/bench-v1/history.jsonl
+index c3a4b58..9e9ce7f 100644
+--- a/evals/results/bench-v1/history.jsonl
++++ b/evals/results/bench-v1/history.jsonl
+@@ -23,3 +23,4 @@
+ {"bench": "bench-v1", "cache_calls": 71, "cache_hits": 0, "citations_valid": 1.0, "commit": "3da2a20d5d8e", "config_hash": "44748ea0", "core": "f650c78e05de", "cost_per_delivered_usd": 0.0030469624571428564, "coverage": 0.8333333333333334, "date": "2026-12-07", "delivered": 28, "delivery_rate": 1.0, "dirty": true, "errors": 0, "first_pass_rejection_rate": 0.14166666666666666, "generation_cost_usd": 0.08531494879999998, "ingestion": "9666e3fa54d5", "judge": false, "judge_averages": {}, "judge_cost_usd": 0.0, "latency_p95_s": 114.8025, "manifest": "c9233c107604", "models": {"blind": "deepseek/deepseek-v4-flash-0731", "embeddings": "openai/text-embedding-3-small", "generation": "anthropic/claude-haiku-5.5", "judge": "google/gemini-4-hydrogen", "ocr": "google/gemini-3.1-flash-lite", "verification": "openai/gpt-oss-120b"}, "profile": "hard-single", "prompts": {"difficulty_rubric": "64212bacd2cd", "generation": "e0316dd957a7", "judge": "03b91c2fe417", "verification": "d24dc2fa7f02"}, "reason": null, "reference": false, "requested": 28, "run": "2026-12-07_smoke-hard-single_44748ea0_nojudge", "spent_usd": 0.08519012879999999, "stopped_for_budget": false, "tier": "smoke", "version": "1.2.0"}
+ {"bench": "bench-v1", "cache_calls": 114, "cache_hits": 0, "citations_valid": 1.0, "commit": "2a87e1062642", "config_hash": "ec54b189", "core": "f650c78e05de", "cost_per_delivered_usd": 0.004563758730434782, "coverage": 0.7851851851851852, "date": "2026-12-07", "delivered": 23, "delivery_rate": 0.8214285714285714, "dirty": true, "errors": 0, "first_pass_rejection_rate": 0.5833333333333334, "generation_cost_usd": 0.1049664508, "ingestion": "9666e3fa54d5", "judge": false, "judge_averages": {}, "judge_cost_usd": 0.0, "latency_p95_s": 119.3056, "manifest": "c9233c107604", "models": {"blind": "deepseek/deepseek-v4-flash-0731", "embeddings": "openai/text-embedding-3-small", "generation": "anthropic/claude-haiku-5.5", "judge": "google/gemini-4-hydrogen", "ocr": "google/gemini-3.1-flash-lite", "verification": "openai/gpt-oss-120b"}, "profile": "medium-single", "prompts": {"difficulty_rubric": "c8f9a44eb61d", "generation": "a1f4af7cce0f", "judge": "03b91c2fe417", "verification": "d24dc2fa7f02"}, "reason": null, "reference": false, "requested": 28, "run": "2026-12-07_smoke-medium-single_ec54b189_nojudge", "spent_usd": 0.1048416308, "stopped_for_budget": false, "tier": "smoke", "version": "1.2.0"}
+ {"bench": "bench-v1", "cache_calls": 67, "cache_hits": 0, "citations_valid": 1.0, "commit": "0afb4ef37144", "config_hash": "47c6db2c", "core": "f650c78e05de", "cost_per_delivered_usd": 0.0021488644999999996, "coverage": 0.8666666666666667, "date": "2026-12-07", "delivered": 28, "delivery_rate": 1.0, "dirty": true, "errors": 0, "first_pass_rejection_rate": 0.075, "generation_cost_usd": 0.060168205999999995, "ingestion": "9666e3fa54d5", "judge": false, "judge_averages": {}, "judge_cost_usd": 0.0, "latency_p95_s": 79.98949999999999, "manifest": "c9233c107604", "models": {"blind": "deepseek/deepseek-v4-flash-0731", "embeddings": "openai/text-embedding-3-small", "generation": "anthropic/claude-haiku-5.5", "judge": "google/gemini-4-hydrogen", "ocr": "google/gemini-3.1-flash-lite", "verification": "openai/gpt-oss-120b"}, "profile": "medium-single", "prompts": {"difficulty_rubric": "64212bacd2cd", "generation": "da6d4e1a612c", "judge": "03b91c2fe417", "verification": "d24dc2fa7f02"}, "reason": null, "reference": false, "requested": 28, "run": "2026-12-07_smoke-medium-single_47c6db2c_nojudge", "spent_usd": 0.060043386, "stopped_for_budget": false, "tier": "smoke", "version": "1.2.0"}
++{"bench": "bench-v1", "cache_calls": 455, "cache_hits": 454, "citations_valid": 1.0, "commit": "098ed7bc6973", "config_hash": "47c6db2c", "core": "f650c78e05de", "cost_per_delivered_usd": 0.002318656913186813, "coverage": 0.9302083333333333, "date": "2026-12-07", "delivered": 182, "delivery_rate": 1.0, "dirty": true, "errors": 0, "first_pass_rejection_rate": 0.17291666666666666, "generation_cost_usd": 0.4219955582, "ingestion": "2eb088c123fa", "judge": false, "judge_averages": {}, "judge_cost_usd": 0.0, "latency_p95_s": 80.1895, "manifest": "c9233c107604", "models": {"blind": "deepseek/deepseek-v4-flash-0731", "embeddings": "openai/text-embedding-3-small", "generation": "anthropic/claude-haiku-5.5", "judge": "google/gemini-4-hydrogen", "ocr": "google/gemini-3.1-flash-lite", "verification": "openai/gpt-oss-120b"}, "profile": "mixed", "prompts": {"difficulty_rubric": "64212bacd2cd", "generation": "da6d4e1a612c", "judge": "03b91c2fe417", "verification": "d24dc2fa7f02"}, "reason": null, "reference": false, "requested": 182, "run": "2026-12-07_dev_47c6db2c_nojudge", "spent_usd": 0.0007621099999999253, "stopped_for_budget": false, "tier": "dev", "version": "1.2.0"}
+diff --git a/evals/runner.py b/evals/runner.py
+index f8df1c7..57007b7 100644
+--- a/evals/runner.py
++++ b/evals/runner.py
+@@ -261,6 +261,8 @@ class _Evaluator:
+             format=entry.format,
+             requested=entry.options.count,
+         )
++        from quiztonic._timing import mark
++        mark(ev="doc", id=entry.id)
+         started = time.monotonic()
+         cache_before = self._cache.stats if self._cache is not None else None
+         slot_results: list[SlotResult] = []
+diff --git a/src/quiztonic/generation/graph.py b/src/quiztonic/generation/graph.py
+index 08387ec..1a6e6bb 100644
+--- a/src/quiztonic/generation/graph.py
++++ b/src/quiztonic/generation/graph.py
+@@ -23,6 +23,7 @@ from langgraph.runtime import Runtime
+ from langgraph.types import Send, TimeoutPolicy
+ 
+ from quiztonic.config import GenerationSettings
++from quiztonic._timing import timed
+ from quiztonic.domain.document import Passage
+ from quiztonic.generation.generator import batch_groups, generate_batch
+ from quiztonic.generation.nodes import (
+@@ -164,12 +165,12 @@ def build_graph(
+     blind_timeout = TimeoutPolicy(run_timeout=settings.blind_timeout_s + NODE_TIMEOUT_MARGIN_S)
+ 
+     slot = StateGraph(SlotState, context_schema=GenerationContext)
+-    slot.add_node("generate", generate, timeout=llm_timeout, error_handler=on_node_timeout)
+-    slot.add_node("precheck", run_prechecks)
+-    slot.add_node("verify", verify, timeout=llm_timeout, error_handler=on_node_timeout)
+-    slot.add_node("blind_check", blind_check, timeout=blind_timeout, error_handler=on_node_timeout)
+-    slot.add_node("accept", accept)
+-    slot.add_node("give_up", give_up)
++    slot.add_node("generate", timed("generate", generate), timeout=llm_timeout, error_handler=on_node_timeout)
++    slot.add_node("precheck", timed("precheck", run_prechecks))
++    slot.add_node("verify", timed("verify", verify), timeout=llm_timeout, error_handler=on_node_timeout)
++    slot.add_node("blind_check", timed("blind_check", blind_check), timeout=blind_timeout, error_handler=on_node_timeout)
++    slot.add_node("accept", timed("accept", accept))
++    slot.add_node("give_up", timed("give_up", give_up))
+     retry: list[str] = ["generate", "give_up"]
+     slot.add_conditional_edges(START, can_retry, retry)
+     slot.add_conditional_edges("generate", proceed_or_retry("precheck"), ["precheck", *retry])
+@@ -180,9 +181,9 @@ def build_graph(
+     slot.add_edge("give_up", END)
+ 
+     quiz = StateGraph(QuizState, context_schema=GenerationContext)
+-    quiz.add_node("plan", plan)
++    quiz.add_node("plan", timed("plan", plan))
+     quiz.add_node("solve_slot", slot.compile(name="solve_slot"))
+-    quiz.add_node("replan", replan)
++    quiz.add_node("replan", timed("replan", replan))
+     quiz.add_node("finalize", finalize)
+     quiz.add_edge(START, "plan")
+     quiz.add_conditional_edges("plan", dispatch, ["solve_slot", "finalize"])
+diff --git a/src/quiztonic/service.py b/src/quiztonic/service.py
+index 9d98be1..204c4f4 100644
+--- a/src/quiztonic/service.py
++++ b/src/quiztonic/service.py
+@@ -397,6 +397,8 @@ class QuizService:
+             on_document=on_document,
+             fetcher=self._fetcher,
+         )
++        from quiztonic._timing import mark
++        mark(ev="ingested")
+         run = get_current_run_tree()  # None when tracing is off
+         if run is not None:
+             run.add_metadata(
+@@ -427,6 +429,7 @@ class QuizService:
+             raise UpstreamUnavailable(
+                 "The embeddings provider did not index the document before the deadline."
+             ) from None
++        mark(ev="indexed")
+         focus = focus_passages(document, options.focus)
+         _, hard_as_medium = plannable_difficulty_counts(options.difficulty_counts(), focus)
+         if hard_as_medium:
+@@ -468,6 +471,7 @@ class QuizService:
+             # Safety net: the questions accepted so far are in the collector.
+             logger.warning("graph_hard_timeout", trace_id=trace_id)
+ 
++        mark(ev="graph_done")
+         if on_slots is not None:
+             on_slots(results)
+ 
+diff --git a/src/quiztonic/_timing.py b/src/quiztonic/_timing.py
+new file mode 100644
+index 0000000..d54cc45
+--- /dev/null
++++ b/src/quiztonic/_timing.py
+@@ -0,0 +1,29 @@
++import functools, inspect, json, os, time
++_PATH = os.environ.get("QT_TIMING")
++def mark(**kw):
++    if _PATH:
++        with open(_PATH, "a") as f:
++            f.write(json.dumps({"t": time.monotonic(), **kw}) + "\n")
++def timed(name, fn):
++    def info(state):
++        s = state.get("slot") if isinstance(state, dict) else None
++        return {"slot": getattr(s, "id", None), "attempt": state.get("attempt") if isinstance(state, dict) else None,
++                "diff": getattr(s, "difficulty", None), "repl": getattr(s, "replacement_of", None)}
++    if inspect.iscoroutinefunction(fn):
++        @functools.wraps(fn)
++        async def a(state, *args, **kwargs):
++            t0 = time.monotonic(); i = info(state)
++            try:
++                out = await fn(state, *args, **kwargs)
++                return out
++            finally:
++                mark(ev="node", node=name, t0=t0, ok=None, **i)
++        return a
++    @functools.wraps(fn)
++    def s(state, *args, **kwargs):
++        t0 = time.monotonic(); i = info(state)
++        try:
++            return fn(state, *args, **kwargs)
++        finally:
++            mark(ev="node", node=name, t0=t0, **i)
++    return s

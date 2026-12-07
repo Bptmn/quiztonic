@@ -12,6 +12,7 @@ from pydantic import BaseModel, SecretStr
 from quiztonic.config import Settings
 from quiztonic.domain.errors import CreditLimitReached, UpstreamUnavailable
 from quiztonic.generation.schemas import CandidateQuestion
+from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.ocr import PageTranscription
 from quiztonic.llm.openrouter import (
     OpenRouterStructuredModel,
@@ -54,9 +55,15 @@ def test_classify_upstream_error(status: int, expected: type[Exception]) -> None
     ("message", "expected"),
     [
         ('{"error": {"code": 403, "message": "Key limit exceeded"}}', CreditLimitReached),
+        ("Key limit exceeded (total limit)", CreditLimitReached),
         ("Insufficient credits for this request", CreditLimitReached),
         ("Your input was flagged by the moderation of the provider", UpstreamUnavailable),
         ("", UpstreamUnavailable),
+        # "limit" or "credit" alone is not a spent key (review of 2026-11-27).
+        ("Rate limit exceeded for this provider", UpstreamUnavailable),
+        ("The prompt is over the context length limit of this model", UpstreamUnavailable),
+        ("Access to this model is limited to approved accounts", UpstreamUnavailable),
+        ("Credit card verification required for this provider", UpstreamUnavailable),
     ],
 )
 def test_classify_403_is_a_credit_limit_only_when_the_message_says_so(
@@ -224,7 +231,9 @@ def test_build_model_set_uses_configured_models_and_temperatures() -> None:
     assert models.verification.model_id == "openai/gpt-oss-120b"
     assert models.judge.model_id == "google/gemini-4-hydrogen"
     assert models.generation._temperature == 0.7
-    assert models.verification._temperature == 0
+    assert isinstance(models.verification, HedgedModel)  # C-54
+    assert isinstance(models.verification.inner, OpenRouterStructuredModel)
+    assert models.verification.inner._temperature == 0
     assert models.judge._temperature == 0
 
 
@@ -303,7 +312,7 @@ def test_reasoning_effort_is_sent_only_when_set(
     monkeypatch: pytest.MonkeyPatch, effort: Any, expected: dict[str, str] | None
 ) -> None:
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     model = OpenRouterStructuredModel(
         model_id="vendor-a/model-x",
         api_key=SecretStr("sk-test"),
@@ -318,9 +327,14 @@ def test_reasoning_effort_is_sent_only_when_set(
         assert "reasoning" not in kwargs
 
 
+def _adapter(model: object) -> object:
+    """The OpenRouter adapter of a task model, inside the verification hedge (C-54)."""
+    return model.inner if isinstance(model, HedgedModel) else model
+
+
 def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPatch) -> None:
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     settings = Settings(
         _env_file=None,
         openrouter_api_key="sk-or-test",
@@ -328,7 +342,7 @@ def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPat
         reasoning={"verification": "low"},
     )
     models = build_model_set(settings)
-    for model in (models.generation, models.verification, models.judge):
+    for model in (models.generation, _adapter(models.verification), models.judge):
         model._runnable_for(CandidateQuestion)  # type: ignore[attr-defined]
     assert [c.get("reasoning") for c in _RecordingChat.calls] == [None, {"effort": "low"}, None]
 
@@ -336,7 +350,7 @@ def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPat
 def test_only_the_ocr_model_caps_its_output(monkeypatch: pytest.MonkeyPatch) -> None:
     # A vision model caught in a repetition loop would write, and bill, up to its own maximum.
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     settings = Settings(
         _env_file=None,
         openrouter_api_key="sk-or-test",
@@ -345,7 +359,7 @@ def test_only_the_ocr_model_caps_its_output(monkeypatch: pytest.MonkeyPatch) -> 
     )
     models = build_model_set(settings)
     assert models.ocr is not None
-    for model in (models.generation, models.verification, models.ocr):
+    for model in (models.generation, _adapter(models.verification), models.ocr):
         model._runnable_for(PageTranscription)  # type: ignore[attr-defined]
     assert [c.get("max_tokens") for c in _RecordingChat.calls] == [None, None, 4000]
 
@@ -387,7 +401,7 @@ async def test_other_tasks_ignore_the_finish_reason() -> None:
 
 def test_a_call_can_override_the_temperature(monkeypatch: pytest.MonkeyPatch) -> None:
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     model = OpenRouterStructuredModel(
         model_id="vendor/vision", api_key=SecretStr("sk-test"), temperature=0.0, provider={}
     )

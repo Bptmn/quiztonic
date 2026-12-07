@@ -1,0 +1,629 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-arbitration",
+ "order": {
+  "seed": 20261207,
+  "order": {
+   "ms-0001": "pass1=B",
+   "ms-0005": "pass1=B",
+   "ms-0007": "pass1=B",
+   "ms-0019": "pass1=A",
+   "ms-0021": "pass1=B",
+   "ms-0022": "pass1=A",
+   "ms-0023": "pass1=A",
+   "ms-0026": "pass1=A",
+   "ms-0039": "pass1=B",
+   "ms-0041": "pass1=A",
+   "ms-0042": "pass1=B",
+   "ms-0044": "pass1=A",
+   "ms-0057": "pass1=B",
+   "ms-0062": "pass1=B",
+   "ms-0063": "pass1=A",
+   "ms-0068": "pass1=A",
+   "ms-0072": "pass1=A",
+   "ms-0078": "pass1=A",
+   "ms-0080": "pass1=A",
+   "ms-0082": "pass1=B",
+   "ms-0116": "pass1=B",
+   "ms-0138": "pass1=B",
+   "ms-0140": "pass1=B",
+   "ms-0143": "pass1=A",
+   "ms-0144": "pass1=A",
+   "ms-0146": "pass1=B",
+   "ms-0153": "pass1=B",
+   "ms-0155": "pass1=B",
+   "ms-0156": "pass1=A",
+   "ms-0157": "pass1=A",
+   "ms-0160": "pass1=A",
+   "ms-0161": "pass1=A",
+   "ms-0165": "pass1=B",
+   "ms-0167": "pass1=A",
+   "ms-0170": "pass1=B",
+   "ms-0182": "pass1=B"
+  }
+ },
+ "labels": {
+  "ms-0039": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: 'quand l'air chaud du large rencontre l'eau froide du courant, un brouillard épais recouvre les îles presque chaque matin', the current being cold and running along the islands (first sentence of L00009): B true. D inverts warm and cold; A contradicted (summers are dry, L00009); C (the salty waters of L00011) is not the cause L00009 gives.",
+   "comment": "Neither in full: level as A, because B is matched to the fog sentence by its words, and support as B, because the quote establishes the warm-air/cold-water cause and 'qui longe les côtes' only describes the current it names (D shares that clause).",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "The fog sentence of L00009 states the cause, the stem asks for it directly, and B is matched to it by 'air chaud', 'du large' and 'eau froide' (D swaps them), so it is recognition of one sentence; hesitated with medium (a, d) for 'qui longe les côtes', took the lower level."
+  },
+  "ms-0041": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: the verrine survives only above 38 g/l; 'en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison': C true. A contradicted (it flowers in winter, L00015); B contradicted (it dies); D contradicted (translucent stems are its normal state, L00015, and it dies).",
+   "comment": "B: C keeps the words of the L00015 sentence (tiges, noir-, saison) with light synonyms, so easy fits and the tie-break rule takes the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00015"
+   ],
+   "level_rationale": "One sentence of L00015 gives the outcome, the stem asks for it directly through 'seuil', and C is matched by 'tiges', 'noir' and 'saison' with near synonyms (disparaît, unique), so it is recognition; hesitated with medium (a), took the lower level."
+  },
+  "ms-0042": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: dried and burnt verrine stems give an ash, and 'Mélangée au sable fin des plages de Calbe, cette cendre permet de fabriquer un verre légèrement laiteux': B true. A (sea salt), C (lagoon sand with raw stems) and D (fresh stems cooked in salty water) contradicted by L00017.",
+   "comment": "B: the process sits in two consecutive sentences and only B contains 'cendre', so easy fits; the quote establishes the ash-and-sand mixing, 'issue de tiges brûlées' only identifying the 'cette cendre' it names, so support is yes.",
+   "level": "easy",
+   "level_features": [
+    "L00017"
+   ],
+   "level_rationale": "Two consecutive sentences of L00017 state the process, the stem echoes 'légèrement laiteux', and B is matched by 'cendre', 'tiges brûlées' and 'sable fin', so it is recognition, not rewording or wider linking."
+  },
+  "ms-0044": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: in winter 1743 a sandbank formed in a storm diverts the salty waters westward along the northern islands while the southern lagoons receive much fresher water, and the salinity at Port-Hélice falls to 31 g/l: C true. A contradicted (the waters went to the northern islands, no island was carried away); B and D are later consequences (L00029), not causes.",
+   "comment": "A: C copies the cause sentence of L00027 (banc de sable, dévie, eaux salées, vers l'ouest, lagunes du sud) with the effect in the next sentence, so easy fits; B's point about distractors that invert the order of events concerns the wrong options, not the correct one.",
+   "level": "easy",
+   "level_features": [
+    "L00027"
+   ],
+   "level_rationale": "The cause and its effect are two consecutive sentences of L00027 and C is matched to the cause by its words, 'loin des lagunes du sud' restating a clause of the same sentence; hesitated with medium (b) because no connective marks the cause, took the lower level."
+  },
+  "ms-0116": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L02018-L02024: the plea that the Master of the Sacred College had sanctioned the book was inadmissible, since if he was unaware of the warning received sixteen years before (the 1616 injunction, L02017-L02018), it was Galileo's duty to draw his attention to it: D true. A contradicted (the book was submitted to his inspection again and again, L02020-L02021; L01901); B contradicted (he inspected and sanctioned it, L02019-L02021, and another reason is given); C reverses the duty.",
+   "comment": "A: D rewords the duty sentence ('responsible for alerting' for 'duty ... to have drawn his attention') while C shares its surface words with the duty reversed, so matching words does not single D out; one paragraph, so not hard.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "Finding D requires understanding the reason the conditional of L02021-L02024 gives for rejecting the plea, stated in other words in both stem and option, and linking 'sixteen years previously' to the 1616 decree two sentences earlier, which is more than matching words; it all sits in one paragraph."
+  },
+  "ms-0019": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00009: new oceanic crust forms at the ridges and moves away on both sides (also L00027: plates move apart at mid-ocean ridges and rising magma creates new crust); L00047 gives the same age pattern as evidence. B true. A denies the motion of L00009; C has no basis (new crust comes from magma, L00027); D: crust sinks at subduction zones (L00021, L00029), not at ridges. The quote gives only the age pattern, not the spreading B states.",
+   "comment": "A: the stem already gives the age pattern, so L00047 is not needed and the 'each fact needed' condition of hard fails; applying the spreading mechanism of one paragraph to the observation is medium (c).",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c"
+   ],
+   "level_rationale": "The student applies the seafloor-spreading mechanism of L00009 (or L00027) to the observation the stem gives and infers what it implies, which is more than recognition; one paragraph suffices, so it is not hard."
+  },
+  "ms-0021": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: photosynthesis is at the origin of atmospheric dioxygen; cyanobacteria began releasing it in large quantity, which transformed the composition of the air and allowed aerobic respiration: B true. A says impoverished, C carbon dioxide; D contradicted by L00007 (glucose is made from carbon dioxide and water).",
+   "comment": "B: one sentence gives the consequence and B is matched by 'dioxygène', 'air' and 'respiration aérobie', 'enrichi' being an immediate reading of 'en libérer en grande quantité', so the tie-break takes easy.",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "The last sentence of L00009 states the consequence, the stem asks for it directly, and B is matched by its words, telling 'enrichi' from 'appauvri' needing only 'en libérer en grande quantité'; hesitated with medium (a), took the lower level."
+  },
+  "ms-0022": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00013: the 'petits orifices' (stomata) open and close thanks to guard cells and let carbon dioxide in but also water vapour out, 'c'est pourquoi la plante doit trouver un équilibre entre ses besoins en dioxyde de carbone et le risque de se déshydrater': B true. A is the carotenoids' role (L00015); C is the phloem's (L00013); D contradicted (the xylem carries water up, L00013).",
+   "comment": "A: 'petits orifices' is the text's own wording, not a rewording as B says, and the purpose is stated with 'c'est pourquoi' in consecutive sentences that B matches by 'dioxyde de carbone' and 'vapeur d'eau', so easy fits.",
+   "level": "easy",
+   "level_features": [
+    "L00013"
+   ],
+   "level_rationale": "Two consecutive sentences of L00013 state the opening and closing and the trade-off they serve, the stem asks for it in the text's words, and B is matched by 'dioxyde de carbone' and 'vapeur d'eau'; hesitated with medium (b), took the lower level."
+  },
+  "ms-0023": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00021: chlorophyll captures light energy, which breaks water molecules (photolysis) and releases dioxygen; 'Le dioxygène rejeté par les plantes provient donc de l'eau': B true. A, C, D contradicted by L00021-L00023 (NADPH and ATP are products of the light phase; chlorophyll absorbs light, not dioxygen).",
+   "comment": "A: the stem copies the 'donc' sentence and B the sentence before it (casser des molécules d'eau, libère du dioxygène), so easy fits; the quotes establish the answer, 'la lumière' only naming what the quote calls 'cette énergie', so support is yes.",
+   "level": "easy",
+   "level_features": [
+    "L00021"
+   ],
+   "level_rationale": "The cause is the sentence just before the 'donc' sentence the stem copies, and B is matched to it by 'casse', 'molécules d'eau' and 'libérant de l'oxygène', so it is recognition across two consecutive sentences."
+  },
+  "ms-0026": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: in the northern hemisphere atmospheric carbon dioxide falls slightly each summer, when vegetation is most active, and rises again in winter; photosynthesis takes in carbon dioxide (L00007): C true. A, B, D are not the explanation the document gives and are ruled out by it.",
+   "comment": "A: the stem copies L00039 and only C matches its words 'végétation' and 'active' in summer; the uptake by photosynthesis that C adds is an immediate reading, so the tie-break takes easy.",
+   "level": "easy",
+   "level_features": [
+    "L00039"
+   ],
+   "level_rationale": "One sentence of L00039 ties the summer fall to the most active vegetation, the stem copies it, and C is matched by 'végétation, très active en été'; hesitated with medium (b) for 'absorbe davantage de carbone par photosynthèse', took the lower level."
+  },
+  "ms-0001": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00007: the first two orders (clergy and nobility) enjoy privileges, notably fiscal, while the third estate bears most of the taxes; 'Cette inégalité nourrit un profond ressentiment': C true ('exemptés' renders the fiscal privileges). A and B invert who pays and who is privileged; D contradicted (more than nine French in ten are in the third estate).",
+   "comment": "A: the stem copies 'profond ressentiment' and C keeps 'l'essentiel de l'impôt' from the preceding sentence, so easy fits; 'exemptés' for 'privilèges, notamment fiscaux' is a light rewording, hence the tie-break.",
+   "level": "easy",
+   "level_features": [
+    "L00007"
+   ],
+   "level_rationale": "The inequality and the resentment it feeds are two consecutive sentences of L00007 joined by 'Cette inégalité', and C is matched by 'l'essentiel de l'impôt'; hesitated with medium (a, b), took the lower level."
+  },
+  "ms-0005": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00027: the Parisian women set off from the markets 'pour réclamer du pain' and marched on Versailles: D true. B contradicted (they brought the royal family back to Paris, to the Tuileries); A and C are other events (L00025).",
+   "comment": "A: one sentence gives the purpose and D keeps 'réclamer', with 'de quoi se nourrir' for 'du pain' a trivial rewording, so the tie-break takes easy.",
+   "level": "easy",
+   "level_features": [
+    "L00027"
+   ],
+   "level_rationale": "The stem copies the date and the march of L00027 and asks for its purpose, stated there as 'pour réclamer du pain', and D is matched by 'réclamer' with a trivial synonym; hesitated with medium (a), took the lower level."
+  },
+  "ms-0007": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00035: 'Cette fuite détruit la confiance que beaucoup de Français plaçaient en lui, car elle prouve qu'il n'adhère pas à la Révolution': B true. A is not the reason given (the Champ-de-Mars shooting comes after, in July 1791); C contradicted (the Convention dates from 1792, L00039); D contradicted (he was arrested at Varennes).",
+   "comment": "A: the cause is stated with 'car' in one sentence the stem copies, and B keeps its frame with two near synonyms (révélait, ne se ralliait pas), so easy fits.",
+   "level": "easy",
+   "level_features": [
+    "L00035"
+   ],
+   "level_rationale": "One sentence of L00035 states the cause with 'car', the stem copies it, and B is matched by 'qu'il ne ... pas à la Révolution' with near synonyms; hesitated with medium (a), took the lower level."
+  },
+  "ms-0182": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L01083: the translation prompt tells the AI not to modify commands, parameters, file names or code extracts, i.e. to keep them identical to the original (A true; L01092 is Thomas's request not to touch technical blocks). B contradicted by L01089 and L01092 (commands must be checked, he rereads, technical validation stays indispensable); C and D contradicted by L01083 (nothing technical may be changed) and L01086 (a complete translation).",
+   "comment": "B: option A restates the prompt instruction of L01083 by its words, the 'purpose' being that instruction itself, so no relation has to be understood; I hesitated with medium (d) because the stem's 'blocs techniques' comes from L01092, and took the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L01083"
+   ],
+   "level_rationale": "Option A matches the single prompt sentence of L01083 by its words (ne pas modifier commandes, paramètres, extraits de code) and the stem's 'why' needs nothing beyond that instruction, so it is recognition rather than medium."
+  },
+  "ms-0078": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00021 (last sentence): the clergy had suffered most from the attacks of the 18th century and its obliged role was moderation and the spirit of peace, 'aussi' it offered a mediation (B true). A and D describe the nobility (L00023-L00025: valour, threats, doubting its rights less, not bound to moderation). C false: the clergy voted separate verification (L00021), set traps for the third estate (L00027) and held back the members who wanted to join (L00029).",
+   "comment": "neither: options as both, support partial as A because the quote omits the 18th-century attacks that option B also asserts (an earlier clause of L00021), and level easy as B because one sentence of L00021 gives the cause with an explicit 'aussi' and B reuses its words.",
+   "level": "easy",
+   "level_features": [
+    "L00021"
+   ],
+   "level_rationale": "The cause is stated in one sentence of L00021 with an explicit connective ('aussi, comme on vient de le voir, il offrit une espèce de médiation') and option B reuses its words (rôle, modération, paix, attaques, siècle); the contrast with the nobility only serves to discard distractors, so it is not medium."
+  },
+  "ms-0080": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00043: the commons, exposed to popular disfavour if they seemed indifferent to the clergy's proposal on the people's misery, returned ruse for ruse and invited the clergy to the great hall (B true). A false: both first orders had already renounced their pecuniary privileges (L00029); C false: the court's plan (L00039) plays no part in this answer; D false: the commons always demanded a common verification (L00019, L00029).",
+   "comment": "B: the motive sits in one sentence of L00043 and option B is matched to it by 'paraître indifférentes'; I hesitated with medium (a, b) because the cause is carried by a participial clause and 'défaveur populaire' is reworded as losing the people's support, and took the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00043"
+   ],
+   "level_rationale": "One sentence of L00043 gives the commons' motive and option B echoes it by its words ('paraître indifférentes'), the rewording of 'défaveur populaire' being too light to require more than recognition."
+  },
+  "ms-0082": {
+   "options": [
+    "undetermined",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00069: 'Le danger était égal pour toutes deux. La dernière résolution nuisait autant au roi qu'aux premiers ordres' (C true). A undetermined: the clergy's vote to join (L00067) is narrated right before 'Ce moment devait amener la réconciliation', and the court later acts to prevent that union (L00075), so the document neither gives nor excludes it as a cause. B false: the parlement's offer is part of the reaction that follows ('Aussitôt', L00069). D false: Necker's plan comes later still (L00071).",
+   "comment": "A: option A cannot be ruled out without doubt, since 'ce moment' (L00069) follows directly the clergy's vote (L00067) and the court then tries to stop that union (L00075); the question therefore has an ambiguous distractor.",
+   "level": "easy",
+   "level_features": [
+    "L00069"
+   ],
+   "level_rationale": "Two consecutive sentences of L00069 state the reason (equal danger, the resolution harming the king as much as the first orders) and option C rewords them closely, so recognition suffices."
+  },
+  "ms-0138": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00072: HTTP redirects are best, but without control of the server use a meta element with http-equiv set to Refresh in the head, and on display the browser goes to the URL (D true). C is impossible without server control (L00072), and HTTP is not the only method (L00065). A and B are not redirection methods: the only alternatives are meta and JavaScript (L00065-L00068).",
+   "comment": "B: the developer case is the document's own condition ('vous n'avez pas le contrôle du serveur') restated, not a new example, and option D repeats the words of L00072, so it is recognition rather than an application (c).",
+   "level": "easy",
+   "level_features": [
+    "L00072"
+   ],
+   "level_rationale": "Two consecutive sentences of L00072 state the situation and the solution, and option D matches them by its words (meta, http-equiv, Refresh, en-tête, serveur), so nothing beyond recognition is needed."
+  },
+  "ms-0140": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00133-L00135: after an unsafe request (PUT, POST, DELETE) the server can return a 303 to a page, and on reload only that page is shown again, without replaying the unsafe requests (A true; L00049 adds that a 303 prevents a refresh from re-triggering the operation). C contradicted by L00135 and L00049; B and D contradicted by 'seule cette page est ré-affichée' (L00135).",
+   "comment": "B: option A restates the sentence of L00135 almost word for word ('seule ... ré-affichée, sans rejouer'), and seeing an order form as an unsafe request is immediate, so spotting suffices; I hesitated with medium (c) for the order-form example and took the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00135"
+   ],
+   "level_rationale": "The answer is the second sentence of L00135, which option A repeats almost verbatim with the stem's own nouns (confirmation page, order request), so recognition suffices and the light application to an order form does not make it medium."
+  },
+  "ms-0143": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00047: metadata can take many forms, from free text (e.g. a README file) to standardised, structured, machine-readable content (A true). B and D contradicted by L00047 (a README is a form of metadata). C ruled out: L00045 has metadata describe physical and digital objects alike, and L00047 ties no form to either.",
+   "comment": "A: the two groups are the two ends of L00047 (its own README example and standardised machine-readable content), not a new example, and option A reuses its words, so it is recognition.",
+   "level": "easy",
+   "level_features": [
+    "L00047"
+   ],
+   "level_rationale": "Option A matches the single sentence of L00047 by its words (free text, standardised, structured) and the stem's case reuses that sentence's own example (README), so it is not an application to a new case."
+  },
+  "ms-0144": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00079-L00081: access requires a direct download link for open access, or contact information of the data manager for mediated access (B true). D excluded by the stem itself (no direct download; L00080 is the open-access branch). A (L00088, reading the data) and C (L00074, value of the data) serve other purposes than access.",
+   "comment": "A: one list sentence (L00079-L00081) offers two access items, the stem's 'no file can be downloaded directly' rules out the first by its words and option B repeats the second, so it is recognition; I hesitated with medium (a) because 'restricted' rewords 'mediated', and took the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00081"
+   ],
+   "level_rationale": "The item is stated in the single sentence of L00079-L00081 and option B matches L00081 by its words (contact information, data manager); setting aside the download branch uses the stem's own words, so it is not medium."
+  },
+  "ms-0146": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00134-L00135: technical metadata is the information a person or an application needs to read the data, e.g. how the data set is set up and which formats and versions of formats are used (C true). A (L00140), B (L00136-L00137) and D (L00130-L00131) cover citation, access and discovery.",
+   "comment": "B: the need is phrased in the words of L00134-L00135 (formats, versions, reading the data) and option C repeats them, so it is a lookup, not an application to a new case; the software part also fits preservation metadata (L00139), which is not offered, so C stays the best fit.",
+   "level": "easy",
+   "level_features": [
+    "L00134",
+    "L00135"
+   ],
+   "level_rationale": "The stem's need repeats the example of L00135 ('What formats, and versions of formats, are used?') and option C uses the same words, so matching one entry of the list suffices and no definition has to be applied to a new case."
+  },
+  "ms-0160": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00151: criticality is estimated by asking what the consequences of a loss, unavailability, leak or malicious change of each datum would be for the company or its clients, and L00152 adds that critical items are protected first: B true. A and C name purposes the document never ties to criticality (C is the access-rights measure of L00166); D contradicted by L00164 (offline backup at least once a month).",
+   "comment": "Followed A: B is matched to L00151 by its own words (perte, fuite, conséquences, l'entreprise ou ses clients), so the easy definition fits fully and the lower level wins.",
+   "level": "easy",
+   "level_features": [
+    "L00151"
+   ],
+   "level_rationale": "L00151 states the criterion in one sentence and B reuses its words, so recognising that sentence is enough; recasting the question to ask as a purpose adds no real step."
+  },
+  "ms-0161": {
+   "options": [
+    "undetermined",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00252: regulations must be examined as early as possible despite uncertainty on the target, 'En effet' some requirements could force a complete redesign or set limits incompatible with the initial goals: B true. A: L00250 lists loss of market access as a risk but says nothing of when it occurs, so 'surtout après la phase de développement' is not settled. C contradicted by L00252 ('malgré les possibles incertitudes sur la cible'); D contradicted by L00248 ('contrôle a posteriori').",
+   "comment": "Followed A: on option A the timing claim is a nuance the document lacks (undetermined, not contradicted), and on level the cause is explicit and copied, so nothing beyond recognition is needed.",
+   "level": "easy",
+   "level_features": [
+    "L00252"
+   ],
+   "level_rationale": "The stem paraphrases the recommendation and the reason follows in the next sentence with 'En effet'; B copies that sentence's words (exigences, revoir, design/conception technique, limitations incompatibles avec les objectifs initiaux), so two consecutive sentences and word matching suffice."
+  },
+  "ms-0165": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00557: set up rollback mechanisms in case of incident (blue/green, rolling update, canary testing); going back to the previous working version when a release fails is what such a rollback does, so B is deduced at once: true. A is the six-monthly account review (L00539), C the limit on human admin accounts (L00537, L00521), D the demonstrator talks with the client's RSSI (L00503): none is the purpose of rollback.",
+   "comment": "Followed A: unlike the easy items of this batch, the correct option cannot be matched to the line by any of its words; close to easy, since the stem itself repeats L00557's words.",
+   "level": "medium",
+   "level_features": [
+    "a"
+   ],
+   "level_rationale": "L00557 only names the mechanism and gives no purpose; B shares none of its words (revenir, version stable, mise en production échoue), so the student must understand what 'retour arrière en cas d'incident' achieves, which is the fact stated in other words rather than a match."
+  },
+  "ms-0167": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00734: ensure the reversibility of Cloud services in case of a wish to change provider, and avoid provider-specific features, notably security ones: D true, B contradicted. A contradicted by L00709 (the user must configure the service and complete its security). C contradicted by L00730 (choose hosting according to data criticality).",
+   "comment": "Followed A: the only reworded element is 'captive' in the stem, a light step to 'changer de fournisseur' in the same sentence; hesitating, the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00734"
+   ],
+   "level_rationale": "D repeats L00734 almost word for word (réversibilité, changer de fournisseur), and the stem's goal of not being captive of a provider points straight to that sentence's own condition, so recognition suffices."
+  },
+  "ms-0170": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00909: with 'Je choisis la French Tech', the Mission French Tech pushes French public and private actors to adopt start-up solutions, to strengthen the start-ups' economic performance while ensuring the adopters' economic security: C true. A is French Tech Tremplin (L00911, which does not say 'financer'), B the DGA maturity level (L00925), D the DGSI 'flashs ingérences' (L00895).",
+   "comment": "Followed B: no other option shares C's distinctive words, so word matching to L00909 is enough and the easy definition fits fully.",
+   "level": "easy",
+   "level_features": [
+    "L00909"
+   ],
+   "level_rationale": "One sentence states both goals and C is matched to it by its words (renforcer la performance économique, tout en, sécurité économique); resolving 'ces dernières' and 'les premières' is ordinary reading of that sentence and is not needed to pick C."
+  },
+  "ms-0153": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00089: the constitution of the corpus depends on the problématique, the hypotheses, the methodological approach and the possibilities of access to the data: B true. D contradicted by L00093 (relevance, not mere accumulation of data). A and C are not among the criteria, and C's 'seules' national statistics clash with the varied materials of L00095.",
+   "comment": "Followed B: the answer is the rule itself, not a conclusion drawn for the doctoral student's situation, so feature c is only nominal.",
+   "level": "easy",
+   "level_features": [
+    "L00089"
+   ],
+   "level_rationale": "The case is a wrapper: the stem asks what the 'constitution de son corpus' rests on, the words of L00089, and B copies that sentence's list, so no application of the rule to the case is required."
+  },
+  "ms-0155": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00179: the problématique is the 'fil directeur' of the research and orients the choice of hypotheses, collection methods and analysis: B true. C (no influence on earlier steps) and D (hypotheses made useless) contradicted by L00179 and L00187; A (authors fixed regardless of the questions) has no basis and runs against L00149.",
+   "comment": "Followed B: the stem does not name the problématique, but its wording points to L00179 itself and the option is near-verbatim; hesitating, the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00179"
+   ],
+   "level_rationale": "B reproduces the two consecutive sentences of L00179 (fil directeur/conducteur, oriente le choix des hypothèses, des méthodes de collecte, analyse), and the stem's 'formulation précise de son questionnement' echoes that same line ('Quelle formulation permet d'organiser l'ensemble de ces interrogations ?'), so recognition is enough."
+  },
+  "ms-0156": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00205: the invalidation of a hypothesis opens new paths of explanation (L00203: hypotheses are confirmed or invalidated during the survey): B true. A contradicted by L00187 (a hypothesis is not an established result). C: translating hypotheses into variables (L00191) has nothing to do with invalidation, ruled out. D contradicted by L00205 (invalidation, not confirmation).",
+   "comment": "Followed A: the consequence is stated outright and the shared key word lets the student pick B by matching, so the light rewording does not lift it to medium; hesitating, the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00205"
+   ],
+   "level_rationale": "One sentence states the consequence the stem asks for, and B is matched to it by its key word (explication) with light rewording (nouvelles pistes -> d'autres explications possibles)."
+  },
+  "ms-0157": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "undetermined"
+   ],
+   "support": "yes",
+   "rationale": "L00269: the researcher must watch the gaps between expected and collected data, which may require methodological adjustments or stating the limits of the research: B true. A contradicted by L00267 ('tout au long') and L00271 (quality checked during the survey). C contradicted by L00269, L00083 and L00295 (unexpected results are examined, not removed). D: hypotheses may be reformulated after results (L00053, L00311), so it is not contradicted, but it is not what L00269 asks: undetermined.",
+   "comment": "Followed A: the questionnaire case is the very situation L00269 describes and the answer is the rule's own words, so feature c is nominal.",
+   "level": "easy",
+   "level_features": [
+    "L00269"
+   ],
+   "level_rationale": "The stem restates the situation of L00269 with its words (attendues, recueillies, vigilance méthodologique) and B copies the next sentence (ajustements méthodologiques, préciser les limites de la recherche), so two consecutive sentences and matching suffice."
+  },
+  "ms-0057": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00005: of the generation after Champollion, E. de Rougé worked in Paris on grammar, Chabas in the provinces at Chalon-sur-Saône mainly on deciphering texts, Mariette abroad in Egypt on exploring the soil and clearing monuments: A true, B and C false. Pierret belongs to the next generation and was curator at the Louvre in Paris (L00005): D false.",
+   "comment": "Followed A: the clues are not near-verbatim and Mariette is also outside the capital, so the comparison in L00005 must be understood, not spotted.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "Every clue of the stem is reworded (hors de la capitale for en province, lecture des inscriptions for déchiffrement des textes, fouilles for exploration du sol), the word 'inscriptions' actually sits in Mariette's clause, and the student must use the sentence's contrast between the three scholars plus the generation list, so word matching would not find Chabas; all of it lies in one paragraph."
+  },
+  "ms-0062": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: as Mariette's health worsened, one feared he would suddenly disappear, leaving vacant in Egypt a post France had an interest in keeping: A true. B contradicted (the Sérapéum and the Mastabas were published only after him), C contradicted (1867 marked the peak of his credit), D contradicted (Abydos, 3 vols 1869-1880, was published; he gave up excavations, not publication).",
+   "comment": "Followed B: the cause is stated outright in one clause and the option keeps its key word, so the light rewording does not reach medium; hesitating, the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00017"
+   ],
+   "level_rationale": "The stem mirrors the clause ('l'on craignit de le voir disparaître') and A rewords its cause only lightly (place -> poste, la France -> Paris) while keeping 'conserver', so recognising one clause is enough."
+  },
+  "ms-0063": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: Mariette had mainly dug to enrich the Boulaq museum; Maspero thought the time had come to organise a Service des antiquités more methodically: B true. A contradicted (exploration progressed despite the Arabi revolution, same line). C and D cite measures Maspero then took (calling back the foreigners Mariette had excluded, the Alexandria museum), not the reason, with added claims (faster clearing; 'durablement' against 'sans succès').",
+   "comment": "Followed A: B mirrors both clauses of the one sentence, so the implicit cause need not be inferred. Note the stem's 'créer' is loose: Mariette had founded the Service (L00005) and Maspero reorganised it; this does not change the answer.",
+   "level": "easy",
+   "level_features": [
+    "L00017"
+   ],
+   "level_rationale": "The stem's 'Service des antiquités' leads to a single sentence whose two clauses B restates with their words (fouilles, surtout, Boulaq, méthodique), so recognising that sentence suffices even though the causal link is a juxtaposition."
+  },
+  "ms-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00029: Maspero had noticed that most works of the masters since Champollion were lost in small-print books or long-vanished reviews, so he resolved to seek them out and gather them in a collection accessible to all, the Bibliothèque égyptologique named in the previous sentence: C true. B is his separate Histoire des peuples de l'Orient classique (same line); A and D concern Amélineau's Abydos digs (L00027).",
+   "comment": "Followed A: the purpose is stated outright with 'donc' and copied, so linking the observation to the decision inside one sentence is not a medium step.",
+   "level": "easy",
+   "level_features": [
+    "L00029"
+   ],
+   "level_rationale": "Two consecutive sentences name the Bibliothèque and give its purpose, and C reuses their words (réunir dans une collection accessible, disparus), so recognition is enough."
+  },
+  "ms-0072": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00033: the move to Mounira went well, but the worries of the operation and the trouble it caused in recruitment stopped the important digs: C true. A contradicted (the works owed their success to the collaboration of the Service and the Mission, same line); B is the Cairo Museum's terraces (L00035), unrelated to the Institut's digs; D contradicted (Chassinat gave the École de Droit français shelter on the Mounira land).",
+   "comment": "Followed A: the cause is stated outright and the shared key word lets the student pick C by matching; hesitating over the reworded first half, the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00033"
+   ],
+   "level_rationale": "One clause states the cause the stem asks for, and C is matched to it by its key word (recrutement) with light rewording (soucis de l'opération -> mobilisé la direction, trouble -> perturbé)."
+  }
+ }
+}

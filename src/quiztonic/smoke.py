@@ -2,9 +2,9 @@
 
 ``uv run --env-file .env python -m quiztonic.smoke`` checks, for real and for a few
 thousandths of a dollar, that each model answers the structured output of its task and that
-OpenRouter returns its cost. It renders the real prompts, so it sits above ``generation``; it
-used to live in ``llm.openrouter``, which then imported ``generation`` (a cycle between
-packages). Never traced (DESIGN section 14).
+OpenRouter returns its cost. It renders the real prompts, so it imports ``generation`` and
+lives outside ``llm``, which must not depend on it (the layering in
+docs/architecture.md#layering-rule). Never traced (docs/operations.md#5-langsmith-traces).
 """
 
 import asyncio
@@ -30,6 +30,7 @@ from quiztonic.png import encode_png
 # One call per task: generous, since the line reports the duration instead of failing.
 SMOKE_TIMEOUT_S = 90
 
+# A tiny French document: the prompts are rendered for a French quiz, the product's main case.
 _SMOKE_PASSAGE = (
     '<passage id="p-0001" page="1">La photosynthèse est le processus par lequel les plantes '
     "vertes convertissent la lumière du soleil, l'eau et le dioxyde de carbone en glucose et en "
@@ -40,6 +41,8 @@ _SMOKE_PASSAGE = (
 
 @dataclass(frozen=True)
 class SmokeResult:
+    """Outcome of one smoke call, printed as one aligned line."""
+
     task: str
     model_id: str
     outcome: str
@@ -89,6 +92,7 @@ async def smoke_model(
 
 
 def _smoke_messages() -> dict[str, tuple[type[BaseModel], list[BaseMessage]]]:
+    """Expected schema and rendered prompt per task, on the same sample passage."""
     definition = DIFFICULTY_DEFINITIONS["easy"]
     generation = render(
         "generation",
@@ -159,6 +163,7 @@ if __name__ == "__main__":
         raise SystemExit("usage: python -m quiztonic.smoke")
     from langsmith.run_helpers import tracing_context
 
-    # A diagnostic, not a quiz: never traced, whatever LANGSMITH_TRACING says (DESIGN section 14).
+    # A diagnostic, not a quiz: never traced, whatever LANGSMITH_TRACING says
+    # (docs/operations.md#5-langsmith-traces).
     with tracing_context(enabled=False):
         asyncio.run(_smoke())

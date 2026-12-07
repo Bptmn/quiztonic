@@ -1,4 +1,8 @@
-"""Generator call: zone context (plus related passages for hard slots) to a candidate question."""
+"""Generator call: zone context (plus related passages for hard slots) to a candidate question.
+
+Also the single source of the difficulty definitions (F-10) that the generation,
+verification and judge prompts render.
+"""
 
 import hashlib
 import json
@@ -10,26 +14,46 @@ from langchain_core.messages import BaseMessage
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
-from quiztonic.generation.planner import Slot, zone_context
+from quiztonic.generation.planner import Slot, overlapping_neighbours, zone_context
 from quiztonic.generation.runtime import GenerationContext
-from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion
-from quiztonic.llm.prompts import render, with_cache_breakpoint
+from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion, HardCandidateQuestion
+from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_system_section
 
+# Passages retrieved near the zone's centroid for a hard slot, the material of its second fact.
 RELATED_PASSAGES_K = 3
-ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
+# docs/retrieval.md#coverage-plan: 6 000 estimated tokens of 4 characters.
+ZONE_CONTEXT_MAX_CHARS = 24_000
 
-# PRD F-10 definitions (easy and medium verbatim, hard made operational), the single source of
-# the difficulty rubric: the generation prompt renders all of them (DIFFICULTY_RUBRIC), the
-# verification and judge prompts the target level's text only.
+# F-10 definitions (C-48, docs/research/difficulty-levels.md): what the learner must
+# do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the
+# report can check. The single source of the difficulty rubric: the generation prompt renders
+# all of them (DIFFICULTY_RUBRIC), the verification and judge prompts the target level's text
+# only. No definition names another level: when one did, the verifier judged questions against
+# the level it named.
 DIFFICULTY_DEFINITIONS: dict[Difficulty, str] = {
-    "easy": "recall of one explicit fact stated in a single passage",
-    "medium": "comprehension or application (rephrasing, an example)",
+    "easy": (
+        "recognition of one fact that the passages state explicitly in one sentence (two "
+        "consecutive sentences at most): the stem asks for that fact directly and the correct "
+        "option may reuse the sentence's words; no rephrasing, no second fact and no conclusion "
+        "is needed"
+    ),
+    "medium": (
+        "comprehension or application of one passage: the learner must understand the passage, "
+        "not spot its words, through at least one of (a) the fact stated in other words (the "
+        "stem and the correct option copy at most four consecutive words of the passage, names "
+        "and technical terms aside), (b) a relation the passage explains (cause, consequence, "
+        "purpose, comparison or order), (c) a new example or application of a rule or "
+        "definition the passage gives, (d) linking two or more sentences of the passage. One "
+        "passage establishes the answer; a second cited passage may only be its overlapping "
+        "neighbour"
+    ),
     "hard": (
-        "inference or synthesis across several passages, or a fine distinction between close "
-        "notions: answering needs facts from at least two different passages combined, or a "
-        "conclusion that follows from the passages without being stated, or a precise contrast "
-        "between close notions that the passages explain separately. A question whose correct "
-        "option restates a single sentence is not hard, whatever the framing of the stem"
+        "analysis across passages: the learner must combine at least two facts that sit in at "
+        "least two distinct, non-overlapping passages, as a chain of facts, a conclusion that "
+        "no sentence states, or a fine distinction between close notions explained in "
+        "different passages; each of these passages is needed. A conclusion drawn inside a "
+        "single passage does not qualify, and the correct option never restates a single "
+        "sentence"
     ),
 }
 DIFFICULTY_RUBRIC = "\n".join(
@@ -86,11 +110,16 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
     passages = zone_context(ctx.document, zone, window_rng, max_chars=ZONE_CONTEXT_MAX_CHARS)
     related_ids: list[str] = []
     if slot.difficulty == "hard":
+        # A related passage does not overlap the zone when the focus allows it: with a main
+        # passage, it gives the hard question the two distinct passages its precheck asks for
+        # (C-48). A tiny focus may hold only the zone's neighbours: they still serve.
+        centroid = ctx.index.centroid(zone.passage_ids)
+        zone_ids = set(zone.passage_ids)
+        neighbours = overlapping_neighbours(ctx.document, zone.passage_ids)
         hits = ctx.index.search(
-            ctx.index.centroid(zone.passage_ids),
-            k=RELATED_PASSAGES_K,
-            allowed=ctx.focus_ids,
-            exclude=set(zone.passage_ids),
+            centroid, k=RELATED_PASSAGES_K, allowed=ctx.focus_ids, exclude=zone_ids | neighbours
+        ) or ctx.index.search(
+            centroid, k=RELATED_PASSAGES_K, allowed=ctx.focus_ids, exclude=zone_ids
         )
         related_ids = [passage_id for passage_id, _ in hits]
     return (
@@ -100,6 +129,18 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
 
 
 def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[BaseMessage]:
+    """Apply the system-prompt settings: the easy-distractor rule, the hard grid, the
+    deciding-quotes rule, then the cache breakpoint.
+
+    All of them depend on the settings only, so the system prompt stays the same for every slot
+    of a document and the provider's prompt cache can serve it (C-38).
+    """
+    if ctx.settings.easy_distractors:  # C-43
+        messages = with_system_section(messages, fragment("easy_distractors"))
+    if ctx.settings.hard_grid:  # C-53: same text for every slot, hard or not
+        messages = with_system_section(messages, fragment("hard_grid"))
+    if ctx.settings.deciding_quotes:  # C-55: same text for every slot
+        messages = with_system_section(messages, fragment("deciding_quotes"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 
 
@@ -128,16 +169,21 @@ async def generate_candidate(
         previous_attempt=previous.model_dump_json(indent=2) if previous is not None else "",
         failures=_format_failures(failures),
     )
+    schema: type[CandidateQuestion] = (
+        HardCandidateQuestion
+        if ctx.settings.hard_grid and slot.difficulty == "hard"
+        else CandidateQuestion
+    )
     return await ctx.models.generation.ainvoke(
         _cacheable(ctx, messages),
-        CandidateQuestion,
+        schema,
         timeout_s=min(ctx.settings.llm_timeout_s, ctx.deadline.remaining()),
         tags=["task:generation", f"slot:{slot.id}"],
     )
 
 
 def batch_groups(slots: Sequence[Slot], size: int) -> list[list[Slot]]:
-    """Groups of at most ``size`` slots, neighbouring zones together (DESIGN C-38).
+    """Groups of at most ``size`` slots, neighbouring zones together (C-38).
 
     Slots are taken in zone order, so one call reads a contiguous stretch of the document.
     """
@@ -160,7 +206,7 @@ def _format_slot(number: int, ctx: GenerationContext, slot: Slot) -> str:
 async def generate_batch(
     ctx: GenerationContext, slots: Sequence[Slot]
 ) -> dict[str, CandidateQuestion]:
-    """First candidates of ``slots`` in one call: slot id -> candidate (DESIGN C-38).
+    """First candidates of ``slots`` in one call: slot id -> candidate (C-38).
 
     A question whose type does not match its slot, and every slot past the end of a short
     answer, is left out: that slot falls back to a call of its own. Raises like

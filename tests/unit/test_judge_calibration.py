@@ -126,7 +126,8 @@ def test_truth_follows_the_reference_labels() -> None:
         False,
         False,
     ]
-    # An undetermined distractor is a defect for the guide, not for the PRD definition.
+    # An undetermined distractor is a defect for the guide, not for the product definition
+    # (docs/product.md).
     undetermined = _item(["true", "undetermined", "false", "false"])
     assert undetermined.truth("key_exact") is True
     assert undetermined.truth("key_exact_lenient") is False
@@ -178,7 +179,7 @@ def test_rates_count_per_stratum_and_skip_non_verdicts() -> None:
     every = rates(items, outcomes, "key_exact", "all")
     assert (every.positives, every.caught) == (2, 1)
     lenient = rates(items, outcomes, "key_exact_lenient", "all")
-    # Under the PRD reading item c is sound and b's undetermined distractor passes.
+    # Under the product definition item c is sound and b's undetermined distractor passes.
     assert (lenient.positives, lenient.negatives, lenient.passed) == (1, 3, 3)
     assert rates(items, outcomes, "faithfulness", "all").positives == 0
     assert detection_by_kind(items, outcomes, "key_exact") == {
@@ -274,7 +275,7 @@ async def test_judge_items_end_to_end(tmp_path: Path) -> None:
     assert markdown.name == f"{report_stem(report)}.md"
     assert read_report(markdown.with_suffix(".json")) == report
     text = to_markdown(report)
-    assert "Clé exacte (règle stricte, GUIDE §7)" in text
+    assert "Exact key (strict rule, GUIDE §7)" in text
     assert "ModelOutputError 1" in text
 
 

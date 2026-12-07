@@ -1,4 +1,5 @@
-"""LangSmith tracing of CLI commands: off by default, ``--langsmith`` to opt in (DESIGN section 14).
+"""LangSmith tracing of CLI commands: off by default, ``--langsmith`` to opt in
+(docs/operations.md#5-langsmith-traces).
 
 ``LANGSMITH_TRACING=true`` in ``.env`` is meant for the API (one trace per quiz). The CLI tools
 make hundreds or thousands of model calls per run, so they never trace unless asked, whatever

@@ -3,7 +3,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from quiztonic.config import Settings, model_family
+from quiztonic.config import GenerationSettings, Settings, model_family
+from quiztonic.domain.options import QuizOptions
 
 HASH_A = "a" * 64
 HASH_B = "0123456789abcdef" * 4
@@ -47,8 +48,8 @@ def test_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     assert s.generation.blind_timeout_s == 60
     assert s.limits.max_chars == 250_000
     assert s.generation.deadline_s == 120
-    # The 10-question reference quiz runs its whole first wave at once (Task 12b).
-    assert s.generation.max_concurrency == 10
+    # The largest quiz runs its whole first wave at once (C-52, docs/research/latency.md).
+    assert s.generation.max_concurrency == 20
     assert s.openrouter_data_collection == "deny"
     assert s.openrouter_zdr is False
     assert s.openrouter_api_key.get_secret_value() == "sk-or-test"
@@ -217,3 +218,77 @@ def test_log_format_defaults_to_auto_and_reads_env(monkeypatch: pytest.MonkeyPat
     monkeypatch.setenv("QUIZTONIC_LOG_FORMAT", "pretty")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "QUIZTONIC_MODELS__GENERATON",
+        "QUIZTONIC_REASONING__VERIFICATON",
+        "QUIZTONIC_GENERATION__DEADLINE",
+        "QUIZTONIC_LIMITS__MAX_FILE",
+        "QUIZTONIC_OCR__ENABLE",
+        "QUIZTONIC_WEB__TIMEOUT",
+    ],
+)
+def test_unknown_nested_setting_fails_at_startup(
+    monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    # A typo in a nested setting must not leave the API on the default value without a word.
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    monkeypatch.setenv(name, "secret-value-7f3a")
+    with pytest.raises(ValidationError) as info:
+        Settings(_env_file=None)
+    [error] = info.value.errors()
+    assert error["type"] == "extra_forbidden"
+    assert error["loc"] == tuple(name.removeprefix("QUIZTONIC_").lower().split("__"))
+    assert "secret-value-7f3a" not in str(info.value)
+
+
+def test_unknown_nested_setting_in_the_env_file_fails(tmp_path: Path) -> None:
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        f"OPENROUTER_API_KEY=sk-or-test\nQUIZTONIC_API_KEY_HASHES={HASH_A}\n"
+        "QUIZTONIC_MODELS__GENERATON=mistralai/mistral-small-2603\n"
+    )
+    with pytest.raises(ValidationError, match=r"extra_forbidden|Extra inputs"):
+        Settings(_env_file=env_file)
+
+
+def test_env_example_holds_only_known_settings(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Every line of .env.example, commented ones included, must name a real setting.
+    example = Path(__file__).parents[2] / ".env.example"
+    lines = [line.lstrip("# ").strip() for line in example.read_text().splitlines()]
+    assignments = dict(
+        line.split("=", 1) for line in lines if line.startswith("QUIZTONIC_") and "=" in line
+    )
+    assert "QUIZTONIC_MODELS__GENERATION" in assignments
+    for name, value in assignments.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    Settings(_env_file=None)
+
+
+def test_demo_review_dir_is_off_by_default_and_read_from_its_variable(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
+    assert Settings(_env_file=None).demo.review_dir is None
+    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIR", "")
+    assert Settings(_env_file=None).demo.review_dir is None
+    monkeypatch.setenv("QUIZTONIC_DEMO_ENABLED", "false")
+    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIR", str(tmp_path))
+    settings = Settings(_env_file=None)
+    assert settings.demo.review_dir == tmp_path and settings.demo_enabled is False
+    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIRR", str(tmp_path))
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+
+
+def test_largest_quiz_runs_its_first_wave_at_once() -> None:
+    """A slot waiting for a free task delays the whole quiz (docs/research/latency.md)."""
+    largest = next(m.le for m in QuizOptions.model_fields["count"].metadata if hasattr(m, "le"))
+    assert GenerationSettings().max_concurrency >= largest
