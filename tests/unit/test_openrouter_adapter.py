@@ -312,7 +312,7 @@ def test_reasoning_effort_is_sent_only_when_set(
     monkeypatch: pytest.MonkeyPatch, effort: Any, expected: dict[str, str] | None
 ) -> None:
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     model = OpenRouterStructuredModel(
         model_id="vendor-a/model-x",
         api_key=SecretStr("sk-test"),
@@ -334,7 +334,7 @@ def _adapter(model: object) -> object:
 
 def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPatch) -> None:
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     settings = Settings(
         _env_file=None,
         openrouter_api_key="sk-or-test",
@@ -350,7 +350,7 @@ def test_build_model_set_passes_reasoning_per_task(monkeypatch: pytest.MonkeyPat
 def test_only_the_ocr_model_caps_its_output(monkeypatch: pytest.MonkeyPatch) -> None:
     # A vision model caught in a repetition loop would write, and bill, up to its own maximum.
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     settings = Settings(
         _env_file=None,
         openrouter_api_key="sk-or-test",
@@ -401,7 +401,7 @@ async def test_other_tasks_ignore_the_finish_reason() -> None:
 
 def test_a_call_can_override_the_temperature(monkeypatch: pytest.MonkeyPatch) -> None:
     _RecordingChat.calls = []
-    monkeypatch.setattr("quiztonic.llm.openrouter.ChatOpenRouter", _RecordingChat)
+    monkeypatch.setattr("quiztonic.llm.openrouter.CostedChatOpenRouter", _RecordingChat)
     model = OpenRouterStructuredModel(
         model_id="vendor/vision", api_key=SecretStr("sk-test"), temperature=0.0, provider={}
     )
