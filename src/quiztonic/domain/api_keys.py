@@ -1,4 +1,4 @@
-"""Client API keys (DESIGN section 12.5): only their SHA-256 is ever configured or compared.
+"""Client API keys (docs/api.md#authentication): only their SHA-256 is ever configured or compared.
 
 Used by the API to authenticate a request and by ``quiztonic hash-key`` to create a key.
 """

@@ -1,4 +1,4 @@
-"""Word files read as Markdown (F-39, DESIGN section 4.7)."""
+"""Word files read as Markdown (F-39, docs/ingestion.md#upload-formats)."""
 
 import io
 import re

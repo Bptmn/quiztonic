@@ -1,5 +1,5 @@
-"""Generation report returned with every quiz: cost, coverage, rejections, warnings (DESIGN
-section 12.3).
+"""Generation report returned with every quiz: cost, coverage, rejections, warnings
+(docs/api.md#response).
 
 These models are part of the API response, where a class docstring is published as the schema
 description: changing one changes the OpenAPI contract, so explanations here are comments.

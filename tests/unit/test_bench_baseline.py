@@ -1,4 +1,4 @@
-"""The plain-LLM baseline (evals/bench/baseline.py, DESIGN C-35), offline with scripted models."""
+"""The plain-LLM baseline (evals/bench/baseline.py, C-35), offline with scripted models."""
 
 import json
 from collections.abc import Sequence

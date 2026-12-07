@@ -453,9 +453,9 @@ def ingest(source: Source, limits: Limits) -> Document:
 
 
 def _ingest_text(source: TextSource, limits: Limits) -> Document:
-    """Text sent as JSON, or a text file (F-40). A text that is in fact HTML (DESIGN 4.7:
-    pasted from an editor or a page's source) goes through the extractor of web pages, and the
-    report warns ``html_converted``."""
+    """Text sent as JSON, or a text file (F-40). A text that is in fact HTML
+    (docs/ingestion.md#upload-formats: pasted from an editor or a page's source) goes through the
+    extractor of web pages, and the report warns ``html_converted``."""
     # "surrogatepass": the raw text may hold lone surrogates (replaced only in ``text``).
     fingerprint = hashlib.sha256(source.text.encode("utf-8", "surrogatepass")).hexdigest()
     # HTML is judged on its extracted text, as a fetched page is (``_text_document``): a page

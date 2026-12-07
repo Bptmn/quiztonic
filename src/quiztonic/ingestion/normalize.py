@@ -1,4 +1,4 @@
-"""Text normalization (DESIGN section 4.3) and tolerant quote lookup.
+"""Text normalization (docs/ingestion.md#normalization) and tolerant quote lookup.
 
 Every source ends as one normalized text (NFKC, straight quotes, no control characters,
 wrapped lines joined), the text whose offsets passages and citations point into. Normalizing
@@ -30,8 +30,8 @@ RAW_FACTOR = 16
 _NFKC_MAX_GROWTH = 18
 
 # Unicode's own line and paragraph separators mark the breaks that carry structure (list items,
-# headings, paragraphs of a PDF page, DESIGN section 4.3): they survive the joining of wrapped
-# lines and become "\n" and "\n\n".
+# headings, paragraphs of a PDF page, docs/ingestion.md#normalization): they survive the joining of
+# wrapped lines and become "\n" and "\n\n".
 LINE_BREAK = "\u2028"
 PARAGRAPH_BREAK = "\u2029"
 _SEPARATORS = str.maketrans({LINE_BREAK: "\n", PARAGRAPH_BREAK: "\n\n"})

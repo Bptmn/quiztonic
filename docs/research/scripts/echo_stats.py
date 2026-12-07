@@ -1,6 +1,6 @@
 """Does an echo between the stem and the key explain why easy questions can be guessed?
 
-QUALITY_PHASE.md §4.7. Two commands:
+docs/research/quality-phase.md §4.7. Two commands:
 
 1. ``similarities`` (paid, a fraction of a cent): for every delivered question of the given runs,
    in the answer check's item order (``evals.answer.extract_answer_items``), the cosine between the
@@ -41,7 +41,8 @@ from evals.replay import read_reports
 RUNS = Path("evals/results/bench-v1/runs")
 CHANCE = 0.25
 Z95 = 1.959964
-DESIGN_EFFECT = 2.0  # questions of one document are correlated (BENCHMARK_STRATEGY §4.3)
+# Questions of one document are correlated (docs/research/benchmark-strategy.md §4.3).
+DESIGN_EFFECT = 2.0
 
 _STOPWORD_TEXT = """
     a au aux avec ce ces cet cette dans de des du elle elles en est et etre il ils la le les leur

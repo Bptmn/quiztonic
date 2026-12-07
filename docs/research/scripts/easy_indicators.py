@@ -1,4 +1,5 @@
-"""The two indicators of the easy definition (QUALITY_PHASE §2.3), on stored runs. Free, offline.
+"""The two indicators of the easy definition (docs/research/quality-phase.md §2.3), on stored runs.
+Free, offline.
 
 1. ``anchoring OUT.jsonl RUN.json [RUN.json ...]``: the anchoring score of every delivered question
    (``evals.anchoring``), written one JSON line per question, then summarised per run and per
@@ -40,7 +41,8 @@ REFERENCES = {
     "verifier reference": (VERIFIER, ["items-human.jsonl", "items-llm.jsonl"]),
 }
 Z95 = 1.959964
-DESIGN_EFFECT = 2.0  # questions of one document are correlated (BENCHMARK_STRATEGY §4.3)
+# Questions of one document are correlated (docs/research/benchmark-strategy.md §4.3).
+DESIGN_EFFECT = 2.0
 
 
 def _citations(citations: Iterable[dict[str, Any]]) -> list[tuple[str, list[int]]]:

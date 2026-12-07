@@ -1,4 +1,5 @@
-"""What to do with an option the verifier cannot determine: rules compared offline (DESIGN §9.3).
+"""What to do with an option the verifier cannot determine: rules compared offline
+(docs/verification.md#aggregation-in-code).
 
 The verifier's per-option verdicts do not depend on how the code aggregates them, so a key rule is
 measured by re-aggregating recorded verdicts, without calling any model:

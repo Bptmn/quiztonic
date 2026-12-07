@@ -1,4 +1,5 @@
-"""OpenRouter status rules shared by the chat and embeddings adapters (DESIGN section 10.1)."""
+"""OpenRouter status rules shared by the chat and embeddings adapters
+(docs/models-and-costs.md#model-port-and-implementation)."""
 
 import json
 import re

@@ -1,7 +1,7 @@
 """Human labels for the verifier: pick candidate questions, label them blind, score agreement.
 
 The annotated set is a permanent part of the benchmark (``components/verifier/``, added in a
-MINOR version): the reference against which the verifier and the judge are measured (PRD N-2,
+MINOR version): the reference against which the verifier and the judge are measured (N-2,
 N-3). Steps:
 
 1. ``select_items`` draws candidates from recorded runs: delivered questions and candidates the

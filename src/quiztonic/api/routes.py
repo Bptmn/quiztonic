@@ -139,7 +139,7 @@ async def _generate(
 ) -> QuizResult:
     trace_id = uuid.uuid7()
     # RequestContextMiddleware puts it in the X-Trace-ID header of the response, errors
-    # included, and every later log line of the request carries it (DESIGN section 14).
+    # included, and every later log line of the request carries it (docs/operations.md#6-logs).
     request.state.trace_id = str(trace_id)
     structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
     return await service.generate(

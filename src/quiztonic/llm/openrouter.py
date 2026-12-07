@@ -78,8 +78,8 @@ class CostedChatOpenRouter(ChatOpenRouter):
     its price table does not know OpenRouter's model ids either, so every call showed a zero
     cost (docs/research/langsmith.md). LangChain's tracer copies the message's
     ``usage_metadata`` into the LLM run, where LangSmith takes ``total_cost`` as sent
-    (DESIGN C-7, section 14). Same serialization id as the parent class, so the response cache
-    keys (DESIGN C-30) do not change.
+    (C-7, docs/operations.md#5-langsmith-traces). Same serialization id as the parent class, so the
+    response cache keys (C-30) do not change.
     """
 
     @classmethod
@@ -110,7 +110,7 @@ def with_cost(message: BaseMessage) -> None:
 class OpenRouterStructuredModel:
     """``StructuredModel`` backed by ``ChatOpenRouter`` (one client per schema, built lazily).
 
-    ``cache`` is the measurement commands' response cache (DESIGN C-30); the API never sets it.
+    ``cache`` is the measurement commands' response cache (C-30); the API never sets it.
     With ``require_complete`` (OCR), an answer whose finish reason says it was cut or broken is
     a ``ModelOutputError`` even when it parses: a page cut by ``max_tokens`` lost its end.
     """
@@ -237,7 +237,7 @@ def provider_preferences(settings: Settings) -> dict[str, Any]:
 
 
 def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> ModelSet:
-    """The models of each task; ``cache`` only from the measurement commands (DESIGN C-30)."""
+    """The models of each task; ``cache`` only from the measurement commands (C-30)."""
     provider = provider_preferences(settings)
 
     def build(
@@ -262,7 +262,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
     verification: StructuredModel = build(
         settings.models.verification, VERIFICATION_TEMPERATURE, reasoning.verification
     )
-    if settings.generation.verification_hedge_s > 0:  # DESIGN C-52, C-54
+    if settings.generation.verification_hedge_s > 0:  # C-52, C-54
         verification = HedgedModel(verification, after_s=settings.generation.verification_hedge_s)
     return ModelSet(
         generation=build(settings.models.generation, GENERATION_TEMPERATURE, reasoning.generation),

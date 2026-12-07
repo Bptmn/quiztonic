@@ -1,4 +1,5 @@
-"""Each model call carries OpenRouter's real cost to LangSmith (DESIGN C-7, section 14).
+"""Each model call carries OpenRouter's real cost to LangSmith (C-7,
+docs/operations.md#5-langsmith-traces).
 
 ``ChatOpenRouter`` keeps the cost in ``response_metadata``, which LangSmith does not read, and
 LangSmith's price table does not know OpenRouter's model ids: every call showed a zero cost.
@@ -58,7 +59,7 @@ def test_no_cost_reported_adds_nothing() -> None:
 
 
 def test_the_response_cache_keys_do_not_change() -> None:
-    """The cache key holds LangChain's serialized model (DESIGN C-30): the subclass keeps the
+    """The cache key holds LangChain's serialized model (C-30): the subclass keeps the
     parent's id, so the answers recorded before it are still replayed."""
     params: dict[str, Any] = {
         "model_name": "vendor/model",

@@ -1,4 +1,4 @@
-"""Distractor levers of the quality phase (DESIGN C-43): easy-distractor rule, key length check."""
+"""Distractor levers of the quality phase (C-43): easy-distractor rule, key length check."""
 
 from collections import defaultdict
 from collections.abc import Sequence

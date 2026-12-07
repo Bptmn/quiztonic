@@ -1,6 +1,6 @@
 """Generator call: zone context (plus related passages for hard slots) to a candidate question.
 
-Also the single source of the difficulty definitions (PRD F-10) that the generation,
+Also the single source of the difficulty definitions (F-10) that the generation,
 verification and judge prompts render.
 """
 
@@ -21,9 +21,10 @@ from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_
 
 # Passages retrieved near the zone's centroid for a hard slot, the material of its second fact.
 RELATED_PASSAGES_K = 3
-ZONE_CONTEXT_MAX_CHARS = 24_000  # DESIGN section 6: 6 000 estimated tokens of 4 characters
+# docs/retrieval.md#coverage-plan: 6 000 estimated tokens of 4 characters.
+ZONE_CONTEXT_MAX_CHARS = 24_000
 
-# PRD F-10 definitions (DESIGN C-48, docs/research/difficulty-levels.md): what the learner must
+# F-10 definitions (C-48, docs/research/difficulty-levels.md): what the learner must
 # do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the
 # report can check. The single source of the difficulty rubric: the generation prompt renders
 # all of them (DIFFICULTY_RUBRIC), the verification and judge prompts the target level's text
@@ -111,7 +112,7 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
     if slot.difficulty == "hard":
         # A related passage does not overlap the zone when the focus allows it: with a main
         # passage, it gives the hard question the two distinct passages its precheck asks for
-        # (DESIGN C-48). A tiny focus may hold only the zone's neighbours: they still serve.
+        # (C-48). A tiny focus may hold only the zone's neighbours: they still serve.
         centroid = ctx.index.centroid(zone.passage_ids)
         zone_ids = set(zone.passage_ids)
         neighbours = overlapping_neighbours(ctx.document, zone.passage_ids)
@@ -132,13 +133,13 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
     deciding-quotes rule, then the cache breakpoint.
 
     All of them depend on the settings only, so the system prompt stays the same for every slot
-    of a document and the provider's prompt cache can serve it (DESIGN C-38).
+    of a document and the provider's prompt cache can serve it (C-38).
     """
-    if ctx.settings.easy_distractors:  # DESIGN C-43
+    if ctx.settings.easy_distractors:  # C-43
         messages = with_system_section(messages, fragment("easy_distractors"))
-    if ctx.settings.hard_grid:  # DESIGN C-53: same text for every slot, hard or not
+    if ctx.settings.hard_grid:  # C-53: same text for every slot, hard or not
         messages = with_system_section(messages, fragment("hard_grid"))
-    if ctx.settings.deciding_quotes:  # DESIGN C-55: same text for every slot
+    if ctx.settings.deciding_quotes:  # C-55: same text for every slot
         messages = with_system_section(messages, fragment("deciding_quotes"))
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
 
@@ -182,7 +183,7 @@ async def generate_candidate(
 
 
 def batch_groups(slots: Sequence[Slot], size: int) -> list[list[Slot]]:
-    """Groups of at most ``size`` slots, neighbouring zones together (DESIGN C-38).
+    """Groups of at most ``size`` slots, neighbouring zones together (C-38).
 
     Slots are taken in zone order, so one call reads a contiguous stretch of the document.
     """
@@ -205,7 +206,7 @@ def _format_slot(number: int, ctx: GenerationContext, slot: Slot) -> str:
 async def generate_batch(
     ctx: GenerationContext, slots: Sequence[Slot]
 ) -> dict[str, CandidateQuestion]:
-    """First candidates of ``slots`` in one call: slot id -> candidate (DESIGN C-38).
+    """First candidates of ``slots`` in one call: slot id -> candidate (C-38).
 
     A question whose type does not match its slot, and every slot past the end of a short
     answer, is left out: that slot falls back to a call of its own. Raises like

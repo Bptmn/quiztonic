@@ -1,4 +1,4 @@
-"""Word documents read as Markdown with python-docx (F-39, DESIGN section 4.7).
+"""Word documents read as Markdown with python-docx (F-39, docs/ingestion.md#upload-formats).
 
 python-docx opens the package (relationships, parts) once ``check_archive`` has bounded it; the
 body is then walked in document order:

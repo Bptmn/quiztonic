@@ -1,4 +1,4 @@
-"""Reproducible shuffle of the answer options at assembly (DESIGN 9.5)."""
+"""Reproducible shuffle of the answer options at assembly (docs/verification.md#assembly)."""
 
 from collections import Counter
 from typing import Literal

@@ -1,4 +1,4 @@
-"""Domain errors, one per problem code of DESIGN section 12.4.
+"""Domain errors, one per problem code of docs/api.md#errors.
 
 Each class carries a stable machine ``code`` and an HTTP ``status``; the API turns any of them
 into an RFC 9457 problem (``api/problems.py``). The ``detail`` is shown to the client: it never

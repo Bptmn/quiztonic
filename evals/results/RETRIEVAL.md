@@ -275,7 +275,7 @@ The undeterminable option is a distractor in 159 cases out of 160. The whole doc
 
 Texts for option (a), escalation. For option (b), replace escalation with "the whole document when its passages are at most 20,000 characters".
 
-These proposals were written against the French `DESIGN.md` and `PRD.md` of the time; the sections they target now live on the pages named in each heading.
+These proposals were written against the former French design and product documents; the sections they target now live on the pages named in each heading.
 
 ### Retrieval ([retrieval.md](../../docs/retrieval.md)), "Evidence" row
 

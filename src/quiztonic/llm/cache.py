@@ -1,4 +1,4 @@
-"""On-disk response cache for the model calls of the measurement commands (DESIGN C-30).
+"""On-disk response cache for the model calls of the measurement commands (C-30).
 
 Only the measurement commands of the CLI (``quality run``, ``quality baseline`` and
 ``quality baseline-judge``) build one and hand it to ``open_wiring``. The API and ``QuizService``

@@ -2,7 +2,7 @@
 
 The order of sources for each file: already there with the right hash; the same file in the
 corpus downloads (``make reading-fetch``), copied; the archive of a GitHub release of the repository
-when ``release`` is given (the immutable copy, DESIGN C-25); the original URL, through the
+when ``release`` is given (the immutable copy, C-25); the original URL, through the
 corpus downloader (allowlisted hosts, size caps, signature check, redirects checked one by
 one). A file is kept only if its SHA-256 matches the manifest. Downloads are data: nothing here
 opens them with a tool that could run code.

@@ -1,8 +1,8 @@
 """Offline retrieval check: does the verifier's top-k evidence hold what a question needs?
 
 The verifier gets the cited passages plus the top-k passages of the whole document for each
-"stem + option" query (DESIGN §5.3). This module measures, on recorded questions and with
-embeddings only (no chat model), how often that evidence holds:
+"stem + option" query (docs/retrieval.md#three-uses-of-search). This module measures, on
+recorded questions and with embeddings only (no chat model), how often that evidence holds:
 
 - the passages the question cites (citation recall, per question and per correct option);
 - the passages a verifier that saw the whole document used to judge each option (oracle

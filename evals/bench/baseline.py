@@ -1,4 +1,4 @@
-"""Plain-LLM baseline: what a model alone makes of the whole document in one call (DESIGN C-35).
+"""Plain-LLM baseline: what a model alone makes of the whole document in one call (C-35).
 
 QuizTonic plans zones, generates one question per slot, checks, verifies and replaces. The
 baseline asks one model for the whole quiz at once: the document's full extracted text (the text

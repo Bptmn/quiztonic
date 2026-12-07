@@ -250,7 +250,7 @@ def test_coverage_at_n_uses_exact_bucket_boundaries():
     assert coverage_at_n((0, 18), [8, 9], 14) == pytest.approx(2 / 14)
 
 
-# --- distinct passages and the short-document rule (DESIGN C-48) ------------------------------
+# --- distinct passages and the short-document rule (C-48) ------------------------------
 
 
 def overlapping(lengths: list[int], overlap: int) -> list[Passage]:

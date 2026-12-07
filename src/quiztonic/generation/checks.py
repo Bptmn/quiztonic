@@ -1,4 +1,5 @@
-"""Deterministic prechecks on candidate questions, with citation resolution (DESIGN section 9.1).
+"""Deterministic prechecks on candidate questions, with citation resolution
+(docs/verification.md#deterministic-prechecks).
 
 They run before the paid verification call and cost nothing: option shape, key shape, inverted
 stems, quotes that must be found verbatim in the cited passage (and inside the focus), a
@@ -76,7 +77,7 @@ class Outcome:
     accepted: bool
     failures: list[Failure]
     # Distractors the verifier could not determine while the key passed: they go to the blind
-    # check (DESIGN section 9.3) when ``accepted``.
+    # check (docs/verification.md#aggregation-in-code) when ``accepted``.
     undetermined: tuple[int, ...] = ()
 
 
@@ -158,7 +159,7 @@ def key_length_cue(candidate: CandidateQuestion) -> Failure | None:
     return None
 
 
-# --- difficulty features (DESIGN C-48, docs/research/difficulty-levels.md) ---------------------
+# --- difficulty features (C-48, docs/research/difficulty-levels.md) ---------------------
 
 
 def key_passage_ids(
@@ -214,7 +215,7 @@ def _run_tokens(text: str) -> list[tuple[str, bool]]:
     """Folded words of ``text`` and whether each is exempt from the copied-run count.
 
     Names (a capital letter that does not start the text) and words with a digit are exempt
-    (DESIGN C-48: "names and technical terms aside"); technical terms are not detected.
+    (C-48: "names and technical terms aside"); technical terms are not detected.
     """
     tokens: list[tuple[str, bool]] = []
     for position, match in enumerate(_RUN_TOKEN.finditer(text)):
@@ -231,7 +232,7 @@ def copied_run(text: str, sources: Sequence[str]) -> int:
 
     Exempt words (``_run_tokens``) do not count towards the run's length but do not break it.
     A medium question rephrases when its stem and correct option copy at most
-    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), DESIGN C-48); a report indicator for now.
+    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), C-48); a report indicator for now.
     """
     words = _run_tokens(text)
     best = 0
@@ -254,10 +255,10 @@ MEDIUM_COPIED_RUN_MAX = 4
 #
 # An inverted stem asks for the option that is false, absent or the exception. The verifier judges
 # whether each option is true, so on such a question it inverts its verdicts (Belebele,
-# evals/results/bench-v1/REFERENCE.md section 3.5): they are forbidden (DESIGN section 9.1). A
-# negation inside a cause, condition or consequence question is legitimate ("Pourquoi le
-# plastique ne conduit-il pas...", "What happens when a cell does not..."), and so is a factual
-# superlative ("la planète la moins dense").
+# evals/results/bench-v1/REFERENCE.md section 3.5): they are forbidden
+# (docs/verification.md#deterministic-prechecks). A negation inside a cause, condition or
+# consequence question is legitimate ("Pourquoi le plastique ne conduit-il pas...", "What happens
+# when a cell does not..."), and so is a factual superlative ("la planète la moins dense").
 
 _EPISTEMIC_FR = (
     "probable|plausible|vraisemblable|susceptible|credible|certain|sur|exact|juste|correct|vrai"
@@ -499,8 +500,8 @@ def precheck(
 ) -> list[Citation] | Failure:
     """Run the deterministic checks; return the resolved citations or the first failure.
 
-    ``key_length_check`` adds ``key_length_cue`` (DESIGN C-43), off by default.
-    ``quote_extension`` widens each resolved quote to whole sentences (``sentence_span``, DESIGN
+    ``key_length_check`` adds ``key_length_cue`` (C-43), off by default.
+    ``quote_extension`` widens each resolved quote to whole sentences (``sentence_span``,
     C-51), inside the section of its passage; two quotes of one passage that become the same
     span are merged into one citation. Off by default.
     """

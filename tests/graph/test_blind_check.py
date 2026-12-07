@@ -1,4 +1,5 @@
-"""Rule (b): an undetermined distractor goes to the blind solver (DESIGN section 9.3)."""
+"""Rule (b): an undetermined distractor goes to the blind solver
+(docs/verification.md#blind-check)."""
 
 import asyncio
 import re

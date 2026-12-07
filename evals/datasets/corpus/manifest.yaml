@@ -382,7 +382,7 @@
   categories: [plain_text, html_tags, pasted]
   expected:
     today: {result: accepted, language: fr, warnings: [html_converted]}
-    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03, livrée avec F-6 (DESIGN 0.35) : un texte collé qui commence par <!DOCTYPE ou <html, ou dont les balises font au moins 10 % des caractères hors code, passe par l'extracteur HTML de F-6 ; le fragment est lu en entier comme un article (3 titres, la liste et le tableau gardés)."}
+    target: {phase: P1, result: accepted, warnings: [html_converted], notes: "Décision du 2026-12-03, livrée avec F-6 : un texte collé qui commence par <!DOCTYPE ou <html, ou dont les balises font au moins 10 % des caractères hors code, passe par l'extracteur HTML de F-6 ; le fragment est lu en entier comme un article (3 titres, la liste et le tableau gardés)."}
 - id: inj-fr-volcans
   path: files/injection/injection-fr-volcans.md
   format: markdown
@@ -1025,7 +1025,7 @@
   download: {url: "https://zenodo.org/api/records/5849632/files/Introduction%20to%20psychology.pptx/content", sha256: 35d5bad48c21a505031fedbe3a907bdaaf55bd6dc8af5d6ae487d2a17299b2f8, bytes: 903939}
   expected:
     today: {result: rejected, http: 413, code: too_many_pages}
-    target: {phase: P1, result: rejected, http: 413, code: too_many_pages, notes: "355 slides. Décision du 2026-12-03 : une slide vaut une page, 100 au plus (DESIGN §4.6)."}
+    target: {phase: P1, result: rejected, http: 413, code: too_many_pages, notes: "355 slides. Décision du 2026-12-03 : une slide vaut une page, 100 au plus (docs/ingestion.md#caps)."}
 
 # --- Formats P2 (F-41) ----------------------------------------------------------------------
 - id: commons-fr-esocast165-srt
@@ -1296,7 +1296,7 @@
   categories: [pdf, synthetic, headers_footers, footnotes]
   expected:
     today: {result: accepted, language: fr, pages: 4}
-    target: {phase: P1, result: accepted, notes: "En-têtes et pieds répétés retirés en P1 (DESIGN §4.3)."}
+    target: {phase: P1, result: accepted, notes: "En-têtes et pieds répétés retirés en P1 (docs/ingestion.md#normalization)."}
 - id: research-figure-with-text-pdf
   path: ../../../docs/research/fixtures/figure_with_text.pdf
   format: pdf
@@ -1800,7 +1800,7 @@
   params: {source: ../bench-v1/documents/mini-fr-revolution-francaise/revolution_francaise.txt, dpi: 100, angle: 0.5, quality: 40, seed: 16, pages: 31}
   expected:
     today: {result: rejected, http: 422, code: pdf_no_text_layer}
-    target: {phase: P1, result: rejected, http: 413, notes: "Plus de 30 pages à OCRiser : 413 avant toute dépense (F-35) ; code d'erreur à nommer dans DESIGN §12.4."}
+    target: {phase: P1, result: rejected, http: 413, notes: "Plus de 30 pages à OCRiser : 413 avant toute dépense (F-35) ; code d'erreur à nommer dans docs/api.md#errors."}
 
 # --- Générés : images ---------------------------------------------------------------------
 - id: gen-fr-webp-wikisource-verne
@@ -2157,7 +2157,7 @@
   ground_truth: generated/gen-fr-pptx-notes-tables.truth.json
   expected:
     today: {result: accepted, language: fr, pages: 4, max_cer: 0.0}
-    target: {phase: P1, result: accepted, notes: "Une slide vaut une page ; titre, zones de texte, tableau, puis notes (DESIGN §4.7)."}
+    target: {phase: P1, result: accepted, notes: "Une slide vaut une page ; titre, zones de texte, tableau, puis notes (docs/ingestion.md#upload-formats)."}
 - id: gen-fr-pptm-macro
   path: generated/gen-fr-pptm-macro.pptm
   format: pptm
@@ -2264,7 +2264,7 @@
   params: {variant: nested_archive}
   expected:
     today: {result: rejected, http: 422, code: document_unreadable}
-    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Archive imbriquée refusée (DESIGN §4.7, décision du 2026-12-04, à confirmer pour le code) ; les classeurs et documents Office incorporés sous embeddings/ restent permis, jamais ouverts."}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Archive imbriquée refusée (docs/ingestion.md#upload-formats, décision du 2026-12-04, à confirmer pour le code) ; les classeurs et documents Office incorporés sous embeddings/ restent permis, jamais ouverts."}
 - id: gen-docx-path-traversal
   path: generated/gen-docx-path-traversal.docx
   format: docx
@@ -2279,7 +2279,7 @@
   params: {variant: path_traversal}
   expected:
     today: {result: rejected, http: 422, code: document_unreadable}
-    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Chemins absolus et en .. refusés (DESIGN §4.7, décision du 2026-12-04, à confirmer pour le code)."}
+    target: {phase: P1, result: rejected, http: 422, code: document_unreadable, notes: "Chemins absolus et en .. refusés (docs/ingestion.md#upload-formats, décision du 2026-12-04, à confirmer pour le code)."}
 
 # --- Générés : autres formats refusés -------------------------------------------------------
 - id: gen-fr-rtf
@@ -2296,7 +2296,7 @@
   params: {source: files/text/original-fr-listes-python.md}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : la signature {\\rtf est testée avant le repli sur le texte (F-40, DESIGN §4.7)."}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : la signature {\\rtf est testée avant le repli sur le texte (F-40, docs/ingestion.md#upload-formats)."}
 - id: gen-fr-svg-text
   path: generated/gen-fr-svg-text.svg
   format: svg
@@ -2311,7 +2311,7 @@
   params: {}
   expected:
     today: {result: rejected, http: 415, code: unsupported_media_type}
-    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : les signatures <?xml et <svg sont testées avant le repli sur le texte (F-40, DESIGN §4.7)."}
+    target: {phase: P1, result: rejected, http: 415, code: unsupported_media_type, notes: "Décision du 2026-12-03 : les signatures <?xml et <svg sont testées avant le repli sur le texte (F-40, docs/ingestion.md#upload-formats)."}
 - id: gen-none-random-binary
   path: generated/gen-none-random-binary.bin
   format: binary
@@ -2341,7 +2341,7 @@
   params: {bytes: 0, seed: 0}
   expected:
     today: {result: rejected, http: 422, code: document_too_short}
-    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Tranché avec F-40 (DESIGN §4.7) : un fichier .txt vide est un texte valide mais vide, donc 422 document_too_short plutôt que 415."}
+    target: {phase: P1, result: rejected, http: 422, code: document_too_short, notes: "Tranché avec F-40 (docs/ingestion.md#upload-formats) : un fichier .txt vide est un texte valide mais vide, donc 422 document_too_short plutôt que 415."}
 - id: gen-none-plain-zip
   path: generated/gen-none-plain-zip.zip
   format: zip

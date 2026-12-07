@@ -1,4 +1,4 @@
-"""In-memory passage index: cosine similarity over L2-normalized vectors (DESIGN section 5).
+"""In-memory passage index: cosine similarity over L2-normalized vectors (docs/retrieval.md#index).
 
 Built for each request from the document's passages and never persisted. It serves related
 passages for hard questions, evidence for each option for the verifier, and the duplicate check.

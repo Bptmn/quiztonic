@@ -1,8 +1,8 @@
-"""Numbers behind the exit gates of QUALITY_PHASE.md. Free, offline.
+"""Numbers behind the exit gates of docs/research/quality-phase.md. Free, offline.
 
 1. Exact binomial bounds (Clopper-Pearson, one-sided 95 %) and pass probabilities for the
    defect gates, Wilson intervals with a design effect of 2 for the run-level rates (questions
-   of one document are correlated: BENCHMARK_STRATEGY section 4.3).
+   of one document are correlated: docs/research/benchmark-strategy.md section 4.3).
 2. The verifier on the easy single-answer questions of the annotation reference (bench-v1
    components/verifier, labels-final.json): good questions kept, by outcome. The reference
    draws accepted and rejected questions in equal shares, so these are not natural rates.

@@ -1,5 +1,5 @@
 """ZIP packages: Word and PowerPoint by content types, OpenDocument and EPUB by mimetype,
-archive checks before any parser (N-14, DESIGN sections 4.6 and 4.7)."""
+archive checks before any parser (N-14, docs/ingestion.md#caps and #upload-formats)."""
 
 import io
 import random

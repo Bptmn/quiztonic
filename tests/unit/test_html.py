@@ -1,4 +1,5 @@
-"""Main text of a web page or of pasted HTML, as Markdown (F-6, DESIGN sections 4.7 and 4.8)."""
+"""Main text of a web page or of pasted HTML, as Markdown (F-6, docs/ingestion.md#upload-formats and
+#web-pages)."""
 
 import random
 import socket

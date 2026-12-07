@@ -1,4 +1,4 @@
-"""``quiztonic quality``: the quality bench, the frozen ``evals/datasets/bench-v1`` (DESIGN C-25,
+"""``quiztonic quality``: the quality bench, the frozen ``evals/datasets/bench-v1`` (C-25,
 C-37). Free: verify, fetch, estimate, compare, reference. Paid: run (always with
 ``--budget-usd``). Building a new version only: build-variants, record, seal, pack. The other
 commands of ``quality`` live in annotate, belebele, judge and baseline.

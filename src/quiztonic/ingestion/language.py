@@ -1,4 +1,4 @@
-"""Language detection with py3langid (DESIGN section 4.5).
+"""Language detection with py3langid (docs/ingestion.md#language).
 
 The document's language is the quiz language when the request names none; only French and
 English are told apart, any other language is ``other`` (an English quiz). ``detect_fr_en``

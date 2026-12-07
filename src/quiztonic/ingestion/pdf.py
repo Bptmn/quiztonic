@@ -1,4 +1,4 @@
-"""PDF text-layer extraction with pypdfium2, page by page (DESIGN section 4.2).
+"""PDF text-layer extraction with pypdfium2, page by page (docs/ingestion.md#pdf).
 
 Each page is audited as it is read: a short page with drawings has its content outside the
 text layer (vector text, a scan, a figure), a text layer of unmapped glyphs is damaged, and a
@@ -191,7 +191,7 @@ class PdfPage:
     damaged: bool = False
     # No text and nothing drawn at all (no path, no image): a blank page, never sent to OCR.
     blank: bool = False
-    # A scanned page whose invisible OCR layer reads as garbage (DESIGN section 4.2).
+    # A scanned page whose invisible OCR layer reads as garbage (docs/ingestion.md#pdf).
     poor_ocr_layer: bool = False
     image: bytes | None = None
 
@@ -412,7 +412,7 @@ def _reads_badly(text: str) -> bool:
 
 
 def select_ocr_pages(pages: Sequence[PdfPage], max_pages: int) -> list[int]:
-    """The numbers of the pages OCR should read, at most ``max_pages`` (DESIGN section 4.2).
+    """The numbers of the pages OCR should read, at most ``max_pages`` (docs/ingestion.md#pdf).
 
     Every page without a usable text layer goes first; above ``max_pages`` of them, the request
     is refused before any spend (413 ``too_many_pages``). Pages whose text layer is kept but

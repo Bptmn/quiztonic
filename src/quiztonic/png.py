@@ -1,6 +1,6 @@
 """8-bit grayscale PNG, written and read with numpy and zlib only (no imaging library).
 
-``encode_png`` writes the page images sent to the vision model (DESIGN section 4.2): grayscale
+``encode_png`` writes the page images sent to the vision model (docs/ingestion.md#pdf): grayscale
 reads as well as colour and PNG keeps text edges sharp. ``decode_png`` and ``rotate_png`` read
 only what ``encode_png`` writes (8-bit grayscale, "Up" filter), to turn a page by quarter turns.
 """

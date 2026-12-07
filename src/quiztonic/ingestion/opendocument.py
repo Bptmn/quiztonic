@@ -1,4 +1,4 @@
-"""OpenDocument text and presentations read with lxml (F-41, DESIGN section 4.7).
+"""OpenDocument text and presentations read with lxml (F-41, docs/ingestion.md#upload-formats).
 
 An ODT or ODP file is a ZIP package whose ``content.xml`` holds the body and whose
 ``styles.xml`` holds the named styles. Once ``check_archive`` has bounded the archive

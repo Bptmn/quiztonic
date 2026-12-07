@@ -1,4 +1,4 @@
-"""Hedged model calls: a second identical request when the first is slow (DESIGN C-52).
+"""Hedged model calls: a second identical request when the first is slow (C-52).
 
 The verification calls have a bimodal tail (docs/research/latency.md): they answer in 5 s at the
 median and under 20 s 99.5 % of the time, while about 1 % of them never answer and run into the
@@ -15,7 +15,7 @@ Contract:
 * a call that fails before ``after_s`` fails as before (no hedge, no retry); once the hedge is
   sent, a failure of one request waits for the other, and the call fails only when both have;
 * calls tagged ``batch`` are never hedged: a batch generation call writes several questions and
-  is slow by design (DESIGN C-38);
+  is slow by design (C-38);
 * the cancelled request gets no end callback, like a call cut by its timeout: ``CostTracker``
   counts it at an unknown cost, and OpenRouter may still bill it. Each hedge logs one
   ``hedge_fired`` line and one ``hedge_settled`` line (who answered, after how long), never any

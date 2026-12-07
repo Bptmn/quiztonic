@@ -1,4 +1,4 @@
-"""Names of the two measurement benches on the command line (DESIGN C-37)."""
+"""Names of the two measurement benches on the command line (C-37)."""
 
 from typer.testing import CliRunner
 

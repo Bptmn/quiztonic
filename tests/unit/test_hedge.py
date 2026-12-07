@@ -1,4 +1,4 @@
-"""Hedged verification calls (DESIGN C-52): a second request when the first is slow."""
+"""Hedged verification calls (C-52): a second request when the first is slow."""
 
 import asyncio
 from collections.abc import Sequence
@@ -138,7 +138,7 @@ def _settings(**generation: Any) -> Settings:
 
 
 def test_the_verification_hedge_is_on_by_default_at_20_s() -> None:
-    """DESIGN C-54: adopted on three paid ``dev`` runs (docs/research/latency.md, section 5.4)."""
+    """C-54: adopted on three paid ``dev`` runs (docs/research/latency.md, section 5.4)."""
     assert GenerationSettings().verification_hedge_s == 20
 
 

@@ -1,4 +1,4 @@
-"""EPUB books read as Markdown, their chapters as sections (F-41, DESIGN section 4.7).
+"""EPUB books read as Markdown, their chapters as sections (F-41, docs/ingestion.md#upload-formats).
 
 An EPUB is a ZIP package: ``META-INF/container.xml`` names the package document (OPF), whose
 manifest lists the files and whose spine gives the reading order. Once ``check_archive`` has

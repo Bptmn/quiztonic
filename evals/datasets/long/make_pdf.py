@@ -1,7 +1,7 @@
 """Rebuild the PDF document of the former ``long`` suite from its source text.
 
 Usage (from the repository root): ``uv run python evals/datasets/long/make_pdf.py OUT_DIR``.
-The ``long`` eval suite is retired (DESIGN C-37): its documents live on, byte for byte, in the
+The ``long`` eval suite is retired (C-37): its documents live on, byte for byte, in the
 quality bench ``evals/datasets/bench-v1/documents/long-*``, whose manifest names this script as
 the maker of the PDF. Same layout as ``evals/datasets/mini/make_pdfs.py``: it reads the source
 text there, writes to ``OUT_DIR`` (never into the frozen folder), deterministic output

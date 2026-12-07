@@ -1,4 +1,5 @@
-"""PowerPoint files read slide by slide, one page per slide (F-39, DESIGN section 4.7)."""
+"""PowerPoint files read slide by slide, one page per slide (F-39,
+docs/ingestion.md#upload-formats)."""
 
 import io
 

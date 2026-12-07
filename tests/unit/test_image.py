@@ -1,4 +1,4 @@
-"""Pictures made into OCR page images with Pillow (DESIGN sections 4.2 and 4.6, N-14)."""
+"""Pictures made into OCR page images with Pillow (docs/ingestion.md#pdf and #caps, N-14)."""
 
 import io
 import struct

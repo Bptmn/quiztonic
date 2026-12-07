@@ -1,4 +1,5 @@
-"""PowerPoint presentations read slide by slide with python-pptx (F-39, DESIGN section 4.7).
+"""PowerPoint presentations read slide by slide with python-pptx (F-39,
+docs/ingestion.md#upload-formats).
 
 A slide is a page: its title, then its other shapes in the order of the slide (text boxes and
 placeholders paragraph by paragraph, tables in Markdown, groups opened; footer, date and slide
@@ -16,8 +17,8 @@ With ``ocr_side_px``, a slide without text that shows pictures also carries the 
 the slide's shape, ``ocr_side_px`` long. A shape's rotation and flips are not drawn: the OCR
 model turns a page read sideways (``llm/ocr.py``), not a single picture.
 
-The sizes a file states are untrusted (DESIGN section 4.7), so the pictures are bounded twice
-before any pixel is decoded:
+The sizes a file states are untrusted (docs/ingestion.md#upload-formats), so the pictures are
+bounded twice before any pixel is decoded:
 
 - each box is cut to the page, and the picture to the part shown in what is left: a box off
   the page is not drawn, and no resize targets more pixels than the page has;

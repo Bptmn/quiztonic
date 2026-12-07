@@ -26,7 +26,7 @@ BaselineModels = Annotated[
     typer.Option(
         "--model",
         help="Model of an arm, provider/model or provider/model@effort (repeatable; default: "
-        "the three arms of DESIGN C-35).",
+        "the three arms of C-35).",
     ),
 ]
 

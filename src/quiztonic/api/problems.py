@@ -31,7 +31,8 @@ def problem_response(
 ) -> JSONResponse:
     """The problem document. A detail may echo the client's own input (the focus sections of
     ``focus_empty``): a lone surrogate from a JSON ``\\ud800`` escape, which UTF-8 cannot
-    encode, becomes U+FFFD, as in the document text (DESIGN section 4.3), instead of a 500."""
+    encode, becomes U+FFFD, as in the document text (docs/ingestion.md#normalization), instead of a
+    500."""
     detail = _LONE_SURROGATE.sub("\ufffd", detail)
     return JSONResponse(
         status_code=status,
@@ -137,7 +138,7 @@ def _declare_problems_in_openapi(app: FastAPI) -> None:
     """Declare every error response as ``application/problem+json``, as the handlers send it.
 
     FastAPI documents an additional response's ``model`` under the route's own media type
-    (``application/json``), and every 4xx and 5xx of this API is a problem (DESIGN 12.4).
+    (``application/json``), and every 4xx and 5xx of this API is a problem (docs/api.md#errors).
     """
     build = app.openapi
 

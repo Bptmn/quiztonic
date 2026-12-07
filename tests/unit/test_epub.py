@@ -1,4 +1,4 @@
-"""EPUB books read as Markdown, chapters as sections (F-41, DESIGN section 4.7)."""
+"""EPUB books read as Markdown, chapters as sections (F-41, docs/ingestion.md#upload-formats)."""
 
 import pytest
 

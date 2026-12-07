@@ -1,9 +1,9 @@
 """Startup validation of the configured models against the public OpenRouter catalog.
 
 A misspelt model id, a model without structured output or an OCR model that cannot read images
-shows up at startup rather than as a failed request (DESIGN section 10.3). A failed check does
-not stop the server: ``GET /v1/ready`` reports it until a re-check passes. The check also reads
-the embeddings price, used when the embeddings endpoint returns no cost.
+shows up at startup rather than as a failed request (docs/models-and-costs.md#startup-validation). A
+failed check does not stop the server: ``GET /v1/ready`` reports it until a re-check passes. The
+check also reads the embeddings price, used when the embeddings endpoint returns no cost.
 """
 
 import time
@@ -29,7 +29,8 @@ MODELS_URL = "https://openrouter.ai/api/v1/models"
 EMBEDDING_MODELS_URL = "https://openrouter.ai/api/v1/embeddings/models"
 
 # Chat models that reject strict ``json_schema`` output: the adapter uses
-# ``method="function_calling"`` for them (DESIGN section 21 fallback). Empty until a model needs it.
+# ``method="function_calling"`` for them (docs/development.md#early-risks fallback). Empty until a
+# model needs it.
 FUNCTION_CALLING_MODELS: frozenset[str] = frozenset()
 
 

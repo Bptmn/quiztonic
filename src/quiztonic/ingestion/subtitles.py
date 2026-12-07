@@ -1,4 +1,5 @@
-"""Subtitle files read as paragraphs, each cue keeping its time (F-41, DESIGN section 4.7).
+"""Subtitle files read as paragraphs, each cue keeping its time (F-41,
+docs/ingestion.md#upload-formats).
 
 A SubRip (SRT) or WebVTT file is a list of cues: an optional number or identifier, a timing line
 (``00:01:02,500 --> 00:01:05,000``, hours optional in WebVTT) and one or more lines of text. The

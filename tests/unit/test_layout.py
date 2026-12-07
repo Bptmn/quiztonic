@@ -1,4 +1,5 @@
-"""Which of PDFium's line breaks carry structure (DESIGN section 4.3), on drawn-line geometry."""
+"""Which of PDFium's line breaks carry structure (docs/ingestion.md#normalization), on drawn-line
+geometry."""
 
 from quiztonic.ingestion.layout import Line, mark_line_breaks
 from quiztonic.ingestion.normalize import LINE_BREAK, PARAGRAPH_BREAK

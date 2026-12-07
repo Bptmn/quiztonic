@@ -83,7 +83,7 @@ def test_generation_prompt_carries_the_rules() -> None:
 
 def test_generation_prompt_forbids_questions_about_the_document_itself() -> None:
     # Two smoke questions asked whether the invented document's facts were real
-    # (DIFFICULTY_LEVELS.md §6.6); the batch prompt keeps the rules word for word.
+    # (docs/research/difficulty-levels.md §6.6); the batch prompt keeps the rules word for word.
     text = str(render("generation", **GENERATION_VARS)[0].content)
     assert "never about the document itself" in text
     assert "whether its facts are invented or real" in text
@@ -119,7 +119,7 @@ def test_verifier_and_judge_check_only_the_target_definition(name: str) -> None:
 
 
 def test_levels_are_defined_by_what_the_learner_does() -> None:
-    # DESIGN C-48 (docs/research/difficulty-levels.md): revised Bloom and Webb's DOK 1 to 3,
+    # C-48 (docs/research/difficulty-levels.md): revised Bloom and Webb's DOK 1 to 3,
     # each level with features the prechecks and the report can check.
     easy, medium, hard = (DIFFICULTY_DEFINITIONS[d] for d in ("easy", "medium", "hard"))
     assert easy.startswith("recognition of one fact that the passages state explicitly in one")
@@ -181,7 +181,7 @@ def test_generation_prompt_asks_for_rival_answers() -> None:
 @pytest.mark.parametrize("name", ["verification", "judge"])
 def test_verifier_and_judge_share_the_prd_criteria_c_and_d(name: str) -> None:
     text = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
-    # (c) keeps the PRD F-13 wording; the carve-out is not absolute (ruling R26).
+    # (c) keeps the F-13 wording; the carve-out is not absolute (ruling R26).
     assert (
         "the incorrect options are of the same nature as the correct answers, neither absurd "
         "nor trivially false" in text
@@ -205,7 +205,8 @@ def test_generation_prompt_says_how_to_reach_each_level() -> None:
     assert "never from trick wording, an ambiguous key or obscure trivia" in text
     assert "no other passage except its overlapping neighbour" in guidance
     # The verifier checks the definition; the generator aims higher than its floor: a reworded
-    # stated fact or a stated cause read as easy to the reference (DIFFICULTY_LEVELS.md §6.4).
+    # stated fact or a stated cause read as easy to the reference
+    # (docs/research/difficulty-levels.md §6.4).
     assert "no single sentence of the passages answers, even in other words" in guidance
     assert (
         "Do not ask back a cause, a consequence or a fact that one sentence already gives"
@@ -259,7 +260,7 @@ def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
 
 
 def test_generation_system_part_is_the_same_for_every_slot() -> None:
-    # DESIGN C-38: the slot's type and difficulty go to the user part, so the system part can
+    # C-38: the slot's type and difficulty go to the user part, so the system part can
     # be cached once per document language.
     other = {
         **GENERATION_VARS,
@@ -304,7 +305,8 @@ def test_cache_breakpoint_wraps_the_system_text_unchanged() -> None:
 
 
 def test_easy_distractor_fragment_follows_the_easy_definition() -> None:
-    # QUALITY_PHASE.md section 2.3: distractors of the same kind, taken from the document.
+    # docs/research/quality-phase.md section 2.3: distractors of the same kind, taken from the
+    # document.
     text = fragment("easy_distractors")
     assert text.startswith("## Distractors of easy questions")
     assert "---USER---" not in text and "$" not in text

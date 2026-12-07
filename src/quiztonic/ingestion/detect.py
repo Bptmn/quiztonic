@@ -1,4 +1,4 @@
-"""Format of an uploaded file, read from its content (DESIGN section 4.7, C-22).
+"""Format of an uploaded file, read from its content (docs/ingestion.md#upload-formats, C-22).
 
 The declared ``Content-Type`` is ignored and the file name never decides the format: it only
 tells Markdown from plain text, and lets a text file in. Known signatures come first, so that a
@@ -172,8 +172,8 @@ def _looks_like_text(data: bytes) -> bool:
 def detect_file(data: bytes, filename: str | None, limits: Limits | None = None) -> DetectedFile:
     """The format of an upload from its content, its decoded text for a text file; else 415.
 
-    Order (DESIGN section 4.7): the PDF signature; a ZIP file, Word or PowerPoint by its
-    declared content types, OpenDocument or EPUB by its ``mimetype`` entry (``package_format``:
+    Order (docs/ingestion.md#upload-formats): the PDF signature; a ZIP file, Word or PowerPoint by
+    its declared content types, OpenDocument or EPUB by its ``mimetype`` entry (``package_format``:
     other packages are a 415 that names them, a ZIP that does not open is a 422, too many
     entries a 413); binary formats recognized but not read (old Office files, GIF, TIFF, BMP
     and HEIC images, after the PNG, JPEG and WebP images read by OCR); text formats recognized

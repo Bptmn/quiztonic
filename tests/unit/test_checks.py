@@ -381,7 +381,7 @@ def test_stem_check_runs_before_the_citations(doc: Document) -> None:
     assert isinstance(result, Failure) and result.code == "negated_stem"
 
 
-# --- key length cue (DESIGN C-43) ------------------------------------------------------------
+# --- key length cue (C-43) ------------------------------------------------------------
 
 
 def _with_options(options: list[str], key: int = 0) -> CandidateQuestion:
@@ -497,7 +497,7 @@ def test_precheck_never_widens_past_the_section(doc: Document) -> None:
     assert widened[0].quote == P2
 
 
-# --- difficulty features (DESIGN C-48) -------------------------------------------------------
+# --- difficulty features (C-48) -------------------------------------------------------
 
 SLOT_HARD = Slot(id="s-03", zone_id=0, difficulty="hard", type="single")
 

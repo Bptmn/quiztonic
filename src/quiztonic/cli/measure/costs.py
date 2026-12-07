@@ -1,7 +1,7 @@
 """Spend controls of the measurement commands: the judge is opt-in, model calls are replayed.
 
 The LLM judge costs about 0.024 $ a question, several times the generation: ``quality run``
-calls it only with ``--judge`` (DESIGN C-30). The response cache (DESIGN C-30) is on by default
+calls it only with ``--judge`` (C-30). The response cache (C-30) is on by default
 for ``quality run``, ``baseline`` and ``baseline-judge``, and off everywhere else, the API
 included: ``--no-cache`` calls every model afresh.
 """
@@ -18,7 +18,7 @@ JudgeFlag = Annotated[
     bool,
     typer.Option(
         "--judge/--no-judge",
-        help="Run the LLM judge (~0.024 $ a question). Off by default (DESIGN C-30): turn it on "
+        help="Run the LLM judge (~0.024 $ a question). Off by default (C-30): turn it on "
         "for a change that affects correctness, or for a version's milestone run.",
     ),
 ]

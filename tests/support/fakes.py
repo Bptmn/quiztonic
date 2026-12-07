@@ -127,8 +127,8 @@ def candidate_from_prompt(
 
     Correct options are 5-word slices of that sentence; ``variant`` picks the stem, so two
     variants on the same passage are not near-duplicates. For a hard target, the first sentence
-    of the prompt's next passage is cited too, so the answer rests on two passages (DESIGN
-    C-48); the fixtures' passages are separate sections, which never overlap.
+    of the prompt's next passage is cited too, so the answer rests on two passages
+    (C-48); the fixtures' passages are separate sections, which never overlap.
     """
     passages = prompt_passages(messages)
     passage_id, text = passages[0]

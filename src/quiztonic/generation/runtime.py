@@ -1,4 +1,4 @@
-"""Run-scoped control objects of the generation graph (DESIGN section 7.3).
+"""Run-scoped control objects of the generation graph (docs/architecture.md#control-objects).
 
 They live in the LangGraph run context, never in the graph state: they are shared by every
 slot of a run and are not serializable. The graph only touches them from async callables, which
@@ -100,7 +100,7 @@ class SlotResult(BaseModel):
     attempts: int
     failures: list[FailureCode]
     upstream_errors: int  # provider-side failures: upstream errors and model-call timeouts
-    blind_checks: int = 0  # candidates sent to the blind solver (DESIGN section 9.3)
+    blind_checks: int = 0  # candidates sent to the blind solver (docs/verification.md#blind-check)
     blind_failures: int = 0  # blind calls that failed, timed out or returned unusable output
     history: list[AttemptRecord] = []  # every failed attempt, in order
 
@@ -187,7 +187,7 @@ class GenerationContext:
     rng: random.Random  # seeded: drives the initial slot plan only
     # First credit-limit error of the run: no attempt starts after it (it cannot be retried).
     credit_limit_error: CreditLimitReached | None = None
-    # Batch generation (DESIGN C-38): slot id -> the task writing the first candidates of its
+    # Batch generation (C-38): slot id -> the task writing the first candidates of its
     # group. Filled by ``plan`` for the initial wave only; empty when ``batch_size`` is 1.
     first_candidates: dict[str, asyncio.Task[dict[str, CandidateQuestion]]] = field(
         default_factory=dict, repr=False, compare=False

@@ -16,7 +16,7 @@ class TextSource:
 @dataclass(frozen=True)
 class FileSource:
     """An uploaded file. Its format comes from its content, never from its declared type; the
-    name only tells Markdown from plain text (DESIGN section 4.7)."""
+    name only tells Markdown from plain text (docs/ingestion.md#upload-formats)."""
 
     data: bytes
     filename: str | None = None
@@ -25,7 +25,7 @@ class FileSource:
 @dataclass(frozen=True)
 class UrlSource:
     """A web page the server fetches itself, behind the SSRF guards of ``ingestion/web.py``
-    (F-6, DESIGN section 4.8)."""
+    (F-6, docs/ingestion.md#web-pages)."""
 
     url: str
 

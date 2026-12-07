@@ -1,4 +1,5 @@
-"""Line structure of a PDF page: which of PDFium's line breaks carry structure (DESIGN 4.3).
+"""Line structure of a PDF page: which of PDFium's line breaks carry structure
+(docs/ingestion.md#normalization).
 
 PDFium ends every drawn line with "\\r\\n" and never writes a blank line, so normalization used
 to join every page into a single paragraph. Here each break is classified from the geometry of

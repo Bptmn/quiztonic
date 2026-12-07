@@ -1,4 +1,4 @@
-"""OpenDocument text and presentations (F-41, DESIGN section 4.7)."""
+"""OpenDocument text and presentations (F-41, docs/ingestion.md#upload-formats)."""
 
 import io
 import zipfile
