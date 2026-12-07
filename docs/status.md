@@ -5,7 +5,7 @@
 ## In short
 
 - **The MVP shipped** on 2026-11-27. Iteration 1 is about the cost and quality of the questions, and the input formats.
-- **Reference documents:** [PRD](../PRD.md) 0.30 (what and why) and [DESIGN](../DESIGN.md) 0.51 (how), both in French until the [migration](migration.md) splits them into English topic pages.
+- **Reference documents:** [PRD](../PRD.md) 0.31 (what and why) and [DESIGN](../DESIGN.md) 0.53 (how), both in French until the [migration](migration.md) splits them into English topic pages.
 - **The quality bench's `dev` split has a recent reference** (2026-12-07, three runs of configuration `801e2fcf`): 99.8 % of questions delivered, $0.0020 per question, slowest quiz 81 s on average (95, 79 and 69 s), under the 90 s of requirement N-7. The deciding-quotes rule, switched on since and measured on hard and medium questions only, leaves this reference one change behind the code: redo it at the next milestone. The `test` split has no valid reference (see "Bench references").
 - **The quality phase started with easy single-answer questions, and their baseline is measured** (2026-12-04, $0.62): 100 % delivered, 3 defects out of 182 according to a model-made reference, about $0.001 per question, 45 s at worst.
   - The weak point is guessability: 8 questions in 10 can be answered without reading the document.
@@ -24,8 +24,8 @@
 
 | Document | Version | Latest change |
 |---|---|---|
-| [PRD.md](../PRD.md) | 0.30 | Q-15 (genuinely hard questions): third fix tried, the grid of wrong options, with no effect; the question stays open |
-| [DESIGN.md](../DESIGN.md) | 0.51 | `quiztonic reviews summary --share`: a tester's review summary without the text of their documents (0.51); before that, real OpenRouter cost and a configuration fingerprint in every LangSmith trace (0.50, C-56); deciding quotes on by default (0.49, C-55); hedged verification calls on by default (0.48, C-54) |
+| [PRD.md](../PRD.md) | 0.31 | F-31: document text masked in traces by default, the full text becomes the option; before that, Q-15 (genuinely hard questions): third fix tried, with no effect (0.30) |
+| [DESIGN.md](../DESIGN.md) | 0.53 | A demo review's figures sent as feedback on the quiz's LangSmith trace (0.53); before that, document text masked in traces by default (0.52, C-57); `quiztonic reviews summary --share`: a tester's review summary without the text of their documents (0.51); before that, real OpenRouter cost and a configuration fingerprint in every LangSmith trace (0.50, C-56); deciding quotes on by default (0.49, C-55); hedged verification calls on by default (0.48, C-54) |
 | Quality bench ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Frozen since 2026-12-03: 33 documents, `dev` and `test` splits; versions 1.1 and 1.2 add the verifier reference and the Belebele questions |
 
 The detailed history is at the end of each document.
@@ -50,7 +50,8 @@ The detailed history is at the end of each document.
   - three difficulty levels defined by what the learner must do: recognize a fact (easy), understand or apply a passage (medium), combine facts from two distinct passages (hard). A hard question that rests on one passage is refused before the verifier, at no cost; a document too short for two distinct passages gets medium questions instead of hard ones, with the warning `hard_as_medium`; bench profiles `medium-single` and `hard-single` (PRD F-10, DESIGN 0.41);
   - three more protections against files built to tie up the server, with no effect on real files: a web page (address, pasted HTML or text file) with more than 50,000 tags, or tags nested too deeply, is refused before its text is extracted, which would have taken minutes or gigabytes; a Word or PowerPoint file can no longer make the server read more than 400,000 XML nodes, even by renaming its parts or declaring them as plain bytes; the page text of a PDF or a presentation is capped before cleaning, like the other formats (DESIGN 0.40);
   - review mode on the test page, on with `make demo`: the owner of the instance judges quizzes made from their own documents (a verdict on each option, perceived difficulty, defects, comments), and each review is saved on their machine only, in `.reviews/`, with a copy of the document; `quiztonic reviews summary` summarizes them, free and offline; the page also offers a difficulty choice (mixed, or all easy, medium or hard) (DESIGN 0.42, C-49);
-  - repository publication: English front page, `SECURITY.md`, `CONTRIBUTING.md`, issue forms including a "Test feedback" form, a [tester guide](tester-guide.md) checked in a fresh clone with only an OpenRouter key; `quiztonic reviews summary --share` gives testers a summary of their reviews to send, without the text of their documents (DESIGN 0.51; [OPEN_SOURCE.md](OPEN_SOURCE.md)).
+  - repository publication: English front page, `SECURITY.md`, `CONTRIBUTING.md`, issue forms including a "Test feedback" form, a [tester guide](tester-guide.md) checked in a fresh clone with only an OpenRouter key; `quiztonic reviews summary --share` gives testers a summary of their reviews to send, without the text of their documents (DESIGN 0.51; [OPEN_SOURCE.md](OPEN_SOURCE.md));
+  - LangSmith traces without document text by default: steps, models, verdicts, codes, tokens and costs are kept, every text that may come from the document becomes its length (`QUIZTONIC_TRACE_CONTENT=masked`, `full` to debug on your own documents); with tracing on, a demo review's figures (agreement, defect counts) are attached to the quiz's trace as feedback (F-31, DESIGN 0.52 and 0.53, C-57).
 - **Not yet:**
   - flashcards (F-29);
   - a public repository: the decisions are taken; what remains is merging, making `main` the default branch, flipping the visibility and turning on the GitHub protections (list in [OPEN_SOURCE.md](OPEN_SOURCE.md) §6);

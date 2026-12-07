@@ -144,7 +144,7 @@ async def test_ocr_check_scores_the_text_the_product_would_use(settings: Setting
     assert stats.within_target == 3 and stats.failed == 1  # page 3: 2 of 68, under 3 %
     assert stats.cost_per_ocr_page == pytest.approx(0.0005)
     markdown = report_to_markdown(report)
-    assert "Scans générés" in markdown and "| drawn | 4 | failed |" in markdown
+    assert "Generated scans" in markdown and "| drawn | 4 | failed |" in markdown
 
 
 async def test_an_image_case_is_its_one_page_at_the_page_side(settings: Settings):
@@ -175,7 +175,7 @@ async def test_an_image_case_is_its_one_page_at_the_page_side(settings: Settings
     ]
     png = base64.b64decode(image.split(",", 1)[1])
     assert decode_png(png).shape == (1754, 1316)
-    assert "Images de pages Wikisource, texte courant" in report_to_markdown(report)
+    assert "Images of Wikisource pages, running text" in report_to_markdown(report)
 
 
 async def test_ocr_check_stops_at_the_budget(settings: Settings):

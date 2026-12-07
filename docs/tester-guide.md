@@ -71,7 +71,7 @@ The review mode (below) only exists on the `make demo` path. With Docker, give y
 
 ## Make a quiz
 
-The test page is in French; the quiz follows the language of your document.
+The quiz follows the language of your document (French or English).
 
 1. Paste the **client key** (`qt_…`) into the field at the top of the page ("Clé client").
 2. Pick a document: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. You can also paste a text (500 characters at least) or give a web page address.

@@ -1,4 +1,10 @@
-"""Startup validation of the configured models against the public OpenRouter catalog."""
+"""Startup validation of the configured models against the public OpenRouter catalog.
+
+A misspelt model id, a model without structured output or an OCR model that cannot read images
+shows up at startup rather than as a failed request (DESIGN section 10.3). A failed check does
+not stop the server: ``GET /v1/ready`` reports it until a re-check passes. The check also reads
+the embeddings price, used when the embeddings endpoint returns no cost.
+"""
 
 import time
 from collections.abc import Awaitable, Callable
@@ -29,6 +35,8 @@ FUNCTION_CALLING_MODELS: frozenset[str] = frozenset()
 
 @dataclass
 class CatalogCheck:
+    """Outcome of one catalog check: the reasons it failed, and the embeddings price."""
+
     ok: bool
     errors: list[str] = field(default_factory=list)
     embedding_price_per_token: float | None = None
@@ -187,5 +195,6 @@ class CatalogMonitor:
 
     @property
     def embedding_price_per_token(self) -> float | None:
-        """Embeddings price of the last successful check (None until one succeeds)."""
+        """Embeddings price read by the last check (None before any check, or when it could
+        not read the price)."""
         return self._last.embedding_price_per_token if self._last else None

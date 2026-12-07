@@ -241,7 +241,9 @@ def test_simulate_suite_measures_the_cost_per_attempt() -> None:
             replays=[],
         )
     )
-    assert "| (a) indéterminable accepté | 0 / 1 (0.0 %) | 1 | 1 | 1 | 0 | 0.00250 $ |" in markdown
+    row = next(line for line in markdown.splitlines() if "(a) undetermined accepted" in line)
+    assert row.startswith("| (a) undetermined accepted | 0 / 1 (0.0")
+    assert row.endswith(") | 1 | 1 | 1 | 0 | 0.00250 $ |")
 
 
 def _replay_item(key: list[int], defect: str | None, accepted: bool, stem: str) -> ReplayItem:

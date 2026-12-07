@@ -1,4 +1,9 @@
-"""Ingested document: normalized text with page, section and passage spans."""
+"""Ingested document: normalized text with page, section and passage spans.
+
+Every span (``start``, ``end``) is an absolute, end-exclusive character offset in
+``Document.text``; citations resolve against the same offsets, so the text is never changed once
+the document is built.
+"""
 
 import bisect
 from collections.abc import Mapping
@@ -14,6 +19,8 @@ Language = Literal["fr", "en", "other"]
 
 
 class Page(FrozenModel):
+    """A page (PDF page, slide, image) and whether its text came from OCR."""
+
     number: int
     start: int
     end: int
@@ -21,6 +28,9 @@ class Page(FrozenModel):
 
 
 class Section(FrozenModel):
+    """A part of the document under one heading (Markdown, Word, HTML...); passages never cross
+    a section boundary (DESIGN section 4.4)."""
+
     id: str
     title: str | None
     level: int
@@ -53,6 +63,9 @@ class Chapter(FrozenModel):
 
 
 class Passage(FrozenModel):
+    """The unit of retrieval and citation: about 1,200 characters, overlapping its neighbours
+    inside a section (DESIGN section 4.4)."""
+
     id: str
     start: int
     end: int
@@ -75,7 +88,7 @@ class DocumentStats(FrozenModel):
 
 @dataclass(frozen=True)
 class OcrTranscripts:
-    """What the OCR of a PDF's pages returned, by page number (DESIGN section 4.2).
+    """What the OCR of a paged document's pages returned, by page number (DESIGN section 4.2).
 
     ``texts`` holds the raw transcription of each page the model read text on; ``empty`` the
     pages it found no readable text on; ``failed`` the pages whose call failed or ran out of
@@ -88,6 +101,8 @@ class OcrTranscripts:
 
 
 class Document(FrozenModel):
+    """A source read and cut up: text, pages, sections, passages, language and fingerprint."""
+
     text: str
     # ``html``: a web page fetched by address (``url`` set, F-6), or HTML pasted as text and
     # converted (``url`` None, warning ``html_converted``).

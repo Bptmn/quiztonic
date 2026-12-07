@@ -1,12 +1,13 @@
 # Documentation migration to English
 
-> **Temporary page.** It plans the move of every French document to its English target, in four batches that can run in parallel, then a short cleanup. It is deleted by the cleanup step, together with the *pending* marks in [index.md](index.md), [README.md](README.md) and [decisions.md](decisions.md).
+> **Temporary page.** It plans the move of every French document to its English target, in four batches that can run in parallel, then a cleanup. It is deleted by the cleanup, together with the *pending* marks in [index.md](index.md), [README.md](README.md) and [decisions.md](decisions.md).
 
 ## Already done (phase A)
 
 - English `README.md` (front page), [docs/README.md](README.md) (guide), [docs/index.md](index.md) (agents' map with the target layout), [docs/status.md](status.md) (translated from `docs/STATUS.md`), [docs/decisions.md](decisions.md) (repository decisions complete, `D-n`/`C-n` titled, bodies pending), [docs/tester-guide.md](tester-guide.md) (from `docs/TESTER.en.md`).
 - Dropped, not translated: `README.fr.md` and `docs/TESTER.md` (French copies of English pages). The test feedback form is English only.
 - `CONTRIBUTING.md` and `SECURITY.md` updated for the English-only rule.
+- The code audit (#62) made the measurement reports, `HISTORY.md` and the `/demo` page English; compare verdicts are now `regression` / `inconclusive` / `improvement` / `stable` / `not measured`, and `HISTORY.md` marks references `Ref.`.
 - `AGENTS.md` (new) holds the generic rules for every coding agent; `CLAUDE.md` imports it. Personal workflow rules (language of chat replies, currency, trackers) left the repository; the `benchmark` skill says "the maintainer".
 
 ## Rules for every batch
@@ -16,14 +17,19 @@
 3. **Translate, do not rewrite the facts.** Keep every identifier (`F-n`, `N-n`, `D-n`, `C-n`, `Q-n`), date, number, run name and file path. A fact that looks wrong or stale is flagged in the pull request, not silently changed.
 4. **Shape for agents, not for prose:** short sections, one fact per bullet where possible, tables for settings. A reference page opens with one paragraph saying what it covers and links to its guide section ([docs/README.md](README.md)). The status line of a conclusion document reads `> **Status as of YYYY-MM-DD:** …`.
 5. **File names:** lowercase kebab-case in `docs/` (`quality-bench.md`, `research/difficulty-levels.md`). Top-level community files keep their usual names.
-6. **One move, one deletion.** A French source owned by a single batch is deleted (`git rm`) in the same pull request that adds its English target, and every link to it in the repository is updated (`git grep -n '<old path>'`). `PRD.md` and `DESIGN.md`, read by several batches, are deleted only by the cleanup step.
-7. **Never edit a frozen folder** (`evals/datasets/bench-v1/`) or a generated measurement record (`evals/results/**/runs/`, `components/`, `baselines/`, dated reports in `evals/results/`, `evals/benchmark/`, `.json`, `.jsonl`). See "Not migrated" below.
-8. **No code changes.** Code comments, report generators and the demo page belong to the code audit (see "Code that writes French").
-9. **Checks before pushing:** `make lint typecheck test` (the docs have no test yet, but links inside code and the OpenAPI snapshot do), and a link check of the touched Markdown files.
+6. **Create, never delete; stay in your files.** A batch writes only the files listed for it below: it creates its English targets and translates in place the files it owns. It deletes no French source and edits no shared file; the cleanup does both, once all batches are merged, so that no two sessions ever write the same file. Links in a new page point to the English **target** paths, even when another batch has not merged yet.
+7. **Shared files belong to the cleanup:** `PRD.md`, `DESIGN.md`, `README.md`, `docs/README.md`, `docs/index.md`, `docs/status.md`, `docs/migration.md`, `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.claude/skills/benchmark/SKILL.md`. A batch that finds something to change there lists it in its pull request for the cleanup.
+8. **Port what moved meanwhile.** Before opening its pull request, a batch merges the base branch and ports into its targets any change made since it started to the sections it translates (other work keeps updating `DESIGN.md`, `PRD.md` and the French docs until the cleanup): `git log -p <start>..origin/feat/mvp -- <sources>`.
+9. **Never edit a generated measurement record** (`evals/results/**/runs/`, `components/**` except the README files listed in batch 3, `baselines/`, dated reports in `evals/results/`, `evals/benchmark/`, `docs/research/results/`, any `.json` or `.jsonl`). The frozen bench folder changes only through batch 3's docs-only release, by its versioning rules.
+10. **No code changes**, except the one `RELEASES` line batch 3 adds. Use the English report terms the code now writes (verdicts above, `Ref.`), not the old French ones.
+11. **Checks before pushing:** `make lint typecheck test` (the docs have no test yet, but links inside code and the OpenAPI snapshot do), and a link check of the touched Markdown files.
 
 ## The four batches
 
-Batches are disjoint by the files they **write**. Several batches may **read** `PRD.md` and `DESIGN.md`; none edits them.
+Batches are disjoint by the files they **write**: each file below appears in one batch only, and no batch writes a shared file (rule 7).
+
+- **`PRD.md` and `DESIGN.md` are owned by the cleanup**, run by the batch 1 session once batches 2–4 are merged. Batches 1–4 only **read** them.
+- The batches can start together, from the same base commit, and merge in any order.
 
 ### Batch 1 — product, decisions, history
 
@@ -33,7 +39,7 @@ Batches are disjoint by the files they **write**. Several batches may **read** `
 | `PRD.md` §11 (`D-n`) and `DESIGN.md` §22 (`C-n`) | `docs/decisions.md`: replace each *pending* row with a `### ID — title` section under its topic (decided, last changed, decision, alternatives set aside, reason) |
 | `PRD.md` §15, `DESIGN.md` version history, `docs/MVP.md` | `docs/history.md` (one changelog, newest first; former PRD and DESIGN version numbers kept as labels) |
 
-Deletes `docs/MVP.md`. About 900 lines of source.
+Writes `docs/product.md`, `docs/decisions.md`, `docs/history.md`. Then runs the cleanup (below). About 900 lines of source.
 
 ### Batch 2 — design topic pages
 
@@ -49,7 +55,7 @@ Deletes `docs/MVP.md`. About 900 lines of source.
 | `DESIGN.md` §13 Configuration | `docs/configuration.md` |
 | `DESIGN.md` §16 Tests, §17 Tooling and CI, §18 Dependencies, §19 P1 anchors, §20 Build order, §21 Early risks | `docs/development.md` |
 
-Deletes nothing (`DESIGN.md` goes in the cleanup). About 1,000 lines of source; the largest batch, but one author keeps the cross-references between parts consistent.
+Writes the nine pages above. About 1,000 lines of source; the largest batch, but one author keeps the cross-references between parts consistent.
 
 ### Batch 3 — operations, measurement, glossary
 
@@ -64,8 +70,17 @@ Deletes nothing (`DESIGN.md` goes in the cleanup). About 1,000 lines of source; 
 | `evals/results/bench-v1/components/{easy-single-echo,easy-single-indicators,easy-single-levers,easy-single-reference,easy-single-rejected,levels-reference}/README.md` | same paths, English |
 | `evals/datasets/corpus/README.md`, `evals/datasets/corpus/LICENSE.md` (not frozen) | same paths, English |
 | `tests/fixtures/pdf/LICENSE.md` | same path, English |
+| `evals/datasets/bench-v1/README.md`, `CHANGELOG.md`, `LICENSE.md`, `components/verifier/GUIDE.md` | same paths, English, in a docs-only PATCH release 1.2.1 (below) |
 
-Deletes `docs/EXPLOITATION.md`, `docs/BENCHMARK.md`, `docs/GLOSSAIRE.md`. About 2,300 lines of source.
+Writes the targets and in-place files above, plus `evals/datasets/bench-v1/manifest.yaml` (version), `evals/datasets/bench-v1/SHA256SUMS` and one new line in `tests/unit/test_bench_freeze.py`. About 2,700 lines of source.
+
+**The bench docs release 1.2.1**, by the PATCH rule of the `benchmark` skill ("docs only: same as MINOR"):
+
+1. Translate and de-personalize the four Markdown files ("Baptiste" → "the maintainer"; the annotator id `baptiste` stays where it names the id in `selection.yaml`). Add a `## 1.2.1 (date)` entry at the top of `CHANGELOG.md`: docs translated to English, nothing a run measures changed.
+2. Bump `version` to `1.2.1` in `manifest.yaml`. Translate nothing else there: if its French descriptions are part of the core digest, changing them is a MAJOR change.
+3. Rebuild `SHA256SUMS` (`uv run quiztonic quality seal`), then **add** `"1.2.1": "<digest>"` to `RELEASES` in `test_bench_freeze.py`, under the existing lines, which stay untouched. `CORES` must not change: if `test_bench_freeze.py` reports a core change, revert and stop.
+4. Check `make quality-verify` and `make test`, and that `quiztonic quality compare` still accepts two stored 1.2.0 runs as before. If comparing a 1.2.1 run against a 1.2.0 baseline would be refused (a check on the version or the manifest hash rather than the core), stop and report before merging.
+5. `components/verifier/selection.yaml` and every file a run reads stay as they are.
 
 ### Batch 4 — research and archive
 
@@ -88,31 +103,25 @@ Deletes `docs/EXPLOITATION.md`, `docs/BENCHMARK.md`, `docs/GLOSSAIRE.md`. About 
 | `docs/OPEN_SOURCE.md` | `docs/archive/publication-audit.md`, once the repository is public (its click list is still in use until then) |
 | `docs/superpowers/` (plans and specs, delivered, "do not re-execute") | **deleted**, not translated: about 1,700 lines of finished plans, kept in Git history |
 
-Deletes every French source above. Updates the links to them across the repository, including `docs/status.md` and the conclusion documents. About 4,300 lines of source: the longest batch; it can split by file if needed, since research files do not depend on each other.
+Writes the targets above. Deleting `docs/superpowers/` and the moved sources is left to the cleanup. About 4,300 lines of source: the longest batch; it can split by file if needed, since research files do not depend on each other.
 
 `docs/research/prompts/*.md`, `docs/research/results/guessability/*.md` (generated) and `evals/bench/baseline_prompt.md` are already English or generated: untouched.
 
 ## Cleanup (after batches 1–4 are merged)
 
-1. Delete `PRD.md` and `DESIGN.md`.
+Run by the batch 1 session, alone.
+
+1. Delete `PRD.md`, `DESIGN.md` and every French source moved by a batch: `docs/MVP.md`, `docs/EXPLOITATION.md`, `docs/BENCHMARK.md`, `docs/GLOSSAIRE.md`, `docs/research/` uppercase files, `docs/review/`, `docs/superpowers/`, and `docs/OPEN_SOURCE.md` once the repository is public. Port into the English pages anything merged into them since the batches started (rule 8).
 2. Repository-wide, replace references: `DESIGN §x` → the topic page, `DESIGN C-n` / `PRD D-n` → `C-n` / `D-n` (in [decisions.md](decisions.md)), `PRD F-n` → `F-n` (in `product.md`). In docs only; code comments go to the code audit.
-3. Remove the *pending* marks and migration notes from [index.md](index.md), [README.md](README.md), the front page and [decisions.md](decisions.md); repoint the guide's links to the English pages; delete this page.
+3. Update the shared files (rule 7): remove the *pending* marks and migration notes from [index.md](index.md), [README.md](README.md), the front page and [decisions.md](decisions.md); repoint every link to the English pages, in them and across the repository; set the bench version to 1.2.1 in [status.md](status.md); delete this page.
 4. Check that no French remains outside data: `git grep -l -E ' (le|la|les|des|une) ' -- '*.md' ':!evals/datasets' ':!evals/results/**/runs'` and read what it finds.
 
-## Not migrated: decision needed
+## Not migrated
 
-**Frozen bench folder** (`evals/datasets/bench-v1/`, pinned by `tests/unit/test_bench_freeze.py`). French narrative files: `README.md` (datasheet, 193 lines), `CHANGELOG.md`, `LICENSE.md`, `components/verifier/GUIDE.md` (152 lines). Personal mentions: "Baptiste" in `CHANGELOG.md` (2), `LICENSE.md` (1), `GUIDE.md` (11), and `components/verifier/selection.yaml` (`annotators: [baptiste, claude]`, used by the tooling and asserted by `test_bench_freeze.py` and `test_bench_tooling.py`). Options:
+**Generated measurement records.** Dated reports and their JSON (`evals/results/bench-v1/runs/`, `components/`, `baselines/`, `evals/results/20*.md`, `fiction/`, `long/`, `ocr/`, `evals/benchmark/`, `docs/research/results/`) are records: never translated by hand or regenerated for the language. The code audit (#62) re-rendered in English the run reports its renderer reproduces byte for byte, rebuilt `HISTORY.md` and regenerated `evals/datasets/corpus/results/ingestion_check.md`; the older reports stay French. The only "Baptiste" matches in JSON records are the economist Jean-Baptiste Say, in document content.
 
-- **(a) Leave as is:** a frozen record, linked as "French" from the English pages.
-- **(b) A docs-only PATCH release 1.2.1:** translate and de-personalize the four Markdown files, regenerate `SHA256SUMS`, add the 1.2.1 digest to `RELEASES` and a CHANGELOG entry; `CORES` (the files that run) do not change, so runs stay comparable. The freeze test was designed for this ("MINOR or PATCH for additions and docs"). `selection.yaml` stays, as renaming an annotator is not a docs change.
+**The annotator id `baptiste`** in the frozen `components/verifier/selection.yaml`, asserted by `test_bench_freeze.py` and `test_bench_tooling.py`, stays: renaming it is not a docs change.
 
-Recommended: (b), as its own small pull request after batch 3 (which writes `quality-bench.md` and links the datasheet).
+## For the code audit, after the cleanup
 
-**Generated measurement records.** Dated reports and their JSON (`evals/results/bench-v1/runs/`, `components/`, `baselines/`, `evals/results/20*.md`, `fiction/`, `long/`, `ocr/`, `evals/benchmark/`, `evals/datasets/corpus/results/`, `docs/research/results/`) are written in French by the measurement code and are records: never translated or regenerated. The only "Baptiste" matches in JSON records are the economist Jean-Baptiste Say, in document content. `evals/results/bench-v1/HISTORY.md` and `components/easy-single-levers/compare.md` are generated too: they turn English when the generators do, at the next run.
-
-## Code that writes French (for the code audit, not these batches)
-
-- **Report generators** emit French Markdown: `evals/report.py`, `evals/answer.py`, `evals/blind.py`, `evals/key_rules.py`, `evals/ocr.py`, `evals/replay.py`, `evals/retrieval.py`, `evals/bench/baseline.py`, `evals/bench/belebele.py`, `evals/bench/run.py` (`HISTORY.md`). Making them English changes every future report; old reports stay French.
-- **The `/demo` page** (`src/quiztonic/api/static/demo.html`) is in French; the tester guide says so.
-- **Personal mentions in code comments:** `tests/unit/test_cli_tracing.py` and `tests/support/tracing.py` ("as in Baptiste's `.env`" → "as in a developer's `.env`"). `tests/unit/test_bench_tooling.py` and `test_bench_freeze.py` use the annotator name `baptiste`, mirroring the frozen `selection.yaml`: leave them while the folder is frozen.
-- **References to `DESIGN` and `PRD` in code comments** (about 230, mostly `DESIGN C-n`): after the cleanup, `C-n` alone still resolves, in `docs/decisions.md`.
+- **References to `DESIGN` and `PRD` in code comments** (about 230, mostly `DESIGN C-n`): `C-n` alone still resolves, in `docs/decisions.md`; `DESIGN §x` should become the topic page.

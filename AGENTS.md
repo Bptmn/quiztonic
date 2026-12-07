@@ -58,9 +58,9 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
   |---|---|
   | Verifier rules, key rules, judge, metrics, reports | Replay the saved questions: `replay-verifier`, `key-rules`, `blind-solve`, `answer-check` on stored bench-v1 runs (`--suite bench-v1` is the default; cents) |
   | Verifier model or prompt | Replay first; then a new run, where the cache replays every first generation and only verification is paid |
-  | Generation model, prompt or settings | New run: `smoke` (about $0.08) first, then one `dev` (about $0.55); a second `dev` run only if the first is inconclusive (`à confirmer` in current reports) |
+  | Generation model, prompt or settings | New run: `smoke` (about $0.08) first, then one `dev` (about $0.55); a second `dev` run only if the first is `inconclusive` |
 
-  Compare with a stored baseline of the same core and tier (`evals/results/bench-v1/runs/`, listed in `HISTORY.md`, where `Réf.` marks references). Reports of the retired eval suites in `evals/results/*.md` are history only. Never re-run a baseline that already exists for that code.
+  Compare with a stored baseline of the same core and tier (`evals/results/bench-v1/runs/`, listed in `HISTORY.md`, where `Ref.` marks references). Reports of the retired eval suites in `evals/results/*.md` are history only. Never re-run a baseline that already exists for that code.
 
 ## Secrets, Git and dependencies
 

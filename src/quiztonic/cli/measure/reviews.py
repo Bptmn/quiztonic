@@ -137,7 +137,7 @@ def load_records(directory: Path) -> tuple[list[ReviewRecord], list[str]]:
 
 
 def _percent(part: int, whole: int) -> str:
-    return f"{100 * part / whole:5.1f} %" if whole else "    —  "
+    return f"{100 * part / whole:5.1f}%" if whole else "    — "
 
 
 def render(summary: Summary) -> list[str]:

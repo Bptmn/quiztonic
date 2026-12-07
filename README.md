@@ -114,7 +114,7 @@ cp .env.example .env         # then set OPENROUTER_API_KEY, nothing else
 make demo                    # throwaway client key, opens http://127.0.0.1:8000/demo
 ```
 
-`make demo` creates a client key that lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web address), choose the number of questions and the difficulty, and generate.
+`make demo` creates a client key that lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace.
 
 With Docker, or to call the API directly:
 
@@ -133,7 +133,7 @@ The interactive API contract is served at `/docs`. A quiz takes tens of seconds 
 ## 🔒 Security
 
 - **Nothing stored**: no document, no quiz, no client key in clear (only SHA-256 hashes, in the environment).
-- **Models asked to keep nothing**: every call goes through OpenRouter with `data_collection: deny`; `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers. LangSmith tracing is off by default; when on, prompts contain document excerpts.
+- **Models asked to keep nothing**: every call goes through OpenRouter with `data_collection: deny`; `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers. LangSmith tracing is off by default; when on, traces keep steps, models, verdicts, tokens and costs, and every text that may come from the document is replaced by its length (`QUIZTONIC_TRACE_CONTENT=masked`; `full` sends it whole, for debugging on your own documents).
 - **Hostile files**: archive checks before any office or book parser, caps on pages, characters, XML nodes and HTML tags, DRM refused.
 - **Web pages**: public addresses only (SSRF guard on every redirect), HTML only, 5 MB and 10 s at most, no cookies.
 - **Document text is untrusted**: delimited as data in the prompts; logs never contain document content or keys, and tests check it.

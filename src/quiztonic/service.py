@@ -1,7 +1,10 @@
 """``QuizService``: the transport-agnostic entry point of quiz generation (DESIGN section 3).
 
 It turns a source and options into a ``QuizResult`` and knows nothing about HTTP: the API, a CLI
-or a future UI all call ``generate``. The root LangSmith run is the traced internal method.
+or a future UI all call ``generate``. A request runs ingestion (with OCR of unreadable pages),
+indexing, then the generation graph, all under one deadline and one cost tracker. The traced
+method ``_run`` is the root LangSmith run, under the trace id the caller gives ``generate``; its
+children (ingestion, OCR, indexing) only ever record sizes, never the document.
 """
 
 import asyncio
@@ -191,12 +194,12 @@ async def _ingest(
     through OCR (F-35, F-36, F-39).
 
     An upload's format comes from its content (``detect_file``, in a thread: it decodes a text
-    file); a Markdown or plain-text file is read as the same text sent as JSON (F-40), a Word
-    or PowerPoint file by its adapter (F-39). OCR runs on a PDF or a presentation when it is
-    enabled and a vision model is wired: the pages to read are chosen and drawn in a thread (a
-    PDF page rendered, a slide's pictures laid out), transcribed in parallel, then joined with
-    the text read. A web page is fetched by ``fetcher`` (F-6), then its main text extracted in
-    a thread.
+    file); a Markdown or plain-text file is read as the same text sent as JSON (F-40), any other
+    format by its adapter (F-39, F-41). OCR runs on a paged format (``PAGED_FORMATS``: PDF,
+    PowerPoint or OpenDocument slides, image) when it is enabled and a vision model is wired:
+    the pages to read are chosen and drawn in a thread (a PDF page rendered, a slide's pictures
+    laid out), transcribed in parallel, then joined with the text read. A web page is fetched
+    by ``fetcher`` (F-6), then its main text extracted in a thread.
     """
     limits = settings.limits
     if isinstance(source, UrlSource):
@@ -299,6 +302,8 @@ def report_warnings(options: QuizOptions, document: Document) -> list[str]:
 
 
 class QuizService:
+    """Generates quizzes; built once (``wiring.open_wiring``) and shared by every request."""
+
     def __init__(
         self,
         *,
@@ -327,9 +332,12 @@ class QuizService:
         on_slots: Callable[[Sequence[SlotResult]], None] | None = None,
         on_document: DocumentHook | None = None,
     ) -> QuizResult:
-        """Make a quiz from ``source``. The two hooks serve the evaluation, never the API:
-        ``on_slots`` receives each slot's results, ``on_document`` the document as read, with
-        the OCR transcripts of its pages when OCR ran, so that a replay reads the same text."""
+        """Make a quiz from ``source``.
+
+        The two hooks serve the measurement commands, never the API: ``on_slots`` receives each
+        slot's results, ``on_document`` the document as read, with the OCR transcripts of its
+        pages when OCR ran, so that a replay reads the same text.
+        """
         started = time.monotonic()
         deadline = Deadline(self._settings.generation.deadline_s)
         seed = options.seed if options.seed is not None else secrets.randbelow(2**31)

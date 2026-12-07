@@ -255,7 +255,7 @@ def _strata_rows(documents: list[DocumentReport], by: Callable[[str], str]) -> l
         coverage = _rate([d.metrics["coverage"] for d in docs if "coverage" in d.metrics])
         rows.append(
             f"| {key} | {len(docs)} | {delivered}/{requested} ({delivered / requested:.0%}, "
-            f"IC {low:.0%}-{high:.0%}) | "
+            f"CI {low:.0%}-{high:.0%}) | "
             + (f"{rejected / attempted:.0%}" if attempted else "-")
             + " | "
             + (f"{coverage:.0%}" if coverage is not None else "-")
@@ -267,76 +267,75 @@ def _strata_rows(documents: list[DocumentReport], by: Callable[[str], str]) -> l
 def _cache_line(run: BenchRun) -> str:
     cache = run.report.cache
     if cache is None:
-        return "- Cache des réponses : non utilisé (`--no-cache`), chaque appel a été payé"
+        return "- Response cache: not used (`--no-cache`), every call was paid"
     share = f" ({cache.hit_rate:.0%})" if cache.hit_rate is not None else ""
     copy = (
-        " : **copie d'un run déjà enregistré, pas un nouvel échantillon**"
+        ": **copy of a run already recorded, not a new sample**"
         if cache.calls and cache.hits == cache.calls
         else ""
     )
     return (
-        f"- Cache des réponses : {cache.hits}/{cache.calls} appels de modèle rejoués{share}, "
-        f"coût produit {run.report.total_cost_usd:.3f} $ pour {run.spent_usd:.3f} $ dépensés" + copy
+        f"- Response cache: {cache.hits}/{cache.calls} model calls replayed{share}, "
+        f"product cost {run.report.total_cost_usd:.3f} $ for {run.spent_usd:.3f} $ spent" + copy
     )
 
 
 def _ingestion_line(pin: IngestionPin | None) -> str:
     if pin is None:
-        return "- Ingestion : texte lu non épinglé (run antérieur à cet épinglage)"
+        return "- Ingestion: read text not pinned (run predates this pin)"
     errors = sorted(doc for doc, value in pin.texts.items() if value.startswith("error:"))
-    refused = f" ; refusés par l'ingestion : {', '.join(errors)}" if errors else ""
+    refused = f"; refused by the ingestion: {', '.join(errors)}" if errors else ""
     return (
-        f"- Ingestion : texte lu `{pin.sha256[:16]}` ({len(pin.texts)} documents{refused}) ; "
-        "`compare` refuse deux runs dont le texte lu diffère"
+        f"- Ingestion: read text `{pin.sha256[:16]}` ({len(pin.texts)} documents{refused}); "
+        "`compare` refuses two runs whose read text differs"
     )
 
 
 def to_bench_markdown(run: BenchRun, bench: Benchmark) -> str:
-    """French Markdown: the pins, results by stratum with intervals, then the suite report."""
+    """Markdown: the pins, results by stratum with intervals, then the suite report."""
     pins, report = run.pins, run.report
     manifest = bench.manifest
     known = {d.id: d for d in manifest.documents}
     lines = [
-        f"# Benchmark {pins.bench} {pins.version} : niveau {pins.tier}"
-        + ("" if pins.profile == MIXED else f", profil {pins.profile}"),
+        f"# Benchmark {pins.bench} {pins.version}: tier {pins.tier}"
+        + ("" if pins.profile == MIXED else f", profile {pins.profile}"),
         "",
-        "## Épinglage",
+        "## Pins",
         "",
-        f"- Profil de requête : {describe(pins.profile)} ; `compare` et les rejeux refusent de "
-        "mêler deux profils",
-        f"- Manifeste : `{pins.manifest_sha256[:16]}`, cœur `{pins.core_sha256[:16]}`, "
-        f"SHA256SUMS `{(pins.sums_sha256 or 'non scellé')[:16]}`",
-        f"- Commit : `{pins.commit[:12]}`"
-        + (" (modifications non commitées)" if pins.dirty else ""),
-        f"- Configuration `{pins.config_hash}` : "
+        f"- Request profile: {describe(pins.profile)}; `compare` and replays refuse to mix two "
+        "profiles",
+        f"- Manifest: `{pins.manifest_sha256[:16]}`, core `{pins.core_sha256[:16]}`, "
+        f"SHA256SUMS `{(pins.sums_sha256 or 'unsealed')[:16]}`",
+        f"- Commit: `{pins.commit[:12]}`" + (" (uncommitted changes)" if pins.dirty else ""),
+        f"- Configuration `{pins.config_hash}`: "
         + ", ".join(f"{task} `{model}`" for task, model in pins.models.items()),
-        "- Prompts : " + ", ".join(f"{k} {v}" for k, v in pins.prompt_versions.items()),
-        f"- Graine des plans : {pins.seed} ; juge : "
-        + ("oui" if pins.judge else "non (désactivé par défaut, `--judge` pour l'activer)"),
-        f"- Début : {pins.started_at} ; dépense {run.spent_usd:.3f} $ pour un budget de "
-        f"{run.budget_usd:.2f} $" + (" (**arrêt sur budget**)" if run.stopped_for_budget else ""),
+        "- Prompts: " + ", ".join(f"{k} {v}" for k, v in pins.prompt_versions.items()),
+        f"- Plan seed: {pins.seed}; judge: "
+        + ("yes" if pins.judge else "no (off by default, `--judge` turns it on)"),
+        f"- Started: {pins.started_at}; spent {run.spent_usd:.3f} $ of a budget of "
+        f"{run.budget_usd:.2f} $" + (" (**stopped on budget**)" if run.stopped_for_budget else ""),
         _cache_line(run),
     ]
     lines.append(_ingestion_line(pins.ingestion))
     if pins.reason:
-        lines.append(f"- Raison (lecture du test) : {pins.reason}")
+        lines.append(f"- Reason (test read): {pins.reason}")
     totals = report.totals
     low, high = stats.wilson(totals.delivered, totals.requested)
     lines += [
         "",
-        "## Résultats par strate",
+        "## Results by stratum",
         "",
-        f"Livraison globale : {totals.delivered}/{totals.requested} "
-        f"({totals.delivery_rate:.1%}, IC 95 % de Wilson {low:.1%}-{high:.1%}). Les intervalles "
-        "par strate ignorent la corrélation entre questions d'un même document : ils sont "
-        "optimistes (docs/research/BENCHMARK_STRATEGY.md §4).",
+        f"Overall delivery: {totals.delivered}/{totals.requested} "
+        f"({totals.delivery_rate:.1%}, Wilson 95% CI {low:.1%}-{high:.1%}). The per-stratum "
+        "intervals ignore the correlation between questions of the same document: they are "
+        "optimistic (docs/research/BENCHMARK_STRATEGY.md §4).",
         "",
     ]
-    header = "| {} | Documents | Livrées | Rejet au 1er essai | Couverture |"
+    header = "| {} | Documents | Delivered | First-attempt rejection | Coverage |"
     separator = "|---|---|---|---|---|"
     for title, key in (
         ("Split", lambda i: known[i].split),
-        ("Langue", lambda i: known[i].language),
+        ("Language", lambda i: known[i].language),
         ("Contamination", lambda i: known[i].contamination),
         ("Genre", lambda i: known[i].genre),
     ):
@@ -390,14 +389,15 @@ def _percent(value: float | None) -> str:
 
 def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
     lines = [
-        f"# Historique du benchmark {bench_name}",
+        f"# Benchmark history {bench_name}",
         "",
-        "Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` par "
-        "`quiztonic quality run` (ne pas éditer à la main). « Réf. » marque les runs de "
-        "référence. Comparer deux runs : `quiztonic quality compare`.",
+        "One row per run, the most recent at the bottom; generated from `history.jsonl` by "
+        '`quiztonic quality run` (do not edit by hand). "Ref." marks the reference runs. '
+        "Compare two runs: `quiztonic quality compare`.",
         "",
-        "| Date | Run | Version | Niveau | Profil | Config | Commit | Livraison | "
-        "Rejet 1er essai | Couverture | Clé exacte (juge) | $/question | p95 (s) | Cache | Réf. |",
+        "| Date | Run | Version | Tier | Profile | Config | Commit | Delivery | "
+        "First-attempt rejection | Coverage | Exact key (judge) | $/question | p95 (s) | Cache | "
+        "Ref. |",
         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in rows:
@@ -412,24 +412,24 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
             f"{_percent(row['delivery_rate'])} | {_percent(row['first_pass_rejection_rate'])} | "
             f"{_percent(row['coverage'])} | {_percent(key)} | "
             + ("-" if cost is None else f"{cost:.4f}")
-            + f" | {row['latency_p95_s']:.0f} | {cache} | {'oui' if row.get('reference') else ''} |"
+            + f" | {row['latency_p95_s']:.0f} | {cache} | {'yes' if row.get('reference') else ''} |"
         )
     lines += [
         "",
-        "\\* modifications non commitées au moment du run.",
+        "\\* uncommitted changes at the time of the run.",
         "",
-        "« Profil » : profil de requête du run (`--profile`). `mixed` lance les options du "
-        "manifeste telles quelles ; `easy-single`, `medium-single` et `hard-single` ne demandent "
-        "que des questions de ce niveau (facile, moyen, difficile), à réponse unique. Deux runs "
-        "de profils différents ne se comparent pas.",
+        "\"Profile\": the run's request profile (`--profile`). `mixed` runs the manifest's "
+        "options as they are; `easy-single`, `medium-single` and `hard-single` ask only for "
+        "single-answer questions of that level (easy, medium, hard). Two runs of different "
+        "profiles do not compare.",
         "",
-        "« Cache » : part des appels de modèle rejoués depuis le cache des réponses (DESIGN "
-        "C-30), au coût et à la durée enregistrés ; 100 % veut dire que le run copie un run déjà "
-        "fait, ce n'est pas un nouvel échantillon. « - » : cache non utilisé.",
+        '"Cache": share of model calls replayed from the response cache (DESIGN C-30), at '
+        "their recorded cost and duration; 100% means the run copies a run already made, not a "
+        'new sample. "-": cache not used.',
         "",
-        "« Clé exacte (juge) » : taux de questions livrées dont le juge confirme la clé, selon la "
-        "définition du PRD §10.1 depuis le 2026-12-04 (avant, règle stricte : non comparable). "
-        "Le juge est calibré pour la clé exacte et la fidélité des citations seulement : "
+        '"Exact key (judge)": rate of delivered questions whose key the judge confirms, per '
+        "the PRD §10.1 definition since 2026-12-04 (before, strict rule: not comparable). The "
+        "judge is calibrated for exact key and citation faithfulness only: "
         "`evals/results/bench-v1/JUDGE_CALIBRATION.md`.",
         "",
     ]

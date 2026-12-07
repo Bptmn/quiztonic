@@ -16,20 +16,20 @@ from quiztonic.generation.checks import MEDIUM_COPIED_RUN_MAX, copied_run
 from quiztonic.llm.cache import CacheStats
 
 JUDGE_NOTE = (
-    "Juge non calibré : cette configuration du juge n'a pas été mesurée contre la référence "
-    "d'annotation, ses taux sont indicatifs et ne constituent pas un critère de sortie."
+    "Uncalibrated judge: this judge configuration was not measured against the annotation "
+    "reference, so its rates are indicative and are not an exit criterion."
 )
 CALIBRATED_JUDGE_NOTE = (
-    "Juge calibré pour la clé exacte et la fidélité des citations seulement "
-    "(evals/results/bench-v1/JUDGE_CALIBRATION.md) : les distracteurs plausibles, la justesse de "
-    "difficulté et l'autonomie de l'énoncé restent indicatifs et ne sont pas un critère de sortie."
+    "Calibrated judge for exact key and citation faithfulness only "
+    "(evals/results/bench-v1/JUDGE_CALIBRATION.md): plausible distractors, difficulty fit and "
+    "stem self-containment remain indicative and are not an exit criterion."
 )
 # The judge configuration measured against the bench-v1 reference on 2026-12-04 (model,
 # reasoning setting, judge.md version): PRD N-3 is met for key_exact and faithfulness only.
 CALIBRATED_JUDGE = ("google/gemini-4-hydrogen", None, "03b91c2fe417")
 JUDGE_SKIPPED_NOTE = (
-    "Juge non exécuté : il est désactivé par défaut (DESIGN C-30) et `--judge` l'active. Ce "
-    "rapport ne mesure ni la clé exacte ni la fidélité des citations selon le juge."
+    "Judge not run: it is off by default (DESIGN C-30) and `--judge` turns it on. This "
+    "report measures neither exact key nor citation faithfulness according to the judge."
 )
 
 
@@ -356,7 +356,7 @@ def build_report(
 
 
 def _pct(value: float) -> str:
-    return f"{value * 100:.1f} %"
+    return f"{value * 100:.1f}%"
 
 
 def _table(header: list[str], rows: list[list[str]]) -> list[str]:
@@ -373,12 +373,12 @@ def _single_answer_position_section(documents: Sequence[DocumentReport]) -> list
         for q in d.questions
         if q.get("type") == "single" and q.get("correct_indices")
     ]
-    lines = ["## Position de la bonne réponse (réponse unique)", ""]
+    lines = ["## Position of the correct answer (single answer)", ""]
     if not single:
-        return [*lines, "Aucune question à réponse unique.", ""]
+        return [*lines, "No single-answer question.", ""]
     positions = Counter(correct for _, correct in single)
     lines += _table(
-        ["Position", "Questions", "Part"],
+        ["Position", "Questions", "Share"],
         [
             [chr(ord("A") + i), str(positions[i]), _pct(positions[i] / len(single))]
             for i in range(max(4, max(positions) + 1))
@@ -388,8 +388,8 @@ def _single_answer_position_section(documents: Sequence[DocumentReport]) -> list
         len(options[correct]) == max(len(o) for o in options) for options, correct in single
     )
     lines += [
-        f"Bonne réponse la plus longue : {longest} / {len(single)} "
-        f"({_pct(longest / len(single))}), égalités comprises.",
+        f"Correct answer is the longest: {longest} / {len(single)} "
+        f"({_pct(longest / len(single))}), ties included.",
         "",
     ]
     return lines
@@ -399,12 +399,12 @@ def _cache_rows(report: SuiteReport) -> list[list[str]]:
     """Real spend and hit rate of the response cache, or a row saying it was off."""
     cache = report.cache
     if cache is None:
-        return [["Cache des réponses", "non utilisé : chaque appel a été payé"]]
+        return [["Response cache", "not used: every call was paid"]]
     rate = cache.hit_rate
     return [
-        ["Dépense réelle de ce run", f"{report.spent_usd:.4f} $"],
+        ["Actual spend of this run", f"{report.spent_usd:.4f} $"],
         [
-            "Appels de modèle rejoués depuis le cache",
+            "Model calls replayed from the cache",
             f"{cache.hits} / {cache.calls}" + (f" ({_pct(rate)})" if rate is not None else ""),
         ],
     ]
@@ -415,60 +415,60 @@ def to_markdown(report: SuiteReport) -> str:
     avg = report.averages
     cache = report.cache
     lines = [
-        f"# Évaluation QuizTonic, suite `{report.suite}`",
+        f"# QuizTonic evaluation, suite `{report.suite}`",
         "",
         f"> **{JUDGE_SKIPPED_NOTE if report.judge_skipped else report.judge_note}**",
         "",
-        f"- Date : {report.date}",
-        f"- Configuration : `{report.config_hash}`",
-        "- Modèles : " + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.models.items())),
+        f"- Date: {report.date}",
+        f"- Configuration: `{report.config_hash}`",
+        "- Models: " + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.models.items())),
         *(
             [
-                "- Raisonnement : "
-                + ", ".join(f"{k} = {v or 'défaut du modèle'}" for k, v in report.reasoning.items())
+                "- Reasoning: "
+                + ", ".join(f"{k} = {v or 'model default'}" for k, v in report.reasoning.items())
             ]
             if report.reasoning
             else []
         ),
-        "- Prompts : "
+        "- Prompts: "
         + ", ".join(f"{k} = `{v}`" for k, v in sorted(report.prompt_versions.items())),
-        "- Juge : non exécuté (désactivé par défaut, `--judge` pour l'activer)"
+        "- Judge: not run (off by default, `--judge` turns it on)"
         if report.judge_skipped
-        else "- Juge calibré : "
-        + ("clé exacte et fidélité seulement" if report.judge_calibrated else "non"),
+        else "- Calibrated judge: "
+        + ("exact key and faithfulness only" if report.judge_calibrated else "no"),
         "",
-        "## Synthèse",
+        "## Summary",
         "",
     ]
     lines += _table(
-        ["Indicateur", "Valeur"],
+        ["Indicator", "Value"],
         [
-            ["Questions livrées / demandées", f"{totals.delivered} / {totals.requested}"],
-            ["Taux de livraison (global)", _pct(totals.delivery_rate)],
-            ["Citations valides (moyenne)", _pct(avg.get("citations_valid", 0.0))],
-            ["Couverture (moyenne)", _pct(avg.get("coverage", 0.0))],
+            ["Delivered / requested questions", f"{totals.delivered} / {totals.requested}"],
+            ["Delivery rate (overall)", _pct(totals.delivery_rate)],
+            ["Valid citations (mean)", _pct(avg.get("citations_valid", 0.0))],
+            ["Coverage (mean)", _pct(avg.get("coverage", 0.0))],
             [
-                "Taux de rejet en première passe (moyenne)",
+                "First-attempt rejection rate (mean)",
                 _pct(avg.get("first_pass_rejection_rate", 0.0)),
             ],
             [
-                "Tentatives / régénérations / remplacements",
+                "Attempts / regenerations / replacements",
                 f"{totals.attempts} / {totals.regenerations} / {totals.replacements}",
             ],
             [
-                "Latence p50 / p95",
+                "Latency p50 / p95",
                 f"{report.latency_p50_s:.1f} s / {report.latency_p95_s:.1f} s"
-                + (" (appels rejoués à leur durée enregistrée)" if cache and cache.hits else ""),
+                + (" (replayed calls at their recorded duration)" if cache and cache.hits else ""),
             ],
             [
-                "Coût par question livrée",
+                "Cost per delivered question",
                 "-"
                 if totals.cost_per_delivered_usd is None
                 else f"{totals.cost_per_delivered_usd:.4f} $",
             ],
             [
-                "Coût génération / juge / total"
-                + (" (comme sans cache)" if cache is not None else ""),
+                "Cost generation / judge / total"
+                + (" (as without cache)" if cache is not None else ""),
                 f"{report.generation_cost_usd:.4f} $ / {report.judge_cost_usd:.4f} $ / "
                 f"{report.total_cost_usd:.4f} $",
             ],
@@ -477,13 +477,13 @@ def to_markdown(report: SuiteReport) -> str:
     )
     if cache is not None and (cache.hits or cache.embedding_hits):
         lines += [
-            "Cache des réponses (DESIGN C-30) : un appel rejoué reprend le coût, les tokens et "
-            "la durée de l'appel enregistré. Les coûts et latences ci-dessus sont donc ceux du "
-            "produit sans cache ; seule la dépense réelle baisse.",
+            "Response cache (DESIGN C-30): a replayed call reuses the cost, tokens and duration "
+            "of the recorded call. The costs and latencies above are therefore those of the "
+            "product without cache; only the actual spend drops.",
             "",
         ]
 
-    lines += ["## Par document", ""]
+    lines += ["## By document", ""]
     rows = []
     for d in report.documents:
         m = d.metrics
@@ -505,25 +505,25 @@ def to_markdown(report: SuiteReport) -> str:
     lines += _table(
         [
             "Document",
-            "Langue",
-            "Livrées",
-            "Tentatives",
-            "Rejets 1re passe",
-            "Citations valides",
-            "Couverture",
-            "Coût",
-            "Latence",
-            "Partiel",
-            "Erreur",
+            "Language",
+            "Delivered",
+            "Attempts",
+            "First-attempt rejections",
+            "Valid citations",
+            "Coverage",
+            "Cost",
+            "Latency",
+            "Partial",
+            "Error",
         ],
         rows,
     )
 
-    lines += ["## Rejets par raison", ""]
+    lines += ["## Rejections by reason", ""]
     reasons = sorted(totals.rejections, key=lambda r: (-totals.rejections[r], r))
     if reasons:
         lines += _table(
-            ["Raison", "Total", *[d.id for d in report.documents]],
+            ["Reason", "Total", *[d.id for d in report.documents]],
             [
                 [
                     r,
@@ -534,26 +534,26 @@ def to_markdown(report: SuiteReport) -> str:
             ],
         )
     else:
-        lines += ["Aucun rejet.", ""]
+        lines += ["No rejection.", ""]
 
-    lines += ["## Rejet au premier passage par difficulté", ""]
+    lines += ["## First-attempt rejection by difficulty", ""]
     if totals.first_pass_by_difficulty:
         lines += _table(
-            ["Difficulté", "Slots initiaux", "Rejetés", "Taux"],
+            ["Difficulty", "Initial slots", "Rejected", "Rate"],
             [
                 [d, str(c["slots"]), str(c["rejected"]), _pct(c["rejected"] / c["slots"])]
                 for d, c in totals.first_pass_by_difficulty.items()
             ],
         )
     else:
-        lines += ["Aucun slot enregistré.", ""]
+        lines += ["No slot recorded.", ""]
 
-    lines += ["## Rejets par motif et par difficulté", ""]
+    lines += ["## Rejections by reason and difficulty", ""]
     by_difficulty = totals.rejections_by_difficulty
     codes = sorted({code for counts in by_difficulty.values() for code in counts})
     if codes:
         lines += _table(
-            ["Motif", *by_difficulty, "Total"],
+            ["Reason", *by_difficulty, "Total"],
             [
                 [
                     code,
@@ -564,19 +564,19 @@ def to_markdown(report: SuiteReport) -> str:
             ],
         )
     else:
-        lines += ["Aucun rejet.", ""]
+        lines += ["No rejection.", ""]
 
-    lines += ["## Ancrage des bonnes réponses par difficulté", ""]
+    lines += ["## Anchoring of correct answers by difficulty", ""]
     if totals.anchoring_by_difficulty:
         lines += [
-            "Une question est ancrée quand au moins la moitié des mots porteurs de sa bonne "
-            "réponse figurent dans une de ses citations ; entièrement ancrée quand tous y "
-            "figurent. Une question facile devrait l'être : elle reprend une phrase citée. Une "
-            "question moyenne reformule, et l'est moins (QUALITY_PHASE §2.3).",
+            "A question is anchored when at least half of the content words of its correct "
+            "answer appear in one of its citations; fully anchored when all of them do. An easy "
+            "question should be: it reuses a quoted sentence. A medium question paraphrases, "
+            "and is less so (QUALITY_PHASE §2.3).",
             "",
         ]
         lines += _table(
-            ["Difficulté", "Questions", "Ancrées", "Entièrement ancrées"],
+            ["Difficulty", "Questions", "Anchored", "Fully anchored"],
             [
                 [
                     d,
@@ -588,25 +588,25 @@ def to_markdown(report: SuiteReport) -> str:
             ],
         )
     else:
-        lines += ["Aucune question livrée.", ""]
+        lines += ["No delivered question.", ""]
 
     lines += _level_features_section(totals)
     lines += _single_answer_position_section(report.documents)
 
     lines += [
-        "## Juge (calibré : clé exacte, fidélité)"
+        "## Judge (calibrated: exact key, faithfulness)"
         if report.judge_calibrated
-        else "## Juge (non calibré)",
+        else "## Judge (uncalibrated)",
         "",
     ]
     if report.judge_skipped:
         lines += [
-            "Juge non exécuté : désactivé par défaut (DESIGN C-30), `--judge` pour l'activer.",
+            "Judge not run: off by default (DESIGN C-30), `--judge` turns it on.",
             "",
         ]
     elif report.judge_averages:
         lines += _table(
-            ["Critère", "Global", *[d.id for d in report.documents]],
+            ["Criterion", "Overall", *[d.id for d in report.documents]],
             [
                 [
                     c,
@@ -617,23 +617,23 @@ def to_markdown(report: SuiteReport) -> str:
             ],
         )
         lines += [
-            "Questions jugées / erreurs du juge : "
+            "Judged questions / judge errors: "
             f"{sum(d.judged for d in report.documents)} / "
             f"{sum(d.judge_errors for d in report.documents)}",
             "",
         ]
     else:
-        lines += ["Aucune question jugée.", ""]
+        lines += ["No judged question.", ""]
 
-    lines += ["## Coût par tâche (génération)", ""]
+    lines += ["## Cost by task (generation)", ""]
     lines += _table(
-        ["Tâche", "Coût"],
+        ["Task", "Cost"],
         [[t, f"{c:.4f} $"] for t, c in totals.cost_by_task.items()],
     )
 
-    lines += ["## Tokens par tâche", ""]
+    lines += ["## Tokens by task", ""]
     lines += _table(
-        ["Tâche", "Entrée", "Sortie", "Appels", "Coût"],
+        ["Task", "Input", "Output", "Calls", "Cost"],
         [
             [
                 task,
@@ -649,24 +649,24 @@ def to_markdown(report: SuiteReport) -> str:
 
 
 def _level_features_section(totals: Totals) -> list[str]:
-    lines = ["## Indicateurs de niveau (gratuits)", ""]
+    lines = ["## Level indicators (free)", ""]
     if not totals.level_features_by_difficulty:
-        return [*lines, "Aucune question livrée.", ""]
+        return [*lines, "No delivered question.", ""]
     lines += [
-        "Une question moyenne s'établit avec un passage (son voisin qui le chevauche compte "
-        "avec lui) ; une difficile en combine au moins deux distincts. « Reformulée » : "
-        f"l'énoncé et la bonne réponse ne copient pas plus de {MEDIUM_COPIED_RUN_MAX} mots qui "
-        "se suivent dans les citations, noms et nombres à part (l'une des quatre voies d'une "
-        "question moyenne). Les passages ne sont comptés que pour les runs qui les "
-        "enregistrent (docs/research/DIFFICULTY_LEVELS.md).",
+        "A medium question is settled by one passage (its overlapping neighbour counts with "
+        'it); a hard one combines at least two distinct ones. "Paraphrased": the stem and '
+        f"the correct answer copy at most {MEDIUM_COPIED_RUN_MAX} consecutive words from the "
+        "citations, names and numbers aside (one of the four routes to a medium question). "
+        "Passages are counted only for runs that record them "
+        "(docs/research/DIFFICULTY_LEVELS.md).",
         "",
     ]
 
     def share(count: int, total: int) -> str:
-        return f"{count} ({_pct(count / total)})" if total else "n/d"
+        return f"{count} ({_pct(count / total)})" if total else "n/a"
 
     return lines + _table(
-        ["Difficulté", "Questions", "Un passage", "Deux passages distincts ou plus", "Reformulées"],
+        ["Difficulty", "Questions", "One passage", "Two or more distinct passages", "Paraphrased"],
         [
             [
                 d,

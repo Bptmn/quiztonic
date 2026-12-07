@@ -564,15 +564,15 @@ def report_stem(report: OcrReport) -> str:
 
 
 def _pct(value: float | None) -> str:
-    return "n/d" if value is None else f"{value * 100:.1f} %"
+    return "n/a" if value is None else f"{value * 100:.1f}%"
 
 
 def _usd(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.5f} $"
+    return "n/a" if value is None else f"{value:.5f} $"
 
 
 def _seconds(value: float | None) -> str:
-    return "n/d" if value is None else f"{value:.1f} s"
+    return "n/a" if value is None else f"{value:.1f} s"
 
 
 def _p95(values: Sequence[float]) -> float | None:
@@ -585,7 +585,7 @@ def _p95(values: Sequence[float]) -> float | None:
 class GroupStats(BaseModel):
     pages: int
     scored: int
-    micro_cer: float | None  # total distance over total truth length, failed pages at 100 %
+    micro_cer: float | None  # total distance over total truth length, failed pages at 100%
     micro_cer_read: float | None  # the same over the pages read (failures set apart)
     median_cer: float | None
     within_target: int  # scored pages with CER <= TARGET_CER
@@ -622,46 +622,45 @@ def _groups(report: OcrReport) -> dict[str, list[PageResult]]:
     groups: dict[str, list[PageResult]] = defaultdict(list)
     for page in report.pages:
         special = SPECIAL_CATEGORIES.intersection(page.categories)
-        name = "formules, tableaux, figure" if special else "texte courant"
+        name = "formulas, tables, figure" if special else "running text"
         if page.set == "wikisource":
             groups[f"Wikisource, {name}"].append(page)
         elif page.set == "synthetic":
-            groups["Scans générés"].append(page)
+            groups["Generated scans"].append(page)
         elif page.set == "images" and "ocr_truth" in page.categories:
-            groups[f"Images de pages Wikisource, {name}"].append(page)
+            groups[f"Images of Wikisource pages, {name}"].append(page)
         elif page.set == "images":
-            groups["Autres images (captures, photos, page blanche)"].append(page)
+            groups["Other images (screenshots, photos, blank page)"].append(page)
         else:
-            groups["Latence (30 pages)"].append(page)
+            groups["Latency (30 pages)"].append(page)
     return groups
 
 
 def report_to_markdown(report: OcrReport) -> str:
     lines = [
-        f"# OCR : {report.model}" + (f" (effort {report.reasoning})" if report.reasoning else ""),
+        f"# OCR: {report.model}" + (f" (effort {report.reasoning})" if report.reasoning else ""),
         "",
-        f"Le {report.day}, prompt {report.prompt or 'n/d'}, "
+        f"On {report.day}, prompt {report.prompt or 'n/a'}, "
         + (
-            f"sortie plafonnée à {report.max_output_tokens} jetons"
+            f"output capped at {report.max_output_tokens} tokens"
             if report.max_output_tokens
-            else "sortie non plafonnée"
+            else "output not capped"
         )
         + (
-            f", rendu à {report.side_px} pixels sur le plus grand côté,"
+            f", rendered at {report.side_px} pixels on the longest side,"
             if report.side_px
-            else f", rendu à {report.dpi} dpi,"
+            else f", rendered at {report.dpi} dpi,"
         )
-        + f" {report.max_concurrency} pages en parallèle, budget OCR de {report.budget_s:g} s par"
-        f" document. Dépense : {report.spent_usd:.4f} $"
-        f" sur un plafond de {report.budget_usd:g} $"
-        + (" (arrêt au plafond)." if report.stopped_by_budget else "."),
+        + f" {report.max_concurrency} pages in parallel, OCR budget of {report.budget_s:g} s per"
+        f" document. Spent: {report.spent_usd:.4f} $"
+        f" out of a cap of {report.budget_usd:g} $"
+        + (" (stopped at the cap)." if report.stopped_by_budget else "."),
         "",
-        "CER : distance d'édition sur la longueur de la vérité, après normalisation du produit ;"
-        " casse, espaces, barres de tableau et points de conduite mis de côté. Une page échouée"
-        " compte pour 100 % dans le CER global. Une page non envoyée à l'OCR est notée sur sa"
-        " couche texte.",
+        "CER: edit distance over the truth length, after the product's normalization;"
+        " case, spaces, table bars and leader dots set aside. A failed page counts as"
+        " 100% in the overall CER. A page not sent to OCR is scored on its text layer.",
         "",
-        "## Par groupe",
+        "## By group",
         "",
     ]
     rows = []
@@ -684,23 +683,23 @@ def report_to_markdown(report: OcrReport) -> str:
         )
     lines += _table(
         [
-            "Groupe",
+            "Group",
             "Pages",
-            "CER global",
-            "CER des pages lues",
-            "CER médian",
+            "Overall CER",
+            "CER of pages read",
+            "Median CER",
             f"Pages ≤ {TARGET_CER:.0%}",
-            "Échecs",
-            "Seconds appels",
-            "Coût par page OCR",
-            "Durée médiane d'une page",
+            "Failures",
+            "Second calls",
+            "Cost per OCR page",
+            "Median page duration",
             "p95",
         ],
         rows,
     )
-    lines += ["## Par document", ""]
+    lines += ["## By document", ""]
     lines += _table(
-        ["Document", "Pages", "Pages OCR", "Échecs", "Rendu", "Phase OCR", "Coût", "Erreur"],
+        ["Document", "Pages", "OCR pages", "Failures", "Rendering", "OCR phase", "Cost", "Error"],
         [
             [
                 c.case,
@@ -715,11 +714,11 @@ def report_to_markdown(report: OcrReport) -> str:
             for c in report.cases
         ],
     )
-    lines += ["## Par page", ""]
+    lines += ["## By page", ""]
     lines += _table(
         [
-            *("Document", "Page", "Statut", "Appels", "CER"),
-            *("Caractères", "Durée", "Coût", "Catégories"),
+            *("Document", "Page", "Status", "Calls", "CER"),
+            *("Characters", "Duration", "Cost", "Categories"),
         ],
         [
             [
@@ -876,13 +875,13 @@ async def run_quiz_check(
 
 def quiz_report_to_markdown(report: QuizCheckReport) -> str:
     lines = [
-        f"# Quiz de bout en bout avec OCR : {report.model}"
+        f"# End-to-end quiz with OCR: {report.model}"
         + (f" (effort {report.reasoning})" if report.reasoning else ""),
         "",
-        f"Le {report.day}, génération {report.generation_model}, vérification"
-        f" {report.verification_model}, échéance {report.deadline_s:g} s. Dépense :"
-        f" {report.spent_usd:.4f} $ sur un plafond de {report.budget_usd:g} $"
-        + (" (arrêt au plafond)." if report.stopped_by_budget else "."),
+        f"On {report.day}, generation {report.generation_model}, verification"
+        f" {report.verification_model}, deadline {report.deadline_s:g} s. Spent:"
+        f" {report.spent_usd:.4f} $ out of a cap of {report.budget_usd:g} $"
+        + (" (stopped at the cap)." if report.stopped_by_budget else "."),
         "",
     ]
     rows = []
@@ -895,7 +894,7 @@ def quiz_report_to_markdown(report: QuizCheckReport) -> str:
                 f"{case.delivered}/{case.requested}",
                 _seconds(case.latency_s),
                 str(len(case.ocr_pages)),
-                ", ".join(map(str, case.ocr_failed_pages)) or "aucune",
+                ", ".join(map(str, case.ocr_failed_pages)) or "none",
                 f"{case.ocr_citations}/{case.citations}",
                 _usd(case.cost_usd),
                 _usd(ocr_cost),
@@ -907,16 +906,16 @@ def quiz_report_to_markdown(report: QuizCheckReport) -> str:
     lines += _table(
         [
             "Document",
-            "Livrées",
-            "Latence",
-            "Pages OCR",
-            "Pages OCR échouées",
-            "Citations OCR",
-            "Coût du quiz",
-            "dont OCR",
-            "Part OCR",
-            "Avertissements",
-            "Erreur",
+            "Delivered",
+            "Latency",
+            "OCR pages",
+            "Failed OCR pages",
+            "OCR citations",
+            "Quiz cost",
+            "of which OCR",
+            "OCR share",
+            "Warnings",
+            "Error",
         ],
         rows,
     )

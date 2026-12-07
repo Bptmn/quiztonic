@@ -7,11 +7,12 @@ The mean change gets a t interval with G-1 degrees of freedom and a cluster boot
 
 Verdict for each rule of ``gates.regressions`` in the manifest:
 
-* ``régression``: the change goes the wrong way past the threshold and the 95 % interval
+* ``regression``: the change goes the wrong way past the threshold and the 95% interval
   excludes zero; blocking unless the rule says otherwise;
-* ``à confirmer``: past the threshold but the interval includes zero: add runs (at most three
+* ``inconclusive``: past the threshold but the interval includes zero: add runs (at most three
   per side, decided in advance) rather than re-running until it passes;
-* ``amélioration``: the same, the right way; ``stable`` otherwise.
+* ``improvement``: the same, the right way; ``stable`` otherwise; ``not measured`` when fewer
+  than two documents have the metric on both sides.
 
 The hard gates (citations, delivery floor, document errors) apply to the candidate alone.
 
@@ -31,7 +32,7 @@ from evals.bench.manifest import BenchManifest, RegressionRule
 from evals.bench.profiles import MIXED, describe
 from evals.bench.run import BenchRun
 
-Verdict = Literal["régression", "à confirmer", "amélioration", "stable", "non mesuré"]
+Verdict = Literal["regression", "inconclusive", "improvement", "stable", "not measured"]
 
 
 class IncomparableRuns(Exception):
@@ -77,7 +78,7 @@ class Comparison:
     @property
     def blocking_failures(self) -> list[str]:
         failed = [g.name for g in self.gates if not g.passed]
-        return failed + [m.metric for m in self.metrics if m.verdict == "régression" and m.blocking]
+        return failed + [m.metric for m in self.metrics if m.verdict == "regression" and m.blocking]
 
 
 def document_values(runs: list[BenchRun], metric: str) -> dict[str, float]:
@@ -103,9 +104,9 @@ def _verdict(
     worse = -delta if rule.direction == "higher" else delta
     excludes_zero = low > 0 or high < 0
     if worse >= threshold:
-        return "régression" if excludes_zero else "à confirmer"
+        return "regression" if excludes_zero else "inconclusive"
     if -worse >= threshold:
-        return "amélioration" if excludes_zero else "à confirmer"
+        return "improvement" if excludes_zero else "inconclusive"
     return "stable"
 
 
@@ -117,7 +118,7 @@ def compare_metric(
     if len(shared) < 2:
         return MetricComparison(
             name, len(shared), math.nan, math.nan, math.nan, math.nan, math.nan, math.nan,
-            math.nan, math.nan, "non mesuré", rule.blocking,
+            math.nan, math.nan, "not measured", rule.blocking,
         )  # fmt: skip
     deltas = [after[d] - before[d] for d in shared]
     mean_before = sum(before[d] for d in shared) / len(shared)
@@ -253,59 +254,57 @@ def to_markdown(
     comparison: Comparison, baseline_names: list[str], candidate_names: list[str]
 ) -> str:
     lines = [
-        "# Comparaison appariée par document",
+        "# Paired comparison by document",
         "",
-        f"- Référence : {', '.join(f'`{n}`' for n in baseline_names)}",
-        f"- Candidat : {', '.join(f'`{n}`' for n in candidate_names)}",
-        f"- Profil de requête : {describe(comparison.profile)}, le même des deux côtés.",
+        f"- Baseline: {', '.join(f'`{n}`' for n in baseline_names)}",
+        f"- Candidate: {', '.join(f'`{n}`' for n in candidate_names)}",
+        f"- Request profile: {describe(comparison.profile)}, the same on both sides.",
     ]
     if comparison.unpinned_ingestion:
         total = len(comparison.baseline_runs) + len(comparison.candidate_runs)
         lines.append(
-            f"- **Texte lu non vérifié** : {comparison.unpinned_ingestion} run(s) sur {total} "
-            "n'épinglent pas le texte extrait par l'ingestion (runs antérieurs à cet "
-            "épinglage). Vérifier qu'aucun changement d'ingestion ne les sépare (historique "
-            "git d'`ingestion.json`, à côté du dossier `runs/`)."
+            f"- **Read text not checked**: {comparison.unpinned_ingestion} run(s) of {total} "
+            "do not pin the text the ingestion extracted (runs that predate this pin). Check "
+            "that no ingestion change separates them (git history of `ingestion.json`, next to "
+            "the `runs/` folder)."
         )
     elif comparison.ingestion_sha256 is not None:
         lines.append(
-            f"- Texte lu : identique des deux côtés (`{comparison.ingestion_sha256[:16]}`)."
+            f"- Read text: identical on both sides (`{comparison.ingestion_sha256[:16]}`)."
         )
     if comparison.same_configuration:
         lines.append(
-            "- Même configuration des deux côtés : les écarts mesurent le bruit d'un run à "
-            "l'autre, pas un changement."
+            "- Same configuration on both sides: the differences measure run-to-run noise, "
+            "not a change."
         )
     lines += [
         "",
-        "## Seuils durs (candidat seul)",
+        "## Hard gates (candidate alone)",
         "",
-        "| Seuil | Valeur | Limite | Résultat |",
+        "| Gate | Value | Limit | Result |",
         "|---|---|---|---|",
     ]
     for gate in comparison.gates:
         value = f"{gate.value:.0f}" if gate.name == "document_errors" else f"{gate.value:.1%}"
         limit = f"{gate.limit:.0f}" if gate.name == "document_errors" else f"{gate.limit:.0%}"
-        lines.append(
-            f"| {gate.name} | {value} | {limit} | {'ok' if gate.passed else '**échec**'} |"
-        )
+        lines.append(f"| {gate.name} | {value} | {limit} | {'ok' if gate.passed else '**fail**'} |")
     lines += [
         "",
-        "## Écarts appariés",
+        "## Paired differences",
         "",
-        "| Métrique | Docs | Référence | Candidat | Écart | IC 95 % (t) | IC 95 % (bootstrap) | "
-        "Seuil | Verdict |",
+        "| Metric | Docs | Baseline | Candidate | Difference | 95% CI (t) | 95% CI (bootstrap) | "
+        "Gate | Verdict |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for m in comparison.metrics:
-        verdict = f"**{m.verdict}**" if m.verdict == "régression" and m.blocking else m.verdict
+        verdict = f"**{m.verdict}**" if m.verdict == "regression" and m.blocking else m.verdict
         lines.append(
             f"| {m.metric} | {m.documents} | {_fmt(m.metric, m.baseline)} | "
             f"{_fmt(m.metric, m.candidate)} | {_fmt_delta(m.metric, m.delta)} | "
-            f"{_fmt_delta(m.metric, m.t_low)} à {_fmt_delta(m.metric, m.t_high)} | "
-            f"{_fmt_delta(m.metric, m.boot_low)} à {_fmt_delta(m.metric, m.boot_high)} | "
+            f"{_fmt_delta(m.metric, m.t_low)} to {_fmt_delta(m.metric, m.t_high)} | "
+            f"{_fmt_delta(m.metric, m.boot_low)} to {_fmt_delta(m.metric, m.boot_high)} | "
             f"{_fmt_delta(m.metric, m.threshold).lstrip('+')} | {verdict}"
-            + ("" if m.blocking else " (non bloquant)")
+            + ("" if m.blocking else " (non-blocking)")
             + " |"
         )
     failures = comparison.blocking_failures
@@ -314,10 +313,10 @@ def to_markdown(
         "## Conclusion",
         "",
         (
-            "**Bloquant** : " + ", ".join(failures) + "."
+            "**Blocking**: " + ", ".join(failures) + "."
             if failures
-            else "Aucun échec bloquant. « à confirmer » demande des runs supplémentaires "
-            "(trois au plus par côté), pas une relance jusqu'au vert."
+            else 'No blocking failure. "inconclusive" calls for more runs (at most three per '
+            "side), not re-running until green."
         ),
         "",
     ]

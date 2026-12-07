@@ -1,4 +1,9 @@
-"""Deterministic coverage planner: focus, zones, slots, zone context and Coverage@N."""
+"""Deterministic coverage planner: focus, zones, slots, zone context and Coverage@N (DESIGN
+section 6).
+
+Coverage is planned, not retrieved: the focus passages are cut into one contiguous zone per
+question, and every slot is pinned to a zone. Given the same seed, the plan is the same.
+"""
 
 import math
 import random
@@ -15,6 +20,8 @@ _TYPE_ORDER: tuple[QuestionType, ...] = ("single", "multiple")
 
 
 class Zone(BaseModel):
+    """A contiguous run of focus passages; ``start`` and ``end`` are offsets in the text."""
+
     model_config = ConfigDict(frozen=True)
 
     id: int
@@ -24,6 +31,9 @@ class Zone(BaseModel):
 
 
 class Slot(BaseModel):
+    """One question to write: its zone, difficulty and type; ``replacement_of`` names the
+    failed slot a replacement stands in for."""
+
     model_config = ConfigDict(frozen=True)
 
     id: str
@@ -122,7 +132,8 @@ def plan_slots(
     type_counts: Mapping[QuestionType, int],
     rng: random.Random,
 ) -> list[Slot]:
-    """Shuffle difficulties and types independently, pair them, and spread slots over zones."""
+    """Shuffle difficulties and types independently, pair them, and deal the slots over the
+    zones in turn (slot ``i`` goes to zone ``i mod len(zones)``)."""
     if sum(difficulty_counts.values()) != sum(type_counts.values()):
         raise ValueError("difficulty and type counts must sum to the same total")
     difficulties = [d for d in _DIFFICULTY_ORDER for _ in range(difficulty_counts.get(d, 0))]
@@ -220,7 +231,10 @@ def pick_replacement_zone(
 ) -> int:
     """Choose the zone that should receive a replacement slot.
 
-    When no zone is covered yet, the smallest open uncovered zone id is returned.
+    A zone where a slot already failed is avoided while another one is open. Among open zones
+    without an accepted question, the one farthest from every covered zone wins (the lowest id
+    when none is covered yet, or on a tie); when every open zone is covered, the least covered
+    one does.
     """
     if not zones:
         raise ValueError("no zones to choose from")

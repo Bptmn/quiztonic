@@ -143,6 +143,7 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the f
 | C-7 | Real cost in the report and the root run's metadata, and in every model call's `usage_metadata` | *pending, batch 1* |
 | C-29 | One LangSmith trace per quiz; measurement commands untraced unless `--langsmith` | *pending, batch 1* |
 | C-56 | OpenRouter's cost sent to LangSmith on every model call, and a configuration fingerprint in every trace | *pending, batch 1* |
+| C-57 | Document text masked in traces by default (`QUIZTONIC_TRACE_CONTENT=masked`); the full text is an option | *pending, batch 1* |
 
 ### API
 
