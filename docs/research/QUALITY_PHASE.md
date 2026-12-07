@@ -1,6 +1,6 @@
 # Phase qualité, étape 1 : les questions faciles à une seule bonne réponse
 
-> **État au 2026-12-04** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). Le chantier des mauvaises réponses est en pause. Les deux indicateurs de la définition sont mesurés (§4.8) : l'ancrage sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule ne les sépare pas et reste une mesure à la demande. Aucun des deux ne repère les défauts. La définition de « facile » et les seuils restent à valider par Baptiste.
+> **État au 2026-12-07** : mesure de départ faite (deux runs du jeu d'entraînement, référence faite par des modèles sur un run). Le vérifieur est mesuré sur nos propres questions refusées (§4.5). Un premier levier sur les mauvaises réponses a été essayé, sans gain : il reste éteint et la configuration par défaut n'a pas changé (§4.6). Un écho de sens entre l'énoncé et la bonne réponse, mesuré ensuite sur les questions enregistrées, n'explique pas la devinabilité : elle vient surtout de documents inventés qui suivent le monde réel (§4.7). Le chantier des mauvaises réponses est en pause. Les deux indicateurs de la définition sont mesurés (§4.8) : l'ancrage sépare les niveaux de difficulté et entre dans le rapport de chaque run ; la réponse avec la phrase citée seule ne les sépare pas et reste une mesure à la demande. Aucun des deux ne repère les défauts. Les décisions du §6 ont été prises le 2026-12-07, par délégation de Baptiste : la définition de « facile » et les seuils sont adoptés, et la phase continue avec les niveaux moyen et difficile (DIFFICULTY_LEVELS.md).
 
 | | |
 |---|---|
@@ -75,11 +75,13 @@ Coût réel : 0,62 $ (0,53 €). Depuis, quatre mesures de plus, pour 0,56 $ (0,
 
 Ce tableau décrit la configuration par défaut, inchangée. Le levier essayé ferait manquer le pire temps (120 s) sans faire baisser la devinabilité (§4.6).
 
-**À décider (Baptiste) :**
+**Décidé le 2026-12-07 (par délégation de Baptiste, §6) :**
 
-1. **La définition de « facile » et les seuils** (§2.3, §3), inchangés depuis la proposition. Ses deux indicateurs sont maintenant mesurés (§4.8). Ils ne demandent pas de changer la définition, mais montrent que seul l'ancrage distingue le niveau facile.
-2. **Comment lire le seuil du vérifieur** (#4). Sur la bonne réponse seule, comme on lit Belebele, il passe (99 %). En comptant aussi ses refus pour des mauvaises réponses trop faciles, il est à confirmer (92 %, fourchette de 87 à 96). Je recommande la première lecture pour le seuil, et de suivre à part les refus pour mauvaises réponses, qui coûtent un essai sans jamais livrer de question fausse.
-3. **La décision produit reportée** (des questions sur ce que seul le document dit). Le chantier des mauvaises réponses est en pause depuis le 2026-12-04 : deux consignes n'ont pas fait baisser la devinabilité, dont la cause principale est que les documents inventés suivent le monde réel (§4.7). Le seul levier qui la viserait directement, un test de devinabilité pendant la génération, attend cette décision : sur les documents réels, il réécrirait les trois quarts des questions. Il coûterait environ 0,35 € à mesurer.
+1. **La définition de « facile » et les seuils** sont adoptés tels que proposés (§2.3, §3).
+2. **Le seuil du vérifieur** (#4) se lit sur la bonne réponse seule (99 %, passe) ; ses refus pour des mauvaises réponses trop faciles sont suivis à part.
+3. **La décision produit reportée** : les questions portent sur le contenu important du document ; pas de test de devinabilité pendant la génération. La devinabilité des fictions reste un seuil indicatif, et le chantier des mauvaises réponses reste en pause.
+
+La suite, les niveaux moyen et difficile, est dans [DIFFICULTY_LEVELS.md](DIFFICULTY_LEVELS.md).
 
 La proposition elle-même (définition, seuils, ordre des chantiers) n'a pas changé. Les §2 et §3 la détaillent, le §4 donne les résultats des mesures et le §5 l'ordre des chantiers, mis à jour.
 
@@ -505,17 +507,19 @@ Hors de cette étape :
 
 Après les faciles, le même outil servira pour les moyennes : un profil `medium-single` s'ajoute en une ligne (skill `benchmark`).
 
-## 6. Ce qui reste à décider
+## 6. Les décisions (prises le 2026-12-07)
 
-| Décision | Recommandation | Coût |
-|---|---|---|
-| Définition de « facile » (§2.3), mot « reconnaissance » dans le PRD, Q-13 tranchée côté facile | Adopter. Ses deux indicateurs, mesurés le 2026-12-04 (§4.8), ne demandent pas de la changer ; l'ancrage est déjà dans le rapport de chaque run | 0 € ; 0,09 € dépensés pour les indicateurs |
-| Seuils de sortie (§3) | Valider, avec la devinabilité en suivi et le vérifieur à 90 % | 0 € |
-| Mesurer le vérifieur sur nos questions faciles refusées (§4.2) | Fait le 2026-12-04 (§4.5) : 26 refus à tort sur 32 | 0,07 € dépensés |
-| Lecture du seuil du vérifieur (#4) : la bonne réponse seule, ou tous ses motifs (§4.5) | La bonne réponse seule, comme sur Belebele (passe, 99 %) ; suivre à part les refus pour mauvaises réponses (92 % tous motifs, à confirmer) | 0 € |
-| Premier chantier (§5) | Les mauvaises réponses (point 2). Premier levier fait le 2026-12-04 (§4.6) : pas de gain, réglages laissés éteints. Écho de sens mesuré ensuite (§4.7) : n'explique pas la devinabilité. Chantier en pause depuis le 2026-12-04, et indicateurs de la définition mesurés (§4.8) | 0,28 € pour le levier, 0,05 € pour l'écho |
-| Test de devinabilité pendant la génération (§4.7, §5 point 2) | À décider avec la décision produit reportée (des questions sur ce que seul le document dit) : sur les documents réels, il réécrirait les trois quarts des questions | environ 0,35 € pour le mesurer |
-| Justesse des réponses : référence faite par des modèles ou juge ? | La référence pour la mesure de départ et les étapes ; le juge au jalon de sortie, si le budget le permet | 0,22 € contre 3,78 € par run |
+Baptiste a délégué ces décisions le 2026-12-07 (bonne pratique d'abord, il teste une version stable). Elles ont été prises ce jour-là, avec leurs raisons, dans [DIFFICULTY_LEVELS.md](DIFFICULTY_LEVELS.md) §2 ; la colonne « Proposé » garde la recommandation d'origine.
+
+| Décision | Proposé | Décidé le 2026-12-07 | Coût |
+|---|---|---|---|
+| Définition de « facile » (§2.3), mot « reconnaissance » dans le PRD, Q-13 tranchée côté facile | Adopter | Adoptée : PRD F-10 dit « reconnaissance » et « une phrase d'un passage » ; Q-13 est close, avec les niveaux moyen et difficile (DIFFICULTY_LEVELS.md §3) | 0 € ; 0,09 € dépensés pour les indicateurs |
+| Seuils de sortie (§3) | Valider, avec la devinabilité en suivi et le vérifieur à 90 % | Adoptés tels quels | 0 € |
+| Mesurer le vérifieur sur nos questions faciles refusées (§4.2) | Fait le 2026-12-04 (§4.5) : 26 refus à tort sur 32 | Fait | 0,07 € dépensés |
+| Lecture du seuil du vérifieur (#4) : la bonne réponse seule, ou tous ses motifs (§4.5) | La bonne réponse seule | La bonne réponse seule (99 %) ; les refus pour mauvaises réponses trop faciles sont suivis à part et ne bloquent pas | 0 € |
+| Premier chantier (§5) | Les mauvaises réponses (point 2), en pause depuis le 2026-12-04 | Reste en pause ; la suite de la phase qualité porte sur les niveaux moyen et difficile (DIFFICULTY_LEVELS.md) | 0,28 € pour le levier, 0,05 € pour l'écho |
+| Test de devinabilité pendant la génération (§4.7, §5 point 2) | À décider avec la décision produit reportée | Pas de test pendant la génération : les questions portent sur le contenu important du document, pas sur ce que seul le document dit (Haladyna et al., 2002 : éviter l'anecdote). La devinabilité des fictions reste un seuil indicatif | 0 € |
+| Justesse des réponses : référence faite par des modèles ou juge ? | La référence pour les étapes ; le juge au jalon de sortie | Adopté : la référence faite par des modèles mesure chaque étape, le juge le seul jalon de sortie | 0,22 € contre 3,78 € par run |
 
 ## 7. Sources
 

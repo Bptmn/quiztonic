@@ -86,6 +86,7 @@ Or la phase qualité commence par les **questions faciles à une seule bonne ré
 
 - `mixed` (par défaut) : le mélange du benchmark, tel quel ;
 - `easy-single` : toutes les questions faciles, à une seule bonne réponse. Chaque document garde son nombre de questions, sa zone éventuelle et sa graine : seul le genre de question change.
+- `medium-single` et `hard-single` : de même, toutes les questions moyennes, ou toutes difficiles, à une seule bonne réponse ([DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md)).
 
 Exemple : `make quality-smoke ARGS="--profile easy-single"`. La mesure note son profil (dans son nom de fichier, son en-tête et l'historique), et l'outil de comparaison **refuse deux mesures de profils différents**, comme il refuse deux mesures qui n'ont pas lu le même texte : elles n'ont pas posé les mêmes questions. Les mesures faites avant les profils comptent comme `mixed`. D'autres profils pourront suivre (questions moyennes, par exemple), chacun sous un nouveau nom : un profil déjà utilisé ne change jamais de définition.
 
