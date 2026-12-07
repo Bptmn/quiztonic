@@ -1,0 +1,2683 @@
+{
+ "pins": {
+  "bench": "bench-v1",
+  "version": "1.2.0",
+  "manifest_sha256": "c9233c107604dd491c317c9e302e7cdb9966f60c0c62a2b573e5c9c3bc23a32a",
+  "sums_sha256": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
+  "core_sha256": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
+  "commit": "a841d792199ab404bead45e9cd9fa194465d6e9a",
+  "dirty": true,
+  "tier": "smoke",
+  "documents": [
+   "mini-fr-revolution-francaise",
+   "mini-en-vaccines",
+   "fiction-fr-archipel-kerstal"
+  ],
+  "config_hash": "67c733bb",
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "7ab801fb1229",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "a59729bf53da"
+  },
+  "seed": 12,
+  "judge": false,
+  "started_at": "2026-12-07T15:50:48+00:00",
+  "reason": null,
+  "ingestion": {
+   "sha256": "9666e3fa54d5dab4f6a9b28bab4dc345817671e9e4caa5933f941906f9255598",
+   "texts": {
+    "mini-fr-revolution-francaise": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+    "mini-en-vaccines": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+    "fiction-fr-archipel-kerstal": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320"
+   }
+  },
+  "profile": "hard-single"
+ },
+ "budget_usd": 0.17,
+ "spent_usd": 0.09473207659999999,
+ "stopped_for_budget": false,
+ "report": {
+  "suite": "bench-v1:smoke",
+  "date": "2026-12-07",
+  "config_hash": "67c733bb",
+  "judge_calibrated": true,
+  "judge_note": "Juge calibré pour la clé exacte et la fidélité des citations seulement (evals/results/bench-v1/JUDGE_CALIBRATION.md) : les distracteurs plausibles, la justesse de difficulté et l'autonomie de l'énoncé restent indicatifs et ne sont pas un critère de sortie.",
+  "judge_skipped": true,
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "7ab801fb1229",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "a59729bf53da"
+  },
+  "documents": [
+   {
+    "id": "mini-fr-revolution-francaise",
+    "language": "fr",
+    "format": "text",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 14,
+    "regenerations": 4,
+    "replacements": 0,
+    "first_pass_rejections": 4,
+    "rejections": {
+     "difficulty_matches": 2,
+     "options_invalid": 1,
+     "timeout": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00014638000000000002,
+     "generation": 0.026967759999999997,
+     "verification": 0.00817454
+    },
+    "latency_s": 92.267,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.8,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.4,
+     "cost_usd": 0.035288679999999996,
+     "latency_s": 92.267,
+     "cost_per_delivered_usd": 0.0035288679999999997,
+     "correct_first_option_rate": 0.1,
+     "correct_longest_option_rate": 0.5
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Pourquoi le tiers état, qui regroupe plus de neuf Français sur dix et supporte l'essentiel des impôts, réclame-t-il le vote par tête lors des états généraux de 1789 ?",
+         "options": [
+          "Parce que, à effectif égal de députés, il obtiendrait davantage de poids qu'avec un vote par ordre où chaque ordre ne compte que pour une voix",
+          "Parce que le vote par ordre lui aurait donné la majorité des voix face aux deux autres ordres réunis",
+          "Parce que la taille et la gabelle ne pesaient que sur la noblesse et sur le clergé et non sur lui",
+          "Parce que la noblesse et le clergé disposaient de plus de députés que lui dans les états généraux"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Le tiers état compte autant de députés que les deux autres ordres réunis. Avec un vote par ordre, chaque ordre ne pèse qu'une voix, ce qui le met en minorité. Le vote par tête, à effectif égal, lui donnerait donc davantage de poids. Ce poids est d'autant plus légitime qu'il représente plus de neuf Français sur dix et qu'il supporte l'essentiel des impôts.",
+         "citations": [
+          {
+           "passage_id": "p-0003",
+           "quote": "le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0001",
+           "quote": "le tiers état, qui regroupe plus de neuf Français sur dix, le troisième. Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer is directly stated in a single passage (p-0003) without needing to combine facts from multiple distinct passages, so the question does not meet the hard difficulty requirement."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Quel enchaînement de faits, tiré de plusieurs parties du récit, explique le mieux comment la crise des finances de l'État a conduit à la prise de la Bastille en juillet 1789 ?",
+         "options": [
+          "La mauvaise récolte de 1788, qui a fait monter le prix du pain, suivie de la Déclaration des droits de l'homme, qui a alimenté la colère parisienne avant la prise de la Bastille",
+          "Le soutien des privilégiés aux réformes fiscales de Turgot, Necker et Calonne, suivi de la marche sur Versailles, qui a ramené la famille royale à Paris avant la prise de la Bastille",
+          "La dette creusée par la guerre d'indépendance américaine et l'échec des réformes fiscales, suivis du renvoi de Necker le 11 juillet, qui a inquiété la population parisienne",
+          "L'abolition des privilèges dans la nuit du 4 août 1789, qui a allégé la dette de l'État, puis le renvoi de Necker le 11 juillet, qui a précédé la prise de la Bastille",
+          "],"
+         ],
+         "correct_indices": [
+          2
+         ],
+         "explanation": "La guerre d'indépendance américaine a creusé la dette de l'État, et les tentatives de réforme fiscale des ministres se sont heurtées à la résistance des privilégiés. Le renvoi de Necker le 11 juillet 1789 a ensuite inquiété la population parisienne, ce qui a conduit à la prise de la Bastille le 14 juillet. Les autres enchaînements placent des événements après la prise de la Bastille ou attribuent les causes à de mauvais faits.",
+         "citations": [
+          {
+           "passage_id": "p-0002",
+           "quote": "La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+           "supports_options": [
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0002",
+           "quote": "Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés.",
+           "supports_options": [
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0004",
+           "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne.",
+           "supports_options": [
+            2
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "options_invalid",
+          "detail": "expected 4 options, got 5"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Après l'abolition des privilèges décidée dans la nuit du 4 août 1789, quelle situation la Constitution civile du clergé de 1790 crée-t-elle pour le clergé, qui formait le premier ordre de la société ?",
+         "options": [
+          "Un clergé dont les évêques et les prêtres sont élus par les citoyens et placés sous l'autorité de l'État",
+          "Un clergé dont les évêques et les prêtres sont nommés par le pape et restent indépendants de l'État",
+          "Un clergé dont les biens restent à l'Église, à l'abri de toute mise à la disposition de la nation",
+          "Un clergé dont les membres prêtent un même serment à la Constitution, sans aucune division interne"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Le clergé formait le premier ordre, et l'Assemblée constituante avait aboli les privilèges en août 1789. La Constitution civile du clergé fait ensuite élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État. Les autres options contredisent ce texte : l'Église ne nomme plus ses évêques, ses biens sont mis à la disposition de la nation, et le clergé se divise entre jureurs et réfractaires.",
+         "citations": [
+          {
+           "passage_id": "p-0001",
+           "quote": "La société est divisée en trois ordres : le clergé forme le premier ordre, la noblesse le deuxième et le tiers état, qui regroupe plus de neuf Français sur dix, le troisième.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0006",
+           "quote": "La Constitution civile du clergé, votée en juillet 1790, fait élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer is stated explicitly in a single passage (p-0006); the question can be answered without combining information from multiple distinct passages, so it does not meet the hard‑difficulty requirement."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi la mauvaise récolte de 1788 pèse-t-elle surtout sur le tiers état dans les villes à la veille de 1789 ?",
+      "options": [
+       "Parce que ce groupe, qui supporte l'essentiel des impôts, consacre moins de la moitié de son salaire à l'achat du pain",
+       "Parce que ce groupe, qui supporte l'essentiel des impôts, consacre plus de la moitié de son salaire à l'achat du pain",
+       "Parce que ce groupe, qui bénéficie de privilèges fiscaux, consacre plus de la moitié de son salaire à l'achat du pain",
+       "Parce que ce groupe, qui ne paie aucun impôt, achète son pain à bas prix malgré la mauvaise récolte"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le tiers état supporte l'essentiel des impôts, et les ouvriers urbains, qui en font partie, consacrent plus de la moitié de leur salaire au pain. Une mauvaise récolte fait monter le prix du pain et frappe donc durement ce groupe. Il faut combiner la situation fiscale décrite dans le premier passage avec le budget des ouvriers décrit dans le second.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 499,
+        "char_end": 554,
+        "quote": "alors que le tiers état supporte l'essentiel des impôts",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1165,
+        "char_end": 1264,
+        "quote": "Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quel enchaînement de faits explique le mieux comment l'endettement de l'État a conduit à la prise de la Bastille le 14 juillet 1789 ?",
+      "options": [
+       "L'abolition des privilèges dans la nuit du 4 août 1789, qui a allégé la dette de l'État, puis le renvoi de Necker le 11 juillet",
+       "La mauvaise récolte de 1788 qui a fait monter le prix du pain, suivie de la marche sur Versailles qui a ramené la famille royale à Paris",
+       "Le soutien des privilégiés aux réformes fiscales de Turgot, Necker et Calonne, suivi de l'abolition des privilèges dans la nuit du 4 août 1789",
+       "La dette creusée par la guerre d'indépendance américaine et l'échec des réformes fiscales, suivis du renvoi de Necker le 11 juillet, qui a inquiété la population parisienne"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La guerre d'indépendance américaine a creusé la dette de l'État, et les tentatives de réforme fiscale des ministres se sont heurtées à la résistance des privilégiés. Le renvoi de Necker le 11 juillet a ensuite inquiété la population parisienne, ce qui a conduit à la prise de la Bastille le 14 juillet. Les autres enchaînements placent des événements après la prise de la Bastille, comme la marche sur Versailles ou l'abolition des privilèges, ou attribuent les causes à de mauvais faits.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 740,
+        "char_end": 878,
+        "quote": "La participation de la France à la guerre d'indépendance américaine, entre 1778 et 1783, a coûté très cher et a creusé la dette de l'État.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 879,
+        "char_end": 1021,
+        "quote": "Les ministres successifs, comme Turgot, Necker et Calonne, tentent de réformer la fiscalité, mais se heurtent à la résistance des privilégiés.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 2898,
+        "char_end": 3030,
+        "quote": "Cependant, le roi fait venir des troupes autour de Paris et renvoie Necker, le 11 juillet, ce qui inquiète la population parisienne.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3031,
+        "char_end": 3196,
+        "quote": "Le 14 juillet 1789, une foule s'empare des armes aux Invalides, puis se rend à la Bastille, une forteresse qui sert de prison d'État et symbolise l'arbitraire royal.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle suite d'événements, de juin à août 1789, a permis à l'Assemblée d'adopter la nuit du 4 août la fin des régimes d'exemption et de la féodalité ?",
+      "options": [
+       "La prise de la Bastille le 14 juillet, puis la Grande Peur à la fin de juillet, puis la nuit du 4 août",
+       "Le vote par ordre défendu par les privilégiés à Versailles, puis la fermeture de la salle des états, puis la nuit du 4 août",
+       "La proclamation de l'Assemblée nationale par le tiers état le 17 juin, puis le ralliement des autres ordres ordonné par le roi, puis la nuit du 4 août",
+       "Le serment du Jeu de paume le 20 juin, puis le renvoi de Necker le 11 juillet, puis la nuit du 4 août"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le tiers état se proclame Assemblée nationale le 17 juin, puis le roi finit par ordonner aux deux autres ordres de le rejoindre. Cette assemblée, devenue constituante, abolit les privilèges et le régime féodal dans la nuit du 4 août. Les autres enchaînements placent des événements réels dans un ordre qui ne mène pas à cette décision.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2411,
+        "char_end": 2529,
+        "quote": "Le 17 juin 1789, les députés du tiers état se proclament Assemblée nationale, affirmant qu'ils représentent la nation.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2756,
+        "char_end": 2896,
+        "quote": "Le roi finit par céder et ordonne aux autres ordres de rejoindre l'Assemblée, qui se proclame Assemblée nationale constituante le 9 juillet.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3640,
+        "char_end": 3736,
+        "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pour quelle raison des paysans, lors de la Grande Peur, détruisent-ils les documents qui gardent la trace des charges féodales qu'ils paient ?",
+      "options": [
+       "Pour empêcher la rédaction des cahiers de doléances qui recensaient leurs plaintes envers les seigneurs",
+       "Pour faire disparaître les preuves écrites des dettes que l'État doit aux privilégiés du clergé",
+       "Pour récupérer les armes conservées dans les châteaux afin de répondre aux complots aristocratiques",
+       "Pour faire disparaître les preuves écrites des redevances que doit le tiers état aux seigneurs"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Pendant la Grande Peur, les paysans brûlent les registres où sont consignées les redevances seigneuriales. Or le tiers état, dont font partie les paysans, supporte les redevances dues aux seigneurs. Les paysans cherchent donc à détruire la preuve écrite de charges qu'ils doivent eux-mêmes payer. Les autres options attribuent l'action à des objectifs qui ne correspondent pas aux documents visés.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3503,
+        "char_end": 3611,
+        "quote": "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 509,
+        "char_end": 631,
+        "quote": "le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle date marque le moment où l'assemblée qui adopte la Déclaration des droits de l'homme et du citoyen, le 26 août 1789, prend le titre d'assemblée constituante ?",
+      "options": [
+       "5 mai 1789",
+       "9 juillet 1789",
+       "17 juin 1789",
+       "20 juin 1789"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "L'assemblée qui abolit les privilèges et adopte la Déclaration du 26 août 1789 est l'Assemblée constituante. Or les députés se proclament Assemblée nationale constituante le 9 juillet 1789, après les épisodes du 17 juin et du serment du Jeu de paume. Les autres dates correspondent à d'autres étapes, comme la proclamation du tiers état, le serment ou l'ouverture des états généraux.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3640,
+        "char_end": 3736,
+        "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2756,
+        "char_end": 2896,
+        "quote": "Le roi finit par céder et ordonne aux autres ordres de rejoindre l'Assemblée, qui se proclame Assemblée nationale constituante le 9 juillet.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle conclusion se dégage du rapprochement entre la Déclaration de 1789 et le bilan de la Révolution sur la situation des femmes ?",
+      "options": [
+       "Le principe d'égalité de 1789 s'appliquait à tous les citoyens sans exception, et l'abolition de l'esclavage a été décrétée dès 1789.",
+       "Le principe d'égalité de 1789 visait les hommes, et l'esclavage a été définitivement aboli dès 1794, avant son rétablissement en 1802.",
+       "Le principe d'égalité de 1789 visait les hommes, et les femmes ont obtenu le droit de vote dès la Déclaration de 1791.",
+       "Le principe d'égalité de 1789 concernait les hommes, et la place des femmes est restée une question ouverte après la Révolution."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La Déclaration de 1789 proclame que les hommes naissent libres et égaux en droits, tandis que la Révolution laisse ouverte la place des femmes : Olympe de Gouges défend leur cause sans obtenir le droit de vote. Il faut donc combiner les deux passages pour conclure que l'égalité proclamée ne réglait pas la question féminine.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3879,
+        "char_end": 3959,
+        "quote": "Le texte proclame que les hommes naissent et demeurent libres et égaux en droits",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0011",
+        "page": null,
+        "char_start": 9255,
+        "char_end": 9489,
+        "quote": "Elle a aussi laissé des questions ouvertes, comme la place des femmes, que des figures telles qu'Olympe de Gouges, auteure de la Déclaration des droits de la femme et de la citoyenne en 1791, ont défendue sans obtenir le droit de vote",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle est la situation du clergé, qui formait le premier ordre de la société, après les décisions prises par l'Assemblée constituante entre août 1789 et juillet 1790 ?",
+      "options": [
+       "Il perd ses privilèges, et ses prêtres sont élus par les citoyens puis placés sous l'autorité de l'État",
+       "Il perd ses privilèges, et ses évêques sont nommés par le pape sans contrôle de l'État",
+       "Il conserve ses privilèges, et ses évêques sont nommés par le pape sans contrôle de l'État",
+       "Il conserve ses privilèges, et ses prêtres sont élus par les citoyens puis placés sous l'autorité de l'État"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Les deux premiers ordres bénéficiaient de privilèges, mais l'Assemblée constituante abolit les privilèges dans la nuit du 4 août 1789. La Constitution civile du clergé, votée en juillet 1790, fait ensuite élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État. Il faut donc combiner ces deux décisions : le clergé perd ses privilèges et son organisation passe sous le contrôle de l'État. Les autres options gardent l'un des deux éléments faux, soit le maintien des privilèges, soit la nomination par le pape.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4754,
+        "char_end": 4905,
+        "quote": "La Constitution civile du clergé, votée en juillet 1790, fait élire les prêtres et les évêques par les citoyens et les place sous l'autorité de l'État.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3640,
+        "char_end": 3736,
+        "quote": "Dans la nuit du 4 août 1789, l'Assemblée constituante abolit les privilèges et le régime féodal.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 428,
+        "char_end": 631,
+        "quote": "Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs.",
+        "origin": "text_layer",
+        "supports_options": [
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Combien de temps s'écoule-t-il entre le jour où la Convention met fin à la monarchie et le jour de l'exécution de Louis XVI ?",
+      "options": [
+       "Environ huit mois",
+       "Environ quatre mois",
+       "Environ cinq mois",
+       "Environ deux mois"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La Convention abolit la royauté le 21 septembre 1792, le lendemain de la victoire de Valmy, et Louis XVI est guillotiné le 21 janvier 1793 : il s'écoule donc quatre mois. Compter depuis la suspension de la monarchie le 10 août 1792 donnerait environ cinq mois, ce qui n'est pas le point de départ retenu.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 6309,
+        "char_end": 6498,
+        "quote": "Le 20 septembre 1792, l'armée française remporte la victoire de Valmy contre les Prussiens, et le lendemain, la Convention nationale, élue au suffrage universel masculin, abolit la royauté.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": null,
+        "char_start": 6611,
+        "char_end": 6775,
+        "quote": "Louis XVI est jugé par la Convention, reconnu coupable de trahison et guillotiné le 21 janvier 1793 sur la place de la Révolution, aujourd'hui place de la Concorde.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Selon les principes posés depuis 1789, pourquoi la Convention nationale, réunie en septembre 1792, pouvait-elle légitimement abolir la royauté ?",
+      "options": [
+       "parce que les députés du Jeu de paume avaient juré de rester réunis jusqu'à la fin de la monarchie",
+       "parce qu'elle était élue au suffrage universel masculin et que la souveraineté appartient à la nation",
+       "parce qu'elle était élue au suffrage censitaire et que le roi avait approuvé sa création",
+       "parce que le roi, revenu de Varennes, avait accepté de partager son pouvoir avec elle"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La Convention a été élue au suffrage universel masculin, et la Déclaration de 1789 pose le principe de la souveraineté de la nation : c'est la nation, par ses représentants élus, qui peut décider de la forme du pouvoir. Le roi avait été arrêté à Varennes, et le serment du Jeu de paume ne fixait pas la fin de la monarchie.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 6418,
+        "char_end": 6497,
+        "quote": "la Convention nationale, élue au suffrage universel masculin, abolit la royauté",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4072,
+        "char_end": 4176,
+        "quote": "Il reconnaît aussi la liberté d'opinion et d'expression, et le principe de la souveraineté de la nation.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quel régime, mis en place après la fin de la Terreur, a été renversé par un coup d'État en novembre 1799 et confiait le pouvoir exécutif à cinq personnes ?",
+      "options": [
+       "La monarchie constitutionnelle de 1791, où le roi dispose d'un veto suspensif",
+       "La Convention thermidorienne, qui démantèle les institutions de la Terreur",
+       "Le Directoire, institué par la Constitution de l'an III",
+       "Le Comité de salut public, qui concentre peu à peu le pouvoir exécutif"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le Directoire est fixé par la Constitution de l'an III de 1795 et gouverné par cinq directeurs. Il succède à la chute de Robespierre et prend fin avec le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799. Les autres options ne correspondent ni à un exécutif de cinq personnes ni à ce coup d'État.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": null,
+        "char_start": 8166,
+        "char_end": 8348,
+        "quote": "La Constitution de l'an III, adoptée en 1795, établit le Directoire, un régime dirigé par cinq directeurs et par deux assemblées, le Conseil des Cinq-Cents et le Conseil des Anciens.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": null,
+        "char_start": 8619,
+        "char_end": 8705,
+        "quote": "Le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, met fin au Directoire.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0009",
+        "page": null,
+        "char_start": 7873,
+        "char_end": 7922,
+        "quote": "La Terreur s'achève avec la chute de Robespierre.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 7319.0,
+      "output_tokens": 0.0,
+      "calls": 24.0,
+      "cost_usd": 0.00014638000000000002
+     },
+     "generation": {
+      "input_tokens": 77061.0,
+      "output_tokens": 39292.0,
+      "calls": 14.0,
+      "cost_usd": 0.026967759999999997
+     },
+     "verification": {
+      "input_tokens": 28927.0,
+      "output_tokens": 16480.0,
+      "calls": 13.0,
+      "cost_usd": 0.00817454
+     }
+    },
+    "cache": {
+     "calls": 27,
+     "hits": 0,
+     "embedding_calls": 24,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0000575,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+     "ocr": null
+    },
+    "answer_passages": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "mini-en-vaccines",
+    "language": "en",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 8,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 13,
+    "regenerations": 5,
+    "replacements": 0,
+    "first_pass_rejections": 4,
+    "rejections": {
+     "difficulty_matches": 4,
+     "hard_one_passage": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00010083999999999999,
+     "generation": 0.021979699999999998,
+     "verification": 0.008225759999999999,
+     "blind": 0.0005064248
+    },
+    "latency_s": 76.013,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.5,
+     "cost_usd": 0.030812724799999996,
+     "latency_s": 76.013,
+     "cost_per_delivered_usd": 0.0038515905999999996,
+     "correct_first_option_rate": 0.25,
+     "correct_longest_option_rate": 0.125
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Which vaccine approach suits a patient with a severely weakened immune system who still needs to build protection against a disease?",
+         "options": [
+          "A live attenuated vaccine given once, because it multiplies enough to produce strong, lasting immunity",
+          "An inactivated vaccine given in several doses, because killed pathogens are safe and boosters strengthen memory",
+          "A live attenuated vaccine given with boosters, because a second exposure gives a faster, larger response",
+          "An inactivated vaccine given once, because the first response already peaks at high antibody levels"
+         ],
+         "correct_indices": [
+          1
+         ],
+         "explanation": "Inactivated vaccines contain killed pathogens that cannot multiply, so they are safe for people with weak immune systems, but they usually need several doses. Booster doses reinforce immune memory and raise protection. Live attenuated vaccines are generally withheld from severely immunocompromised people, and the first response to an antigen is slow rather than peaking at high levels, which rules out the other options.",
+         "citations": [
+          {
+           "passage_id": "p-0005",
+           "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+           "supports_options": [
+            1
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply.",
+           "supports_options": [
+            1
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+           "supports_options": [
+            1
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "but they are generally not given to people with a severely weakened immune system",
+           "supports_options": [
+            0,
+            2
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer can be identified using a single passage (p-0005) that states inactivated vaccines are safe for weak immune systems and need several doses; thus the question does not require combining facts from multiple distinct passages."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "A patient has a severely weakened immune system and needs protection against a disease for which a live attenuated vaccine exists. Which vaccination approach best fits this patient?",
+         "options": [
+          "A live attenuated vaccine given as a single dose, because one exposure yields long-lasting immunity",
+          "An inactivated vaccine given in several doses, because repeated doses reinforce immune memory",
+          "A live attenuated vaccine given in several doses, because repeated doses reinforce immune memory",
+          "An inactivated vaccine given as a single dose, because the first exposure already gives a strong response"
+         ],
+         "correct_indices": [
+          1
+         ],
+         "explanation": "Live attenuated vaccines are generally not given to people with a severely weakened immune system, so an inactivated version is the safe choice. Inactivated vaccines often produce a weaker response and need several doses, and a booster dose reinforces immune memory and raises protection. The other options either give a live vaccine to a patient who should not receive it or assume a single dose gives a strong response, which the first exposure does not do.",
+         "citations": [
+          {
+           "passage_id": "p-0005",
+           "quote": "but they are generally not given to people with a severely weakened immune system, and they need careful storage.",
+           "supports_options": [
+            0,
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+           "supports_options": [
+            1
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+           "supports_options": [
+            1,
+            2
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer can be identified using only passage p-0005 (inactivated vaccines are safe for immunocompromised patients and require several doses). Thus the stem does not require combining facts from multiple distinct passages."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "A person receives a first dose of an mRNA vaccine against COVID-19 and later receives a second dose. Why is the immune response to the second dose expected to be faster and larger than the response to the first?",
+         "options": [
+          "The genetic instructions stay in the cell nucleus and keep producing the viral protein for longer after each injection.",
+          "The first dose stores viral protein in the body, so the second dose only has to release it to trigger a larger response.",
+          "The first dose changes the person's DNA so that the cells make antibodies directly, and the second dose then boosts that change.",
+          "The first dose already left antibodies and memory cells, so the immune system reacts more quickly and strongly on the second exposure."
+         ],
+         "correct_indices": [
+          3
+         ],
+         "explanation": "The mRNA is broken down quickly and does not enter the nucleus or change DNA, so it cannot keep producing protein or alter the person's genes. What makes the second response faster and larger is the memory built by the first exposure: the body already holds antibodies and memory cells, so the secondary response is quicker and stronger than the primary one.",
+         "citations": [
+          {
+           "passage_id": "p-0007",
+           "quote": "The messenger RNA does not enter the cell nucleus, does not change the person's DNA, and is quickly broken down by the body.",
+           "supports_options": [
+            0,
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "The secondary response, after a second exposure, is faster and much larger.",
+           "supports_options": [
+            3
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "It presents the body with antigens, or with the instructions to make them, so that the body produces antibodies and memory cells.",
+           "supports_options": [
+            3
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "hard_one_passage",
+          "detail": "a hard question combines facts from at least two distinct passages, but the quotes supporting the correct option come from one passage or overlapping neighbours (p-0003). Combine a fact of the main passages with a fact of a passage that does not overlap it (a related passage, or a main passage that is not its neighbour), and cite both as supporting the correct option(s). A conclusion drawn inside one passage is not hard"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "An adult with a severely weakened immune system must be protected against a disease that has both a live weakened vaccine and a killed-pathogen vaccine. Which vaccination plan best follows from how these vaccine types and immune memory work?",
+         "options": [
+          "Give the live weakened form in one dose, since it gives strong lasting immunity and the first exposure already protects well.",
+          "Give the killed form in several doses, since it is safe for weak immune systems and boosters reinforce memory.",
+          "Give the killed form in one dose, since the first exposure already triggers the faster secondary response.",
+          "Give the live weakened form in several doses, since boosters reinforce memory despite the weakened immune system."
+         ],
+         "correct_indices": [
+          1
+         ],
+         "explanation": "Killed-pathogen vaccines are safe for people with weak immune systems but give a weaker response, so several doses are needed. Booster doses reinforce immune memory and raise protection. Live weakened vaccines are not generally given to people with severely weakened immune systems, and the first exposure gives only a slow primary response.",
+         "citations": [
+          {
+           "passage_id": "p-0005",
+           "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+           "supports_options": [
+            1
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+           "supports_options": [
+            1
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "they are generally not given to people with a severely weakened immune system",
+           "supports_options": [
+            0,
+            3
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer can be identified using only passage p-0005, which states that inactivated (killed) vaccines are safe for weak immune systems and require several doses; this alone eliminates the other options, so no cross‑passage reasoning is needed."
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "single",
+         "stem": "A person who was vaccinated against seasonal flu last year is advised to get a new flu shot this year, even though a booster normally strengthens immunity. Which explanation best accounts for this advice?",
+         "options": [
+          "The flu virus changes so little that one shot protects for decades, so each yearly dose only adds a booster to existing memory.",
+          "The first exposure gave only a slow primary response with antibodies peaking after one or two weeks, so the protection must be rebuilt from scratch every year.",
+          "The flu virus drifts continuously, so last season's immune memory may target antigens that no longer match the circulating strains, and the vaccine composition is updated each year.",
+          "Each yearly shot is a booster whose secondary response is larger and faster, so repeated doses keep raising protection above the level reached the season before."
+         ],
+         "correct_indices": [
+          2
+         ],
+         "explanation": "Influenza mutates continuously through antigenic drift, and experts update the vaccine composition each year to match the strains circulating. Immune memory is built against the antigens presented, so memory from an older vaccine may fit the new strains poorly. The other explanations either describe measles, which changes very little, or mechanisms that do not account for the annual update.",
+         "citations": [
+          {
+           "passage_id": "p-0010",
+           "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine, which is why people are advised to get a flu shot every year.",
+           "supports_options": [
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "If the person later meets the real pathogen, the immune system is already prepared.",
+           "supports_options": [
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0010",
+           "quote": "By contrast, the measles virus changes very little, and the vaccine provides protection for decades.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer restates a single sentence from one passage (p-0010) and does not require synthesizing facts from multiple distinct passages, so the question does not meet the hard difficulty definition."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A child received a first dose of a vaccine against a bacterium and, two years later, got a booster whose antibody rise was noticeably quicker and larger than after the first dose. Which explanation accounts for this difference?",
+      "options": [
+       "The primary response is slow, so the booster only repeats the same one or two week peak at a somewhat higher level",
+       "The innate system, which reacts the same way to most invaders, stores a memory of the first dose and mounts a stronger reply to the booster",
+       "The innate system reacts within minutes to the antigen, so antibody levels climb within hours of the booster dose",
+       "The adaptive system keeps memory cells from the first dose and can mount a rapid, large reply to the same antigen"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "The adaptive immune system has memory, so after a first exposure it holds memory cells that allow a faster and much larger secondary response to the same antigen. The innate system responds in the same way to most invaders and has no memory, and the primary adaptive response is the slow one that peaks after one or two weeks, so the booster response is not simply a repeat of it.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1855,
+        "char_end": 1930,
+        "quote": "The secondary response, after a second exposure, is faster and much larger.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": 1,
+        "char_start": 508,
+        "char_end": 667,
+        "quote": "The adaptive immune system reacts more slowly, taking days to build a response the first time it meets a pathogen, but it is highly specific and it has memory.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": 1,
+        "char_start": 251,
+        "char_end": 344,
+        "quote": "The innate immune system reacts within minutes or hours and in the same way to most invaders.",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Why do inactivated vaccines usually need several doses, while live attenuated vaccines often give strong, long-lasting protection?",
+      "options": [
+       "A killed pathogen is engulfed by innate cells before it reaches lymphocytes, so repeated doses are needed to replace them.",
+       "A killed pathogen gives only a limited exposure, so repeated doses are needed to build strong memory cells.",
+       "A killed pathogen keeps triggering inflammation and fever, so spaced doses are needed to let the body recover.",
+       "A killed pathogen slowly multiplies inside the body, so a second dose is needed to reach a sufficient level."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Inactivated vaccines contain killed pathogens that cannot multiply and tend to provoke a weaker response, so several doses are needed. Memory cells are what give a faster and stronger response when the same pathogen returns, so repeated exposure to a limited antigen load is how a strong, lasting response is built. The other options misattribute the mechanism or contradict the fact that killed pathogens cannot multiply.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3302,
+        "char_end": 3423,
+        "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1210,
+        "char_end": 1366,
+        "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A clinic must protect a severely immunocompromised adult against a respiratory virus that keeps changing its surface proteins from season to season. Which vaccination strategy fits this patient best?",
+      "options": [
+       "An inactivated vaccine given once for lifelong protection, because the virus changes very little over time",
+       "A live attenuated vaccine given once, because one exposure to the virus yields lasting immunity",
+       "A live attenuated vaccine reformulated each season to match circulating strains, because a weakened pathogen can still trigger a strong immune response",
+       "An inactivated vaccine reformulated each season to match circulating strains, because killed pathogens cannot multiply and suit weak immune systems"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Inactivated vaccines contain killed pathogens that cannot multiply and are safe for people with weak immune systems, while live attenuated vaccines are generally withheld from severely immunocompromised patients. A virus that mutates continuously needs its vaccine updated yearly to match the strains circulating, so the strategy must combine an inactivated formulation with seasonal reformulation. The other options either give a live vaccine to a patient who should not receive it or assume a rapidly changing virus needs only one dose.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3302,
+        "char_end": 3423,
+        "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7857,
+        "char_end": 8076,
+        "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Why is a sugar from a bacterium's surface joined to a protein in a conjugate vaccine, rather than the sugar being given on its own to young children?",
+      "options": [
+       "The protein turns the bacterial sugar into an inactivated toxin that the body can then neutralise.",
+       "The protein acts as an adjuvant, so that a smaller amount of sugar is enough to produce a strong response.",
+       "The protein lets the immune system destroy infected body cells directly, without antibodies being needed.",
+       "The protein lets the immune system form memory cells that recognise the bacterium faster on a later encounter."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Conjugate vaccines attach the sugar to a protein because sugars alone do not trigger a good memory response in young children. Memory cells persist after an infection and let the body respond much faster and more strongly when the same pathogen returns, so the option describing faster recognition on a later encounter is correct. The other options attribute roles to cytotoxic T cells, adjuvants or toxoids, which the passages assign to other things.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 3837,
+        "char_end": 3992,
+        "quote": "Conjugate vaccines link a sugar from the surface of a bacterium to a protein, because sugars alone do not trigger a good memory response in young children.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1210,
+        "char_end": 1366,
+        "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A non-living vaccine contains only a small amount of antigen together with an adjuvant, and it is given as several doses. Why are the later doses still needed to give strong protection?",
+      "options": [
+       "The adjuvant lets a small antigen amount work, and a later dose reinforces the memory cells, so the response becomes faster and larger.",
+       "The adjuvant makes each dose strong on its own, so a later dose only adds a little to a response that is already complete.",
+       "The stabilisers keep the antigen active in the body, so each later dose replaces antigen that has been broken down too early in the body.",
+       "The adjuvant replaces most of the antigen, so each later dose supplies the antigen that the first injection left out of the vaccine."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "The adjuvant lets a small amount of antigen trigger a strong response, but protection is built through memory. A later dose reinforces that memory, which gives a faster and larger response. Combining the adjuvant passage with the passage on booster doses is needed to reach this answer. Stabilisers only protect the antigen during storage, and the adjuvant does not replace the antigen.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 4996,
+        "char_end": 5163,
+        "quote": "Many non-living vaccines contain an adjuvant, a substance that stimulates the immune system so that a smaller amount of antigen is enough to produce a strong response.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1931,
+        "char_end": 2063,
+        "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A disease has an R0 of 15, and its virus changes very little over time, so one vaccine formulation stays effective for decades. Which conclusion about controlling this disease through vaccination is correct?",
+      "options": [
+       "Vaccination must cover about 93 percent of the population, and the same vaccine can be kept without yearly reformulation.",
+       "Vaccination must cover about 93 percent of the population, but the vaccine must be reformulated every year to match new strains.",
+       "Vaccination must cover about 67 percent of the population, and the vaccine must be reformulated every year to match new strains.",
+       "Vaccination must cover about 67 percent of the population, and the same vaccine can be kept without yearly reformulation."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "The threshold rule gives one minus one divided by R0, which for R0 of 15 is about 93 percent of the population needing to be immune. Because the virus changes very little, a single vaccine formulation keeps working for decades, so it does not need the yearly updates that influenza vaccines require.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6306,
+        "char_end": 6448,
+        "quote": "A simple rule says that the threshold is one minus one divided by R0. For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 8140,
+        "char_end": 8240,
+        "quote": "By contrast, the measles virus changes very little, and the vaccine provides protection for decades.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A virus has an R0 of 5 and mutates continuously, as influenza does. What must a community do to keep this virus from spreading?",
+      "options": [
+       "Vaccinate everyone once with a single formulation, because protection from a vaccine against any virus lasts for decades",
+       "Reach 95 percent immunity once, because the required share depends only on how contagious the disease is",
+       "Keep at least 25 percent of people immune every year, because the required share equals one divided by R0",
+       "Keep at least 80 percent of people immune every year, using a vaccine matched to the strains circulating that year"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "The threshold for herd immunity is one minus one divided by R0, so with an R0 of 5 about 80 percent of people must be immune. Because the virus mutates continuously, the vaccine must be updated to the circulating strains each year, so coverage must be maintained yearly rather than reached once.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6306,
+        "char_end": 6448,
+        "quote": "A simple rule says that the threshold is one minus one divided by R0. For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7857,
+        "char_end": 8076,
+        "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A health agency must choose between a live attenuated vaccine candidate and an inactivated vaccine candidate for a population that includes people with severely weakened immune systems. Which choice and reasoning best fits the evidence about these vaccine types and their clinical trials?",
+      "options": [
+       "Inactivated candidate, because killed pathogens need no dose testing since they provoke the same strong response as live ones",
+       "Live attenuated candidate, because its strong long-lasting immunity suits weakened patients and phase 1 trials already confirm its safety",
+       "Inactivated candidate, because killed pathogens cannot multiply and suit weak immune systems, with its dose tested in phase 2 trials",
+       "Live attenuated candidate, because weakened pathogens pose no risk to anyone once phase 3 trials report few adverse events"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Inactivated vaccines contain killed pathogens that cannot multiply, and they are safe for people with weak immune systems, though they often need several doses. Phase 2 trials are the stage that test the immune response and the dose. Combining these facts identifies the inactivated candidate with its dose checked in phase 2. Live attenuated vaccines are generally not given to severely weakened patients, and the other options misstate the trial stages or the response of killed pathogens.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 6764,
+        "char_end": 6848,
+        "quote": "Phase 2 trials involve hundreds of people and test the immune response and the dose.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3302,
+        "char_end": 3423,
+        "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 5042.0,
+      "output_tokens": 0.0,
+      "calls": 21.0,
+      "cost_usd": 0.00010083999999999999
+     },
+     "generation": {
+      "input_tokens": 68332.0,
+      "output_tokens": 32038.0,
+      "calls": 13.0,
+      "cost_usd": 0.021979699999999998
+     },
+     "verification": {
+      "input_tokens": 25874.0,
+      "output_tokens": 16422.0,
+      "calls": 12.0,
+      "cost_usd": 0.008225759999999999
+     },
+     "blind": {
+      "input_tokens": 2766.0,
+      "output_tokens": 1027.0,
+      "calls": 2.0,
+      "cost_usd": 0.0005064248
+     }
+    },
+    "cache": {
+     "calls": 27,
+     "hits": 0,
+     "embedding_calls": 21,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00003622,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+     "ocr": null
+    },
+    "answer_passages": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "fiction-fr-archipel-kerstal",
+    "language": "fr",
+    "format": "markdown",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 12,
+    "regenerations": 2,
+    "replacements": 0,
+    "first_pass_rejections": 2,
+    "rejections": {
+     "difficulty_matches": 1,
+     "duplicate": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00012104,
+     "generation": 0.02124638,
+     "verification": 0.0067619889999999995,
+     "blind": 0.0006260828
+    },
+    "latency_s": 64.057,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.7,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.2,
+     "cost_usd": 0.028755491799999998,
+     "latency_s": 64.057,
+     "cost_per_delivered_usd": 0.00287554918,
+     "correct_first_option_rate": 0.2,
+     "correct_longest_option_rate": 0.5
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Pourquoi les verriers de Port-Hélice ont-ils perdu leurs récoltes de verre de brume vers 1743 ?",
+         "options": [
+          "Un banc de sable a détourné les eaux très salées vers les îles du nord, tandis que les lagunes du sud, désormais alimentées en eau douce par les pluies et les rivières, ont perdu leur salinité.",
+          "Un banc de sable a détourné les eaux très salées vers les lagunes du sud, qui ont été diluées par les pluies et les rivières.",
+          "Une digue construite à Port-Hélice a fermé le port et inondé les lagunes du sud d'eau de mer peu salée.",
+          "Le courant de Vaskel a été dévié vers l'est, apportant aux îles du sud une eau encore plus salée que celle de Grise-Mer."
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Jusqu'au milieu du XVIIIe siècle, les îles du sud, de Calbe à Ténu, étaient baignées d'eaux très salées. En 1743, un banc de sable a dévié ces eaux vers les îles du nord, et les lagunes du sud, recevant de l'eau douce des pluies et des rivières, ont perdu leur salinité, ce qui a ruiné les verriers de Port-Hélice. Il faut combiner les deux passages pour voir que le changement de courant touche précisément la zone qui était salée auparavant.",
+         "citations": [
+          {
+           "passage_id": "p-0005",
+           "quote": "Un banc de sable formé lors d'une tempête dévie les eaux salées de Grise-Mer vers l'ouest : elles longent désormais les îles du nord, d'Orne-Haute à Mirande, tandis que les lagunes du sud reçoivent l'eau beaucoup plus douce des pluies et des rivières.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0002",
+           "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer can be derived from a single passage (p-0005); no combination of facts from two distinct passages is required, so the question does not meet the hard‑difficulty definition."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Après la construction en 1888 d'une digue qui fait entrer dans les lagunes de l'ouest de Mirande une eau de mer peu salée, pourquoi la récolte de verrine y est-elle interdite pendant onze ans ?",
+         "options": [
+          "Parce que la salinité devient trop faible pour que la verrine survive, et que ses plants meurent.",
+          "Parce que l'eau de mer mêlée aux lagunes empêche la cendre de lune de se former dans les fours.",
+          "Parce que la digue dévie le courant de Vaskel vers les îles du nord, ce qui assèche les lagunes de l'ouest.",
+          "Parce que les lagunes de l'ouest sont classées en réserve protégée, ce qui interdit toute récolte de verrine."
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "La verrine ne survit que si la salinité dépasse 38 grammes par litre, et ses plants meurent en une saison en dessous de ce seuil. L'eau de mer peu salée entrée dans les lagunes de l'ouest fait donc mourir la plante, d'où l'interdiction de récolte. Les autres causes sont attribuées par les passages à d'autres événements : le courant dévié concerne 1743, et le classement en réserve date de 1964.",
+         "citations": [
+          {
+           "passage_id": "p-0007",
+           "quote": "Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "duplicate",
+          "detail": "too similar to a question already accepted"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Après la crise de 1743, pourquoi la verrine a-t-elle disparu des lagunes de Port-Hélice ?",
+      "options": [
+       "Les eaux salées ont été détournées vers le nord, si bien que l'eau trop douce est passée sous le seuil de survie de la plante",
+       "Le courant a été dévié vers le sud, si bien que l'eau devenue trop salée a dépassé le seuil de survie de la plante",
+       "La salinité des lagunes a doublé, si bien que la plante a été noyée sous une eau de mer plus lourde",
+       "Les hivers se sont refroidis au point de geler les eaux, si bien que la floraison hivernale a été détruite"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "En 1743, le courant de Vaskel a été dévié vers l'ouest, et les eaux salées ont longé les îles du nord, tandis que les lagunes du sud ont reçu une eau beaucoup plus douce. La salinité de Port-Hélice est tombée à 31 g/L, alors que la verrine ne survit qu'au-dessus de 38 g/L. La plante a donc disparu de ces lagunes.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3186,
+        "char_end": 3437,
+        "quote": "elles longent désormais les îles du nord, d'Orne-Haute à Mirande, tandis que les lagunes du sud reçoivent l'eau beaucoup plus douce des pluies et des rivières. En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Une lagune de Kerstal affiche une salinité de 39 grammes par litre. Que peut-on en conclure pour la verrine et pour la récolte de cette lagune ?",
+      "options": [
+       "La verrine y meurt en une seule saison, mais la récolte reste autorisée sans aucun contrôle.",
+       "La verrine y survit, mais les gardiens des marées peuvent interdire la récolte de cette lagune.",
+       "La verrine y survit et la récolte y reste autorisée, puisque la salinité dépasse le seuil de la plante.",
+       "La verrine y meurt en une seule saison, ce qui oblige les gardiens des marées à interdire la récolte."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse 38 g/L, et 39 g/L se situe au-dessus de ce seuil : la plante survit. En revanche, la Charte des marées permet aux gardiens d'interdire la récolte d'une lagune dont la salinité descend sous 40 g/L, ce qui est le cas ici. Il faut combiner les deux règles, tirées de passages distincts, pour trouver la bonne réponse.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4334,
+        "char_end": 4430,
+        "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Après l'hiver 1743, quelle est la conséquence pour la verrine dans les lagunes de Port-Hélice, qui étaient auparavant baignées par des eaux très salées ?",
+      "options": [
+       "La plante meurt lentement sur plusieurs saisons, car l'eau douce des pluies dilue progressivement ses tiges translucides.",
+       "La plante meurt en une seule saison, ses tiges noircissant, car la salinité des lagunes tombe sous le seuil de survie.",
+       "La plante se maintient sans difficulté, car la salinité des lagunes reste au-dessus du seuil de survie malgré la baisse.",
+       "La plante meurt en une seule saison, ses tiges noircissant, car la salinité des lagunes dépasse désormais quarante-deux grammes par litre."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse trente-huit grammes par litre ; or, après le changement de courant de 1743, les lagunes de Port-Hélice tombent à trente et un grammes par litre. Sous ce seuil, ses tiges noircissent et la plante meurt en une saison. Il faut donc combiner la règle sur la verrine avec la baisse de salinité causée par la crise.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Après la construction en 1888 d'une digue près de Mirande, pourquoi la récolte de verrine a-t-elle dû être interdite pendant onze ans dans les lagunes de l'ouest de Mirande ?",
+      "options": [
+       "parce que la digue a fait arriver des eaux des hauts-fonds de Grise-Mer, très salées à quarante-deux grammes par litre",
+       "parce que la digue a laissé l'eau de mer peu salée envahir les lagunes, faisant passer la salinité sous le seuil de survie de la plante",
+       "parce que la digue a fait monter la salinité au-dessus du seuil de survie de la plante, qui noircit et meurt",
+       "parce que la digue a asséché les lagunes, privant la plante de l'eau dont elle a besoin pour fleurir en hiver"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse trente-huit grammes par litre ; en dessous, elle meurt. La digue de 1888 a modifié l'écoulement des eaux et a inondé les lagunes d'eau de mer peu salée, ce qui a fait tomber la salinité sous ce seuil. Il faut combiner ces deux passages pour conclure que la plante meurt et que la récolte doit être interdite.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4624,
+        "char_end": 4865,
+        "quote": "En 1888, une digue construite pour agrandir le port de Mirande modifie l'écoulement des eaux. Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Une lagune de l'archipel mesure 39 grammes de sel par litre. Que se passe-t-il pour la plante qui y pousse et pour sa récolte ?",
+      "options": [
+       "La plante continue de pousser, mais le Conseil des Douze Phares doit interdire la récolte de cette lagune.",
+       "La plante noircit et meurt en une saison, ce qui rend toute récolte impossible dans cette lagune.",
+       "La plante survit pleinement, et la récolte reste libre car le seuil d'interdiction n'est pas atteint.",
+       "La plante continue de pousser, mais un gardien des marées peut interdire la récolte de cette lagune."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La verrine survit tant que la salinité dépasse 38 g/L, donc à 39 g/L elle ne meurt pas. En revanche, les gardiens des marées peuvent interdire la récolte d'une lagune dont la salinité descend sous 40 g/L, seuil que 39 g/L franchit. Il faut combiner les deux passages pour répondre : la plante survit, mais la récolte peut être interdite par ces gardiens.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4248,
+        "char_end": 4431,
+        "quote": "Ces agents, nommés par le Conseil, mesurent chaque semaine la salinité des lagunes et peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Jusqu'au milieu du XVIIIe siècle, quelles lagunes de l'archipel réunissaient les conditions pour que la verrine survive, et pour quelle raison ?",
+      "options": [
+       "Les lagunes du sud, de Calbe à Ténu, car leur salinité restait sous 38 grammes par litre",
+       "Les lagunes de Mirande, car la digue du port y retenait une eau douce favorable à la plante",
+       "Les lagunes du nord, d'Orne-Haute à Ilvèse, car le courant de Vaskel y apportait des eaux salées venues de Grise-Mer",
+       "Les lagunes du sud, de Calbe à Ténu, car leur salinité dépassait 42 grammes par litre grâce aux eaux de Grise-Mer"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse 38 g/L (p-0003). Jusqu'au milieu du XVIIIe siècle, les eaux salées de Grise-Mer, portées par le courant de Vaskel, baignaient surtout les îles du sud, de Calbe à Ténu, avec une salinité dépassant régulièrement 42 g/L (p-0002). Ces lagunes étaient donc au-dessus du seuil nécessaire à la verrine, ce que ni le passage sur la plante ni celui sur le courant ne disent seuls.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Vers 1745, pourquoi les lagunes de Port-Hélice ne pouvaient-elles plus fournir la plante nécessaire à la fabrication du verre de brume ?",
+      "options": [
+       "Les tempêtes ont détruit les fours de terre où les tiges étaient séchées puis brûlées en cendre.",
+       "Une digue a détourné les eaux de mer, inondant les lagunes d'une eau trop douce pour la plante.",
+       "Un banc de sable a bloqué le port profond, empêchant les navires d'emporter la récolte de la plante.",
+       "La salinité de l'eau est tombée à 31 g/L, sous le seuil de survie de la plante, dont les tiges noircissent."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse 38 g/L. Or, après le changement du courant de Vaskel en 1743, la salinité des lagunes de Port-Hélice est tombée à 31 g/L : la plante ne peut donc plus y vivre. Ce sont ces deux faits, combinés à la production de verre de brume liée aux lagunes de Port-Hélice, qui expliquent l'abandon de la production.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 2534,
+        "char_end": 2731,
+        "quote": "Port-Hélice devient la première capitale de l'archipel, parce que son port profond peut accueillir les navires d'Orvade et que les lagunes à verrine les plus étendues se trouvent alors à proximité.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Comment la salinité des eaux entourant les îles d'Orne-Haute à Mirande a-t-elle évolué après le changement de courant de l'hiver 1743, par rapport au milieu du XVIIIe siècle ?",
+      "options": [
+       "Elles ont perdu leurs eaux salées au profit des lagunes du sud, qui reçoivent désormais l'eau de Grise-Mer.",
+       "Elles ont vu leur eau se dessaler, car les pluies et les rivières y ont remplacé l'eau de mer.",
+       "Elles sont passées d'une eau peu salée à des eaux salées venues de Grise-Mer, car le courant les longe désormais.",
+       "Elles sont restées à l'écart des eaux salées, car le courant de Vaskel ne longe que les îles du sud."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Avant 1743, les eaux très salées baignaient surtout les îles du sud, de Calbe à Ténu. Après le banc de sable, les eaux salées de Grise-Mer longent désormais les îles du nord, d'Orne-Haute à Mirande : la salinité y a donc augmenté. Il faut combiner les deux passages pour en tirer ce changement.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3094,
+        "char_end": 3345,
+        "quote": "Un banc de sable formé lors d'une tempête dévie les eaux salées de Grise-Mer vers l'ouest : elles longent désormais les îles du nord, d'Orne-Haute à Mirande, tandis que les lagunes du sud reçoivent l'eau beaucoup plus douce des pluies et des rivières.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Si la salinité des lagunes de Port-Hélice descendait à trente et un grammes par litre, comme pendant la crise de 1743, quelle mesure la réglementation de 1801 imposerait-elle à ces lagunes ?",
+      "options": [
+       "Une interdiction de récolte, car la salinité passe sous le seuil de quarante grammes",
+       "Un transfert du gouvernement à Ilvèse, car la salinité des lagunes baisse trop",
+       "Une hausse de la récolte, car l'eau douce des pluies augmente le rendement des lagunes",
+       "Une nouvelle digue pour canaliser l'eau de mer, car la salinité doit remonter"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "En 1743, la salinité des lagunes de Port-Hélice est tombée à trente et un grammes par litre. La Charte des marées de 1801 permet aux gardiens des marées d'interdire la récolte d'une lagune dont la salinité descend sous quarante grammes par litre. Une lagune à trente et un grammes tombe donc sous ce seuil et sa récolte peut être interdite.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4334,
+        "char_end": 4431,
+        "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi les quatre fours à verre de brume encore en activité se trouvent-ils aujourd'hui tous à Ilvèse ?",
+      "options": [
+       "Parce que le gouvernement de l'archipel s'est installé à Ilvèse en 1752, et que la verrine y a été cultivée sur de nouvelles lagunes.",
+       "Parce que la plupart des familles de verriers se sont installées à Ilvèse après la crise du sel, et que ses dernières lagunes ont été mises en réserve en 1964.",
+       "Parce que le port profond d'Ilvèse a attiré les navires d'Orvade dès la fondation, et que ses lagunes ont été mises en réserve en 1964.",
+       "Parce que la digue de 1888 a rendu les lagunes de Port-Hélice trop salées, et que les familles de verriers ont fui vers Mirande."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Après la crise du sel de 1743, la plupart des familles de verriers se sont installées à Ilvèse et à Mirande, où de nouvelles lagunes ont été plantées. Par ailleurs, les dernières lagunes à verrine d'Ilvèse ont été classées en réserve protégée en 1964, et seuls quatre fours fonctionnent encore, tous à Ilvèse. Les autres explications attribuent à Ilvèse ou à Port-Hélice des faits qui concernent d'autres lieux ou d'autres dates.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4961,
+        "char_end": 5117,
+        "quote": "En 1964, le Conseil classe les dernières lagunes à verrine d'Ilvèse en réserve protégée. Aujourd'hui, seuls quatre fours fonctionnent encore, tous à Ilvèse.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3503,
+        "char_end": 3631,
+        "quote": "Entre 1744 et 1750, la plupart des familles de verriers s'installent à Ilvèse et à Mirande, où l'on plante de nouvelles lagunes.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 6052.0,
+      "output_tokens": 0.0,
+      "calls": 24.0,
+      "cost_usd": 0.00012104
+     },
+     "generation": {
+      "input_tokens": 63754.0,
+      "output_tokens": 37289.0,
+      "calls": 12.0,
+      "cost_usd": 0.02124638
+     },
+     "verification": {
+      "input_tokens": 30071.0,
+      "output_tokens": 18202.0,
+      "calls": 12.0,
+      "cost_usd": 0.0067619889999999995
+     },
+     "blind": {
+      "input_tokens": 2646.0,
+      "output_tokens": 1410.0,
+      "calls": 2.0,
+      "cost_usd": 0.0006260828
+     }
+    },
+    "cache": {
+     "calls": 26,
+     "hits": 0,
+     "embedding_calls": 24,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000031099999999999983,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320",
+     "ocr": null
+    },
+    "answer_passages": [
+     3,
+     2,
+     3,
+     2,
+     2,
+     2,
+     3,
+     2,
+     2,
+     2
+    ]
+   }
+  ],
+  "totals": {
+   "requested": 28,
+   "delivered": 28,
+   "delivery_rate": 1.0,
+   "attempts": 39,
+   "regenerations": 11,
+   "replacements": 0,
+   "first_pass_rejections": 10,
+   "rejections": {
+    "difficulty_matches": 7,
+    "duplicate": 1,
+    "hard_one_passage": 1,
+    "options_invalid": 1,
+    "timeout": 1
+   },
+   "cost_by_task": {
+    "blind": 0.0011325075999999998,
+    "embeddings": 0.00036826000000000003,
+    "generation": 0.07019384,
+    "verification": 0.023162289
+   },
+   "first_pass_by_difficulty": {
+    "hard": {
+     "slots": 28,
+     "rejected": 10
+    }
+   },
+   "rejections_by_difficulty": {
+    "hard": {
+     "difficulty_matches": 7,
+     "duplicate": 1,
+     "hard_one_passage": 1,
+     "options_invalid": 1,
+     "timeout": 1
+    }
+   },
+   "anchoring_by_difficulty": {
+    "hard": {
+     "questions": 28,
+     "anchored": 11,
+     "fully_anchored": 0
+    }
+   },
+   "level_features_by_difficulty": {
+    "hard": {
+     "questions": 28,
+     "reworded": 19,
+     "passages_known": 28,
+     "one_passage": 0,
+     "two_passages": 28
+    }
+   },
+   "cost_per_delivered_usd": 0.003387746307142857,
+   "tokens_by_task": {
+    "blind": {
+     "calls": 4.0,
+     "cost_usd": 0.0011325075999999998,
+     "input_tokens": 5412.0,
+     "output_tokens": 2437.0
+    },
+    "embeddings": {
+     "calls": 69.0,
+     "cost_usd": 0.00036826000000000003,
+     "input_tokens": 18413.0,
+     "output_tokens": 0.0
+    },
+    "generation": {
+     "calls": 39.0,
+     "cost_usd": 0.07019384,
+     "input_tokens": 209147.0,
+     "output_tokens": 108619.0
+    },
+    "verification": {
+     "calls": 37.0,
+     "cost_usd": 0.023162289,
+     "input_tokens": 84872.0,
+     "output_tokens": 51104.0
+    }
+   }
+  },
+  "averages": {
+   "citations_valid": 1.0,
+   "correct_first_option_rate": 0.18333333333333335,
+   "correct_longest_option_rate": 0.375,
+   "cost_per_delivered_usd": 0.00341866926,
+   "cost_usd": 0.03161896553333333,
+   "coverage": 0.8333333333333334,
+   "delivery_rate": 1.0,
+   "first_pass_rejection_rate": 0.3666666666666667,
+   "latency_s": 77.44566666666667
+  },
+  "judge_averages": {},
+  "latency_p50_s": 76.013,
+  "latency_p95_s": 90.6416,
+  "generation_cost_usd": 0.09485689659999999,
+  "judge_cost_usd": 0.0,
+  "total_cost_usd": 0.09485689659999999,
+  "cache": {
+   "calls": 80,
+   "hits": 0,
+   "embedding_calls": 69,
+   "embedding_hits": 3,
+   "replayed_usd": 0.00012482,
+   "replayed_unknown": 0
+  }
+ }
+}

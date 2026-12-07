@@ -1,0 +1,699 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-strict-check",
+ "note": "strict check of the 38 items both passes call hard (needed to PICK the correct option), mixed per document with the h2 items of the same documents, seed 20261212",
+ "order": {
+  "seed": 20261212,
+  "order": {
+   "hs-0009": "pass1=A",
+   "hs-0010": "pass1=A",
+   "hs-0025": "pass1=A",
+   "hs-0026": "pass1=B",
+   "hs-0035": "pass1=B",
+   "hs-0037": "pass1=B",
+   "hs-0038": "pass1=B",
+   "hs-0040": "pass1=B",
+   "hs-0042": "pass1=B",
+   "hs-0043": "pass1=A",
+   "hs-0044": "pass1=A",
+   "hs-0045": "pass1=A",
+   "hs-0046": "pass1=B",
+   "hs-0052": "pass1=A",
+   "hs-0061": "pass1=B",
+   "hs-0063": "pass1=A",
+   "hs-0065": "pass1=A",
+   "hs-0076": "pass1=A",
+   "hs-0077": "pass1=B",
+   "hs-0079": "pass1=A",
+   "hs-0082": "pass1=A",
+   "hs-0083": "pass1=A",
+   "hs-0084": "pass1=B",
+   "hs-0089": "pass1=A",
+   "hs-0090": "pass1=B",
+   "hs-0092": "pass1=B",
+   "hs-0093": "pass1=B",
+   "hs-0095": "pass1=B",
+   "hs-0097": "pass1=A",
+   "hs-0116": "pass1=A",
+   "hs-0120": "pass1=B",
+   "hs-0133": "pass1=B",
+   "hs-0137": "pass1=B",
+   "hs-0159": "pass1=B",
+   "hs-0163": "pass1=A",
+   "hs-0169": "pass1=A",
+   "hs-0172": "pass1=A",
+   "hs-0179": "pass1=A"
+  }
+ },
+ "labels": {
+  "hs-0009": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "undetermined"
+   ],
+   "support": "no",
+   "rationale": "L00041: Louis XVI is tried by the Convention and found guilty of treason, but the document never says what the treason was nor why the abolition did not prevent the trial. A contradicts the stem and L00041 (he himself is tried), and B contradicts L00039 (the Convention appears in September 1792, not in 1791). C is undetermined (the Tuileries assault suspended the monarchy, L00039, but nothing makes him responsible for the war) and so is D (the June 1791 flight, L00035, is never linked to the treason verdict).",
+   "comment": "Followed: neither (lowered to medium). Broken question: no option is established (support no), D is the intended answer and the level is given as built. As built, the stem and the Republic section (L00039-L00041) single out D: A contradicts the stem (Louis himself is tried), B contradicts L00039 (no Convention in 1791), and only D names treason, the verdict of L00041, against C's unstated war charge, so D's flight details (L00035) are true extra facts not needed to pick it.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "As built, D rests on the order of events (a treason committed before the abolition) linking the abolition and the treason verdict in the neighbouring lines L00039-L00041, more than recognition, without the separate Varennes section."
+  },
+  "hs-0010": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00033: in 1791 the king holds executive power; L00043: the Committee of Public Safety, created in April 1793, gradually concentrates executive power, with Robespierre dominant from summer 1793; L00049: the 1795 Constitution sets up the Directory, led by five directors and two councils. B true. A contradicts L00049 and L00051 (First Consul in 1799), C contradicts L00043 (Robespierre from 1793) and D contradicts L00043 (executive concentrated by the Committee in 1793, not shared between assemblies).",
+   "comment": "Followed: B (kept hard, with B's lines). L00043 (Terror section) is needed to rule out C and D and L00049 (Directory section) to rule out A, so neither part alone singles out B; L00033, which A also listed, is stated in every option and not needed.",
+   "level": "hard",
+   "level_features": [
+    "L00043",
+    "L00049"
+   ],
+   "level_rationale": "The Committee's concentration of executive power and the five directors sit in different sections, and each is needed to exclude a different wrong option, so no single part suffices."
+  },
+  "hs-0025": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00033: CAM plants open their stomata at night to store CO2 and close them by day; L00025: the Calvin cycle, in the stroma, fixes CO2 with Rubisco using the ATP and NADPH of the light phase, which depends on light (L00021-L00023), and stops at night. C true. A contradicted by L00025 (fixation in the stroma, not in guard cells); B and D contradicted by the stem (stomata closed by day) and L00033; D also by L00025 (no fixation at night).",
+   "comment": "Followed neither: lowered. The stem plus L00025 are enough: the stem's stomata closed by day rules out B and D, and L00025 (Calvin cycle in the stroma, ATP and NADPH from the light phase) rules out A's fixation in the guard cells and gives C's mechanism; L00033 is a true fact in C not needed to pick it. Support partial: the quotes do not name Rubisco or say the light phase needs light.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c",
+    "d"
+   ],
+   "level_rationale": "C applies the Calvin-cycle passage (L00021-L00025, one section) to the cactus of the stem; the CAM sentence (L00033) only repeats what the stem says."
+  },
+  "hs-0026": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00031: in drought the plant closes its stomata, which reduces CO2 entry and slows photosynthesis; L00039: atmospheric CO2 drops slightly each summer in the northern hemisphere when vegetation is most active. A true. B ignores water (L00031); C: concentrating CO2 around Rubisco is the C4 adaptation (L00033) and drought reduces CO2 entry (L00031); D: photosynthesis only slows (L00031), nothing suggests a reversal, and by day it outweighs respiration (L00045).",
+   "comment": "Followed neither: lowered, with some hesitation (lower level chosen). The stem plus L00031 are enough: the stem gives the summer drop and every option already ties it to plant processes, and L00031 (drought closes the stomata and cuts the CO2 taken from the air) gives A's mechanism and direction and contradicts B's 'unchanged' and C's 'stronger drop'; L00039 rules out no option, and D, a reversal, is supported by neither part.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "c"
+   ],
+   "level_rationale": "A applies the drought rule of L00031 (cause and consequence) to the new case of the satellite-measured summer drop given by the stem; the measurement paragraph (L00039) is not needed to pick A."
+  },
+  "hs-0035": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the threshold is one minus one over R0, 75 percent for an R0 of 4; L00049: influenza mutates continuously and its vaccine composition is reviewed each year to match circulating strains. D true; A and C (vaccine unchanged for decades) contradict L00049, B (25 percent) and C (95 percent) contradict L00039.",
+   "comment": "Followed: both (kept hard). L00039 is needed to rule out B and C (25 and 95 percent) and L00049 to rule out A (unchanged vaccine), and the stem says the virus mutates like influenza without saying what that means for the vaccine, so each part is needed to single out D.",
+   "level": "hard",
+   "level_features": [
+    "L00039",
+    "L00049"
+   ],
+   "level_rationale": "Picking D needs the threshold of the herd immunity section and the yearly update of the updates section, in different sections about 1 500 characters apart, each excluding a different wrong option."
+  },
+  "hs-0037": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: after 1743 Port-Hélice lagoons fall to 31 g/L; L00015: the verrine survives only above 38 g/L and dies in one season below; L00029: harvests lost, new lagoons planted in Ilvèse and Mirande. B true. A contradicted (31 is below 38); C false (people plant new lagoons, the plant does not move, L00029); D contradicted (L00015, L00029).",
+   "comment": "Followed neither. The 1743 crisis section (L00027-L00029) alone singles out B: the fall to 31 g/L rules out A (above 38), the lost harvests rule out D (multiplies), and the new lagoons planted by the families rule out C (the plant spreading north by itself); the threshold in B (L00015) is a true extra fact not needed to pick it.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "That the verrine disappears from Port-Hélice comes from linking the salinity drop (L00027) with the lost harvests and the replanting elsewhere (L00029), inside one section."
+  },
+  "hs-0038": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00015: survival above 38 g/L, so the plant survives at 39; L00035: the wardens may forbid harvest below 40 g/L. B true. A contradicted by L00035 (harvest can be forbidden); C contradicted by L00015; D by both.",
+   "comment": "Followed both. L00015 alone leaves A against B (both say the plant survives) and L00035 alone leaves C against B (both allow a ban), so each threshold is needed.",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00035"
+   ],
+   "level_rationale": "Placing 39 g/L between the survival threshold (verrine section) and the ban threshold (Charter section) needs both parts, each ruling out a different option."
+  },
+  "hs-0040": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00015: survival above 38 g/L, so at 39 the verrine survives; L00035: the wardens may forbid harvest below 40 g/L. D true. A and C contradicted by L00015; A and B by L00035 (39 is below the 40 g/L harvest threshold).",
+   "comment": "Followed both. L00015 alone leaves B against D and L00035 alone leaves C against D, so each threshold is needed.",
+   "level": "hard",
+   "level_features": [
+    "L00015",
+    "L00035"
+   ],
+   "level_rationale": "The survival threshold (verrine section) and the harvest threshold (Charter section) are separate parts and each eliminates options the other cannot."
+  },
+  "hs-0042": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00027: a sandbank diverts the salty Grise-Mer water west and Port-Hélice lagoons fall to 31 g/L in two years; L00015: below 38 g/L the plant dies; L00029: harvests lost. D true. A: the capital moved in 1752, after (L00029); B is not stated and contradicts the cause L00027 gives; C is the 1888 dike (L00039).",
+   "comment": "Followed neither. The 1743 crisis section (L00027-L00029) alone singles out D: it gives the sandbank and the two-year fall in salinity as the cause, which rules out C (a dike and seawater flooding), B (overheated furnaces, never mentioned) and A (the capital moved in 1752, after the harvests were lost); the survival threshold in D (L00015) is a true extra fact not needed to pick it.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "D restates the 1743 diversion and salinity drop in other words as the cause of the lost harvests, linking L00027 to L00029 within one section."
+  },
+  "hs-0043": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00027: after 1743 the salty Grise-Mer water runs along the northern islands, Orne-Haute to Mirande (Ilvèse lies between, L00007), while the south gets fresh water; L00011: that water is very salty; L00015: the plant needs more than 38 g/L. C true. A contradicted (fresh water goes south, L00027), B contradicted (the capital moves in 1752, to Mirande only, L00029), D contradicted (the deep port is Port-Hélice's, L00021), and the quotes lack the plant's need for salt (L00015) and Ilvèse's position (L00007), hence partial.",
+   "comment": "Followed neither. The 1743 crisis section (L00027-L00029) alone singles out C: the salty water now runs north up to Mirande while the fresh rain and river water that cost the southern harvests goes south (rules out A), the capital moves only in 1752 (rules out B), and Port-Hélice keeps its port while losing its glassmakers (rules out D); Ilvèse's position (L00007) and the 38 g/L need (L00015) are true extra facts not needed to pick C.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "The reason comes from linking the new route of the salty water (L00027) with the move to Ilvèse and Mirande after the lost harvests (L00029), a conclusion drawn inside one section."
+  },
+  "hs-0044": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00027: Port-Hélice salinity falls to 31 g/L as the south gets much fresher water; L00015: the verrine survives only above 38 g/L. B true. A inverts the threshold (L00015); C and D contradicted (salinity fell, L00027).",
+   "comment": "Followed neither. L00027 with the stem singles out B: the much fresher water and the fall to 31 g/L rule out C and D (too salty), and A's own rule (survival only below 38) would make fresher water harmless, which contradicts its 'trop douces' and the stem; the threshold direction of L00015 is not needed to pick B.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "Picking B takes linking the fresher water and the 31 g/L figure of one paragraph to the outcome in the stem and seeing that A's reason defeats itself, more than recognition but within one part."
+  },
+  "hs-0045": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00035: from 1801 the wardens may forbid harvest below 40 g/L; L00027: Port-Hélice salinity fell to 31 g/L after 1743. A true. B and C use the pre-crisis 42 g/L (L00011), contradicted by L00027, and 42 would not trigger the ban; D contradicted, since 31 is below 40.",
+   "comment": "Followed both. L00035 with the stem rules out B (42 is above 40) but not C (salinity staying above 42 fits the rule), and L00027 rules out B and C but cannot choose between forbidding (A) and continuing (D) without the 1801 rule, so each part is needed.",
+   "level": "hard",
+   "level_features": [
+    "L00027",
+    "L00035"
+   ],
+   "level_rationale": "The 1801 rule (Council section) must be applied to the 1743 figure (crisis section), and each part eliminates a wrong option the other cannot, so it is a chain across separate parts."
+  },
+  "hs-0046": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00039: the dike floods the western lagoons with low-salinity seawater, harvest is banned eleven years, production halves and never recovers; L00015: below 38 g/L the verrine dies; L00017: the ash of its stems makes the glass. B true. A is the 1744-1752 move (L00029), C the 1743 sandbank (L00027), D contradicted ('peu salée', L00039).",
+   "comment": "Followed neither. L00039 alone singles out B: the 1888 flooding is with low-salinity water, which rules out D (too salty), and it is the dike's effect, not the government's move (A) or the 1743 sandbank in the southern lagoons (C); the plant's death (L00015) and the ash (L00017) are true extra facts not needed to pick B.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b"
+   ],
+   "level_rationale": "B restates the paragraph's low-salinity flooding as 'eau trop douce' and gives it as the cause of the lasting decline, which takes understanding, but only of the 1888 paragraph."
+  },
+  "hs-0052": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00017: the red hand stays at the highest level reached during the day and is reset every morning at six; L00029: at the harbour on a lake joined to the sea by a long canal, the level 'changes with the rain far more than with the tide'. D true. A contradicts L00017 (the current level is the main hand's); B contradicts L00017 and the stem; C contradicts L00029.",
+   "comment": "Followed both: kept hard. The stem rules out B by itself (a lowest level cannot rise above the reset), but A needs the red-hand rule (L00017, 'How the clock works') and C needs the rain fact (L00029, 'Adoption and decline'), which the stem does not state, so each part is needed.",
+   "level": "hard",
+   "level_features": [
+    "L00017",
+    "L00029"
+   ],
+   "level_rationale": "Two parts in different sections are each needed, L00017 to rule out A and L00029 to rule out C, so no single part singles out D."
+  },
+  "hs-0061": {
+   "options": [
+    "undetermined",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "rationale": "L00013 and L00015: the Revue égyptologique was edited by Revillout, its director, who filled its fourteen volumes (1880-1912) almost alone ('il' in L00015 is Revillout, who had begun demotic 'sous M. Maspero'), so B gives Revillout's role to Maspero and is false, although its second half is true (Revue critique reviews, L00009, L00023). A: Maspero launched and revived the Recueil (L00013), but directing the Revue critique and never writing for the Revue égyptologique are not stated: undetermined. C is false (his reviews went above all to the Revue critique, not the Recueil, L00009) and D is false (Champollion died in 1832, L00003; the Revue was started in 1880 with Chabas and Brugsch, L00015).",
+   "comment": "Broken: no option is true; the key built (B) attributes to Maspero what L00013-L00015 say of Revillout. Options and support: both. Level: neither; as built, L00015 alone singles out B, because its last sentence contradicts A ('sans jamais participer'), C ('sans en écrire les articles', against 'avec ses articles') and D ('avec Champollion', against 'premier numéro en 1880 avec Chabas et Henri Brugsch'), so the Revue critique fact of L00009 is not needed to pick B.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "Level as built (B as key): one paragraph, L00015, rules out A, C and D and keeps B, whose Revue critique half (L00009) is a true fact the pick does not need, so hard does not fit fully; it is above easy because the subject 'il' of the decisive sentence has to be traced through the paragraph and the distractors contradict it only in other words."
+  },
+  "hs-0063": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: decision of 13 November 1880 to set up the Mission permanente au Caire; L00035: 'en 1900, il obtint du gouvernement égyptien les fonds nécessaires pour bien éditer ce catalogue', the Catalogue général des Antiquités égyptiennes named two sentences earlier. 1900 - 1880 = 20 years: C true; A (19), B (27) and D (22) false.",
+   "comment": "Level: neither; the stem itself gives the first date ('la décision de 1880'), so L00035 alone is enough: its 1900 gives 1900 - 1880 = 20, which picks C and rules out 19, 27 and 22, and L00017 only confirms a date the stem already states.",
+   "level": "medium",
+   "level_features": [
+    "d"
+   ],
+   "level_rationale": "With 1880 given by the stem, only one part of the document (L00035) is needed, so hard does not fit fully; it is above easy because no sentence states the interval: it is computed from the stem's date and the 1900 of L00035, after linking 'ce catalogue' to the Catalogue général named earlier in that paragraph."
+  },
+  "hs-0065": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "no",
+   "rationale": "In 1902 Maspero was again director of the Service des Antiquités, sent back to 'son ancien poste' on 1 November 1899 (L00031) after leaving Egypt in 1886 and the directorates of Grébaut, de Morgan and Loret (L00021, L00027, L00031). C: he was named Directeur général des fouilles on 8 February 1881 (L00017), but 'poste qu'il occupait depuis 1881' is contradicted by that 1886-1899 break: false. A false (the official directors of the Mission were Lefébure, 1881-1883, then Grébaut, 1883-1886, L00017), B false (de Saurma was the German consul general, L00017), D false (the museum had left Boulaq for Gizeh in 1890-1891, L00025, and the document never gives Maspero that title).",
+   "comment": "Broken: no option is true; the key built (C) ignores the 1886-1899 break (L00021, L00031). Options and support: both. Level: neither; as built, the stem already gives the 1902 transfer (so L00035 is not needed) and L00017 alone singles out C, since it names the post he received on Mariette's death in 1881 (against D's 'conservateur du musée de Boulaq ... après Mariette'), gives Lefébure and Grébaut as the official Mission directors (against A) and de Saurma as the German consul general (against B).",
+   "level": "medium",
+   "level_features": [
+    "d"
+   ],
+   "level_rationale": "Level as built (C as key): the 1902 event is in the stem and one paragraph, L00017, keeps C and rules out A, B and D, so hard does not fit fully; it is above easy because the learner must link several sentences of that paragraph (Mariette's death, the nomination, the official Mission directors, de Saurma) and apply the 1881 post to the 1902 situation."
+  },
+  "hs-0076": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "no",
+   "rationale": "L00017: Maspero's 1873 project of a Cairo school was rejected by de Watteville, then revived, and the Mission permanente was decided on 13 November 1880 (it became the Institut français, L00033); L00041: France organized the Service des antiquités and 'si, plus tard, pour des raisons de politique, elle est amenée à y renoncer', it has created in Cairo a great École able to perpetuate purely scientific research. A (1873 and 1880 swapped), B (project accepted, school founded by Mariette) and D (the Service, not the École, carries on research) are false. C matches L00017 and L00041 except that it turns L00041's hypothesis into a past event ('a pu poursuivre ... lorsque la France a renoncé'): the document does not say France gave up the Service, so C is undetermined.",
+   "comment": "Options: neither on C (A and B mark it true): its last clause states that France gave up the administration of antiquities and that the École then carried on research, which L00041 gives only as a future hypothesis ('si, plus tard'; 'est en état de'); I hesitated over a minute, hence undetermined, which leaves no true option, so support is 'no' (if C is read loosely as true, the quotes from L00017 and L00041 support it fully: 'yes'). Level: both; as built, and equally if C is accepted as true, L00017 is needed to rule out A and B and L00041 (or L00033) to rule out D, so hard holds.",
+   "level": "hard",
+   "level_features": [
+    "L00017",
+    "L00041"
+   ],
+   "level_rationale": "Neither part alone singles out C: L00017 (1873 rejection, 1880 Mission) rules out A and B but not D, whose first half is word for word C's, and L00041 (the École, not the Service, carries on research if France gives up the Service) rules out D but not A or B; the two paragraphs are tens of thousands of characters apart, so each is needed and medium does not fit."
+  },
+  "hs-0077": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00011: the court imposed on the tiers-état 'une étiquette humiliante', a fault due to 'le désir de maintenir au moins le signe'; L00089: at the 23 June session the king 'enjoignait la séparation par ordre, cassait les précédens arrêtés du tiers-état' and kept the feudal rights. B true; A (equal ceremony, decrees recognised), C and D (places of honour) contradicted by L00011, C also by L00089.",
+   "comment": "Followed neither: lowered. L00011 alone is enough: the humiliating etiquette contradicts A's 'cérémonial égal' and the 'places d'honneur' of C and D, and its 'maintenir au moins le signe' matches B's line of conduct, so the 23 June half (L00089) is a true fact not needed to pick B. Support partial: the first quote says 'cette nouvelle faute' without naming the etiquette.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "B restates in other words the 'signe' motive L00011 gives for the etiquette, linking two sentences of one paragraph, and that paragraph alone rules out A, C and D."
+  },
+  "hs-0079": {
+   "options": [
+    "false",
+    "false",
+    "undetermined",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00029: the nobility refused the arrangement of commissioners from the three orders, 'La transaction fut ainsi rompue', and the tiers-état had accepted the pecuniary concession (B false); L00039-L00043: later the clergy accepted Necker's plan purely and simply (D false) and the nobility modified it, keeping separate verification. A false: the communes consented to resume the conferences (L00033). C gives both nobility facts in reversed order ('puis'): undetermined.",
+   "comment": "Followed neither: lowered; broken item (the stem ties the rupture of L00029 to Necker's later plan and C reverses the order), level given as built. L00029 alone is enough: it names the nobility's rejection of the three-order commissioners as what broke the transaction and says the tiers accepted the concession, which rules out B and leaves C as the only option blaming the nobility, A and D blaming the communes and the clergy.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "The cause of the rupture is read by linking sentences of the L00029 paragraph; the amendment of Necker's plan (L00041-L00043) is in C but not needed to pick it."
+  },
+  "hs-0082": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00057: 'Il ne peut exister entre le trône et l'assemblée aucun veto, aucun pouvoir négatif'; L00071: Necker's plan has the king 's'attribuât la sanction de toutes les résolutions prises par les états-généraux'. A true; B and C contradicted by L00057 (C also by L00071); D false: the assembly grants no sanction at all (L00057).",
+   "comment": "Followed neither: lowered. L00057 alone is enough: an assembly that admits no veto or negative power rules out B (shared negative power), C (the assembly grants the sanction) and D (the assembly grants a sanction on taxes) and matches A's first half; Necker's plan (L00071) is a true fact in A, not needed to pick it.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "Picking A means seeing that a royal sanction is a veto-like power that the declaration of L00057 excludes, an application of one passage beyond matching words; no second part is needed."
+  },
+  "hs-0083": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00081: the oath (L00079) 'excita l'épouvante de la noblesse', which went to the king to ask 'son assistance'; L00105: 'Le roi fut obligé d'écrire une lettre ... des troupes s'approchent, cédez pour sauver le roi', and the majority of the nobility joined on 27 June. B true. A: the reunion was said to be 'passagère' (L00105); C: the consent 'fut arraché' and the nobility did ask the king's help (L00081); D: it yielded to the king and the court, not to the communes (L00105).",
+   "comment": "Followed neither: lowered. L00105 alone is enough: 'la réunion sera passagère' rules out A's lasting union, 'le consentement fut arraché' rules out C's 'de son plein gré', the king's letter and the court's pleas rule out D's pressure of the communes, and they match B's second half. Support partial: the first quote does not say that 'ce nouvel acte d'énergie' is the oath.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "b",
+    "d"
+   ],
+   "level_rationale": "The cause of the 27 June rally is understood by linking the sentences of L00105, stated in other words in B; the fear after the oath (L00081) is in B but not needed to pick it."
+  },
+  "hs-0084": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "L00075: the hall is closed 'sous le prétexte des préparatifs' to prevent the clergy joining the communes, 'Un ordre du roi suspend aussitôt les séances jusqu'au 22', and the master of the tennis court 'la cède avec joie'; L00085: 'les princes firent retenir la salle du jeu de paume pour y jouer ce jour-là'. D true. A false: no separation order or seat occupation took a hall away before the 23rd (seats were occupied at the 23 June session, L00089); B and C contradicted by L00075 (and L00085).",
+   "comment": "Followed neither: lowered. L00075 alone is enough: it gives D's first measure word for word (royal order, pretext of preparations), contradicts B (the closure was meant to stop the clergy joining the communes) and C (the king's order, not Bailly; the master ceded his hall with joy), and A names no closure of a meeting place; the princes' booking (L00085) is a true fact in D not needed to pick it. Support partial: 'sous prétexte de préparatifs' is not in the quotes.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "The measure that took the hall away is read by linking the sentences of L00075, beyond spotting words, and that one paragraph rules out A, B and C."
+  },
+  "hs-0089": {
+   "options": [
+    "false",
+    "undetermined",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00127: placed between the people and a government suspect 'puisqu'il allait agir dans sa propre cause', the assembly urged order on the Parisians and sent a deputation to implore the king's clemency 'comme un moyen infaillible de rétablir la concorde et la paix'; L00129: the guards were pardoned. B's purpose, depriving the court of a pretext for force, is not stated: undetermined. A false (it appealed to the king); C false (it asked for clemency, not the troops' withdrawal); D false (the nobility plays no part).",
+   "comment": "Followed neither: lowered; no option is true (B, the intended key, is undetermined), level given as built. The stem itself supplies the troops and the court's threat of force (the L00133 context), and L00127 alone separates B (the guards' pardon through a double measure) from A, C and D, so no second part is needed.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "As built, the purpose of the double measure is read from one paragraph (L00127) with the stem's context; the troops paragraph (L00133) adds nothing the stem does not say."
+  },
+  "hs-0090": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "L00141: the king offers to transfer the assembly 'à Soissons ou à Noyon'; L00143: the assembly sees it placed 'entre deux camps'; L00131 and L00163: the court hoped to dissolve the assembly 'de vive force', with a plan for 14-15 July where Paris is attacked and 'l'assemblée dissoute'. D true by inference. A false: no retraction (L00145) and the plan belies sincerity; B false: the court did not believe in the people's energy (L00177); C false: Necker was dismissed that evening (L00147).",
+   "comment": "Followed neither: lowered. The stem itself states the offer and the military design, and L00163 alone gives the design's aim (attack Paris, dissolve the assembly), so D is the only option tying the offer to it, while A's sincere concession, B's fear of the capital and C's Necker motive ignore it; L00131 alone would do the same.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "With the offer and the design given by the stem, the conclusion comes from the purpose of the design read in one passage (L00163); no second part is needed."
+  },
+  "hs-0092": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00161: the king's reply was 'froide et tranquille' and 'ne s'accordait pas avec son coeur'; L00177: the court, 'ne croyant point à l'énergie du peuple', was mocking; Liancourt woke the king and told him the news, and 'Le roi, éclairé par ses représentations, consentit à se rendre dès le matin à l'assemblée'; Mirabeau stopped a deputation sent while the assembly 'ignorait les nouvelles dispositions inspirées au roi'. C true. A and B: Mirabeau's speech came after the decision; B and D: Lally's praise of Necker (L00161) explains nothing about the reply.",
+   "comment": "Followed neither: lowered. L00177 alone is enough: it gives both causes in C (the court's contempt for the people's energy, Liancourt's news leading to the consent) and shows Mirabeau's speech came after the decision (A, B out), while D's eulogy is tied to the reply nowhere. Support partial: the consent sentence is not quoted.",
+   "level": "medium",
+   "level_features": [
+    "b",
+    "d"
+   ],
+   "level_rationale": "Both causes and the order that rules out Mirabeau sit in one paragraph (L00177), read through cause and sequence; the cold reply is given by the stem."
+  },
+  "hs-0093": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00155: the cases announced by Flesselles are 'pleines de vieux linges' and the crowd cries treason (L00157); L00175: he is accused of deceiving the people by promising arms 'qu'il ne voulait pas lui donner', and a letter allegedly said 'Tenez bon, tandis que j'amuse les Parisiens avec des cocardes'. A true. B: the reinforcement letter is Besenval's (L00171); C: Delaunay wanted to blow up the place (L00173); D: the people seized the powder (L00157).",
+   "comment": "Followed neither: lowered. L00175 alone is enough: it states the accusation of treason, the promised arms never given (A's first half in other words) and the letter's words, which contradict the letters of B (reinforcements), C (blowing up the fortress) and D (negotiating with the court); the cases of old linen (L00155) are a true detail in A not needed to pick it.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "The reasons for the accusation are linked across the sentences of L00175 and partly restated in other words, and that paragraph alone rules out B, C and D."
+  },
+  "hs-0095": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00197: 'on pouvait considérer la révolution comme accomplie. La nation, maîtresse du pouvoir législatif par l'assemblée, de la force publique par elle-même'; L00189-L00191: Lafayette proclaimed commander of the militia. B true. A false: the legislative power is the assembly's, and Bailly gave the keys to the king (L00195); C false: the orders merged (L00197); D false: the nation holds the public force and the comte d'Artois emigrated (L00193).",
+   "comment": "Followed neither: lowered. L00197 alone is enough: the legislative power held by the assembly rules out A and C, the public force held by the nation itself rules out D, and both match B; Lafayette's appointment (L00191) is a true detail in B not needed to pick it. Support partial: the quotes give the bust, not the proclamation of Lafayette as commander.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "d"
+   ],
+   "level_rationale": "B restates in other words the two conditions of L00197 (the 'force publique par elle-même' as an armed force answering to the nation), more than matching words; no second part is needed."
+  },
+  "hs-0097": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "Hipparchus, who detected the precession of the equinoxes and established it on an impregnable basis (L00069-L00072, L00109-L00112), lived and worked at Rhodes about 160 BC (L00042-L00043); Ptolemy, whose opinions reigned supreme for fourteen centuries (L00149) and who lived in or near Alexandria (L00175), made his first recorded observation in 127 AD (L00173-L00174). 160 + 127 = about 287 years, so D is true; A, B and C do not fit.",
+   "comment": "Level: both. Support: A ('partial') rather than B ('yes'): the quotes give the two dates and Hipparchus's precession, but the 127 AD quote does not say whose observation it is, and tying it to the Alexandrian astronomer of the fourteen centuries needs L00149 and L00175.",
+   "level": "hard",
+   "level_features": [
+    "L00042",
+    "L00173"
+   ],
+   "level_rationale": "The stem gives neither date: Hipparchus's 160 BC is only in the Introduction (L00042-L00043) and Ptolemy's 127 AD only in the Ptolemy chapter (L00173-L00174), about 130 lines apart in different sections, and without either date the four intervals cannot be told apart, so each part is needed and medium does not fit."
+  },
+  "hs-0116": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00080 and L00091: Fm = q v ∧ B is perpendicular to the plane of v and B; L00089: it is zero only when v and B are collinear. L00553 and L00706: the field of an infinite wire forms circles around it. With v along the wire and B tangent to those circles, the force is non-zero and radial, so B is true; A false (v and B not collinear), C false (F perpendicular to v), D false (F perpendicular to B).",
+   "comment": "Followed both. Section 2.1 alone rules out C and D but not A; the frame forces of exercise 2 (L00750-L00772) concern a current-carrying conductor, not a moving charge, and still need section 2.1 or 2.2 to transfer, so they give no one-part route.",
+   "level": "hard",
+   "level_features": [
+    "L00091",
+    "L00706"
+   ],
+   "level_rationale": "Section 2.1 (L00089-L00091) excludes C and D but not A; excluding a zero force needs the circular field of the wire, given only in other sections (L00553, L00706), so two separate parts are needed and no sentence states the force on a charge moving along a wire."
+  },
+  "hs-0120": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00703-L00706: field of an infinite wire B = μ0 I/(2π a); L00860-L00865: field at the centre of a loop B0 = μ0 I/(2R). Equal when 2π a = 2R, i.e. a = R/π: A true; B (2R/π), C (πR) and D (R/(2π)) false.",
+   "comment": "Followed both on options and level. Support partial rather than yes: the quotes cut equations (39) and (43) before their numerators (B = μ0 I at L00705, B0 = μ0 I at L00864), which are needed to compare the two fields.",
+   "level": "hard",
+   "level_features": [
+    "L00706",
+    "L00865"
+   ],
+   "level_rationale": "The answer equates the infinite-wire field (exercise 1 correction, L00705-L00706) with the loop-centre field (exercise 3 correction, L00864-L00865), about 5 000 characters apart, through an equation no sentence states."
+  },
+  "hs-0133": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00013: permanent redirections preserve existing links and bookmarks after the site's URLs change; L00147: Redirect and RedirectMatch give a 302 by default, a temporary redirection (L00166); L00166-L00171: the 'permanent' keyword (or 301) makes it permanent. D true; A and B give a temporary 302; C redirects only images/ (L00161-L00164).",
+   "comment": "Followed both: kept hard. The introduction (L00013) is needed to know that this case calls for a permanent redirection (a 302 would also forward bookmarks, so the stem alone does not decide), and the Apache section (L00147, L00166) is needed to know that plain Redirect (B) is a temporary 302; neither part alone singles out D.",
+   "level": "hard",
+   "level_features": [
+    "L00013",
+    "L00147"
+   ],
+   "level_rationale": "The need for a permanent redirection (L00013) and the Apache default and keyword (L00147-L00171) sit in sections over 10 000 characters apart, and each is needed to rule out A and B against D."
+  },
+  "hs-0137": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00098: HTTP redirections always run first, before any page is even transmitted; L00100: the meta redirection runs only if no HTTP or JavaScript redirection ran; L00036: 308 keeps the method and body unchanged. C true; A and B contradict L00098-L00100; D contradicts L00036.",
+   "comment": "Followed both: kept hard. The priority section (L00098-L00100) is needed to rule out A and B, and the 308 row of the permanent-redirections table (L00036) to rule out D, since the stem gives no method rule; neither part alone singles out C. Support partial: the second quote does not say it is the 308 row, and no quote says the meta is skipped.",
+   "level": "hard",
+   "level_features": [
+    "L00036",
+    "L00098"
+   ],
+   "level_rationale": "Two sections several thousand characters apart are each needed: the precedence rule (L00098) for A and B, the 308 method handling (L00036) for D."
+  },
+  "hs-0159": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00208: strictly separate personal and professional use and dedicate a workstation to the company, so A and C are false. L00361: reduce to the strict minimum the communications between development, integration and production to limit the spread of an attack, so A and D are false. B true.",
+   "comment": "Followed both. Crossed design with no one-part route: the workstation sheet's firewall bullet (L00233) only loosely bears on dev/prod communications and is itself about 1 700 characters from L00208.",
+   "level": "hard",
+   "level_features": [
+    "L00208",
+    "L00361"
+   ],
+   "level_rationale": "No single sheet settles both halves: only the workstation sheet (L00208) rules out C and only the development-environment sheet (L00361, about 10 000 characters later) rules out D, so both separate facts are needed to pick B."
+  },
+  "hs-0163": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00499: publish a security.txt file on the company website to make security information and contacts accessible, so A and D (contacts reserved to clients) are false. L00611: be transparent with clients on a vulnerability in the product or its dependencies and notify ANSSI via CERT-FR, so A and C are false. B true.",
+   "comment": "Followed both. The stem's 'personnes extérieures' hints against the clients-only options, but clients are outsiders too, so it does not replace L00499; nothing near L00611 covers security contacts.",
+   "level": "hard",
+   "level_features": [
+    "L00499",
+    "L00611"
+   ],
+   "level_rationale": "Crossed design: only the 'valoriser la sécurité' sheet (L00499) rules out D and only the industrialisation sheet (L00611, about 7 000 characters later) rules out C, so each separate part is needed to pick B."
+  },
+  "hs-0169": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00057: a ministerial charter applies in priority over the general guide, so A and D (general guide first) are false. L00066 and L00242: sensitive data only with tools (explicitly) authorised by the administration, so B is true and C (fastest tool, human check enough) is false; A is also false because free public tools are excluded for sensitive data (L00176).",
+   "comment": "Options and support as both A and B; level: neither (both said hard). Single part: the authorised-tools rule (L00066, restated at L00242) singles out B, because A (free public tool), C (fastest tool) and D (most performant tool) all pick the tool by a criterion other than explicit authorisation, so the charter priority at L00057 is true in B but not needed to pick it. Slight hesitation (D could be read as choosing among the charter's tools, which would make L00057 needed for D): lower level taken.",
+   "level": "medium",
+   "level_features": [
+    "c"
+   ],
+   "level_rationale": "The stem is a new case (translating a document with sensitive data) to which the authorised-tools rule (L00066/L00242) must be applied, which is more than matching words, and that one rule is enough to single out B."
+  },
+  "hs-0172": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00335: an individual administrative decision taken on the basis of an algorithm must carry an explicit mention (also L00391: mention mandatory when the AI contributed to the decision). L00362-L00369: for an important decision such as refusing an aid, keep a trace of the tool, the proposed result, the decision and the criteria. C true; A and B (no mention) and D (no trace) false. The quotes stop before the list of what to trace (L00365-L00369).",
+   "comment": "Options and support as both; level: neither (both said hard). Single part: the traceability subsection L00361-L00391 singles out C, its trace list (L00362-L00369) ruling out A and D and its examples table (L00391: mention mandatory when the AI contributed to the decision, the footer formula being for internal notes, L00384-L00387) ruling out B. The annotators' mention line L00335 sits about 1 200 characters before L00362, at the threshold, and L00346-L00348 restates the mention duty about 850 characters before it: hesitation between medium and hard, lower level taken.",
+   "level": "medium",
+   "level_features": [
+    "c",
+    "d"
+   ],
+   "level_rationale": "Picking C means linking the trace list (L00362-L00369) with the mention row of the same subsection (L00391, about 800 characters later) and applying both to a refusal of aid, which is more than recognising one sentence but stays within one part of principle 3."
+  },
+  "hs-0179": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L01038: state in the documentation header that a first version was generated with AI assistance, then checked and validated by the project lead, so C and D (no mention if tested or reviewed) are false. L00391: an email to a user needs a mention when the AI contributed to the decision, so B and D are false. A true.",
+   "comment": "Options and support as both; level: neither (both said hard). The stem plus one part single out A: B and D give a reason ('l'IA a seulement aidé à la reformulation') that the stem contradicts ('la décision a été appuyée par cette même IA'), and the documentation rule at L01038 (header mention even after technical validation) rules out C; the email rule at L00391 is true in A but shared with C, so it is not needed to pick A.",
+   "level": "medium",
+   "level_features": [
+    "a",
+    "c"
+   ],
+   "level_rationale": "Beyond recognition, the learner discards B and D from the stem and applies the documentation rule of the development use case (L01038) to the new pair of documents, but one part of the document suffices."
+  }
+ }
+}

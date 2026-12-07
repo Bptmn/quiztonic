@@ -1,0 +1,2321 @@
+{
+ "pins": {
+  "bench": "bench-v1",
+  "version": "1.2.0",
+  "manifest_sha256": "c9233c107604dd491c317c9e302e7cdb9966f60c0c62a2b573e5c9c3bc23a32a",
+  "sums_sha256": "450f055f4a31a899a50ee0287437784d01a757dd31fd39c6e7910363d00be6ba",
+  "core_sha256": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
+  "commit": "098ed7bc6973da4d92278a77170f7bc9bc3cee8c",
+  "dirty": true,
+  "tier": "smoke",
+  "documents": [
+   "mini-fr-revolution-francaise",
+   "mini-en-vaccines",
+   "fiction-fr-archipel-kerstal"
+  ],
+  "config_hash": "cd2a34ce",
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "0ae09de41e68",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "seed": 12,
+  "judge": false,
+  "started_at": "2026-12-07T13:45:25+00:00",
+  "reason": null,
+  "ingestion": {
+   "sha256": "9666e3fa54d5dab4f6a9b28bab4dc345817671e9e4caa5933f941906f9255598",
+   "texts": {
+    "mini-fr-revolution-francaise": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+    "mini-en-vaccines": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+    "fiction-fr-archipel-kerstal": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320"
+   }
+  },
+  "profile": "hard-single"
+ },
+ "budget_usd": 0.12,
+ "spent_usd": 0.0777383692,
+ "stopped_for_budget": false,
+ "report": {
+  "suite": "bench-v1:smoke",
+  "date": "2026-12-07",
+  "config_hash": "cd2a34ce",
+  "judge_calibrated": true,
+  "judge_note": "Juge calibré pour la clé exacte et la fidélité des citations seulement (evals/results/bench-v1/JUDGE_CALIBRATION.md) : les distracteurs plausibles, la justesse de difficulté et l'autonomie de l'énoncé restent indicatifs et ne sont pas un critère de sortie.",
+  "judge_skipped": true,
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "0ae09de41e68",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "documents": [
+   {
+    "id": "mini-fr-revolution-francaise",
+    "language": "fr",
+    "format": "text",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 12,
+    "regenerations": 2,
+    "replacements": 0,
+    "first_pass_rejections": 1,
+    "rejections": {
+     "difficulty_matches": 1,
+     "key_exact": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00013496000000000002,
+     "generation": 0.024925450000000002,
+     "verification": 0.007295272
+    },
+    "latency_s": 60.283,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.1,
+     "cost_usd": 0.032355682000000004,
+     "latency_s": 60.283,
+     "cost_per_delivered_usd": 0.0032355682000000004,
+     "correct_first_option_rate": 0.1,
+     "correct_longest_option_rate": 0.4
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Quelle chaîne de causes explique le mieux la marche des Parisiennes sur Versailles les 5 et 6 octobre 1789 ?",
+         "options": [
+          "La flambée du prix du pain après de mauvaises récoltes, qui poussa les femmes des marchés à réclamer du pain",
+          "Le renvoi de Necker par le roi, qui provoqua la colère des habitants de la capitale",
+          "L'abolition des privilèges par l'Assemblée constituante, qui suscita l'hostilité du clergé et de la noblesse",
+          "La publication de Du contrat social, qui fit naître l'idée de souveraineté du peuple"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Les mauvaises récoltes, notamment celle de 1788, ont fait monter le prix du pain, base de l'alimentation populaire. Les femmes parties des marchés de Paris ont marché sur Versailles pour réclamer du pain. Relier ces deux faits explique la marche, alors que les autres événements cités concernent d'autres moments ou d'autres causes.",
+         "citations": [
+          {
+           "passage_id": "p-0002",
+           "quote": "Une série de mauvaises récoltes, en particulier celle de 1788, fait monter le prix du pain, qui constitue la base de l'alimentation populaire.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "Les 5 et 6 octobre 1789, des milliers de Parisiennes, parties des marchés pour réclamer du pain, marchent sur Versailles.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "key_exact",
+          "detail": "verifier disagrees on options [3]; not determinable: options [1, 2]"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "single",
+         "stem": "Dans les villes, des ouvriers dépensent plus de la moitié de leur salaire pour acheter du pain après une mauvaise récolte. Quelle est la conséquence directe de la marche des Parisiennes sur Versailles, les 5 et 6 octobre 1789, qui réclament du pain ?",
+         "options": [
+          "Le roi et la famille royale sont ramenés de Versailles au palais des Tuileries, sous la surveillance de la capitale",
+          "La Bastille est prise après quelques heures de combat, et la forteresse devient le symbole de la Révolution",
+          "La Déclaration des droits de l'homme et du citoyen est adoptée, et le principe de la souveraineté de la nation est proclamé",
+          "Les paysans attaquent les châteaux, et les registres où sont consignées les redevances seigneuriales sont brûlés"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Les ouvriers urbains consacrent plus de la moitié de leur salaire au pain, si bien que les femmes des marchés réclament du pain en marchant sur Versailles. Cette marche conduit le roi et la famille royale à Paris, au palais des Tuileries, où le roi est désormais surveillé par la capitale. Les autres événements appartiennent à d'autres moments, juillet ou août 1789.",
+         "citations": [
+          {
+           "passage_id": "p-0002",
+           "quote": "Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0005",
+           "quote": "Elles ramènent la famille royale à Paris, au palais des Tuileries.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer is stated directly in passage p-0005; no combination of separate passages is required, so the question does not require cross‑passage analysis."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi les campagnes de l'été 1789 s'en prennent-elles surtout aux archives des charges féodales, alors que la hausse du pain frappe d'abord les villes ?",
+      "options": [
+       "Les paysans sont privilégiés en matière fiscale et brûlent les registres des nobles, tandis que le prix du pain pèse surtout sur les marchés de Paris",
+       "Les paysans sont exemptés des impôts royaux et s'attaquent aux registres des charges, tandis que le prix du pain pèse surtout sur les nobles des villes",
+       "Les paysans paient à la fois les impôts et les redevances dues aux seigneurs et brûlent les registres de ces charges, tandis que le prix du pain pèse surtout sur les salaires urbains",
+       "Les paysans paient surtout la taille et la gabelle et brûlent les châteaux, tandis que le prix du pain pèse surtout sur les salaires ruraux"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le tiers état, dont font partie les paysans, supporte l'essentiel des impôts et les redevances dues aux seigneurs, ce qui explique que les registres de ces charges soient brûlés pendant la Grande Peur. Dans le même temps, la cherté du pain pèse d'abord sur les ouvriers des villes, qui consacrent plus de la moitié de leur salaire au pain. Il faut combiner ces deux faits issus de deux passages distincts pour répondre.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 428,
+        "char_end": 631,
+        "quote": "Les deux premiers ordres bénéficient de privilèges, notamment fiscaux, alors que le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3503,
+        "char_end": 3611,
+        "quote": "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1165,
+        "char_end": 1264,
+        "quote": "Dans les villes, les ouvriers consacrent alors plus de la moitié de leur salaire à acheter du pain.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi le tiers état, qui supporte l'essentiel de l'impôt, défend-il aux états généraux de 1789 la méthode de vote qui lui est la plus favorable ?",
+      "options": [
+       "Le vote par ordre, qui lui donnerait autant de députés que les deux autres ordres réunis",
+       "Le vote par tête, qui lui donnerait autant de députés que les deux autres ordres réunis",
+       "Le vote par tête, qui le libérerait de l'impôt au profit de la noblesse",
+       "Le vote par ordre, qui le libérerait de l'impôt au profit de la noblesse"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le tiers état supporte l'essentiel des impôts, tandis que les deux premiers ordres bénéficient de privilèges fiscaux. Le vote par tête lui serait favorable, car il compte autant de députés que les deux autres ordres réunis : c'est la combinaison de sa charge fiscale et de ce poids numérique qui rend cette méthode avantageuse pour lui. Le vote par ordre, défendu par les privilégiés, ne lui donnerait pas ce poids et ne le libérerait pas de l'impôt.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 499,
+        "char_end": 554,
+        "quote": "alors que le tiers état supporte l'essentiel des impôts",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2219,
+        "char_end": 2352,
+        "quote": "le tiers état réclame un vote par tête, qui lui serait favorable puisqu'il compte autant de députés que les deux autres ordres réunis",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quel principe, invoqué par les députés du tiers état lorsqu'ils se proclament Assemblée nationale le 17 juin 1789, retrouve-t-on dans la Déclaration des droits de l'homme et du citoyen d'août 1789 ?",
+      "options": [
+       "Le veto suspensif accordé au roi",
+       "Le vote par tête aux états généraux",
+       "Le vote par ordre des privilégiés",
+       "La souveraineté de la nation"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Le 17 juin 1789, les députés du tiers état se proclament Assemblée nationale en affirmant représenter la nation ; la Déclaration du 26 août 1789 reconnaît à son tour le principe de la souveraineté de la nation. Le vote par tête, le vote par ordre et le veto royal concernent d'autres débats (les états généraux, la Constitution de 1791) et ne figurent pas dans la Déclaration.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2411,
+        "char_end": 2529,
+        "quote": "Le 17 juin 1789, les députés du tiers état se proclament Assemblée nationale, affirmant qu'ils représentent la nation.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4132,
+        "char_end": 4175,
+        "quote": "le principe de la souveraineté de la nation",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Lors de la Grande Peur, pourquoi des paysans détruisent-ils les documents qui fixent les charges féodales ?",
+      "options": [
+       "Parce que ces actes servent à rassembler les troupes que le roi faisait venir autour de Paris",
+       "Parce que ces actes fixent le montant de la taille et de la gabelle que les nobles refusaient de payer",
+       "Parce que ces actes conservent les cahiers de doléances rédigés par les électeurs avant les états généraux",
+       "Parce que ces actes consignent des charges que le tiers état payait aux seigneurs, dont il voulait se libérer"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Les paysans brûlent les registres des redevances seigneuriales. Or le premier passage montre que le tiers état supporte les redevances dues aux seigneurs, en plus des impôts royaux. Détruire ces registres efface la trace de ces charges que le tiers état devait payer aux seigneurs. Les autres réponses attribuent aux registres des documents ou des usages qui relèvent d'autres éléments du texte.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3503,
+        "char_end": 3611,
+        "quote": "Des paysans attaquent des châteaux et brûlent les registres où sont consignées les redevances seigneuriales.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 509,
+        "char_end": 631,
+        "quote": "le tiers état supporte l'essentiel des impôts, comme la taille et la gabelle, ainsi que les redevances dues aux seigneurs.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Au regard de la Déclaration de 1789 et de la Constitution de 1791, qu'implique le vote censitaire pour un homme qui ne paie aucun impôt ?",
+      "options": [
+       "Il reste libre et égal en droits, mais il ne peut pas voter faute d'être citoyen actif.",
+       "Il perd son droit de propriété, car celui-ci dépend du paiement de l'impôt direct.",
+       "Il perd sa liberté d'opinion, car seuls les contribuables peuvent s'exprimer publiquement.",
+       "Il conserve le droit de vote, car la souveraineté de la nation appartient à tous les hommes libres."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La Déclaration d'août 1789 proclame que les hommes naissent libres et égaux en droits et reconnaît la liberté d'opinion à tous, sans condition de revenu. La Constitution de 1791 maintient pourtant un suffrage censitaire qui réserve le vote aux citoyens actifs payant un certain montant d'impôt. Un homme qui ne paie aucun impôt garde donc ses droits fondamentaux, mais il est exclu du vote.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3879,
+        "char_end": 3959,
+        "quote": "Le texte proclame que les hommes naissent et demeurent libres et égaux en droits",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 5423,
+        "char_end": 5548,
+        "quote": "Le suffrage reste censitaire : seuls les citoyens qui paient un certain montant d'impôt, dits citoyens actifs, peuvent voter.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi la question de la place des femmes est-elle restée ouverte après la Révolution, malgré ses principes d'égalité ?",
+      "options": [
+       "Parce que la Convention avait rétabli l'esclavage en 1794, ce qui avait détourné le débat sur l'égalité",
+       "Parce qu'Olympe de Gouges avait renoncé à défendre les droits des femmes après la publication de son texte en 1791",
+       "Parce que la Déclaration de 1789 ne parlait que des hommes et n'étendait pas explicitement l'égalité aux femmes",
+       "Parce que l'abolition des privilèges de 1789 avait été limitée au clergé et à la noblesse seulement"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "La Déclaration de 1789 proclame que les hommes naissent et demeurent libres et égaux en droits, sans viser explicitement les femmes. La question de leur place est donc restée ouverte, et Olympe de Gouges l'a défendue en 1791 sans obtenir le droit de vote. Les autres options contredisent les passages : les privilèges furent abolis en général, la Convention décréta l'abolition de l'esclavage en 1794, et Olympe de Gouges continua de défendre cette cause.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3879,
+        "char_end": 3959,
+        "quote": "Le texte proclame que les hommes naissent et demeurent libres et égaux en droits",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0011",
+        "page": null,
+        "char_start": 9255,
+        "char_end": 9489,
+        "quote": "Elle a aussi laissé des questions ouvertes, comme la place des femmes, que des figures telles qu'Olympe de Gouges, auteure de la Déclaration des droits de la femme et de la citoyenne en 1791, ont défendue sans obtenir le droit de vote",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Où se trouvait Louis XVI, et vers quelles forces voulait-il se rendre, lorsqu'il a tenté de s'enfuir en juin 1791 ?",
+      "options": [
+       "Il était resté à Versailles et voulait rejoindre les fédérés venus de province",
+       "Il était sous la surveillance de la capitale et voulait rejoindre les fédérés venus de province",
+       "Il était sous la surveillance de la capitale et voulait rejoindre les troupes loyales à la frontière",
+       "Il était resté à Versailles et voulait rejoindre les troupes loyales à la frontière"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Après les marches d'octobre 1789, la famille royale est ramenée à Paris et le roi se trouve désormais sous la surveillance de la capitale (p-0005). En juin 1791, Louis XVI tente de quitter Paris pour rejoindre les troupes loyales à la frontière (p-0007). Il faut combiner les deux passages pour établir la situation du roi et son objectif. Les fédérés interviennent en 1792 et Versailles n'est plus sa résidence après 1789, ce qui rend les autres options fausses.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4300,
+        "char_end": 4430,
+        "quote": "Elles ramènent la famille royale à Paris, au palais des Tuileries. Le roi se trouve désormais sous la surveillance de la capitale.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 5550,
+        "char_end": 5689,
+        "quote": "Dans la nuit du 20 au 21 juin 1791, Louis XVI tente de s'enfuir de Paris avec sa famille pour rejoindre les troupes loyales à la frontière.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Dans quelle situation se trouvait Louis XVI lorsqu'il tenta de s'enfuir de Paris en juin 1791 ?",
+      "options": [
+       "Resté à Versailles jusqu'en 1791, il était libre de toute surveillance",
+       "Ramené de Versailles à Paris en 1789, il restait sous la surveillance de la capitale",
+       "Ramené de Versailles à Paris en 1789, il était libre de toute surveillance",
+       "Resté à Versailles jusqu'en 1791, il restait sous la surveillance de la capitale"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Les journées des 5 et 6 octobre 1789 ramènent la famille royale de Versailles à Paris, et le roi se trouve alors sous la surveillance de la capitale. Or la fuite de juin 1791 part précisément de Paris : le roi était donc encore sous cette surveillance, ce qui rend sa tentative d'autant plus lourde de conséquences. Les autres options contredisent soit le retour à Paris en 1789, soit la surveillance exercée par la capitale.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4300,
+        "char_end": 4366,
+        "quote": "Elles ramènent la famille royale à Paris, au palais des Tuileries.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 4367,
+        "char_end": 4430,
+        "quote": "Le roi se trouve désormais sous la surveillance de la capitale.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 5550,
+        "char_end": 5689,
+        "quote": "Dans la nuit du 20 au 21 juin 1791, Louis XVI tente de s'enfuir de Paris avec sa famille pour rejoindre les troupes loyales à la frontière.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle chaîne d'événements explique la création du Comité de salut public en avril 1793 ?",
+      "options": [
+       "L'exécution du roi a suscité la coalition des monarchies européennes et une insurrection en Vendée, ce qui a conduit la Convention à abolir la royauté.",
+       "L'insurrection en Vendée a provoqué l'exécution du roi, ce qui a conduit la Convention à créer le Comité de salut public.",
+       "La chute de Robespierre a suscité la coalition des monarchies européennes et une insurrection en Vendée, ce qui a conduit la Convention à créer le Comité de salut public.",
+       "L'exécution du roi a suscité la coalition des monarchies européennes et une insurrection en Vendée, ce qui a conduit la Convention à créer le Comité de salut public."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "L'exécution de Louis XVI en janvier 1793 provoque l'hostilité des monarchies européennes, qui forment une coalition, et une insurrection éclate en Vendée au printemps 1793. Face à ces dangers, la Convention crée le Comité de salut public en avril 1793. Les autres options inversent la cause et l'effet, placent la chute de Robespierre (1794) avant la création du Comité (1793), ou attribuent à l'exécution une conséquence qui ne correspond pas au texte.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": null,
+        "char_start": 6776,
+        "char_end": 6884,
+        "quote": "Cette exécution provoque l'hostilité des monarchies européennes, qui forment une coalition contre la France.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": null,
+        "char_start": 6885,
+        "char_end": 6951,
+        "quote": "À l'intérieur, une insurrection éclate en Vendée au printemps 1793",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0009",
+        "page": null,
+        "char_start": 7031,
+        "char_end": 7155,
+        "quote": "Face à ces dangers, la Convention crée en avril 1793 le Comité de salut public, qui concentre peu à peu le pouvoir exécutif.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quel régime gouverne la France entre la chute de Robespierre et le coup d'État du 18 brumaire an VIII ?",
+      "options": [
+       "Le Consulat, dirigé par un Premier consul issu du coup d'État",
+       "Le Directoire, dirigé par cinq directeurs et deux assemblées",
+       "La Convention thermidorienne, dirigée par le Comité de salut public",
+       "La monarchie constitutionnelle, où le roi garde un droit de veto suspensif"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Après la chute de Robespierre, la Convention thermidorienne démantèle les institutions de la Terreur, puis la Constitution de l'an III établit le Directoire, régime dirigé par cinq directeurs et deux assemblées. Ce régime prend fin avec le coup d'État de brumaire an VIII. Les autres options correspondent à des régimes situés à d'autres périodes ou à d'autres institutions.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": null,
+        "char_start": 8166,
+        "char_end": 8294,
+        "quote": "La Constitution de l'an III, adoptée en 1795, établit le Directoire, un régime dirigé par cinq directeurs et par deux assemblées",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": null,
+        "char_start": 8619,
+        "char_end": 8705,
+        "quote": "Le coup d'État du 18 brumaire an VIII, soit le 9 novembre 1799, met fin au Directoire.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0009",
+        "page": null,
+        "char_start": 7873,
+        "char_end": 7922,
+        "quote": "La Terreur s'achève avec la chute de Robespierre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0009",
+        "page": null,
+        "char_start": 8088,
+        "char_end": 8164,
+        "quote": "La Convention thermidorienne démantèle alors les institutions de la Terreur.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 6748.0,
+      "output_tokens": 0.0,
+      "calls": 23.0,
+      "cost_usd": 0.00013496000000000002
+     },
+     "generation": {
+      "input_tokens": 65223.0,
+      "output_tokens": 36310.0,
+      "calls": 12.0,
+      "cost_usd": 0.024925450000000002
+     },
+     "verification": {
+      "input_tokens": 28807.0,
+      "output_tokens": 16157.0,
+      "calls": 12.0,
+      "cost_usd": 0.007295272
+     }
+    },
+    "cache": {
+     "calls": 24,
+     "hits": 0,
+     "embedding_calls": 23,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0000575,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "f7d615b543e4e67274e5861fe2d194fb322282f168ba0fb4ae15b763a3cec3c4",
+     "ocr": null
+    },
+    "answer_passages": [
+     3,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "mini-en-vaccines",
+    "language": "en",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 8,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 8,
+    "regenerations": 0,
+    "replacements": 0,
+    "first_pass_rejections": 0,
+    "rejections": {},
+    "cost_by_task": {
+     "embeddings": 0.00008208,
+     "generation": 0.013778199999999999,
+     "verification": 0.004401024,
+     "blind": 0.000719117
+    },
+    "latency_s": 28.399,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.875,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.0,
+     "cost_usd": 0.018980420999999997,
+     "latency_s": 28.399,
+     "cost_per_delivered_usd": 0.0023725526249999997,
+     "correct_first_option_rate": 0.25,
+     "correct_longest_option_rate": 0.625
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A patient with a severely weakened immune system needs a vaccine that is safe for them yet still builds lasting protection. Which approach would best meet both needs?",
+      "options": [
+       "An inactivated vaccine given in several doses, since repeated exposure to killed pathogens helps build memory cells",
+       "A live attenuated vaccine, since its living pathogen multiplies enough to create long-lasting memory cells",
+       "A live attenuated vaccine given as one dose, since a weakened pathogen cannot cause illness in any patient",
+       "An inactivated vaccine given as one dose, since killed pathogens trigger the same fast response as live ones"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Inactivated vaccines are safe for people with weak immune systems but provoke a weaker response, so several doses are needed. Memory cells from an exposure are what give the faster, stronger response on a later encounter, so repeated doses of a killed-pathogen vaccine can build that memory. Live attenuated vaccines are generally not given to severely immunocompromised people, and a single dose of killed pathogens does not give the same strong response.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1210,
+        "char_end": 1366,
+        "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A vaccine uses pathogens killed by heat, so they cannot multiply. Why would a single dose of this vaccine likely leave a person less protected than a live weakened vaccine, and what does a second dose add?",
+      "options": [
+       "Its killed pathogen cannot be recognized by memory cells, so each booster must rebuild antibodies from zero through the innate system.",
+       "Its first dose gives only a weak primary response, and a booster then produces a faster, larger response that reinforces memory.",
+       "Its single dose triggers a strong secondary response at once, and a booster only replaces antibodies that have decayed.",
+       "Its killed pathogen keeps multiplying slowly, so the innate system stays active, and a booster adds new antigen for longer protection."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Inactivated vaccines often provoke a weaker response, which is why several doses are needed. The first exposure to an antigen gives a slow primary response, while a second exposure gives a faster and much larger secondary response that reinforces memory. Combining these two facts explains both the weaker single-dose protection and the role of the booster.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1730,
+        "char_end": 1854,
+        "quote": "The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1855,
+        "char_end": 1930,
+        "quote": "The secondary response, after a second exposure, is faster and much larger.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A patient has a severely weakened immune system and needs lasting protection against a pathogen. Which vaccine approach would suit this patient best, and why?",
+      "options": [
+       "An inactivated vaccine, given as a single dose because killed pathogens cannot multiply and need no reinforcement",
+       "A live attenuated vaccine, given as a single dose because it produces strong, long-lasting immunity",
+       "A live attenuated vaccine, given in several doses because boosters reinforce the memory response",
+       "An inactivated vaccine, given in several doses because it is safe for weak immune systems and boosters reinforce memory"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "An inactivated vaccine is safe for people with weak immune systems, while live attenuated vaccines are generally withheld from them. Inactivated vaccines often give a weaker response, so several doses are needed, and booster doses reinforce memory and raise protection. Combining these two facts identifies the inactivated approach with several doses as the suitable choice.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1931,
+        "char_end": 2063,
+        "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 1,
+        "char_start": 3191,
+        "char_end": 3268,
+        "quote": "they are generally not given to people with a severely weakened immune system",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A child has been vaccinated with a toxoid vaccine against tetanus. Several years later, the child is exposed to the tetanus bacterium. What is the most likely result?",
+      "options": [
+       "Antibodies from the vaccine multiply inside the bacterium and slow its growth, so a weaker response forms and toxin is still released.",
+       "Cytotoxic T cells find and destroy the child's own cells that the bacterium has infected, so no toxin is ever released into the body.",
+       "Memory cells quickly recognise the bacterium and destroy it before it multiplies, so no toxin is ever released into the body.",
+       "Memory cells quickly recognise the toxin, the molecule that causes the disease, and mount a faster, stronger response that neutralises it before illness appears."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "A toxoid vaccine teaches the body to neutralise the toxin, which is what actually causes tetanus. Memory cells left after the earlier vaccination recognise a returning pathogen quickly and respond faster and more strongly, often before the person feels sick. Combining these two facts, the child's memory response targets the toxin and neutralises it before symptoms develop.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4223,
+        "char_end": 4336,
+        "quote": "they teach the body to neutralise the toxin released by the bacterium, which is what actually causes the disease.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1210,
+        "char_end": 1366,
+        "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "An inactivated vaccine, made of killed pathogens, often produces a weaker immune response per dose, so several doses are needed. Which change to its formulation would most likely reduce the number of doses required?",
+      "options": [
+       "Doubling the quantity of killed pathogen contained in each dose",
+       "Adding a stabiliser that protects the antigen during storage",
+       "Adding an adjuvant that stimulates the immune system in each dose",
+       "Replacing the killed pathogen with a living weakened version of it"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "An adjuvant stimulates the immune system so that a smaller amount of antigen is enough for a strong response. Since inactivated vaccines often provoke a weaker response and therefore need several doses, adding an adjuvant would most likely strengthen each dose and reduce the number of doses needed. The other changes do not address the weaker response.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 4996,
+        "char_end": 5163,
+        "quote": "Many non-living vaccines contain an adjuvant, a substance that stimulates the immune system so that a smaller amount of antigen is enough to produce a strong response.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3486,
+        "char_end": 3601,
+        "quote": "They are safe for people with weak immune systems but often provoke a weaker response, so several doses are needed.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A respiratory virus has an R0 of 4 and mutates continuously, so last season's vaccine matches it poorly. Which vaccination approach would keep the population above the herd immunity threshold?",
+      "options": [
+       "Yearly updated vaccine, with at least 75 percent of people immune each season",
+       "Yearly updated vaccine, with at least 25 percent of people immune each season",
+       "One-time vaccine dose, with at least 95 percent of people immune at birth",
+       "One-time vaccine dose, with at least 75 percent of people immune at birth"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "For a disease with an R0 of 4, the herd immunity threshold is 75 percent. A virus that mutates continuously needs its vaccine recomposed each year, so the vaccine must be updated annually and coverage must be kept at that threshold. The 95 percent figure belongs to measles, and a one-time dose would not keep pace with the mutating virus.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6376,
+        "char_end": 6448,
+        "quote": "For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7857,
+        "char_end": 8076,
+        "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A person receives a booster dose of a vaccine and, a few minutes later, develops hives and difficulty breathing. Which interpretation is best supported by the vaccine's safety information and by how the immune system responds to repeated doses?",
+      "options": [
+       "A slow primary response, since the body is meeting the antigen for the first time and needs weeks",
+       "A rare serious allergic reaction that needs prompt medical attention, not a sign of memory building",
+       "A normal booster effect, since antibody levels from the second exposure peak only after one or two weeks",
+       "A common mild side effect of immune activation that fades within a few days without treatment"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Serious allergic reactions are rare and appear within minutes, which is why people wait after an injection. Hives and breathing difficulty fit that pattern, not the mild symptoms of immune activation. The booster's faster memory response builds over days to weeks and does not produce symptoms within minutes, so the reaction should be treated as an allergic emergency.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 7382,
+        "char_end": 7569,
+        "quote": "Serious allergic reactions are very rare, at around one case per million doses for many vaccines, and they occur within minutes, which is why people are asked to wait after the injection.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1730,
+        "char_end": 1854,
+        "quote": "The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A new respiratory virus changes continuously through mutation and has a basic reproduction number of 4. Which combination best describes what this implies for its vaccine and for the share of people who must be immune to stop its spread?",
+      "options": [
+       "Its vaccine would need no reformulation, and about 95 percent of people would need to be immune",
+       "Its vaccine would need no reformulation, and about 75 percent of people would need to be immune",
+       "Its vaccine would need reformulating every year, and about 95 percent of people would need to be immune",
+       "Its vaccine would need reformulating every year, and about 75 percent of people would need to be immune"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Pathogens that change over time require their vaccines to be updated, so a continuously mutating virus would need yearly reformulation. With an R0 of 4, the herd immunity threshold is one minus one divided by 4, which is 75 percent. The 95 percent figure belongs to measles, which has a much higher R0, and the absence of reformulation contradicts the need to update vaccines for changing pathogens.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7789,
+        "char_end": 7856,
+        "quote": "Some pathogens change over time, so their vaccines must be updated.",
+        "origin": "text_layer",
+        "supports_options": [
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6376,
+        "char_end": 6448,
+        "quote": "For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 4104.0,
+      "output_tokens": 0.0,
+      "calls": 17.0,
+      "cost_usd": 0.00008208
+     },
+     "generation": {
+      "input_tokens": 40030.0,
+      "output_tokens": 18134.0,
+      "calls": 8.0,
+      "cost_usd": 0.013778199999999999
+     },
+     "verification": {
+      "input_tokens": 17422.0,
+      "output_tokens": 9012.0,
+      "calls": 8.0,
+      "cost_usd": 0.004401024
+     },
+     "blind": {
+      "input_tokens": 1121.0,
+      "output_tokens": 2461.0,
+      "calls": 1.0,
+      "cost_usd": 0.000719117
+     }
+    },
+    "cache": {
+     "calls": 17,
+     "hits": 0,
+     "embedding_calls": 17,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00003622,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+     "ocr": null
+    },
+    "answer_passages": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "fiction-fr-archipel-kerstal",
+    "language": "fr",
+    "format": "markdown",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 11,
+    "regenerations": 1,
+    "replacements": 0,
+    "first_pass_rejections": 1,
+    "rejections": {
+     "duplicate": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00011107999999999999,
+     "generation": 0.01900235,
+     "verification": 0.0064567190000000005,
+     "blind": 0.0009569372
+    },
+    "latency_s": 52.246,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.6,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.1,
+     "cost_usd": 0.0265270862,
+     "latency_s": 52.246,
+     "cost_per_delivered_usd": 0.0026527086200000003,
+     "correct_first_option_rate": 0.1,
+     "correct_longest_option_rate": 0.4
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Pourquoi la récolte de verrine a-t-elle été interdite pendant onze ans dans les lagunes de l'ouest de Mirande après la construction de la digue de 1888 ?",
+         "options": [
+          "L'arrivée d'eau de mer trop peu salée après la digue, passée sous le seuil de survie de la plante",
+          "L'arrivée d'eau de mer très salée venue des hauts-fonds, au-delà de quarante-deux grammes par litre",
+          "La cendre blanche des tiges, qui ne se mélangeait plus au sable fin des plages et rendait le verre impossible",
+          "La fermeture des fours d'Ilvèse, décidée par le Conseil en 1964 après le classement des dernières réserves"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "La digue de 1888 a modifié l'écoulement des eaux, si bien que l'ouest de Mirande a reçu de l'eau de mer peu salée. Or la verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre, et en dessous de ce seuil ses tiges noircissent et la plante meurt. La récolte a donc été interdite le temps que la plante puisse se rétablir. Les autres options attribuent la cause à une eau trop salée, à la cendre ou à des événements postérieurs à 1888.",
+         "citations": [
+          {
+           "passage_id": "p-0007",
+           "quote": "Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0003",
+           "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "duplicate",
+          "detail": "too similar to a question already accepted"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 2,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle a été la conséquence de la déviation du courant de Vaskel en 1743 sur les lagunes du sud de l'archipel et sur les verriers qui y travaillaient ?",
+      "options": [
+       "Les lagunes du nord ont gagné en salinité, et les verriers ont dû s'installer au sud, près des eaux douces.",
+       "Les lagunes du sud ont gardé leur forte salinité, et les verriers ont dû s'installer au nord, près des eaux douces.",
+       "Les lagunes du sud ont perdu leur forte salinité, et les verriers ont dû s'installer au nord, près des eaux salées.",
+       "Les lagunes du nord ont perdu leur forte salinité, et les verriers ont dû s'installer au sud, près des eaux salées."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Avant 1743, les eaux salées de Grise-Mer baignaient surtout les îles du sud, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre. Après le changement de trajectoire du courant, ces eaux longent les îles du nord, tandis que les lagunes du sud reçoivent une eau beaucoup plus douce. Les familles de verriers se sont alors installées à Ilvèse et à Mirande, au nord, où l'on a planté de nouvelles lagunes.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3263,
+        "char_end": 3344,
+        "quote": "les lagunes du sud reçoivent l'eau beaucoup plus douce des pluies et des rivières",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3503,
+        "char_end": 3631,
+        "quote": "Entre 1744 et 1750, la plupart des familles de verriers s'installent à Ilvèse et à Mirande, où l'on plante de nouvelles lagunes.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Que devient la verrine dans les lagunes de Port-Hélice après la déviation du courant de Vaskel en 1743 ?",
+      "options": [
+       "Elle se met à fleurir en été, car les lagunes reçoivent une eau plus chaude venue du large.",
+       "Elle meurt en une seule saison, car la salinité tombe sous le seuil qu'elle supporte.",
+       "Elle prospère davantage, car les pluies apportent une eau douce qui enrichit ses tiges translucides.",
+       "Elle survit, car ses tiges supportent une eau nettement moins salée que celle des lagunes du sud."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Avant 1743, les lagunes du sud, de Calbe à Ténu, étaient très salées. Après la déviation, Port-Hélice tombe à 31 g/L, sous le seuil de 38 g/L que la verrine exige, et la plante meurt en une saison. Il faut combiner les trois passages pour trouver cette conséquence.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Avant le milieu du XVIIIe siècle, dans quelles lagunes de l'archipel une verrine pouvait-elle réellement survivre, compte tenu de la salinité minimale qu'elle exige ?",
+      "options": [
+       "Les lagunes où la salinité restait sous trente-huit grammes par litre, seuil où la plante survit le mieux",
+       "Les lagunes du sud, de Calbe à Ténu, où l'eau venue de Grise-Mer gardait une salinité au-dessus du seuil de survie",
+       "Toutes les lagunes de l'archipel, car le courant de Vaskel apporte partout une eau assez salée pour la plante",
+       "Les lagunes de l'ouest de Mirande, où l'eau de mer peu salée gardait une salinité au-dessus du seuil de survie"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre. Jusqu'au milieu du XVIIIe siècle, les eaux très salées venues de Grise-Mer baignaient surtout les îles du sud, où la salinité dépassait régulièrement quarante-deux grammes par litre : seules ces lagunes restaient au-dessus du seuil de survie. Les autres options attribuent cette salinité à des zones non concernées, à une époque postérieure, ou inversent le seuil.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1657,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Après la construction de la digue de Mirande en 1888, pourquoi la récolte de verrine a-t-elle dû être interdite pendant onze ans dans les lagunes à l'ouest de la ville ?",
+      "options": [
+       "Le déplacement de la floraison hivernale a rendu les tiges impossibles à récolter.",
+       "La fermeture des fours de terre a privé les lagunes de leur principal débouché commercial.",
+       "Une eau de mer trop salée a porté la salinité au-delà du seuil où la verrine survit.",
+       "L'arrivée d'eau de mer peu salée a fait tomber la salinité sous le seuil vital de la plante."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse 38 g/L ; en dessous, elle meurt en une saison. La digue a fait entrer dans les lagunes ouest de Mirande de l'eau de mer peu salée, ce qui a fait passer la salinité sous ce seuil et rendu la récolte impossible pendant onze ans. Ce raisonnement combine deux passages distincts.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4718,
+        "char_end": 4865,
+        "quote": "Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi les fours de Port-Hélice ont-ils manqué de verrine après l'hiver 1743 ?",
+      "options": [
+       "Le gouvernement a quitté Port-Hélice pour Mirande en 1752, emportant avec lui les fours des verriers.",
+       "Un banc de sable a dévié l'eau salée, et la salinité est tombée sous le seuil de survie de la plante.",
+       "La salinité a dépassé trente-huit grammes par litre, ce qui a fait noircir les tiges de la plante.",
+       "Une digue construite en 1888 a inondé les lagunes d'eau de mer peu salée, ce qui a interdit la récolte."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Un banc de sable formé lors d'une tempête a détourné les eaux salées vers les îles du nord, et les lagunes de Port-Hélice ont perdu leur salinité, tombée à trente et un grammes par litre. Or la verrine ne survit que si la salinité dépasse trente-huit grammes par litre : la plante ne pouvait donc plus pousser dans ces lagunes, ce qui a privé les verriers de leurs récoltes.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3094,
+        "char_end": 3183,
+        "quote": "Un banc de sable formé lors d'une tempête dévie les eaux salées de Grise-Mer vers l'ouest",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1657,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 2733,
+        "char_end": 2805,
+        "quote": "En 1650, on compte déjà dix-neuf fours à verre à Port-Hélice et à Calbe.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Quelle a été la conséquence, pour la culture de la verrine, du changement de trajectoire du courant de Vaskel au cours de l'hiver 1743 dans les lagunes de Port-Hélice ?",
+      "options": [
+       "Elle a fleuri à une autre saison, car les lagunes du sud ont reçu une eau plus douce des rivières.",
+       "Elle n'a plus pu survivre dans ces lagunes, car leur salinité est passée sous le seuil requis.",
+       "Elle a continué de pousser normalement, car la salinité des lagunes est restée supérieure à trente-huit grammes.",
+       "Elle a prospéré davantage, car les lagunes ont reçu des eaux plus salées venues des hauts-fonds."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Avant 1743, les lagunes du sud étaient très salées, bien au-dessus du seuil de survie de la verrine. Après le déplacement du courant, la salinité de Port-Hélice tombe à 31 g/L, en dessous de ce seuil de 38 g/L, ce qui fait mourir la plante. Il faut combiner le seuil de salinité de la verrine avec la baisse de salinité due au changement de courant.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1151,
+        "char_end": 1330,
+        "quote": "Jusqu'au milieu du XVIIIe siècle, ces eaux baignaient surtout les îles du sud, de Calbe à Ténu, où la salinité des lagunes dépassait régulièrement quarante-deux grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Dans une lagune de Kerstal où la salinité mesurée atteint 39 grammes par litre, que peut-on conclure à la fois sur le droit de récolte et sur le sort de la verrine ?",
+      "options": [
+       "les gardiens peuvent interdire la récolte, et la verrine y meurt en une saison",
+       "les gardiens peuvent interdire la récolte, et la verrine y survit encore",
+       "les gardiens ne peuvent pas interdire la récolte, et la verrine y survit encore",
+       "les gardiens ne peuvent pas interdire la récolte, et la verrine y meurt en une saison"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La verrine ne survit que si la salinité dépasse 38 g/L, donc à 39 g/L elle survit encore. Or la Charte des marées permet aux gardiens d'interdire la récolte dès que la salinité descend sous 40 g/L, ce qui s'applique ici. Il faut combiner les deux seuils, issus de passages différents, pour trouver la seule combinaison exacte.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4334,
+        "char_end": 4430,
+        "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1657,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "En 1743, si la Charte des marées avait déjà été en vigueur, que serait-il arrivé aux lagunes de Port-Hélice après le changement de trajectoire du courant de Vaskel ?",
+      "options": [
+       "La récolte aurait été interdite, la salinité étant tombée sous le seuil de quarante grammes par litre.",
+       "La récolte serait restée permise, la salinité ne tombant qu'à trente et un grammes par litre.",
+       "La récolte aurait été interdite, la salinité ayant dépassé le seuil de quarante-deux grammes par litre.",
+       "La récolte n'aurait été interdite qu'à partir de l'année 1888 et de la digue du port."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La Charte autorise les gardiens à interdire la récolte d'une lagune dont la salinité descend sous quarante grammes par litre. Or, après le changement du courant, la salinité des lagunes de Port-Hélice est tombée à trente et un grammes par litre, donc sous ce seuil : la récolte aurait été interdite. Le seuil de quarante-deux grammes concerne l'ancienne salinité d'avant le milieu du XVIIIe siècle, et la digue de 1888 n'a aucun lien avec cette situation.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4334,
+        "char_end": 4431,
+        "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": null,
+        "char_start": 3346,
+        "char_end": 3437,
+        "quote": "En deux ans, la salinité des lagunes de Port-Hélice tombe à trente et un grammes par litre.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Dans une lagune de l'archipel, la salinité de l'eau est de 39 grammes par litre. Que peut-on en conclure sur la récolte et sur l'état de la plante qui y pousse ?",
+      "options": [
+       "La récolte reste autorisée, car la plante y meurt déjà en une saison.",
+       "Le gardien peut interdire la récolte, car la plante y a déjà noirci ses tiges.",
+       "La récolte reste autorisée, car la plante y survit encore.",
+       "Le gardien peut interdire la récolte, alors que la plante y survit encore."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La Charte des marées permet aux gardiens d'interdire la récolte d'une lagune dont la salinité descend sous 40 g/L, et 39 g/L est dans ce cas. La verrine ne meurt qu'en dessous de 38 g/L : à 39 g/L, ses tiges ne noircissent pas et la plante survit. Il faut combiner les deux passages pour obtenir la bonne réponse.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": null,
+        "char_start": 4334,
+        "char_end": 4430,
+        "quote": "peuvent interdire la récolte d'une lagune si sa salinité descend sous quarante grammes par litre",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Pourquoi la récolte de verrine a-t-elle été interdite pendant onze ans dans les lagunes de l'ouest de Mirande après 1888 ?",
+      "options": [
+       "Le courant de Vaskel a dévié les eaux salées vers le sud, ce qui a privé les lagunes de sel.",
+       "L'eau de mer trop salée a tué les touffes, car la verrine ne supporte pas une salinité élevée.",
+       "L'eau de mer, devenue peu salée, est passée sous le seuil de salinité que la verrine exige pour survivre.",
+       "La digue a retenu les eaux douces des rivières, ce qui a fait baisser le niveau des lagunes."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Après la construction de la digue en 1888, les lagunes de l'ouest de Mirande ont été inondées d'eau de mer peu salée. Or la verrine ne survit que si la salinité dépasse trente-huit grammes par litre : en dessous de ce seuil, ses tiges noircissent et la plante meurt en une saison. C'est donc cette baisse de salinité, combinée au seuil de survie de la plante, qui a rendu la récolte impossible pendant onze ans. Les autres options contredisent les faits sur l'eau de mer ou attribuent la salinité à des causes présentes dans d'autres passages.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": null,
+        "char_start": 4718,
+        "char_end": 4865,
+        "quote": "Les lagunes de l'ouest de Mirande sont inondées d'eau de mer peu salée, et les gardiens des marées doivent y interdire la récolte pendant onze ans.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 1565,
+        "char_end": 1745,
+        "quote": "La verrine ne survit que dans une eau dont la salinité dépasse trente-huit grammes par litre ; en dessous de ce seuil, ses tiges noircissent et la plante meurt en une seule saison.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 5554.0,
+      "output_tokens": 0.0,
+      "calls": 23.0,
+      "cost_usd": 0.00011107999999999999
+     },
+     "generation": {
+      "input_tokens": 57904.0,
+      "output_tokens": 33443.0,
+      "calls": 11.0,
+      "cost_usd": 0.01900235
+     },
+     "verification": {
+      "input_tokens": 26792.0,
+      "output_tokens": 14099.0,
+      "calls": 11.0,
+      "cost_usd": 0.0064567190000000005
+     },
+     "blind": {
+      "input_tokens": 4177.0,
+      "output_tokens": 1949.0,
+      "calls": 3.0,
+      "cost_usd": 0.0009569372
+     }
+    },
+    "cache": {
+     "calls": 25,
+     "hits": 0,
+     "embedding_calls": 23,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000031099999999999983,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "803037e5c87118c77398f5d21284cc562203becea7afc9c765ae69ec05753320",
+     "ocr": null
+    },
+    "answer_passages": [
+     2,
+     3,
+     2,
+     2,
+     3,
+     3,
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  ],
+  "totals": {
+   "requested": 28,
+   "delivered": 28,
+   "delivery_rate": 1.0,
+   "attempts": 31,
+   "regenerations": 3,
+   "replacements": 0,
+   "first_pass_rejections": 2,
+   "rejections": {
+    "difficulty_matches": 1,
+    "duplicate": 1,
+    "key_exact": 1
+   },
+   "cost_by_task": {
+    "blind": 0.0016760542,
+    "embeddings": 0.00032812,
+    "generation": 0.057706,
+    "verification": 0.018153015
+   },
+   "first_pass_by_difficulty": {
+    "hard": {
+     "slots": 28,
+     "rejected": 2
+    }
+   },
+   "rejections_by_difficulty": {
+    "hard": {
+     "difficulty_matches": 1,
+     "duplicate": 1,
+     "key_exact": 1
+    }
+   },
+   "anchoring_by_difficulty": {
+    "hard": {
+     "questions": 28,
+     "anchored": 9,
+     "fully_anchored": 2
+    }
+   },
+   "level_features_by_difficulty": {
+    "hard": {
+     "questions": 28,
+     "reworded": 16,
+     "passages_known": 28,
+     "one_passage": 0,
+     "two_passages": 28
+    }
+   },
+   "cost_per_delivered_usd": 0.002780828185714286,
+   "tokens_by_task": {
+    "blind": {
+     "calls": 4.0,
+     "cost_usd": 0.0016760542,
+     "input_tokens": 5298.0,
+     "output_tokens": 4410.0
+    },
+    "embeddings": {
+     "calls": 63.0,
+     "cost_usd": 0.00032812,
+     "input_tokens": 16406.0,
+     "output_tokens": 0.0
+    },
+    "generation": {
+     "calls": 31.0,
+     "cost_usd": 0.057706,
+     "input_tokens": 163157.0,
+     "output_tokens": 87887.0
+    },
+    "verification": {
+     "calls": 31.0,
+     "cost_usd": 0.018153015,
+     "input_tokens": 73021.0,
+     "output_tokens": 39268.0
+    }
+   }
+  },
+  "averages": {
+   "citations_valid": 1.0,
+   "correct_first_option_rate": 0.15,
+   "correct_longest_option_rate": 0.4749999999999999,
+   "cost_per_delivered_usd": 0.002753609815,
+   "cost_usd": 0.0259543964,
+   "coverage": 0.8250000000000001,
+   "delivery_rate": 1.0,
+   "first_pass_rejection_rate": 0.06666666666666667,
+   "latency_s": 46.976
+  },
+  "judge_averages": {},
+  "latency_p50_s": 52.246,
+  "latency_p95_s": 59.4793,
+  "generation_cost_usd": 0.0778631892,
+  "judge_cost_usd": 0.0,
+  "total_cost_usd": 0.0778631892,
+  "cache": {
+   "calls": 66,
+   "hits": 0,
+   "embedding_calls": 63,
+   "embedding_hits": 3,
+   "replayed_usd": 0.00012482,
+   "replayed_unknown": 0
+  }
+ }
+}

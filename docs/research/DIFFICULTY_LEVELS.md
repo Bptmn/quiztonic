@@ -1,13 +1,13 @@
 # Niveaux de difficulté : trois niveaux qu'on peut vérifier
 
-> **État au 2026-12-07** : première partie faite (définitions, contrôles, questions moyennes). Les questions moyennes passent la livraison, la justesse et le coût, mais pas le niveau : la consigne resserrée du générateur porte les moyennes confirmées de 29 % à 57 % sur le test rapide, loin des 85 % visés ; la suite est une décision (§6.6). Les questions difficiles et le run mélangé final viennent avec la deuxième PR (§7).
+> **État au 2026-12-07** : les deux parties sont mesurées. Les moyennes passent le nouveau plancher de niveau (55 % confirmées sur le run mélangé, pour 50 %, objectif 80 %), mais pas le seuil des citations (7 %). Les difficiles passent la livraison, la justesse, le coût et le temps, et échouent au niveau (8 % pour 80 %) et aux citations (16 % pour 3 %) ; deux corrections essayées n'y changent rien, et elles sont livrées telles quelles, dites honnêtement : deux passages distincts cités, pas encore un vrai raisonnement en plusieurs étapes (§7.6, PRD Q-15). Le run mélangé final passe les seuils du banc ; son pire temps (97 s) dépasse les 90 s de N-7, comme les références (§8).
 
 | | |
 |---|---|
 | **Date** | 2026-12-07 |
-| **Base** | PRD 0.28 (F-10, Q-13 tranchée, D15), DESIGN 0.41 (C-48), banc qualité `bench-v1` 1.2.0, configurations `44748ea0` (première consigne), `ec54b189` (définition stricte, abandonnée) et `47c6db2c` (consigne resserrée du générateur, gardée) ; références de comparaison : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
+| **Base** | PRD 0.28 (F-10, Q-13 tranchée, D15) et 0.29 (Q-15, Q-16), DESIGN 0.41 (C-48) et 0.43, banc qualité `bench-v1` 1.2.0, configurations `44748ea0` (première consigne), `ec54b189` (définition stricte, abandonnée), `47c6db2c` (consigne resserrée du générateur, gardée), `cd2a34ce` (consigne croisée des difficiles, retirée) et `67c733bb` (« nécessaire pour choisir » dans la définition des difficiles, retirée) ; la règle 12 (aucune question sur le document lui-même) change encore l'empreinte, sans run payé ; références de comparaison : `2026-12-04_dev_f6d0da0a_nojudge-3` (profil mélangé) et `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (profil `easy-single`) |
 | **Décisions** | prises le 2026-12-07 par délégation (Baptiste a délégué les décisions de qualité à Claude le 2026-12-07) et consignées par la session de coordination ; elles ne se rouvrent que si une mesure les contredit |
-| **Dépense** | 0,95 $ (0,82 €) pour cette première partie (§6.1) ; juge éteint, sans trace |
+| **Dépense** | 2,22 $ (1,91 €) pour toute la tâche, sur un plafond de 2,40 € : 0,82 € pour la première partie (§6.1), 1,09 € pour la seconde (§7.1) ; juge éteint, sans trace |
 | **Taux** | 1 $ = 0,86 €, comme dans [COST_LEVERS.md](COST_LEVERS.md) |
 | **Calculs** | [`scripts/difficulty_levels.py`](scripts/difficulty_levels.py) et [`scripts/levels_reference.py`](scripts/levels_reference.py), gratuits et hors ligne |
 
@@ -27,9 +27,20 @@
   - une définition plus stricte pour tous : le vérifieur refuse alors la plupart des essais, 82 % des questions sont livrées et le coût est multiplié par 2,5. Abandonnée ;
   - une consigne plus exigeante pour le générateur seul : livraison, temps et coût à peu près inchangés, et **57 % de moyennes confirmées au lieu de 29 %** sur les mêmes documents. Gardée.
 
-**Ce qu'il faut décider.** Le seuil de 85 % de questions moyennes confirmées n'est pas atteint : 57 % au mieux, sur un test rapide. Trois voies (§6.6) : abaisser ce seuil en lisant « moyen » comme « plus que repérer une phrase » ; faire contrôler l'exigence par le vérifieur, ce qui coûte cher tant que le générateur ne la suit pas ; ou un générateur plus fort, au-dessus du seuil de coût. Recommandation : la première pour la version que Baptiste testera, avec la part de moyennes confirmées suivie à chaque étape.
+**Décidé pour les moyennes** (2026-12-07) : la consigne resserrée reste par défaut ; le seuil de niveau devient un plancher bloquant de 50 % et un objectif de 80 %. Avec le générateur actuel, la part confirmée plafonne vers 55 % ; un générateur plus fort coûterait vingt fois plus (§6.6). Une règle s'ajoute pour tous les niveaux : aucune question sur le document lui-même (son genre, ses faits inventés ou réels, son auteur, son titre).
 
-**Dépense** : 0,82 € pour cette partie, sur un plafond de 2,00 € pour toute la tâche.
+**Ce que montrent les questions difficiles** (182 demandées, §7) :
+
+- 98 % livrées, 3 % de bonnes réponses fausses, 0,0031 € la question, 102 s au pire : ces seuils passent.
+- Toutes s'appuient sur deux endroits distincts du document, mais **dans neuf cas sur dix, un seul endroit suffit à choisir la bonne réponse** : 8 % seulement sont difficiles pour de bon selon la référence.
+- Deux corrections essayées sur le test rapide n'y changent rien : demander des mauvaises réponses « croisées » au générateur, puis écrire « nécessaire pour choisir » dans la définition que lit aussi le vérifieur. Elles sont retirées.
+- **Leurs citations ne prouvent pas toute la réponse dans 16 % des cas** : elles donnent le contexte, pas la phrase décisive, que le vérifieur trouve dans le passage autour. Le défaut touche aussi les moyennes (7 % sur le run mélangé).
+
+**Le run mélangé final** (le produit par défaut, §8) : 100 % livrées, moins de nouveaux essais, 0,0020 € la question (+15 %, signalé sans bloquer), pire temps 97 s, au-dessus des 90 s de N-7 comme les deux références (106 et 120 s).
+
+**Décidé pour les difficiles** (§7.6) : elles sont livrées telles quelles, et le mot « difficile » est dit honnêtement : la bonne réponse cite deux passages distincts, ce qui est imposé ; le vrai raisonnement en plusieurs étapes n'est pas encore atteint (8 %). La question reste ouverte (PRD Q-15). Pour la suite : d'abord un rejeu du vérifieur sur les citations (environ 0,10 €), puis, si le niveau difficile reste prioritaire, une génération qui construit la grille des mauvaises réponses.
+
+**Dépense** : 1,91 € pour toute la tâche, sur un plafond de 2,40 €.
 
 ## 1. Pourquoi redéfinir les niveaux
 
@@ -114,7 +125,7 @@ Le critère (d) du vérifieur juge le niveau avec la nouvelle définition. Il ne
 | 1 | Questions livrées | ≥ 98 % | oui |
 | 2 | Bonne réponse fausse (référence) | ≤ 3 % | oui |
 | 3 | Citation qui ne prouve pas la réponse (référence) | ≤ 3 % | oui |
-| 4 | Niveau confirmé par la référence | ≥ 85 % | oui |
+| 4 | Niveau confirmé par la référence (moyen ou plus) | ≥ 50 %, objectif 80 % (85 % avant mesure, §6.6) | oui pour le plancher |
 | 5 | Coût par question livrée | ≤ 0,0018 € | oui |
 | 6 | Pire temps (p95 par document) | ≤ 90 s | oui |
 | 7 | Refus au premier essai | ≤ 20 % | non |
@@ -122,7 +133,7 @@ Le critère (d) du vérifieur juge le niveau avec la nouvelle définition. Il ne
 
 ### 5.2 Questions difficiles à réponse unique (`hard-single`)
 
-Les mêmes, sauf : livrées ≥ 95 %, niveau confirmé ≥ 80 %, coût ≤ 0,0035 €, refus au premier essai ≤ 30 % (non bloquant). Une question difficile demande plus de travail au générateur et au vérifieur : elle coûte plus, et plus de premiers essais échouent.
+Les mêmes, sauf : livrées ≥ 95 %, niveau confirmé ≥ 80 %, coût ≤ 0,0035 €, refus au premier essai ≤ 30 % (non bloquant), et pire temps ≤ 120 s, le délai par document (décidé le 2026-12-07 : une question difficile lit plus de texte ; le profil mélangé garde les 90 s de N-7). Une question difficile demande plus de travail au générateur et au vérifieur : elle coûte plus, et plus de premiers essais échouent.
 
 ### 5.3 L'indicateur d'ordre
 
@@ -175,7 +186,7 @@ Run `2026-12-07_dev-medium-single_44748ea0_nojudge` (configuration `44748ea0`, p
 | 1 | Questions livrées ≥ 98 % | **100 %** (182 sur 182) | 97,9 à 100 % | passe |
 | 2 | Bonne réponse fausse ≤ 3 % (référence) | **1,1 %** (2 sur 182) | 0,3 à 3,9 % | passe |
 | 3 | Citation qui ne prouve pas la réponse ≤ 3 % (référence) | **3,9 %** (7 sur 180) | 1,9 à 7,8 % | **à confirmer** |
-| 4 | Niveau confirmé par la référence ≥ 85 % | **32 %** (59 sur 182) | 26 à 40 % | **échoue** |
+| 4 | Niveau confirmé par la référence ≥ 85 % (plancher de 50 % depuis, §6.6) | **32 %** (59 sur 182) | 26 à 40 % | **échoue** |
 | 5 | Coût par question livrée ≤ 0,0018 € | **0,00178 €** (0,0021 $) | un run | passe, au seuil |
 | 6 | Pire temps (p95 par document) ≤ 90 s | **91 s** | environ ±20 s d'un run à l'autre | **à confirmer** |
 | 7 | Refus au premier essai ≤ 20 % (non bloquant) | **18,1 %** | | passe |
@@ -230,9 +241,9 @@ La définition partagée laissait passer ces questions : un fait « dit autremen
 | | difficile | 4 | 25 % (5 à 70) |
 | `easy-single` `_r1` | facile | 60 | 53 % (41 à 65) |
 | `medium-single` (nouvelles définitions) | moyen | 38 | 47 % (32 à 63) |
-| `hard-single` | difficile | PR 2 | |
+| `hard-single` (`47c6db2c`, §7.4) | difficile | 53 | 25 % (15 à 38) |
 
-Le sens est le bon, mais les écarts restent dans le bruit : il faudrait environ trois fois plus de questions non devinées pour les séparer. L'indicateur coûte environ 0,04 € par run (deux appels par question).
+Le sens est le bon. Entre facile et moyen, l'écart reste dans le bruit : il faudrait environ trois fois plus de questions non devinées pour les séparer ; les difficiles se séparent des faciles (§7.4). L'indicateur coûte environ 0,04 € par run (deux appels par question).
 
 ### 6.6 Corriger le niveau moyen : deux essais
 
@@ -261,21 +272,182 @@ Livraison, temps et refus restent ceux de la première consigne, et la part de m
 
 **Ce qui reste facile avec l'essai 2** (12 questions sur 28) : une cause, un but ou une conséquence qu'une phrase donne, redemandés malgré la consigne (5) ; un cas qui reprend la situation que le texte décrit déjà (4) ; un enchaînement qu'une seule phrase énonce (1) ; et deux questions sur l'avertissement du document inventé (« ces faits sont imaginaires »), un défaut à part : une question ne devrait pas porter sur la notice d'un document.
 
-**La décision qui reste.** Le seuil de 85 % a été fixé avant toute mesure. Avec un annotateur qui range en facile toute réponse qu'un mot distinctif rattache à une phrase, le générateur actuel en confirme 57 % au mieux :
+**Le run mélangé final le confirme sur le jeu complet** (§8) : 55 % des 89 questions moyennes sont confirmées (45 à 65 %), contre 32 % avec la première consigne. La part qui reste facile a les mêmes causes ; les deux questions sur l'avertissement du document inventé ont désormais une règle de génération à part (règle 12 : ne jamais interroger sur le document lui-même, son genre, ses faits inventés ou réels, son auteur, son titre).
 
-| Voie | Ce qu'on en sait | Coût |
-|---|---|---|
-| 1. Garder la consigne resserrée et abaisser le seuil de niveau des moyennes, par exemple à 50 % sur le jeu d'entraînement, la part confirmée restant suivie à chaque étape | Mesuré sur le test rapide : 57 % (39 à 74) ; à confirmer par le run mélangé de la deuxième PR | 0 € de plus |
-| 2. Faire contrôler l'exigence par le vérifieur (essai 1) | Mesuré : 82 % de questions livrées et coût multiplié par 2,5 ; un essai de plus par créneau livrerait davantage, au prix d'un coût encore plus haut | au-dessus du seuil de coût |
-| 3. Un générateur plus fort pour les moyennes et les difficiles | Non mesuré ; un modèle de la gamme au-dessus coûte plusieurs fois plus par appel | au-dessus du seuil de coût, sauf surprise |
+**Décidé le 2026-12-07** (session de coordination, par délégation) : la consigne resserrée reste la configuration par défaut, et le seuil de niveau des moyennes devient
 
-Recommandation : la voie 1 pour la version que Baptiste testera. Les voies 2 et 3 ne se justifient que si ses tests trouvent les questions moyennes trop faciles.
+- **un plancher bloquant : au moins 50 %** des questions moyennes livrées confirmées moyennes ou plus par la référence, c'est-à-dire « plus que reconnaître une phrase » pour la moitié au moins ;
+- **un objectif de 80 %**, suivi à chaque étape.
+
+**La limite, dite honnêtement** : avec le générateur actuel (Claude Haiku 5.5), la part confirmée plafonne autour de 55 à 57 %. Les deux voies pour aller plus haut coûtent plus que le seuil de coût : faire contrôler l'exigence par le vérifieur (essai 1 : 82 % de questions livrées, coût multiplié par 2,5), ou un générateur plus fort.
+
+**L'essai avec Claude Sonnet 5.5 n'a pas été lancé** (décidé le 2026-12-07 par la session de coordination). Il était prévu sur les mêmes 28 créneaux, avec une règle fixée d'avance : router les moyennes vers lui s'il atteint 80 % de moyennes confirmées et au plus 3 % de bonnes réponses fausses, pour au plus 0,005 € la question. Le calcul, fait sur les tokens (morceaux de mots) que le test rapide de la consigne resserrée a fait lire et écrire au générateur (127 000 en entrée, 59 000 en sortie), aux prix de Sonnet (2 $ et 10 $ le million, vingt fois Haiku) : environ 0,85 $ de génération, soit **0,03 $ (0,027 €) la question** et 0,86 $ (0,74 €) pour le test. C'est plus de cinq fois la borne de 0,005 €, et quinze fois le coût actuel d'une question moyenne (0,00185 €) : quel que soit le niveau atteint, la règle ne pouvait pas mener au routage. **Un générateur par niveau reste une question ouverte** (PRD Q-16), à revoir si un modèle fort moins cher paraît ou si la borne de coût change.
 
 ## 7. Mesures : les questions difficiles
 
-**Premier test rapide** (`2026-12-07_smoke-hard-single_44748ea0_nojudge`, première consigne, 0,07 €) : 28 questions livrées sur 28, 14 % de refus au premier essai, 0,0026 € la question, toutes appuyées sur deux passages distincts, 57 % reformulées et 36 % ancrées. Le pire temps (115 s) dépasse le seuil de 90 s : une question difficile lit plus de texte. La configuration a changé depuis (consigne des moyennes), et la mesure complète, sur le jeu d'entraînement avec l'indicateur de nécessité, vient avec la deuxième PR.
+### 7.1 Ce qui a été lancé
 
-## 8. Sources
+Dans l'ordre, du moins cher au plus cher. Dépense réelle, juge éteint, sans trace :
+
+| Mesure | Ce qu'elle dit | Dépense |
+|---|---|---|
+| Test rapide `hard-single`, première consigne (`44748ea0`, déjà compté au §6.1) | La plomberie | 0,09 $ (0,07 €) |
+| Run d'entraînement `hard-single` (16 documents, 182 questions, configuration `47c6db2c`) | Les seuils du §5.2 | 0,65 $ (0,56 €) |
+| Test de réponse de Llama 3.1 8B sur ce run : options seules, chaque passage cité seul, tous les passages cités ensemble, passage le plus proche | Indicateurs de nécessité et d'ordre (§7.4) | 0,14 $ (0,12 €) |
+| Référence faite par des modèles sur les 179 questions livrées, puis relecture stricte de celles que les deux passes classent difficiles (§7.3) | Seuils #2, #3 et #4 | 0 € (hors crédits OpenRouter) |
+| Run mélangé final (§8) et référence de ses 89 questions moyennes | Le produit par défaut face à la référence du 2026-12-04 | 0,30 $ (0,26 €) ; 25 % des appels rejoués depuis le cache |
+| Test rapide `hard-single` avec une consigne croisée (`cd2a34ce`, §7.5) et sa référence | Une correction du niveau difficile | 0,08 $ (0,07 €) |
+| Test rapide `hard-single` avec « nécessaire pour choisir » dans la définition partagée (`67c733bb`, §7.5) et sa référence | Une seconde correction, autorisée par la session de coordination (un seul test rapide, moins de 0,15 €) | 0,09 $ (0,08 €) |
+| **Total de la deuxième partie** | | **1,26 $ (1,09 €)** |
+
+**Total de la tâche : 2,22 $ (1,91 €)**, sur un plafond de 2,40 € (porté de 2,00 à 2,40 € par la session de coordination le 2026-12-07).
+
+### 7.2 Les seuils
+
+Run `2026-12-07_dev-hard-single_47c6db2c_nojudge`. Intervalles de Wilson à 95 %, un peu optimistes (§6.3).
+
+| # | Seuil | Mesure | Intervalle | Verdict |
+|---|---|---|---|---|
+| 1 | Questions livrées ≥ 95 % | **98,4 %** (179 sur 182) | 95,3 à 99,4 % | passe |
+| 2 | Bonne réponse fausse ≤ 3 % (référence) | **2,8 %** (5 sur 179) | 1,2 à 6,4 % | passe, au seuil |
+| 3 | Citation qui ne prouve pas la réponse ≤ 3 % (référence) | **16 %** (28 sur 174) | 11 à 22 % | **échoue** |
+| 4 | Niveau confirmé difficile par la référence ≥ 80 % | **8 %** (14 sur 179) | 5 à 13 % | **échoue** |
+| 5 | Coût par question livrée ≤ 0,0035 € | **0,0031 €** (0,0037 $) | un run | passe |
+| 6 | Pire temps (p95 par document) ≤ 120 s | **102 s** | environ ±20 s d'un run à l'autre | passe |
+| 7 | Refus au premier essai ≤ 30 % (non bloquant) | **32 %** | moyenne par document | au-dessus, non bloquant |
+| 8 | Devinable sans le document, faits inventés ≤ 40 % (indicatif) | **30 %** (6 sur 20, Llama 3.1 8B) | 15 à 52 % | passe |
+
+- **Les cinq bonnes réponses fausses** : trois où le document ne donne pas la réponse attendue (le texte dit que le roi est jugé pour trahison, jamais en quoi elle consiste), deux dans la biographie de Maspero, où la bonne réponse prête un rôle ou une date à la mauvaise personne ou à la mauvaise période.
+- **Les citations insuffisantes** sont le défaut nouveau : les deux passes s'accordent sur 24 des 28. La citation reprend le contexte ou un fragment, pas la phrase qui décide de la réponse. Par exemple, une question demande quoi faire quand les données recueillies diffèrent de celles attendues : la citation rappelle que l'enquête recueille des données et qu'il faut rester attentif aux écarts, mais pas la phrase qui dit d'ajuster la méthode et de contrôler la qualité des données. Le vérifieur lit le passage entier autour de la citation (1 200 caractères), où la preuve se trouve : il accepte. L'élève, lui, ne voit que la citation. Le défaut existe aussi chez les moyennes (4 % puis 7 %, §6.3 et §8) ; il est plus fréquent chez les difficiles, qui ont besoin de plus de faits. 8 des 28 viennent d'un même livre anglais (Ball).
+- **Le pire temps** passe le seuil de 120 s ; il dépasserait les 90 s de N-7, qui s'appliquent au profil mélangé (§8).
+- **La devinabilité des faits inventés** est mesurée avec Llama 3.1 8B, plus faible que le modèle du vérifieur qui servait aux moyennes (sur les moyennes, Llama en devine 55 %, gpt-oss-120b 65 %) : c'est une borne basse.
+
+### 7.3 La référence faite par des modèles
+
+Le protocole des moyennes (§6.4) sur les 179 questions livrées : deux passes à l'aveugle de Claude Opus 5.5 au raisonnement poussé, sur des lots découpés autrement (6 puis 5), puis un arbitrage au raisonnement maximal des 39 questions dont le verdict ou le niveau diffère (avis A et B dans un ordre tiré au hasard, graine 20261209). Une étape s'ajoute : la relecture stricte.
+
+**Les deux passes lisent « difficile » de deux façons.** Elles s'accordent sur le niveau de 140 questions sur 179 (78 %) : 38 difficiles, 79 moyennes, 23 faciles. 28 des 39 désaccords opposent difficile et moyen. Les justifications montrent pourquoi :
+
+- certains lots jugent le niveau d'après ce qu'il faut pour **prouver** la bonne réponse telle qu'elle est écrite : elle réunit deux faits de deux endroits, donc difficile ;
+- les autres d'après ce qu'il faut pour **la choisir** parmi les quatre options : si un seul endroit du texte, ou l'énoncé lui-même, écarte déjà toutes les mauvaises réponses, l'élève n'a rien à combiner, donc moyen.
+
+La consigne demande le niveau le plus bas qui convient entièrement : c'est la seconde lecture qui s'en déduit. C'est aussi le raccourci que décrivent Min et al. (2019) et Jiang et Bansal (2019) : une question qui combine deux faits se résout souvent avec un seul, quand les mauvaises réponses ne l'empêchent pas.
+
+**L'arbitrage** rend cette lecture explicite (« nécessaire pour choisir ») : aucune des 39 questions disputées n'est difficile.
+
+**La relecture stricte.** Les 38 questions que les deux passes classent difficiles ont été relues une par une par le même arbitre, au raisonnement maximal, avec la même lecture explicite (graine 20261212) : 14 restent difficiles, 24 deviennent moyennes. Les deux passes n'étaient pas fausses : elles appliquaient la lecture « prouver ».
+
+**La référence** : 14 difficiles sur 179 (8 %), 129 moyennes, 36 faciles. Ce qui reste difficile pour de bon, ce sont des grilles « deux faits, deux mauvaises réponses chacun » : chaque mauvaise réponse est juste sur un fait et fausse sur l'autre, et il faut lire les deux endroits pour l'écarter. Les fichiers sont dans [`levels-reference/hard/`](../../evals/results/bench-v1/components/levels-reference/README.md), avec la relecture stricte (`labels-strict-check.json`).
+
+### 7.4 Nécessité et ordre : le petit modèle
+
+**L'indicateur de nécessité.** Pour chaque question difficile qui cite au moins deux passages distincts (177), Llama 3.1 8B répond trois fois de suite : avec chaque passage cité seul, puis avec tous ensemble. Une question où chaque passage est nécessaire se résout avec tous et avec aucun seul.
+
+| | Toutes les questions | Celles qu'il ne devine pas sans le document (52) |
+|---|---|---|
+| Résolues avec tous les passages cités | 79 % | 42 % |
+| Résolues avec un seul passage (par appel) | 73 % | 28 % |
+| Chaque passage nécessaire | 6 sur 136 | 4 sur 52 |
+
+Le sens est le bon (un passage seul aide moins que tous), mais l'indicateur mesure peu : le petit modèle échoue souvent même avec tous les passages, et il devine sans lire 69 % des questions difficiles. La référence (§7.3) reste le contrôle du niveau ; cet indicateur reste à la demande.
+
+**L'indicateur d'ordre** (§5.3), parmi les questions que le petit modèle ne devine pas :
+
+| Run | Niveau | Pas devinées | Résolues avec le passage le plus proche |
+|---|---|---|---|
+| `easy-single` `_r1` | facile | 60 | 53 % (41 à 65) |
+| `medium-single` (`44748ea0`) | moyen | 38 | 47 % (32 à 63) |
+| `hard-single` (`47c6db2c`) | difficile | 53 | **25 %** (15 à 38) |
+
+Les questions difficiles se séparent nettement des faciles : un lecteur qui ne lit que le paragraphe trouvé par le mot-clé en résout deux fois moins. Entre facile et moyen, l'écart reste dans le bruit.
+
+### 7.5 Corriger le niveau difficile : deux essais
+
+Les difficiles écartées par la référence ne sont pas mal construites : leur bonne réponse réunit bien deux faits de deux endroits du document, mais **un seul de ces endroits suffit à écarter toutes les mauvaises réponses**. C'est le raccourci que décrivent Min et al. (2019) et Jiang et Bansal (2019) pour les questions « à plusieurs sauts » : une question qui combine deux faits se résout souvent avec un seul quand les mauvaises réponses ne l'empêchent pas.
+
+**L'essai** (configuration `cd2a34ce`, test rapide `2026-12-07_smoke-hard-single_cd2a34ce_nojudge`, 0,07 €) : la consigne de génération des difficiles demande que chaque passage soit nécessaire pour **choisir**, pas seulement pour confirmer ; des mauvaises réponses « croisées » (une juste sur le premier fait et fausse sur le second, une autre l'inverse) ; aucun des deux faits dans l'énoncé. Comparé aux 28 questions du run d'entraînement sur les mêmes trois documents, avec la même référence (deux passes, arbitrage, relecture stricte par le même arbitre, les deux séries mêlées document par document) :
+
+| Mêmes 3 documents, 28 questions | Consigne du run d'entraînement (`47c6db2c`) | Consigne croisée (`cd2a34ce`) |
+|---|---|---|
+| Refus au premier essai | 36 % (10 sur 28) | **7 %** (2 sur 28) |
+| Coût par question livrée | 0,0031 € | **0,0024 €** |
+| Temps par document (le plus long) | 67 s | 60 s |
+| Difficiles selon les deux passes, avant relecture stricte | 11 | 21 |
+| **Difficiles confirmées, lecture stricte** | **5** | **5** |
+| Bonne réponse fausse | 1 | 2 |
+| Citation qui ne prouve pas toute la réponse | 4 | 3 |
+
+Le générateur écrit des questions qui **ont l'air** plus difficiles (les deux passes en classent deux fois plus difficiles), et le vérifieur les accepte plus souvent du premier coup ; mais un seul endroit suffit toujours à choisir dans les mêmes proportions. **La consigne n'atteint pas son but : elle est retirée**, et le run reste dans l'historique comme résultat négatif. Ce qui reste difficile pour de bon, dans les deux séries, ce sont des grilles « deux faits, deux mauvaises réponses chacun » (un seuil de salinité et une règle d'interdiction, par exemple) : le générateur sait en écrire, mais pas sur commande.
+
+**Avant le second essai, une vérification gratuite.** Les questions écartées par la relecture stricte s'expliquent de trois façons, d'après les justifications de l'arbitre : les deux endroits se suivent et se lisent comme un seul (« dans la même section ») ; l'énoncé donne lui-même l'un des deux faits ; ou un seul paragraphe écarte toutes les mauvaises réponses, le second fait étant vrai mais inutile pour choisir. Les deux premières causes auraient pu se contrôler sans coût. Mais ni la distance entre les citations (600, 1 200 ou 2 000 caractères) ni le fait de citer deux sections différentes ne séparent les questions vraiment difficiles des autres : la cause tient au sens des options, pas à la place des citations.
+
+**Le second essai** (configuration `67c733bb`, test rapide `2026-12-07_smoke-hard-single_67c733bb_nojudge`, 0,08 €) vise donc la cause elle-même : la définition partagée du niveau difficile, que lisent le générateur et le vérifieur, précise que chaque passage est nécessaire **pour choisir** la bonne réponse (« avec l'énoncé et un seul de ces passages, au moins une mauvaise réponse ne peut pas être écartée »). Le vérifieur jugeait jusque-là le niveau d'après le raisonnement qui établit la bonne réponse. Règle fixée avant le run : garder ce changement seulement si au moins la moitié des questions livrées sont vraiment difficiles, avec au moins 26 questions sur 28 et au plus 0,0035 € la question.
+
+Pour comparer à protocole égal, les 28 nouvelles questions et les 28 du run d'entraînement sur les mêmes documents ont été mêlées document par document, sous des numéros neutres, et étiquetées en une seule lecture stricte par trois annotateurs Claude au raisonnement maximal, un par document ([`levels-reference/hard-smoke-pick/`](../../evals/results/bench-v1/components/levels-reference/README.md)) :
+
+| Mêmes 3 documents, 28 questions, même lecture à l'aveugle | Définition actuelle (`47c6db2c`) | « Nécessaire pour choisir » (`67c733bb`) |
+|---|---|---|
+| Questions livrées | 28 sur 28 | 28 sur 28 |
+| Refus au premier essai | 36 % | 37 % |
+| Coût par question livrée | 0,0031 € | 0,0029 € |
+| Temps par document (le plus long) | 67 s | 92 s |
+| **Vraiment difficiles** | **5** (18 %) | **6** (21 %) |
+| Moyennes, faciles | 18, 5 | 18, 4 |
+| Bonne réponse fausse | 1 | 0 |
+| Citation qui ne prouve pas toute la réponse | 5 | 1 |
+
+La lecture des anciennes questions retrouve les 5 difficiles de la référence complète : la lecture unique est fidèle au protocole long. **Le changement ne déplace pas le niveau** (une question de plus, dans le bruit) : le vérifieur refuse 7 essais pour le niveau, autant qu'avant, et les questions qu'il accepte ensuite restent moyennes. **Il est retiré** ; le run reste dans l'historique comme second résultat négatif. Les citations plus complètes (1 sur 28 contre 5) sont un signal à suivre, pas une preuve sur si peu de questions.
+
+### 7.6 Ce qui est décidé, ce qui reste ouvert
+
+**Le bilan.** Les questions difficiles passent la livraison, la justesse, le coût et le temps. Elles échouent à deux seuils bloquants : le niveau (8 % pour 80 %) et les citations (16 % pour 3 %). Deux corrections ont été essayées, l'une côté générateur, l'autre côté définition partagée et vérifieur : aucune ne déplace le niveau (§7.5).
+
+**Décidé le 2026-12-07** (session de coordination) : les questions difficiles sont livrées telles quelles, et dites honnêtement. **« Difficile » veut dire aujourd'hui : la bonne réponse cite deux passages distincts du document, ce qu'un contrôle gratuit impose ; le vrai raisonnement en plusieurs étapes n'est pas encore atteint (8 % des questions difficiles selon la référence).** Dans neuf cas sur dix, un seul endroit du document suffit à écarter les mauvaises réponses : la question est une bonne question moyenne, rarement une facile. La question reste ouverte dans le PRD (Q-15).
+
+**Ce qu'on sait des voies pour aller plus loin :**
+
+| Voie | Ce qu'on en sait | Coût |
+|---|---|---|
+| Demander au générateur des mauvaises réponses « croisées » | Essayé (§7.5) : les questions ont l'air plus difficiles, elles ne le sont pas plus (5 sur 28 dans les deux cas) | retiré |
+| Écrire « nécessaire pour choisir » dans la définition que lisent le générateur et le vérifieur | Essayé (§7.5) : 6 sur 28 contre 5 ; le vérifieur ne refuse pas plus d'essais, et ne voit donc pas mieux la différence que le générateur | retiré |
+| Un générateur plus fort pour les difficiles | Non mesuré. Claude Sonnet 5.5 coûte vingt fois Haiku par token : environ 0,05 € la question d'après les tokens de ce run, pour un seuil de 0,0035 € (PRD Q-16) | hors seuil |
+| Construire la grille au lieu de la demander : le générateur énonce d'abord les deux faits, puis bâtit les quatre options comme une grille (chaque mauvaise réponse juste sur un fait, fausse sur l'autre) dans une sortie structurée, qu'un programme peut relire | Non essayé. C'est la forme des questions qui restent difficiles pour de bon ; les deux essais la demandaient en texte libre | un test rapide (environ 0,08 €), après un travail de conception |
+
+**Pour les citations**, indépendamment du niveau : le défaut touche aussi les moyennes (7 % sur le run mélangé). La mesure la moins chère est un rejeu du vérifieur sur le run d'entraînement, en lui faisant juger la fidélité sur les citations seules plutôt que sur le passage entier (environ 0,10 €) ; s'il les repère, une règle de génération (« la citation contient la phrase qui donne chaque partie de la bonne réponse, pas seulement son contexte ») suivrait.
+
+**Recommandation pour la suite** : d'abord le rejeu des citations, bon marché et utile à tous les niveaux ; puis, si le niveau difficile reste une priorité, la grille construite, qui demande un travail de conception avant tout test.
+
+## 8. Le run mélangé final
+
+Run `2026-12-07_dev_47c6db2c_nojudge` : le profil par défaut (le manifeste tel quel, environ 30 % de faciles, 50 % de moyennes, 20 % de difficiles, un tiers à plusieurs bonnes réponses), configuration `47c6db2c`, celle de la PR 1 ; la consigne croisée du §7.5 n'y est pas. Comparé avec `quality compare` aux deux runs de référence du 2026-12-04 (`f6d0da0a_nojudge-3` et `-2`, même texte lu, même profil), document par document :
+
+| | Référence (moyenne des deux runs) | Run final | Écart (IC 95 %) | Verdict du banc |
+|---|---|---|---|---|
+| Questions livrées | 98,8 % (178 et 182 sur 182) | **100 %** (182 sur 182) | +1,2 pt (−0,4 à +2,7) | stable |
+| Couverture du document | 92,7 % | 93,0 % | +0,4 pt (−4,2 à +5,0) | stable |
+| Refus au premier essai | 21,5 % | 17,6 % | −3,9 pts (−11,0 à +3,1) | stable |
+| Coût par question livrée | 0,0017 € (0,0020 $) | **0,0020 €** (0,0023 $) | +15 % (+0,0001 à +0,0005 $) | **hausse** (seuil 0,0002 $, non bloquant) |
+| Temps moyen par document | 59 s | 48 s | −11 s (−24 à +2) | stable |
+| Pire temps (p95 par document) | 120 s et 106 s | **97 s** | | |
+
+Les seuils durs du manifeste (livraison ≥ 95 %, citations toutes valides, aucune erreur de document) passent.
+
+**Ce que les nouveaux niveaux changent, niveau par niveau :**
+
+| | Faciles | Moyennes | Difficiles |
+|---|---|---|---|
+| Questions livrées | 52 | 89 | 41 |
+| Refus au premier essai, run final | 17 % | **7 %** | 39 % |
+| Refus au premier essai, références | 19 % et 12 % | 18 % et 21 % | 39 % et 29 % |
+| Appuyées sur deux passages distincts | 8 % | 7 % | **100 %** (69 % le 2026-12-04) |
+| Reformulées (au plus 4 mots copiés) | 29 % | **75 %** (57 %) | 71 % (67 %) |
+
+- **Les moyennes** sont presque toujours acceptées du premier coup, reformulées trois fois sur quatre, et **55 % sont confirmées moyennes** par la référence (49 sur 89 ; 45 à 65 %, à réponse unique comme à plusieurs réponses), contre 32 % avec la première consigne sur le run d'entraînement : sur le jeu complet, la consigne resserrée tient ce que montrait le test rapide (57 %). Aucune bonne réponse fausse. En revanche, leurs citations ne prouvent pas toute la réponse dans 7 % des cas (6 sur 89 ; 3 à 14 %), au-dessus du seuil de 3 % : un nom d'œuvre, de programme ou une valeur resté dans la phrase d'avant, hors de la citation. La référence (deux passes, arbitrage des 14 désaccords, tous tranchés pour « facile ») est dans [`levels-reference/medium-mixed/`](../../evals/results/bench-v1/components/levels-reference/README.md).
+- **Les difficiles** reposent toutes sur deux passages distincts, au prix d'autant de refus au premier essai qu'avant : le contrôle gratuit en refuse une partie, que le générateur corrige.
+- **Le coût monte de 15 %** alors que le run fait moins d'essais (221 contre 238) : le générateur écrit 40 % de texte de plus par appel, surtout des citations plus nombreuses, comme la consigne des moyennes le demande. Le vérifieur coûte autant qu'avant. 0,0020 € la question reste dans l'ordre de grandeur de la référence ; c'est le seul écart que le banc signale.
+- **Le pire temps baisse** (97 s contre 106 à 120 s) : moins de nouveaux essais, et aucun document ne touche le délai de 2 minutes.
+
+## 9. Sources
 
 Vérifiées en ligne le 2026-12-07 (résumé, page ou fiche lus), sauf mention contraire ; celles déjà vérifiées le 2026-12-04 pour [QUALITY_PHASE.md](QUALITY_PHASE.md) sont marquées (QP).
 
@@ -317,3 +489,21 @@ PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py score $R/it
 ```
 
 Le dossier `medium-smoke/` se refait de même, avec le préfixe `m2`, 1 puis 2 lots et la graine 20261208.
+
+```bash
+# Questions difficiles (§7) : run, test de réponse de Llama, référence avec relecture stricte
+uv run quiztonic quality run --tier dev --profile hard-single --budget-usd 0.8
+uv run quiztonic answer-check --from evals/results/bench-v1/runs/2026-12-07_dev-hard-single_47c6db2c_nojudge.json --model meta-llama/llama-3.1-8b-instruct --condition options_only --condition single_passage --condition cited_passages --condition retrieved_passage --out evals/results/bench-v1/components --budget-usd 0.15
+R=evals/results/bench-v1/components/levels-reference/hard
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py items evals/results/bench-v1/runs/2026-12-07_dev-hard-single_47c6db2c_nojudge.json $R/items.jsonl hs
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py disputes $R/items.jsonl $R/labels-claude-high-pass1.json $R/labels-claude-high-pass2.json <dossier hors dépôt> 20261209
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py strict $R/items.jsonl $R/labels-claude-high-pass1.json $R/labels-claude-high-pass2.json <dossier hors dépôt> 20261212
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py final $R/items.jsonl $R/labels-claude-high-pass1.json $R/labels-claude-high-pass2.json $R/labels-arbitration.json $R/labels-strict-check.json $R/labels-final.json
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py score $R/items.jsonl $R/labels-final.json hard
+
+# Moyennes du run mélangé (§8) : seules les questions d'un niveau
+R=evals/results/bench-v1/components/levels-reference/medium-mixed
+PYTHONPATH=. uv run python docs/research/scripts/levels_reference.py items evals/results/bench-v1/runs/2026-12-07_dev_47c6db2c_nojudge.json $R/items.jsonl mm medium
+```
+
+Le dossier `hard-smoke/` (consigne croisée, §7.5) se refait de même, avec le préfixe `h2`, et sa relecture stricte a été faite dans les mêmes lots que celle de `hard/`, document par document.

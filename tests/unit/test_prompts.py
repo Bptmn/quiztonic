@@ -75,6 +75,14 @@ def test_generation_prompt_carries_the_rules() -> None:
         assert needle in text
 
 
+def test_generation_prompt_forbids_questions_about_the_document_itself() -> None:
+    # Two smoke questions asked whether the invented document's facts were real
+    # (DIFFICULTY_LEVELS.md §6.6); the batch prompt keeps the rules word for word.
+    text = str(render("generation", **GENERATION_VARS)[0].content)
+    assert "never about the document itself" in text
+    assert "whether its facts are invented or real" in text
+
+
 def test_difficulty_rubric_lists_every_level_from_the_definitions() -> None:
     lines = DIFFICULTY_RUBRIC.splitlines()
     assert lines == [f"- {level}: {text}" for level, text in DIFFICULTY_DEFINITIONS.items()]
