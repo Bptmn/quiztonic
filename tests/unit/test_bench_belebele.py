@@ -215,10 +215,10 @@ async def test_run_belebele_counts_key_verdicts_apart_from_style_criteria(tmp_pa
     assert {o.source for o in report.outcomes} == {"clean", "wrong_key"}
     stem = "2026-12-03_belebele_bench-v1_vendor-verifier_abababab"
     markdown = (tmp_path / f"{stem}.md").read_text(encoding="utf-8")
-    assert "**Bonne clé confirmée, questions affirmatives** : 75.0 %" in markdown
+    assert "**Right key confirmed, affirmative questions**: 75.0%" in markdown
     assert report.inverted_pairs == 0 and clean["inverted"].judged == 0
     assert clean["affirmative"] == clean["all"]
-    assert "**Mauvaise clé détectée** : 100.0 %" in markdown
+    assert "**Wrong key detected**: 100.0%" in markdown
     data = json.loads((tmp_path / f"{stem}.json").read_text(encoding="utf-8"))
     assert data["counts"]["clean"]["all"]["key_lenient"] == 4
 

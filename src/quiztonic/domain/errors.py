@@ -1,4 +1,9 @@
-"""Domain errors, one per problem code of DESIGN section 12.4."""
+"""Domain errors, one per problem code of DESIGN section 12.4.
+
+Each class carries a stable machine ``code`` and an HTTP ``status``; the API turns any of them
+into an RFC 9457 problem (``api/problems.py``). The ``detail`` is shown to the client: it never
+holds document content, an upstream message or a secret.
+"""
 
 from typing import ClassVar
 
@@ -45,6 +50,8 @@ class DocumentTooShort(QuizTonicError):
 
 
 class PdfNoTextLayer(QuizTonicError):
+    """Too little of a PDF could be read: no usable text layer, and OCR off, failed or empty."""
+
     code = "pdf_no_text_layer"
     status = 422
 
@@ -62,8 +69,9 @@ class PdfUnreadable(QuizTonicError):
 
 
 class DocumentUnreadable(QuizTonicError):
-    """A Word, PowerPoint or image file that is damaged, or built in a way refused for safety;
-    or HTML (a web page, pasted HTML) that the decoder or the extractor cannot read."""
+    """An uploaded file (Word, PowerPoint, OpenDocument, EPUB, image...) that is damaged, or built
+    in a way refused for safety; or HTML (a web page, pasted HTML) that the decoder or the
+    extractor cannot read."""
 
     code = "document_unreadable"
     status = 422
@@ -78,11 +86,15 @@ class UrlNotAllowed(QuizTonicError):
 
 
 class FocusEmpty(QuizTonicError):
+    """The requested pages or sections hold no passage."""
+
     code = "focus_empty"
     status = 422
 
 
 class NoValidQuestion(QuizTonicError):
+    """No question passed verification, within the attempt budget or before the deadline."""
+
     code = "no_valid_question"
     status = 422
 
@@ -119,5 +131,7 @@ class UrlTimeout(QuizTonicError):
 
 
 class CreditLimitReached(QuizTonicError):
+    """The OpenRouter key ran out of credit or hit its spending limit: retrying cannot help."""
+
     code = "credit_limit_reached"
     status = 503

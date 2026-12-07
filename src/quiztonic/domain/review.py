@@ -1,4 +1,4 @@
-"""The owner's review of a generated quiz, saved by the demo's review mode (DESIGN C-49).
+"""A person's review of a generated quiz, saved by the demo's review mode (DESIGN C-49).
 
 The demo page sends a ``ReviewSubmission``: the API response it received, the options it
 requested, and the reviewer's verdict on every option, felt difficulty, defect tags and

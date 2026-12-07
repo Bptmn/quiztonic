@@ -3,6 +3,10 @@
 Each batch is retried on transient failures (transport errors, timeouts, HTTP 408, 429 and
 5xx) with a short exponential backoff (N-10); other failures (400, 401, 402, 403, malformed
 body) are not retried.
+
+The embeddings endpoint is plain HTTP, outside LangChain's callbacks, so the adapter records its
+cost on the request's ``CostTracker`` itself: the cost OpenRouter returns, else the tokens times
+the catalog price (flagged as estimated), else unknown.
 """
 
 import asyncio
@@ -43,6 +47,13 @@ class TrackableEmbeddings(Protocol):
 
 
 class OpenRouterEmbeddings(Embeddings):
+    """Embeddings over OpenRouter's ``/embeddings`` endpoint, in batches of ``batch_size``.
+
+    One instance is built at startup and shared; ``with_tracker`` gives each request a copy
+    that records its costs. ``price_per_token`` may be a callable, so that a price the catalog
+    monitor reads later is picked up.
+    """
+
     def __init__(
         self,
         *,
@@ -67,6 +78,7 @@ class OpenRouterEmbeddings(Embeddings):
         self._sleep = sleep
 
     def with_tracker(self, tracker: CostTracker | None) -> Self:
+        """A shallow copy that records its calls on ``tracker`` (shares the HTTP client)."""
         clone = copy.copy(self)
         clone._tracker = tracker
         return clone

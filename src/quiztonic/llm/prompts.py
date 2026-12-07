@@ -1,4 +1,9 @@
-"""Versioned prompt files (package data), rendered with ``string.Template``."""
+"""Versioned prompt files (package data), rendered with ``string.Template``.
+
+A prompt is a Markdown file in ``llm/prompts/``: the system part, a ``---USER---`` line, then the
+user part, with ``$name`` placeholders. Its version is the hash of the file, which reports and
+traces carry, so that a measurement always says which prompt text it measured.
+"""
 
 import hashlib
 from importlib import resources

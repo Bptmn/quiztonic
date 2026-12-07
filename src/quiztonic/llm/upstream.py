@@ -4,8 +4,8 @@ import json
 import re
 
 # OpenRouter answers 403 both for a spent key ("Key limit exceeded") and for other refusals
-# (moderation, for instance): only the message tells a credit limit apart (Ruling R29). A false
-# positive stops the whole quiz, so "limit" or "credit" alone (a rate limit, a context length
+# (moderation, for instance): only the message tells a credit limit apart. A false positive
+# stops the whole quiz, so "limit" or "credit" alone (a rate limit, a context length
 # limit, a credit card check) is not enough: the message must name a key or credit limit, or
 # insufficient credits.
 _CREDIT_LIMIT_HINT = re.compile(

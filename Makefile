@@ -11,7 +11,7 @@
 # never trace unless given --langsmith (ARGS=--langsmith): traces cost a monthly quota.
 ENV_FILE := $(if $(wildcard .env),--env-file .env)
 
-# --locked: never rewrite uv.lock behind your back (several sessions share the checkout).
+# --locked: never rewrite uv.lock behind your back (local runs must match CI exactly).
 # The git hooks run ruff and gitleaks on each commit (.pre-commit-config.yaml).
 install:
 	uv sync --locked
@@ -45,8 +45,8 @@ demo:
 	@./start_demo.sh $(ARGS)
 
 # Two measurement benches (DESIGN C-25, C-37):
-# - reading bench (banc lecture): how files are read, no model, free and offline;
-# - quality bench (banc qualité): the frozen bench-v1 generates quizzes and measures them.
+# - reading bench: how files are read, no model, free and offline;
+# - quality bench: the frozen bench-v1 generates quizzes and measures them.
 
 # Reading bench, multi-format corpus (evals/datasets/corpus): download the listed files and check
 # their SHA-256, then generate the synthetic ones. No model, no .env: python -I, files as data.

@@ -1,4 +1,9 @@
-"""Generation report (DESIGN section 12.3)."""
+"""Generation report returned with every quiz: cost, coverage, rejections, warnings (DESIGN
+section 12.3).
+
+These models are part of the API response, where a class docstring is published as the schema
+description: changing one changes the OpenAPI contract, so explanations here are comments.
+"""
 
 from typing import Literal
 
@@ -9,6 +14,7 @@ from quiztonic.domain.quiz import Quiz
 PartialReason = Literal["budget_exhausted", "deadline_exceeded", "credit_limit_reached"]
 
 
+# Cost and tokens of one task (``generation``, ``verification``, ``ocr``...).
 class TaskUsage(FrozenModel):
     cost_usd: float
     input_tokens: int
@@ -19,6 +25,8 @@ class TaskUsage(FrozenModel):
     estimated: bool = False
 
 
+# Request cost per task; ``complete`` is False when some call's cost is unknown, so that
+# ``total_usd`` is only a lower bound (F-26).
 class CostBreakdown(FrozenModel):
     total_usd: float
     complete: bool
@@ -54,16 +62,18 @@ class GenerationReport(FrozenModel):
     seed: int
     partial_reason: PartialReason | None
     warnings: list[str]
-    # PDF pages left out for lack of usable text, and kept pages with a damaged text layer.
+    # Pages (PDF pages, slides, images) left out for lack of usable text, and kept PDF pages
+    # with a damaged text layer.
     skipped_pages: list[int]
     damaged_pages: list[int]
-    # PDF pages read by OCR, and pages whose OCR failed or ran out of time (F-35, F-17).
+    # Pages read by OCR, and pages whose OCR failed or ran out of time (F-35, F-17).
     ocr_pages: list[int]
     ocr_failed_pages: list[int]
     request_id: str
     trace_id: str
 
 
+# The success response of the quiz endpoints: the quiz and how it was made.
 class QuizResult(FrozenModel):
     quiz: Quiz
     report: GenerationReport

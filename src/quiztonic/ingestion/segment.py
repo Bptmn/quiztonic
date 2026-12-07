@@ -21,6 +21,7 @@ def _section_id(index: int) -> str:
 
 
 def single_section(text: str) -> list[Section]:
+    """The whole text as one untitled section (a source without Markdown headings)."""
     return [Section(id=_section_id(1), title=None, level=0, start=0, end=len(text))]
 
 

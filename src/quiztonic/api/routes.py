@@ -1,3 +1,10 @@
+"""Public API routes: health, readiness and quiz generation from text, URL or file.
+
+Routes only translate HTTP into a ``Source`` and ``QuizOptions`` and hand them to
+``QuizService.generate``; every domain error becomes an RFC 9457 problem (``problems.py``).
+Uploads are read in chunks so the size cap applies before the whole file is in memory.
+"""
+
 import uuid
 from typing import Annotated, Any
 

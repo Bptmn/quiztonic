@@ -1,4 +1,8 @@
-"""Verifier: per-option evidence, the verification call and the aggregation of its verdicts."""
+"""Verifier: per-option evidence, the verification call and the aggregation of its verdicts.
+
+The verifier (a model of another family than the generator) judges each option on its own; the
+code, not the model, then decides whether the declared key holds (DESIGN section 9.3).
+"""
 
 from collections.abc import Sequence
 
@@ -15,6 +19,8 @@ from quiztonic.generation.schemas import CandidateQuestion, CriterionVerdict, Ve
 from quiztonic.llm.prompts import fragment, render, with_system_section, with_user_section
 from quiztonic.retrieval.index import PassageIndex
 
+# Passages retrieved per option ("stem + option"), so that the verifier also sees the passages
+# that could make a distractor true, not only the ones the generator cited (§5.3).
 EVIDENCE_K = 3
 
 
@@ -137,9 +143,9 @@ def aggregate(
     The key passes when the options judged correct are exactly the declared key (rule (b), §9.3):
     a distractor the verifier could not determine no longer rejects the question by itself, it is
     returned in ``Outcome.undetermined`` for the blind check. A key option it could not determine
-    is not judged correct, so it still fails the key. ``strict`` is the rule before v0.18, kept
-    for the offline tools that compare with earlier reports: any undetermined option fails the
-    key and ``undetermined`` stays empty.
+    is not judged correct, so it still fails the key. ``strict`` is the rule before DESIGN 0.18,
+    kept for the offline tools that compare with earlier reports: any undetermined option fails
+    the key and ``undetermined`` stays empty.
     """
     indexes = [verdict.index for verdict in verification.options]
     if sorted(indexes) != [0, 1, 2, 3]:

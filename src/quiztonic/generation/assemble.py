@@ -22,6 +22,7 @@ from quiztonic.domain.report import (
 from quiztonic.generation.planner import coverage_at_n
 from quiztonic.generation.runtime import AcceptedQuestion, GenerationContext, SlotResult
 
+# Appended to a multiple-answer stem, in the quiz language, so that the learner knows.
 MULTIPLE_SUFFIX: dict[Literal["fr", "en"], str] = {
     "fr": " (plusieurs réponses possibles)",
     "en": " (select all that apply)",
@@ -108,11 +109,14 @@ def assemble(
 ) -> QuizResult:
     """Build the quiz and its report.
 
+    Questions follow the document: they are ordered by their first citation, and their options
+    are shuffled with the seed so that the key's position carries no signal.
+
     When nothing was delivered, raises ``CreditLimitReached`` if a credit limit was hit, else
     ``UpstreamUnavailable`` if more than half of the attempts hit an upstream error or a model
-    timeout, else
-    ``NoValidQuestion`` (including after a hard timeout, where ``results`` is empty). A partial
-    quiz cut short by a credit limit carries the ``credit_limit_reached`` warning.
+    timeout, else ``NoValidQuestion`` (including after a hard timeout, where ``results`` is
+    empty). A partial quiz cut short by a credit limit carries the ``credit_limit_reached``
+    warning.
     """
     attempts = ctx.budget.used
     seed = ctx.options.seed

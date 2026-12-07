@@ -83,7 +83,7 @@ _DEFAULT_NOTES_LABEL = "Notes: "
 _REPEATED = frozenset({PP_PLACEHOLDER.FOOTER, PP_PLACEHOLDER.SLIDE_NUMBER, PP_PLACEHOLDER.DATE})
 # python-pptx's own default slide size (10 x 7.5 in), for a file that does not state one.
 _DEFAULT_SLIDE_EMU = (9_144_000, 6_858_000)
-# choix par défaut (N-14): pixels the pictures of a presentation's OCR slides may decode to,
+# default choice (N-14): pixels the pictures of a presentation's OCR slides may decode to,
 # each placement counted. Decoding and stretching cost about 5 ms per million pixels (measured
 # 2026-12-04), so the cap bounds that work to about a second. 30 slides that each show a
 # full-slide phone photo decode to about 90 million (a JPEG at reduced scale), 30 full-HD

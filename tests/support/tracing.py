@@ -43,7 +43,7 @@ def capture_runs(*, from_env: bool = False) -> Iterator[RecordingClient]:
 
     By default tracing is enabled for the block, as the API does with ``LANGSMITH_TRACING=true``.
     ``from_env=True`` only puts ``LANGSMITH_TRACING=true`` and a dummy key in the environment, as
-    Baptiste's ``.env`` does, and leaves the decision to the code under test. The default client
+    a developer ``.env`` does, and leaves the decision to the code under test. The default client
     is replaced too, so a run that escapes its parent context lands here as well.
     """
     client = RecordingClient()

@@ -1,4 +1,14 @@
-"""PDF text-layer extraction with pypdfium2, page by page (DESIGN section 4.2)."""
+"""PDF text-layer extraction with pypdfium2, page by page (DESIGN section 4.2).
+
+Each page is audited as it is read: a short page with drawings has its content outside the
+text layer (vector text, a scan, a figure), a text layer of unmapped glyphs is damaged, and a
+scan's invisible OCR layer may read as garbage. Those pages are the ones OCR reads
+(``select_ocr_pages``), rendered upright as a reader sees them.
+
+The module also holds what every paged format shares (``PdfPage``, ``PagedFormat`` and its
+instances for PDF pages, PowerPoint and OpenDocument slides and images), and the wording of
+the messages that name skipped pages.
+"""
 
 import re
 import threading
