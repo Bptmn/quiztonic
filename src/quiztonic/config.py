@@ -129,7 +129,8 @@ class GenerationSettings(_NestedSettings):
     deadline_s: float = Field(default=120, gt=0)
     attempt_budget_factor: float = Field(default=2.0, gt=0)
     max_regenerations: int = Field(default=2, ge=0)
-    max_concurrency: int = Field(default=10, ge=1)
+    # DESIGN C-new: the whole first wave of the largest quiz (QuizOptions.count, 20) at once.
+    max_concurrency: int = Field(default=20, ge=1)
     min_attempt_s: float = Field(default=15, ge=0)
     llm_timeout_s: float = Field(default=60, gt=0)
     blind_timeout_s: float = Field(default=60, gt=0)
