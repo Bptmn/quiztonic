@@ -227,6 +227,7 @@ def test_config_hash_unchanged_when_reasoning_unset_and_changed_when_set(
     unset = settings.model_copy(deep=True)
     unset.reasoning.blind = None  # the only effort set by default (blind check, ``low``)
     unset.generation.prompt_cache = False  # cost lever on by default since DESIGN 0.29 (C-38)
+    unset.generation.deciding_quotes = False  # quality rule on by default since DESIGN C-new
     assert config_hash(unset) == legacy_hash
     tuned = unset.model_copy(deep=True)
     tuned.reasoning.verification = "low"
@@ -429,6 +430,16 @@ def test_config_hash_follows_the_hard_grid_lever_only_when_on(settings: Settings
     lever.generation.hard_grid = True
     assert config_hash(explicit_off) == base  # earlier hashes stay valid
     assert config_hash(lever) != base
+
+
+def test_config_hash_follows_the_deciding_quotes_rule_only_when_on(settings: Settings) -> None:
+    from evals.runner import config_hash
+
+    assert settings.generation.deciding_quotes  # on by default (DESIGN C-new)
+    off = settings.model_copy(deep=True)
+    off.generation.deciding_quotes = False
+    # Off leaves no trace, so runs made before the rule keep their hash (see the legacy test).
+    assert config_hash(settings) != config_hash(off)
 
 
 def test_report_counts_anchored_questions_by_difficulty() -> None:

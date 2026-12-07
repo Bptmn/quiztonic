@@ -356,3 +356,17 @@ def test_hard_grid_fragment_names_every_grid_field_and_the_crossed_cases() -> No
     assert "wrong only because of fact B" in text and "wrong only because of fact A" in text
     assert "The stem gives neither fact" in text
     assert len(prompt_version("hard_grid")) == 12
+
+
+def test_deciding_quotes_fragment_asks_for_the_deciding_whole_sentences() -> None:
+    text = fragment("deciding_quotes")
+    assert text.startswith("## Quotes that prove the whole answer")
+    for needle in (
+        "The learner sees your quotes, never the passages around them.",
+        "Quote whole sentences",
+        "next sentence or line",
+        "announces a list with a colon",
+        "at most three sentences",
+    ):
+        assert needle in text
+    assert len(prompt_version("deciding_quotes")) == 12
