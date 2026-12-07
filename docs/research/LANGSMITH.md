@@ -1,6 +1,6 @@
 # LangSmith : quoi en faire pour la démo, et ce qu'il ne remplace pas
 
-> **État au 2026-12-07** : étapes 1 à 4 implémentées, une PR par étape (coût réel et empreinte de configuration dans les traces, PR #55, fusionnée ; masquage du texte des documents par défaut, PR #58 ; chiffres des relectures de la démo en *feedback*, PR #61 ; miroir des runs du banc en expériences, cette PR). Les retours des testeurs ne vont pas dans LangSmith : pas d'instance hébergée, chacun lance le dépôt avec ses propres clés. Les quatre runs `dev` de la latence (référence `47c6db2c`, doublement `801e2fcf` ×3) sont publiés dans le dataset `quiztonic-bench-v1-dev`. Réglages du workspace (alerte d'usage, anciens datasets, alertes) : non appliqués, en attente de décision. Le texte qui suit est l'étude d'origine.
+> **Status as of 2026-12-07**: steps 1 to 4 implemented, one PR per step (real cost and configuration fingerprint in traces, merged as DESIGN 0.50 / C-56; document text masked by default; demo review figures as feedback; bench runs mirrored as experiments). Testers' feedback does not go to LangSmith: there is no hosted instance, everyone runs the repository with their own keys. The four `dev` latency runs (reference `47c6db2c`, hedging `801e2fcf` ×3) are published in the dataset `quiztonic-bench-v1-dev`. Workspace settings (usage alert, old datasets, alerts): not applied, awaiting the maintainer's decision. The text below is the original study (in French).
 
 | | |
 |---|---|
