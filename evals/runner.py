@@ -124,7 +124,8 @@ def config_hash(settings: Settings) -> str:
     of DESIGN C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
     default since DESIGN 0.29, whose generation prompt changed anyway. The distractor levers
     (DESIGN C-43, with the easy-distractor fragment's version) join it only when one is on, and so
-    does the quote-faithfulness lever of the verifier (DESIGN C-50, with its fragment's version).
+    does the quote-faithfulness lever of the verifier (DESIGN C-50, with its fragment's version),
+    and the widening of quotes to whole sentences (DESIGN C-new).
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -152,6 +153,8 @@ def config_hash(settings: Settings) -> str:
     if generation.quote_faithfulness:  # DESIGN C-50
         payload["verifier_levers"] = {"quote_faithfulness": True}
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")
+    if generation.quote_extension != "off":  # DESIGN C-new
+        payload["quote_levers"] = {"quote_extension": generation.quote_extension}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
 
 

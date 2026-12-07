@@ -9,6 +9,7 @@ from typing import Literal
 from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Citation
 from quiztonic.generation.planner import Slot, distinct_passage_count
+from quiztonic.generation.quotes import QUOTE_EXTENSION_MAX_CHARS, QuoteExtension, sentence_span
 from quiztonic.generation.schemas import CandidateQuestion
 from quiztonic.ingestion.language import detect_fr_en
 from quiztonic.ingestion.normalize import find_quote
@@ -480,10 +481,14 @@ def precheck(
     focus_ids: set[str],
     language: Literal["fr", "en"] | None,
     key_length_check: bool = False,
+    quote_extension: QuoteExtension = "off",
 ) -> list[Citation] | Failure:
     """Run the deterministic checks; return the resolved citations or the first failure.
 
     ``key_length_check`` adds ``key_length_cue`` (DESIGN C-43), off by default.
+    ``quote_extension`` widens each resolved quote to whole sentences (``sentence_span``, DESIGN
+    C-new), inside the section of its passage; two quotes of one passage that become the same
+    span are merged into one citation. Off by default.
     """
     failure = _check_options(candidate) or _check_key(candidate, slot) or _check_stem(candidate)
     if failure is None and key_length_check:
@@ -507,6 +512,34 @@ def precheck(
             return Failure("citation_not_found", f"quote not found in passage {pid}")
         char_start = passage.start + found[0]
         char_end = passage.start + found[1]
+        if quote_extension != "off":
+            section = next(s for s in document.sections if s.id == passage.section_id)
+            char_start, char_end = sentence_span(
+                document.text,
+                char_start,
+                char_end,
+                lo=section.start,
+                hi=section.end,
+                mode=quote_extension,
+                max_chars=QUOTE_EXTENSION_MAX_CHARS,
+            )
+            same = next(
+                (
+                    i
+                    for i, earlier in enumerate(resolved)
+                    if (earlier.passage_id, earlier.char_start, earlier.char_end)
+                    == (pid, char_start, char_end)
+                ),
+                None,
+            )
+            if same is not None:
+                options = set(resolved[same].supports_options) | set(
+                    candidate_citation.supports_options
+                )
+                resolved[same] = resolved[same].model_copy(
+                    update={"supports_options": sorted(options)}
+                )
+                continue
         resolved.append(
             Citation(
                 passage_id=pid,
