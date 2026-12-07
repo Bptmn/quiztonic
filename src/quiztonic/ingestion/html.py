@@ -94,7 +94,7 @@ _SPACE_RUN = re.compile(r"\s+")
 # took 35 s to parse into a tree, while its tokenizer alone read it in 0.03 s.
 _FEW_ATTRIBUTES = 32
 _ATTRIBUTE_PAIRS = 1 << 22
-# choix par défaut: the elements of a page trafilatura may read, and its elements and attributes
+# default choice: the elements of a page trafilatura may read, and its elements and attributes
 # together, counted by libxml2's tokenizer before the tree is built (``count_markup``).
 # trafilatura's time grows with the elements, faster than linearly on a flood of paragraphs (its
 # readability fallback and an XPath over the text of every paragraph): 100,000 short paragraphs,
@@ -724,10 +724,10 @@ def html_to_markdown(html: str) -> str:
     return _tidy(best).strip()
 
 
-# Pasted HTML (DESIGN 4.7): a text that starts like an HTML document, or whose tags make up a
-# tenth of its characters outside code. On the corpus and the quality bench, the HTML pasted
-# from a learning platform is at 22 %; every other text or Markdown file is at 0.3 % at most
-# (a Markdown file quoting HTML in its prose).
+# Pasted HTML (DESIGN 4.7): a text that starts like an HTML document, or that holds at least
+# five tags making up a tenth of its characters outside code. On the corpus and the quality
+# bench, the HTML pasted from a learning platform is at 22 %; every other text or Markdown file
+# is at 0.3 % at most (a Markdown file quoting HTML in its prose).
 HTML_DOCUMENT = re.compile(r"^\s*(?:<!doctype\s+html|<html[\s>])", re.IGNORECASE)
 _HTML_TAG = re.compile(
     r"</?(?:a|abbr|article|aside|b|blockquote|body|br|caption|center|cite|code|dd|del|div|dl|"

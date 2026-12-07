@@ -1,4 +1,8 @@
-"""Quiz content: questions and their citations."""
+"""Quiz content: questions and their citations.
+
+These models are part of the API response: they carry comments, not docstrings, because a
+docstring would become a schema description and change the published OpenAPI contract.
+"""
 
 from typing import Literal
 
@@ -7,6 +11,10 @@ from quiztonic.domain.document import TextOrigin
 from quiztonic.domain.options import Difficulty, QuestionType
 
 
+# The quote that justifies one or more options (F-12). ``char_start`` and ``char_end`` are
+# absolute, end-exclusive offsets in ``Document.text``, and ``quote`` is exactly that span;
+# ``supports_options`` lists the indices of the options the quote bears on: a correct option it
+# proves, or a distractor it rules out.
 class Citation(FrozenModel):
     passage_id: str
     page: int | None
@@ -23,6 +31,7 @@ class Citation(FrozenModel):
     chapter: str | None = None
 
 
+# A verified multiple-choice question; ``correct_indices`` index into ``options``.
 class Question(FrozenModel):
     id: str
     type: QuestionType

@@ -6,8 +6,10 @@ whole wave is done and either fans out replacements for the slots that failed or
 
     START -(can_retry)-> generate -> precheck -> verify [-> blind_check] -> accept -> END
 
-``blind_check`` runs only when the verifier confirmed the key but left a distractor undetermined
-(rule (b), DESIGN section 9.3).
+A step that fails sends the slot back to generation with feedback on what failed, until its
+regenerations, the attempt budget or the time run out (``give_up``). ``blind_check`` runs only
+when the verifier confirmed the key but left a distractor undetermined (rule (b), DESIGN section
+9.3).
 
 ``plan`` and ``replan`` use the run context (RNG, budget, deadline, collector) and are async so
 that LangGraph runs them on the event loop; ``dispatch`` and ``finalize`` only use the state.
@@ -58,12 +60,15 @@ def focus_passage_list(ctx: GenerationContext) -> list[Passage]:
 
 
 class QuizState(TypedDict, total=False):
+    """Parent-graph state: the current wave's slots and every slot result so far."""
+
     slots_pending: list[Slot]
     results: Annotated[list[SlotResult], operator.add]
     wave: int
 
 
 async def plan(state: QuizState, runtime: Runtime[GenerationContext]) -> QuizState:
+    """Plan the initial wave: one slot per question, spread over the coverage zones."""
     ctx = runtime.context
     # Hard slots become medium when the focus holds no two distinct passages (DESIGN C-48); the
     # service adds the matching warning.
@@ -94,6 +99,7 @@ def start_batches(ctx: GenerationContext, slots: list[Slot]) -> None:
 
 
 def dispatch(state: QuizState) -> list[Send] | Literal["finalize"]:
+    """Fan the pending slots out to ``solve_slot``, in parallel, or end when there are none."""
     slots = state.get("slots_pending", [])
     if not slots:
         return "finalize"
@@ -162,6 +168,11 @@ def finalize(state: QuizState) -> QuizState:
 def build_graph(
     settings: GenerationSettings,
 ) -> CompiledStateGraph[QuizState, GenerationContext, QuizState, QuizState]:
+    """Compile the parent graph, with ``solve_slot`` as a subgraph node.
+
+    The model-calling nodes get a run timeout a little above the adapter's own call timeout: a
+    backstop that turns a hung node into a failed attempt (``on_node_timeout``).
+    """
     llm_timeout = TimeoutPolicy(run_timeout=settings.llm_timeout_s + NODE_TIMEOUT_MARGIN_S)
     blind_timeout = TimeoutPolicy(run_timeout=settings.blind_timeout_s + NODE_TIMEOUT_MARGIN_S)
 

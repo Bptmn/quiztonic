@@ -234,7 +234,7 @@ def _refused(detail: str, advice: str = _SAVE_AGAIN) -> DocumentUnreadable:
     return DocumentUnreadable(f"{detail}, refused for safety; {advice}.")
 
 
-# choix par défaut (F-41): the markup an OpenDocument file or an EPUB book may hold (each
+# default choice (F-41): the markup an OpenDocument file or an EPUB book may hold (each
 # content part, or its whole reading order), and the nodes it may parse into, counted before
 # any parser. libxml2 keeps about 130 bytes per element or text and 250 per attribute: 16 MiB
 # of empty elements or attributes, which a 200 KB archive can hold, would take 0.5 to 0.7 GB.

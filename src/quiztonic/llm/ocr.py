@@ -110,6 +110,8 @@ def ocr_messages(image_png: bytes) -> list[BaseMessage]:
 
 @dataclass(frozen=True)
 class OcrRun:
+    """The transcripts of an OCR phase and how long it took (for logs and traces)."""
+
     transcripts: OcrTranscripts
     elapsed_s: float
 
