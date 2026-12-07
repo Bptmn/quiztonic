@@ -12,7 +12,7 @@ from quiztonic.generation.generator import format_passage, target_definition
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateQuestion, CriterionVerdict, Verification
-from quiztonic.llm.prompts import render
+from quiztonic.llm.prompts import fragment, render, with_system_section, with_user_section
 from quiztonic.retrieval.index import PassageIndex
 
 EVIDENCE_K = 3
@@ -24,6 +24,16 @@ def format_question(candidate: CandidateQuestion) -> str:
     lines.extend(f"{index}) {option}" for index, option in enumerate(candidate.options))
     lines.append(f"Correct indices: {list(candidate.correct_indices)}")
     lines.append(f"Explanation: {candidate.explanation}")
+    return "\n".join(lines)
+
+
+def format_quotes(candidate: CandidateQuestion) -> str:
+    """The quotes as the learner sees them, with their passage and the options they support."""
+    lines = ["Quotes shown to the learner (passage id, options supported, quote):"]
+    lines.extend(
+        f"- [{citation.passage_id}] options {list(citation.supports_options)}: «{citation.quote}»"
+        for citation in candidate.citations
+    )
     return "\n".join(lines)
 
 
@@ -63,9 +73,14 @@ def build_verification_messages(
     *,
     difficulty: Difficulty,
     question_type: QuestionType,
+    quote_faithfulness: bool = False,
 ) -> list[BaseMessage]:
-    """Render the verification prompt for a candidate and its evidence."""
-    return render(
+    """Render the verification prompt for a candidate and its evidence.
+
+    ``quote_faithfulness`` (DESIGN C-new) lists the quotes after the evidence and has the verifier
+    judge faithfulness (a) on them alone (``prompts/verification_quotes.md``).
+    """
+    messages = render(
         "verification",
         question=format_question(candidate),
         cited_passages="\n\n".join(format_passage(document, pid) for pid in cited_passage_ids),
@@ -73,6 +88,10 @@ def build_verification_messages(
         difficulty=difficulty,
         difficulty_definition=target_definition(difficulty, question_type),
     )
+    if not quote_faithfulness:
+        return messages
+    messages = with_system_section(messages, fragment("verification_quotes"))
+    return with_user_section(messages, format_quotes(candidate))
 
 
 async def verify_candidate(
@@ -100,6 +119,7 @@ async def verify_candidate(
         [format_passage(ctx.document, pid) for pid in evidence_ids],
         difficulty=slot.difficulty,
         question_type=slot.type,
+        quote_faithfulness=ctx.settings.quote_faithfulness,
     )
     return await ctx.models.verification.ainvoke(
         messages,

@@ -31,6 +31,14 @@ class DefectKind(StrEnum):
     uncited_true_distractor = "uncited_true_distractor"
 
 
+class Difficulty(StrEnum):
+    """Mirrors ``quiztonic.domain.options.Difficulty`` for Typer."""
+
+    easy = "easy"
+    medium = "medium"
+    hard = "hard"
+
+
 class AnswerCondition(StrEnum):
     """Mirrors ``evals.answer.Condition`` (``evals`` is imported only when a command runs)."""
 
@@ -127,6 +135,21 @@ def replay_verifier_command(
             "--full-document", help="Give the verifier every passage instead of retrieved evidence."
         ),
     ] = False,
+    quote_faithfulness: Annotated[
+        bool,
+        typer.Option(
+            "--quote-faithfulness",
+            help="Judge faithfulness on the quotes alone (DESIGN C-new).",
+        ),
+    ] = False,
+    delivered_only: Annotated[
+        bool,
+        typer.Option("--delivered-only", help="Replay only the delivered questions."),
+    ] = False,
+    difficulty: Annotated[
+        list[Difficulty] | None,
+        typer.Option(help="Replay only the questions of this difficulty (repeatable)."),
+    ] = None,
     langsmith: LangSmithFlag = False,
 ) -> None:
     """Replay recorded candidates through another verifier model (costs real money)."""
@@ -154,6 +177,9 @@ def replay_verifier_command(
     settings = apply_candidate(
         eval_settings(), "verification", Candidate(model=model, reasoning=reasoning)
     )
+    if quote_faithfulness:
+        generation = settings.generation.model_copy(update={"quote_faithfulness": True})
+        settings = settings.model_copy(update={"generation": generation})
 
     async def _run() -> object:
         from quiztonic.wiring import open_wiring
@@ -179,6 +205,8 @@ def replay_verifier_command(
                 per_kind=per_kind,
                 seed=seed,
                 evidence_k=None if full_document else (evidence_k or EVIDENCE_K),
+                delivered_only=delivered_only,
+                difficulties=[level.value for level in difficulty or []],
             )
 
     inputs = {"model": model, "suite": suite, "sources": [path.name for path in sources]}

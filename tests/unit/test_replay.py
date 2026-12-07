@@ -130,7 +130,7 @@ async def test_build_verification_messages_matches_verify_candidate() -> None:
         index=index,
         document=document,
         models=SimpleNamespace(verification=model),
-        settings=SimpleNamespace(llm_timeout_s=10.0),
+        settings=SimpleNamespace(llm_timeout_s=10.0, quote_faithfulness=False),
         deadline=_Deadline(),
     )
     slot = Slot(id="s-01", zone_id=0, difficulty="easy", type="single")

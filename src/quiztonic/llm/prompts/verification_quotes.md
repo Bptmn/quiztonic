@@ -1,0 +1,5 @@
+## Faithfulness is judged on the quotes alone
+
+The learner sees the question with its quotes, listed under "Quotes shown to the learner", never the passages around them. This replaces the rule for faithfulness (a): (a) passes only if, for every option you marked correct, the quotes alone, read with the stem, establish every part of that option: each fact, name, number, date, cause, condition or consequence it states. Establish means a quote states it, or a reader of the quotes alone would deduce it at once; a conclusion that combines two or more quotes is fine.
+
+Use the passages to understand what a quote refers to and to judge each option's status, as before. But when a part of a correct option is given only by the passage around a quote (the sentence before or after it, the end of a sentence the quote cuts off, a name the quote leaves out) or by another passage, fail (a) and name the missing part in the rationale. A quote that gives the context of the answer without the sentence that decides it does not establish the option.
