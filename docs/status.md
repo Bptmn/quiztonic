@@ -1,0 +1,127 @@
+# Project status
+
+> Kept up to date by every pull request that changes a version, a default setting, a bench reference or a pending decision. Last updated: 2026-12-07.
+
+## In short
+
+- **The MVP shipped** on 2026-11-27. Iteration 1 is about the cost and quality of the questions, and the input formats.
+- **Reference documents:** [PRD](../PRD.md) 0.30 (what and why) and [DESIGN](../DESIGN.md) 0.51 (how), both in French until the [migration](migration.md) splits them into English topic pages.
+- **The quality bench's `dev` split has a recent reference** (2026-12-07, three runs of configuration `801e2fcf`): 99.8 % of questions delivered, $0.0020 per question, slowest quiz 81 s on average (95, 79 and 69 s), under the 90 s of requirement N-7. The deciding-quotes rule, switched on since and measured on hard and medium questions only, leaves this reference one change behind the code: redo it at the next milestone. The `test` split has no valid reference (see "Bench references").
+- **The quality phase started with easy single-answer questions, and their baseline is measured** (2026-12-04, $0.62): 100 % delivered, 3 defects out of 182 according to a model-made reference, about $0.001 per question, 45 s at worst.
+  - The weak point is guessability: 8 questions in 10 can be answered without reading the document.
+  - On our own questions, the verifier keeps 99 % of good questions when its verdict on the correct answer is read, 92 % when all its reasons count.
+  - A first lever on the wrong options brought nothing and stays off. On invented-fact documents, guessability comes mostly from documents that follow the real world, not from an echo between the stem and the answer; that work is paused.
+  - Both indicators of the "easy" definition are measured. Anchoring (the correct answer's words appear in its quote) separates the difficulty levels and is in every run's report. Answering from the quoted sentence alone checks the quote, not the level, and stays an on-demand measurement ($0.56 for these four measurements). Details and thresholds: [QUALITY_PHASE.md](research/QUALITY_PHASE.md).
+- **The three difficulty levels are defined, enforced and measured** (2026-12-07, $2.22): recognize a fact (easy), understand or apply a passage (medium), combine two distinct places in the document (hard).
+  - On the final mixed run, 55 % of medium questions really are medium according to a model-made reference (floor 50 %, target 80 %).
+  - **Hard means the correct answer cites two distinct passages (an enforced check); genuine multi-step reasoning is not reached yet (8 % of hard questions).** One place is usually enough to pick the correct answer, and three fixes changed nothing, the last being a grid of wrong options built by the generator (PRD Q-15).
+  - The quotes of hard questions did not prove the whole answer in 16 % of cases (7 % for medium). A generation rule, on by default since 2026-12-07, cuts that defect by two thirds on hard questions (from 30 % to 10 % in the same strict review), with no loss elsewhere, but the 3 % threshold is not met ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §7).
+  - No question is about the document itself any more (rule 12, no paid measurement). Details: [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md).
+- **A question costs about $0.002** ($0.02 for a 10-question quiz). Caching the generation instructions, on by default, cut cost by about 15 % ([COST_LEVERS.md](research/COST_LEVERS.md)); the new levels raised it by 15 % again, as the generator quotes more ([DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §8).
+- **Work in progress is not written here**: it would be stale within the hour. It lives in open pull requests (`gh pr list`) and `claude/*` branches.
+
+## Versions
+
+| Document | Version | Latest change |
+|---|---|---|
+| [PRD.md](../PRD.md) | 0.30 | Q-15 (genuinely hard questions): third fix tried, the grid of wrong options, with no effect; the question stays open |
+| [DESIGN.md](../DESIGN.md) | 0.51 | `quiztonic reviews summary --share`: a tester's review summary without the text of their documents (0.51); before that, real OpenRouter cost and a configuration fingerprint in every LangSmith trace (0.50, C-56); deciding quotes on by default (0.49, C-55); hedged verification calls on by default (0.48, C-54) |
+| Quality bench ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.0 | Frozen since 2026-12-03: 33 documents, `dev` and `test` splits; versions 1.1 and 1.2 add the verifier reference and the Belebele questions |
+
+The detailed history is at the end of each document.
+
+## What is shipped
+
+- **The MVP core** (P0 requirements): verified quizzes from text, Markdown or PDF. Each question cites its passage, a second model from another family verifies it, and a report gives cost, coverage and warnings. All of it through a REST API with client keys and normalized errors, in a Docker image. Review in [MVP.md](MVP.md).
+- **Since the MVP:**
+  - blind check of the options the verifier cannot settle (DESIGN 0.18);
+  - the `/demo` test page;
+  - OCR of PDF pages without a usable text layer (F-35, DESIGN 0.27);
+  - the frozen quality bench and the reading bench (F-38, DESIGN 0.28);
+  - a cost report that flags an incomplete or estimated cost (F-26, review of 2026-12-04);
+  - caching of the generation instructions, on by default, and optional batched generation of the first questions (DESIGN 0.29, C-38);
+  - Markdown and text files as uploads, format recognized from content; a recognized but unread format gets a refusal that names it and lists the accepted formats (F-40, DESIGN 0.31);
+  - request profiles for the quality bench: `--profile easy-single` asks for easy single-answer questions only, and the tooling refuses to compare or replay together runs of different profiles (DESIGN 0.32, C-39);
+  - Word and PowerPoint files, read after archive checks against crafted files; a slide counts as a page and quotes give its number; a slide that shows only images is read by OCR (F-39, DESIGN 0.33);
+  - PNG, JPEG and WebP images of text (a photo of course notes, a screenshot, a scanned page), read by OCR like a PDF page, about $0.0015 per image (F-36, DESIGN 0.34);
+  - web pages by address: only the main text is kept and each quote gives the page's address; the server reads only public web pages, HTML, 5 MB and 10 seconds at most; pages built by JavaScript are not read; HTML pasted in the text field is converted the same way (F-6, DESIGN 0.35);
+  - deadline and failure behaviour reviewed (review of 2026-12-04): no model call starts after the deadline, and an empty quiz at the deadline answers 422 instead of 503; a verified question is no longer lost when the duplicate check does not answer (warning `duplicate_check_skipped`); a typo in a nested setting (`QUIZTONIC_MODELS__GENERATON`) stops the startup instead of being ignored;
+  - video subtitles (SRT, WebVTT), EPUB books, OpenDocument texts and presentations (ODT, ODP), with the same checks against crafted files as Word and PowerPoint; a subtitle quote gives the video timestamp, a book quote its chapter; an OpenDocument slide that shows only an image is skipped and reported, without OCR; a DRM-protected book is refused with a clear message (F-41, DESIGN 0.39);
+  - three difficulty levels defined by what the learner must do: recognize a fact (easy), understand or apply a passage (medium), combine facts from two distinct passages (hard). A hard question that rests on one passage is refused before the verifier, at no cost; a document too short for two distinct passages gets medium questions instead of hard ones, with the warning `hard_as_medium`; bench profiles `medium-single` and `hard-single` (PRD F-10, DESIGN 0.41);
+  - three more protections against files built to tie up the server, with no effect on real files: a web page (address, pasted HTML or text file) with more than 50,000 tags, or tags nested too deeply, is refused before its text is extracted, which would have taken minutes or gigabytes; a Word or PowerPoint file can no longer make the server read more than 400,000 XML nodes, even by renaming its parts or declaring them as plain bytes; the page text of a PDF or a presentation is capped before cleaning, like the other formats (DESIGN 0.40);
+  - review mode on the test page, on with `make demo`: the owner of the instance judges quizzes made from their own documents (a verdict on each option, perceived difficulty, defects, comments), and each review is saved on their machine only, in `.reviews/`, with a copy of the document; `quiztonic reviews summary` summarizes them, free and offline; the page also offers a difficulty choice (mixed, or all easy, medium or hard) (DESIGN 0.42, C-49);
+  - repository publication: English front page, `SECURITY.md`, `CONTRIBUTING.md`, issue forms including a "Test feedback" form, a [tester guide](tester-guide.md) checked in a fresh clone with only an OpenRouter key; `quiztonic reviews summary --share` gives testers a summary of their reviews to send, without the text of their documents (DESIGN 0.51; [OPEN_SOURCE.md](OPEN_SOURCE.md)).
+- **Not yet:**
+  - flashcards (F-29);
+  - a public repository: the decisions are taken; what remains is merging, making `main` the default branch, flipping the visibility and turning on the GitHub protections (list in [OPEN_SOURCE.md](OPEN_SOURCE.md) §6);
+  - a public instance (question Q-1): set aside for now, decided on 2026-12-07; testers run QuizTonic on their own machine with their own key. If one opens some day, it will need rate limiting, a quota per key and an egress firewall (DESIGN §4.8; [OPEN_SOURCE.md](OPEN_SOURCE.md) §5);
+  - asynchronous processing (Q-14, after v1).
+
+## Default configuration
+
+| Task | Model | Role |
+|---|---|---|
+| Generation | `anthropic/claude-haiku-5.5` | Writes the questions |
+| Verification | `openai/gpt-oss-120b` | Re-checks each question (a different family from generation) |
+| Blind check | `deepseek/deepseek-v4-flash-0731` (reasoning `low`) | Looks for another defensible option without knowing the answer |
+| OCR | `google/gemini-3.1-flash-lite` | Reads PDF pages without a usable text layer |
+| Embeddings | `openai/text-embedding-3-small` | Passage search and duplicate detection |
+| Judge | `google/gemini-4-hydrogen` | Measurements only, never the API |
+
+Cost settings (DESIGN §8.1, C-38):
+
+- **instruction cache** on (`QUIZTONIC_GENERATION__PROMPT_CACHE=true`): the long writing instructions, identical for every question of a document, are billed ten times cheaper by Anthropic from the second question on;
+- **batched generation** optional and off (`QUIZTONIC_GENERATION__BATCH_SIZE=1`, one question per call). At 2, about 6 % cheaper again, a gain within measurement noise; at 4, too slow.
+
+Faithfulness judged by the verifier on the quotes alone (`QUIZTONIC_GENERATION__QUOTE_FAITHFULNESS`, DESIGN C-50): off, it fails the decision rule ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md)).
+
+Quotes widened to whole sentences (`QUIZTONIC_GENERATION__QUOTE_EXTENSION=off`, DESIGN C-51): off. Free, but they repair only 5 faulty quotes out of 28 on hard questions, the cautious `sentence_cut` variant included ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §6).
+
+Deciding quotes (`QUIZTONIC_GENERATION__DECIDING_QUOTES=true`, DESIGN C-55): **on**. The generator quotes the words that establish each part of the correct answer, in whole sentences. On the hard questions of `dev`, insufficient quotes drop to 10 % against 30 % in the same review, with no loss on delivery, correctness, level, cost or time; medium questions do not regress ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §7).
+
+Hard-question grid (`QUIZTONIC_GENERATION__HARD_GRID=false`, DESIGN C-53): off. On a quick test, 6 genuinely hard questions out of 28 against 9 without the grid, and $0.0044 per question for a threshold of €0.0035 (about $0.0041) ([DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §7.7).
+
+Easy-question quality settings (DESIGN C-43): off. Wrong options taken from the document (`QUIZTONIC_GENERATION__EASY_DISTRACTORS`) and a check on the length of the correct answer (`QUIZTONIC_GENERATION__KEY_LENGTH_CHECK`), tried together on 2026-12-04: guessability does not drop and the slowest quiz reaches 120 s ([QUALITY_PHASE.md](research/QUALITY_PHASE.md) §4.6).
+
+Response-time settings (DESIGN §7.5, C-52):
+
+- **20 questions processed at once** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`, 10 before): the whole first wave of the largest quiz starts at once. A `.env` copied from the old `.env.example` still sets 10, which overrides this default;
+- **hedged verification calls**, on (`QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S=20`, 0 turns it off): a verification that has not answered after 20 s is sent a second time. Over three runs the slowest quiz drops to 81 s on average, for less than 1 % more cost ([LATENCY.md](research/LATENCY.md) §5.4).
+
+Source: `src/quiztonic/config.py`, and DESIGN §10.2 and §13 for every setting.
+
+## Bench references
+
+| Bench tier | Reference run | Valid for the current code? |
+|---|---|---|
+| `smoke` | none | —; first quick `easy-single` test: `2026-12-04_smoke-easy-single_f6d0da0a_nojudge` (plumbing checked, not a reference) |
+| `dev` | `2026-12-07_dev_801e2fcf_nojudge`, `-2` and `-3` (profile `mixed`, default configuration `801e2fcf`: 20 questions at once, hedged verification) | **No, narrowly**: the deciding-quotes rule changed the generation instructions since (measured with the `hard-single` and `medium-single` profiles). Three samples, to be compared together (`quality compare` accepts them as a baseline). 544 questions out of 545, $0.0020 per question, slowest quiz 81 s on average. The previous reference, `2026-12-07_dev_47c6db2c_nojudge` (97 s), is history only |
+| `dev`, profile `easy-single` | `2026-12-04_dev-easy-single_f6d0da0a_nojudge_r1` (second sample: `_r2`) | **No since 2026-12-07** (definitions changed); still the reference of the easy-question quality phase, annotated by models |
+| `dev`, profile `medium-single` | `2026-12-07_dev-medium-single_44748ea0_nojudge` (model-made reference) | **No**: first medium-question instructions; the default configuration (`47c6db2c`) has only a quick test, `2026-12-07_smoke-medium-single_47c6db2c_nojudge`, and the 89 medium questions of the mixed run |
+| `dev`, profile `hard-single` | `2026-12-07_dev-hard-single_fb1649a4_nojudge` (deciding quotes; reviewed blind together with the questions of `2026-12-07_dev-hard-single_47c6db2c_nojudge`, the former reference) | **Yes, except for time**: configuration `fb1649a4`, the default configuration minus hedged verification (C-54), on since, which only affects response time. 180 questions out of 182, $0.0037 per question, slowest quiz 117 s; insufficient quotes 10 % in the strict review (against 30 % for the former reference in the same review) |
+| `test` | `2026-12-03_full_4627ea8a_nojudge` (a `full` run, which covers `dev` and `test`) | **No**: it predates OCR, which changed the text read from `hal-fr-graphes-connaissances` and `zenodo-en-model-cards` |
+
+The earlier `dev` reference (`2026-12-04_dev_f6d0da0a_nojudge-3`) delivers 178 questions out of 182 (98 %), regenerates 23.5 % of questions after a first refusal, covers 92.5 % of the document and costs $0.0021 per delivered question; its slowest regular quiz touches the 2-minute deadline that day (summary at the top of the [report](../evals/results/bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md)). It is the first run of the current code that keeps its reading of each document, OCR included: replays (verifier, blind check, answer test) can use it, while they refuse `2026-12-04_dev_f6d0da0a_nojudge-2`. The latter remains a second sample of the same configuration on the same text: `quality compare` accepts both together as a baseline, which reduces noise.
+
+Runs are listed in [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-v1/HISTORY.md); the procedure is in the `.claude/skills/benchmark` skill.
+
+## Pending decisions
+
+- **Decided on 2026-12-07 by the maintainer** (publication, [OPEN_SOURCE.md](OPEN_SOURCE.md)): publish this repository as is, history kept; `main` becomes the default branch; GitHub protections on right after; no hosted instance, testers use their own OpenRouter key; LangSmith in the EU region; all documentation in English.
+- **Decided on 2026-12-07, delegated** (recorded in [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §2): the definition of "easy" and its thresholds; the verifier threshold read on the correct answer alone; questions on the important content of the document, with no guessability test during generation (PRD D15); the default settings of the F-41 formats confirmed; the three difficulty levels (Q-13 settled).
+- **Decided on 2026-12-07, delegated:** the level threshold of medium questions becomes a blocking floor of 50 % and a target of 80 %; the tightened instructions stay the default; the slowest hard quiz is read against the 120 s deadline, the mixed profile keeping the 90 s of N-7 ([DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §5 and §6.6).
+- **Level of hard questions** (PRD Q-15; [DIFFICULTY_LEVELS.md](research/DIFFICULTY_LEVELS.md) §7.6 and §7.7): 80 % targeted, 8 % measured. Decided on 2026-12-07: delivered as they are, with this honest label (two distinct passages cited, not yet genuine multi-step reasoning). The generator-built grid of wrong options was tried on 2026-12-07 ($0.12): no effect, setting off. Remaining leads: have the verifier check each cell of the grid (a quick test, about $0.12), or a stronger generator for hard questions, above the cost bound (PRD Q-16).
+- **One generator per level** (PRD Q-16): set aside while a strong model costs more than €0.005 (about $0.006) per question (Claude Sonnet 5.5: about $0.031 per medium question); to revisit if a cheaper strong model appears.
+- **Quotes that do not prove the whole answer:** 16 % of hard and 7 % of medium questions in the reference, for a 3 % threshold. **Decided on 2026-12-07, delegated:** the "quote the deciding words" generation rule is on by default; it brings hard questions from 30 % to 10 % in the same strict review, and medium questions do not regress ([CITATION_SUPPORT.md](research/CITATION_SUPPORT.md) §7). The 10 % is read on the reference's scale; the comparison within the same review decides (gap recorded). Two levers tried before stay off: the current verifier judging quotes alone, and mechanically widening each quote to its sentence. Reaching 3 % remains: replay the verifier on quotes alone with a stronger model (a few cents), or accept the residual defect and state it in the level's warning.
+- **Slowest quiz of the mixed profile:** 81 s on average over three runs, for the 90 s of N-7 (97 s for the former reference). Decided on 2026-12-07, delegated, on a rule set in advance: hedged verification is on by default ([LATENCY.md](research/LATENCY.md) §5.4). One run in three still goes over 90 s (95 s), because of hard questions refused several times in a row.
+- **Batched generation by default?** Left optional: the gain on top of the cache is not clear.
+- **Later, decided on 2026-12-04:**
+  - move the measurement commands out of the package into `evals/` (second step);
+  - measure test coverage.
+- **Open product questions:** the table in [PRD §12](../PRD.md), for example hosting (Q-1) or the default limits (Q-7).
+
+## Where to find the rest
+
+- The guide to the whole project: [docs/README.md](README.md); the agents' map: [docs/index.md](index.md).
+- The 2026-12-04 project review and its decisions: [docs/review/2026-12-REVIEW.md](review/2026-12-REVIEW.md).
+- Measurements and their conclusions: [`evals/results/README.md`](../evals/results/README.md).

@@ -173,7 +173,7 @@ Conclusion : LangSmith ne teste pas mieux nos modèles et nos prompts. Il les mo
 
 ## 7. Plan d'intégration par étapes
 
-Chaque étape fait l'objet de sa propre PR, avec `make lint typecheck test` au vert, et met à jour DESIGN (§14, et C-7 ou C-29 si besoin) et `docs/STATUS.md`. L'ordre compte : l'étape 2 doit précéder toute ouverture de la démo à des tiers.
+Chaque étape fait l'objet de sa propre PR, avec `make lint typecheck test` au vert, et met à jour DESIGN (§14, et C-7 ou C-29 si besoin) et `docs/status.md`. L'ordre compte : l'étape 2 doit précéder toute ouverture de la démo à des tiers.
 
 ### Étape 0 : réglages du workspace (Baptiste, 10 minutes, sans code)
 

@@ -1,6 +1,6 @@
 # Bilan du MVP
 
-> **État au 2026-12-04** : historique — bilan du MVP au 2026-11-27, sorti du README. Les commandes `quiztonic eval` et `quiztonic benchmark` et la suite `mini` sont retirées ; l'état actuel est dans [STATUS.md](STATUS.md).
+> **État au 2026-12-04** : historique — bilan du MVP au 2026-11-27, sorti du README. Les commandes `quiztonic eval` et `quiztonic benchmark` et la suite `mini` sont retirées ; l'état actuel est dans [status.md](status.md).
 
 ## Critères de sortie
 

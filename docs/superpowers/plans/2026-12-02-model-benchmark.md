@@ -1,6 +1,6 @@
 # Model Benchmark Implementation Plan
 
-> **Archivé** : plan livré le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/STATUS.md.
+> **Archivé** : plan livré le 2026-12-02 ; ne pas réexécuter. L'état actuel est dans DESIGN.md et docs/status.md.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

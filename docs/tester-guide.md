@@ -1,7 +1,5 @@
 # Trying QuizTonic: tester guide
 
-*Français : [TESTER.md](TESTER.md).*
-
 This guide is for you if someone asked you to try QuizTonic and you are not necessarily a developer. Allow 15 minutes the first time. QuizTonic runs **on your computer**, with **your own OpenRouter key**: your documents never go through a server of the project's author.
 
 ## What you need

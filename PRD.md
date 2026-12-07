@@ -333,7 +333,7 @@ Priorités : **P0** = MVP ; **P1** = v1, livrée par les itérations qui suivent
 
 ### 10.2 Critères de sortie du MVP
 
-*L'état de chaque critère et les mesures qui le justifient figurent dans le [bilan du MVP](docs/MVP.md) et dans [l'état du projet](docs/STATUS.md), pas dans ce document.*
+*L'état de chaque critère et les mesures qui le justifient figurent dans le [bilan du MVP](docs/MVP.md) et dans [l'état du projet](docs/status.md), pas dans ce document.*
 
 - Un PDF avec couche texte ou un texte envoyé à l'API, lancée dans Docker, renvoie un quiz vérifié avec citations, mélangeant questions `single` et `multiple` si demandé.
 - 100 % des citations sont valides (F-9) et aucune erreur 500 ne survient sur l'évaluation minimale (N-27).
