@@ -21,7 +21,8 @@ import httpx
 import structlog
 from langchain_core.caches import BaseCache
 from langchain_core.callbacks import BaseCallbackHandler
-from langchain_core.messages import BaseMessage
+from langchain_core.messages import AIMessage, BaseMessage
+from langchain_core.outputs import ChatResult
 from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_openrouter import ChatOpenRouter
 from openrouter.errors import NoResponseError, OpenRouterError
@@ -30,6 +31,7 @@ from pydantic import SecretStr
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
 from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
+from quiztonic.llm.costs import openrouter_call_cost
 from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.ocr import OCR_TEMPERATURE
 from quiztonic.llm.port import ModelOutputError, ModelSet, StructuredModel, T
@@ -67,6 +69,42 @@ def classify_upstream_error(exc: BaseException, model_id: str = "unknown") -> Qu
 # The finish reasons of a complete answer, as OpenRouter normalizes them: any other one
 # (``length``, ``content_filter``, ``error``) means the output was cut or broken.
 COMPLETE_FINISH_REASONS = frozenset({"stop", "tool_calls"})
+
+
+class CostedChatOpenRouter(ChatOpenRouter):
+    """``ChatOpenRouter`` whose messages carry OpenRouter's real cost in ``usage_metadata``.
+
+    ``ChatOpenRouter`` leaves the cost in ``response_metadata``, which LangSmith does not read;
+    its price table does not know OpenRouter's model ids either, so every call showed a zero
+    cost (docs/research/LANGSMITH.md). LangChain's tracer copies the message's
+    ``usage_metadata`` into the LLM run, where LangSmith takes ``total_cost`` as sent
+    (DESIGN C-7, section 14). Same serialization id as the parent class, so the response cache
+    keys (DESIGN C-30) do not change.
+    """
+
+    @classmethod
+    def lc_id(cls) -> list[str]:
+        return ChatOpenRouter.lc_id()
+
+    def get_name(self, suffix: str | None = None, *, name: str | None = None) -> str:
+        return super().get_name(suffix, name=name or self.name or "ChatOpenRouter")
+
+    def _create_chat_result(self, response: Any) -> ChatResult:
+        result = super()._create_chat_result(response)
+        for generation in result.generations:
+            with_cost(generation.message)
+        return result
+
+
+def with_cost(message: BaseMessage) -> None:
+    """Add the call's real cost to the message's ``usage_metadata``, when both are known."""
+    if not isinstance(message, AIMessage) or message.usage_metadata is None:
+        return
+    cost, _ = openrouter_call_cost(message.response_metadata)
+    if cost is not None:
+        usage = cast("dict[str, Any]", dict(message.usage_metadata))
+        usage["total_cost"] = cost
+        message.usage_metadata = cast("Any", usage)
 
 
 class OpenRouterStructuredModel:
@@ -128,7 +166,7 @@ class OpenRouterStructuredModel:
             extra["cache"] = self._cache
         if self._max_tokens is not None:
             extra["max_tokens"] = self._max_tokens
-        chat = ChatOpenRouter(
+        chat = CostedChatOpenRouter(
             model_name=self.model_id,
             api_key=self._api_key,
             temperature=temperature,
