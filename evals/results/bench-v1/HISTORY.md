@@ -43,6 +43,7 @@ Une ligne par run, la plus récente en bas ; généré depuis `history.jsonl` pa
 | 2026-12-07 | `2026-12-07_smoke-hard-single_fb1649a4_nojudge` | 1.2.0 | smoke | hard-single | `fb1649a4` | `fd66ca00`* | 89.3% | 25.0% | 84.7% | - | 0.0037 | 120 | 0% |  |
 | 2026-12-07 | `2026-12-07_dev-hard-single_fb1649a4_nojudge` | 1.2.0 | dev | hard-single | `fb1649a4` | `fd66ca00`* | 98.9% | 28.3% | 91.9% | - | 0.0036 | 117 | 14% |  |
 | 2026-12-07 | `2026-12-07_smoke-medium-single_fb1649a4_nojudge` | 1.2.0 | smoke | medium-single | `fb1649a4` | `fd66ca00`* | 100.0% | 13.3% | 75.8% | - | 0.0022 | 70 | 0% |  |
+| 2026-12-07 | `2026-12-07_dev_f529e94b_nojudge` | 1.2.0 | dev | mixed | `f529e94b` | `2bc1b033` | 100.0% | 15.6% | 94.0% | - | 0.0023 | 59 | 24% |  |
 
 \* modifications non commitées au moment du run.
 
