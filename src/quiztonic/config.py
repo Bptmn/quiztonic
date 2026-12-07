@@ -149,6 +149,11 @@ class GenerationSettings(_NestedSettings):
     # DESIGN C-50: the verifier judges faithfulness on the quotes alone, which is what the
     # learner sees, instead of the whole passages around them (prompts/verification_quotes.md).
     quote_faithfulness: bool = False
+    # DESIGN C-51: once a quote resolves, widen it to the sentence(s) it touches (``sentence``),
+    # plus the next one (``sentence_next``), or the next one only after a quote cut in mid-sentence
+    # and never over layout or markup (``sentence_cut``), inside its passage's section and within
+    # ``generation.quotes.QUOTE_EXTENSION_MAX_CHARS`` (generation/quotes.py). Measured, left off.
+    quote_extension: Literal["off", "sentence", "sentence_next", "sentence_cut"] = "off"
     # DESIGN C-new (PRD Q-15): a hard question starts with a grid (two facts, their combination,
     # each distractor's role) in its structured output, and a free precheck rejects a grid
     # where one fact alone rules out every distractor (generation.grid, prompts/hard_grid.md).

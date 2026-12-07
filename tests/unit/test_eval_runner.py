@@ -403,6 +403,22 @@ def test_config_hash_follows_the_quote_faithfulness_lever_only_when_on(
     assert config_hash(lever) != base
 
 
+def test_config_hash_follows_the_quote_extension_only_when_on(settings: Settings) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.quote_extension = "off"
+    sentence = settings.model_copy(deep=True)
+    sentence.generation.quote_extension = "sentence"
+    following = settings.model_copy(deep=True)
+    following.generation.quote_extension = "sentence_next"
+    cut = settings.model_copy(deep=True)
+    cut.generation.quote_extension = "sentence_cut"
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert len({base, config_hash(sentence), config_hash(following), config_hash(cut)}) == 4
+
+
 def test_config_hash_follows_the_hard_grid_lever_only_when_on(settings: Settings) -> None:
     from evals.runner import config_hash
 
