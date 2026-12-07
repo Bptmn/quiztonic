@@ -1,0 +1,253 @@
+{
+ "benchmark": "bench-v1",
+ "annotator": "claude-opus-5.5@max-arbitration",
+ "note": "arbitration of the 14 items whose verdict or level differs, 2 batches, seed 20261210",
+ "order": {
+  "seed": 20261210,
+  "order": {
+   "mm-0005": "pass1=B",
+   "mm-0015": "pass1=A",
+   "mm-0016": "pass1=A",
+   "mm-0029": "pass1=B",
+   "mm-0030": "pass1=A",
+   "mm-0033": "pass1=A",
+   "mm-0039": "pass1=B",
+   "mm-0044": "pass1=B",
+   "mm-0048": "pass1=A",
+   "mm-0053": "pass1=B",
+   "mm-0067": "pass1=B",
+   "mm-0068": "pass1=A",
+   "mm-0082": "pass1=B",
+   "mm-0089": "pass1=B"
+  }
+ },
+ "labels": {
+  "mm-0082": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00808: the pitch deck, circulated widely at the start of the fundraising, must hold only non-sensitive information, available in open sources or non-strategic (A true; D, sharing the most sensitive data at first contact, contradicted); more sensitive information may be shared later, at due diligence or exclusive negotiation, once NDAs are signed (C true). B contradicted by L00810 (prefer encrypted channels for sensitive information) and by the limited sharing L00808 asks for.",
+   "comment": "Followed B: both correct options match two consecutive sentences of L00808 by their key words; I hesitated with medium (a) because A rewords the pitch deck as 'dossier initial' and open sources as 'publiques', and took the lower level as the rule says.",
+   "level": "easy",
+   "level_features": [
+    "L00808"
+   ],
+   "level_rationale": "Each correct option restates one of two consecutive sentences of L00808 and keeps its anchor words ('non stratégiques', 'audit préalable', 'accords de confidentialité'), so recognition suffices and no relation, application or linking beyond those two sentences is needed."
+  },
+  "mm-0048": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00275-L00277: the eastern observers set down a later hour than Alexandria for the start of the eclipse; L00277-L00279: as the event was simultaneous, the more easterly a place the later its time, so B true. D reverses it (western observers recorded earlier times, L00273-L00275); A contradicted, the eclipse begins at the same instant everywhere (L00268-L00270); C ruled out, east-later being 'the only interpretation' (L00278).",
+   "comment": "Followed B: the town is one of the text's own eastern observers rather than a new example, and L00275 pairs 'eastern' with 'later than ... Alexandria', so reading that pairing backwards is still recognition.",
+   "level": "easy",
+   "level_features": [
+    "L00275",
+    "L00279"
+   ],
+   "level_rationale": "The stem's case (a later hour than Alexandria for the same moment) is the one L00275-L00279 states in two consecutive sentences, and option B matches them by their words (east, later hour, same instant), so nothing beyond recognition is needed."
+  },
+  "mm-0053": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L01507-L01509: whether the arc was long or short, the time of each vibration was sensibly the same, so B true; A, C and D, which make one swing clearly or twice as long, are contradicted by that sentence.",
+   "comment": "Followed A: the two trials only restate the observation's long or short arc and the stem names the chandelier observation, so it asks for the fact directly rather than for a new application.",
+   "level": "easy",
+   "level_features": [
+    "L01507"
+   ],
+   "level_rationale": "One sentence (L01507-L01509) gives the answer, the stem's wide and small arcs are its long and short arcs, and option B matches it by its words (each, same time), so recognition suffices."
+  },
+  "mm-0067": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00098: HTTP redirections always run first, existing before any page is transmitted (C true; B contradicted). L00099: JavaScript redirections run next, before HTML ones, because the <meta> redirect happens after the page is fully loaded, i.e. after all scripts (A true; D contradicted). Support partial: the first quote stops at 'exécutées en premier' and leaves out the reason of L00098, which C's 'car' clause restates.",
+   "comment": "Followed B for the level, since each correct option restates one list item nearly verbatim and nothing has to be linked, and neither for support, which is partial rather than yes because the first quote omits the reason that C's 'car' clause states.",
+   "level": "easy",
+   "level_features": [
+    "L00098",
+    "L00099"
+   ],
+   "level_rationale": "Each correct option, reason included, restates one item of the priority list (L00098 for C, L00099 for A) in nearly the same words, so each is recognised on its own and no order has to be worked out by linking items."
+  },
+  "mm-0068": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00135: when the server answers the unsafe request with a 303 to a URL holding the right information, pressing reload re-displays only that page without replaying the unsafe request, so C true. A and D describe the case where the response is served directly (L00133) and are contradicted here; B contradicted, the page being re-displayed (L00135).",
+   "comment": "Followed A: the order form only gives concrete names to the POST-then-redirect case of L00135, which the stem states outright with the text's words, so no real application is needed; I hesitated with medium (c) and took the lower level as the rule says.",
+   "level": "easy",
+   "level_features": [
+    "L00135"
+   ],
+   "level_rationale": "The stem names the POST, the redirection and the reload button, the case of the two sentences of L00135, and option C restates the second one nearly word for word (seule cette page ré-affichée, sans rejouer), so recognition suffices."
+  },
+  "mm-0015": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00009: after an infection a few long-lived memory B and T cells remain, and if the same pathogen appears again they recognise it quickly and mount a much faster and stronger response, often before the person feels sick, so B true. A contradicted: memory belongs to the adaptive system while the innate one reacts the same way (L00007); C contradicted: B cells make antibodies (L00009); D contradicted: most of these cells die after the infection (L00009).",
+   "comment": "Followed A: the person and the virus are the text's own case (same pathogen again), and the cause asked for is stated in the sentence itself, so there is neither a new example nor a relation to work out.",
+   "level": "easy",
+   "level_features": [
+    "L00009"
+   ],
+   "level_rationale": "The stem restates the situation of two consecutive sentences of L00009 (same pathogen again, faster and stronger, before feeling sick) and option B matches them by their words (long-lived memory B and T cells, recognise quickly), so recognition suffices."
+  },
+  "mm-0016": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "undetermined"
+   ],
+   "support": "yes",
+   "rationale": "L00033: an adjuvant is a substance that stimulates the immune system so that a smaller amount of antigen gives a strong response (C true), and each ingredient is tested for safety and its quantity is very small (A true). L00029: the messenger RNA does not enter the nucleus or change DNA (B false). L00033 gives stabilisers only a storage role and says nothing of a stronger response (D undetermined).",
+   "comment": "Followed A: each correct option is checked on its own against one sentence of L00033 in that sentence's words (C even keeps the text's definition of an adjuvant); the two sentences are not consecutive but need no linking, so I kept the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00033"
+   ],
+   "level_rationale": "Each correct option restates one sentence of L00033 with nearly the same words, so it is recognised without the rewording, relation or linking that medium would require."
+  },
+  "mm-0005": {
+   "options": [
+    "false",
+    "false",
+    "true",
+    "true"
+   ],
+   "support": "yes",
+   "rationale": "L00055: the Revolution created a uniform administrative system based on departments (C true) and adopted the metric system in 1795 to unify weights and measures (D true). A contradicted: it ended the society of orders and privileges (L00055); B contradicted: the 1794 abolition was reversed in 1802 and made final only in 1848 (L00055).",
+   "comment": "Followed B: both options keep the sentence's words, and the stem's light rewording ('harmoniser', 'unités utilisées au quotidien') is not even needed since A and B are false on their own; I hesitated with medium (a) and took the lower level as the rule says.",
+   "level": "easy",
+   "level_features": [
+    "L00055"
+   ],
+   "level_rationale": "Both correct options match one sentence of L00055 by its words (départements, système métrique, poids et mesures), and the stem's 'harmoniser' only rewords 'uniforme' and 'unifier', so recognition suffices."
+  },
+  "mm-0089": {
+   "options": [
+    "true",
+    "false",
+    "true",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "A true: L01036 (commands, paths and parameters strictly identical to those used in production). C true: L01038 (state in the documentation header that a first version was generated with AI assistance, then checked and technically validated). B false: replacing commands with general descriptions breaks L01036 (and L01030, do not change the existing technical behaviour). D false: L01035 and L01039 require checking each step and a final technical validation before any diffusion.",
+   "comment": "Followed A: both agree on options and support, and since each correct option is matched by its words to its own bullet and the two bullets are checked independently rather than linked, easy fits per option (B's two-non-consecutive-sentences reading would make every multi-answer question medium; when hesitating the rule keeps the lower level).",
+   "level": "easy",
+   "level_features": [
+    "L01036",
+    "L01038"
+   ],
+   "level_rationale": "Each correct option is a near-verbatim match of one vigilance bullet of the document's own use case (L01036, L01038), so recognition suffices and nothing has to be linked or reworded, which keeps it below medium."
+  },
+  "mm-0029": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: the 1873 school project was rejected by Watteville, then taken up by Xavier Charmes, at whose instigation Alfred Rambaud decided Maspero, on 13 November 1880, to set up a permanent Mission in Cairo: A true. B false: Grébaut only stood in for Maspero at the Collège de France, after that decision (L00017). C false: it was feared Mariette would vanish, but the project was Maspero's, revived by Charmes and decided by Rambaud; Mariette demanded nothing. D false: the German victory is cited as an obstacle Mariette fought, and it predates the 1873 rejection.",
+   "comment": "Followed B: the answer is the sentence right after the 1873 rejection and option A reuses its names and words, so reading the narrated revival as the reason is immediate and A's medium (b, d) is not required; between the two the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00017"
+   ],
+   "level_rationale": "The stem's anchors (rejected in 1873, 1880) lead to two consecutive sentences of L00017 and option A is matched by its words (Xavier Charmes, Alfred Rambaud, Mission permanente), so no relation beyond what the sentence narrates has to be understood."
+  },
+  "mm-0030": {
+   "options": [
+    "false",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00017: Mariette mostly excavated to enrich the Boulaq museum, while Maspero thought it was time to organise a Service des antiquités more methodically (and acted as an administrator more than a scholar): B true. A false: Maspero called in the foreigners Mariette had kept out. C false: the Alexandria museum was Maspero's attempt, and enriching Boulaq was Mariette's aim. D false: clearing and consolidating the temples was Maspero's work, and he opened excavations to foreigners rather than to native inspectors only.",
+   "comment": "Followed A: the contrast is stated in one sentence that the stem asks for directly and option B keeps its anchors (Mariette, surtout, Boulaq; Maspero, méthode) with only synonym swaps; B's medium (a) is defensible for the paraphrased second half, so this is a hesitation and the rule keeps the lower level.",
+   "level": "easy",
+   "level_features": [
+    "L00017"
+   ],
+   "level_rationale": "The difference of aims is stated in a single sentence of L00017 and option B is matched to it through its distinctive words with plain synonyms (alimenter for enrichir, administration for Service), so recognition suffices and no relation has to be worked out."
+  },
+  "mm-0033": {
+   "options": [
+    "false",
+    "false",
+    "false",
+    "true"
+   ],
+   "support": "partial",
+   "rationale": "L00033: the Bibliothèque d'Étude (1908) gives members the means to prepare editions of Egyptian or Coptic manuscripts (and L00031 shows critical editions placed in it): D true. B false as the best fit: the Bulletin, in the same sentence, serves members' lesser research. A and C are single works (the Licht excavation memoirs, Gauthier's list of kings), not collections for manuscript editions. The quote omits its subject, the Bibliothèque d'Étude, found earlier in the same sentence, hence partial support.",
+   "comment": "Followed A: the stem's project ('préparer une édition ... d'un manuscrit copte') repeats the sentence's own words, so it is not a new case whose application needs understanding (B's medium c); hesitating, the lower level is kept.",
+   "level": "easy",
+   "level_features": [
+    "L00033"
+   ],
+   "level_rationale": "The project in the stem uses the words of one sentence ('préparer des éditions de manuscrits ... coptes') and the answer is that sentence's subject, so it is found by its words without any reformulation to apply."
+  },
+  "mm-0039": {
+   "options": [
+    "true",
+    "false",
+    "false",
+    "false"
+   ],
+   "support": "yes",
+   "rationale": "L00069: that moment brought the court and the aristocracy together, the danger being equal for both, since the last resolution harmed the king as much as the first orders whom the communes said they could do without: A true. B false: the assembly legalised the collection of taxes (L00065). C false: the clergy's vote was 149 to 115 after a tumultuous debate the curés finally won (L00067), not a large majority, and L00069 gives the communes' resolution, not that vote, as the reason. D false: Necker's royal-session plan comes afterwards, once royal intervention seemed necessary (L00071).",
+   "comment": "Followed A on option C and both on the level: C's 'large majorité' misstates a contested 149-to-115 vote and its reason is not the one L00069 gives (the communes' resolution threatening king and first orders alike), so a reader rules it out rather than leaving it open.",
+   "level": "easy",
+   "level_features": [
+    "L00069"
+   ],
+   "level_rationale": "The reason sits in consecutive sentences of L00069, which the stem's 'se passer d'eux' points to, and option A repeats their wording ('autant au roi qu'aux premiers ordres'), so recognition suffices."
+  },
+  "mm-0044": {
+   "options": [
+    "true",
+    "true",
+    "false",
+    "false"
+   ],
+   "support": "partial",
+   "rationale": "L00169: arms were in demand and the rumour spread that the Invalides held a considerable depot of them, so the crowd went there at once: A true. A district deputy is let into the fortress and receives the garrison's word not to fire unless attacked: B true. C false: Sombreuil has the entrance defended and the people force their way in. D false: after the first bridge falls a musket volley stops the crowd at the second one, and the garrison later fires grapeshot. The quotes leave 'en' (the arms) and 'il' (the district deputy let into the fortress) to the preceding sentences of L00169, hence partial support.",
+   "comment": "Followed B on options and level, neither on support: each correct option is recognised by its words in its own pair of consecutive sentences and the distractor checks do not count toward the level (between easy and medium the lower is kept), but the quotes alone say neither that the depot is of arms nor that the visitor is a district deputy, so support is partial rather than yes.",
+   "level": "easy",
+   "level_features": [
+    "L00169"
+   ],
+   "level_rationale": "Each correct option is a light rewording of two consecutive sentences of L00169 anchored by its words (Invalides, armes; député, district, garnison, attaquée) and is checked on its own, with no relation to understand or sentences to link, so it stays below medium."
+  }
+ }
+}

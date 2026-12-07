@@ -5,13 +5,17 @@ level a question demands (``evals/results/bench-v1/components/levels-reference/I
 Two blind Claude passes on differently split batches; the items whose defect verdict or level
 differ go to an arbitration that sees both labels as A and B in a seeded random order.
 
-1. ``items RUN.json OUT.jsonl PREFIX``: the delivered questions of a run (key kept, never shown).
+1. ``items RUN.json OUT.jsonl PREFIX [LEVEL]``: the delivered questions of a run (key kept, never
+   shown), only those of one difficulty when LEVEL is given (the medium questions of a mixed run).
 2. ``batches ITEMS.jsonl DIR N``: N blind batches, outside the repository (they hold the text),
    as JSON and as a readable Markdown copy.
 3. ``disputes ITEMS.jsonl A.json B.json DIR SEED``: the arbitration batch and its A/B order.
-4. ``final ITEMS.jsonl A.json B.json [ARBITRATION.json] OUT.json``: the reference. Options and
-   support follow ``reference_labels`` (rule of GUIDE.md §10); the level is the one both passes
-   gave (confidence ``high``), else the arbitration's (``low``), else left out.
+   ``strict ITEMS.jsonl A.json B.json DIR SEED``: the same batch for the items both passes call
+   hard, re-read with the explicit reading of "each of them needed" (DIFFICULTY_LEVELS.md §7.3).
+4. ``final ITEMS.jsonl A.json B.json [ARBITRATION.json [STRICT.json]] OUT.json``: the reference.
+   Options and support follow ``reference_labels`` (rule of GUIDE.md §10); the level is the one
+   both passes gave (confidence ``high``), else the arbitration's (``low``), else left out; the
+   strict check, when given, replaces the level of the items it re-read.
 5. ``score ITEMS.jsonl FINAL.json TARGET``: the gates of the profile against the reference, with
    Wilson 95 % intervals.
 
@@ -24,11 +28,19 @@ import math
 import random
 import sys
 from collections import Counter
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 from docs.research.scripts.easy_reference_items import _numbered, build_batches, build_items
-from evals.bench.annotate import Item, human_defect, items_from_jsonl, reference_labels
+from evals.bench.annotate import (
+    Item,
+    human_defect,
+    items_from_jsonl,
+    items_to_jsonl,
+    reference_labels,
+)
+from evals.bench.run import load_run
 from quiztonic.cli.measure.annotate import _texts_as_read
 from quiztonic.cli.measure.common import offline_settings
 
@@ -56,6 +68,22 @@ def render_markdown(batch: Path) -> Path:
     return out
 
 
+def build_level_items(run_path: Path, out: Path, prefix: str, level: str) -> None:
+    """The delivered questions of one difficulty, renumbered from 1."""
+    build_items(run_path, out, prefix)
+    run = load_run(run_path)
+    wanted = {
+        (doc.id, question["id"])
+        for doc in run.report.documents
+        for question in doc.questions
+        if question["difficulty"] == level
+    }
+    kept = [i for i in _items(out) if (i.document, i.slot) in wanted]
+    items = [replace(i, item=f"{prefix}-{n:04d}") for n, i in enumerate(kept, start=1)]
+    out.write_text(items_to_jsonl(items), encoding="utf-8")
+    print(f"{len(items)} {level} questions kept: {out}")
+
+
 def _labels(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -76,10 +104,22 @@ def level_disputes(items: list[Item], a: dict[str, Any], b: dict[str, Any]) -> l
     return disputed
 
 
-def build_disputes(items_path: Path, files: list[Path], folder: Path, seed: int) -> None:
+def both_hard(items: list[Item], a: dict[str, Any], b: dict[str, Any]) -> list[str]:
+    """Items both passes call hard: the strict check re-reads them (DIFFICULTY_LEVELS.md §7.3)."""
+    return [
+        item.item
+        for item in items
+        if a["labels"].get(item.item, {}).get("level") == "hard"
+        and b["labels"].get(item.item, {}).get("level") == "hard"
+    ]
+
+
+def build_disputes(
+    items_path: Path, files: list[Path], folder: Path, seed: int, *, strict: bool = False
+) -> None:
     items = _items(items_path)
     a, b = (_labels(p) for p in files)
-    disputed = set(level_disputes(items, a, b))
+    disputed = set(both_hard(items, a, b) if strict else level_disputes(items, a, b))
     rng = random.Random(seed)  # noqa: S311 - a reproducible A/B order, not a secret
     texts = _texts_as_read(DATASET, [i for i in items if i.item in disputed], offline_settings())
     order: dict[str, str] = {}
@@ -120,6 +160,7 @@ def build_final(items_path: Path, files: list[Path], out: Path) -> None:
     items = _items(items_path)
     a, b = _labels(files[0]), _labels(files[1])
     arbitration = _labels(files[2]) if len(files) > 2 else {"labels": {}}
+    strict = _labels(files[3]) if len(files) > 3 else {"labels": {}}
     labels = reference_labels(items, a, b, arbitration)
     for item in items:
         label = labels.get(item.item)
@@ -137,6 +178,12 @@ def build_final(items_path: Path, files: list[Path], out: Path) -> None:
                 label["level_source"] = "arbitration"
         else:
             label.pop("level", None)
+        checked = strict["labels"].get(item.item)
+        if checked is not None and checked.get("level") in LEVELS and "level" in label:
+            # Both passes said hard; the strict check re-read it with the explicit reading.
+            label["level_before_strict_check"] = label["level"]
+            label |= {"level": checked["level"], "level_source": "strict-check"}
+            label |= {"level_features": checked.get("level_features", [])}
     result = {
         "benchmark": DATASET,
         "annotator": "référence LLM (Claude, deux passes à l'aveugle, arbitrée)",
@@ -206,7 +253,9 @@ def score(items_path: Path, final_path: Path, target: str) -> None:
 
 if __name__ == "__main__":
     command, *args = sys.argv[1:]
-    if command == "items":
+    if command == "items" and len(args) > 3:
+        build_level_items(Path(args[0]), Path(args[1]), args[2], args[3])
+    elif command == "items":
         build_items(Path(args[0]), Path(args[1]), args[2])
     elif command == "batches":
         build_batches(Path(args[0]), Path(args[1]), int(args[2]))
@@ -214,6 +263,9 @@ if __name__ == "__main__":
             print(render_markdown(batch))
     elif command == "disputes":
         build_disputes(Path(args[0]), [Path(args[1]), Path(args[2])], Path(args[3]), int(args[4]))
+    elif command == "strict":
+        paths = [Path(args[1]), Path(args[2])]
+        build_disputes(Path(args[0]), paths, Path(args[3]), int(args[4]), strict=True)
     elif command == "final":
         build_final(Path(args[0]), [Path(a) for a in args[1:-1]], Path(args[-1]))
     elif command == "score":
