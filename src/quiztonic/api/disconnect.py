@@ -1,4 +1,4 @@
-"""Stop a quiz whose client has gone (docs/api.md#endpoints, C-new).
+"""Stop a quiz whose client has gone (docs/api.md#endpoints, C-62).
 
 Starlette does not cancel a route when its client disconnects: the generation would run, and
 pay for model calls, up to its deadline for nobody. Once the route has read the body, the only

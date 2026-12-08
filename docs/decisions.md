@@ -1273,7 +1273,7 @@ Review mode on the test page ([api.md](api.md)):
 - Pre-filling the verdicts limits clicks to disagreements; not pre-filling the perceived difficulty and hiding the level until the answers are shown avoids anchoring the judgement.
 - The documents are personal: no Git, no Docker, no logs, no versioned reports.
 
-#### C-new — The client key is checked before the body; a quiz stops when its client leaves
+#### C-62 — The client key is checked before the body; a quiz stops when its client leaves
 
 *Decided 2026-12-08 by the maintainer, after the [2026-12-08 review](archive/2026-12-08-review.md#to-decide).*
 

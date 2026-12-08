@@ -3,7 +3,7 @@
 Two layers check the same key. ``ApiKeyGateMiddleware`` answers 401 before the app reads the
 request body: FastAPI parses a JSON or multipart body before it resolves any dependency, so
 without it an unauthenticated client could make the server read up to the upload cap first
-(C-new). The ``require_api_key`` dependency then gives the route the key id and declares the
+(C-62). The ``require_api_key`` dependency then gives the route the key id and declares the
 ``HTTPBearer`` scheme in OpenAPI.
 """
 

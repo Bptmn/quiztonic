@@ -144,7 +144,7 @@ async def _generate(
     # included, and every later log line of the request carries it (docs/operations.md#6-logs).
     request.state.trace_id = str(trace_id)
     structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
-    # The body is read by now: a client that leaves stops the generation (C-new).
+    # The body is read by now: a client that leaves stops the generation (C-62).
     return await until_disconnect(
         request.receive,
         service.generate(
