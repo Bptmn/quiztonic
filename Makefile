@@ -31,7 +31,7 @@ format:
 	uv run ruff format .
 
 typecheck:
-	uv run mypy src evals
+	uv run mypy src evals tests/support
 
 test:
 	uv run pytest -q

@@ -11,6 +11,7 @@ from collections.abc import Callable, Sequence
 from typing import Any, cast
 
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_core.runnables import RunnableConfig
 from pydantic import BaseModel
 
 from quiztonic.config import GenerationSettings
@@ -316,7 +317,7 @@ def _model(model_id: str, model: Script | StructuredModel) -> StructuredModel:
     """Wrap a script in a ``ScriptedStructuredModel``; pass a ready model through."""
     if hasattr(model, "ainvoke"):
         return cast("StructuredModel", model)
-    return ScriptedStructuredModel(model_id, cast("Script", model))
+    return ScriptedStructuredModel(model_id, model)
 
 
 class GraphRunner:
@@ -384,7 +385,9 @@ class GraphRunner:
         ctx = await self.context(gen=gen, ver=ver, blind=blind, **kwargs)
         self.ctx = ctx
         graph = build_graph(ctx.settings)
-        config = {"max_concurrency": max_concurrency or ctx.settings.max_concurrency}
+        config: RunnableConfig = {
+            "max_concurrency": max_concurrency or ctx.settings.max_concurrency
+        }
         state = await graph.ainvoke({}, config, context=ctx)
         self.results = list(state["results"])
         return finish(ctx, self.results)
