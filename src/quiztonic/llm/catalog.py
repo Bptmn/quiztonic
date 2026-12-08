@@ -154,8 +154,8 @@ async def check_catalog(settings: Settings, client: httpx.AsyncClient) -> Catalo
     return CatalogCheck(ok=not errors, errors=errors, embedding_price_per_token=price)
 
 
-# Behind GET /v1/ready: the last check, refreshed lazily while it fails.
 logger = structlog.get_logger("quiztonic.catalog")
+# Behind GET /v1/ready: the last check, refreshed lazily while it fails.
 RECHECK_INTERVAL_S = 60.0
 
 

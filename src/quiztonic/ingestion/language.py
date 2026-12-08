@@ -11,6 +11,7 @@ from py3langid.langid import MODEL_FILE, LanguageIdentifier
 
 from quiztonic.domain.document import Language
 
+# The vote reads at most 5 windows of 1,000 characters, evenly spaced over the text.
 _WINDOW = 1000
 _MAX_WINDOWS = 5
 

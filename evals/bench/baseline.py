@@ -16,7 +16,7 @@ is unusable and not delivered; any other failure (citation not verbatim, correct
 citation, inverted stem, wrong language) is counted against the contract QuizTonic guarantees.
 
 Results go to ``evals/results/<bench>/baselines/``, never to ``runs/`` or the history: they are a
-different system, ``bench compare`` does not apply to them.
+different system, ``quality compare`` does not apply to them.
 """
 
 import hashlib

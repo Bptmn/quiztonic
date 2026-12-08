@@ -33,6 +33,8 @@ from quiztonic.domain.errors import (
 from quiztonic.ingestion.layout import HYPHEN_MARKERS, mark_line_breaks, read_lines
 from quiztonic.ingestion.render import render_page_png
 
+# A page with fewer non-blank characters is checked for drawings: kept when nothing is drawn,
+# skipped when its content is elsewhere than the text layer (docs/ingestion.md#pdf).
 MIN_PAGE_CHARS = 50
 # PDFium is not thread-safe, not even across different documents (pypdfium2 docs): two uploads
 # ingested at once in worker threads must never call it together, or the process can crash.

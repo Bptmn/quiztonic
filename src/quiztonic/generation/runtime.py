@@ -32,9 +32,9 @@ from quiztonic.llm.port import ModelSet
 from quiztonic.retrieval.index import PassageIndex
 
 # Cosine similarity of two "stem + correct answers" embeddings above which the later question
-# is a duplicate (§9.4).
+# is a duplicate (docs/verification.md#duplicates).
 DUPLICATE_THRESHOLD = 0.92
-# One embeddings call answers in well under a second; past this, the check is skipped (§9.4).
+# One embeddings call answers in well under a second; past this, the check is skipped (C-44).
 DUPLICATE_CHECK_TIMEOUT_S = 10.0
 
 
@@ -106,7 +106,8 @@ class SlotResult(BaseModel):
 
 
 class ResultCollector:
-    """Records questions as soon as they are accepted and rejects near-duplicates (§9.4).
+    """Records questions as soon as they are accepted and rejects near-duplicates
+    (docs/verification.md#duplicates).
 
     A hard deadline can stop the graph at any time: the questions recorded here are never lost.
     ``check_timeout_s`` bounds the embeddings call of the duplicate check, as does the time left.
@@ -124,7 +125,7 @@ class ResultCollector:
         self._lock = asyncio.Lock()
         self._vectors: list[NDArray[np.float64]] = []
         self.accepted: list[AcceptedQuestion] = []
-        self.unchecked = 0  # questions accepted without the duplicate check (§9.4)
+        self.unchecked = 0  # questions accepted without the duplicate check (C-44)
 
     async def try_accept(
         self,
@@ -158,7 +159,7 @@ class ResultCollector:
     async def accept_unchecked(
         self, slot: Slot, candidate: CandidateQuestion, citations: list[Citation]
     ) -> None:
-        """Accept a verified question whose duplicate check could not run (§9.4)."""
+        """Accept a verified question whose duplicate check could not run (C-44)."""
         async with self._lock:
             self.accepted.append(AcceptedQuestion(slot, candidate, citations))
             self.unchecked += 1
