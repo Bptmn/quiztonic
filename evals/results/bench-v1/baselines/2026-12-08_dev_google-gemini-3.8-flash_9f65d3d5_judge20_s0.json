@@ -1,0 +1,251 @@
+{
+ "source": "2026-12-08_dev_google-gemini-3.8-flash_9f65d3d5",
+ "system": "google/gemini-3.8-flash",
+ "judge_model": "google/gemini-4-hydrogen",
+ "sample": 20,
+ "seed": 0,
+ "questions": [
+  {
+   "document": "mdn-fr-redirections",
+   "question": "q-06",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "long-fr-thiers-revolution",
+   "question": "q-20",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "hal-fr-magnetostatique",
+   "question": "q-08",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "fiction-fr-archipel-kerstal",
+   "question": "q-08",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "hal-fr-pensee-economique",
+   "question": "q-04",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "mini-fr-photosynthese",
+   "question": "q-05",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "zenodo-en-metadata-guide",
+   "question": "q-03",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "mini-fr-revolution-francaise",
+   "question": "q-07",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "dinum-fr-guide-ia-agents",
+   "question": "q-11",
+   "criteria": {
+    "faithfulness": false,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "mini-en-vaccines",
+   "question": "q-06",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "long-en-ball-great-astronomers",
+   "question": "q-03",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "long-fr-maspero-egyptologie",
+   "question": "q-08",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "anssi-fr-cybersecurite-startups",
+   "question": "q-06",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": false,
+    "difficulty_matches": false,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "fiction-en-halvren-tide-clock",
+   "question": "q-01",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "halshs-fr-sociologie-recherche",
+   "question": "q-01",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "mini-en-plate-tectonics",
+   "question": "q-06",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "mdn-fr-redirections",
+   "question": "q-07",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "long-fr-thiers-revolution",
+   "question": "q-18",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": false,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "hal-fr-magnetostatique",
+   "question": "q-10",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  },
+  {
+   "document": "fiction-fr-archipel-kerstal",
+   "question": "q-09",
+   "criteria": {
+    "faithfulness": true,
+    "key_exact": true,
+    "distractors_plausible": true,
+    "difficulty_matches": true,
+    "self_contained": true
+   },
+   "error": null
+  }
+ ],
+ "spent_usd": 0.5129698800000001,
+ "stopped_for_budget": false
+}

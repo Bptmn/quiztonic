@@ -1,0 +1,1 @@
+- self_contained (e): the stem is understandable without the document (no "according to the text" and similar).

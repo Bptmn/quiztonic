@@ -1,5 +1,3 @@
-from importlib import resources
-
 import pytest
 
 from quiztonic.generation.generator import (
@@ -15,6 +13,7 @@ from quiztonic.generation.schemas import (
 )
 from quiztonic.llm.prompts import (
     fragment,
+    prompt_text,
     prompt_version,
     render,
     with_cache_breakpoint,
@@ -98,7 +97,7 @@ def test_difficulty_rubric_lists_every_level_from_the_definitions() -> None:
 @pytest.mark.parametrize("name", ["generation", "verification", "judge"])
 def test_no_prompt_keeps_its_own_copy_of_a_difficulty_definition(name: str) -> None:
     # Single source of truth: the definitions only reach the prompts through DIFFICULTY_*.
-    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    template = prompt_text(name)
     for definition in DIFFICULTY_DEFINITIONS.values():
         assert definition not in template
     assert "$difficulty_definition" in template
@@ -112,7 +111,7 @@ def test_generator_sees_the_whole_rubric() -> None:
 @pytest.mark.parametrize("name", ["verification", "judge"])
 def test_verifier_and_judge_check_only_the_target_definition(name: str) -> None:
     # Shown every level, the verifier classified paraphrased medium questions as easy (12b).
-    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    template = prompt_text(name)
     assert "$difficulty_rubric" not in template
     system = str(render(name, **VERIFICATION_VARS)[0].content)  # type: ignore[arg-type]
     assert "(easy: recall of one explicit fact)" in system
@@ -230,7 +229,7 @@ def test_target_definition_adds_the_multiple_note_to_easy_only() -> None:
 @pytest.mark.parametrize("name", ["verification", "judge"])
 def test_verifier_and_judge_templates_never_mention_another_level(name: str) -> None:
     # Any mention of "easy" or "recall" made the verifier check medium questions against easy.
-    template = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    template = prompt_text(name)
     assert "easy" not in template and "recall" not in template
 
 
@@ -255,7 +254,7 @@ def test_rubric_version_covers_the_definitions_and_the_easy_multiple_note(
 
 def test_generation_prompt_forbids_option_numbers_in_explanations() -> None:
     # Integrators render options in their own order and format (letters, shuffled lists).
-    template = (resources.files("quiztonic.llm") / "prompts" / "generation.md").read_text("utf-8")
+    template = prompt_text("generation")
     assert "never by a number, index or letter" in template
 
 
@@ -275,7 +274,7 @@ def test_generation_system_part_is_the_same_for_every_slot() -> None:
 
 
 def _rules(name: str) -> str:
-    text = (resources.files("quiztonic.llm") / "prompts" / f"{name}.md").read_text("utf-8")
+    text = prompt_text(name)
     return text.split("## Rules\n", 1)[1].split("\nReturn only the structured object", 1)[0]
 
 

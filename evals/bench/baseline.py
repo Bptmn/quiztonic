@@ -3,8 +3,11 @@
 QuizTonic plans zones, generates one question per slot, checks, verifies and replaces. The
 baseline asks one model for the whole quiz at once: the document's full extracted text (the text
 QuizTonic reads, ``pins.ingestion``), the same count, difficulty and type mix as the benchmark
-tier, literal citations, the same quality rules in a condensed prompt (``baseline_prompt.md``).
-Nothing is checked or retried: what comes back is what a user would get.
+tier, literal citations, and the product's own generation rules: ``baseline_prompt.md`` includes
+the rule fragments of ``llm/prompts/rules/`` that the generation prompts are assembled from, the
+rules the product's default settings append (``system_sections``, such as deciding quotes), and a
+self-review against the verifier's criteria (``llm/prompts/verify/``), C-59. Nothing is checked or
+retried by the pipeline: what comes back is what a user would get from one well-guided call.
 
 The answer is turned into the benchmark's report format (``SuiteReport``, questions included),
 so the free deterministic metrics, ``answer-check`` and the judge apply unchanged. QuizTonic's own
@@ -40,7 +43,7 @@ from evals.judge import CRITERIA, judge_question
 from evals.replay import read_report, run_budgeted
 from evals.report import DocumentReport, SuiteReport, _pct, _table, build_report
 from evals.runner import tracked
-from quiztonic.config import Settings
+from quiztonic.config import GenerationSettings, Settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError, UpstreamUnavailable
 from quiztonic.domain.options import (
@@ -51,7 +54,12 @@ from quiztonic.domain.options import (
 )
 from quiztonic.domain.quiz import Citation, Question
 from quiztonic.generation.checks import Failure, inverted_stem, precheck
-from quiztonic.generation.generator import DIFFICULTY_RUBRIC, rubric_version
+from quiztonic.generation.generator import (
+    DIFFICULTY_RUBRIC,
+    rubric_version,
+    system_rule_names,
+    system_sections,
+)
 from quiztonic.generation.planner import Slot, coverage_at_n
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.generation.verifier import gather_evidence
@@ -60,7 +68,7 @@ from quiztonic.ingestion.normalize import find_quote
 from quiztonic.ingestion.sources import ingest
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelOutputError, StructuredModel
-from quiztonic.llm.prompts import render_text
+from quiztonic.llm.prompts import expand, render_text
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
 from quiztonic.retrieval.index import PassageIndex
 
@@ -133,12 +141,31 @@ class Arm:
         return self.label.replace("/", "-")
 
 
-def prompt_text() -> str:
-    return PROMPT_PATH.read_text(encoding="utf-8")
+PRODUCT_SECTIONS = "$product_sections"
+
+
+def product_sections(settings: GenerationSettings | None = None) -> str:
+    """The rules the product's generation settings append to its system prompt (C-59).
+
+    The product's defaults unless ``settings`` is given. ``hard_grid`` changes the generator's
+    output schema, which the baseline's single call does not have: it is refused.
+    """
+    settings = settings or GenerationSettings()
+    if "hard_grid" in system_rule_names(settings):
+        raise ValueError("the plain-LLM baseline has no hard grid (C-53): turn hard_grid off")
+    return "\n\n".join(system_sections(settings))
+
+
+def prompt_text(settings: GenerationSettings | None = None) -> str:
+    """``baseline_prompt.md`` assembled: fragments included, the settings' rules in place."""
+    sections = product_sections(settings)
+    if "$" in sections:
+        raise ValueError("a product rule fragment holds a $, which the template would read")
+    return expand(PROMPT_PATH.read_text(encoding="utf-8")).replace(PRODUCT_SECTIONS, sections)
 
 
 def prompt_version() -> str:
-    """First 12 hex characters of the SHA-256 of ``baseline_prompt.md``."""
+    """First 12 hex characters of the SHA-256 of the assembled prompt (``prompt_text``)."""
     return hashlib.sha256(prompt_text().encode("utf-8")).hexdigest()[:12]
 
 

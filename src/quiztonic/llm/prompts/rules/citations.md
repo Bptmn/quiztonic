@@ -1,0 +1,1 @@
+8. Each citation is a quote copied verbatim, character for character, from one of the provided passages (no paraphrase, no ellipsis, no correction), 1 to 3 sentences long, with the `passage_id` it comes from. `supports_options` lists the 0-based indices of the options that quote justifies. Every correct option must be supported by at least one citation.

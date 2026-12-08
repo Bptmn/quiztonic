@@ -1,0 +1,4 @@
+2. Provide exactly 4 options of the same nature, grammatical form and length. The correct option must not be the longest, the most detailed or the most nuanced: if it needs a qualifier or a second clause, give every distractor a comparable one. The correct option must not repeat a distinctive word or phrase of the stem unless every option repeats it. When options combine two facts, balance them: each half appears in exactly two options, so that counting the halves cannot reveal the answer. Never use "all of the above" or "none of the above" (or equivalents in $language).
+3. For `single`, exactly one option is correct, and the 4 options are mutually exclusive answers to the stem.
+4. For `multiple`, at least 2 options are correct and at least 1 is incorrect. Do not write any "several answers" or "select all that apply" note in the stem: it is added later.
+5. `correct_indices` lists the 0-based indices of the correct options.
