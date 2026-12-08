@@ -21,7 +21,8 @@ from quiztonic.llm.prompts import fragment, render, with_system_section, with_us
 from quiztonic.retrieval.index import PassageIndex
 
 # Passages retrieved per option ("stem + option"), so that the verifier also sees the passages
-# that could make a distractor true, not only the ones the generator cited (§5.3).
+# that could make a distractor true, not only the ones the generator cited
+# (docs/retrieval.md#three-uses-of-search).
 EVIDENCE_K = 3
 
 
@@ -51,7 +52,8 @@ async def evidence_passage_ids(
     options: Sequence[str],
     k: int = EVIDENCE_K,
 ) -> list[str]:
-    """Top-``k`` passages of the whole document for each "stem + option" query (§5.3).
+    """Top-``k`` passages of the whole document for each "stem + option" query
+    (docs/retrieval.md#three-uses-of-search).
 
     Returns passage ids, deduplicated, in document order. All queries are embedded in one call.
     """
@@ -141,12 +143,12 @@ def aggregate(
 ) -> Outcome:
     """Combine option verdicts and criteria; the key check is computed here, not by the LLM.
 
-    The key passes when the options judged correct are exactly the declared key (rule (b), §9.3):
-    a distractor the verifier could not determine no longer rejects the question by itself, it is
-    returned in ``Outcome.undetermined`` for the blind check. A key option it could not determine
-    is not judged correct, so it still fails the key. ``strict`` is the earlier rule,
-    kept for the offline tools that compare with earlier reports: any undetermined option fails
-    the key and ``undetermined`` stays empty.
+    The key passes when the options judged correct are exactly the declared key (rule (b), C-26,
+    docs/verification.md#aggregation-in-code): a distractor the verifier could not determine does
+    not reject the question by itself, it is returned in ``Outcome.undetermined`` for the blind
+    check. A key option it could not determine is not judged correct, so it still fails the key.
+    ``strict`` is the pre-C-26 rule, used by the offline tools to stay comparable with their
+    earlier reports: any undetermined option fails the key and ``undetermined`` stays empty.
     """
     indexes = [verdict.index for verdict in verification.options]
     if sorted(indexes) != [0, 1, 2, 3]:

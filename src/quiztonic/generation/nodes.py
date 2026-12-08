@@ -375,7 +375,8 @@ def _result(state: SlotState, status: Literal["accepted", "failed"]) -> SlotResu
 
 
 async def accept(state: SlotState, runtime: Runtime[GenerationContext]) -> SlotState:
-    """Record the verified question, unless it duplicates one already accepted (§9.4).
+    """Record the verified question, unless it duplicates one already accepted
+    (docs/verification.md#duplicates).
 
     The duplicate check is best effort: when its embeddings call times out or fails, the
     question is accepted unchecked and the report warns (``duplicate_check_skipped``), rather

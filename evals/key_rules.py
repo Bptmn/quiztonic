@@ -292,6 +292,7 @@ def attempt_outcome(
             tally.missing_blind += blind_ok is None
         if blind_ok is None:
             return False, True
+    # rule is a KeyRule here (escalated rules were mapped to their base above); mypy cannot narrow
     return key_passes(rule, row.candidate["type"], verdict, blind_ok), bool(verdict.undetermined)  # type: ignore[arg-type]
 
 
@@ -536,7 +537,7 @@ def replay_items(
             plant_defects(
                 recorded,
                 docs,
-                list(order),  # type: ignore[arg-type]
+                list(order),  # type: ignore[arg-type]  # report kinds are DefectKind values
                 per_kind=report.per_kind or 50,
                 seed=report.seed or 0,
             )
@@ -671,7 +672,7 @@ def escalation_on_replays(
                 kept = second if strategy == "full_strict" or undetermined else first
                 count = escalated_tally if strategy == "escalate_blind" else None
             else:
-                rule, kept = strategy, first  # type: ignore[assignment]
+                rule, kept = strategy, first  # type: ignore[assignment]  # not escalated: a KeyRule
                 count = tally if strategy == "lenient_blind" else None
             passed, _ = judged_passes(
                 rule, item.type, item.candidate.correct_indices, kept, blind.get(key), count

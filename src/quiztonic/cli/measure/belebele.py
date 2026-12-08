@@ -144,7 +144,7 @@ def belebele_command(
             )
 
     inputs = {"model": settings.models.verification, "dataset": dataset}
-    with command_tracing(langsmith, root="bench belebele", inputs=inputs):
+    with command_tracing(langsmith, root="quality belebele", inputs=inputs):
         report = asyncio.run(_run())
     clean, planted = report.counts["clean"]["all"], report.counts["wrong_key"]["all"]
     typer.echo(f"Report written: {folder / report_stem(report)}.md (and the .json next to it)")

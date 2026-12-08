@@ -123,7 +123,8 @@ def send_review_feedback(trace_id: str, review_id: str, scores: Mapping[str, flo
     retention, which LangSmith bills as an extended trace.
     """
     client = get_cached_client()
-    project_id = _project_id(client, get_tracer_project())  # LangSmith wants it from now on
+    # create_feedback needs the run's project id (session_id)
+    project_id = _project_id(client, get_tracer_project())
     for name, score in scores.items():
         client.create_feedback(
             run_id=trace_id,

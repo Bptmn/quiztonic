@@ -154,7 +154,8 @@ def plan_slots(
 
 
 def passages_overlap(a: Passage, b: Passage) -> bool:
-    """Whether two passages share characters (neighbours of one section overlap, §4.4)."""
+    """Whether two passages share characters (neighbours of one section overlap,
+    docs/ingestion.md#sections-and-passages)."""
     return a.start < b.end and b.start < a.end
 
 

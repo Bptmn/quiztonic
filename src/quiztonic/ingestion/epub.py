@@ -121,6 +121,7 @@ _BLOCKS = frozenset(
 # Never text of the book: pictures, the navigation, ruby annotations, page-break markers.
 _SKIPPED = frozenset({"img", "image", "nav", "rt", "rp", "map", "audio", "video", "head"})
 _SPACES = re.compile(r"[ \t\f\v\u00a0]+")
+# Cap on a cell's ``colspan``: a hostile file cannot expand one cell into millions (N-14).
 _MAX_SPAN = 64
 _MAX_LIST_INDENT = 10
 _MAX_START = 1_000_000

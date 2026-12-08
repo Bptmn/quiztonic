@@ -1,4 +1,5 @@
-"""Final assembly: accepted questions to a quiz, slot results to a generation report (§9.5).
+"""Final assembly: accepted questions to a quiz, slot results to a generation report
+(docs/verification.md#assembly).
 
 Questions and the attempt count come from the run context (collector and budget), so that a
 quiz can still be assembled after a hard timeout, when the graph returned no ``results``.
@@ -28,7 +29,8 @@ MULTIPLE_SUFFIX: dict[Literal["fr", "en"], str] = {
     "en": " (select all that apply)",
 }
 CREDIT_LIMIT_WARNING = "credit_limit_reached"
-# Some question was accepted without the duplicate check, whose embeddings call failed (§9.4).
+# Some question was accepted without the duplicate check, whose embeddings call failed
+# (C-44, docs/verification.md#duplicates).
 DUPLICATE_CHECK_WARNING = "duplicate_check_skipped"
 _DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
 _TYPES: tuple[QuestionType, ...] = ("single", "multiple")

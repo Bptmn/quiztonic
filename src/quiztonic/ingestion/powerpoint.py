@@ -186,6 +186,7 @@ def _shape_lines(shape: BaseShape) -> list[str]:
             return markdown_table(rows)
         return []
     if shape.has_text_frame:
+        # BaseShape declares no text_frame; has_text_frame guarantees one
         return _lines(shape.text_frame)  # type: ignore[attr-defined]
     return []
 

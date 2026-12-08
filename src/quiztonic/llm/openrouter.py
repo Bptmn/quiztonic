@@ -41,6 +41,7 @@ logger = structlog.get_logger("quiztonic.llm")
 
 _PROGRAMMING_ERRORS = (ImportError, NameError, NotImplementedError, AssertionError)
 
+# docs/generation.md#temperatures
 GENERATION_TEMPERATURE = 0.7
 VERIFICATION_TEMPERATURE = 0.0
 JUDGE_TEMPERATURE = 0.0

@@ -153,7 +153,7 @@ def _too_many_lost(kept: list[int], lost: list[int], paged: PagedFormat) -> Quiz
 
 
 def normalize_ocr_text(transcript: str) -> str:
-    """A page transcript normalized like plain text: its line structure kept (C-32), then NFKC."""
+    """A page transcript normalized like plain text: its line structure kept (C-33), then NFKC."""
     return normalize_text(mark_text_line_breaks(transcript)).strip()
 
 

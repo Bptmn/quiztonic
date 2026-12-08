@@ -62,8 +62,8 @@ class ModelSettings(_NestedSettings):
     # Blind check of undetermined options (docs/verification.md#blind-check): a third family, unlike
     # both the generator and the verifier (evals/results/UNDETERMINED.md).
     blind: str = "deepseek/deepseek-v4-flash-0731"
-    # OCR of PDF pages without a usable text layer (docs/ingestion.md#pdf, C-36): any family, as
-    # long as the model reads images (checked against the catalog at startup).
+    # OCR of pages without a usable text layer (PDF, images, slides; docs/ingestion.md#pdf,
+    # C-36): any family, as long as the model reads images (checked against the catalog at startup).
     ocr: str = "google/gemini-3.1-flash-lite"
 
 
@@ -196,7 +196,8 @@ class GenerationSettings(_NestedSettings):
 
 
 class OcrSettings(_NestedSettings):
-    """OCR of PDF pages without a usable text layer by a vision model (docs/ingestion.md#pdf).
+    """OCR of pages without a usable text layer (PDF, images, slides) by a vision model
+    (docs/ingestion.md#pdf).
 
     ``budget_s`` bounds the whole OCR phase inside the request deadline: a page still running
     when it runs out is reported in ``ocr_failed_pages`` and the quiz is made from the rest.

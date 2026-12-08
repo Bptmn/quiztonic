@@ -232,7 +232,7 @@ def copied_run(text: str, sources: Sequence[str]) -> int:
 
     Exempt words (``_run_tokens``) do not count towards the run's length but do not break it.
     A medium question rephrases when its stem and correct option copy at most
-    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), C-48); a report indicator for now.
+    ``MEDIUM_COPIED_RUN_MAX`` words (feature (a), C-48); a report indicator, not a rejection rule.
     """
     words = _run_tokens(text)
     best = 0

@@ -4,10 +4,11 @@ The reference (``components/verifier/labels-final.json``, bench-v1 1.2.0) labels
 220 candidate questions true, false or undetermined, and says whether the cited passages support
 the options labelled true. It therefore covers two of the judge's five criteria:
 
-* ``key_exact``: a key option not true, or another option not false, is a defect (GUIDE §7, the
-  ``strict`` rule, which the judge applies since it recomputes the criterion from its option
-  verdicts). The ``lenient`` rule is the definition of docs/product.md#101-definitions: the options
-  true by the document are exactly the key, so an undetermined distractor is no defect.
+* ``key_exact``: a key option not true, or another option not false, is a defect (the
+  ``strict`` rule from before C-26, which the judge applies since it recomputes the criterion
+  from its option verdicts). The ``lenient`` rule is the definition of
+  docs/product.md#101-definitions: the options true by the document are exactly the key, so an
+  undetermined distractor is no defect.
 * ``faithfulness``: the cited passages do not support every true option (``support`` not
   ``yes``).
 
@@ -116,7 +117,7 @@ class CalibrationItem(BaseModel):
                 if label != "true":
                     return True
             elif criterion == "key_exact":
-                if label != "false":  # an undetermined distractor is a defect (GUIDE §7)
+                if label != "false":  # an undetermined distractor is a defect (strict rule)
                     return True
             elif label == "true":
                 # docs/product.md#101-definitions: only a true distractor breaks the key
@@ -553,7 +554,7 @@ def read_report(path: Path) -> CalibrationReport:
 
 
 _CRITERION_NAMES: dict[Criterion, str] = {
-    "key_exact": "Exact key (strict rule, GUIDE §7)",
+    "key_exact": "Exact key (strict rule, C-26)",
     "key_exact_lenient": "Exact key (docs/product.md#101-definitions definition)",
     "faithfulness": "Citation faithfulness",
 }

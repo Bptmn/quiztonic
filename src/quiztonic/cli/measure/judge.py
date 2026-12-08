@@ -194,7 +194,7 @@ def judge_calibrate_command(
             return write_reports(report, folder)
 
     inputs = {"model": settings.models.judge, "dataset": dataset, "split": split}
-    with command_tracing(langsmith, root="bench judge-calibrate", inputs=inputs):
+    with command_tracing(langsmith, root="quality judge-calibrate", inputs=inputs):
         written = asyncio.run(_run())
     typer.echo(f"Report written: {written} (and the .json next to it)")
 
