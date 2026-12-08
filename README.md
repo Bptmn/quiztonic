@@ -70,6 +70,7 @@ Quality is not asserted, it is measured, and the unflattering results are publis
 | Bench | What it measures | Cost |
 |---|---|---|
 | **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | about $0.08 (smoke) to $0.55 (dev) per run |
+| **Screening subset** (`--subset screen`) | 6 of the 16 `dev` documents, chosen to cover lengths, languages and genres. A first filter for model swaps and big prompt changes: only a clear trend goes on to full `dev`, where the response cache replays the 6 documents already paid for. | about $0.16 per run |
 | **Reading bench** ([`evals/datasets/corpus/`](evals/datasets/corpus/README.md)) | Reads files in every supported format, with no model, and flags any change in the extracted text. | free, offline |
 
 Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays model calls already paid for, and every conclusion lives in a dated report in [`evals/results/`](evals/results/README.md).
@@ -109,13 +110,13 @@ Bold: the best value, when the gap is larger than the noise of one run (about ±
 
 What it does not show, measured too:
 - **Correct answers:** with the full rules every model writes correct, well-cited questions; the judge on 20 questions sees no gap, so a gain from verification on correctness is **not proven**.
-- **Plausible wrong answers:** a model that sees only the options guesses 84 % of QuizTonic's questions, against 75 % for Opus's. A stronger generator writes harder distractors: that is the next lever to work on.
+- **Plausible wrong answers:** a model that sees only the options guesses 84 % of QuizTonic's questions, against 75 % for Opus's. A gap a little beyond the noise of one test, and it does not come from the generator's size: inside the pipeline, Mistral Large 4 and DeepSeek V4 Pro leave guessability exactly where Haiku is (79 % on the screening documents, [GENERATOR_SCREEN.md](evals/results/bench-v1/GENERATOR_SCREEN.md)).
 
 **Known weaknesses**, measured:
 
 - **Hard questions** cite two distinct passages, as required, but only about 8 % need genuine multi-step reasoning.
 - **Quotes do not fully prove the answer** in about 10 % of hard questions, down from 30 % with the current generation rule; the target is 3 %.
-- **Easy questions are guessable**: about 8 in 10 can be answered from the options alone.
+- **Questions are guessable**: about 8 in 10 can be answered from the options alone, mostly because on real-world documents the right answer is the only plausible one. Neither a bigger generator nor a prompt rule against it lowered that share (screened on 2026-12-08, 4 times the cost for no gain), so Haiku stays the generator.
 
 Current figures and pending decisions: [docs/status.md](docs/status.md).
 
