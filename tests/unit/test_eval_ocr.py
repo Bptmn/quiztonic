@@ -99,11 +99,6 @@ def test_vector_text_pdf_has_no_text_layer_but_a_truth():
     assert "Second paragraphe." in truth[1]
 
 
-@pytest.fixture
-def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
-
-
 def case(truth: dict[int, str] | None = None) -> OcrCase:
     return OcrCase(
         id="drawn",

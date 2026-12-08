@@ -30,12 +30,11 @@ from evals.bench.annotate import (
     verifier_scores,
 )
 from evals.bench.compare import IncomparableRuns, compare, to_markdown
-from evals.bench.ingestion import IngestionPin, current, run_pin, texts_digest
+from evals.bench.ingestion import current, run_pin, texts_digest
 from evals.bench.integrity import core_digest, record, seal, verify
 from evals.bench.manifest import BenchManifest, Benchmark
 from evals.bench.run import (
     BenchRun,
-    Pins,
     SplitReadRefused,
     _ingestion_line,
     append_history,
@@ -46,9 +45,10 @@ from evals.bench.run import (
     run_stem,
 )
 from evals.bench.variants import docx_file, html_page, markdown_from_text, parse_markdown, pptx_file
-from evals.report import AttemptRow, DocumentReport, SlotRecord, build_report
+from evals.report import AttemptRow, SlotRecord
 from evals.runner import config_hash
 from quiztonic.config import Settings
+from tests.support.bench import DOCS, bench_doc, bench_run
 
 PLACEHOLDER = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 TEXT = "Un cours de test. " * 60
@@ -273,65 +273,9 @@ def test_core_digest_ignores_descriptions_but_not_options(bench: Benchmark) -> N
 # --- runs, history and comparison -----------------------------------------------------------
 
 
-def _doc(doc_id: str, *, delivery: float, coverage: float = 1.0, judged: int = 0) -> DocumentReport:
-    requested = 10
-    delivered = round(delivery * requested)
-    return DocumentReport(
-        id=doc_id,
-        language="fr",
-        format="text",
-        requested=requested,
-        delivered=delivered,
-        cost_by_task={"generation": 0.03},
-        latency_s=40.0,
-        metrics={
-            "delivery_rate": delivery,
-            "coverage": coverage,
-            "citations_valid": 1.0,
-            "first_pass_rejection_rate": 0.2,
-            "cost_per_delivered_usd": 0.03 / max(delivered, 1),
-        },
-        judge={"key_exact": 0.9} if judged else {},
-        judged=judged,
-    )
-
-
-def _pin(texts: dict[str, str]) -> IngestionPin:
-    return IngestionPin(sha256=texts_digest(texts), texts=texts)
-
-
-def _run(
-    documents: list[DocumentReport],
-    *,
-    core: str = "c" * 64,
-    tier: str = "dev",
-    config: str = "cfg1",
-    ingestion: dict[str, str] | None = None,
-) -> BenchRun:
-    pins = Pins(
-        bench="bench-v1", version="1.0.0", manifest_sha256="m" * 64, sums_sha256="s" * 64,
-        core_sha256=core, commit="0123456789abcdef", dirty=False, tier=tier,
-        documents=[d.id for d in documents], config_hash=config, models={"generation": "x/y"},
-        reasoning={}, prompt_versions={"generate": "v1"}, seed=12, judge=False,
-        started_at="2026-12-03T10:00:00+00:00",
-        ingestion=_pin(ingestion) if ingestion is not None else None,
-    )  # fmt: skip
-    report = build_report(
-        suite="bench-v1:dev", day=date(2026, 12, 3), config_hash=config,
-        models=pins.models, prompt_versions=pins.prompt_versions, documents=documents,
-        judge_skipped=True,
-    )  # fmt: skip
-    return BenchRun(
-        pins=pins, budget_usd=1.0, spent_usd=0.15, stopped_for_budget=False, report=report
-    )
-
-
-DOCS = ("a", "b", "c", "d", "e")
-
-
 def test_compare_flags_a_consistent_regression(bench: Benchmark) -> None:
-    baseline = [_run([_doc(d, delivery=1.0) for d in DOCS])]
-    candidate = [_run([_doc(d, delivery=0.9) for d in DOCS], config="cfg2")]
+    baseline = [bench_run([bench_doc(d, delivery=1.0) for d in DOCS])]
+    candidate = [bench_run([bench_doc(d, delivery=0.9) for d in DOCS], config="cfg2")]
     result = compare(bench.manifest, baseline, candidate)
     verdicts = {m.metric: m.verdict for m in result.metrics}
     assert verdicts["delivery_rate"] == "regression"
@@ -342,15 +286,15 @@ def test_compare_flags_a_consistent_regression(bench: Benchmark) -> None:
 
 
 def test_compare_asks_for_more_runs_when_noise_hides_the_change(bench: Benchmark) -> None:
-    baseline = [_run([_doc(d, delivery=1.0) for d in DOCS])]
+    baseline = [bench_run([bench_doc(d, delivery=1.0) for d in DOCS])]
     noisy = [1.0, 0.7, 1.0, 1.0, 0.9]
-    candidate = [_run([_doc(d, delivery=v) for d, v in zip(DOCS, noisy, strict=True)])]
+    candidate = [bench_run([bench_doc(d, delivery=v) for d, v in zip(DOCS, noisy, strict=True)])]
     verdicts = {m.metric: m.verdict for m in compare(bench.manifest, baseline, candidate).metrics}
     assert verdicts["delivery_rate"] == "inconclusive"
 
 
 def test_compare_passes_identical_runs_and_checks_hard_gates(bench: Benchmark) -> None:
-    runs = [_run([_doc(d, delivery=0.9) for d in DOCS])]
+    runs = [bench_run([bench_doc(d, delivery=0.9) for d in DOCS])]
     result = compare(bench.manifest, runs, runs)
     assert result.same_configuration
     assert all(m.verdict in ("stable", "not measured") for m in result.metrics)
@@ -360,20 +304,24 @@ def test_compare_passes_identical_runs_and_checks_hard_gates(bench: Benchmark) -
 
 
 def test_compare_refuses_other_cores_and_tiers(bench: Benchmark) -> None:
-    baseline = [_run([_doc("a", delivery=1.0)])]
+    baseline = [bench_run([bench_doc("a", delivery=1.0)])]
     with pytest.raises(IncomparableRuns, match="cores"):
-        compare(bench.manifest, baseline, [_run([_doc("a", delivery=1.0)], core="d" * 64)])
+        compare(
+            bench.manifest, baseline, [bench_run([bench_doc("a", delivery=1.0)], core="d" * 64)]
+        )
     with pytest.raises(IncomparableRuns, match="tiers"):
-        compare(bench.manifest, baseline, [_run([_doc("a", delivery=1.0)], tier="smoke")])
+        compare(bench.manifest, baseline, [bench_run([bench_doc("a", delivery=1.0)], tier="smoke")])
 
 
 TEXTS = {d: f"{d}" * 64 for d in DOCS}
 
 
 def test_compare_refuses_runs_that_read_different_text(bench: Benchmark) -> None:
-    baseline = [_run([_doc(d, delivery=1.0) for d in DOCS], ingestion=TEXTS)]
+    baseline = [bench_run([bench_doc(d, delivery=1.0) for d in DOCS], ingestion=TEXTS)]
     moved = {**TEXTS, "b": "f" * 64, "d": "error:empty_document"}
-    candidate = [_run([_doc(d, delivery=1.0) for d in DOCS], ingestion=moved, config="cfg2")]
+    candidate = [
+        bench_run([bench_doc(d, delivery=1.0) for d in DOCS], ingestion=moved, config="cfg2")
+    ]
     with pytest.raises(IncomparableRuns, match=r"different text.* 2 document\(s\) \(b, d\)"):
         compare(bench.manifest, baseline, candidate)
     # Repeats of one side must agree too: their averages would mix two texts.
@@ -382,13 +330,13 @@ def test_compare_refuses_runs_that_read_different_text(bench: Benchmark) -> None
 
 
 def test_compare_checks_the_text_read_or_says_it_cannot(bench: Benchmark) -> None:
-    pinned = [_run([_doc(d, delivery=1.0) for d in DOCS], ingestion=TEXTS)]
+    pinned = [bench_run([bench_doc(d, delivery=1.0) for d in DOCS], ingestion=TEXTS)]
     same = compare(bench.manifest, pinned, pinned)
     assert same.ingestion_sha256 == texts_digest(TEXTS)
     assert same.unpinned_ingestion == 0
     assert "Read text: identical on both sides" in to_markdown(same, ["base"], ["cand"])
 
-    older = [_run([_doc(d, delivery=1.0) for d in DOCS])]  # recorded before the pin
+    older = [bench_run([bench_doc(d, delivery=1.0) for d in DOCS])]  # recorded before the pin
     mixed = compare(bench.manifest, older, pinned)
     assert mixed.ingestion_sha256 is None
     assert mixed.unpinned_ingestion == 1
@@ -400,7 +348,9 @@ def test_compare_checks_the_text_read_or_says_it_cannot(bench: Benchmark) -> Non
 def test_runs_recorded_before_the_ingestion_pin_still_load(tmp_path: Path) -> None:
     from evals.bench.run import load_run
 
-    data = _run([_doc("a", delivery=1.0)], ingestion={"a": "a" * 64}).model_dump(mode="json")
+    data = bench_run([bench_doc("a", delivery=1.0)], ingestion={"a": "a" * 64}).model_dump(
+        mode="json"
+    )
     del data["pins"]["ingestion"]
     path = tmp_path / "old.json"
     path.write_text(json.dumps(data), encoding="utf-8")
@@ -435,10 +385,10 @@ def test_compare_command_refuses_or_warns_on_the_text_read(tmp_path: Path) -> No
         path.write_text(run.model_dump_json(), encoding="utf-8")
         return str(path)
 
-    docs = [_doc(d, delivery=1.0) for d in DOCS]
-    base = write("base", _run(docs, ingestion=TEXTS))
-    moved = write("moved", _run(docs, ingestion={**TEXTS, "a": "f" * 64}))
-    older = write("older", _run(docs))
+    docs = [bench_doc(d, delivery=1.0) for d in DOCS]
+    base = write("base", bench_run(docs, ingestion=TEXTS))
+    moved = write("moved", bench_run(docs, ingestion={**TEXTS, "a": "f" * 64}))
+    older = write("older", bench_run(docs))
 
     refused = CliRunner().invoke(
         cli_module.app, ["bench", "compare", "--baseline", base, "--candidate", moved]
@@ -455,7 +405,7 @@ def test_compare_command_refuses_or_warns_on_the_text_read(tmp_path: Path) -> No
 
 
 def test_run_stem_names_tier_config_judge_and_repeat() -> None:
-    pins = _run([_doc("a", delivery=1.0)]).pins
+    pins = bench_run([bench_doc("a", delivery=1.0)]).pins
     assert run_stem(pins, date(2026, 12, 3), None) == "2026-12-03_dev_cfg1_nojudge"
     assert run_stem(pins, date(2026, 12, 3), 2) == "2026-12-03_dev_cfg1_nojudge_r2"
 
@@ -467,7 +417,7 @@ def test_test_split_needs_a_reason_and_has_a_read_budget(bench: Benchmark, tmp_p
         check_test_read(bench, "test", None, results)
     check_test_read(bench, "full", "nouveau modèle", results)
     for n in range(2):
-        run = _run([_doc("c", delivery=1.0)], tier="test")
+        run = bench_run([bench_doc("c", delivery=1.0)], tier="test")
         append_history(bench, {**_history(run), "run": f"r{n}"}, results)
     with pytest.raises(SplitReadRefused, match="2 test reads"):
         check_test_read(bench, "test", "encore", results)
@@ -481,7 +431,7 @@ def _history(run: BenchRun) -> dict[str, Any]:
 
 def test_history_and_reference(bench: Benchmark, tmp_path: Path) -> None:
     results = tmp_path / "results"
-    append_history(bench, _history(_run([_doc(d, delivery=1.0) for d in DOCS])), results)
+    append_history(bench, _history(bench_run([bench_doc(d, delivery=1.0) for d in DOCS])), results)
     rows = read_history(bench, results)
     assert rows[0]["delivered"] == 50
     assert rows[0]["reference"] is False
@@ -501,7 +451,10 @@ def test_estimate_uses_the_last_run_of_the_same_configuration(
     default = estimate(bench, "dev", judge=False, settings=settings, results_dir=results)
     assert default.questions == 8
     assert default.total_usd == pytest.approx(8 * 0.0035)
-    row = {**_history(_run([_doc("a", delivery=1.0)])), "config_hash": config_hash(settings)}
+    row = {
+        **_history(bench_run([bench_doc("a", delivery=1.0)])),
+        "config_hash": config_hash(settings),
+    }
     row.update(generation_cost_usd=0.10, delivered=10)
     append_history(bench, row, results)
     measured = estimate(bench, "dev", judge=True, settings=settings, results_dir=results)
@@ -544,7 +497,7 @@ def test_agreement_and_verifier_scores() -> None:
 def _annotation_run() -> BenchRun:
     documents = []
     for doc_id in DOCS:
-        doc = _doc(doc_id, delivery=1.0)
+        doc = bench_doc(doc_id, delivery=1.0)
         doc.questions = [
             {"id": f"{doc_id}-q{k}", "type": "single", "stem": f"Q{k}", "options": ["x", "y"],
              "correct_indices": [0], "citations": [{"quote": "x"}]}
@@ -570,7 +523,7 @@ def _annotation_run() -> BenchRun:
             for k, code in enumerate(["key_exact", "answer_unsupported", "citation_invalid"])
         ]
         documents.append(doc)
-    return _run(documents)
+    return bench_run(documents)
 
 
 def test_select_items_balances_verdicts_and_hides_the_key() -> None:
@@ -703,7 +656,7 @@ def test_component_commands_read_benchmark_runs(bench: Benchmark, tmp_path: Path
     entries = load_manifest("bench-v1:dev", datasets)
     assert [e.id for e in entries] == ["a", "b", "c"]
     assert entries[0].path == "documents/a/text.txt"
-    run = _run([_doc(d, delivery=1.0) for d in DOCS])
+    run = bench_run([bench_doc(d, delivery=1.0) for d in DOCS])
     path = tmp_path / "run.json"
     path.write_text(run.model_dump_json(), encoding="utf-8")
     assert read_report(path) == run.report
@@ -769,7 +722,7 @@ async def test_run_tier_records_a_run_with_its_pins(
     import quiztonic.wiring as wiring_module
     from evals.bench.run import BudgetExceeded, load_run, run_tier
     from quiztonic.llm.catalog import CatalogCheck
-    from tests.graph.conftest import SECTIONS, markdown_course
+    from tests.support.course import SECTIONS, markdown_course
     from tests.support.service import CostedEmbeddings, build_service
 
     settings = Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])

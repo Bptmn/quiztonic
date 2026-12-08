@@ -11,13 +11,13 @@ from quiztonic.ingestion.web import PageFetcher
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.service import QuizService
-from tests.graph.test_graph import always_pass, always_valid, blind_none_defensible
 from tests.support.fakes import (
     FakeEmbeddings,
     Script,
     ScriptedStructuredModel,
     ScriptedVisionModel,
 )
+from tests.support.graph import always_pass, always_valid, blind_none_defensible
 
 
 def _request_tracker() -> CostTracker | None:

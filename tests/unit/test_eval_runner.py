@@ -19,16 +19,11 @@ from evals.runner import _Evaluator, config_hash, load_manifest, prompt_versions
 from quiztonic.config import Settings
 from quiztonic.llm.port import StructuredModel
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
-from tests.graph.test_graph import always_invalid_quote, always_pass
 from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
+from tests.support.graph import always_invalid_quote, always_pass
 from tests.support.service import CostedEmbeddings, CostedModel, build_service
 
 TODAY = date(2026, 11, 27)
-
-
-@pytest.fixture
-def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
 
 
 def _judge() -> StructuredModel:
@@ -45,7 +40,7 @@ async def _evaluate(
     embeddings: TrackableEmbeddings | None = None,
 ) -> SuiteReport:
     """Evaluate every document of the ``mini`` test dataset, as ``evals.bench.run`` does."""
-    from tests.graph.test_graph import always_valid
+    from tests.support.graph import always_valid
 
     service = (
         build_service(settings, gen=gen or always_valid)
@@ -133,7 +128,7 @@ async def test_failing_document_is_recorded_and_does_not_abort(
 
 
 async def test_rejections_by_reason_are_aggregated(settings: Settings, datasets: Path) -> None:
-    from tests.graph.test_graph import valid_except_in
+    from tests.support.graph import valid_except_in
 
     # The first passage always yields an invalid quote, other passages are fine.
     report = await _run(settings, datasets, gen=valid_except_in({"p-0001"}))
@@ -246,7 +241,7 @@ def _write_manifest_options(datasets: Path, options: dict[str, Any]) -> None:
 
 
 def _fail_once_on_difficulty() -> Any:
-    from tests.graph.test_graph import verdict
+    from tests.support.graph import verdict
 
     seen: list[int] = []
 

@@ -1,5 +1,4 @@
 import asyncio
-import re
 from collections import defaultdict
 from collections.abc import Callable, Sequence
 
@@ -11,236 +10,44 @@ from pydantic import BaseModel, SecretStr
 
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
-from quiztonic.domain.options import QuestionType
 from quiztonic.generation import generator as generator_module
 from quiztonic.generation import graph as graph_module
 from quiztonic.generation.graph import build_graph
 from quiztonic.generation.planner import build_zones, overlapping_neighbours
 from quiztonic.generation.runtime import AttemptBudget
 from quiztonic.generation.schemas import (
-    BlindOption,
-    BlindSolution,
     CandidateQuestion,
-    CriterionVerdict,
-    OptionVerdict,
-    Verification,
 )
 from quiztonic.llm.openrouter import OpenRouterStructuredModel
 from quiztonic.llm.port import ModelOutputError, T
-from tests.graph.conftest import (
-    SECTIONS,
-    FakeClock,
-    GraphRunner,
-    finish,
-    ingest_markdown,
-    markdown_course,
-)
+from tests.support.course import SECTIONS, FakeClock, ingest_markdown, markdown_course
 from tests.support.fakes import (
     Script,
     ScriptedStructuredModel,
     candidate_from_prompt,
     prompt_passages,
-    requested_type,
     slot_number,
 )
-
-Outcome = BaseModel | Exception
-
-# --- scripted generators -------------------------------------------------------------------
-
-
-def valid(
-    messages: Sequence[BaseMessage], tags: Sequence[str], variant: int | None = None
-) -> CandidateQuestion:
-    question_type: QuestionType = requested_type(messages)
-    return candidate_from_prompt(
-        messages,
-        type=question_type,
-        n_correct=2 if question_type == "multiple" else 1,
-        variant=slot_number(tags) if variant is None else variant,
-    )
-
-
-def always_valid(
-    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-) -> Outcome:
-    return valid(messages, tags)
-
-
-def always_invalid_quote(
-    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-) -> Outcome:
-    candidate = valid(messages, tags)
-    citation = candidate.citations[0].model_copy(update={"quote": "Cette phrase n'existe pas."})
-    return candidate.model_copy(update={"citations": [citation]})
-
-
-def valid_except_in(passage_ids: set[str]) -> Script:
-    """Invalid quote whenever the prompt's first main passage is one of ``passage_ids``."""
-
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        if prompt_passages(messages)[0][0] in passage_ids:
-            return always_invalid_quote(schema, messages, tags)
-        return always_valid(schema, messages, tags)
-
-    return script
-
-
-def valid_only_for_slots(slot_ids: set[str]) -> Script:
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        if f"s-{slot_number(tags):02d}" in slot_ids:
-            return always_valid(schema, messages, tags)
-        return always_invalid_quote(schema, messages, tags)
-
-    return script
-
-
-def valid_but_clock_jumps(clock: FakeClock, seconds: float) -> Script:
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        clock.advance(seconds)
-        return always_valid(schema, messages, tags)
-
-    return script
-
-
-def raise_(exc: Exception) -> Script:
-    return lambda schema, messages, tags: exc
-
-
-def same_question_every_time() -> Script:
-    first: list[CandidateQuestion] = []
-
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        if not first:
-            first.append(valid(messages, tags, variant=0))
-        return first[0]
-
-    return script
-
-
-def first_call_per_slot(first: Callable[[int], Outcome], then: Script) -> Script:
-    """Return ``first(slot_number)`` on a slot's first call, then defer to ``then``."""
-    seen: set[int] = set()
-
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        number = slot_number(tags)
-        if number not in seen:
-            seen.add(number)
-            return first(number)
-        return then(schema, messages, tags)
-
-    return script
-
-
-def recording(script: Script, into: dict[int, list[Sequence[BaseMessage]]]) -> Script:
-    def wrapper(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        into[slot_number(tags)].append(messages)
-        return script(schema, messages, tags)
-
-    return wrapper
-
-
-_PREVIOUS = "Previous attempt (empty on the first attempt):"
-_REASONS = "Reasons the previous attempt was rejected (empty on the first attempt):"
-
-
-def regeneration_input(messages: Sequence[BaseMessage]) -> str:
-    """Return the previous attempt and rejection reasons of a generation prompt, stripped."""
-    tail = str(messages[-1].content).split(_PREVIOUS)[1].split("Write the question now")[0]
-    previous, reasons = tail.split(_REASONS)
-    return (previous.strip() + "\n" + reasons.strip()).strip()
-
-
-# --- scripted verifiers --------------------------------------------------------------------
-
-_DECLARED_KEY = re.compile(r"Correct indices: \[([\d, ]*)\]")
-
-
-def declared_key(messages: Sequence[BaseMessage]) -> set[int]:
-    match = _DECLARED_KEY.search(str(messages[-1].content))
-    assert match is not None, "the verification prompt must state the declared key"
-    return {int(part) for part in match.group(1).split(",") if part.strip()}
-
-
-def verdict(messages: Sequence[BaseMessage], failing: Sequence[str] = ()) -> Verification:
-    key = declared_key(messages)
-
-    def criterion(name: str) -> CriterionVerdict:
-        return CriterionVerdict(passed=name not in failing, rationale=f"{name} rationale")
-
-    return Verification(
-        options=[
-            OptionVerdict(
-                index=i,
-                status="correct" if i in key else "incorrect",
-                evidence_passage_ids=[],
-                rationale="checked",
-            )
-            for i in range(4)
-        ],
-        faithfulness=criterion("faithfulness"),
-        distractors_plausible=criterion("distractors_plausible"),
-        difficulty_matches=criterion("difficulty_matches"),
-        self_contained=criterion("self_contained"),
-    )
-
-
-def always_pass(
-    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-) -> Outcome:
-    return verdict(messages)
-
-
-def blind_solution(defensible: Sequence[int] = ()) -> BlindSolution:
-    """The blind solver's answer, by shown index (the options it sees are shuffled)."""
-    return BlindSolution(
-        options=[
-            BlindOption(index=i, defensible=i in defensible, rationale=f"shown option {i}")
-            for i in range(4)
-        ]
-    )
-
-
-def blind_none_defensible(
-    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-) -> Outcome:
-    return blind_solution()
-
-
-def always_fail(
-    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-) -> Outcome:
-    return verdict(messages, failing=("faithfulness",))
-
-
-def fail_first_time_per_slot() -> Script:
-    seen: set[int] = set()
-
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> Outcome:
-        number = slot_number(tags)
-        if number not in seen:
-            seen.add(number)
-            return verdict(messages, failing=("distractors_plausible",))
-        return verdict(messages)
-
-    return script
-
-
-# --- brief scenarios -----------------------------------------------------------------------
+from tests.support.graph import (
+    GraphRunner,
+    Outcome,
+    always_fail,
+    always_invalid_quote,
+    always_pass,
+    always_valid,
+    fail_first_time_per_slot,
+    finish,
+    first_call_per_slot,
+    raise_,
+    recording,
+    regeneration_input,
+    same_question_every_time,
+    valid,
+    valid_but_clock_jumps,
+    valid_except_in,
+    valid_only_for_slots,
+    verdict,
+)
 
 
 async def test_all_accepted_first_try(run: GraphRunner) -> None:

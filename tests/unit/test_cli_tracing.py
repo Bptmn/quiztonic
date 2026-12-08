@@ -25,8 +25,8 @@ import quiztonic.observability.logging as logging_module
 import quiztonic.wiring as wiring_module
 from evals.runner import _Evaluator, load_manifest
 from quiztonic.config import Settings
-from tests.graph.test_graph import always_pass
 from tests.support.cli import patch_measure_settings
+from tests.support.graph import always_pass
 from tests.support.service import CostedEmbeddings, TracedModel, build_service
 from tests.support.tracing import capture_runs
 
