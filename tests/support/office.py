@@ -60,7 +60,9 @@ def table(rows: list[list[str]]) -> str:
     return f"<w:tbl><w:tblPr/>{body}</w:tbl>"
 
 
-def _add_part(parts: dict[str, bytes], name: str, content_type: str, rel_type: str, xml: str):
+def _add_part(
+    parts: dict[str, bytes], name: str, content_type: str, rel_type: str, xml: str
+) -> None:
     parts[f"word/{name}"] = (_DECL + xml).encode()
     rels = parts["word/_rels/document.xml.rels"].decode()
     rel = f'<Relationship Id="rIdTest{len(parts)}" Type="{_REL}/{rel_type}" Target="{name}"/>'
@@ -157,11 +159,15 @@ def presentation() -> pptx.presentation.Presentation:
     return pptx.Presentation()
 
 
-def slide_with(prs: pptx.presentation.Presentation, title: str | None = None, layout: int = 5):
+def slide_with(
+    prs: pptx.presentation.Presentation, title: str | None = None, layout: int = 5
+) -> pptx.slide.Slide:
     """A slide on layout 5 (title only) or 6 (blank), its title set when given."""
-    slide = prs.slides.add_slide(prs.slide_layouts[layout])
+    slide: pptx.slide.Slide = prs.slides.add_slide(prs.slide_layouts[layout])
     if title is not None:
-        slide.shapes.title.text = title
+        shape = slide.shapes.title
+        assert shape is not None, f"layout {layout} has no title placeholder"
+        shape.text = title
     return slide
 
 

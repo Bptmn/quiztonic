@@ -15,8 +15,8 @@ from langchain_openrouter import ChatOpenRouter
 from pydantic import SecretStr
 
 from quiztonic.llm.openrouter import CostedChatOpenRouter, with_cost
+from tests.support.openrouter import COMPLETIONS, ask, completion, model
 from tests.support.tracing import capture_runs
-from tests.unit.test_llm_cache import COMPLETIONS, ask, completion, model
 
 
 def _llm_usage(updated: list[dict[str, Any]]) -> list[dict[str, Any]]:

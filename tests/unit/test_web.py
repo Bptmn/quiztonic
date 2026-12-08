@@ -3,6 +3,7 @@ fake resolver, respx in front of httpcore, httpcore's mock backend, and every so
 
 import gzip
 import ipaddress
+import random
 import socket
 import zlib
 from collections.abc import Iterator
@@ -463,3 +464,104 @@ async def test_a_body_trickled_slowly_hits_the_total_limit() -> None:
     )
     with pytest.raises(UrlTimeout):
         await fetch.fetch("https://cours.example.org/")
+
+
+# --- failure branches: next address, broken connections, compressed size, bad redirects -----
+
+SECOND = "93.184.215.15"
+
+
+class RefusingBackend(RecordingBackend):
+    """Refuses the connection to every address in ``down``; answers ``buffer`` on the others."""
+
+    def __init__(self, buffer: list[bytes], down: set[str]) -> None:
+        super().__init__(buffer)
+        self.down = down
+
+    async def connect_tcp(
+        self,
+        host: str,
+        port: int,
+        timeout: float | None = None,  # noqa: ASYNC109 - httpcore's interface
+        local_address: str | None = None,
+        socket_options: Any = None,
+    ) -> httpcore.AsyncNetworkStream:
+        if host in self.down:
+            self.connections.append((host, port))
+            raise httpcore.ConnectError(f"{host} refused the connection")
+        return await super().connect_tcp(host, port, timeout, local_address, socket_options)
+
+
+async def test_a_refused_address_falls_back_to_the_next_checked_one() -> None:
+    backend = RefusingBackend(http_response("200 OK", HTML_TYPE, HTML), down={PUBLIC})
+    resolver = dns(cours_example_org=[PUBLIC, SECOND])
+    page = await PageFetcher(WebSettings(), resolver=resolver, backend=backend).fetch(
+        "https://cours.example.org/"
+    )
+    assert page.body == HTML
+    assert backend.connections == [(PUBLIC, 443), (SECOND, 443)]
+
+
+async def test_every_address_refused_is_a_fetch_failure() -> None:
+    backend = RefusingBackend([], down={PUBLIC, SECOND})
+    resolver = dns(cours_example_org=[PUBLIC, SECOND])
+    with capture_logs() as logs, pytest.raises(UrlFetchFailed, match="could not be fetched"):
+        await PageFetcher(WebSettings(), resolver=resolver, backend=backend).fetch(
+            "https://cours.example.org/"
+        )
+    assert backend.connections == [(PUBLIC, 443), (SECOND, 443)]
+    assert [entry["event"] for entry in logs] == ["web_page_failed"]
+
+
+async def test_an_answer_that_is_not_http_is_a_fetch_failure() -> None:
+    backend = RecordingBackend([b"SSH-2.0-OpenSSH_9.6\r\n\r\n"])
+    fetch = PageFetcher(WebSettings(), resolver=dns(cours_example_org=PUBLIC), backend=backend)
+    with pytest.raises(UrlFetchFailed, match="could not be fetched"):
+        await fetch.fetch("https://cours.example.org/")
+
+
+def http_stream(headers: dict[str, str], body: bytes) -> list[bytes]:
+    """A response without Content-Length: the body runs to the end of the connection."""
+    lines = ["HTTP/1.1 200 OK", "Connection: close"]
+    lines += [f"{name}: {value}" for name, value in headers.items()]
+    head = ("\r\n".join(lines) + "\r\n\r\n").encode()
+    return [head] + [body[k : k + 65_536] for k in range(0, len(body), 65_536)]
+
+
+async def test_a_compressed_body_above_the_cap_is_cut_on_the_bytes_received() -> None:
+    # Random bytes do not compress: the gzip stream itself is above 1 MB, and no length is given.
+    noise = random.Random(7).randbytes(1024 * 1024 + 4096)  # noqa: S311 - test data, seeded
+    sent = gzip.compress(noise)
+    assert len(sent) > 1024 * 1024
+    backend = RecordingBackend(http_stream({**HTML_TYPE, "Content-Encoding": "gzip"}, sent))
+    fetch = PageFetcher(
+        WebSettings(max_mb=1), resolver=dns(cours_example_org=PUBLIC), backend=backend
+    )
+    with pytest.raises(PayloadTooLarge, match="above the maximum of 1 MB"):
+        await fetch.fetch("https://cours.example.org/")
+
+
+@pytest.mark.parametrize(
+    "location",
+    [
+        "https://cours.example.org\\evil",  # a backslash, read as a slash by some parsers
+        "https://[::1/",  # not a URL: httpx refuses it
+        "//[zz]/",  # an IPv6 host that is not one
+        "https://cours.example.org/" + "a" * 2048,  # longer than any address accepted
+    ],
+    ids=["backslash", "unparsable", "bad-ipv6", "too-long"],
+)
+async def test_an_invalid_redirect_target_is_a_fetch_failure(location: str) -> None:
+    backend = RecordingBackend(http_response("302 Found", {"Location": location}))
+    fetch = PageFetcher(WebSettings(), resolver=dns(cours_example_org=PUBLIC), backend=backend)
+    with pytest.raises(UrlFetchFailed, match="redirects to an invalid address"):
+        await fetch.fetch("https://cours.example.org/")
+    assert backend.connections == [(PUBLIC, 443)]
+
+
+async def test_a_control_character_in_a_redirect_target_is_refused(
+    web: respx.MockRouter,
+) -> None:
+    web.get("https://cours.example.org/").respond(302, headers={"Location": "http://a\x01b/"})
+    with pytest.raises(UrlFetchFailed, match="redirects to an invalid address"):
+        await fetcher().fetch("https://cours.example.org/")

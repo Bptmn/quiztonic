@@ -13,7 +13,7 @@ from quiztonic.generation.schemas import (
     HardCandidateQuestion,
     PlannedDistractor,
 )
-from tests.unit.test_checks import SLOT_HARD, _make_doc, _overlapping, run
+from tests.support.checks import SLOT_HARD, make_doc, overlapping, run_checks
 
 KEY = "L'ATP produite sert à assembler les protéines"
 CROSSED_A = "L'ATP produite sert à copier l'ADN"  # agrees with fact A, wrong by fact B
@@ -53,8 +53,8 @@ def _grid(**overrides: Any) -> HardCandidateQuestion:
 
 
 def _check(candidate: CandidateQuestion, doc: Document | None = None) -> Failure | None:
-    document = doc or _make_doc()
-    citations = run(candidate, document, slot=SLOT_HARD)
+    document = doc or make_doc()
+    citations = run_checks(candidate, document, slot=SLOT_HARD)
     assert isinstance(citations, list), citations  # every case passes the ordinary prechecks
     assert all(isinstance(c, Citation) for c in citations)
     return hard_grid(candidate, document, citations)
@@ -103,7 +103,7 @@ def test_facts_from_overlapping_neighbours_are_refused() -> None:
     ]
     candidate = _grid(fact_b=fact_b, citations=citations)
     assert _check(candidate) is None  # p-0001 and p-0002 are distinct in the plain document
-    failure = _check(candidate, _overlapping(_make_doc()))
+    failure = _check(candidate, overlapping(make_doc()))
     assert failure is not None and "overlapping neighbours" in failure.detail
 
 

@@ -60,7 +60,11 @@ target-version = "py314"
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "FAST"]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "FAST", "TID"]
+
+# Absolute imports only: tests/unit/test_layers.py reads the layering rule from them.
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]

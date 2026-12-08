@@ -25,7 +25,7 @@ The tests never call the network: models are scripted (`tests/support/fakes.py`)
 
 ## Rules that matter
 
-- **No paid calls in tests.** Commands that spend OpenRouter credits (`make quality-*`, `quiztonic replay-verifier`, …) are for measurements, with your own key, and are listed in [AGENTS.md](AGENTS.md) with their cost.
+- **No paid calls in tests.** Commands that spend OpenRouter credits (`make quality-*`, `quiztonic replay-verifier`, …) are for measurements, with your own key: they are listed in [AGENTS.md](AGENTS.md), and the cost of a bench run in [docs/quality-bench.md](docs/quality-bench.md#splits-and-tiers).
 - **Never commit secrets or personal documents.** `.env` stays local; gitleaks runs on every commit and in CI.
 - **Layering** ([docs/index.md](docs/index.md#the-architecture-in-brief)): `domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` on those. `tests/unit/test_layers.py` enforces it.
 - **Behaviour changes** update the part's reference page ([docs/index.md](docs/index.md) says which), [docs/decisions.md](docs/decisions.md) for a new lasting choice, and [docs/status.md](docs/status.md) when a default or a reference moves.

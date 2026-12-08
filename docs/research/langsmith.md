@@ -199,7 +199,7 @@ See the decisions in §8. Claude can apply them through the LangSmith MCP server
   - `src/quiztonic/observability/masking.py`: new module, `hide_inputs` and `hide_outputs` functions with an allow-list of fields;
   - `src/quiztonic/wiring.py`: the default LangSmith client is replaced once at startup;
   - `start_demo.sh`: `full` for the owner's documents, configurable;
-  - `README.md` (where your data goes), [operations.md](../operations.md) (former `docs/EXPLOITATION.md` §5), `.env.example`, [operations](../operations.md); F-31 in [product.md](../product.md) moves to delivered.
+  - `README.md` (where your data goes), [operations.md](../operations.md), `.env.example`, [operations](../operations.md); F-31 in [product.md](../product.md) moves to delivered.
 - **Tests**:
   - a scripted quiz with a sample document: no captured run (`capture_runs`) contains a sentence of the document, in `masked` mode; in `full` mode, the content is there;
   - rejection codes and numbers remain readable.

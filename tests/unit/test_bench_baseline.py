@@ -375,7 +375,7 @@ def test_baseline_command_refuses_the_test_split_and_runs_dry(
     bench: Benchmark, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     result = CliRunner().invoke(
-        cli_module.app, ["bench", "baseline", "--tier", "test", "--dry-run"]
+        cli_module.app, ["quality", "baseline", "--tier", "test", "--dry-run"]
     )
     assert result.exit_code == 2 and "milestones" in result.output
 
@@ -385,11 +385,11 @@ def test_baseline_command_refuses_the_test_split_and_runs_dry(
     monkeypatch.setattr(bl, "fetch_catalog", catalog)
     monkeypatch.setattr("quiztonic.cli.measure.baseline.load_bench", lambda name: bench)
     dry = CliRunner().invoke(
-        cli_module.app, ["bench", "baseline", "--tier", "dev", "--dry-run", "--model", "m/x"]
+        cli_module.app, ["quality", "baseline", "--tier", "dev", "--dry-run", "--model", "m/x"]
     )
     assert dry.exit_code == 0, dry.output
     assert "`m/x`" in dry.output and "**Total:" in dry.output
     refused = CliRunner().invoke(
-        cli_module.app, ["bench", "baseline", "--tier", "dev", "--model", "m/y", "--dry-run"]
+        cli_module.app, ["quality", "baseline", "--tier", "dev", "--model", "m/y", "--dry-run"]
     )
     assert refused.exit_code == 2 and "not in the OpenRouter catalog" in refused.output

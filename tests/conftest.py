@@ -15,10 +15,11 @@ os.environ["TERMINAL_WIDTH"] = "200"
 os.environ["COLUMNS"] = "200"
 os.environ["NO_COLOR"] = "1"
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterator
 
 import httpx
 import pytest
+import structlog
 
 from quiztonic.api.app import create_app
 from quiztonic.config import Settings
@@ -27,6 +28,15 @@ from quiztonic.config import Settings
 # variable exported in the developer's shell would override them (environment first).
 for name in [name for name in os.environ if name.startswith(("QUIZTONIC_", "OPENROUTER_"))]:
     del os.environ[name]
+
+
+@pytest.fixture(autouse=True)
+def _restore_structlog() -> Iterator[None]:
+    """Put back structlog's global configuration after each test: ``configure_logging`` (called
+    by tests and by every ``create_app``) binds it to that test's captured stdout."""
+    saved = structlog.get_config()
+    yield
+    structlog.configure(**saved)
 
 
 @pytest.fixture

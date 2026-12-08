@@ -13,11 +13,17 @@ from quiztonic.generation.schemas import (
     PlannedDistractor,
 )
 from quiztonic.llm.prompts import fragment
-from tests.graph.conftest import GraphRunner
-from tests.graph.test_cost_levers import batching
-from tests.graph.test_distractor_levers import _system_text
-from tests.graph.test_graph import Outcome, always_pass, recording, regeneration_input, valid
 from tests.support.fakes import ScriptedStructuredModel
+from tests.support.graph import (
+    GraphRunner,
+    Outcome,
+    always_pass,
+    batching,
+    recording,
+    regeneration_input,
+    system_text,
+    valid,
+)
 
 
 def with_grid(candidate: CandidateQuestion, *, crossed: bool = True) -> HardCandidateQuestion:
@@ -70,7 +76,7 @@ async def test_off_by_default_hard_slots_use_the_ordinary_schema(run: GraphRunne
     )
     assert r.report.delivered == 3
     assert set(_schemas(run)) == {"CandidateQuestion"}
-    assert all("## Hard questions" not in _system_text(p[0]) for p in prompts.values())
+    assert all("## Hard questions" not in system_text(p[0]) for p in prompts.values())
 
 
 async def test_hard_slots_ask_for_the_grid_and_others_do_not(run: GraphRunner) -> None:
@@ -94,7 +100,7 @@ async def test_hard_slots_ask_for_the_grid_and_others_do_not(run: GraphRunner) -
         assert by_slot[f"slot:{result.slot.id}"] == expected
     assert {result.slot.difficulty for result in run.results} == {"easy", "medium", "hard"}
     # One system prompt for the whole document, hard or not: the cache still holds (C-38).
-    systems = {_system_text(p[0]) for p in prompts.values()}
+    systems = {system_text(p[0]) for p in prompts.values()}
     assert len(systems) == 1 and next(iter(systems)).endswith(fragment("hard_grid"))
 
 

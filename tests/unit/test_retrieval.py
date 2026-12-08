@@ -22,7 +22,7 @@ from evals.retrieval import (
 from quiztonic.config import Limits, Settings
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.ingestion.sources import TextSource, ingest
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 from tests.support.service import CostedEmbeddings
 
 TODAY = date(2026, 12, 2)

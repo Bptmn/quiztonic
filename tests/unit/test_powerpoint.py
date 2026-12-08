@@ -220,7 +220,7 @@ def test_more_picture_slides_than_the_ocr_cap_is_413_before_any_picture_is_decod
 
     from PIL import Image
 
-    from tests.unit.test_image import png_header_only
+    from tests.support.pictures import png_header_only
 
     prs = presentation()
     with warnings.catch_warnings():  # python-pptx reads the picture size with Pillow too

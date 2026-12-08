@@ -41,10 +41,9 @@ from evals.key_rules import check_inputs_profile
 from evals.replay import read_reports
 from quiztonic.cli.measure.common import SubsetName
 from quiztonic.config import Settings
+from tests.support.bench import bench_doc, bench_run, replay_of
 from tests.support.cli import option_names
 from tests.unit import test_bench_tooling as tooling
-from tests.unit.test_bench_profiles import _replay_of
-from tests.unit.test_bench_tooling import _doc, _run
 
 bench = tooling.bench  # the small benchmark fixture of the tooling tests
 
@@ -56,12 +55,14 @@ def _full(delivery: float = 1.0, *, config: str = "cfg1", **changes: object) -> 
     """A full dev run: the screen documents and a few others, every text pinned."""
     docs = (*SCREEN_DOCS, *OTHERS)
     texts = {d: f"sha-{d}" for d in docs}
-    return _run([_doc(d, delivery=delivery) for d in docs], config=config, ingestion=texts)
+    return bench_run(
+        [bench_doc(d, delivery=delivery) for d in docs], config=config, ingestion=texts
+    )
 
 
 def _screen(delivery: float = 1.0, *, config: str = "cfg2") -> BenchRun:
-    run = _run(
-        [_doc(d, delivery=delivery) for d in SCREEN_DOCS],
+    run = bench_run(
+        [bench_doc(d, delivery=delivery) for d in SCREEN_DOCS],
         config=config,
         ingestion={d: f"sha-{d}" for d in SCREEN_DOCS},
     )
@@ -183,7 +184,8 @@ def test_compare_subset_restricts_a_full_baseline_for_free(bench: Benchmark) -> 
     # The baseline is worse on the other documents only: restricted, it matches the candidate.
     baseline = _full()
     poor = [
-        d if d.id in SCREEN_DOCS else _doc(d.id, delivery=0.5) for d in baseline.report.documents
+        d if d.id in SCREEN_DOCS else bench_doc(d.id, delivery=0.5)
+        for d in baseline.report.documents
     ]
     baseline = baseline.model_copy(
         update={"report": baseline.report.model_copy(update={"documents": poor})}
@@ -209,7 +211,7 @@ def test_restrict_rebuilds_the_report_and_the_text_pin() -> None:
     assert restricted.pins.ingestion is not None
     assert restricted.pins.ingestion.sha256 == _screen().pins.ingestion.sha256  # type: ignore[union-attr]
     with pytest.raises(ValueError, match="part of dev, not of test"):
-        restrict(_run([_doc("a", delivery=1.0)], tier="test"), get_subset(SCREEN))
+        restrict(bench_run([bench_doc("a", delivery=1.0)], tier="test"), get_subset(SCREEN))
 
 
 def test_compare_refuses_another_text_after_restriction(bench: Benchmark) -> None:
@@ -295,7 +297,7 @@ def test_runs_and_replays_must_share_a_subset(tmp_path: Path) -> None:
     (results / "bench-v1").mkdir(parents=True)
     screen = _write(results / "bench-v1", "screen", _screen())
     full = _write(tmp_path, "full", _full())
-    replay = _replay_of(tmp_path, screen)  # its subset is the subset of the run it read
+    replay = replay_of(tmp_path, screen)  # its subset is the subset of the run it read
     check_inputs_profile([screen], [replay], results)
     with pytest.raises(ValueError, match="different document subsets"):
         check_inputs_profile([full], [replay], results)

@@ -1,6 +1,6 @@
 # Screening subset of `dev`: noise, cost and cache replay
 
-> **Status as of 2026-12-08:** current. Measured for free on stored `dev` runs; no screening run has been paid yet. Baseline of the current default configuration: `2026-12-07_dev_f529e94b_nojudge`, restricted to the six documents (`compare --subset screen`).
+> **Status as of 2026-12-08:** current. The noise was measured for free on stored `dev` runs; paid screening runs now exist (generator screen of 2026-12-08, [GENERATOR_SCREEN.md](GENERATOR_SCREEN.md)). Baseline of the current default configuration: `2026-12-07_dev_f529e94b_nojudge`, restricted to the six documents (`compare --subset screen`).
 
 ## In brief
 

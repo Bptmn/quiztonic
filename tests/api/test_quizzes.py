@@ -18,7 +18,7 @@ from quiztonic.domain.errors import CreditLimitReached
 from quiztonic.ingestion.web import PageFetcher
 from quiztonic.observability.logging import configure_logging
 from tests.api.conftest import API_KEY, AUTH
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 from tests.support.fakes import ScriptedVisionModel, transcribe
 from tests.support.office import docx_bytes, para, presentation, save, slide_with, text_box
 from tests.support.open_formats import epub, frame, h, odp, odt, p, slide

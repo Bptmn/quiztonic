@@ -25,7 +25,7 @@ from quiztonic.ingestion.sources import TextSource
 from quiztonic.llm.port import ModelOutputError
 from quiztonic.observability import tracing
 from quiztonic.observability.tracing import MaskingClient, install_trace_masking, mask_content
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 from tests.support.service import build_service
 
 MARKER = "Zorglub quantique unique 7f3a9c"

@@ -1,6 +1,6 @@
 """Page-by-page audit of a PDF: text layer, drawing content and text quality.
 
-Research tool for docs/research/formats.md, not product code. It only reads the file locally
+Research tool for formats.md, not product code. It only reads the file locally
 with pypdfium2 (already a dependency) and sends nothing anywhere.
 
     uv run python docs/research/scripts/pdf_page_audit.py FILE.pdf [--json] [--render-dpi 150]
@@ -104,7 +104,7 @@ def _font_name(obj: pdfium.PdfObject) -> str:
 
 
 def classify(audit: PageAudit) -> tuple[str, str]:
-    """Return ``(kind, route)`` from the page signals (heuristics documented in FORMATS.md §3)."""
+    """Return ``(kind, route)`` from the page signals (heuristics documented in formats.md §3)."""
     good_text = (
         audit.chars >= MIN_PAGE_CHARS
         and audit.replacement_ratio < 0.02

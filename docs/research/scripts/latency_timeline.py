@@ -1,4 +1,4 @@
-"""Critical path of each document from a timed replay of a quality bench run (LATENCY.md).
+"""Critical path of each document from a timed replay of a quality bench run (latency.md).
 
 Input: the JSON lines written by the timing patch (``latency_replay_timing.patch``) when a run
 is replayed from the response cache with ``QT_TIMING=<file>``: one ``doc`` line per document,

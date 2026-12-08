@@ -3,37 +3,28 @@
 from collections import defaultdict
 from collections.abc import Sequence
 
-from langchain_core.messages import BaseMessage, SystemMessage
+from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
 from quiztonic.llm.prompts import fragment
-from tests.graph.conftest import GraphRunner
-from tests.graph.test_graph import (
+from tests.support.graph import (
+    GraphRunner,
     Outcome,
     always_pass,
     always_valid,
     recording,
     regeneration_input,
+    system_text,
     valid,
 )
 
 RULE_TITLE = "## Distractors of easy questions"
 
 
-def _system_text(messages: Sequence[BaseMessage]) -> str:
-    system = messages[0]
-    assert isinstance(system, SystemMessage)
-    if isinstance(system.content, str):
-        return system.content
-    block = system.content[0]
-    assert isinstance(block, dict)
-    return str(block["text"])
-
-
 async def test_easy_distractor_rule_is_off_by_default(run: GraphRunner) -> None:
     prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     await run(gen=recording(always_valid, prompts), ver=always_pass, count=2)
-    assert all(RULE_TITLE not in _system_text(p[0]) for p in prompts.values())
+    assert all(RULE_TITLE not in system_text(p[0]) for p in prompts.values())
 
 
 async def test_easy_distractor_rule_ends_the_same_system_prompt_for_every_slot(
@@ -48,7 +39,7 @@ async def test_easy_distractor_rule_ends_the_same_system_prompt_for_every_slot(
         deciding_quotes=False,  # on by default, it would end the prompt instead
         prompt_cache=True,
     )
-    systems = {_system_text(p[0]) for p in prompts.values()}
+    systems = {system_text(p[0]) for p in prompts.values()}
     assert len(systems) == 1  # still one cacheable system prompt per document (C-38)
     (system,) = systems
     assert system.endswith(fragment("easy_distractors"))
@@ -95,12 +86,12 @@ async def test_deciding_quotes_rule_ends_the_same_system_prompt_for_every_slot(
 ) -> None:
     prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     await run(gen=recording(always_valid, prompts), ver=always_pass, count=3, prompt_cache=True)
-    systems = {_system_text(p[0]) for p in prompts.values()}
+    systems = {system_text(p[0]) for p in prompts.values()}
     assert len(systems) == 1  # on by default; one cacheable system prompt per document (C-38)
     assert systems.pop().endswith(fragment("deciding_quotes"))
     prompts.clear()
     await run(gen=recording(always_valid, prompts), ver=always_pass, count=3, deciding_quotes=False)
-    assert all(fragment("deciding_quotes") not in _system_text(p[0]) for p in prompts.values())
+    assert all(fragment("deciding_quotes") not in system_text(p[0]) for p in prompts.values())
 
 
 async def test_guess_resistance_rule_ends_the_same_system_prompt_only_when_on(
@@ -109,7 +100,7 @@ async def test_guess_resistance_rule_ends_the_same_system_prompt_only_when_on(
     title = fragment("guess_resistance").splitlines()[0]
     off: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     await run(gen=recording(always_valid, off), ver=always_pass, count=2)
-    assert all(title not in _system_text(p[0]) for p in off.values())
+    assert all(title not in system_text(p[0]) for p in off.values())
     on: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
     await run(
         gen=recording(always_valid, on),
@@ -118,7 +109,7 @@ async def test_guess_resistance_rule_ends_the_same_system_prompt_only_when_on(
         guess_resistance=True,
         prompt_cache=True,
     )
-    systems = {_system_text(p[0]) for p in on.values()}
+    systems = {system_text(p[0]) for p in on.values()}
     assert len(systems) == 1  # one cacheable system prompt per document (C-38)
     (system,) = systems
     assert system.endswith(fragment("guess_resistance"))

@@ -13,17 +13,19 @@ from quiztonic.generation.graph import build_graph
 from quiztonic.generation.planner import build_zones
 from quiztonic.generation.schemas import CandidateBatch
 from quiztonic.llm.port import ModelOutputError
-from tests.graph.conftest import FakeClock, GraphRunner, finish
-from tests.graph.test_blind_check import undetermined_distractor
-from tests.graph.test_graph import (
+from tests.support.course import FakeClock
+from tests.support.fakes import Script
+from tests.support.graph import (
+    GraphRunner,
     Outcome,
     always_pass,
     always_valid,
+    finish,
+    undetermined_distractor,
     valid_but_clock_jumps,
     valid_except_in,
     valid_only_for_slots,
 )
-from tests.support.fakes import Script
 
 
 class DeadlineBound:

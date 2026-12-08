@@ -1,9 +1,7 @@
 .PHONY: install lint format typecheck test run demo \
 	reading-fetch reading-check reading-bench-check \
 	quality-fetch quality-verify quality-estimate quality-smoke quality-screen quality-dev quality-test \
-	quality-compare quality-publish \
-	eval corpus corpus-check bench-fetch bench-verify bench-check bench-estimate bench-smoke \
-	bench-dev bench-test bench-compare
+	quality-compare quality-publish
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
@@ -31,7 +29,7 @@ format:
 	uv run ruff format .
 
 typecheck:
-	uv run mypy src evals
+	uv run mypy src evals tests/support
 
 test:
 	uv run pytest -q
@@ -108,22 +106,3 @@ quality-compare:
 # per document): make quality-publish RUN="evals/results/bench-v1/runs/<a>.json ..." ARGS=--yes
 quality-publish:
 	uv run $(ENV_FILE) quiztonic quality publish $(RUN) $(ARGS)
-
-# Former names, kept for one version (C-37). `make eval` ran the retired mini suite; it
-# now runs the quality bench smoke tier, which holds the same kind of documents, under a budget.
-define deprecated
-	@echo "warning: 'make $@' is deprecated, use 'make $(1)'" >&2
-	@$(MAKE) --no-print-directory $(1)
-endef
-
-eval: ; $(call deprecated,quality-smoke)
-corpus: ; $(call deprecated,reading-fetch)
-corpus-check: ; $(call deprecated,reading-check)
-bench-check: ; $(call deprecated,reading-bench-check)
-bench-fetch: ; $(call deprecated,quality-fetch)
-bench-verify: ; $(call deprecated,quality-verify)
-bench-estimate: ; $(call deprecated,quality-estimate)
-bench-smoke: ; $(call deprecated,quality-smoke)
-bench-dev: ; $(call deprecated,quality-dev)
-bench-test: ; $(call deprecated,quality-test)
-bench-compare: ; $(call deprecated,quality-compare)

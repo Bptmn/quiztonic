@@ -25,8 +25,8 @@ import quiztonic.observability.logging as logging_module
 import quiztonic.wiring as wiring_module
 from evals.runner import _Evaluator, load_manifest
 from quiztonic.config import Settings
-from tests.graph.test_graph import always_pass
 from tests.support.cli import patch_measure_settings
+from tests.support.graph import always_pass
 from tests.support.service import CostedEmbeddings, TracedModel, build_service
 from tests.support.tracing import capture_runs
 
@@ -95,14 +95,6 @@ def test_langsmith_without_a_key_is_refused(fake_run: dict[str, Any]) -> None:
     assert result.exit_code == 2
     assert "LANGSMITH_API_KEY" in result.output
     assert fake_run == {} and client.created == []
-
-
-def test_deprecated_bench_alias_sends_no_run_without_langsmith(fake_run: dict[str, Any]) -> None:
-    with capture_runs(from_env=True) as client:
-        result = CliRunner().invoke(cli_module.app, ["bench", *QUALITY_RUN[1:]])
-    assert result.exit_code == 0, result.output
-    assert client.created == []
-    assert fake_run["use_judge"] is False
 
 
 @pytest.fixture

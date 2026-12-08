@@ -1,7 +1,6 @@
 """F-35 through ``QuizService``: OCR of the pages without text, its report, cost and trace."""
 
 import uuid
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -15,31 +14,11 @@ from quiztonic.ingestion.sources import FileSource
 from quiztonic.llm.ocr import PageTranscription
 from quiztonic.service import QuizService
 from tests.support.fakes import ScriptedVisionModel, transcribe
+from tests.support.ocr import MARKER, OCR_TEXTS, PDF_DIR
 from tests.support.service import build_service
 from tests.support.tracing import capture_runs
 
-PDF_DIR = Path(__file__).parents[1] / "fixtures" / "pdf"
 DRAWN = FileSource(data=(PDF_DIR / "drawn.pdf").read_bytes(), filename="drawn.pdf")
-MARKER = "Zorglub7f3a"  # a word only the OCR transcripts contain
-# drawn.pdf: page 1 has a text layer; pages 2-4 (vector text, scan, figure) only OCR reads.
-OCR_TEXTS = {
-    2: (
-        f"Les stomates {MARKER} sont de petites ouvertures situées sur la face inférieure des "
-        "feuilles. Ils laissent entrer le dioxyde de carbone et sortir la vapeur d'eau produite "
-        "par la transpiration de la plante."
-    ),
-    3: (
-        "La phase sombre, ou cycle de Calvin, fixe le carbone dans le stroma du chloroplaste. "
-        "Elle utilise l'ATP et le NADPH produits pendant la phase claire pour assembler le "
-        "glucose, molécule de réserve de la plante."
-    ),
-    4: "Schéma : la lumière est captée par la chlorophylle, puis convertie en glucose.",
-}
-
-
-@pytest.fixture
-def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
 
 
 def vision(texts: dict[int, str] | None = None, **kwargs: Any) -> ScriptedVisionModel:
@@ -132,7 +111,7 @@ async def test_a_credit_limit_during_ocr_fails_the_request(settings: Settings) -
 
 
 async def test_text_documents_never_call_the_vision_model(settings: Settings) -> None:
-    from tests.unit.test_service import MD
+    from tests.support.course import MD
 
     model = vision()
     result = await generate(build_service(settings, ocr=model), MD)

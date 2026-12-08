@@ -1,6 +1,6 @@
 # Glossary
 
-QuizTonic's terms as the repository uses them, explained simply, in English as the code names them. When several names mean the same thing, they are given in parentheses. Each entry points to where the term is defined: a reference page in `docs/`, a design choice `C-n` or product decision `D-n` ([decisions](decisions.md)), or a requirement `F-n` / `N-n` of the [product reference](product.md). Guide section: [Glossary](README.md#glossary).
+QuizTonic's terms as the repository uses them, explained simply, in English as the code names them. When several names mean the same thing, they are given in parentheses. Each entry points to where the term is defined: a reference page in `docs/`, a design choice `C-n` or product decision `Dn` ([decisions](decisions.md)), or a requirement `F-n` / `N-n` of the [product reference](product.md). Guide section: [Glossary](README.md#glossary).
 
 The [quality bench](quality-bench.md) page has its own short glossary of bench terms. To run the service, see [operations](operations.md).
 
@@ -50,7 +50,7 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## J
 
-- **Judge** (evaluation judge): a model (`google/gemini-4-hydrogen` by default) that grades delivered questions, for measurements only: the API never calls it. It runs only with `--judge`, since it costs about $0.024 a question. It is calibrated for the exact key and citation faithfulness; its other grades stay indicative.
+- **Judge** (evaluation judge): a model (`google/gemini-4-hydrogen` by default) that grades delivered questions, for measurements only: the API never calls it. It runs only with `--judge`, since it costs about ten times the generation ([tiers](quality-bench.md#splits-and-tiers)). It is calibrated for the exact key and citation faithfulness; its other grades stay indicative.
   *Where: [product](product.md), N-3, D7; [quality bench](quality-bench.md), C-28, C-30.*
 
 ## K
@@ -90,7 +90,7 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## R
 
-- **Reading bench:** measures how QuizTonic reads files, that is the text it gets from them, with no model, no network and for free. It covers a corpus of files of every format (`make reading-fetch`, `make reading-check`) and the text of the quality-bench files (`make reading-bench-check`). Old names: `make corpus`, `make corpus-check`, `make bench-check`.
+- **Reading bench:** measures how QuizTonic reads files, that is the text it gets from them, with no model, no network and for free. It covers a corpus of files of every format (`make reading-fetch`, `make reading-check`) and the text of the quality-bench files (`make reading-bench-check`). Old names, removed on 2026-12-08: `make corpus`, `make corpus-check`, `make bench-check`.
   *Where: [quality bench](quality-bench.md), C-37.*
 - **Reading fingerprint** (text read, `pins.ingestion`): the fingerprint of the text QuizTonic got from each document of a run, with the OCR model when pages were read by vision. Two runs that did not read the same text are not compared: `quality compare` refuses when both runs have this fingerprint and it differs. Runs recorded before it lack it: against them, it only warns.
   *Where: [quality bench](quality-bench.md), C-34.*
