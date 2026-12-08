@@ -15,7 +15,6 @@ from quiztonic.cli.measure.common import (
     load_bench,
     offline_settings,
 )
-from quiztonic.cli.measure.quality import quality_app
 
 reading_app = typer.Typer(
     help="Reading bench: how files are read, no model (corpus: make reading-check).",
@@ -24,7 +23,6 @@ reading_app = typer.Typer(
 
 
 @reading_app.command("check")
-@quality_app.command("check", hidden=True)  # `quiztonic bench check` before C-37
 def check_command(
     dataset: DatasetOption = "bench-v1",
     update: Annotated[bool, typer.Option(help="Record the current fingerprints.")] = False,

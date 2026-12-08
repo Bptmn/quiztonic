@@ -17,7 +17,7 @@ from quiztonic.domain.review import ReviewRecord
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
 from tests.api.conftest import API_KEY, AUTH
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 
 MD = markdown_course(SECTIONS)
 MARKER = "Zorglub relecture unique 4b1d"

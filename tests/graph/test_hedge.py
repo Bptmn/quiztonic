@@ -8,9 +8,8 @@ from langchain_core.messages import BaseMessage
 
 from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.port import T
-from tests.graph.conftest import GraphRunner
-from tests.graph.test_graph import always_pass, always_valid
 from tests.support.fakes import ScriptedStructuredModel
+from tests.support.graph import GraphRunner, always_pass, always_valid
 
 
 class StallsOnce(ScriptedStructuredModel):

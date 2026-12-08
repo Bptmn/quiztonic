@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 
 
 @pytest.fixture

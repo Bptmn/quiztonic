@@ -64,43 +64,6 @@ def refuse_mixed_profiles(
         raise typer.Exit(code=2) from None
 
 
-RETIRED_EVAL = (
-    "`quiztonic eval` is retired: the eval suites mini, fiction and long now live in the quality "
-    "bench (bench-v1, C-37). Run `quiztonic quality run --tier smoke --budget-usd 0.2` "
-    "(or `make quality-smoke`); `--judge`, `--repeat`, `--no-cache` and `--langsmith` work there."
-)
-
-
-RETIRED_BENCHMARK = (
-    "`quiztonic benchmark` is retired with the eval suites (C-37). To compare models, run "
-    "the quality bench once per configuration (QUIZTONIC_MODELS__GENERATION=... quiztonic quality "
-    "run --tier dev --budget-usd 1) and compare the runs with `quiztonic quality compare`."
-)
-
-
-# Hidden stubs for one version: they say where the command went instead of "No such command".
-@replay_app.command(
-    "eval",
-    hidden=True,
-    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
-)
-def eval_command() -> None:
-    """Retired (C-37): use ``quiztonic quality run --tier smoke``."""
-    typer.echo(RETIRED_EVAL, err=True)
-    raise typer.Exit(code=2)
-
-
-@replay_app.command(
-    "benchmark",
-    hidden=True,
-    context_settings={"allow_extra_args": True, "ignore_unknown_options": True},
-)
-def benchmark_command() -> None:
-    """Retired (C-37): run the quality bench per model, then ``quality compare``."""
-    typer.echo(RETIRED_BENCHMARK, err=True)
-    raise typer.Exit(code=2)
-
-
 @replay_app.command("replay-verifier")
 def replay_verifier_command(
     sources: Annotated[

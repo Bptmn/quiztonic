@@ -10,9 +10,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 dist/
-evals/datasets/corpus/downloads/
+evals/datasets/corpus/downloads
 evals/datasets/corpus/generated/
-evals/datasets/bench-v*/downloads/
+evals/datasets/bench-v*/downloads
 .cache/
 .reviews/
 # Claude Code: local launch settings, personal settings and worktrees (never shared).

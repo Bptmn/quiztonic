@@ -3,6 +3,8 @@
 from collections.abc import Sequence
 from typing import Self
 
+from langchain_core.callbacks import BaseCallbackManager
+from langchain_core.messages import BaseMessage
 from langchain_core.runnables import RunnableLambda
 from langchain_core.runnables.config import var_child_runnable_config
 
@@ -11,20 +13,23 @@ from quiztonic.ingestion.web import PageFetcher
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.port import ModelSet, T
 from quiztonic.service import QuizService
-from tests.graph.test_graph import always_pass, always_valid, blind_none_defensible
 from tests.support.fakes import (
     FakeEmbeddings,
     Script,
     ScriptedStructuredModel,
     ScriptedVisionModel,
 )
+from tests.support.graph import always_pass, always_valid, blind_none_defensible
 
 
 def _request_tracker() -> CostTracker | None:
     """The request's ``CostTracker``, found in the config of the running graph node."""
     config = var_child_runnable_config.get() or {}
     callbacks = config.get("callbacks")
-    handlers = getattr(callbacks, "handlers", callbacks) or []
+    if isinstance(callbacks, BaseCallbackManager):
+        handlers = callbacks.handlers
+    else:
+        handlers = list(callbacks or [])
     return next((h for h in handlers if isinstance(h, CostTracker)), None)
 
 
@@ -36,9 +41,14 @@ class CostedModel(ScriptedStructuredModel):
         self._task = task
 
     async def ainvoke(
-        self, messages: Sequence[object], schema: type[T], *, timeout_s: float, tags: Sequence[str]
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
     ) -> T:
-        result = await super().ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)  # type: ignore[arg-type]
+        result = await super().ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)
         if (tracker := _request_tracker()) is not None:
             tracker.record(self._task, 0.001, 100, 50)
         return result
@@ -49,12 +59,15 @@ class TracedModel(CostedModel):
     ``ChatOpenRouter``: LangSmith records one run per call, nested wherever the call happens."""
 
     async def ainvoke(
-        self, messages: Sequence[object], schema: type[T], *, timeout_s: float, tags: Sequence[str]
+        self,
+        messages: Sequence[BaseMessage],
+        schema: type[T],
+        *,
+        timeout_s: float,
+        tags: Sequence[str],
     ) -> T:
-        scripted = super()
-
         async def call(_: object) -> T:
-            return await scripted.ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)
+            return await CostedModel.ainvoke(self, messages, schema, timeout_s=timeout_s, tags=tags)
 
         runnable = RunnableLambda(call, name=self.model_id)
         result: T = await runnable.ainvoke(list(messages), config={"tags": list(tags)})

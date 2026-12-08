@@ -24,8 +24,9 @@ from quiztonic.generation.schemas import (
     Verification,
 )
 from quiztonic.llm.port import ModelOutputError, T
-from tests.graph.conftest import GraphRunner
-from tests.graph.test_graph import (
+from tests.support.fakes import Script, ScriptedStructuredModel, slot_number
+from tests.support.graph import (
+    GraphRunner,
     Outcome,
     always_pass,
     always_valid,
@@ -34,20 +35,10 @@ from tests.graph.test_graph import (
     declared_key,
     fail_first_time_per_slot,
     regeneration_input,
-    verdict,
+    undetermined_distractor,
 )
-from tests.support.fakes import Script, ScriptedStructuredModel, slot_number
 
 _OPTION_LINE = re.compile(r"^(\d)\) (.+)$", re.MULTILINE)
-
-
-def undetermined_distractor(
-    schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-) -> Outcome:
-    """The key is confirmed, but the last distractor stays undetermined."""
-    passed = verdict(messages)
-    last = passed.options[3].model_copy(update={"status": "not_determinable"})
-    return passed.model_copy(update={"options": [*passed.options[:3], last]})
 
 
 def shown_options(messages: Sequence[BaseMessage]) -> dict[str, int]:
@@ -128,7 +119,7 @@ async def test_blind_solver_is_not_called_when_another_criterion_fails(run: Grap
 async def test_defensible_distractor_rejects_and_feeds_the_regeneration(
     run: GraphRunner,
 ) -> None:
-    from tests.graph.test_graph import recording
+    from tests.support.graph import recording
 
     prompts: dict[int, list[Sequence[BaseMessage]]] = {1: [], 2: []}
     r = await run(

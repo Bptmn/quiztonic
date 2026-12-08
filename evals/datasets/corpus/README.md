@@ -1,6 +1,6 @@
 # QuizTonic test corpus
 
-> Since 2026-12-04, this corpus forms the **reading bench**, together with the text check of the quality bench files (`make reading-bench-check`): it checks how files are read, without a model ([quality-bench.md](../../../docs/quality-bench.md), C-37). The commands are `make reading-fetch` and `make reading-check`; the old names `make corpus` and `make corpus-check` stay as aliases for one version.
+> Since 2026-12-04, this corpus forms the **reading bench**, together with the text check of the quality bench files (`make reading-bench-check`): it checks how files are read, without a model ([quality-bench.md](../../../docs/quality-bench.md), C-37). The commands are `make reading-fetch` and `make reading-check`; the old names `make corpus` and `make corpus-check` were removed on 2026-12-08.
 
 | | |
 |---|---|

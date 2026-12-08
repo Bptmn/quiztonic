@@ -1,8 +1,6 @@
 """Pictures made into OCR page images with Pillow (docs/ingestion.md#pdf and #caps, N-14)."""
 
 import io
-import struct
-import zlib
 
 import numpy as np
 import pytest
@@ -23,22 +21,13 @@ from quiztonic.ingestion.image import (
     reduce_jpeg,
 )
 from quiztonic.png import decode_png
+from tests.support.pictures import png_header_only
 
 
 def encoded(image: Image.Image, fmt: str, **params: object) -> bytes:
     buffer = io.BytesIO()
     image.save(buffer, fmt, **params)
     return buffer.getvalue()
-
-
-def png_header_only(width: int, height: int) -> bytes:
-    """A PNG whose header states ``width`` x ``height`` and whose pixels are never there."""
-
-    def chunk(tag: bytes, data: bytes) -> bytes:
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data))
-
-    header = struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0)
-    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IEND", b"")
 
 
 def test_exif_orientation_turns_the_picture_upright() -> None:

@@ -25,16 +25,15 @@ from quiztonic.llm.catalog import EMBEDDING_MODELS_URL, MODELS_URL
 from quiztonic.retrieval.embeddings import EMBEDDINGS_URL
 from quiztonic.service import QuizService
 from quiztonic.wiring import open_wiring
-from tests.graph.conftest import SECTIONS, markdown_course
-from tests.graph.test_blind_check import undetermined_distractor
-from tests.graph.test_graph import (
+from tests.support.course import SECTIONS, markdown_course
+from tests.support.fakes import Script, slot_number
+from tests.support.graph import (
     Outcome,
     always_invalid_quote,
-    slot_number,
+    undetermined_distractor,
     valid_except_in,
     verdict,
 )
-from tests.support.fakes import Script
 from tests.support.service import build_service
 from tests.support.tracing import RecordingClient, capture_runs
 

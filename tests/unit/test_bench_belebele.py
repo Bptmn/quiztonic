@@ -259,7 +259,7 @@ def test_belebele_sample_command_checks_the_pinned_files(
 ) -> None:
     pinned = _write_sources(tmp_path / "src")
     out = tmp_path / "items.jsonl"
-    base = ["bench", "belebele-sample", "--source-dir", str(tmp_path / "src"), "--out", str(out)]
+    base = ["quality", "belebele-sample", "--source-dir", str(tmp_path / "src"), "--out", str(out)]
     result = CliRunner().invoke(app, [*base, "--pairs", "2"])
     assert result.exit_code == 2 and "pinned revision" in result.output
     monkeypatch.setattr(belebele, "SOURCE_FILES", pinned)
@@ -270,7 +270,7 @@ def test_belebele_sample_command_checks_the_pinned_files(
 
 
 def test_belebele_command_refuses_a_zero_budget() -> None:
-    result = CliRunner().invoke(app, ["bench", "belebele", "--budget-usd", "0"])
+    result = CliRunner().invoke(app, ["quality", "belebele", "--budget-usd", "0"])
     assert result.exit_code == 2
 
 

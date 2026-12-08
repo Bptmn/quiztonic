@@ -26,13 +26,12 @@ from quiztonic.llm.port import ModelSet, T
 from quiztonic.observability.tracing import config_hash, graph_config, trace_metadata
 from quiztonic.retrieval.embeddings import EMBEDDINGS_URL, OpenRouterEmbeddings
 from quiztonic.service import QuizService
-from tests.graph.conftest import SECTIONS, markdown_course
-from tests.graph.test_graph import always_pass, always_valid, slot_number
-from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel
+from tests.support.course import MD, SECTIONS, markdown_course
+from tests.support.fakes import FakeEmbeddings, ScriptedStructuredModel, slot_number
+from tests.support.graph import always_pass, always_valid
 from tests.support.service import CostedEmbeddings, CostedModel, build_service
 from tests.support.tracing import capture_runs
 
-MD = TextSource(text=markdown_course(SECTIONS), format="markdown")
 GERMAN = TextSource(
     text="\n\n".join(
         f"## Abschnitt {i}\n\nDie Photosynthese ist der Vorgang, bei dem grüne Pflanzen Licht, "
@@ -43,11 +42,6 @@ GERMAN = TextSource(
     format="markdown",
 )
 PDF_DIR = Path(__file__).parents[1] / "fixtures" / "pdf"
-
-
-@pytest.fixture
-def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
 
 
 async def generate(
