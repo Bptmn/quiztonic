@@ -1,4 +1,4 @@
-"""Deterministic style rules tried on stored questions (COST_LEVERS.md section 3, lever b).
+"""Deterministic style rules tried on stored questions (cost-levers.md section 3, lever b).
 
 Counts, for each rule, the accepted questions and the rejected attempts (by verifier reason) it
 would flag. Usage, from the repository root: python docs/research/scripts/style_scan.py

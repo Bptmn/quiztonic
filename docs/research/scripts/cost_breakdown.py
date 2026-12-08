@@ -1,4 +1,4 @@
-"""Cost breakdown per task of stored bench runs (COST_LEVERS.md section 2). Free, offline.
+"""Cost breakdown per task of stored bench runs (cost-levers.md section 2). Free, offline.
 
 Usage: python docs/research/scripts/cost_breakdown.py evals/results/bench-v1/runs/<run>.json ...
 """
