@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from quiztonic.api.disconnect import ClientDisconnected
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, QuizTonicError
 
 _MAX_VALIDATION_ITEMS = 5
@@ -16,6 +17,8 @@ _MAX_VALIDATION_ITEMS = 5
 _HTTP_ERROR_CODES = {400: InvalidRequest.code, 413: PayloadTooLarge.code}
 PROBLEM_MEDIA_TYPE = "application/problem+json"
 _LONE_SURROGATE = re.compile(r"[\ud800-\udfff]")
+# nginx's code for a request whose client closed the connection: only the access log sees it.
+CLIENT_CLOSED_REQUEST = 499
 
 
 def _request_id(request: Request) -> str:
@@ -82,11 +85,7 @@ async def _http_exception(request: Request, exc: Exception) -> Response:
     exc = cast(StarletteHTTPException, exc)
     request_id = _request_id(request)
     if exc.status_code == 401:
-        headers = {"WWW-Authenticate": "Bearer"}
-        headers.update(exc.headers or {})
-        return problem_response(
-            401, "unauthorized", "Missing or invalid API key.", request_id, headers
-        )
+        return unauthorized(request_id, dict(exc.headers or {}))
     if exc.status_code == 404:
         return problem_response(404, "not_found", "No endpoint matches this path.", request_id)
     if exc.status_code == 405:  # keeps the ``Allow`` header set by the router
@@ -101,6 +100,26 @@ async def _http_exception(request: Request, exc: Exception) -> Response:
     code = _HTTP_ERROR_CODES.get(exc.status_code, "http_error")
     return problem_response(
         exc.status_code, code, str(exc.detail), request_id, dict(exc.headers or {})
+    )
+
+
+async def _client_disconnected(request: Request, exc: Exception) -> Response:
+    return problem_response(
+        CLIENT_CLOSED_REQUEST,
+        "client_disconnected",
+        "The client closed the connection before the response.",
+        _request_id(request),
+    )
+
+
+def unauthorized(request_id: str, headers: dict[str, str] | None = None) -> JSONResponse:
+    """The 401 problem, with the ``WWW-Authenticate: Bearer`` challenge."""
+    return problem_response(
+        401,
+        "unauthorized",
+        "Missing or invalid API key.",
+        request_id,
+        {"WWW-Authenticate": "Bearer", **(headers or {})},
     )
 
 
@@ -130,6 +149,7 @@ def install_problem_handlers(app: FastAPI) -> None:
     app.add_exception_handler(QuizTonicError, _domain_error)
     app.add_exception_handler(RequestValidationError, _validation_error)
     app.add_exception_handler(StarletteHTTPException, _http_exception)
+    app.add_exception_handler(ClientDisconnected, _client_disconnected)
     app.add_exception_handler(Exception, _unhandled)
     _declare_problems_in_openapi(app)
 

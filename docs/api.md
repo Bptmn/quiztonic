@@ -17,6 +17,8 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 - **Two endpoints rather than one all-purpose multipart:** JSON stays natural for text and URLs, binary upload avoids base64 encoding (+33 %), and both return exactly the same schema *(C-9)*. In P1, flashcards will follow the same model (`/v1/flashcards`, `/v1/flashcards/from-file`).
 - **Test injection:** `create_app(settings=None, *, service=None, catalog=None)` lets a test service and a test catalog monitor be injected. The real wiring (httpx clients, catalog, models, embeddings) lives in `wiring.py` and is shared with the measurement CLI.
 - **Body cap:** `BodyLimitMiddleware` bounds the request body by wrapping `receive`, so also for chunked bodies (without `Content-Length`): 413 `payload_too_large` beyond `max_file_mb` + 1 MiB (multipart envelope) for upload, and beyond `max_chars` × 6 + 64 KiB for JSON.
+- **Key before body:** `ApiKeyGateMiddleware` checks the client key of a `POST` to a quiz route (and to the review route, when review mode is on) before anything reads the body, and answers the same 401 `unauthorized` problem as the route's own check: without a valid key, an upload is never received (C-new, [Authentication](#authentication)).
+- **Client disconnect:** once the body is read, the route waits for the server's `http.disconnect` message beside the generation. If the client closes the connection first, the quiz is cancelled at once: no further model call starts, calls in flight are abandoned, and the cost already incurred stays in the `quiz_generated` log line, logged with `cancelled: true` after a `client_disconnected` line. The access log records status 499 `client_disconnected`, a code no client receives (C-new).
 - **Execution:** handlers are `async` and execution is synchronous for the client (D1). Uvicorn runs a single process and concurrency comes from asyncio. There is no rate limiting or per-key quota today (F-23, deferred to any shared instance, [decisions.md](decisions.md) D6).
 
 ## Request
@@ -131,6 +133,7 @@ F-22.
 - Header `Authorization: Bearer <key>` (`HTTPBearer` scheme, visible in OpenAPI).
 - `QUIZTONIC_API_KEY_HASHES` holds the **SHA-256 hashes** of the keys, separated by commas: no key in clear in the configuration. `quiztonic hash-key` generates a random key and its hash.
 - At startup, each hash must be a hexadecimal SHA-256 (64 characters, brought to lowercase), otherwise the configuration is refused without quoting the faulty value.
+- **Checked before the body:** for the quiz routes, a middleware checks the key before the body is read, so an unauthenticated client never gets its upload received or parsed; the `require_api_key` dependency checks it again for the route, gives it the key identifier and declares the scheme in OpenAPI ([Endpoints](#endpoints)).
 - Verification: SHA-256 of the presented key, compared with each hash with `hmac.compare_digest`. Key identifier for logs and traces: the first 8 characters of the hash.
 
 ## Demo page review mode

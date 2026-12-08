@@ -123,7 +123,8 @@ quiztonic/
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)
 │   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready
 │   │   ├── schemas.py            # API DTOs of the requests; the response reuses the domain QuizResult
-│   │   ├── auth.py               # FastAPI dependency: client key required
+│   │   ├── auth.py               # client key: gate before the body, and the route dependency
+│   │   ├── disconnect.py         # cancels a quiz whose client disconnected
 │   │   ├── problems.py           # RFC 9457 errors
 │   │   └── middleware.py         # request_id, access logs, 500 response
 │   ├── observability/
