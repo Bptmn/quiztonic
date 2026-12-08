@@ -4,6 +4,7 @@
 import dataclasses
 import hashlib
 import json
+import re
 from collections.abc import Iterable, Mapping
 from typing import Any, get_args
 
@@ -193,11 +194,36 @@ def mask_content(data: Mapping[str, Any]) -> dict[str, Any]:
     return {name: _mask(item, str(name)) for name, item in data.items()}
 
 
+# An exception class at the start of a line of the error the SDK sends: ``repr(exc)``
+# (``Name(...)``) or a traceback's last line (``module.Name: message``). Only names that end like
+# an exception class: a message's continuation line (``Question: ...``) is document text.
+_ERROR_CLASS = re.compile(
+    r"^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning|Cancelled|Timeout|Group))[(:]",
+    re.MULTILINE,
+)
+
+
+def mask_error(error: str) -> str:
+    """A run's error without its messages: a parser error quotes the model's answer, so the
+    document (F-31). Keeps the exception class names, in order, and the length."""
+    names = dict.fromkeys(match.rsplit(".", 1)[-1] for match in _ERROR_CLASS.findall(error))
+    return f"<masked: {', '.join(names) or 'error'}; {len(error)} chars>"
+
+
 class MaskingClient(langsmith.Client):
-    """LangSmith client that masks the inputs and outputs of every run it sends."""
+    """LangSmith client that masks the inputs, outputs and errors of every run it sends."""
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(hide_inputs=mask_content, hide_outputs=mask_content, **kwargs)
+
+    def _hide_run_error(self, error: Any) -> Any:
+        """Every run error goes through here, on run creation and on run update alike.
+
+        A private SDK hook (langsmith ``Client._hide_run_error``), so the tests of
+        ``test_trace_masking.py`` pin it on both paths.
+        """
+        error = super()._hide_run_error(error)
+        return None if error is None else mask_error(str(error))
 
 
 def install_trace_masking(settings: Settings) -> None:

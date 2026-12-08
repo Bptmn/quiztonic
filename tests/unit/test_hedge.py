@@ -14,7 +14,7 @@ from quiztonic.config import GenerationSettings, Settings
 from quiztonic.domain.errors import UpstreamUnavailable
 from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.openrouter import OpenRouterStructuredModel, build_model_set
-from quiztonic.llm.port import ModelOutputError, T
+from quiztonic.llm.port import ModelOutputError
 
 AFTER_S = 0.05
 MESSAGES = [HumanMessage("question")]
@@ -34,7 +34,7 @@ class Scripted:
     budgets: list[float] = field(default_factory=list)
     cancelled: list[int] = field(default_factory=list)
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],

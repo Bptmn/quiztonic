@@ -5,11 +5,12 @@ from typing import Self
 
 from langchain_core.runnables import RunnableLambda
 from langchain_core.runnables.config import var_child_runnable_config
+from pydantic import BaseModel
 
 from quiztonic.config import Settings
 from quiztonic.ingestion.web import PageFetcher
 from quiztonic.llm.costs import CostTracker
-from quiztonic.llm.port import ModelSet, T
+from quiztonic.llm.port import ModelSet
 from quiztonic.service import QuizService
 from tests.graph.test_graph import always_pass, always_valid, blind_none_defensible
 from tests.support.fakes import (
@@ -35,7 +36,7 @@ class CostedModel(ScriptedStructuredModel):
         super().__init__(model_id, script)
         self._task = task
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self, messages: Sequence[object], schema: type[T], *, timeout_s: float, tags: Sequence[str]
     ) -> T:
         result = await super().ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)  # type: ignore[arg-type]
@@ -48,7 +49,7 @@ class TracedModel(CostedModel):
     """Scripted model called through a LangChain runnable, as the OpenRouter adapter calls
     ``ChatOpenRouter``: LangSmith records one run per call, nested wherever the call happens."""
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self, messages: Sequence[object], schema: type[T], *, timeout_s: float, tags: Sequence[str]
     ) -> T:
         scripted = super()

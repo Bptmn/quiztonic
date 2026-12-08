@@ -16,7 +16,6 @@ from quiztonic.domain.options import QuestionType
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import PageTranscription
-from quiztonic.llm.port import T
 
 DIMENSIONS = 64
 _WORD = re.compile(r"\w+", re.UNICODE)
@@ -84,7 +83,7 @@ class ScriptedStructuredModel:
         self._script = script
         self.calls: list[tuple[str, list[str]]] = []
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -216,7 +215,7 @@ class ScriptedVisionModel:
         self.max_running = 0
         self.interrupted: list[int] = []
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],

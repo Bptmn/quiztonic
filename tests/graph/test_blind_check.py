@@ -23,7 +23,7 @@ from quiztonic.generation.schemas import (
     OptionVerdict,
     Verification,
 )
-from quiztonic.llm.port import ModelOutputError, T
+from quiztonic.llm.port import ModelOutputError
 from tests.graph.conftest import GraphRunner
 from tests.graph.test_graph import (
     Outcome,
@@ -243,7 +243,7 @@ class SlowBlind(ScriptedStructuredModel):
         super().__init__("test/blind", blind_none_defensible)
         self._slow: set[int] = set()
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -276,7 +276,7 @@ async def test_blind_call_timeout_is_bounded_by_its_setting_and_the_deadline(
     timeouts: list[float] = []
 
     class Recording(ScriptedStructuredModel):
-        async def ainvoke(
+        async def ainvoke[T: BaseModel](
             self,
             messages: Sequence[BaseMessage],
             schema: type[T],

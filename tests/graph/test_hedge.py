@@ -5,9 +5,9 @@ import time
 from collections.abc import Sequence
 
 from langchain_core.messages import BaseMessage
+from pydantic import BaseModel
 
 from quiztonic.llm.hedge import HedgedModel
-from quiztonic.llm.port import T
 from tests.graph.conftest import GraphRunner
 from tests.graph.test_graph import always_pass, always_valid
 from tests.support.fakes import ScriptedStructuredModel
@@ -16,7 +16,7 @@ from tests.support.fakes import ScriptedStructuredModel
 class StallsOnce(ScriptedStructuredModel):
     """The first verification call of slot ``s-01`` never answers before its timeout."""
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],

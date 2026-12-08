@@ -73,7 +73,7 @@ HARD_TIMEOUT_MARGIN_S = 5.0
 
 
 # The document as read, with the OCR transcripts of its pages when OCR ran (None otherwise).
-DocumentHook = Callable[[Document, OcrTranscripts | None], None]
+type DocumentHook = Callable[[Document, OcrTranscripts | None], None]
 
 
 def _summarize_inputs(inputs: dict[str, Any]) -> dict[str, Any]:
@@ -346,7 +346,8 @@ class QuizService:
         seed = options.seed if options.seed is not None else secrets.randbelow(2**31)
         options = options.model_copy(update={"seed": seed})
         tracker = CostTracker()
-        status = 200
+        status: int | None = 200
+        cancelled = False
         result: QuizResult | None = None
         try:
             result = await self._run(
@@ -374,6 +375,9 @@ class QuizService:
         except QuizTonicError as exc:
             status = exc.status
             raise
+        except asyncio.CancelledError:  # shutdown, or a caller that gave up: no response sent
+            status, cancelled = None, True
+            raise
         except BaseException:
             status = 500
             raise
@@ -382,6 +386,7 @@ class QuizService:
             logger.info(
                 "quiz_generated",
                 status=status,
+                **({"cancelled": True} if cancelled else {}),
                 latency_ms=round((time.monotonic() - started) * 1000),
                 cost_usd=tracker.breakdown().total_usd,
                 delivered=report.delivered if report else 0,
@@ -489,6 +494,11 @@ class QuizService:
                 raise  # a timeout the graph should have handled: a bug, not the deadline
             # Safety net: the questions accepted so far are in the collector.
             logger.warning("graph_hard_timeout", trace_id=trace_id)
+        finally:
+            # A batch call no slot awaits any more (hard stop, a slot that ended first) would
+            # run on, and bill, after the response (C-38).
+            for task in ctx.first_candidates.values():
+                task.cancel()
 
         if on_slots is not None:
             on_slots(results)
