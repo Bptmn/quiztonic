@@ -1,0 +1,1 @@
+12. Ask about what the document teaches, never about the document itself: not its genre, whether its facts are invented or real, a disclaimer or notice about it, its author, its title or its other metadata.

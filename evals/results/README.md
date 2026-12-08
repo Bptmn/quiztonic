@@ -33,6 +33,8 @@ What the status means:
 | [`OCR.md`](OCR.md) | Which model reads PDF pages without text, with what quality, at what cost? | current |
 | [`bench-v1/JUDGE_CALIBRATION.md`](bench-v1/JUDGE_CALIBRATION.md) | Can the judge that scores delivered questions be trusted? | current |
 | [`bench-v1/PLAIN_LLM.md`](bench-v1/PLAIN_LLM.md) | What does QuizTonic bring compared with a plain model reading the whole document? | current |
+| [`bench-v1/SCREEN.md`](bench-v1/SCREEN.md) | How large a gap can a screening run on 6 `dev` documents see, what does it cost, and does the full `dev` run replay it? | current |
+| [`bench-v1/GENERATOR_SCREEN.md`](bench-v1/GENERATOR_SCREEN.md) | Do bigger generators, or a rule against general-knowledge answers, make questions harder to guess, overall or on hard questions? | current |
 | [`bench-v1/PROMPT_A.md`](bench-v1/PROMPT_A.md) | Are wrong answers written as genuine rival answers harder to rule out? | current |
 | [`bench-v1/RULE_B.md`](bench-v1/RULE_B.md) | What is gained by no longer refusing a question outright when the verifier cannot settle a wrong answer? | current |
 | [`bench-v1/REFERENCE.md`](bench-v1/REFERENCE.md) | What does the first quality bench measurement give, and which gap is only chance? | superseded |
@@ -44,8 +46,8 @@ What the status means:
 
 ## How files are named
 
-- **Quality bench runs:** `bench-v1/runs/<date>_<tier>_<config>[_nojudge][_rN][-N]`.
-  - The tier is `smoke`, `dev`, `test` or `full`.
+- **Quality bench runs:** `bench-v1/runs/<date>_<tier>[-<subset>][-<profile>]_<config>[_nojudge][_rN][-N]`.
+  - The tier is `smoke`, `dev`, `test` or `full`; `-screen` marks a screening run on 6 `dev` documents, `-easy-single` and the like a request profile.
   - `<config>` is the 8-character fingerprint of the configuration (models, prompts, settings): two runs with the same fingerprint measure the same system.
   - `_nojudge`: the judge did not run.
   - `_rN`: N-th run of one command launched with `--repeat`.

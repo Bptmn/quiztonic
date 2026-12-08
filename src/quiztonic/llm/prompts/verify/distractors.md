@@ -1,0 +1,1 @@
+- distractors_plausible (c): the incorrect options are of the same nature as the correct answers, neither absurd nor trivially false (for example off-topic, or ruled out by the wording of the stem alone). Being contradicted by the passages is required of a distractor and is not by itself a reason to fail (c).

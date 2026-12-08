@@ -36,6 +36,7 @@ from typing import Literal, get_args
 
 from pydantic import BaseModel
 
+from evals.bench.subsets import check_one_subset, run_subsets
 from evals.replay import (
     VERIFIER_CODES,
     ReplayItem,
@@ -488,7 +489,8 @@ def replay_sources(report: ReplayReport, results_dir: Path) -> list[Path]:
 
 
 def check_inputs_profile(runs: Sequence[Path], replays: Sequence[Path], results_dir: Path) -> None:
-    """Refuse runs and replays that do not share one request profile (``ValueError``).
+    """Refuse runs and replays that do not share one request profile and one document subset
+    (``ValueError``).
 
     A replay's profile is the profile of the runs it read (``replay_sources``); a source that
     is no longer on disk is left to the loader, which names it.
@@ -502,6 +504,7 @@ def check_inputs_profile(runs: Sequence[Path], replays: Sequence[Path], results_
         if path.is_file()
     ]
     check_one_profile(run_profiles([*runs, *sources]))
+    check_one_subset(run_subsets([*runs, *sources]))
 
 
 def replay_items(

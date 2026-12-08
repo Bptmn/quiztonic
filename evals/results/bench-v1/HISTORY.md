@@ -44,11 +44,18 @@ One row per run, the most recent at the bottom; generated from `history.jsonl` b
 | 2026-12-07 | `2026-12-07_dev-hard-single_fb1649a4_nojudge` | 1.2.0 | dev | hard-single | `fb1649a4` | `fd66ca00`* | 98.9% | 28.3% | 91.9% | - | 0.0036 | 117 | 14% |  |
 | 2026-12-07 | `2026-12-07_smoke-medium-single_fb1649a4_nojudge` | 1.2.0 | smoke | medium-single | `fb1649a4` | `fd66ca00`* | 100.0% | 13.3% | 75.8% | - | 0.0022 | 70 | 0% |  |
 | 2026-12-07 | `2026-12-07_dev_f529e94b_nojudge` | 1.2.0 | dev | mixed | `f529e94b` | `2bc1b033` | 100.0% | 15.6% | 94.0% | - | 0.0023 | 59 | 24% |  |
+| 2026-12-08 | `2026-12-08_dev-screen_e4e249fe_nojudge` | 1.2.1 | dev (screen) | mixed | `e4e249fe` | `e794a8b2`* | 100.0% | 12.2% | 98.3% | - | 0.0023 | 63 | 0% |  |
+| 2026-12-08 | `2026-12-08_dev-screen_4ec6bedb_nojudge` | 1.2.1 | dev (screen) | mixed | `4ec6bedb` | `e794a8b2`* | 20.6% | 73.6% | 86.1% | - | 0.0155 | 120 | 0% |  |
+| 2026-12-08 | `2026-12-08_dev-screen_e2b09609_nojudge` | 1.2.1 | dev (screen) | mixed | `e2b09609` | `e794a8b2`* | 82.4% | 42.1% | 88.1% | - | 0.0100 | 98 | 0% |  |
+| 2026-12-08 | `2026-12-08_dev-screen-hard-single_f529e94b_nojudge` | 1.2.1 | dev (screen) | hard-single | `f529e94b` | `e794a8b2`* | 100.0% | 25.4% | 94.6% | - | 0.0037 | 107 | 99% |  |
+| 2026-12-08 | `2026-12-08_dev-screen-hard-single_e2b09609_nojudge` | 1.2.1 | dev (screen) | hard-single | `e2b09609` | `e794a8b2`* | 63.2% | 71.8% | 96.2% | - | 0.0163 | 101 | 15% |  |
 
 \* uncommitted changes at the time of the run.
 
 "Profile": the run's request profile (`--profile`). `mixed` runs the manifest's options as they are; `easy-single`, `medium-single` and `hard-single` ask only for single-answer questions of that level (easy, medium, hard). Two runs of different profiles do not compare.
 
-"Cache": share of model calls replayed from the response cache (DESIGN C-30), at their recorded cost and duration; 100% means the run copies a run already made, not a new sample. "-": cache not used.
+"Tier": `dev (screen)` marks a screening run on a fixed subset of the tier's documents (`--subset`, stage 1 before a full run); `compare --subset` pairs it with full runs restricted to the same documents.
 
-"Exact key (judge)": rate of delivered questions whose key the judge confirms, per the PRD §10.1 definition since 2026-12-04 (before, strict rule: not comparable). The judge is calibrated for exact key and citation faithfulness only: `evals/results/bench-v1/JUDGE_CALIBRATION.md`.
+"Cache": share of model calls replayed from the response cache (C-30), at their recorded cost and duration; 100% means the run copies a run already made, not a new sample. "-": cache not used.
+
+"Exact key (judge)": rate of delivered questions whose key the judge confirms, per the product definition (docs/product.md#101-definitions) since 2026-12-04 (before, strict rule: not comparable). The judge is calibrated for exact key and citation faithfulness only: `evals/results/bench-v1/JUDGE_CALIBRATION.md`.

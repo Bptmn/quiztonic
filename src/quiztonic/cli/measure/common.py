@@ -38,6 +38,23 @@ ProfileOption = Annotated[
 ]
 
 
+class SubsetName(StrEnum):
+    """Mirrors ``evals.bench.subsets.SUBSETS``."""
+
+    screen = "screen"
+
+
+SubsetOption = Annotated[
+    SubsetName | None,
+    typer.Option(
+        "--subset",
+        help="Document subset of the tier: screen (6 stratified dev documents, 68 questions), a "
+        "cheap stage-1 screening run before the full dev split. Default: every document.",
+        show_default=False,
+    ),
+]
+
+
 def eval_settings() -> Settings:
     """Load settings; the evaluation does not serve HTTP, so API key hashes are optional."""
     try:

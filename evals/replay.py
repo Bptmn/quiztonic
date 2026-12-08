@@ -18,6 +18,7 @@ from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel
 
 from evals.bench.profiles import profile_of
+from evals.bench.subsets import check_one_subset, subset_of
 from evals.report import DocumentReport, SuiteReport, _pct, _table, text_sha256
 from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
 from quiztonic.config import Limits, Settings
@@ -693,10 +694,12 @@ def run_profiles(sources: Sequence[Path]) -> list[tuple[str, str]]:
 
 
 def read_reports(sources: Sequence[Path]) -> tuple[list[str], list[tuple[str, SuiteReport]]]:
-    """The reports of ``sources``, which must share one request profile (``ValueError``)."""
+    """The reports of ``sources``, which must share one request profile and one document
+    subset (``ValueError``)."""
     stems = [path.stem for path in sources]
     raws = [json.loads(path.read_text(encoding="utf-8")) for path in sources]
     check_one_profile([(stem, profile_of(raw)) for stem, raw in zip(stems, raws, strict=True)])
+    check_one_subset([(stem, subset_of(raw)) for stem, raw in zip(stems, raws, strict=True)])
     return stems, [(stem, _suite_report(raw)) for stem, raw in zip(stems, raws, strict=True)]
 
 

@@ -103,12 +103,13 @@ The documents are split in two sets, like a student who revises on exercises and
 - **`dev`** (16 documents) is for tuning prompts and models, as often as needed. It contains every document already seen during earlier tuning (`tuning_exposed`, which the manifest refuses in `test`).
 - **`test`** (17 documents) is never seen during tuning. It is read only at milestones, **at most 3 times per version** (`test_reads_per_version`), with `--reason`, counted in `history.jsonl`. Otherwise, by looking at its results again and again, QuizTonic would end up tuned for it, and it would no longer say anything new.
 
-Tiers: `smoke` (3 documents), `dev`, `test`, `full`.
+Tiers: `smoke` (3 documents), `dev`, `test`, `full`. A `dev` run can also read only the `screen` subset (6 documents), a cheap first filter ([below](#screening-subset-stage-1-before-dev)).
 
 ```mermaid
 flowchart LR
     A["Free<br/>tests, document reading<br/>on every change"] --> B["Quick test<br/>3 documents<br/>≈ $0.08"]
-    B --> C["dev<br/>16 documents<br/>≈ $0.55"]
+    B --> S["screen<br/>6 dev documents<br/>≈ $0.16"]
+    S --> C["dev<br/>16 documents<br/>≈ $0.55"]
     C --> D["Full<br/>33 documents<br/>≈ $1.10"]
     C -.-> E["test<br/>17 documents<br/>≈ $0.55, 3 times per version"]
 ```
@@ -117,6 +118,7 @@ flowchart LR
 |---|---|---|
 | **Free:** automated tests, file integrity, document reading | On every code change | $0 |
 | **`smoke`** (3 documents) | To check a change breaks nothing before measuring | ≈ $0.08 |
+| **`dev` subset `screen`** (6 documents) | To screen a model swap or a big prompt change for a large effect before `dev` | ≈ $0.16 |
 | **`dev`** (16 documents) | To compare two settings | ≈ $0.55 |
 | **`full`** (33 documents) | For a new reference | ≈ $1.10 |
 | **`test`** (17 documents) | At milestones only, with a written reason | ≈ $0.55 |
@@ -141,6 +143,27 @@ How profiles behave:
 - The replays (`replay-verifier`, `retrieval-check`, `answer-check`, `key-rules`, `blind-solve`) and `baseline-compare` refuse, before any call, to read runs of two profiles together. A replay's profile is that of the runs it reads; the plain-LLM baseline follows the manifest, so `mixed`.
 - `estimate --profile` takes the cost per question of the last run of the same configuration and profile, otherwise of another profile of the same configuration, and says so.
 - A profile's definition never changes once a run has used it (pinned by a test): another mix takes another name.
+
+### Screening subset: stage 1 before `dev`
+
+A model swap or a large prompt change costs $2 to $5 to measure on the whole `dev` split, judge or repeats included. Most ideas tried this way turn out worse or no better. Since C-60, a cheaper **first stage** runs the same configuration on a fixed **subset** of six `dev` documents, `screen` (68 questions of 182, about $0.16 for the current defaults), to see whether a large effect shows; only a promising idea goes on to the full split (`evals/bench/subsets.py`).
+
+The six documents cover the strata that matter: two short courses (French and English), the English invented-fact fiction (the only guessability test immune to world knowledge), a 20-question history book, technical lecture notes and a long practical guide. Five are PDFs. The list never changes once used (pinned by a test): another list takes another name. Reasons, noise and cost: [`evals/results/bench-v1/SCREEN.md`](../evals/results/bench-v1/SCREEN.md).
+
+How it works:
+
+- `make quality-screen` (`quality run --tier dev --subset screen --budget-usd …`; `ARGS=` as for the other tiers, `--profile` included). `make quality-estimate TIER=dev ARGS="--subset screen"` prices it.
+- The run records its subset: `pins.subset`, run name `<date>_dev-screen[-<profile>]_<config>…`, report header, `dev (screen)` in the Tier column of `HISTORY.md`.
+- **Free baseline.** `compare --subset screen` (`make quality-compare … SUBSET=screen`) first restricts every run to the six documents: a stored full `dev` run of the baseline configuration serves as the screening baseline, and nothing is paid for it. For the current defaults it is `2026-12-07_dev_f529e94b_nojudge`. Without `--subset`, `compare` refuses a screening run against a full run (exit code 2), and the replays and `baseline-compare` refuse to read them together.
+- **Stage 2 is mostly free for the screened documents.** The full `dev` run of the same configuration replays their calls from the response cache: it pays roughly the other ten documents (about $0.28 instead of $0.43 for the current defaults). Change nothing between the two stages, keep the cache on, and do not count the replayed documents as a second sample.
+
+**Decision rule, fixed before the run.** Screening sees large effects only: its 95 % intervals are 1.5 to 1.9 times wider than `dev`'s, measured on stored repeats: about ±2.5 points on delivery, **±10 points on coverage**, ±13 points on first-attempt rejection, ±23 % on cost per question and ±60 % on latency. Before running, write down the target metric and the limits on cost and latency, then:
+
+- **Drop** the idea when the candidate is clearly worse: a hard gate fails, a blocking `regression`, the target metric worse by more than its width above, or cost or latency beyond the limits written down.
+- **Promote** it to a full `dev` run when the target metric improves by more than its width (more than about 10 points of coverage, 13 points of first-attempt rejection) with no blocking regression. The `dev` run, not screening, decides the adoption.
+- Otherwise it is **inconclusive**: go to `dev` only if the reasons for the idea are strong, else drop it. Never re-run screening for another draw.
+- A verdict label alone is not enough: on nine pairs of identical configurations, screening still gave three non-blocking "regression" or "improvement" verdicts out of 45. Read the size of the gap.
+- Not for small prompt tweaks or anything expected to move a metric by a few points: go to `dev` with `--repeat`. Latency against N-7's 90 s is checked on `dev`.
 
 ## The reference: who says a question is good?
 
@@ -240,6 +263,7 @@ The judge is a Google model that scores delivered questions, for evaluation only
   - running a configuration again replays the run already recorded (a copy, not a new sample, flagged by 100 % replayed calls);
   - `--repeat 2` after a single run pays for run 2 only.
 - After a change to the verifier alone, a rerun with the same seed replays every first generation and pays only verification (and what follows from it).
+- The key holds neither the tier nor the other documents: a `dev` run replays what `smoke` or a screening run recorded for their documents with the same configuration ([SCREEN.md](../evals/results/bench-v1/SCREEN.md), last section).
 - Reports give the product cost, the money actually spent and the replay rate; replayed latency is the recorded duration of each call.
 
 ## Reading a result without mistakes
@@ -269,7 +293,7 @@ The judge is a Google model that scores delivered questions, for evaluation only
 What does going through QuizTonic bring, compared with giving the whole document to a model and asking for a quiz? `quality baseline` (since 0.26, C-35) measures it. Conclusions: [`evals/results/bench-v1/PLAIN_LLM.md`](../evals/results/bench-v1/PLAIN_LLM.md).
 
 - **One call per document:** `quality baseline --tier smoke|dev [--model provider/model[@effort]]... --budget-usd`. The whole extracted text, text layer only (`ingest`, without OCR; since 0.27 its `pins.ingestion` therefore names no OCR page, `read_pin`, while a QuizTonic run may read some pages by OCR).
-- **The prompt** (`evals/bench/baseline_prompt.md`, outside the configuration fingerprint) condenses the generation rules, with the tier's number of questions, distribution of difficulties and types and language, and literal quotes.
+- **The prompt** (`evals/bench/baseline_prompt.md`, outside the configuration fingerprint) is assembled from the product's own rule fragments (since 2026-12-08, C-59): every fragment of `llm/prompts/rules/`, the rules the product's default generation settings append (deciding quotes today), and a final self-review on the verifier's criteria (`llm/prompts/verify/`). Around them, a whole-document framing: the tier's number of questions, distribution of difficulties and types, language, coverage of the whole document, and how the per-passage wording of the rules reads for a whole document. `tests/unit/test_prompt_fragments.py` fails if a product rule is missing. Each baseline report records the assembled prompt's version (`prompt_version`). Before that change the prompt was a hand-written condensed copy of about 500 words (prompt `fb259094ea27`); the baselines made with it are history.
 - **Nothing is verified or retried** (except a saturated provider, which costs nothing): this is what a user would receive.
 - **Checks afterwards:** the answers go through the product's deterministic checks (`precheck`, quotes searched across the whole text). A question with invalid options or key is not delivered; the other failures (quote not found, correct option without a quote, inverted stem, wrong language) count against the product's contract.
 - **Context window:** a document that does not fit the model's window (estimate rounded up) is not sent and is listed.
@@ -403,9 +427,10 @@ Quality bench (`quiztonic quality`, `make quality-*`):
 | `make quality-verify` (`verify`) | Checks that nothing changed in the bench | $0 |
 | `make quality-estimate TIER=dev` (`estimate`) | Estimates a run's cost (`ARGS="--profile easy-single"` for a profile) | $0 |
 | `make quality-smoke` | Quick test, 3 documents (`ARGS="--profile easy-single"`: easy single-answer questions) | ≈ $0.08 |
+| `make quality-screen` | Screening run, 6 `dev` documents, stage 1 before `dev` ([Screening subset](#screening-subset-stage-1-before-dev)) | ≈ $0.16 |
 | `make quality-dev` | `dev` split | ≈ $0.55 |
 | `make quality-test REASON="…"` | `test` split, at milestones | ≈ $0.55 |
-| `make quality-compare BASE=… CAND=…` (`compare`) | Says whether the gap between two runs exceeds chance | $0 |
+| `make quality-compare BASE=… CAND=…` (`compare`) | Says whether the gap between two runs exceeds chance (`SUBSET=screen`: restricts both sides to the screening documents) | $0 |
 | `make quality-publish RUN=…` (`publish`) | Mirrors a recorded run into a LangSmith experiment | $0 |
 | `quiztonic quality reference`, `annotate-items`, `annotate-page [--annotator]`, `belebele-sample`, `pack` | Reference and annotation tools | $0 |
 | `quiztonic quality belebele --budget-usd` | The verifier alone on the 200 Belebele questions | ≈ $0.16 |
