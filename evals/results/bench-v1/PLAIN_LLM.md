@@ -1,10 +1,59 @@
 # QuizTonic against a plain model (bench-v1 benchmark, development split)
 
-> **Status as of 2026-12-04:** up to date. The only comparison with a plain model ([C-35](../../../docs/decisions.md)), made before OCR on run `243cce92_nojudge-3`. Redo it only if the generation rules or models change.
+> **Status as of 2026-12-08:** up to date. Claude Opus 5.5 was added as a plain model and the QuizTonic column was refreshed from the run of the current default settings (`2026-12-07_dev_f529e94b_nojudge`); see "2026-12-08 update" below. The 2026-12-04 sections stay as they were measured. Redo the comparison only if the generation rules or models change ([C-35](../../../docs/decisions.md)).
+
+## 2026-12-08 update: Claude Opus 5.5 alone, QuizTonic refreshed
+
+*Measured on 2026-12-08: same 16 documents and 182 questions, one pass for Opus, judge on 20 Opus questions. The QuizTonic column now comes from the run of the current default settings, with no new generation.*
+
+### In short
+
+- **A frontier model on its own does not beat the pipeline on what is measured, and costs 8 times more.** Plain Opus costs $0.019 per question (QuizTonic: $0.0023). Its answers and quotes are as good as the others' (judge: 19/20 exact keys, 20/20 faithful quotes; all quotes found verbatim).
+- **Coverage stays QuizTonic's clearest edge:** 94 % of the document's parts have a question, against 86 % for Opus, the best plain model, and 72 to 84 % for the others. The gap with Opus (8 points) is above the noise of one run (about ±6 points).
+- **Length clues:** with QuizTonic the right answer is the longest option 33 % of the time; plain models make it so 49 % (Opus) to 62 % (Haiku) of the time. Gemini Flash (38 %) is the exception. The gap with Opus is 16 points. **First position:** Opus spreads its keys on its own (19 %, QuizTonic 16 %), unlike Haiku (39 %) and GPT-6 Luna (87 %).
+- **Product checks:** Opus fails them on 6 questions out of 182. Three hard questions rest on a single passage instead of two distinct ones. Three quotes exist in the document but run across two of the product's passages, which its quote check refuses. QuizTonic delivers none by design: such a question is rewritten or dropped.
+- **Guessable from the options alone:** 84 % for QuizTonic, 78 % for Opus, 81 to 85 % for the others. With a margin of about ±6 points this is within the noise, and QuizTonic is at the top of the range, not the bottom. On 2026-12-04 QuizTonic scored 78 %: the current settings (deciding quotes, C-55) did not make questions less guessable, possibly the reverse, and one run cannot tell. This is the only proxy for plausible distractors; the judge is calibrated for exact key and faithfulness only (C-28).
+
+**What it means for QuizTonic.** The 2026-12-04 conclusions hold with a frontier model in the table. What the pipeline adds is measured: coverage, the absence of length clues, the guarantee that every question passes the checks, and a cost far below a frontier model. Whether it makes answers more correct is still not shown: every system is within ±15 points on 20 judged questions.
+
+### Table
+
+Raw table: `baselines/2026-12-08_dev_comparison.md` (`quiztonic quality baseline-compare`).
+
+| Measure | QuizTonic (run `f529e94b_nojudge`, 2026-12-07) | Opus 5.5 alone | Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
+|---|---|---|---|---|---|
+| Failed documents | 0/16 | 0/16 | 0/16 | 0/16 | 1/16 |
+| Questions delivered | 182/182 | 182/182 | 181/182 | 181/182 | 172/182 |
+| Compliant with the product's checks | 182/182 (100 %) | 176/182 (97 %) | 180/182 (99 %) | 174/182 (96 %) | 154/182 (85 %) |
+| Citations found verbatim | 100 % | 100 % | 99.6 % | 99.0 % | 93.8 % |
+| Exact key (calibrated judge, 20 q.) | 95 % (19/20, CI 76-99 %), run `243cce92_nojudge-3` of 2026-12-04, not re-judged | 95 % (19/20, CI 76-99 %) | 100 % (CI 84-100 %) | 100 % (CI 84-100 %) | 95 % (CI 76-99 %) |
+| Citation faithfulness (calibrated judge, 20 q.) | 100 % (2026-12-04 run, as above) | 100 % (CI 84-100 %) | 100 % | 100 % | 85 % (CI 64-95 %) |
+| Document coverage | 94.0 % | 85.7 % | 73.8 % | 83.8 % | 72.4 % |
+| Right answer in 1st position (chance: 25 %) | 15.9 % | 18.9 % | 39.3 % | 87.1 % | 24.4 % |
+| Right answer = longest option | 33.3 % | 49.2 % | 61.5 % | 53.0 % | 37.8 % |
+| Difficulty and type mix respected | (guaranteed by the plan) | 16/16 | 14/16 | 16/16 | 13/16 |
+| Guessable from the options alone (gpt-oss-120b, shuffled options) | 84.1 % | 78.0 % | 81.2 % | 84.5 % | 81.4 % |
+| Cost per delivered question | $0.0023 | $0.0191 | $0.0007 | $0.0003 | $0.0048 |
+| Cost of the split | $0.43 | $3.47 | $0.13 | $0.06 | $0.82 |
+| Mean / p95 time per quiz | 43 s / 59 s | 61 s / 124 s | 53 s / 112 s | 39 s / 58 s | 71 s / 117 s |
+
+The Haiku, GPT-6 Luna and Gemini Flash columns are the 2026-12-04 measurements, unchanged. The question the judge rejected for Opus is a hard question of `long-fr-thiers-revolution` (key judged inexact).
+
+### Method and caveats
+
+- **Opus:** `quiztonic quality baseline --tier dev --model anthropic/claude-opus-5.5 --budget-usd 7`, same prompt (`fb259094ea27`), temperature 0.7, model default reasoning, at most 32,000 output tokens, as on 2026-12-04. No retry, no cache hit.
+- **Guessable tests:** `quiztonic answer-check --model openai/gpt-oss-120b --seed 0` on the Opus baseline (`2026-12-08_answer_openai-gpt-oss-120b_186bf9a4`) and on the QuizTonic run (`2026-12-08_answer_openai-gpt-oss-120b_8b81bc0c`).
+- **Judge:** `quiztonic quality baseline-judge --sample 20 --seed 0`, calibrated configuration, on Opus only (`2026-12-08_dev_anthropic-claude-opus-5.5_f89f29fa_judge20_s0.json`). QuizTonic was not re-judged, to save about $0.45: its judged figures come from the 2026-12-04 run and are labelled so.
+- **QuizTonic run:** `2026-12-07_dev_f529e94b_nojudge`, the dev run of the default settings after deciding quotes (C-55) and hedged verification (C-54). It is not marked as a reference in `HISTORY.md` (the three `801e2fcf` runs are), but it is the only dev run of the current defaults. It replayed 24 % of its calls from the cache, at their recorded cost; the cost shown is the product cost.
+- **Text read:** the plain models read text `c0b903afcfd4`; the QuizTonic run read `2eb088c123fa`. Only one document differs: `dinum-fr-guide-ia-agents`, whose image-only pages QuizTonic reads with OCR. The other 15 documents are identical.
+- **One pass per system:** conclusions concern gaps above about 6 points (coverage, length) or 15 points (judge).
+- **Actual spend (2026-12-08):** Opus generation $3.47, guessable tests $0.11 ($0.05 + $0.06), judge $0.43. **Total: $4.01**, for an estimate of $6.3 (the estimate deliberately overstates reasoning tokens).
+
+## The 2026-12-04 comparison
 
 *Measured on 2026-12-04: 16 documents, 182 questions, one pass per system, judge on 20 questions per system.*
 
-## In short
+### In short
 
 Three models, on their own, were each given every document of the development split in full, with QuizTonic's instructions in condensed form: number of questions, difficulties, verbatim citations, no "which of these is not". One call per document, with no verification at all. The three models are Claude Haiku 5.5 (QuizTonic's own generator), OpenAI's GPT-6 Luna (same price) and Google's Gemini 3.8 Flash (about 8 times more expensive).
 
@@ -27,7 +76,7 @@ The value of verification for answer correctness remains to be proven with a fin
 2. Should the product pitch move towards coverage, guarantees and the absence of clues?
 3. Should the pipeline's cost be revisited? It is 3 to 8 times more expensive than a single well-guided call.
 
-## Full table
+### Full table
 
 | Measure | QuizTonic (run `243cce92_nojudge-3`) | Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
 |---|---|---|---|---|
@@ -64,7 +113,7 @@ Files, in `baselines/`:
 - the judged samples: `*_judge20_s0.json`, drawn with seed 0 and spread across documents;
 - the raw table: `2026-12-04_dev_comparison.md`, produced by `quiztonic bench baseline-compare`.
 
-## Method
+### Method
 
 - **Command:** `quiztonic bench baseline --tier dev --model … --budget-usd …` ([quality-bench.md](../../../docs/quality-bench.md), C-35). One call per document: the full extracted text, the same one QuizTonic reads, with fingerprint `c0b903afcfd4`. The document's options: number, difficulties, types, language. The prompt `evals/bench/baseline_prompt.md` condenses the rules of `generation.md`. Temperature 0.7, like the product's generation, the model's default reasoning, at most 32,000 output tokens. No verification, no retry.
 - **Scoring:** the product's deterministic checks (`precheck`), with citations searched in the whole text. A question with invalid options or key is not delivered. A citation not found, a correct option without a citation, a negated stem or a wrong language count against the contract. The free metrics (coverage, key position and length) are computed as for QuizTonic.
@@ -72,7 +121,7 @@ Files, in `baselines/`:
 - **Judge:** `quiztonic bench baseline-judge --sample 20 --seed 0`, calibrated configuration (Gemini 4 Hydrogen, `judge.md` 03b91c2fe417), with the same evidence as in a run (cited passages and three nearby passages per option). It is calibrated only for exact key and citation faithfulness (C-28).
 - **Actual spend:** generation $0.13 (plain Haiku), $0.06 (GPT-6 Luna) and $0.82 (Gemini Flash); "guessable" tests $0.10; judge $1.60 ($0.34 to $0.45 per system). **Total: $2.71.** The unreadable Gemini call may need to be added, its cost was not reported (around $0.05). No model call was replayed from the cache, only a few text-similarity computations.
 
-## Caveats
+### Caveats
 
 - **Text read:** the QuizTonic run predates the change in line structure of plain text (commit `d074e19`, C-33). For the 3 plain-text documents out of 16 (`mini-fr-revolution-francaise`, `fiction-en-halvren-tide-clock`, `long-fr-maspero-egyptologie`), it read a text with slightly different line breaks from the plain models'. The content is the same; the comparison stays indicative for these three documents.
 - **Strong prompt:** the plain model receives QuizTonic's rules, condensed. A user who wrote "make me a quiz" would probably get worse. What is measured here is what the pipeline adds to a model that is already well guided.

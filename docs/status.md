@@ -1,6 +1,6 @@
 # Project status
 
-> Kept up to date by every pull request that changes a version, a default setting, a bench reference or a pending decision. Last updated: 2026-12-07.
+> Kept up to date by every pull request that changes a version, a default setting, a bench reference or a pending decision. Last updated: 2026-12-08.
 
 ## In short
 
@@ -17,6 +17,7 @@
   - **Hard means the correct answer cites two distinct passages (an enforced check); genuine multi-step reasoning is not reached yet (8 % of hard questions).** One place is usually enough to pick the correct answer, and three fixes changed nothing, the last being a grid of wrong options built by the generator (Q-15).
   - The quotes of hard questions did not prove the whole answer in 16 % of cases (7 % for medium). A generation rule, on by default since 2026-12-07, cuts that defect by two thirds on hard questions (from 30 % to 10 % in the same strict review), with no loss elsewhere, but the 3 % threshold is not met ([CITATION_SUPPORT.md](research/citation-support.md) §7).
   - No question is about the document itself any more (rule 12, no paid measurement). Details: [DIFFICULTY_LEVELS.md](research/difficulty-levels.md).
+- **Against a plain model, Claude Opus 5.5 included** (2026-12-08, $4.01; [PLAIN_LLM.md](../evals/results/bench-v1/PLAIN_LLM.md)): one call per document with the same rules gives correct, well-cited questions for every model tested. QuizTonic's measured edge is coverage (94 % against 86 % for Opus, the best plain model), fewer length clues (the right answer is the longest option 33 % of the time, against 49 % for Opus), and no delivered question failing the checks. It costs 8 times less than Opus alone, 3 times more than its own generator called once. Guessability (84 %) and judged correctness show no edge.
 - **A question costs about $0.002** ($0.02 for a 10-question quiz). Caching the generation instructions, on by default, cut cost by about 15 % ([COST_LEVERS.md](research/cost-levers.md)); the new levels raised it by 15 % again, as the generator quotes more ([DIFFICULTY_LEVELS.md](research/difficulty-levels.md) §8).
 - **Work in progress is not written here**: it would be stale within the hour. It lives in open pull requests (`gh pr list`) and `claude/*` branches.
 
