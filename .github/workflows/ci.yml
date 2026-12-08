@@ -16,10 +16,11 @@ permissions:
 # Actions are pinned by commit SHA (a tag can be moved to other code); the comment gives the
 # version, and Dependabot (.github/dependabot.yml) updates both.
 
-# A new push to the same branch or pull request cancels the run it makes obsolete.
+# A new push to a pull request cancels the run it makes obsolete. Runs on main and feat/mvp are
+# never cancelled, so every merge commit keeps its result.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -31,7 +32,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # Same uv as the Dockerfile (uv:0.11) and the build backend (uv_build<0.12).
+          # Same uv as the Dockerfile (uv:0.11). The build backend has its own range in
+          # pyproject.toml (uv_build>=0.11.3,<0.14.0).
           version: ">=0.11.3,<0.12"
       - run: uv sync --locked
       # The Makefile targets developers run before pushing, so CI and local checks match.

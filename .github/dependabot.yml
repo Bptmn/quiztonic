@@ -35,5 +35,10 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # Patch tags and digests only: the Python version moves deliberately, together with
+    # pyproject.toml (requires-python) and .python-version.
+    ignore:
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]
     commit-message:
       prefix: build
