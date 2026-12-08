@@ -132,20 +132,20 @@ Not to be confused with 503 `upstream_unavailable`: OpenRouter unreachable, or m
 - **In the log:** the `quiz_generated` event gives the cost, the duration and the questions delivered out of requested.
 - **In LangSmith**, when tracing is on: in the metadata of the quiz's trace (section 5).
 
-Order of magnitude: about $0.021 for a 10-question quiz ($0.0021 per delivered question on the `dev` split with the prompt cache, [cost levers](research/cost-levers.md)), plus about $0.0015 per page read by OCR ([models and costs](models-and-costs.md)), so about $0.045 for 30 pages.
+Order of magnitude: about $0.02 for a 10-question quiz (about $0.002 per delivered question, [status](status.md)), plus about $0.0015 per page read by OCR ([models and costs](models-and-costs.md)), so about $0.045 for 30 pages.
 
 ## 4. Models
 
-Each task has its model, named by its OpenRouter id (`provider/model`):
+Each task has its model, named by its OpenRouter id (`provider/model`); the default of each is in the [routing table](models-and-costs.md#routing-per-task):
 
-| Variable | Default model | Role |
-|---|---|---|
-| `QUIZTONIC_MODELS__GENERATION` | `anthropic/claude-haiku-5.5` | Writes the questions |
-| `QUIZTONIC_MODELS__VERIFICATION` | `openai/gpt-oss-120b` | Re-checks each question |
-| `QUIZTONIC_MODELS__BLIND` | `deepseek/deepseek-v4-flash-0731` | Blind check of undeterminable options |
-| `QUIZTONIC_MODELS__EMBEDDINGS` | `openai/text-embedding-3-small` | Passage search, duplicates |
-| `QUIZTONIC_MODELS__OCR` | `google/gemini-3.1-flash-lite` | Reads PDF pages without a usable text layer |
-| `QUIZTONIC_MODELS__JUDGE` | `google/gemini-4-hydrogen` | Measurements only: the API never calls it, but the catalog checks it |
+| Variable | Role |
+|---|---|
+| `QUIZTONIC_MODELS__GENERATION` | Writes the questions |
+| `QUIZTONIC_MODELS__VERIFICATION` | Re-checks each question |
+| `QUIZTONIC_MODELS__BLIND` | Blind check of undeterminable options |
+| `QUIZTONIC_MODELS__EMBEDDINGS` | Passage search, duplicates |
+| `QUIZTONIC_MODELS__OCR` | Reads PDF pages without a usable text layer |
+| `QUIZTONIC_MODELS__JUDGE` | Measurements only: the API never calls it, but the catalog checks it |
 
 - **Reasoning effort:** `QUIZTONIC_REASONING__<TASK>`, empty by default (the model's default), except the blind check, set to `low`. `.env.example` warns that `low` clearly lowers question acceptance with the current models: do not change it without a measurement.
 - **Family rule** (D7, F-25): a model's family is what precedes the `/` of its id. The verifier must come from another family than the generator, and the blind check from a family different from both. Otherwise **the server refuses to start**. The override `QUIZTONIC_ALLOW_SAME_FAMILY=true` exists, but it removes the guarantee of an independent second opinion.
@@ -171,7 +171,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 - **Outside Docker**, LangSmith reads only real environment variables: load `.env` with `uv run --env-file .env …`. `make run`, `make demo` and `make quality-*` do it. With Docker, Compose does it.
 - **Privacy:** by default (`QUIZTONIC_TRACE_CONTENT=masked`), a trace holds no document text. It keeps steps, models, verdicts, rejection codes, passage numbers, tokens and costs; every other text (prompts, quotes, questions, rationales) becomes its length, for example `<masked: 1200 chars>`. With `QUIZTONIC_TRACE_CONTENT=full`, prompts (hence document excerpts) and model answers are sent whole: keep it for your own documents, to debug. With `LANGSMITH_TRACING=false`, nothing goes to LangSmith.
 
-### One trace per quiz, and nothing else (v0.20, C-29)
+### One trace per quiz, and nothing else (C-29)
 
 - **API** (`make run`, `make demo`, Docker): one generation gives exactly one root run, `quiz_generation`, whose `run_id` is the `trace_id`. Everything else is inside it: ingestion, indexing, the graph, and every model call (generation, verification, blind check, regenerations, replacement waves), including when the generation fails. The startup catalog check, `/v1/ready` and embeddings are plain HTTP requests: they send no run. Tests check this offline, with an in-memory LangSmith client and test models called through a LangChain runnable like the OpenRouter adapter (`tests/unit/test_tracing.py`, `tests/api/test_tracing.py`).
 - **CLI:** the Typer root callback opens `tracing_context(enabled=False)` for the whole command (`quiztonic/cli/tracing.py`): LangChain's automatic tracer reads this context before the environment, and the SDK's cache would make an environment variable set at startup unreliable. `--langsmith` turns tracing back on for the command and requires `LANGSMITH_API_KEY` (otherwise a usage error); `--no-langsmith` is still accepted and does nothing. Commands concerned: `quality run`, `replay-verifier`, `answer-check`, `ocr-check`, `blind-solve`, `quality judge-calibrate`, `quality annotate-llm` and `quality belebele` (before C-37, also the retired `eval` and `benchmark`); `retrieval-check` only calls embeddings, which produce no run. The `python -m quiztonic.smoke` diagnostic never traces.
@@ -183,7 +183,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 - The `trace_id` is a UUID v7 (`uuid.uuid7()`, native in Python 3.14, recommended by LangSmith) generated by the API: it can be returned to the integrator without waiting for LangSmith.
 - The LangGraph graph runs as a child of this run, and the real cost is added to the root run's metadata through `get_current_run_tree()` at the end of generation.
 - Metadata (N-18): `request_id`, `api_key_id`, `document_fingerprint`, options, models, `seed`, application version, prompt version (hash of the template file), difficulty rubric version (`rubric_version()`, shared by the generator, verifier and judge prompts) and reasoning settings per task (`reasoning`, C-17).
-- Since 0.50, also the quality-bench configuration hash (`config_hash`, computed by `observability/tracing.py` and reused by `evals/runner.py`, which names the bench runs) and, at the end of generation, numbers to filter and chart (`delivery_rate`, `latency_s`, `first_pass_rejections`): LangSmith compares numbers only in metadata.
+- Also the quality-bench configuration hash (`config_hash`, computed by `observability/tracing.py` and reused by `evals/runner.py`, which names the bench runs) and, at the end of generation, numbers to filter and chart (`delivery_rate`, `latency_s`, `first_pass_rejections`): LangSmith compares numbers only in metadata.
 - `config_hash` also goes through the graph's LangChain configuration (`graph_config`), which passes it to every child run, model calls included: LangSmith itself does not copy the root run's metadata to its children.
 
 ### Structure
@@ -191,14 +191,14 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 - Ingestion (with an `ocr` child run when pages go through vision, which holds their model calls and summarizes only the numbers of the pages read, empty and failed) and indexing (`@traceable` functions), then `plan`, and one subtree per slot (`generate` → `precheck` → `verify`…) with the model calls.
 - The ingestion and indexing runs hide their inputs and summarize their outputs (`process_outputs`: source type, sizes, language and fingerprint; number of passages and vector dimension): the full document text never appears there.
 
-### Cost in LangSmith (0.50, C-56)
+### Cost in LangSmith (C-56)
 
 - Each model call carries the cost billed by OpenRouter in `usage_metadata.total_cost` (`CostedChatOpenRouter`, a subclass of `ChatOpenRouter` that keeps its serialization id, hence the response-cache keys, C-30). LangSmith takes this cost as is.
-- Before, it showed a zero cost: `ChatOpenRouter` leaves the cost in `response_metadata`, which LangSmith does not read, and LangSmith's price table does not recognize OpenRouter ids (`anthropic/claude-haiku-5.5` versus `claude-haiku-5-5`).
+- Without it, LangSmith shows a zero cost: `ChatOpenRouter` leaves the cost in `response_metadata`, which LangSmith does not read, and LangSmith's price table does not recognize OpenRouter ids (`anthropic/claude-haiku-5.5` versus `claude-haiku-5-5`).
 - Embeddings, plain HTTP requests without a run, put their cost in the root run's `usage_metadata.total_cost`: the trace's sum equals the report's cost, except a cost estimated for lack of a provider answer.
 - The root run's `cost` metadata stays the breakdown per task (C-7).
 
-### Masking (F-31, 0.52, C-57)
+### Masking (F-31, C-57)
 
 - `QUIZTONIC_TRACE_CONTENT`: `masked` by default, `full` to send everything.
 - In masked mode, `open_wiring` (API lifespan and measurement commands) installs `MaskingClient` as the process's default LangSmith client (`install_trace_masking`, `observability/tracing.py`): a `langsmith.Client` whose `hide_inputs` and `hide_outputs` go through `mask_content`.
@@ -209,7 +209,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 - A client of another class already installed (the tests' recorder) is left alone.
 - Tested offline: a LangChain call reaches the installed client with no client named anywhere, and no sentence of the document appears in any run of a masked quiz (`tests/unit/test_trace_masking.py`).
 
-### Reviews in LangSmith (0.53)
+### Reviews in LangSmith
 
 - When the API traces (`LANGSMITH_TRACING=true`), saving a demo review (C-49) also sends its aggregate figures as feedback on the quiz's trace (`review_scores`, `domain/review.py`): questions reviewed, share of questions and of options agreeing with the claimed answer, claimed answers judged false, distractors judged true, undeterminable options, tag counts, felt-level agreement.
 - Numbers only: no comment, no text.
@@ -225,7 +225,7 @@ The server writes its logs to standard output. With Docker, read them with `dock
 - **Format:** structlog. `QUIZTONIC_LOG_FORMAT=auto` (default) gives aligned, coloured lines when stdout is a terminal, as structlog's documentation recommends, and JSON elsewhere (Docker, files, collectors); `console` or `json` forces one or the other. `NO_COLOR=1` removes colours. `make demo` (`start_demo.sh`) forces `console`, for a log read in the terminal.
 - **Correlation:** every line carries the `request_id` (bound by the middleware, also returned on every response in the `X-Request-ID` header), then the `trace_id` (bound by the quiz route as soon as it is generated), through `contextvars`: every later line of the request, access log included, carries both. When a client reports a problem, ask for one of these two ids: they are also on error responses.
 - **Access log:** Uvicorn runs with `--no-access-log`; the JSON access log is the application's. `/v1/health`, polled by the healthcheck every 30 s, is left out.
-- **Errors 500:** logged only once, in JSON with both ids (v0.37). The request middleware logs it and answers itself, instead of letting it rise to `ServerErrorMiddleware`, which Starlette always re-raises and which uvicorn then wrote a second time as multi-line plain text.
+- **Errors 500:** logged only once, in JSON with both ids. The request middleware logs it and answers itself, instead of letting it rise to `ServerErrorMiddleware`, which Starlette always re-raises and which uvicorn then wrote a second time as multi-line plain text.
 - **Never content nor keys:** no document text, no key, which the tests check (N-19). A failed model call keeps only the error type.
 - **Diagnosing a partial quiz without a trace:** one event per request (`quiz_generated`), one per OCR phase (`ocr_finished`) and one per finished slot (`slot_finished`), detailed below.
 
@@ -294,7 +294,7 @@ rm .cache/quiztonic/llm.sqlite*
 
 The deletion is permanent. The file is recreated empty at the next run.
 
-**What a purge costs:** no result is lost, since reports are in git. But the following runs pay all their calls again: about $0.08 for `smoke` and $0.55 for `dev`, without the judge. `make quality-estimate TIER=dev` gives the current estimate. The saving the cache offered also disappears: after a change of the verifier alone, a re-run paid only for verification.
+**What a purge costs:** no result is lost, since reports are in git. But the following runs pay all their calls again, at the costs of [the tiers](quality-bench.md#splits-and-tiers); `make quality-estimate TIER=dev` gives the current estimate. The saving the cache offered also disappears: after a change of the verifier alone, a re-run paid only for verification.
 
 ## 9. Updates, backup and deployment
 
