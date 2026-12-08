@@ -2,7 +2,8 @@
 
 Routes only translate HTTP into a ``Source`` and ``QuizOptions`` and hand them to
 ``QuizService.generate``; every domain error becomes an RFC 9457 problem (``problems.py``).
-Uploads are read in chunks so the size cap applies before the whole file is in memory.
+Uploads are read in chunks so the size cap applies before the whole file is in memory, and a
+client that disconnects stops its quiz (``disconnect.py``).
 """
 
 import uuid
@@ -16,6 +17,7 @@ from pydantic import ValidationError
 from quiztonic import __version__
 from quiztonic.api.auth import require_api_key
 from quiztonic.api.deps import CatalogDep, ServiceDep, SettingsDep
+from quiztonic.api.disconnect import until_disconnect
 from quiztonic.api.schemas import Problem, QuizFromTextRequest, UrlSourceIn
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.options import QuizOptions
@@ -142,12 +144,16 @@ async def _generate(
     # included, and every later log line of the request carries it (docs/operations.md#6-logs).
     request.state.trace_id = str(trace_id)
     structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
-    return await service.generate(
-        source,
-        options,
-        request_id=str(request.state.request_id),
-        trace_id=trace_id,
-        api_key_id=api_key_id,
+    # The body is read by now: a client that leaves stops the generation (C-62).
+    return await until_disconnect(
+        request.receive,
+        service.generate(
+            source,
+            options,
+            request_id=str(request.state.request_id),
+            trace_id=trace_id,
+            api_key_id=api_key_id,
+        ),
     )
 
 

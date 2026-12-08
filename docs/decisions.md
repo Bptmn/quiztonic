@@ -1273,6 +1273,21 @@ Review mode on the test page ([api.md](api.md)):
 - Pre-filling the verdicts limits clicks to disagreements; not pre-filling the perceived difficulty and hiding the level until the answers are shown avoids anchoring the judgement.
 - The documents are personal: no Git, no Docker, no logs, no versioned reports.
 
+#### C-62 — The client key is checked before the body; a quiz stops when its client leaves
+
+*Decided 2026-12-08 by the maintainer, after the [2026-12-08 review](archive/2026-12-08-review.md#to-decide).*
+
+- A pure ASGI middleware (`ApiKeyGateMiddleware`) answers the 401 problem to a `POST` on a protected route without a valid key, before the body is read. The `require_api_key` dependency stays: it gives the route the key identifier and declares the scheme in OpenAPI.
+- The quiz routes run the generation beside a watcher of `receive`. When the server reports `http.disconnect` before the answer, the generation is cancelled and the access log records 499.
+
+**Alternatives set aside:**
+
+- Reading the body by hand inside the routes, after the dependency: it would change the OpenAPI contract (no declared `file` and `options` fields).
+- Polling `request.is_disconnected()`: a delay between polls, and one more loop per request.
+- Keeping the generation running for a client that left: it pays model calls, up to the 120 s deadline, for nobody.
+
+**Why:** FastAPI parses a JSON or multipart body before resolving any dependency, so an unauthenticated client could make the server receive and parse up to the upload cap (about 21 MiB). Starlette does not cancel a route whose client left. Both cost money or resources for no one, and neither changes the contract a client sees.
+
 ### Measurement
 
 #### C-19 — Compare series of 3 runs (`--repeat 3`) on the cost per delivered question

@@ -232,7 +232,8 @@ The server writes its logs to standard output. With Docker, read them with `dock
 
 | Event | What it says |
 |---|---|
-| `request` | One line per request: method, path, status, duration (`/v1/health` excluded); a request cancelled before its answer (server shutdown) has no status and `cancelled: true` |
+| `request` | One line per request: method, path, status, duration (`/v1/health` excluded); a request cancelled before its answer (server shutdown) has no status and `cancelled: true`; a quiz whose client disconnected has status 499 |
+| `client_disconnected` | The client closed the connection during its quiz, which is cancelled ([api.md](api.md#endpoints)) |
 | `quiz_generated` | One per quiz: status, latency, cost, questions delivered and requested, key id; a cancelled quiz has no status and `cancelled: true` |
 | `slot_finished` | One per question attempted: id, zone, difficulty, type, replacement of, status, attempts, failure codes, provider errors |
 | `ocr_finished`, `ocr_page_failed`, `ocr_budget_exhausted` | Reading pages by OCR: pages sent, read, empty, failed, budget, duration, cost; `ocr_page_failed` per failed page with its code; budget exhausted |

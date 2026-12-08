@@ -3,8 +3,9 @@
 ``create_app`` builds the app around one ``QuizService``: the lifespan opens the real wiring
 (HTTP clients, model catalog, embeddings) once, unless tests pass a fake ``service`` and
 ``catalog``. Middleware order matters: the request context (request and trace ids) wraps
-everything, so every log line and problem response carries them; the body limit rejects
-oversized uploads before a route reads them.
+everything, so every log line and problem response carries them; CORS comes next, so a browser
+can read the errors too; the key gate answers 401 before anything reads the body, and the body
+limit rejects oversized uploads before a route reads them.
 """
 
 from collections.abc import AsyncIterator
@@ -15,8 +16,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
+from quiztonic.api.auth import ApiKeyGateMiddleware
 from quiztonic.api.demo import router as demo_router
-from quiztonic.api.limits import BodyLimitMiddleware
+from quiztonic.api.limits import QUIZ_PATH_PREFIX, REVIEW_PATH, UPLOAD_PATH, BodyLimitMiddleware
 from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
 from quiztonic.api.review import router as review_router
@@ -67,6 +69,11 @@ def create_app(
         max_file_mb=settings.limits.max_file_mb,
         max_chars=settings.limits.max_chars,
     )
+    review_mode = settings.demo_enabled and settings.demo.review_dir is not None
+    app.add_middleware(
+        ApiKeyGateMiddleware,
+        paths={QUIZ_PATH_PREFIX, UPLOAD_PATH, *([REVIEW_PATH] if review_mode else [])},
+    )
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware,
@@ -80,6 +87,6 @@ def create_app(
     app.include_router(router, prefix="/v1")
     if settings.demo_enabled:
         app.include_router(demo_router)
-        if settings.demo.review_dir is not None:  # review mode (C-49)
-            app.include_router(review_router)
+    if review_mode:  # C-49
+        app.include_router(review_router)
     return app
