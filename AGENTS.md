@@ -22,7 +22,7 @@ Python 3.14 with uv.
 make install     # uv sync --locked, then installs the pre-commit hooks (ruff, gitleaks)
 make lint        # ruff check, ruff format --check, shellcheck start_demo.sh
 make format      # ruff fix and format
-make typecheck   # mypy --strict on src and evals
+make typecheck   # mypy --strict on src, evals and tests/support
 make test        # pytest, offline (scripted models, fake embeddings, respx)
 make run         # uvicorn with reload; loads .env when present
 make demo        # start_demo.sh: ephemeral client key, opens /demo, readable logs (PORT=, ARGS=--no-open)
@@ -36,7 +36,7 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 - **Two measurement benches** (C-25, C-37):
   - **Quality bench** (`quiztonic quality …`, `make quality-*`): the frozen `evals/datasets/bench-v1/` generates quizzes and measures their quality (see "Benchmark" below).
   - **Reading bench** (`make reading-*`, `quiztonic reading check`): how files are read, no model, free and offline.
-  - The old names (`quiztonic bench`, `make bench-*`, `make corpus`, `make corpus-check`, `make eval`) are deprecated aliases for one version. The eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired: their documents are in bench-v1's `dev` split.
+  - The old names (`quiztonic bench`, `make bench-*`, `make corpus`, `make corpus-check`, `make eval`) were removed on 2026-12-08. The eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired: their documents are in bench-v1's `dev` split.
 - **Free offline commands:**
   - `make reading-fetch` downloads the multi-format corpus listed in `evals/datasets/corpus/`, checks the SHA-256 of each file and generates the synthetic files.
   - `make reading-check` runs that corpus through the current ingestion.

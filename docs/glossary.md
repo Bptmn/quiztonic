@@ -90,7 +90,7 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## R
 
-- **Reading bench:** measures how QuizTonic reads files, that is the text it gets from them, with no model, no network and for free. It covers a corpus of files of every format (`make reading-fetch`, `make reading-check`) and the text of the quality-bench files (`make reading-bench-check`). Old names: `make corpus`, `make corpus-check`, `make bench-check`.
+- **Reading bench:** measures how QuizTonic reads files, that is the text it gets from them, with no model, no network and for free. It covers a corpus of files of every format (`make reading-fetch`, `make reading-check`) and the text of the quality-bench files (`make reading-bench-check`). Old names, removed on 2026-12-08: `make corpus`, `make corpus-check`, `make bench-check`.
   *Where: [quality bench](quality-bench.md), C-37.*
 - **Reading fingerprint** (text read, `pins.ingestion`): the fingerprint of the text QuizTonic got from each document of a run, with the OCR model when pages were read by vision. Two runs that did not read the same text are not compared: `quality compare` refuses when both runs have this fingerprint and it differs. Runs recorded before it lack it: against them, it only warns.
   *Where: [quality bench](quality-bench.md), C-34.*

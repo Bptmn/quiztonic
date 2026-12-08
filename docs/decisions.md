@@ -1442,7 +1442,7 @@ Calibration of the evaluation judge (N-3): `evals/bench/judge_calibration.py`, c
   - the **quality bench** (`quiztonic quality`, `make quality-*`): bench-v1 generates quizzes and measures them;
   - the **reading bench** (`make reading-*`, `quiztonic reading check`): how files are read, without a model.
 - The `mini`, `fiction` and `long` suites, `quiztonic eval` and `quiztonic benchmark` are retired.
-- The old command names stay for one version as deprecated aliases (`make eval` runs `quality-smoke`; `quiztonic eval` and `benchmark` say where to go).
+- The old command names stayed for a while as deprecated aliases; they were removed on 2026-12-08 (whole-project review).
 
 **Alternatives set aside:**
 - Keep the suites for quick checks.
