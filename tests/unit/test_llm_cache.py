@@ -6,8 +6,8 @@ cache hook exactly as in a real run, and no request leaves the machine.
 
 import json
 import uuid
-from collections.abc import AsyncIterator, Callable
-from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator, Callable, Iterator
+from contextlib import ExitStack, asynccontextmanager
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +38,16 @@ class OtherAnswer(BaseModel):
     value: int
 
 
+type OpenCache = Callable[..., ResponseCache]
+
+
+@pytest.fixture
+def open_cache() -> Iterator[OpenCache]:
+    """Builds caches that are closed when the test ends (no unclosed sqlite connection)."""
+    with ExitStack() as stack:
+        yield lambda *args, **kwargs: stack.enter_context(ResponseCache(*args, **kwargs))
+
+
 class Sleeps:
     """Records the replayed waits instead of sleeping."""
 
@@ -48,7 +58,9 @@ class Sleeps:
         self.waits.append(seconds)
 
 
-async def test_a_hit_replays_the_answer_its_cost_tokens_and_duration(tmp_path: Path) -> None:
+async def test_a_hit_replays_the_answer_its_cost_tokens_and_duration(
+    tmp_path: Path, open_cache: OpenCache
+) -> None:
     path = tmp_path / "llm.sqlite"
     clock = FakeClock()
 
@@ -65,7 +77,7 @@ async def test_a_hit_replays_the_answer_its_cost_tokens_and_duration(tmp_path: P
         first.close()
 
         sleeps = Sleeps()
-        second = ResponseCache(path, sleep=sleeps)  # a new process, same file
+        second = open_cache(path, sleep=sleeps)  # a new process, same file
         replayed = CostTracker()
         assert (await ask(model(second), tracker=replayed)).value == 42
 
@@ -79,7 +91,9 @@ async def test_a_hit_replays_the_answer_its_cost_tokens_and_duration(tmp_path: P
     assert second.stats.hit_rate == 1.0
 
 
-async def test_runs_and_repeated_requests_each_get_their_own_sample(tmp_path: Path) -> None:
+async def test_runs_and_repeated_requests_each_get_their_own_sample(
+    tmp_path: Path, open_cache: OpenCache
+) -> None:
     path = tmp_path / "llm.sqlite"
     answers = iter(range(1, 10))
 
@@ -88,12 +102,12 @@ async def test_runs_and_repeated_requests_each_get_their_own_sample(tmp_path: Pa
 
     with respx.mock() as mock:
         route = mock.post(url__regex=COMPLETIONS).mock(side_effect=respond)
-        recording = ResponseCache(path, sleep=Sleeps())
+        recording = open_cache(path, sleep=Sleeps())
         # The same request twice in one run: two samples, as without the cache.
         assert [(await ask(model(recording))).value for _ in range(2)] == [1, 2]
         assert route.call_count == 2
 
-        replay = ResponseCache(path, sleep=Sleeps())
+        replay = open_cache(path, sleep=Sleeps())
         replay.start_run(1)
         assert [(await ask(model(replay))).value for _ in range(2)] == [1, 2]
         assert route.call_count == 2  # both replayed, in order
@@ -114,9 +128,9 @@ async def test_runs_and_repeated_requests_each_get_their_own_sample(tmp_path: Pa
     ],
 )
 async def test_the_key_covers_every_request_parameter_and_the_schema(
-    tmp_path: Path, change: dict[str, Any], schema: type[BaseModel]
+    tmp_path: Path, change: dict[str, Any], schema: type[BaseModel], open_cache: OpenCache
 ) -> None:
-    cache = ResponseCache(tmp_path / "llm.sqlite", sleep=Sleeps())
+    cache = open_cache(tmp_path / "llm.sqlite", sleep=Sleeps())
     with respx.mock() as mock:
         route = mock.post(url__regex=COMPLETIONS).mock(
             return_value=completion('{"value": 1}', cost=0.001)
@@ -128,13 +142,13 @@ async def test_the_key_covers_every_request_parameter_and_the_schema(
     assert cache.stats.hits == 0
 
 
-async def test_a_failed_call_is_never_stored(tmp_path: Path) -> None:
+async def test_a_failed_call_is_never_stored(tmp_path: Path, open_cache: OpenCache) -> None:
     path = tmp_path / "llm.sqlite"
     with respx.mock() as mock:
         route = mock.post(url__regex=COMPLETIONS).mock(
             side_effect=[httpx.Response(400), completion('{"value": 7}', cost=0.001)]
         )
-        cache = ResponseCache(path, sleep=Sleeps())
+        cache = open_cache(path, sleep=Sleeps())
         with pytest.raises(UpstreamUnavailable):
             await ask(model(cache))
         assert (await ask(model(cache))).value == 7
@@ -142,7 +156,9 @@ async def test_a_failed_call_is_never_stored(tmp_path: Path) -> None:
     assert cache.stats.hits == 0
 
 
-async def test_cached_embeddings_replay_vectors_cost_and_duration(tmp_path: Path) -> None:
+async def test_cached_embeddings_replay_vectors_cost_and_duration(
+    tmp_path: Path, open_cache: OpenCache
+) -> None:
     path = tmp_path / "llm.sqlite"
 
     class Inner(FakeEmbeddings):
@@ -171,7 +187,7 @@ async def test_cached_embeddings_replay_vectors_cost_and_duration(tmp_path: Path
     first.close()
 
     sleeps = Sleeps()
-    second = ResponseCache(path, sleep=sleeps)
+    second = open_cache(path, sleep=sleeps)
     replayed = CostTracker()
     again = CachedEmbeddings(inner, second, model="vendor/embed", provider=provider)
     assert await again.with_tracker(replayed).aembed_documents(texts) == vectors  # exact floats
@@ -185,10 +201,10 @@ async def test_cached_embeddings_replay_vectors_cost_and_duration(tmp_path: Path
     assert inner.calls == [2, 2]  # another model is another key
 
 
-def test_embeddings_entries_round_trip_exactly(tmp_path: Path) -> None:
+def test_embeddings_entries_round_trip_exactly(tmp_path: Path, open_cache: OpenCache) -> None:
     import asyncio
 
-    cache = ResponseCache(tmp_path / "llm.sqlite", replay_latency=False)
+    cache = open_cache(tmp_path / "llm.sqlite", replay_latency=False)
     entry = EmbeddingsEntry([[0.1, 0.2 / 3], [1e-300, -5.0]], [(0.01, 3), (None, 2)], 1.5)
     cache.store_embeddings("emb:k", entry)
     assert asyncio.run(cache.lookup_embeddings("emb:k")) == entry
@@ -199,7 +215,7 @@ def test_embeddings_entries_round_trip_exactly(tmp_path: Path) -> None:
 
 
 def test_the_product_models_have_no_cache(
-    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    settings: Settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, open_cache: OpenCache
 ) -> None:
     import quiztonic.llm.openrouter as openrouter_module
 
@@ -221,7 +237,7 @@ def test_the_product_models_have_no_cache(
         task_model._runnable_for(Answer)
     assert len(built) == 4 and all("cache" not in kwargs for kwargs in built)
 
-    cache = ResponseCache(tmp_path / "llm.sqlite")
+    cache = open_cache(tmp_path / "llm.sqlite")
     measured = build_model_set(settings, cache=cache).generation
     assert isinstance(measured, OpenRouterStructuredModel)
     measured._runnable_for(Answer)
@@ -420,7 +436,7 @@ def test_bench_run_spends_only_what_the_cache_did_not_replay(settings: Settings)
 
 
 async def test_evaluator_records_cache_usage_per_document(
-    settings: Settings, tmp_path: Path
+    settings: Settings, tmp_path: Path, open_cache: OpenCache
 ) -> None:
     from evals.runner import _Evaluator, load_manifest
     from tests.support.service import CostedEmbeddings, build_service
@@ -439,7 +455,7 @@ async def test_evaluator_records_cache_usage_per_document(
         settings=settings,
         embeddings=CostedEmbeddings(),
         suite_dir=datasets / "mini",
-        cache=ResponseCache(tmp_path / "llm.sqlite"),
+        cache=open_cache(tmp_path / "llm.sqlite"),
     )
     (entry,) = load_manifest("mini", datasets)
     document = await evaluate(entry)
@@ -448,7 +464,7 @@ async def test_evaluator_records_cache_usage_per_document(
 
 
 async def test_an_ocr_answer_is_replayed_only_for_the_same_image_and_prompt(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, open_cache: OpenCache
 ) -> None:
     # The key holds the whole multimodal message: the page image (as its base64 data URL), the
     # prompt text (so its version), the model and the temperature of the call.
@@ -460,7 +476,7 @@ async def test_an_ocr_answer_is_replayed_only_for_the_same_image_and_prompt(
     page = '{"has_text": true, "rotation": 0, "text": "Texte"}'
     one = encode_png(np.zeros((8, 6), dtype=np.uint8))
     other = encode_png(np.full((8, 6), 255, dtype=np.uint8))
-    cache = ResponseCache(tmp_path / "llm.sqlite", sleep=Sleeps())
+    cache = open_cache(tmp_path / "llm.sqlite", sleep=Sleeps())
     vision = model(cache, model_id="vendor/vision", temperature=0.0)
 
     async def read(image: bytes, temperature: float | None = None) -> None:

@@ -1,4 +1,5 @@
 import asyncio
+import contextlib
 import time
 import uuid
 from collections.abc import Sequence
@@ -9,20 +10,22 @@ from typing import Any
 import httpx
 import pytest
 import respx
+import structlog
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.messages import AIMessage, BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
-from pydantic import SecretStr
+from pydantic import BaseModel, SecretStr
 
 import quiztonic.service as service_module
 from quiztonic.config import ReasoningSettings, Settings
-from quiztonic.domain.errors import FocusEmpty, UpstreamUnavailable
+from quiztonic.domain.errors import FocusEmpty, QuizTonicError, UpstreamUnavailable
 from quiztonic.domain.options import Focus, QuizOptions
 from quiztonic.domain.report import QuizResult
 from quiztonic.generation.runtime import SlotResult
+from quiztonic.generation.schemas import CandidateBatch
 from quiztonic.ingestion.sources import FileSource, TextSource, ingest
 from quiztonic.llm.costs import CostTracker
-from quiztonic.llm.port import ModelSet, T
+from quiztonic.llm.port import ModelSet
 from quiztonic.observability.tracing import config_hash, graph_config, trace_metadata
 from quiztonic.retrieval.embeddings import EMBEDDINGS_URL, OpenRouterEmbeddings
 from quiztonic.service import QuizService
@@ -86,7 +89,7 @@ async def test_service_falls_back_to_collector_on_hard_timeout(
     )
 
     class SlowAfterFirst(CostedModel):
-        async def ainvoke(  # type: ignore[override]
+        async def ainvoke[T: BaseModel](  # type: ignore[override]
             self,
             messages: Sequence[BaseMessage],
             schema: type[T],
@@ -112,6 +115,72 @@ async def test_service_falls_back_to_collector_on_hard_timeout(
     result = await generate(service, options=QuizOptions(count=3))
     assert result.report.delivered == 1 and result.report.requested == 3
     assert result.report.partial_reason == "deadline_exceeded"
+
+
+async def test_batch_calls_left_running_are_cancelled_when_the_graph_ends(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A batch call no slot awaits any more (hard stop) must not run on, and bill, after the
+    # response (C-38).
+    monkeypatch.setattr(service_module, "HARD_TIMEOUT_MARGIN_S", 0.2)
+    settings = settings.model_copy(
+        update={
+            "generation": settings.generation.model_copy(
+                update={"deadline_s": 0.3, "min_attempt_s": 0, "batch_size": 2}
+            )
+        }
+    )
+    batches: list[asyncio.Task[Any]] = []
+
+    class StalledBatch(CostedModel):
+        async def ainvoke[T: BaseModel](  # type: ignore[override]
+            self,
+            messages: Sequence[BaseMessage],
+            schema: type[T],
+            *,
+            timeout_s: float,
+            tags: Sequence[str],
+        ) -> T:
+            if schema is CandidateBatch:
+                task = asyncio.current_task()
+                assert task is not None
+                batches.append(task)
+                await asyncio.sleep(30)
+            return await super().ainvoke(messages, schema, timeout_s=timeout_s, tags=tags)
+
+    verifier = CostedModel("test/verifier", always_pass, "verification")
+    service = QuizService(
+        settings=settings,
+        models=ModelSet(
+            generation=StalledBatch("test/generator", always_valid, "generation"),
+            verification=verifier,
+            judge=verifier,
+            blind=verifier,
+        ),
+        embeddings=FakeEmbeddings(),
+    )
+    with contextlib.suppress(QuizTonicError):
+        await asyncio.wait_for(generate(service, options=QuizOptions(count=2)), timeout=5)
+    assert batches
+    await asyncio.sleep(0)  # let the cancellation land
+    assert all(task.cancelled() for task in batches)
+
+
+async def test_a_cancelled_quiz_is_logged_as_cancelled_not_as_a_500(settings: Settings) -> None:
+    class Stalled(CostedEmbeddings):
+        async def aembed_documents(self, texts: list[str]) -> list[list[float]]:
+            await asyncio.sleep(30)
+            return await super().aembed_documents(texts)
+
+    service = build_service(settings, embeddings=Stalled())
+    with structlog.testing.capture_logs() as logs:
+        task = asyncio.create_task(generate(service))
+        await asyncio.sleep(0.05)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    [entry] = [line for line in logs if line["event"] == "quiz_generated"]
+    assert entry["status"] is None and entry["cancelled"] is True
 
 
 async def test_indexing_slower_than_the_deadline_is_an_upstream_error(settings: Settings) -> None:
@@ -237,7 +306,7 @@ class CutShortGenerator(ScriptedStructuredModel):
         super().__init__("test/generator", always_valid)
         self._hung = False
 
-    async def ainvoke(  # type: ignore[override]
+    async def ainvoke[T: BaseModel](  # type: ignore[override]
         self, messages: Sequence[BaseMessage], schema: type[T], *, timeout_s: float, tags: Any
     ) -> T:
         hang = slot_number(tags) == 1 and not self._hung

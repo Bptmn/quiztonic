@@ -204,6 +204,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 - In masked mode, `open_wiring` (API lifespan and measurement commands) installs `MaskingClient` as the process's default LangSmith client (`install_trace_masking`, `observability/tracing.py`): a `langsmith.Client` whose `hide_inputs` and `hide_outputs` go through `mask_content`.
 - Every run without an explicit client lands there: the `@traceable` roots and the LangChain model calls, whose tracer takes its parent's client.
 - `mask_content` keeps keys, numbers, booleans and `None`, strings under a structure key (`type`, `role`, `name`, `id`, `model`, `status`, `difficulty`, `language`, `origin`, `fingerprint`, keys ending in `_id`, `_ids`, `_code`, `_reason`, `_type`…) and values of the pipeline's vocabulary (difficulties, question types, verdicts, failure codes, text origins, languages, graph node names); any other string becomes `<masked: N chars>`. Objects are read field by field, never serialized.
+- Run errors are masked too (`mask_error`, through the SDK's `_hide_run_error` hook, on run creation and update): a parser error quotes the model's answer, hence the document. Only the exception class names and the length remain, for example `<masked: OutputParserException, ModelOutputError; 2400 chars>`.
 - Kept: structure, verdicts (`passed`, each option's status and index, evidence passages), tokens, costs. Dropped: prompts, quotes, questions, rationales.
 - Metadata is not masked: it never holds text (N-19).
 - A client of another class already installed (the tests' recorder) is left alone.
@@ -231,8 +232,8 @@ The server writes its logs to standard output. With Docker, read them with `dock
 
 | Event | What it says |
 |---|---|
-| `request` | One line per request: method, path, status, duration (`/v1/health` excluded) |
-| `quiz_generated` | One per quiz: status, latency, cost, questions delivered and requested, key id |
+| `request` | One line per request: method, path, status, duration (`/v1/health` excluded); a request cancelled before its answer (server shutdown) has no status and `cancelled: true` |
+| `quiz_generated` | One per quiz: status, latency, cost, questions delivered and requested, key id; a cancelled quiz has no status and `cancelled: true` |
 | `slot_finished` | One per question attempted: id, zone, difficulty, type, replacement of, status, attempts, failure codes, provider errors |
 | `ocr_finished`, `ocr_page_failed`, `ocr_budget_exhausted` | Reading pages by OCR: pages sent, read, empty, failed, budget, duration, cost; `ocr_page_failed` per failed page with its code; budget exhausted |
 | `web_page_fetched`, `web_page_refused`, `web_page_failed`, `web_page_timeout` | Reading a web page: site name only (never the rest of the address), redirects, size, duration; refusal by DNS or the address check |

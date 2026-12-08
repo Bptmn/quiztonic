@@ -5,13 +5,11 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol, TypeVar
+from typing import Protocol
 
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
-
-T = TypeVar("T", bound=BaseModel)
 
 
 class ModelOutputError(Exception):
@@ -23,7 +21,7 @@ class StructuredModel(Protocol):
 
     model_id: str
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -49,7 +47,7 @@ class VisionModel(Protocol):
 
     model_id: str
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],

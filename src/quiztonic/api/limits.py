@@ -23,6 +23,18 @@ class _BodyTooLarge(Exception):
     pass
 
 
+def route_path(scope: Scope) -> str:
+    """The path the routes match: behind a proxy, uvicorn keeps the ``root_path`` prefix in
+    ``path``, and Starlette strips it before routing (``starlette._utils.get_route_path``)."""
+    path: str = scope["path"]
+    root_path: str = scope.get("root_path", "")
+    if root_path and path.startswith(root_path):
+        rest = path[len(root_path) :]
+        if not rest or rest.startswith("/"):
+            return rest
+    return path
+
+
 class BodyLimitMiddleware:
     """Answers 413 as soon as a quiz request body exceeds its limit (pure ASGI).
 
@@ -49,7 +61,7 @@ class BodyLimitMiddleware:
         if scope["type"] != "http" or scope["method"] != "POST":
             await self.app(scope, receive, send)
             return
-        path = scope["path"]
+        path = route_path(scope)
         if path == REVIEW_PATH:
             limit = self._review_limit
         elif path.startswith(QUIZ_PATH_PREFIX):

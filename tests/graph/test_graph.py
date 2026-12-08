@@ -19,7 +19,7 @@ from quiztonic.generation.schemas import (
     CandidateQuestion,
 )
 from quiztonic.llm.openrouter import OpenRouterStructuredModel
-from quiztonic.llm.port import ModelOutputError, T
+from quiztonic.llm.port import ModelOutputError
 from tests.support.course import SECTIONS, FakeClock, ingest_markdown, markdown_course
 from tests.support.fakes import (
     Script,
@@ -433,7 +433,7 @@ class SlowFirstCall:
         self._delay_s = delay_s
         self._seen: set[int] = set()
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -650,7 +650,7 @@ class DelayedGenerator:
         self._delay = delay
         self.prompts: dict[int, list[Sequence[BaseMessage]]] = defaultdict(list)
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -783,7 +783,7 @@ class Hangs:
 
     model_id = "test/generator"
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
