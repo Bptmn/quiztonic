@@ -405,6 +405,20 @@ def test_config_hash_follows_the_quote_faithfulness_lever_only_when_on(
     assert config_hash(lever) != base
 
 
+def test_config_hash_follows_the_guess_resistance_rule_only_when_on(
+    settings: Settings,
+) -> None:
+    from evals.runner import config_hash
+
+    base = config_hash(settings)
+    explicit_off = settings.model_copy(deep=True)
+    explicit_off.generation.guess_resistance = False
+    lever = settings.model_copy(deep=True)
+    lever.generation.guess_resistance = True
+    assert config_hash(explicit_off) == base  # earlier hashes stay valid
+    assert config_hash(lever) != base
+
+
 def test_config_hash_follows_the_quote_extension_only_when_on(settings: Settings) -> None:
     from evals.runner import config_hash
 

@@ -1,0 +1,2905 @@
+{
+ "pins": {
+  "bench": "bench-v1",
+  "version": "1.2.1",
+  "manifest_sha256": "d88630add3b405b5cac5904b116dfb338d2f4b02c3e3d39552b9b9d6b826796d",
+  "sums_sha256": "325803d0cf39b44e01cecc0682e23b6e8581181f7eaca7534ed2d995d66027d6",
+  "core_sha256": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
+  "commit": "e794a8b2eeb2c9480dde3a465a8a77f318bc12b1",
+  "dirty": true,
+  "tier": "dev",
+  "documents": [
+   "mini-fr-photosynthese",
+   "mini-en-vaccines",
+   "fiction-en-halvren-tide-clock",
+   "long-fr-thiers-revolution",
+   "hal-fr-magnetostatique",
+   "anssi-fr-cybersecurite-startups"
+  ],
+  "config_hash": "4ec6bedb",
+  "models": {
+   "generation": "mistralai/mistral-large-4-0",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "7ab801fb1229",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "seed": 12,
+  "judge": false,
+  "started_at": "2026-12-08T13:35:06+00:00",
+  "reason": null,
+  "ingestion": {
+   "sha256": "af14a8f3fef2ec5d4d5dfb83a3fcfffa0d13a0390efecbbfcebab5e9658a7aca",
+   "texts": {
+    "mini-fr-photosynthese": "416e6d7e876b753ed5b0e3256d356522abcdba8f7dbf38979c0e66ff5434d2b1",
+    "mini-en-vaccines": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+    "fiction-en-halvren-tide-clock": "995ee88b0699e047b9c54506bc76b3b4f592091ac0c3632df231a2deae340e4d",
+    "long-fr-thiers-revolution": "30eeaa492f0e243adc5c0b787ca6acdd7813d0104acfa3a889a3bff4c1c4b8b6",
+    "hal-fr-magnetostatique": "331cb388689ac2d01be9dcef7752dbdd6a28700cccd11ec685ba61b9e8d82276",
+    "anssi-fr-cybersecurite-startups": "9fe9bf4837a1c8a1e8130e6b65266676a5f7d2f876cb8d381362fbd755d56eac"
+   }
+  },
+  "profile": "mixed",
+  "subset": "screen"
+ },
+ "budget_usd": 1.0,
+ "spent_usd": 0.21622629999999998,
+ "stopped_for_budget": false,
+ "report": {
+  "suite": "bench-v1:dev",
+  "date": "2026-12-08",
+  "config_hash": "4ec6bedb",
+  "judge_calibrated": true,
+  "judge_note": "Calibrated judge for exact key and citation faithfulness only (evals/results/bench-v1/JUDGE_CALIBRATION.md): plausible distractors, difficulty fit and stem self-containment remain indicative and are not an exit criterion.",
+  "judge_skipped": true,
+  "models": {
+   "generation": "mistralai/mistral-large-4-0",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "7ab801fb1229",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "documents": [
+   {
+    "id": "mini-fr-photosynthese",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 3,
+    "error": null,
+    "partial_reason": "deadline_exceeded",
+    "attempts": 14,
+    "regenerations": 6,
+    "replacements": 0,
+    "first_pass_rejections": 6,
+    "rejections": {
+     "timeout": 11
+    },
+    "cost_by_task": {
+     "embeddings": 0.00007314,
+     "generation": 0.04346034,
+     "verification": 0.00251601,
+     "blind": 0.0
+    },
+    "latency_s": 120.028,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.6666666666666666,
+     "delivery_rate": 0.375,
+     "first_pass_rejection_rate": 0.75,
+     "cost_usd": 0.04604949,
+     "latency_s": 120.028,
+     "cost_per_delivered_usd": 0.01534983,
+     "correct_first_option_rate": 0.0,
+     "correct_longest_option_rate": 0.0
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "single",
+         "stem": "D'où provient le dioxygène rejeté par les plantes lors de la photosynthèse ?",
+         "options": [
+          "De l'eau",
+          "Du dioxyde de carbone",
+          "De la chlorophylle",
+          "De l'ATP"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Le passage affirme explicitement que le dioxygène rejeté par les plantes provient de l'eau et non du dioxyde de carbone, comme l'ont montré des expériences utilisant de l'eau marquée par un isotope de l'oxygène. L'option indiquant que ce dioxygène provient de l'eau reprend donc exactement cette information.",
+         "citations": [
+          {
+           "passage_id": "p-0005",
+           "quote": "Le dioxygène rejeté par les plantes provient donc de l'eau, et non du dioxyde de carbone, comme l'ont montré des expériences utilisant de l'eau marquée par un isotope de l'oxygène.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel pigment donne aux feuilles leur couleur verte ?",
+      "options": [
+       "Le stroma",
+       "La chlorophylle",
+       "La cuticule",
+       "Les caroténoïdes"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La chlorophylle est explicitement présentée comme le pigment qui donne aux feuilles leur couleur verte.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": 1,
+        "char_start": 2237,
+        "char_end": 2349,
+        "quote": "Les membranes des thylakoïdes contiennent la chlorophylle, le pigment qui donne aux feuilles leur couleur verte.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Une plante cultivée reçoit 1 000 MJ d'énergie solaire au cours d'une saison. Quelle quantité de cette énergie est convertie en biomasse par la photosynthèse ?",
+      "options": [
+       "environ 1 à 2 MJ",
+       "environ 50 à 100 MJ",
+       "environ 10 à 20 MJ",
+       "environ 100 à 200 MJ"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "La plage correcte est environ 10 à 20 MJ : la citation indique qu'une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse, donc 1 à 2 % de 1 000 MJ vaut 10 à 20 MJ. Les autres plages correspondent à des pourcentages incompatibles avec cette valeur, dix fois plus faibles ou nettement plus élevés.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 6930,
+        "char_end": 7044,
+        "quote": "Une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Une plante verte est placée d'abord en pleine lumière pendant plusieurs heures, puis dans l'obscurité complète. Quels gaz libère-t-elle vers l'extérieur pendant la phase éclairée, puis pendant la phase obscure ?",
+      "options": [
+       "Phase éclairée : dioxyde de carbone ; phase obscure : dioxyde de carbone",
+       "Phase éclairée : dioxygène ; phase obscure : dioxyde de carbone",
+       "Phase éclairée : dioxyde de carbone ; phase obscure : dioxygène",
+       "Phase éclairée : dioxygène ; phase obscure : dioxygène"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La bonne réponse est celle qui indique du dioxygène en lumière et du dioxyde de carbone dans l'obscurité. Le jour, la photosynthèse l'emporte et la plante rejette du dioxygène ; la nuit, seule la respiration continue, et la respiration rejette du dioxyde de carbone. Les autres propositions inversent les deux gaz ou attribuent le même gaz aux deux phases.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7324,
+        "char_end": 7515,
+        "quote": "La respiration consomme du dioxygène et des sucres pour libérer de l'énergie, et elle rejette du dioxyde de carbone et de l'eau, c'est-à-dire presque exactement l'inverse de la photosynthèse.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7516,
+        "char_end": 7680,
+        "quote": "Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 3657.0,
+      "output_tokens": 0.0,
+      "calls": 8.0,
+      "cost_usd": 0.00007314
+     },
+     "generation": {
+      "input_tokens": 12306.0,
+      "output_tokens": 18283.0,
+      "calls": 14.0,
+      "cost_usd": 0.04346034
+     },
+     "verification": {
+      "input_tokens": 7929.0,
+      "output_tokens": 4293.0,
+      "calls": 4.0,
+      "cost_usd": 0.00251601
+     },
+     "blind": {
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "calls": 1.0,
+      "cost_usd": 0.0
+     }
+    },
+    "cache": {
+     "calls": 19,
+     "hits": 0,
+     "embedding_calls": 8,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00005644,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "416e6d7e876b753ed5b0e3256d356522abcdba8f7dbf38979c0e66ff5434d2b1",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "id": "mini-en-vaccines",
+    "language": "en",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 2,
+    "error": null,
+    "partial_reason": "deadline_exceeded",
+    "attempts": 14,
+    "regenerations": 6,
+    "replacements": 0,
+    "first_pass_rejections": 6,
+    "rejections": {
+     "timeout": 12
+    },
+    "cost_by_task": {
+     "embeddings": 0.000044640000000000006,
+     "generation": 0.0205142,
+     "verification": 0.0007030599999999999
+    },
+    "latency_s": 120.022,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 0.25,
+     "first_pass_rejection_rate": 0.75,
+     "cost_usd": 0.0212619,
+     "latency_s": 120.022,
+     "cost_per_delivered_usd": 0.01063095,
+     "correct_first_option_rate": 0.5,
+     "correct_longest_option_rate": 0.5
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "What is the origin of the word \"vaccine\"?",
+      "options": [
+       "It derives from the name of the disease, smallpox.",
+       "It derives from the Latin \"vacca,\" meaning \"cow.\"",
+       "It derives from the surname of the physician, Edward Jenner.",
+       "It derives from the name of the first patient, James Phipps."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "The passage explicitly states that the word vaccine comes from the Latin vacca, meaning cow. The other options name the inoculated boy, the physician, and the eradicated disease, but the passage attributes the word's origin only to the Latin term for cow.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": 1,
+        "char_start": 2370,
+        "char_end": 2427,
+        "quote": "The word vaccine comes from the Latin vacca, meaning cow.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "R0 is the average number of secondary infections one infected person causes when everyone is susceptible. Using the rule that expresses the herd-immunity threshold in terms of R0, what minimum share of the population must be immune to stop sustained spread for an infection with R0 = 5?",
+      "options": [
+       "80 percent",
+       "95 percent",
+       "75 percent",
+       "20 percent"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "The threshold is one minus one divided by R0, so for R0 = 5 it is 1 - 1/5 = 0.8, i.e. 80 percent. The 75 percent value belongs to the R0 = 4 example, the 95 percent value belongs to measles, and 20 percent is 1/R0 rather than 1 - 1/R0.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 5902,
+        "char_end": 5987,
+        "quote": "The proportion of people who must be immune depends on how contagious the disease is.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6306,
+        "char_end": 6375,
+        "quote": "A simple rule says that the threshold is one minus one divided by R0.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 2232.0,
+      "output_tokens": 0.0,
+      "calls": 5.0,
+      "cost_usd": 0.000044640000000000006
+     },
+     "generation": {
+      "input_tokens": 6233.0,
+      "output_tokens": 7691.0,
+      "calls": 14.0,
+      "cost_usd": 0.0205142
+     },
+     "verification": {
+      "input_tokens": 3652.0,
+      "output_tokens": 1788.0,
+      "calls": 2.0,
+      "cost_usd": 0.0007030599999999999
+     }
+    },
+    "cache": {
+     "calls": 16,
+     "hits": 0,
+     "embedding_calls": 5,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000036219999999999995,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "fiction-en-halvren-tide-clock",
+    "language": "en",
+    "format": "text",
+    "requested": 10,
+    "delivered": 2,
+    "error": null,
+    "partial_reason": "deadline_exceeded",
+    "attempts": 19,
+    "regenerations": 9,
+    "replacements": 0,
+    "first_pass_rejections": 9,
+    "rejections": {
+     "timeout": 17
+    },
+    "cost_by_task": {
+     "embeddings": 0.000027159999999999997,
+     "generation": 0.01940484,
+     "verification": 0.00109692
+    },
+    "latency_s": 120.026,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 0.2,
+     "first_pass_rejection_rate": 0.9,
+     "cost_usd": 0.02052892,
+     "latency_s": 120.026,
+     "cost_per_delivered_usd": 0.01026446,
+     "correct_first_option_rate": 0.0,
+     "correct_longest_option_rate": 1.0
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-07",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-09",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-10",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "When was the Halvren tide clock installed in the pilots' hall?",
+      "options": [
+       "In the year 1859",
+       "In the year 1771",
+       "In the spring of 1772",
+       "In the autumn of 1764"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "The passage states that the machine known as the Halvren tide clock was installed in the pilots' hall in the spring of 1772. The autumn of 1764 is when the Corran Belle ran aground, 1771 is the year the prize was won, and 1859 is the year the clock remained in service until.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 790,
+        "char_end": 955,
+        "quote": "Her machine, soon known as the Halvren tide clock, was installed in the pilots' hall in the spring of 1772 and remained in service, with several changes, until 1859.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A tide clock at a brackish estuary has its copper float chamber and connecting pipe replaced with pewterine, an alloy that withstands brackish water much better than copper but is soft. What consequence for the clock's construction follows from the alloy's softness?",
+      "options": [
+       "The float chamber should be made thinner to reduce weight, so the existing frame remains enough.",
+       "The float chamber must be doubled in thickness, making the clock heavier and requiring a new oak frame.",
+       "The connecting pipe should be widened to steady the float, and the lighter clock keeps the old frame.",
+       "The float chamber can keep its thickness because the alloy is harder, so the old frame still works."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "The correct option is right because the passage states that pewterine resists brackish water far better than copper but is soft, and that this softness meant the float chamber had to be made twice as thick, which made the clock heavier and required a new oak frame. The other options contradict the stated softness, the thicker chamber, the greater weight, or import the separate pipe-width effect.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2915,
+        "char_end": 2987,
+        "quote": "Pewterine resists brackish water far better than copper, but it is soft.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2988,
+        "char_end": 3095,
+        "quote": "The float chamber had to be made twice as thick, which made the clock heavier and required a new oak frame.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 1358.0,
+      "output_tokens": 0.0,
+      "calls": 5.0,
+      "cost_usd": 0.000027159999999999997
+     },
+     "generation": {
+      "input_tokens": 6123.0,
+      "output_tokens": 8121.0,
+      "calls": 19.0,
+      "cost_usd": 0.01940484
+     },
+     "verification": {
+      "input_tokens": 3576.0,
+      "output_tokens": 2153.0,
+      "calls": 3.0,
+      "cost_usd": 0.00109692
+     }
+    },
+    "cache": {
+     "calls": 22,
+     "hits": 0,
+     "embedding_calls": 5,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000017439999999999996,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "995ee88b0699e047b9c54506bc76b3b4f592091ac0c3632df231a2deae340e4d",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1
+    ]
+   },
+   {
+    "id": "long-fr-thiers-revolution",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 20,
+    "delivered": 1,
+    "error": null,
+    "partial_reason": "deadline_exceeded",
+    "attempts": 23,
+    "regenerations": 12,
+    "replacements": 0,
+    "first_pass_rejections": 10,
+    "rejections": {
+     "generator_output_invalid": 2,
+     "timeout": 20
+    },
+    "cost_by_task": {
+     "embeddings": 0.0005539000000000001,
+     "generation": 0.0206409,
+     "verification": 0.00054765
+    },
+    "latency_s": 120.046,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 0.05,
+     "first_pass_rejection_rate": 0.5,
+     "cost_usd": 0.02174245,
+     "latency_s": 120.046,
+     "cost_per_delivered_usd": 0.02174245,
+     "correct_first_option_rate": 0.0,
+     "correct_longest_option_rate": 0.0
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "generator_output_invalid",
+          "detail": "Model mistralai/mistral-large-4-0 returned output that does not match CandidateQuestion."
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 3,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "generator_output_invalid",
+          "detail": "Model mistralai/mistral-large-4-0 returned output that does not match CandidateQuestion."
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 3,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-11",
+      "zone_id": 10,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-12",
+      "zone_id": 11,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-13",
+      "zone_id": 12,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-14",
+      "zone_id": 13,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-15",
+      "zone_id": 14,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-16",
+      "zone_id": 15,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-17",
+      "zone_id": 16,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-18",
+      "zone_id": 17,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-19",
+      "zone_id": 18,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     },
+     {
+      "id": "s-20",
+      "zone_id": 19,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 0,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Dans la scène où le marquis de Brézé s'adresse à Bailly au nom du roi, qui prononce ces mots : « Nous sommes aujourd'hui ce que nous étions hier ; délibérons. » ?",
+      "options": [
+       "Mirabeau",
+       "Sieyès",
+       "Barnave",
+       "Bailly"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le passage attribue explicitement la phrase à Sieyès : il indique que « Sieyès prononce ces mots » juste avant de citer la phrase. Bailly, Mirabeau et Barnave prennent aussi la parole dans le même échange, mais avec d’autres paroles.",
+      "citations": [
+       {
+        "passage_id": "p-0043",
+        "page": 9,
+        "char_start": 36753,
+        "char_end": 36841,
+        "quote": "Sieyès prononce ces mots: «Nous sommes aujourd'hui ce que nous étions hier; délibérons.»",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 27695.0,
+      "output_tokens": 0.0,
+      "calls": 3.0,
+      "cost_usd": 0.0005539000000000001
+     },
+     "generation": {
+      "input_tokens": 13254.0,
+      "output_tokens": 5411.0,
+      "calls": 23.0,
+      "cost_usd": 0.0206409
+     },
+     "verification": {
+      "input_tokens": 2517.0,
+      "output_tokens": 892.0,
+      "calls": 1.0,
+      "cost_usd": 0.00054765
+     }
+    },
+    "cache": {
+     "calls": 24,
+     "hits": 0,
+     "embedding_calls": 3,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00054874,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "30eeaa492f0e243adc5c0b787ca6acdd7813d0104acfa3a889a3bff4c1c4b8b6",
+     "ocr": null
+    },
+    "answer_passages": [
+     1
+    ]
+   },
+   {
+    "id": "hal-fr-magnetostatique",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 10,
+    "delivered": 4,
+    "error": null,
+    "partial_reason": "deadline_exceeded",
+    "attempts": 16,
+    "regenerations": 6,
+    "replacements": 0,
+    "first_pass_rejections": 6,
+    "rejections": {
+     "timeout": 12
+    },
+    "cost_by_task": {
+     "embeddings": 0.00048168,
+     "generation": 0.07133895999999999,
+     "verification": 0.0028618
+    },
+    "latency_s": 120.026,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.5,
+     "delivery_rate": 0.4,
+     "first_pass_rejection_rate": 0.6,
+     "cost_usd": 0.07468243999999999,
+     "latency_s": 120.026,
+     "cost_per_delivered_usd": 0.018670609999999997,
+     "correct_first_option_rate": 0.0,
+     "correct_longest_option_rate": 0.3333333333333333
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "multiple",
+      "difficulty": "easy",
+      "stem": "Parmi les affirmations suivantes sur les opérateurs différentiels, lesquelles sont correctes ? (plusieurs réponses possibles)",
+      "options": [
+       "Le rotationnel transforme un champ scalaire en un champ vectoriel.",
+       "Le rotationnel transforme un champ vectoriel en un champ vectoriel.",
+       "La divergence transforme un champ vectoriel en un champ scalaire.",
+       "Le gradient transforme un champ scalaire en un champ vectoriel."
+      ],
+      "correct_indices": [
+       1,
+       2,
+       3
+      ],
+      "explanation": "Les trois premières affirmations reprennent chacune une définition explicite : le gradient transforme un champ scalaire en un champ vectoriel, la divergence construit un champ scalaire à partir d'un champ vectoriel, et le rotationnel s'applique à un champ de vecteurs pour donner un champ de vecteurs. La dernière affirmation confond le rotationnel avec le gradient.",
+      "citations": [
+       {
+        "passage_id": "p-0017",
+        "page": 11,
+        "char_start": 15885,
+        "char_end": 15989,
+        "quote": "Le gradient est un opérateur ⇒ il opère = il dérive, transforme un champ scalaire en un champ vectoriel.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0020",
+        "page": 13,
+        "char_start": 18130,
+        "char_end": 18242,
+        "quote": "L'opérateur divergence permet de construire un champ scalaire f(M) = divV⃗ à partir d'un champ vectoriel V⃗ (M).",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0020",
+        "page": 13,
+        "char_start": 18506,
+        "char_end": 18596,
+        "quote": "L'opérateur rotationnel s'applique à un champ de vecteurs pour donner un champ de vecteurs",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Comment appelle-t-on une quantité dont le laplacien est nul ?",
+      "options": [
+       "stationnaire",
+       "vectoriel",
+       "harmonique",
+       "scalaire"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le passage définit explicitement ce terme : une quantité dont le laplacien est nul est dite harmonique. Les autres options désignent d'autres concepts du cours : le laplacien s'applique le plus souvent aux champs scalaires, il existe également un laplacien vectoriel, et un champ stationnaire vérifie la condition ∂B/∂t = 0.",
+      "citations": [
+       {
+        "passage_id": "p-0022",
+        "page": 14,
+        "char_start": 21064,
+        "char_end": 21123,
+        "quote": "Une quantité dont le laplacien est nul est dite harmonique.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Un fil rectiligne infini est parcouru par un courant d'intensité I. Soit P un point situé à la distance a du fil, où le fil crée un champ magnétique B⃗. Si l'on inverse le sens du courant en gardant la même valeur absolue de I, que devient le champ magnétique au point P ?",
+      "options": [
+       "Il garde la même norme et la même direction.",
+       "Sa norme est doublée et sa direction reste inchangée.",
+       "Il garde la même norme, mais sa direction est inversée.",
+       "Sa norme est divisée par deux et sa direction est inversée."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "L'affirmation « même norme, direction inversée » est correcte : le champ créé par un fil infini est proportionnel au courant et dirigé suivant le sens imposé par la règle de la main droite ou du bouchon ; inverser le courant inverse donc le sens du champ sans changer sa valeur absolue.",
+      "citations": [
+       {
+        "passage_id": "p-0030",
+        "page": 19,
+        "char_start": 29160,
+        "char_end": 29242,
+        "quote": "Doù le champ dinduction magnétique crée par un fil infini :\n\nB⃗ = μ0I\n2πa ⃗eθ (39)",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0030",
+        "page": 19,
+        "char_start": 29243,
+        "char_end": 29378,
+        "quote": "On peut noter que le champ magnétique tourne autour du fil dans un sens imposé par la règle du bouchon (ou la règle de la main droite).",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Un cadre métallique rectangulaire est placé près d'un fil infini. Le fil infini est parcouru par un courant de 10 A et le cadre par un courant de 2 A. Les deux côtés du cadre parallèles au fil ont une longueur de 0,26 m et sont situés respectivement à 0,10 m et 0,22 m du fil infini. Quelle est la valeur de la force magnétique résultante qui s'exerce sur le cadre ?",
+      "options": [
+       "3.152 ∗ 10−6 N",
+       "5.673 ∗ 10−6 N",
+       "1.04 ∗ 10−5 N",
+       "4.727 ∗ 10−6 N"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La valeur de 5.673 ∗ 10−6 N est celle qui est donnée comme force résultante sur le cadre, obtenue en faisant la soustraction de la force sur le côté éloigné du fil (4.727 ∗ 10−6 N) de la force sur le côté proche (1.04 ∗ 10−5 N). Les autres valeurs correspondent respectivement à la force sur le côté proche, à la force sur le côté éloigné et à la force sur le fil du haut du cadre.",
+      "citations": [
+       {
+        "passage_id": "p-0033",
+        "page": 20,
+        "char_start": 31826,
+        "char_end": 31961,
+        "quote": "— Force résultante : La force résultante est donc la soustraction de ces deux forces.\nF = 1.04 ∗ 10−5N − 4.727 ∗ 10−6N = 5.673 ∗ 10−6N.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 24084.0,
+      "output_tokens": 0.0,
+      "calls": 10.0,
+      "cost_usd": 0.00048168
+     },
+     "generation": {
+      "input_tokens": 24502.0,
+      "output_tokens": 27186.0,
+      "calls": 16.0,
+      "cost_usd": 0.07133895999999999
+     },
+     "verification": {
+      "input_tokens": 13447.0,
+      "output_tokens": 4123.0,
+      "calls": 5.0,
+      "cost_usd": 0.0028618
+     }
+    },
+    "cache": {
+     "calls": 21,
+     "hits": 0,
+     "embedding_calls": 10,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0004436999999999999,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "331cb388689ac2d01be9dcef7752dbdd6a28700cccd11ec685ba61b9e8d82276",
+     "ocr": null
+    },
+    "answer_passages": [
+     2,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "id": "anssi-fr-cybersecurite-startups",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 12,
+    "delivered": 2,
+    "error": null,
+    "partial_reason": "deadline_exceeded",
+    "attempts": 21,
+    "regenerations": 9,
+    "replacements": 0,
+    "first_pass_rejections": 11,
+    "rejections": {
+     "timeout": 19
+    },
+    "cost_by_task": {
+     "embeddings": 0.00035524,
+     "generation": 0.032111100000000004,
+     "verification": 0.00094178
+    },
+    "latency_s": 120.031,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 0.16666666666666666,
+     "first_pass_rejection_rate": 0.9166666666666666,
+     "cost_usd": 0.033408120000000006,
+     "latency_s": 120.031,
+     "cost_per_delivered_usd": 0.016704060000000003,
+     "correct_first_option_rate": 0.5,
+     "correct_longest_option_rate": 0.5
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-11",
+      "zone_id": 10,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 1,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call timed out"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-12",
+      "zone_id": 11,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "failed",
+      "attempts": 1,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": null,
+        "failures": [
+         {
+          "code": "timeout",
+          "detail": "the model call was cut short by the deadline"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "À quel moment faut-il implémenter un outil de test de sécurité dynamique de code (DAST) ?",
+      "options": [
+       "Une fois que les autres outils sont déjà éprouvés, notamment les outils SAST.",
+       "Dès la conception, pour sécuriser l'ensemble des composants techniques.",
+       "Dès la phase de prospection, pour les échanges sécurisés avec les clients.",
+       "Lors des démonstrations en environnement client, pour garantir l'innocuité."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La bonne réponse est celle qui indique que l'outil DAST s'implémente une fois que les autres outils sont déjà éprouvés, notamment les outils SAST, ce qui reprend exactement la recommandation du guide. Les autres propositions situent d'autres mesures à d'autres moments : échanges sécurisés dès la prospection, sécurisation des composants techniques dès la conception, mesures d'innocuité lors des démonstrations.",
+      "citations": [
+       {
+        "passage_id": "p-0026",
+        "page": 19,
+        "char_start": 26713,
+        "char_end": 26859,
+        "quote": "→ Implémenter un outil de test de sécurité dynamique de code (DAST) une fois que les autres outils sont déjà éprouvés (notamment les outils SAST).",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Pour sécuriser les déploiements, à quelle fréquence est-il recommandé de revoir les comptes ainsi que leurs droits et privilèges ?",
+      "options": [
+       "Idéalement une fois par an",
+       "Idéalement tous les six mois",
+       "Idéalement tous les mois",
+       "Idéalement tous les trois mois"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La recommandation prévoit explicitement d'instaurer une revue régulière des comptes et de leurs droits et privilèges, idéalement tous les six mois.",
+      "citations": [
+       {
+        "passage_id": "p-0034",
+        "page": 23,
+        "char_start": 34630,
+        "char_end": 34757,
+        "quote": "→ Instaurer une revue régulière (idéalement tous les six mois) des comptes, ainsi que des droits et privilèges de ces derniers.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 17762.0,
+      "output_tokens": 0.0,
+      "calls": 6.0,
+      "cost_usd": 0.00035524
+     },
+     "generation": {
+      "input_tokens": 11952.0,
+      "output_tokens": 12843.0,
+      "calls": 21.0,
+      "cost_usd": 0.032111100000000004
+     },
+     "verification": {
+      "input_tokens": 4555.0,
+      "output_tokens": 2129.0,
+      "calls": 3.0,
+      "cost_usd": 0.00094178
+     }
+    },
+    "cache": {
+     "calls": 24,
+     "hits": 0,
+     "embedding_calls": 6,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0003444799999999999,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "9fe9bf4837a1c8a1e8130e6b65266676a5f7d2f876cb8d381362fbd755d56eac",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1
+    ]
+   }
+  ],
+  "totals": {
+   "requested": 68,
+   "delivered": 14,
+   "delivery_rate": 0.20588235294117646,
+   "attempts": 107,
+   "regenerations": 48,
+   "replacements": 0,
+   "first_pass_rejections": 48,
+   "rejections": {
+    "generator_output_invalid": 2,
+    "timeout": 91
+   },
+   "cost_by_task": {
+    "blind": 0.0,
+    "embeddings": 0.00153576,
+    "generation": 0.20747034,
+    "verification": 0.00866722
+   },
+   "first_pass_by_difficulty": {
+    "easy": {
+     "slots": 20,
+     "rejected": 10
+    },
+    "medium": {
+     "slots": 33,
+     "rejected": 24
+    },
+    "hard": {
+     "slots": 15,
+     "rejected": 14
+    }
+   },
+   "rejections_by_difficulty": {
+    "easy": {
+     "timeout": 18
+    },
+    "medium": {
+     "generator_output_invalid": 1,
+     "timeout": 45
+    },
+    "hard": {
+     "generator_output_invalid": 1,
+     "timeout": 28
+    }
+   },
+   "anchoring_by_difficulty": {
+    "easy": {
+     "questions": 9,
+     "anchored": 9,
+     "fully_anchored": 7
+    },
+    "medium": {
+     "questions": 5,
+     "anchored": 1,
+     "fully_anchored": 0
+    }
+   },
+   "level_features_by_difficulty": {
+    "easy": {
+     "questions": 9,
+     "reworded": 1,
+     "passages_known": 9,
+     "one_passage": 8,
+     "two_passages": 1
+    },
+    "medium": {
+     "questions": 5,
+     "reworded": 5,
+     "passages_known": 5,
+     "one_passage": 5,
+     "two_passages": 0
+    }
+   },
+   "cost_per_delivered_usd": 0.015548094285714286,
+   "tokens_by_task": {
+    "blind": {
+     "calls": 1.0,
+     "cost_usd": 0.0,
+     "input_tokens": 0.0,
+     "output_tokens": 0.0
+    },
+    "embeddings": {
+     "calls": 37.0,
+     "cost_usd": 0.00153576,
+     "input_tokens": 76788.0,
+     "output_tokens": 0.0
+    },
+    "generation": {
+     "calls": 107.0,
+     "cost_usd": 0.20747034,
+     "input_tokens": 74370.0,
+     "output_tokens": 79535.0
+    },
+    "verification": {
+     "calls": 18.0,
+     "cost_usd": 0.00866722,
+     "input_tokens": 35676.0,
+     "output_tokens": 15378.0
+    }
+   }
+  },
+  "averages": {
+   "citations_valid": 1.0,
+   "correct_first_option_rate": 0.16666666666666666,
+   "correct_longest_option_rate": 0.38888888888888884,
+   "cost_per_delivered_usd": 0.015560393333333332,
+   "cost_usd": 0.03627888666666667,
+   "coverage": 0.861111111111111,
+   "delivery_rate": 0.24027777777777778,
+   "first_pass_rejection_rate": 0.7361111111111112,
+   "latency_s": 120.02983333333334
+  },
+  "judge_averages": {},
+  "latency_p50_s": 120.027,
+  "latency_p95_s": 120.04225000000001,
+  "generation_cost_usd": 0.21767332,
+  "judge_cost_usd": 0.0,
+  "total_cost_usd": 0.21767332,
+  "cache": {
+   "calls": 126,
+   "hits": 0,
+   "embedding_calls": 37,
+   "embedding_hits": 6,
+   "replayed_usd": 0.0014470199999999998,
+   "replayed_unknown": 0
+  }
+ }
+}

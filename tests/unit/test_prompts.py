@@ -314,6 +314,17 @@ def test_easy_distractor_fragment_follows_the_easy_definition() -> None:
     assert len(prompt_version("easy_distractors")) == 12
 
 
+def test_guess_resistance_fragment_targets_what_only_the_passages_settle() -> None:
+    # evals/results/bench-v1/GENERATOR_SCREEN.md: the domain-knowledge share of guessable
+    # questions (docs/research/guessability.md, section 3.4) had no rule.
+    text = fragment("guess_resistance")
+    assert text.startswith("## Questions that only the passages answer")
+    assert "---USER---" not in text and "$" not in text
+    for needle in ("has not read these passages", "general knowledge", "textbook answer"):
+        assert needle in text
+    assert len(prompt_version("guess_resistance")) == 12
+
+
 def test_system_section_is_appended_to_the_system_text_only() -> None:
     msgs = render("generation", **GENERATION_VARS)
     extended = with_system_section(msgs, "## Extra")
