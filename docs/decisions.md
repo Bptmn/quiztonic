@@ -1510,3 +1510,20 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 - Measured for free on nine pairs of identical `dev` runs ([SCREEN.md](../evals/results/bench-v1/SCREEN.md)): screening intervals are 1.5 to 1.9 times wider than `dev`'s (±10 points of coverage), enough for the large effects a model swap aims at, not for small ones.
 - About $0.16 for the current defaults, and the stage-2 `dev` run pays roughly the other ten documents, since the cache key holds neither the tier nor the other documents: two stages cost about as much as one full `dev` run, and a rejected idea about 40 % of it.
 - The English invented-fact fiction rather than the French one: the only guessability test immune to world knowledge, English for a third of the subset, and a document `smoke` does not already have.
+
+#### C-61 — A guess-resistance rule for the generator, off by default
+
+*Decided 2026-12-08.*
+
+- `QUIZTONIC_GENERATION__GUESS_RESISTANCE` appends `llm/prompts/guess_resistance.md` to the generation system prompt: the passages, not knowledge of the subject, must decide the answer; no distractor that general knowledge rules out; the key must not be the only "textbook" option; a final self-check as an expert who has not read the passages ([generation.md](generation.md#guess-resistance)).
+- Off by default. Off, the prompt and the configuration hash are byte-identical to before; on, the fragment's version joins the hash.
+
+**Alternatives set aside:**
+
+- Editing rules 2 and 7 in place: it would move every prompt version and the plain-model baseline for an unmeasured idea.
+- Turning it on by default: measured with no effect on guessability ([GENERATOR_SCREEN.md](../evals/results/bench-v1/GENERATOR_SCREEN.md)).
+
+**Why:**
+
+- The audit of the generation rules found the form cues (length, stem echo, absolutes, balanced halves) and "plausible to a non-reader" covered, but nothing on the domain-knowledge share of guessable questions (about a third, [research/guessability.md](research/guessability.md) §3.4) or on distractors that general knowledge refutes.
+- D15 does not require questions unique to the document, so the rule stays a lever to measure, not a product change.

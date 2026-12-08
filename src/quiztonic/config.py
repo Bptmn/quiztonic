@@ -189,6 +189,10 @@ class GenerationSettings(_NestedSettings):
     # (prompts/deciding_quotes.md). Same text for every slot, so the prompt cache holds. On by
     # default: it cuts quotes that do not prove the answer by two thirds on hard questions.
     deciding_quotes: bool = True
+    # C-61: a rule appended to the generation system prompt: the passages, not knowledge of
+    # the subject, must decide the answer; no distractor false by general knowledge
+    # (prompts/guess_resistance.md). Same text for every slot. Off until a measure adopts it.
+    guess_resistance: bool = False
 
 
 class OcrSettings(_NestedSettings):

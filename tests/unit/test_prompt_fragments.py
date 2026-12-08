@@ -79,8 +79,15 @@ def test_an_include_is_a_whole_line_and_keeps_the_text_around_it() -> None:
 
 def test_system_sections_follow_the_settings() -> None:
     assert system_rule_names(GenerationSettings()) == ["deciding_quotes"]
-    every = GenerationSettings(easy_distractors=True, hard_grid=True, deciding_quotes=True)
-    assert system_rule_names(every) == ["easy_distractors", "hard_grid", "deciding_quotes"]
+    every = GenerationSettings(
+        easy_distractors=True, hard_grid=True, deciding_quotes=True, guess_resistance=True
+    )
+    assert system_rule_names(every) == [
+        "easy_distractors",
+        "hard_grid",
+        "deciding_quotes",
+        "guess_resistance",
+    ]
     assert system_sections(GenerationSettings(deciding_quotes=False)) == []
     assert system_sections(GenerationSettings()) == [fragment("deciding_quotes")]
 
@@ -107,6 +114,9 @@ def test_plain_prompt_holds_the_rules_the_product_settings_append() -> None:
     assert fragment("easy_distractors") not in defaults  # C-43, off by default
     with_easy = bl.prompt_text(GenerationSettings(easy_distractors=True))
     assert fragment("easy_distractors") in with_easy
+    assert fragment("guess_resistance") not in defaults  # C-61, off by default
+    with_guess = bl.prompt_text(GenerationSettings(guess_resistance=True))
+    assert fragment("guess_resistance") in with_guess
     with pytest.raises(ValueError, match="hard grid"):
         bl.prompt_text(GenerationSettings(hard_grid=True))
 

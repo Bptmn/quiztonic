@@ -1,0 +1,233 @@
+{
+  "budget_usd": 0.05,
+  "calls": 14,
+  "conditions": [
+    "options_only"
+  ],
+  "cost_per_call_usd": 9.837785714285714e-05,
+  "date": "2026-12-08",
+  "metrics": {
+    "by_difficulty": {
+      "easy": {
+        "accuracy": 0.6666666666666666,
+        "correct": 6,
+        "total": 9
+      },
+      "medium": {
+        "accuracy": 1.0,
+        "correct": 5,
+        "total": 5
+      }
+    },
+    "by_type": {
+      "multiple": {
+        "accuracy": 1.0,
+        "correct": 1,
+        "total": 1
+      },
+      "single": {
+        "accuracy": 0.7692307692307693,
+        "correct": 10,
+        "total": 13
+      }
+    },
+    "cited_passages": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "cited_sentence": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "cited_sentence_by_difficulty": {},
+    "errors": 0,
+    "necessity_each_needed": 0,
+    "necessity_judged": 0,
+    "options_only": {
+      "accuracy": 0.7857142857142857,
+      "correct": 11,
+      "total": 14
+    },
+    "retrieved_passage": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "retrieved_passage_by_difficulty": {},
+    "single_longest": {
+      "longest": {
+        "accuracy": 0.8,
+        "correct": 4,
+        "total": 5
+      },
+      "not_longest": {
+        "accuracy": 0.75,
+        "correct": 6,
+        "total": 8
+      }
+    },
+    "single_passage_calls": {
+      "accuracy": null,
+      "correct": 0,
+      "total": 0
+    },
+    "single_passage_fully_judged": 0,
+    "single_passage_questions": 0,
+    "single_passage_solved": 0
+  },
+  "model": "openai/gpt-oss-120b",
+  "outcomes": [
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 0,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 1,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 2,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 3,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 4,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        2
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 5,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 6,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 7,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1,
+        2,
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 8,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 9,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        1
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 10,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        3
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 11,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": true,
+      "error": null,
+      "item_index": 12,
+      "passage_id": null
+    },
+    {
+      "chosen": [
+        0
+      ],
+      "condition": "options_only",
+      "correct": false,
+      "error": null,
+      "item_index": 13,
+      "passage_id": null
+    }
+  ],
+  "reasoning": null,
+  "seed": 0,
+  "sources": [
+    "2026-12-08_dev-screen_4ec6bedb_nojudge"
+  ],
+  "spent_usd": 0.00137729,
+  "stopped_by_budget": false,
+  "suite": "bench-v1"
+}

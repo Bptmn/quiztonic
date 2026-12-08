@@ -48,7 +48,8 @@ def config_hash(settings: Settings) -> str:
     default since C-38, whose generation prompt changed anyway. The distractor levers
     (C-43, with the easy-distractor fragment's version) join it only when one is on, and so
     does the quote-faithfulness lever of the verifier (C-50, with its fragment's version),
-    and the widening of quotes to whole sentences (C-51).
+    and the widening of quotes to whole sentences (C-51). The guess-resistance rule (C-61,
+    with its fragment's version) joins it only when on.
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -79,6 +80,9 @@ def config_hash(settings: Settings) -> str:
     if generation.deciding_quotes:  # C-55
         payload["quote_rules"] = {"deciding_quotes": True}
         payload["prompts"].append(f"deciding_quotes={prompt_version('deciding_quotes')}")
+    if generation.guess_resistance:  # C-61
+        payload["guess_levers"] = {"guess_resistance": True}
+        payload["prompts"].append(f"guess_resistance={prompt_version('guess_resistance')}")
     if generation.quote_faithfulness:  # C-50
         payload["verifier_levers"] = {"quote_faithfulness": True}
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")

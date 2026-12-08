@@ -1,0 +1,4843 @@
+{
+ "pins": {
+  "bench": "bench-v1",
+  "version": "1.2.1",
+  "manifest_sha256": "d88630add3b405b5cac5904b116dfb338d2f4b02c3e3d39552b9b9d6b826796d",
+  "sums_sha256": "325803d0cf39b44e01cecc0682e23b6e8581181f7eaca7534ed2d995d66027d6",
+  "core_sha256": "f650c78e05de48950675181fb44b4d4c17759caa99938156f669a8bc08ad2f4e",
+  "commit": "e794a8b2eeb2c9480dde3a465a8a77f318bc12b1",
+  "dirty": true,
+  "tier": "dev",
+  "documents": [
+   "mini-fr-photosynthese",
+   "mini-en-vaccines",
+   "fiction-en-halvren-tide-clock",
+   "long-fr-thiers-revolution",
+   "hal-fr-magnetostatique",
+   "anssi-fr-cybersecurite-startups"
+  ],
+  "config_hash": "e4e249fe",
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "7ab801fb1229",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "seed": 12,
+  "judge": false,
+  "started_at": "2026-12-08T13:30:16+00:00",
+  "reason": null,
+  "ingestion": {
+   "sha256": "af14a8f3fef2ec5d4d5dfb83a3fcfffa0d13a0390efecbbfcebab5e9658a7aca",
+   "texts": {
+    "mini-fr-photosynthese": "416e6d7e876b753ed5b0e3256d356522abcdba8f7dbf38979c0e66ff5434d2b1",
+    "mini-en-vaccines": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+    "fiction-en-halvren-tide-clock": "995ee88b0699e047b9c54506bc76b3b4f592091ac0c3632df231a2deae340e4d",
+    "long-fr-thiers-revolution": "30eeaa492f0e243adc5c0b787ca6acdd7813d0104acfa3a889a3bff4c1c4b8b6",
+    "hal-fr-magnetostatique": "331cb388689ac2d01be9dcef7752dbdd6a28700cccd11ec685ba61b9e8d82276",
+    "anssi-fr-cybersecurite-startups": "9fe9bf4837a1c8a1e8130e6b65266676a5f7d2f876cb8d381362fbd755d56eac"
+   }
+  },
+  "profile": "mixed",
+  "subset": "screen"
+ },
+ "budget_usd": 0.35,
+ "spent_usd": 0.1522113552,
+ "stopped_for_budget": false,
+ "report": {
+  "suite": "bench-v1:dev",
+  "date": "2026-12-08",
+  "config_hash": "e4e249fe",
+  "judge_calibrated": true,
+  "judge_note": "Calibrated judge for exact key and citation faithfulness only (evals/results/bench-v1/JUDGE_CALIBRATION.md): plausible distractors, difficulty fit and stem self-containment remain indicative and are not an exit criterion.",
+  "judge_skipped": true,
+  "models": {
+   "generation": "anthropic/claude-haiku-5.5",
+   "verification": "openai/gpt-oss-120b",
+   "embeddings": "openai/text-embedding-3-small",
+   "judge": "google/gemini-4-hydrogen",
+   "blind": "deepseek/deepseek-v4-flash-0731",
+   "ocr": "google/gemini-3.1-flash-lite"
+  },
+  "reasoning": {
+   "generation": null,
+   "verification": null,
+   "judge": null,
+   "blind": "low",
+   "ocr": null
+  },
+  "prompt_versions": {
+   "generation": "7ab801fb1229",
+   "verification": "d24dc2fa7f02",
+   "judge": "03b91c2fe417",
+   "difficulty_rubric": "64212bacd2cd"
+  },
+  "documents": [
+   {
+    "id": "mini-fr-photosynthese",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 8,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 11,
+    "regenerations": 3,
+    "replacements": 0,
+    "first_pass_rejections": 2,
+    "rejections": {
+     "difficulty_matches": 2,
+     "distractors_plausible": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00013194,
+     "generation": 0.01719418,
+     "verification": 0.005462429999999999
+    },
+    "latency_s": 49.927,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.25,
+     "cost_usd": 0.022788549999999998,
+     "latency_s": 49.927,
+     "cost_per_delivered_usd": 0.0028485687499999997,
+     "correct_first_option_rate": 0.25,
+     "correct_longest_option_rate": 0.375
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Pendant une sécheresse chaude, une plante de maïs ferme ses stomates et reçoit moins de gaz carbonique. Pourquoi le maïs conserve-t-il mieux sa fixation du carbone qu'une plante ordinaire placée dans les mêmes conditions ?",
+         "options": [
+          "Elle concentre le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+          "Elle stocke le dioxyde de carbone dans ses cellules la nuit, ce qui lui permet de fixer le carbone le jour.",
+          "Elle produit davantage d'ATP et de NADPH pendant la phase claire, ce qui remplace le dioxyde de carbone manquant.",
+          "Elle referme ses stomates le jour pour conserver l'eau, ce qui lui permet de fixer le carbone la nuit."
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "La Rubisco fixe le dioxyde de carbone dans le cycle de Calvin, et les plantes en C4 comme le maïs concentrent ce gaz autour de cette enzyme. En climat chaud et sec, cette concentration limite les pertes lorsque l'entrée du gaz est réduite par la fermeture des stomates.",
+         "citations": [
+          {
+           "passage_id": "p-0006",
+           "quote": "Au cours de ce cycle, le dioxyde de carbone est fixé sur une molécule à cinq atomes de carbone par une enzyme appelée Rubisco.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0007",
+           "quote": "Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer is directly stated in a single passage (p-0007); no combination of facts from multiple distinct passages is required, so the question does not meet the hard difficulty definition."
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "single",
+         "stem": "Une plante de maïs et une plante ordinaire subissent la même sécheresse chaude, et leurs stomates se ferment. Sachant que la phase sombre se déroule dans le stroma et que la phase claire lui fournit de l'ATP et du NADPH, pourquoi le maïs continue-t-il à fixer davantage de carbone que la plante ordinaire ?",
+         "options": [
+          "Il rassemble le gaz carbonique près de l'enzyme qui le fixe, ce qui réduit les pertes en climat chaud et sec.",
+          "Il stocke le gaz carbonique dans ses cellules la nuit, puis le fixe le jour grâce à la phase claire.",
+          "Il produit davantage d'ATP et de NADPH le jour, ce qui compense le gaz carbonique qui manque.",
+          "Il ferme ses stomates le jour et les ouvre la nuit, ce qui lui permet de fixer le carbone pendant l'obscurité."
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Les plantes en C4 concentrent le dioxyde de carbone autour de la Rubisco, enzyme qui le fixe dans le cycle de Calvin ; la fermeture des stomates réduit l'entrée du gaz, mais cette concentration limite les pertes. Les autres options décrivent le mécanisme CAM, une autre fabrication de l'ATP ou une fixation de nuit qui ne correspondent pas au cas du maïs.",
+         "citations": [
+          {
+           "passage_id": "p-0006",
+           "quote": "Au cours de ce cycle, le dioxyde de carbone est fixé sur une molécule à cinq atomes de carbone par une enzyme appelée Rubisco.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0007",
+           "quote": "Les plantes dites en C4, comme le maïs et la canne à sucre, concentrent le dioxyde de carbone autour de la Rubisco, ce qui limite les pertes en climat chaud et sec.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer is obtained from a single passage (p-0007) without needing to combine information from multiple distinct passages, so the question does not meet the hard‑difficulty requirement."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Le charbon et le pétrole libèrent du carbone en brûlant, ce qui augmente le dioxyde de carbone de l'air. Pourquoi cette hausse se produit-elle alors que les forêts et les océans absorbent déjà du carbone ?",
+         "options": [
+          "Le carbone libéré avait été fixé il y a très longtemps, et les puits naturels n'en réabsorbent pas assez pour compenser.",
+          "Le carbone libéré vient de plantes récentes que les forêts réabsorbent aussitôt, donc le niveau de CO2 reste stable.",
+          "Le carbone libéré est du dioxygène stocké, qui se transforme en dioxyde de carbone au contact de l'air.",
+          "Le carbone libéré a été fixé par les océans, qui le relâchent en totalité lors de la combustion."
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Les combustibles fossiles résultent de matière organique ancienne : leur combustion libère un carbone fixé par photosynthèse il y a très longtemps. Les forêts et les océans sont des puits qui absorbent plus de carbone qu'ils n'en rejettent, ce qui ne suffit pas à compenser ce surplus. Les autres options contredisent l'origine ancienne du carbone ou le rôle des puits.",
+         "citations": [
+          {
+           "passage_id": "p-0011",
+           "quote": "Leur combustion libère rapidement le carbone qui avait été fixé il y a très longtemps, ce qui augmente la teneur de l'atmosphère en dioxyde de carbone et contribue au réchauffement climatique.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0010",
+           "quote": "Les forêts et les océans, où le phytoplancton réalise environ la moitié de la photosynthèse mondiale, constituent de grands puits de carbone, c'est-à-dire des réservoirs qui absorbent plus de carbone qu'ils n'en rejettent.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "distractors_plausible",
+          "detail": "Option 2 ('carbon released is stored oxygen') is scientifically absurd rather than a plausible alternative, violating the plausibility requirement."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Une bactérie produit elle-même ses réserves de sucres à partir de dioxyde de carbone et de substances minérales, sans rien emprunter à d'autres êtres vivants. Quel terme désigne son mode de nutrition ?",
+      "options": [
+       "Autotrophe, car elle élabore elle-même sa matière organique à partir de substances minérales",
+       "Hétérotrophe, car elle dépend de la matière organique produite par d'autres êtres vivants",
+       "Hétérotrophe, car elle transforme la lumière en énergie chimique pour assurer sa survie",
+       "Autotrophe, car elle libère du dioxygène en consommant des sucres produits ailleurs"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Les organismes qui réalisent la photosynthèse sont appelés autotrophes, parce qu'ils fabriquent eux-mêmes leur matière organique à partir de substances minérales. Le cas décrit correspond donc à ce mode de nutrition. Les hétérotrophes, eux, dépendent de la matière organique produite par d'autres êtres vivants.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 591,
+        "char_end": 745,
+        "quote": "Les organismes qui réalisent la photosynthèse sont dits autotrophes, car ils fabriquent eux-mêmes leur matière organique à partir de substances minérales.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle lumière la chlorophylle, pigment présent dans les feuilles, réfléchit-elle ?",
+      "options": [
+       "la lumière bleue et la lumière rouge",
+       "la lumière verte",
+       "la lumière rouge",
+       "la lumière bleue"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La chlorophylle réfléchit la lumière verte, ce qui explique la couleur verte des plantes. La lumière bleue et la lumière rouge sont au contraire absorbées par ce pigment.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": 1,
+        "char_start": 2350,
+        "char_end": 2501,
+        "quote": "La chlorophylle absorbe surtout la lumière bleue et la lumière rouge, alors qu'elle réfléchit la lumière verte, ce qui explique la couleur des plantes.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Une plante est maintenue dans l'obscurité complète pendant une nuit entière. Que devient la fixation du dioxyde de carbone pendant ce temps, et pourquoi ?",
+      "options": [
+       "La fixation s'arrête, car la Rubisco ne peut plus fixer le dioxyde de carbone sans la lumière directe du jour.",
+       "La fixation continue, car le dioxygène libéré par la photolyse de l'eau fournit le carbone nécessaire.",
+       "La fixation continue, car la chlorophylle capte encore l'énergie et fixe elle-même le dioxyde de carbone.",
+       "La fixation s'arrête, car la phase claire ne fournit plus l'ATP et le NADPH dont le cycle de Calvin a besoin."
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La phase claire, qui dépend directement de la lumière, produit l'ATP et le NADPH. Le cycle de Calvin, qui fixe le dioxyde de carbone par la Rubisco, utilise ces molécules et ne fonctionne que si elles arrivent en continu ; sans lumière, il s'arrête. Les autres options attribuent la fixation à la chlorophylle, au dioxygène ou à une lumière directe nécessaire à la Rubisco, ce que les passages contredisent.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 1,
+        "char_start": 2892,
+        "char_end": 3034,
+        "quote": "La première étape, appelée phase claire ou phase photochimique, a lieu dans les membranes des thylakoïdes et dépend directement de la lumière.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3374,
+        "char_end": 3528,
+        "quote": "La phase claire produit aussi deux molécules riches en énergie ou en pouvoir réducteur : l'ATP, qui est la monnaie énergétique de la cellule, et le NADPH.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 3616,
+        "char_end": 3727,
+        "quote": "Elle ne nécessite pas directement de lumière, mais elle utilise l'ATP et le NADPH produits par la phase claire.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 3998,
+        "char_end": 4168,
+        "quote": "Le terme de phase sombre est un peu trompeur, car le cycle de Calvin ne fonctionne que si la phase claire fournit en continu l'ATP et le NADPH ; il s'arrête donc la nuit.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Dans la phase claire de la photosynthèse, quelle molécule est à l'origine du dioxygène rejeté par les plantes ?",
+      "options": [
+       "L'ATP, monnaie énergétique de la cellule",
+       "Le dioxyde de carbone capté par les feuilles",
+       "Le NADPH produit dans les thylakoïdes",
+       "L'eau, dont les molécules sont cassées par l'énergie lumineuse"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La phase claire libère du dioxygène par photolyse de l'eau : l'énergie lumineuse casse des molécules d'eau, et le dioxygène provient donc de l'eau et non du dioxyde de carbone.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 1,
+        "char_start": 3078,
+        "char_end": 3191,
+        "quote": "Cette énergie sert à casser des molécules d'eau, un phénomène appelé photolyse de l'eau, qui libère du dioxygène.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0005",
+        "page": 1,
+        "char_start": 3192,
+        "char_end": 3373,
+        "quote": "Le dioxygène rejeté par les plantes provient donc de l'eau, et non du dioxyde de carbone, comme l'ont montré des expériences utilisant de l'eau marquée par un isotope de\n\nl'oxygène.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Une plante grasse vivant en zone aride n'ouvre ses pores foliaires que pendant la nuit, pour capter le CO2 qu'elle emmagasine, et les referme en journée. À quelle catégorie de plantes adaptées aux milieux difficiles appartient-elle ?",
+      "options": [
+       "Plantes qui ferment leurs stomates en cas de sécheresse pour limiter les pertes d'eau",
+       "Plantes des régions tempérées, dont l'optimum se situe entre vingt et trente degrés",
+       "Plantes en C4, qui concentrent le CO2 autour de la Rubisco en climat chaud",
+       "Plantes CAM, qui stockent le CO2 la nuit et économisent l'eau le jour"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Les plantes CAM ouvrent leurs stomates la nuit pour stocker le dioxyde de carbone, puis les referment le jour pour économiser l'eau. La plante décrite suit exactement ce fonctionnement, alors que les plantes C4 concentrent le CO2 autour de la Rubisco sans ouvrir leurs stomates la nuit.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 5378,
+        "char_end": 5535,
+        "quote": "Les plantes dites CAM, comme les cactus, ouvrent leurs stomates la nuit pour stocker le dioxyde de carbone et les referment le jour, afin d'économiser l'eau.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Une parcelle de blé reçoit, pendant une saison, 2 000 MJ d'énergie solaire. Quelle quantité d'énergie peut-on s'attendre à retrouver sous forme de biomasse produite par ses plants ?",
+      "options": [
+       "Entre 20 et 40 MJ",
+       "Entre 200 et 400 MJ",
+       "Entre 2 et 4 MJ",
+       "Entre 400 et 800 MJ"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse. Pour 2 000 MJ reçus, cela correspond à environ 20 à 40 MJ de biomasse, ce qui correspond à l'option correcte.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 6930,
+        "char_end": 7044,
+        "quote": "Une plante cultivée ne convertit en général qu'environ un à deux pour cent de l'énergie solaire reçue en biomasse.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Un plant de maïs est placé dans l'obscurité complète pendant toute une nuit. Quels échanges gazeux peut-on mesurer autour de ses feuilles, et pourquoi ?",
+      "options": [
+       "Aucun échange gazeux, car la photosynthèse et la respiration s'arrêtent toutes deux dans le noir",
+       "Une consommation de dioxygène et un rejet de dioxyde de carbone, car seule la respiration continue",
+       "Un rejet de dioxygène et une consommation de dioxyde de carbone, car seule la photosynthèse continue",
+       "Une consommation de dioxygène et un rejet de dioxyde de carbone, car la respiration a lieu dans les chloroplastes"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La respiration consomme du dioxygène et rejette du dioxyde de carbone. La nuit, la photosynthèse ne se poursuit pas et seule la respiration continue, donc la plante consomme du dioxygène et rejette du dioxyde de carbone. La respiration se déroule dans les mitochondries, non dans les chloroplastes, et elle ne s'arrête pas dans l'obscurité.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7324,
+        "char_end": 7451,
+        "quote": "La respiration consomme du dioxygène et des sucres pour libérer de l'énergie, et elle rejette du dioxyde de carbone et de l'eau",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7516,
+        "char_end": 7680,
+        "quote": "Les plantes réalisent les deux processus : le jour, la photosynthèse l'emporte et la plante rejette du dioxygène, tandis que la nuit, seule la respiration continue.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7681,
+        "char_end": 7791,
+        "quote": "Les mitochondries sont le siège de la respiration, alors que les chloroplastes sont celui de la photosynthèse.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Dans l'expérience du jeune saule planté dans un pot de terre pesée, d'où provient surtout la masse gagnée par l'arbre, selon ce que la photosynthèse explique aujourd'hui ?",
+      "options": [
+       "Le dioxygène de l'air, incorporé dans la matière organique de l'arbre",
+       "Le dioxyde de carbone de l'air, transformé en sucres par la photosynthèse",
+       "La terre du pot, dont les minéraux se fixent dans les tissus de l'arbre",
+       "L'eau versée dans le pot, seule source de la matière de l'arbre"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le saule a gagné environ soixante-quatre kilogrammes alors que la terre a presque perdu, donc la terre ne fournit pas l'essentiel de la masse. La photosynthèse utilise le dioxyde de carbone de l'air et l'eau pour fabriquer des sucres, tandis que le dioxygène est rejeté et non incorporé. L'eau seule est l'erreur partielle de Van Helmont, car le carbone de l'air intervient aussi.",
+      "citations": [
+       {
+        "passage_id": "p-0012",
+        "page": 3,
+        "char_start": 8988,
+        "char_end": 9114,
+        "quote": "Après cinq ans, l'arbre avait gagné environ soixante-quatre kilogrammes alors que la terre n'avait presque pas perdu de masse.",
+        "origin": "text_layer",
+        "supports_options": [
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0001",
+        "page": 1,
+        "char_start": 280,
+        "char_end": 415,
+        "quote": "Elle utilise le dioxyde de carbone de l'air et l'eau pour fabriquer des sucres, principalement du glucose, et elle libère du dioxygène.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 591,
+        "char_end": 745,
+        "quote": "Les organismes qui réalisent la photosynthèse sont dits autotrophes, car ils fabriquent eux-mêmes leur matière organique à partir de substances minérales.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 6597.0,
+      "output_tokens": 0.0,
+      "calls": 20.0,
+      "cost_usd": 0.00013194
+     },
+     "generation": {
+      "input_tokens": 64189.0,
+      "output_tokens": 22159.0,
+      "calls": 11.0,
+      "cost_usd": 0.01719418
+     },
+     "verification": {
+      "input_tokens": 25123.0,
+      "output_tokens": 11803.0,
+      "calls": 11.0,
+      "cost_usd": 0.005462429999999999
+     }
+    },
+    "cache": {
+     "calls": 22,
+     "hits": 0,
+     "embedding_calls": 20,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00005644,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "416e6d7e876b753ed5b0e3256d356522abcdba8f7dbf38979c0e66ff5434d2b1",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "mini-en-vaccines",
+    "language": "en",
+    "format": "pdf",
+    "requested": 8,
+    "delivered": 8,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 8,
+    "regenerations": 0,
+    "replacements": 0,
+    "first_pass_rejections": 0,
+    "rejections": {},
+    "cost_by_task": {
+     "embeddings": 0.00007342,
+     "generation": 0.0105893,
+     "verification": 0.00476469
+    },
+    "latency_s": 18.506,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.0,
+     "cost_usd": 0.015427409999999999,
+     "latency_s": 18.506,
+     "cost_per_delivered_usd": 0.0019284262499999999,
+     "correct_first_option_rate": 0.0,
+     "correct_longest_option_rate": 0.3333333333333333
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A person recovered from a virus infection years ago and is exposed to the same virus again. Why does the body usually respond faster and more strongly than it did during the first infection?",
+      "options": [
+       "Because cytotoxic T cells from the first infection stay active and keep attacking the body's own cells until the virus returns.",
+       "Because the innate immune system, which keeps a record of past invaders, reacts to the virus within minutes of exposure.",
+       "Because surviving memory cells from the first infection quickly recognise the virus and mount a stronger reply.",
+       "Because most of the immune cells from the first infection survive and multiply, carrying the virus's antigen forward."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "After an infection most immune cells die, but a few long-lived memory cells remain. When the same pathogen returns, these memory cells recognise it quickly and produce a faster, stronger response. The other options misattribute memory to the innate system, misdescribe the role of cytotoxic T cells, or contradict the fact that most of the cells die.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1102,
+        "char_end": 1366,
+        "quote": "After an infection, most of these cells die, but a few long-lived memory B cells and memory T cells remain. If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "multiple",
+      "difficulty": "easy",
+      "stem": "Which statements about the body's response to a vaccine are described in the passage? (select all that apply)",
+      "options": [
+       "A booster dose reinforces memory and often raises the level of protection",
+       "A vaccine causes the disease it protects against so that the body can learn to fight it",
+       "The secondary response after a second exposure is slower and smaller than the primary response",
+       "The primary response to an antigen peaks after one or two weeks"
+      ],
+      "correct_indices": [
+       0,
+       3
+      ],
+      "explanation": "The passage states that antibody levels peak after one or two weeks in the primary response, and that a booster dose reinforces the memory and often raises the level of protection. It also says a vaccine works without causing the disease, and that the secondary response is faster and much larger.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1730,
+        "char_end": 1854,
+        "quote": "The first time the body meets an antigen, the primary response is slow, with antibody levels peaking after one or two weeks.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": 1,
+        "char_start": 1931,
+        "char_end": 2063,
+        "quote": "This is why many vaccines require more than one dose: a booster dose reinforces the memory and often raises the level of protection.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Which vaccine type contains pathogens that have been killed by heat or chemicals, so that they cannot multiply?",
+      "options": [
+       "Yellow fever vaccines",
+       "Live attenuated vaccines",
+       "Measles, mumps and rubella vaccines",
+       "Inactivated vaccines"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply. The other options describe live attenuated vaccines or examples of them.",
+      "citations": [
+       {
+        "passage_id": "p-0005",
+        "page": 2,
+        "char_start": 3302,
+        "char_end": 3423,
+        "quote": "Inactivated vaccines contain pathogens that have been killed, for instance by heat or chemicals, so they cannot multiply.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A child receives a vaccine made of a chemically inactivated bacterial toxin, not the whole bacterium. When the live bacterium later enters the child's body, what mechanism allows the vaccine to protect the child?",
+      "options": [
+       "Antibodies bind the whole bacterium and mark it for destruction by other defences, without any memory step",
+       "Weakened living bacteria multiply slightly in the body, so memory cells build a long-lasting immunity to the toxin",
+       "Cytotoxic T cells recognise the toxin and destroy the body's infected cells before the toxin can spread further",
+       "Memory cells recognise the toxin and mount a faster, stronger response that neutralises it before it causes the disease"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Toxoid vaccines teach the body to neutralise the toxin, which is what actually causes the disease. Memory cells formed after vaccination recognise the same pathogen on re-exposure and respond faster and more strongly, so the toxin is neutralised early. The other options describe cytotoxic T cells acting on infected body cells, live attenuated vaccines, or a process without memory, none of which match a toxoid vaccine.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4157,
+        "char_end": 4336,
+        "quote": "The vaccines against tetanus and diphtheria belong to this group: they teach the body to neutralise the toxin released by the bacterium, which is what actually causes the disease.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": 1,
+        "char_start": 1210,
+        "char_end": 1366,
+        "quote": "If the same pathogen appears again, the memory cells recognise it quickly and mount a much faster and stronger response, often before the person feels sick.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "A manufacturer of a non-living vaccine wants a strong immune response while using a reduced dose of antigen. Which ingredients could it add to achieve this? (select all that apply)",
+      "options": [
+       "Adding traces of the substances used in its manufacture",
+       "Adding aluminium salts, which are the most common additives of this kind",
+       "Adding a compound that boosts the body's immune reaction",
+       "Adding a stabiliser that protects the antigen during storage"
+      ],
+      "correct_indices": [
+       1,
+       2
+      ],
+      "explanation": "An adjuvant stimulates the immune system so that less antigen is needed for a strong response, and aluminium salts are the most common adjuvants. A stabiliser only protects the antigen during storage, and manufacturing traces are leftover substances, not boosters of the immune response.",
+      "citations": [
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 4996,
+        "char_end": 5163,
+        "quote": "Many non-living vaccines contain an adjuvant, a substance that stimulates the immune system so that a smaller amount of antigen is enough to produce a strong response.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0007",
+        "page": 2,
+        "char_start": 5164,
+        "char_end": 5244,
+        "quote": "The most common adjuvants are aluminium salts, which have been used for decades.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A disease spreads so that each infected person passes it on, on average, to five people in a population where nobody is immune. What share of the population must be immune to stop its spread?",
+      "options": [
+       "20 percent",
+       "95 percent",
+       "80 percent",
+       "75 percent"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "The immune share needed is one minus one divided by the average number of people one case infects. With five people infected per case, one divided by five is 20 percent, so the threshold is 80 percent.",
+      "citations": [
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 5988,
+        "char_end": 6156,
+        "quote": "This is measured by the basic reproduction number, written R0, which is the average number of people that one infected person infects in a fully susceptible population.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6306,
+        "char_end": 6375,
+        "quote": "A simple rule says that the threshold is one minus one divided by R0.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A developer is testing a candidate vaccine on tens of thousands of volunteers, some of whom receive a dummy injection, to find out whether the vaccine actually stops people from falling ill. Which stage of clinical testing is this?",
+      "options": [
+       "Post-licensing adverse event monitoring",
+       "A Phase 1 trial",
+       "A Phase 2 trial",
+       "A Phase 3 trial"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Large trials that compare the vaccine with a placebo and measure how well it prevents disease belong to the final testing stage, which involves thousands or tens of thousands of participants. The early stages focus on safety and immune response, and post-approval monitoring looks for rare adverse events.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 3,
+        "char_start": 6849,
+        "char_end": 7030,
+        "quote": "Phase 3 trials involve thousands or tens of thousands of participants, often compared with a placebo or with another vaccine, and they measure how well the vaccine prevents disease.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A virus that mutates continuously, like influenza, has a basic reproduction number (R0) of 5. Which statement about its vaccine and the immunity needed to control its spread is correct?",
+      "options": [
+       "The vaccine can stay unchanged for decades, and about 95 percent of the population must be immune to stop spread",
+       "The vaccine can stay unchanged for decades, and about 80 percent of the population must be immune to stop spread",
+       "The vaccine must be updated each year, and about 75 percent of the population must be immune to stop spread",
+       "The vaccine must be updated each year, and about 80 percent of the population must be immune to stop spread"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "A virus that mutates continuously needs its vaccine updated each year, as the influenza passage shows. The herd immunity rule gives a threshold of one minus one divided by R0, which for R0 of 5 is 80 percent. The other options either attach the decades-long protection of measles to a mutating virus or use thresholds that belong to other values of R0.",
+      "citations": [
+       {
+        "passage_id": "p-0010",
+        "page": 3,
+        "char_start": 7857,
+        "char_end": 8139,
+        "quote": "The influenza virus mutates continuously, a process called antigenic drift, and each year experts from the World Health Organization review which strains are circulating and recommend the composition of the next vaccine, which is why people are advised to get a flu shot every year.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": 2,
+        "char_start": 6306,
+        "char_end": 6448,
+        "quote": "A simple rule says that the threshold is one minus one divided by R0. For a disease with an R0 of 4, for example, the threshold is 75 percent.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 3671.0,
+      "output_tokens": 0.0,
+      "calls": 17.0,
+      "cost_usd": 0.00007342
+     },
+     "generation": {
+      "input_tokens": 41619.0,
+      "output_tokens": 11118.0,
+      "calls": 8.0,
+      "cost_usd": 0.0105893
+     },
+     "verification": {
+      "input_tokens": 15020.0,
+      "output_tokens": 9445.0,
+      "calls": 8.0,
+      "cost_usd": 0.00476469
+     }
+    },
+    "cache": {
+     "calls": 16,
+     "hits": 0,
+     "embedding_calls": 17,
+     "embedding_hits": 1,
+     "replayed_usd": 0.000036219999999999995,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "b8884d0909d89ffe661b04529bb4b13844641de9efce0d8d48be08d0c44313bf",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "id": "fiction-en-halvren-tide-clock",
+    "language": "en",
+    "format": "text",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 11,
+    "regenerations": 1,
+    "replacements": 0,
+    "first_pass_rejections": 1,
+    "rejections": {
+     "difficulty_matches": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00006998,
+     "generation": 0.01267402,
+     "verification": 0.006292464,
+     "blind": 0.00016902
+    },
+    "latency_s": 54.579,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 0.9,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.1,
+     "cost_usd": 0.019205484,
+     "latency_s": 54.579,
+     "cost_per_delivered_usd": 0.0019205484,
+     "correct_first_option_rate": 0.14285714285714285,
+     "correct_longest_option_rate": 0.5714285714285714
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "multiple",
+         "stem": "A tide clock built on the Brelwick design is installed in a harbour whose water level changes mainly with floods from the land rather than with the tide. Which statements about what its readings would show are true?",
+         "options": [
+          "The main hand would show a rise from upland runoff as if it were a tide, since the float lifts with any water entering the chamber.",
+          "The narrow pipe would filter out slow changes in level, so the float would follow only the tide.",
+          "The red hand would keep the highest level reached during the day, so a peak from the afternoon stays marked until the reset at six.",
+          "A four-foot rise would turn the slow wheel a full circle, so the dial would overstate every rise."
+         ],
+         "correct_indices": [
+          0,
+          2
+         ],
+         "explanation": "The float is lifted by whatever river water enters its chamber, so a slow flood-driven rise moves the main hand just as a tide would, and the harbour at Callan Ferry showed exactly this kind of rain-driven level change. The red hand is ratcheted to keep the highest level of the day until the morning reset, so a peak from the afternoon remains marked. The pipe passes the average level, so it does not filter out slow changes, and a four-foot rise turns the slow wheel only a quarter circle.",
+         "citations": [
+          {
+           "passage_id": "p-0002",
+           "quote": "As the tide rises, river water enters the chamber and lifts a hollow float.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0004",
+           "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0002",
+           "quote": "The ratchet lets the memory wheel turn only forwards, so its small red hand stays at the highest level reached during the day. Pilots reset the red hand by hand every morning at six.",
+           "supports_options": [
+            2
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "Option 0 requires combining two passages (p‑0002 and p‑0004), but option 2 is a direct restatement of a single sentence in p‑0002, so the question does not consistently demand cross‑passage analysis."
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "In which year did the merchant ship Corran Belle run aground at the mouth of the river Halvren?",
+      "options": [
+       "1772",
+       "1771",
+       "1754",
+       "1764"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "The passage states that the Corran Belle ran aground at the mouth of the river Halvren in the autumn of 1764.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 203,
+        "char_end": 348,
+        "quote": "In the autumn of 1764 the merchant ship Corran Belle ran aground at the mouth of the river Halvren, two miles below the harbour town of Brelwick.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Under the conditions set for a prize offered in the harbour town of Brelwick, which arrangement would have qualified for the award?",
+      "options": [
+       "A printed tide table pinned at the quay gate for pilots to read before sailing",
+       "A dial in the pilots' hall that shows the tide's condition, so no one must go to the quay",
+       "A lookout posted on the quay who signals the tide's condition up to the hall",
+       "A bell rung on the quay whenever the tide turns, so pilots can hear it from the hall"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "The Guild wanted a machine that showed the tide's state inside the pilots' hall, so that no one had to walk down to the quay. Only a dial inside the hall meets both requirements; the other arrangements all need someone or something at the quay, or are not machines.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 496,
+        "char_end": 676,
+        "quote": "offer a prize of three hundred crowns to anyone who could build a machine that showed the state of the tide inside the pilots' hall, without anyone having to walk down to the quay.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "A clock built on the same principle as the Brelwick tide clock, with a narrow pipe that slows the water and a float that rises and falls with it, is installed at a lake harbour joined to the sea by a long canal. At that harbour the water level rises and falls mainly with the rain. What would the clock most likely show?",
+      "options": [
+       "The rain-driven rise and fall of the lake, averaged out by the narrow pipe",
+       "The sea tide, with the narrow pipe smoothing out every wave on the lake",
+       "The sea tide, arriving about six minutes late as with the half-width pipe",
+       "The canal's current speed, sensed by the float before any change in level"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "The clock is meant to show the state of the tide, but its float follows the average level of the water in its pipe. At the lake harbour that level changes with rain far more than with the tide, so the clock tracks the lake's rain-driven level instead.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": null,
+        "char_start": 560,
+        "char_end": 627,
+        "quote": "a machine that showed the state of the tide inside the pilots' hall",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2110,
+        "char_end": 2228,
+        "quote": "the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3259,
+        "char_end": 3437,
+        "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "multiple",
+      "difficulty": "hard",
+      "stem": "A tide clock of the Brelwick design is installed at a harbour fed by a lake whose water level rises with rain rather than with the tide. Which statements about what its hands would show are true? (select all that apply)",
+      "options": [
+       "The red hand would keep a flood peak marked after the water had drained, until the morning reset at six.",
+       "The float would be lifted only by sea water, so the main hand would ignore a river rising after heavy rain.",
+       "The main hand would rise with a flood from the land, because the float is lifted by any river water that enters its chamber.",
+       "The narrow pipe would filter out the slow flood, so the float would track only the tide and the main hand would stay still."
+      ],
+      "correct_indices": [
+       0,
+       2
+      ],
+      "explanation": "The float is lifted by whatever river water enters its chamber, and the Callan Ferry harbour shows that a lake-fed harbour's level follows rain rather than the tide, so a flood from the land moves the main hand. The ratchet holds the highest level of the day, so a flood peak stays marked on the red hand until the reset, even after the water falls. The pipe passes the average level, so it does not filter out slow floods, and the float is lifted by river water, not only sea water.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1128,
+        "char_end": 1203,
+        "quote": "As the tide rises, river water enters the chamber and lifts a hollow float.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3259,
+        "char_end": 3437,
+        "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1688,
+        "char_end": 1870,
+        "quote": "The ratchet lets the memory wheel turn only forwards, so its small red hand stays at the highest level reached during the day. Pilots reset the red hand by hand every morning at six.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "In a tide clock, the climbing wheel drives a slow wheel that has four times as many teeth. If the water rises eight feet, through how much of a full turn does the slow wheel rotate?",
+      "options": [
+       "A quarter turn",
+       "A full turn",
+       "Half a turn",
+       "Three quarters of a turn"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "A four-foot rise turns the slow wheel a quarter of a circle, so a rise of eight feet, twice as much, turns it twice that amount, which is half a turn.",
+      "citations": [
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1297,
+        "char_end": 1397,
+        "quote": "The climbing wheel drives a second gear, the slow wheel, which has exactly four times as many teeth.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1398,
+        "char_end": 1512,
+        "quote": "Because of this ratio, a rise of the water by four feet turns the slow wheel through only one quarter of a circle.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "multiple",
+      "difficulty": "hard",
+      "stem": "At Brelwick, why does the red memory hand show a steady daily high level rather than the brief crest of each wave passing the river? (select all that apply)",
+      "options": [
+       "Pilots reset the red hand by hand every hour, so it cannot keep an old crest",
+       "The pipe admits river water only slowly, so the float tracks the average level rather than each wave",
+       "The ratchet lets the memory wheel turn only forwards, so the red hand keeps the highest smoothed level reached during the day",
+       "The pipe is made wider so that water enters quickly and the float catches every crest"
+      ],
+      "correct_indices": [
+       1,
+       2
+      ],
+      "explanation": "The narrow pipe slows how fast water enters the float chamber, so the float follows the average river level and ignores quick wave movements. The ratchet then lets the red hand only rise, holding the highest level of that smoothed reading. A wider pipe would do the opposite, and resetting the hand every hour is not what the passages describe, since pilots reset it every morning at six.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2031,
+        "char_end": 2228,
+        "quote": "Waves and wakes make the river surface jump up and down every few seconds, but the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0002",
+        "page": null,
+        "char_start": 1688,
+        "char_end": 1814,
+        "quote": "The ratchet lets the memory wheel turn only forwards, so its small red hand stays at the highest level reached during the day.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "A float clock builder wants the reading to ignore short waves, even if the clock responds more slowly to the real tide. Which change to the pipe would best achieve this?",
+      "options": [
+       "Making the float chamber twice as thick",
+       "Widening the pipe so that water enters more quickly",
+       "Replacing the pipe with a copper one of the same width",
+       "Narrowing the pipe to half its original width"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "A narrower pipe lets water in and out more slowly, so the float follows the average river level rather than each wave. Halving the width gave a steadier reading, at the cost of a delay behind the true tide.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2110,
+        "char_end": 2228,
+        "quote": "the pipe lets water in and out only slowly, so the float follows the average level of the river rather than each wave.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2282,
+        "char_end": 2413,
+        "quote": "she later found that a pipe half as wide gave a steadier reading, at the cost of a delay of about six minutes behind the true tide.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "What material replaced the copper parts of the tide-clock float chamber and pipe in 1776?",
+      "options": [
+       "A glass pipe sealed with wax",
+       "An alloy of tin and lead called pewterine",
+       "A thicker sheet of pure copper",
+       "An oak chamber with iron fittings"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "The passage states that in 1776 Telloway replaced the copper parts with an alloy of tin and lead that the Brelwick foundries called pewterine.",
+      "citations": [
+       {
+        "passage_id": "p-0003",
+        "page": null,
+        "char_start": 2796,
+        "char_end": 2914,
+        "quote": "Telloway replaced the copper parts in 1776 with an alloy of tin and lead that the Brelwick foundries called pewterine.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Why did the clock installed at Callan Ferry never work well, unlike the clocks at the other harbours?",
+      "options": [
+       "Its harbour's water level follows the tide closely, but the long canal delays the signal to the clock.",
+       "It was fitted with the copper pipe that the Brelwick clock originally used, not the pewterine one.",
+       "Its harbour's water level rises and falls mostly with rainfall rather than with the tide.",
+       "Its harbour lies on the open sea, where the tide is too irregular for the clock to follow."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "The Callan Ferry harbour lies on a lake joined to the sea by a canal, and its water level varies with rain much more than with the tide, so a clock suited to tides performed poorly there. The other options misstate where the harbour lies, which clock pipe was used, or which force drives the water level.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3259,
+        "char_end": 3437,
+        "quote": "The clock at Callan Ferry never worked well: that harbour lies on a lake joined to the sea by a long canal, and its water level changes with the rain far more than with the tide.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "multiple",
+      "difficulty": "easy",
+      "stem": "Which of the following facts about the Guild of Pilots' clocks and printed tide tables are true? (select all that apply)",
+      "options": [
+       "The printed tide tables were more exact than the clock on stormy days",
+       "The Guild's printed tide tables were calculated a year in advance",
+       "The Callan Ferry clock was the most accurate of the Guild's clocks",
+       "The Brelwick clock was removed from the pilots' hall in 1859"
+      ],
+      "correct_indices": [
+       1,
+       3
+      ],
+      "explanation": "The Brelwick clock was taken out of the pilots' hall in 1859, and the Guild's printed tide tables were calculated a year in advance. The Callan Ferry clock never worked well, and the printed tables were less exact than the clock on stormy days.",
+      "citations": [
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3661,
+        "char_end": 3823,
+        "quote": "The Brelwick clock was taken out of the pilots' hall in 1859 and is now kept in the town museum, with its original copper pipe displayed beside the pewterine one.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0004",
+        "page": null,
+        "char_start": 3439,
+        "char_end": 3527,
+        "quote": "By 1840 the Guild had begun to publish printed tide tables calculated a year in advance.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 3499.0,
+      "output_tokens": 0.0,
+      "calls": 22.0,
+      "cost_usd": 0.00006998
+     },
+     "generation": {
+      "input_tokens": 57616.0,
+      "output_tokens": 22422.0,
+      "calls": 11.0,
+      "cost_usd": 0.01267402
+     },
+     "verification": {
+      "input_tokens": 24209.0,
+      "output_tokens": 12258.0,
+      "calls": 11.0,
+      "cost_usd": 0.006292464
+     },
+     "blind": {
+      "input_tokens": 1497.0,
+      "output_tokens": 440.0,
+      "calls": 1.0,
+      "cost_usd": 0.00016902
+     }
+    },
+    "cache": {
+     "calls": 23,
+     "hits": 0,
+     "embedding_calls": 22,
+     "embedding_hits": 2,
+     "replayed_usd": 0.000017959999999999997,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "995ee88b0699e047b9c54506bc76b3b4f592091ac0c3632df231a2deae340e4d",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "id": "long-fr-thiers-revolution",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 20,
+    "delivered": 20,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 24,
+    "regenerations": 4,
+    "replacements": 0,
+    "first_pass_rejections": 4,
+    "rejections": {
+     "blind_defensible": 1,
+     "citation_not_found": 1,
+     "difficulty_matches": 1,
+     "distractors_plausible": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.0006831999999999999,
+     "generation": 0.03194044000000001,
+     "verification": 0.013979911000000003,
+     "blind": 0.0032473234
+    },
+    "latency_s": 66.25,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.2,
+     "cost_usd": 0.04985087440000001,
+     "latency_s": 66.25,
+     "cost_per_delivered_usd": 0.0024925437200000004,
+     "correct_first_option_rate": 0.21428571428571427,
+     "correct_longest_option_rate": 0.42857142857142855
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Compte tenu de son refus initial de la vérification commune, comment la noblesse se comportait-elle après s'être réunie aux deux autres ordres ?",
+         "options": [
+          "Elle acceptait sans réserve la vérification commune et voyait ses membres présents augmenter",
+          "Elle se réunissait avec enthousiasme aux deux autres ordres, sans plus contester la vérification commune",
+          "Elle continuait de protester contre les travaux communs alors que le nombre de ses membres présents baissait",
+          "Elle renonçait à toute protestation et reprenait la vérification séparée de ses pouvoirs"
+         ],
+         "correct_indices": [
+          2
+         ],
+         "explanation": "La noblesse, qui avait persisté dans la vérification séparée, s'était réunie aux deux autres ordres à contrecœur. Elle continuait pourtant de s'assembler et de protester contre les travaux de l'assemblée, tandis que le nombre de ses membres présents diminuait d'un jour à l'autre.",
+         "citations": [
+          {
+           "passage_id": "p-0013",
+           "quote": "puisqu'elle les chargeait en même temps de déclarer qu'elle persistait dans sa décision du 6 mai, laquelle enjoignait la vérification séparée",
+           "supports_options": [
+            2
+           ]
+          },
+          {
+           "passage_id": "p-0064",
+           "quote": "Elle s'assemblait tous les jours encore, et protestait contre les travaux de l'assemblée nationale; ses réunions étaient progressivement moins nombreuses",
+           "supports_options": [
+            2
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer can be derived solely from a single passage (p-0064); it does not require combining facts from two distinct, non‑overlapping passages, so it does not meet the hard difficulty definition."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Pourquoi l'assemblée a-t-elle légalisé la perception des impôts alors qu'ils avaient été établis sans le consentement de la nation ?",
+         "options": [
+          "Affirmer son autorité tout en montrant qu'elle ne voulait pas paralyser le fonctionnement de l'État",
+          "Obtenir que le clergé accepte de se réunir aux communes",
+          "Mettre les créanciers de l'État à l'abri de toute saisie",
+          "Rendre au parlement le droit de consentir seul à l'impôt"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "L'assemblée voulait à la fois exercer sa puissance et montrer qu'elle ne bloquait pas l'administration : légaliser l'impôt répondait à ces deux objectifs. Les autres options attribuent à d'autres acteurs ou mesures des effets qui relèvent d'un autre épisode du texte.",
+         "citations": [
+          {
+           "passage_id": "p-0029",
+           "quote": "voulant tout à la fois faire un acte de sa puissance, et prouver qu'elle n'entendait point arrêter la marche de l'administration, légalisa la perception des impôts, quoique établis sans le consentement national",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "blind_defensible",
+          "detail": "defensible options outside the key [2]. Option 2: The passage states that, anticipating bankruptcy, the assembly 'satisfit à la prudence et à l'honneur en mettant les créanciers de l'état sous la sauvegarde de la loyauté française,' which is a stated reason for legalizing the taxes."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Quelle décision l'assemblée prend-elle après que des troupes armées entourent la salle et que les gardes-du-corps s'avancent jusqu'à la porte ?",
+         "options": [
+          "Elle déclare inviolable chacun de ses membres",
+          "Elle se dissout et quitte la salle des séances",
+          "Elle accepte de se séparer sur ordre du roi",
+          "Elle confie le pouvoir législatif à la noblesse"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Le passage indique que l'assemblée, face à la force, déclare inviolable chacun de ses membres et punit quiconque attenterait à leur personne. Les autres options contredisent le déroulement décrit.",
+         "citations": [
+          {
+           "passage_id": "p-0044",
+           "quote": "Aussitôt l'assemblée, n'opposant à la force qu'une majestueuse volonté, déclare inviolable chacun de ses membres, proclame traître, infâme et coupable de crime capital, quiconque attenterait à leur personne.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "citation_not_found",
+          "detail": "quote not found in passage p-0044"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-11",
+      "zone_id": 10,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-12",
+      "zone_id": 11,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-13",
+      "zone_id": 12,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-14",
+      "zone_id": 13,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-15",
+      "zone_id": 14,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-16",
+      "zone_id": 15,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-17",
+      "zone_id": 16,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-18",
+      "zone_id": 17,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-19",
+      "zone_id": 18,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Pourquoi Bailly a-t-il été désigné pour remplacer le précédent chef de la municipalité de Paris ?",
+         "options": [
+          "Parce que la mort de Flesselles et le refus du duc d'Aumont avaient laissé ces postes à pourvoir",
+          "Parce que le duc d'Aumont lui avait cédé le commandement de la milice bourgeoise",
+          "Parce que Lafayette avait décliné la charge et proposé Bailly à sa place",
+          "Parce que le roi avait exigé qu'un membre de l'assemblée prenne la tête de la ville"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Flesselles, chef de la municipalité, ayant été tué, et le duc d'Aumont ayant refusé le commandement de la milice, un prévôt et un commandant-général restaient à nommer ; Bailly fut alors désigné pour succéder à Flesselles comme maire de Paris. Les autres options attribuent à tort ce choix à un transfert de commandement, au refus d'un autre homme ou à une exigence royale, que le texte ne mentionne pas.",
+         "citations": [
+          {
+           "passage_id": "p-0098",
+           "quote": "La mort de l'infortuné Flesselles, chef de la municipalité, et le refus du duc d'Aumont d'accepter le commandement de la milice bourgeoise, laissaient un prévôt et un commandant-général à nommer. Bailly fut désigné, et au milieu des plus vives acclamations il fut nommé successeur de Flesselles, sous le titre de maire de Paris.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "distractors_plausible",
+          "detail": "Options 2 and 3 are not contradicted by the passage; a distractor must be contradicted, so they are not valid distractors."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-20",
+      "zone_id": 19,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "multiple",
+      "difficulty": "easy",
+      "stem": "Quels événements sont indiqués comme ayant eu lieu lors de l'ouverture des états-généraux en mai 1789 ? (plusieurs réponses possibles)",
+      "options": [
+       "Le tiers-état se couvrit avec les autres ordres, malgré l'usage établi.",
+       "Le roi prononça un discours dans lequel il parla de son amour pour le peuple.",
+       "La reine fut placée à la tribune des gardes français.",
+       "Le duc d'Orléans prit la parole avant le garde-des-sceaux Barentin."
+      ],
+      "correct_indices": [
+       0,
+       1
+      ],
+      "explanation": "Le passage indique que le roi prononça un discours dans lequel il parlait à tous de son amour pour le peuple, et que le tiers-état se couvrit avec les autres ordres malgré l'usage établi. Les deux autres options sont contredites ou non décrites par le texte.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4507,
+        "char_end": 4660,
+        "quote": "Le roi prononça un discours dans lequel il conseillait le désintéressement aux uns, la sagesse aux autres, et parlait à tous de son amour pour le peuple.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0006",
+        "page": 2,
+        "char_start": 4435,
+        "char_end": 4506,
+        "quote": "Le tiers-état se couvrit avec les autres ordres, malgré l'usage établi.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi les députés du tiers-état refusaient-ils d'ouvrir les lettres qui leur étaient adressées et se bornaient-ils à choisir un doyen et des adjoints ?",
+      "options": [
+       "Pour se conformer à la décision du clergé, qui avait proposé de nommer des commissaires de conciliation",
+       "Pour ne pas paraître former un ordre séparé, alors qu'ils se disaient une assemblée de citoyens",
+       "Pour obtenir de la cour la vérification séparée des pouvoirs qu'ils réclamaient depuis le premier jour",
+       "Pour forcer la noblesse et le clergé à se réunir immédiatement avec eux dans la salle commune"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le tiers-état évitait toute mesure qui le ferait considérer comme un ordre constitué : il ne prenait que des mesures de police intérieure et se déclarait une assemblée de citoyens, non un ordre. Les autres options attribuent au tiers-état des objectifs ou des décisions qui ne sont pas les siens dans le texte.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 2,
+        "char_start": 6682,
+        "char_end": 6774,
+        "quote": "Il tenait à éviter toute mesure qui pût le faire considérer comme constitué en ordre séparé.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0012",
+        "page": 3,
+        "char_start": 9178,
+        "char_end": 9373,
+        "quote": "Il refusait d'ouvrir les lettres qui lui étaient adressées, et il déclarait former non un ordre, mais une _assemblée de citoyens réunis par une autorité légitime pour attendre d'autres citoyens_.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi les communes ont-elles décidé d'adresser une sommation au clergé, l'invitant à se prononcer sans délai ?",
+      "options": [
+       "Parce que le tiers-état voulait obtenir une monarchie absolue en séparant les ordres pour toujours",
+       "Parce que le clergé avait déjà achevé la vérification de ses pouvoirs dans sa propre chambre",
+       "Parce que la noblesse avait fait connaître sa résolution de vérifier séparément, et que l'assemblée n'avait rien fait depuis plus de trois semaines",
+       "Parce que le roi avait exigé une réponse immédiate des trois ordres avant toute conférence"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Les communes réunies depuis le 5 mai n'avaient rien fait pendant vingt-deux jours. Après l'arrêté de la noblesse maintenant la vérification séparée, Mirabeau propose la sommation au clergé, qui doit dire s'il veut se réunir aux communes. Les autres propositions sont contredites par les passages : le clergé avait suspendu sa vérification, le roi n'intervient que le lendemain, et le tiers-état ne visait pas un pouvoir absolu.",
+      "citations": [
+       {
+        "passage_id": "p-0014",
+        "page": 3,
+        "char_start": 11246,
+        "char_end": 11398,
+        "quote": "On était réuni depuis le 5; vingt-deux jours s'étaient donc écoulés, pendant lesquels on n'avait rien fait; il était temps de prendre une détermination.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0015",
+        "page": 3,
+        "char_start": 11556,
+        "char_end": 11743,
+        "quote": "Il proposa donc, d'après la résolution connue de la noblesse, de faire une sommation au clergé pour qu'il s'expliquât sur-le-champ, et déclarât s'il voulait ou non se réunir aux communes.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Après avoir d'abord maintenu la vérification séparée de ses pouvoirs, comment la noblesse se comportait-elle une fois réunie aux deux autres ordres ?",
+      "options": [
+       "Elle reprenait aussitôt une vérification séparée au sein de l'assemblée commune, sans plus protester contre ses travaux",
+       "Elle s'unissait aux autres ordres à contrecœur, continuait de protester contre leurs travaux et voyait ses rangs s'éclaircir",
+       "Elle s'unissait aux autres ordres avec satisfaction, sans plus protester contre leurs travaux malgré ses réserves initiales",
+       "Elle adhérait pleinement à la vérification commune, et le nombre de ses membres restait stable au fil des séances"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La noblesse avait gardé la vérification séparée dans son projet de conciliation, puis elle a rejoint les deux autres ordres à contrecœur. Elle a continué à protester contre les travaux de l'assemblée, tandis que le nombre de ses membres présents diminuait fortement.",
+      "citations": [
+       {
+        "passage_id": "p-0021",
+        "page": 5,
+        "char_start": 17729,
+        "char_end": 17939,
+        "quote": "en persistant dans la vérification séparée, et en ne déférant aux ordres réunis et à la juridiction suprême du roi que les difficultés qui pourraient s'élever sur les députations entières de toute une province.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0064",
+        "page": 14,
+        "char_start": 55646,
+        "char_end": 55933,
+        "quote": "mais la noblesse, en se réunissant aux deux ordres, avait cédé avec regret, et sur la promesse que sa réunion serait de courte durée. Elle s'assemblait tous les jours encore, et protestait contre les travaux de l'assemblée nationale; ses réunions étaient progressivement moins nombreuses",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel titre l'assemblée des communes adopta-t-elle finalement, après la discussion sur le nom à lui donner ?",
+      "options": [
+       "Assemblée des états généraux",
+       "Assemblée nationale",
+       "Représentans du peuple français",
+       "La majorité délibérant en l'absence de la minorité"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Après une longue discussion, le titre proposé par le député Legrand, « assemblée nationale », fut adopté ; les autres titres proposés par Mirabeau et Mounier ne furent pas retenus.",
+      "citations": [
+       {
+        "passage_id": "p-0025",
+        "page": 5,
+        "char_start": 20382,
+        "char_end": 20669,
+        "quote": "Mirabeau proposa celui de _représentans du peuple français_; Mounier, celui de _la majorité délibérant en l'absence de la minorité;_ le député Legrand, celui _d'assemblée nationale._ Ce dernier fut adopté après une discussion assez longue, qui se prolongea jusqu'au 16 juin dans la nuit.",
+        "origin": "text_layer",
+        "supports_options": [
+         1,
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Lors de la vérification des pouvoirs, quelques députés de bailliages sont absents. Selon le principe posé par l'assemblée, que doit-elle faire ?",
+      "options": [
+       "Engager dès maintenant les travaux communs avec les députés présents, sans attendre les absents",
+       "Accorder au souverain un droit de veto sur les décisions prises en l'absence de certains députés",
+       "Suspendre toute délibération jusqu'à l'arrivée des députés absents des bailliages concernés",
+       "Réserver les décisions aux seuls députés des ordres dont tous les représentants sont présents"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "L'assemblée affirme que les absents ne peuvent empêcher les présents d'exercer leurs droits, et que l'œuvre commune doit commencer sans retard avec les députés présents. Les autres options contredisent ce principe : l'attente des absents, le veto royal (exclu par le texte) et la réservation des décisions à certains ordres (contraire à l'unité de la représentation).",
+      "citations": [
+       {
+        "passage_id": "p-0027",
+        "page": 6,
+        "char_start": 22320,
+        "char_end": 22423,
+        "quote": "les absens _qui ont été appelés_ ne peuvent empêcher les présens d'exercer la plénitude de leurs droits",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0027",
+        "page": 6,
+        "char_start": 22948,
+        "char_end": 23057,
+        "quote": "l'oeuvre commune de la restauration nationale peut et doit être commencée sans retard par les députés présens",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Dans la salle du jeu de paume, les députés prêtent un serment. Si on leur interdit de nouveau l'accès à la salle où ils siègent, que leur impose ce serment ?",
+      "options": [
+       "Attendre à Versailles la séance royale fixée au 22 juin",
+       "Se réunir en un autre lieu chaque fois que les circonstances l'exigent",
+       "Suspendre leurs séances jusqu'à une nouvelle convocation du roi",
+       "Se rendre en corps à Paris, à pied, pour siéger dans la capitale"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le serment engage les députés à ne jamais se séparer et à se rassembler partout où les circonstances l'exigent, jusqu'à l'établissement de la constitution. Si la salle leur est fermée, ils doivent donc se réunir ailleurs. Les autres options contredisent cet engagement ou ne figurent pas dans le serment.",
+      "citations": [
+       {
+        "passage_id": "p-0036",
+        "page": 8,
+        "char_start": 29944,
+        "char_end": 30241,
+        "quote": "Bailly demande l'honneur de s'engager le premier, et lit la formule ainsi conçue: «Vous prêtez le serment solennel de ne jamais vous séparer, de vous rassembler partout où les circonstances l'exigeront, jusqu'à ce que la constitution du royaume soit établie et affermie sur des fondemens solides.»",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Quelles décisions le roi annonce-t-il lors de la séance royale du 23 juin devant les trois ordres ? (plusieurs réponses possibles)",
+      "options": [
+       "Il exige que l'assemblée se sépare immédiatement",
+       "Il déclare abolis sans indemnité les droits féodaux",
+       "Il ordonne aux trois ordres de délibérer ensemble sur l'intérêt général",
+       "Il annule les arrêtés que le tiers-état avait pris auparavant"
+      ],
+      "correct_indices": [
+       0,
+       3
+      ],
+      "explanation": "Le roi casse les arrêtés précédents du tiers-état et enjoint la séparation par ordre, ce qui fait de l'assemblée une séparation immédiate. Il maintient en revanche les droits féodaux comme propriétés inviolables et ne prescrit pas de réunion pour les affaires d'intérêt général.",
+      "citations": [
+       {
+        "passage_id": "p-0040",
+        "page": 9,
+        "char_start": 34358,
+        "char_end": 34551,
+        "quote": "Il enjoignait la séparation par ordre, cassait les précédens arrêtés du tiers-état, en promettant de sanctionner l'abdication des privilèges pécuniaires quand les possesseurs l'auraient donnée.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0042",
+        "page": 9,
+        "char_start": 35339,
+        "char_end": 35420,
+        "quote": "Aussitôt après son discours, il ordonne à l'assemblée de se séparer sur-le-champ.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle proposition Mirabeau fait-il à l'assemblée lorsqu'il reparaît à la tribune ?",
+      "options": [
+       "Décréter le tiers-état et le faire poursuivre",
+       "Décréter l'inviolabilité de chaque député",
+       "Confier les décisions au conseil de la noblesse",
+       "Suspendre la séance jusqu'au retour du roi"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le passage indique que Mirabeau reparaît à la tribune et propose de décréter l'inviolabilité de chaque député. Les autres propositions ne sont pas attribuées à Mirabeau dans ce passage.",
+      "citations": [
+       {
+        "passage_id": "p-0044",
+        "page": 9,
+        "char_start": 37736,
+        "char_end": 37823,
+        "quote": "Mirabeau reparaît à la tribune et propose de décréter l'inviolabilité de chaque député.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "multiple",
+      "difficulty": "hard",
+      "stem": "Pourquoi la majorité de la noblesse finit-elle par rejoindre l'assemblée le 27 juin 1789, alors que le roi avait auparavant ordonné la séparation des ordres ? (plusieurs réponses possibles)",
+      "options": [
+       "Elle rejoint l'assemblée parce que le clergé avait décidé de rester séparé des communes",
+       "Elle rejoint l'assemblée parce que le roi avait annulé la séparation et prévu une réunion commune",
+       "Elle cède à la pression de la cour et du roi, qui lui font craindre pour la sécurité du souverain",
+       "Le roi, qui avait ordonné la séparation des ordres, doit écrire une lettre pour obtenir la réunion"
+      ],
+      "correct_indices": [
+       2,
+       3
+      ],
+      "explanation": "La noblesse se rallie sous la pression de la cour et du roi, qui invoquent la sécurité du souverain. Cette pression s'exerce alors que le roi, qui avait enjoint la séparation par ordre, est lui-même contraint d'écrire une lettre. Les deux faits, pris ensemble, expliquent le revirement. Les options erronées contredisent les passages : le clergé avait voulu se réunir aux communes, et le roi n'avait pas annulé la séparation.",
+      "citations": [
+       {
+        "passage_id": "p-0049",
+        "page": 10,
+        "char_start": 42027,
+        "char_end": 42078,
+        "quote": "des troupes s'approchent, cédez pour sauver le roi.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0040",
+        "page": 9,
+        "char_start": 34358,
+        "char_end": 34395,
+        "quote": "Il enjoignait la séparation par ordre",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0049",
+        "page": 10,
+        "char_start": 41883,
+        "char_end": 41920,
+        "quote": "Le roi fut obligé d'écrire une lettre",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-11",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi les électeurs parisiens, une fois les élections terminées, continuaient-ils de se réunir à l'Hôtel-de-ville ?",
+      "options": [
+       "Parce qu'aucun journal ne rendait encore compte des séances de l'assemblée, et qu'il fallait se rapprocher pour s'informer des événements",
+       "Parce que le Palais-Royal était le seul lieu où ils pouvaient correspondre avec leurs députés restés à Versailles",
+       "Parce que leurs députés leur avaient interdit de rentrer chez eux avant la fin de la session de l'assemblée nationale",
+       "Parce que la sanction royale n'était pas encore réglée et qu'ils devaient la faire obtenir par chaque électeur séparément"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Les électeurs restaient assemblés pour donner des instructions à leurs députés et par besoin de se réunir ; faute de feuilles publiques rendant compte des séances, il fallait se rapprocher pour s'entretenir et s'instruire. Les autres réponses sont contredites par le texte, qui place la correspondance à l'Hôtel-de-ville et non au Palais-Royal.",
+      "citations": [
+       {
+        "passage_id": "p-0059",
+        "page": 13,
+        "char_start": 51355,
+        "char_end": 51704,
+        "quote": "Les électeurs, réunis en soixante districts, n'avaient pas voulu se séparer après les élections, et étaient demeurés assemblés, soit pour donner des instructions à leurs députés, soit par ce besoin de se réunir, de s'agiter, qui est toujours dans le coeur des hommes, et qui éclate avec d'autant plus de violence qu'il a été plus longtemps comprimé.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0059",
+        "page": 13,
+        "char_start": 51971,
+        "char_end": 52154,
+        "quote": "Il n'existait point encore de feuilles publiques, rendant compte des séances de l'assemblée nationale; on avait besoin de se rapprocher pour s'entretenir et s'instruire des évènemens.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0059",
+        "page": 13,
+        "char_start": 51838,
+        "char_end": 51970,
+        "quote": "enfin ils avaient obtenu l'ouverture de l'Hôtel-de-ville, et là ils continuaient de se réunir et de correspondre avec leurs députés.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-12",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Combien de membres de la noblesse étaient présents à la réunion du 10 juillet ?",
+      "options": [
+       "15",
+       "138",
+       "93",
+       "80"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le passage indique que le 10 juillet, il ne restait plus que 93 membres de la noblesse présents. Les autres nombres correspondent à d'autres dates (138 le 3 juillet, 80 le 11 juillet) ou à un autre élément (15 régiments).",
+      "citations": [
+       {
+        "passage_id": "p-0064",
+        "page": 14,
+        "char_start": 55935,
+        "char_end": 56031,
+        "quote": "le 3 juillet on avait compté 138 membres présens; le 10 ils n'étaient plus que 93, et le 11, 80.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-13",
+      "type": "multiple",
+      "difficulty": "easy",
+      "stem": "Quelles affirmations sur l'adresse que Mirabeau fait adopter par l'assemblée sont exactes ? (plusieurs réponses possibles)",
+      "options": [
+       "Elle fut votée à l'unanimité moins quatre voix.",
+       "Elle fut votée à l'unanimité, sans aucune voix contre.",
+       "Elle fut présentée au roi par une délégation de douze membres.",
+       "Elle fut présentée au roi par une délégation de vingt-quatre membres."
+      ],
+      "correct_indices": [
+       0,
+       3
+      ],
+      "explanation": "Le texte indique que l'adresse fut présentée par une députation de vingt-quatre membres et qu'elle fut votée à l'unanimité moins quatre voix. Les deux autres affirmations sont contredites par ces mêmes indications.",
+      "citations": [
+       {
+        "passage_id": "p-0069",
+        "page": 15,
+        "char_start": 60395,
+        "char_end": 60462,
+        "quote": "L'adresse fut présentée par une députation de vingt-quatre membres.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0068",
+        "page": 14,
+        "char_start": 59808,
+        "char_end": 59860,
+        "quote": "l'adresse est votée à l'unanimité moins quatre voix.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-14",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pendant l'organisation de la milice parisienne en juillet 1789, un citoyen est trouvé armé et portant le nouvel insigne, alors que son district ne l'a pas inscrit parmi les membres de la garde bourgeoise. Que prévoyait le plan pour cette personne ?",
+      "options": [
+       "Il serait simplement invité à rejoindre son district, sans aucune sanction.",
+       "Il serait saisi, privé de son arme et sanctionné.",
+       "Il pourrait garder son arme s'il portait l'ancienne cocarde verte.",
+       "Il recevrait une arme de la municipalité et serait intégré à la milice."
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le plan prévoit que tout homme armé portant la cocarde parisienne sans avoir été enrôlé par son district doit être arrêté, désarmé et puni. Les autres réponses contredisent ce régime, qui remplace la cocarde verte et impose l'enrôlement préalable.",
+      "citations": [
+       {
+        "passage_id": "p-0075",
+        "page": 16,
+        "char_start": 65609,
+        "char_end": 65761,
+        "quote": "Tout homme surpris en armes et avec cette cocarde, sans avoir été enrôlé par son district dans la garde bourgeoise, devait être arrêté, désarmé et puni.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0075",
+        "page": 16,
+        "char_start": 65508,
+        "char_end": 65608,
+        "quote": "Le signe distinctif devait être, au lieu de la cocarde verte, la cocarde parisienne, rouge et bleue.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-15",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel membre de l'assemblée fut nommé vice-président pour soulager l'archevêque de Vienne, dont l'âge ne lui permettait pas de siéger jour et nuit ?",
+      "options": [
+       "M. de Virieu",
+       "M. de Clermont-Tonnerre",
+       "M. de Lafayette",
+       "M. Mounier"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le texte indique que l'assemblée nomme M. de Lafayette vice-président afin de soulager l'archevêque de Vienne, à qui son âge ne permettait pas de siéger jour et nuit. Les autres noms cités interviennent dans le débat, mais ne reçoivent pas cette nomination.",
+      "citations": [
+       {
+        "passage_id": "p-0079",
+        "page": 17,
+        "char_start": 70703,
+        "char_end": 70957,
+        "quote": "Après ces mesures pleines d'énergie et de prudence, l'assemblée, pour préserver ses membres de toute violence personnelle, se déclare en permanence, et nomme M. de Lafayette vice-président, pour soulager le respectable archevêque de Vienne, à qui son âge",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0080",
+        "page": 17,
+        "char_start": 70958,
+        "char_end": 70999,
+        "quote": "ne permettait pas de siéger jour et nuit.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-16",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Quelles circonstances ont poussé la foule à se rendre à l'Hôtel des Invalides ? (plusieurs réponses possibles)",
+      "options": [
+       "La foule réclamait sans cesse des armes à feu",
+       "Le commandant avait invité la foule à venir se servir",
+       "Une rumeur annonçait un important dépôt d'armes à l'Hôtel",
+       "Les instigateurs avaient crié « À la Bastille ! » pour la diriger ici"
+      ],
+      "correct_indices": [
+       0,
+       2
+      ],
+      "explanation": "Le peuple demandait continuellement des armes, et le bruit courait que l'Hôtel des Invalides renfermait un dépôt considérable : ce sont ces deux circonstances qui l'y ont conduit. Le commandant, lui, avait au contraire fait interdire l'entrée, et le cri « À la Bastille ! » désignait une autre cible.",
+      "citations": [
+       {
+        "passage_id": "p-0086",
+        "page": 18,
+        "char_start": 75087,
+        "char_end": 75119,
+        "quote": "Oh demandait toujours des armes.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0086",
+        "page": 18,
+        "char_start": 75120,
+        "char_end": 75206,
+        "quote": "Le bruit s'était répandu que l'Hôtel des Invalides en contenait un dépôt considérable.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-17",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Qu'est-ce qui pousse la foule à se retourner contre le prévôt Flesselles le soir de la prise de la Bastille ?",
+      "options": [
+       "Il avait promis plusieurs fois des armes qu'il ne voulait pas livrer, et les caisses censées les contenir étaient pleines de vieux linges",
+       "Il avait refusé de se rendre au Palais-Royal pour y être jugé, et s'était retiré seul chez lui",
+       "Il avait fait descendre la poudre destinée à Versailles sur la Seine, et les bateaux avaient été livrés aux Chartreux",
+       "Il avait donné l'ordre de faire sauter la Bastille avec une mèche allumée, et la garnison l'en avait empêché"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "La foule accuse Flesselles de l'avoir trompée : il avait promis des armes qu'il ne voulait pas donner, et les caisses d'artillerie annoncées ne contenaient que de vieux linges, ce qui nourrit l'accusation de trahison qui conduit à son meurtre. Les autres options attribuent à Flesselles des actes accomplis par d'autres personnes ou contredisent le récit.",
+      "citations": [
+       {
+        "passage_id": "p-0090",
+        "page": 19,
+        "char_start": 79386,
+        "char_end": 79504,
+        "quote": "On prétendait qu'il avait trompé le peuple en lui promettant plusieurs fois des armes qu'il ne voulait pas lui donner.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0076",
+        "page": 16,
+        "char_start": 66925,
+        "char_end": 67065,
+        "quote": "les caisses d'artillerie annoncées par Flesselles sont conduites à l'Hôtel-de-Ville; on les ouvre, et on les trouve pleines de vieux linges.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0091",
+        "page": 19,
+        "char_start": 79984,
+        "char_end": 80055,
+        "quote": "Arrivé au quai Pelletier, un inconnu le renverse d'un coup de pistolet.",
+        "origin": "text_layer",
+        "supports_options": [],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-18",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle conséquence la mort de Flesselles et le refus du duc d'Aumont ont-ils eue sur les postes de la municipalité et de la milice parisiennes ?",
+      "options": [
+       "Ils ont permis au duc d'Aumont de reprendre le commandement de la milice",
+       "Ils ont obligé Lally-Tolendal à accepter la charge de maire de Paris",
+       "Ils ont laissé à pourvoir un poste de prévôt et celui de commandant-général",
+       "Ils ont fait nommer l'archevêque de Paris à la tête de la municipalité"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "La mort de Flesselles, chef de la municipalité, et le refus du duc d'Aumont d'accepter le commandement de la milice bourgeoise laissaient vacants un poste de prévôt et celui de commandant-général. Les autres options sont contredites par le texte : l'archevêque n'a pas pris la municipalité, Lally n'a reçu qu'une couronne sans la charge, et le duc d'Aumont a refusé le commandement.",
+      "citations": [
+       {
+        "passage_id": "p-0098",
+        "page": 20,
+        "char_start": 85510,
+        "char_end": 85705,
+        "quote": "La mort de l'infortuné Flesselles, chef de la municipalité, et le refus du duc d'Aumont d'accepter le commandement de la milice bourgeoise, laissaient un prévôt et un commandant-général à nommer.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-19",
+      "type": "multiple",
+      "difficulty": "hard",
+      "stem": "Quelles affirmations décrivent exactement ce qui est arrivé aux députés qui refusaient de siéger ou qui se réclamaient de leurs cahiers de doléances ? (plusieurs réponses possibles)",
+      "options": [
+       "Les députés nobles qui refusaient de prendre part aux délibérations ont fini par voter, ce qui a mis fin à la confusion des ordres.",
+       "Un décret a obligé les députés qui se réclamaient de leurs cahiers à voter selon le mandat reçu, sous peine d'exclusion.",
+       "Les députés qui se disaient liés par leurs cahiers ont été traités comme absents plutôt que contraints, l'assemblée misant sur leur ralliement ensuite.",
+       "Le roi a refusé le retour de Necker et a maintenu les nouveaux ministres, ce qui a prolongé la crise."
+      ],
+      "correct_indices": [
+       0,
+       2
+      ],
+      "explanation": "Les députés nobles réticents ont finalement pris part au vote, ce qui achève la confusion des ordres (second passage). Lors de la séance sur les cahiers, la proposition retenue ne contraint pas les députés qui se croient liés par leurs cahiers : on les regarde comme absents, en comptant les attirer à l'assemblée (premier passage). Les deux autres affirmations sont contredites par les passages : le roi a ordonné le retour de Necker, et aucun décret d'exclusion n'est mentionné.",
+      "citations": [
+       {
+        "passage_id": "p-0103",
+        "page": 21,
+        "char_start": 89600,
+        "char_end": 89777,
+        "quote": "Les députés nobles, qui, tout en assistant aux délibérations, refusaient encore d'y prendre part, cédèrent enfin, et donnèrent leur vote. Ainsi s'acheva la confusion des ordres.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0053",
+        "page": 11,
+        "char_start": 46016,
+        "char_end": 46192,
+        "quote": "Ceux qui se croient obligés par leurs cachiers, dit-il, seront regardés comme absens, tout comme ceux qui avaient refusé de faire vérifier leurs pouvoirs en assemblée générale.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0053",
+        "page": 11,
+        "char_start": 46226,
+        "char_end": 46413,
+        "quote": "L'assemblée, en contraignant les opposans, leur eût fourni des prétextes, tandis qu'en les laissant libres, elle était sûre de les amener à elle, car sa victoire était désormais certaine.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-20",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi l'assemblée nationale a-t-elle pu être considérée comme maîtresse de la situation après le retour du roi à Paris et la fin de la confusion des ordres ?",
+      "options": [
+       "Parce que la noblesse avait quitté le pays et laissé le tiers état sans aucun adversaire à Versailles",
+       "Parce que les états-généraux avaient été dissous et que les impôts étaient désormais fixés par les seuls ministres",
+       "Parce que la nation disposait désormais à la fois du pouvoir de voter les lois et de la force publique",
+       "Parce que le roi avait confié la police de Paris à la cour, qui contrôlait désormais l'armée"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le texte explique que, la confusion des ordres ayant pris fin, la nation était maîtresse du pouvoir législatif par l'assemblée et de la force publique par elle-même, ce qui permettait de réaliser ce qui servait ses intérêts.",
+      "citations": [
+       {
+        "passage_id": "p-0103",
+        "page": 21,
+        "char_start": 89738,
+        "char_end": 90009,
+        "quote": "Ainsi s'acheva la confusion des ordres. Dès cet instant on pouvait considérer la révolution comme accomplie. La nation, maîtresse du pouvoir législatif par l'assemblée, de la force publique par elle-même, pouvait désormais réaliser tout ce qui était utile à ses intérêts.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 34160.0,
+      "output_tokens": 0.0,
+      "calls": 44.0,
+      "cost_usd": 0.0006831999999999999
+     },
+     "generation": {
+      "input_tokens": 168283.0,
+      "output_tokens": 48999.0,
+      "calls": 24.0,
+      "cost_usd": 0.03194044000000001
+     },
+     "verification": {
+      "input_tokens": 67127.0,
+      "output_tokens": 29318.0,
+      "calls": 23.0,
+      "cost_usd": 0.013979911000000003
+     },
+     "blind": {
+      "input_tokens": 20077.0,
+      "output_tokens": 7534.0,
+      "calls": 8.0,
+      "cost_usd": 0.0032473234
+     }
+    },
+    "cache": {
+     "calls": 55,
+     "hits": 0,
+     "embedding_calls": 44,
+     "embedding_hits": 1,
+     "replayed_usd": 0.00054874,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "30eeaa492f0e243adc5c0b787ca6acdd7813d0104acfa3a889a3bff4c1c4b8b6",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1,
+     2,
+     1,
+     2,
+     1
+    ]
+   },
+   {
+    "id": "hal-fr-magnetostatique",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 10,
+    "delivered": 10,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 11,
+    "regenerations": 1,
+    "replacements": 0,
+    "first_pass_rejections": 1,
+    "rejections": {
+     "difficulty_matches": 1
+    },
+    "cost_by_task": {
+     "embeddings": 0.00050998,
+     "generation": 0.01490806,
+     "verification": 0.007383954,
+     "blind": 0.00064192
+    },
+    "latency_s": 45.615,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.1,
+     "cost_usd": 0.023443914,
+     "latency_s": 45.615,
+     "cost_per_delivered_usd": 0.0023443914,
+     "correct_first_option_rate": 0.14285714285714285,
+     "correct_longest_option_rate": 0.2857142857142857
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 2,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "single",
+         "stem": "Un élément de conducteur de longueur dl, parcouru par un courant d'intensité I, est placé dans un champ d'induction magnétique B uniforme. Quelle expression donne la force magnétique totale dF subie par cet élément, obtenue en sommant les forces magnétiques sur toutes ses charges mobiles ?",
+         "options": [
+          "dF = I dl ∧ B, produit vectoriel de l'élément de courant par le champ",
+          "dF = I dl · B, produit scalaire de l'élément de courant par le champ",
+          "dF = I² dl ∧ B, produit vectoriel où le courant intervient au carré",
+          "dF = I dl ∧ E, produit vectoriel de l'élément de courant par le champ électrique"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "La force magnétique sur chaque charge mobile est q v ∧ B. En sommant sur les charges de l'élément, on obtient une force dF égale à un produit vectoriel entre l'élément de courant dl (orienté dans le sens du courant) et B, puisque l'intensité I est liée à la densité de courant J par I = J ds. Les autres expressions ne correspondent pas à ce calcul : le produit scalaire n'est pas un produit vectoriel, le courant n'apparaît pas au carré, et le champ électrique n'intervient pas dans la force magnétique.",
+         "citations": [
+          {
+           "passage_id": "p-0006",
+           "quote": "F⃗m = q⃗v ∧ B⃗ (2)",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0008",
+           "quote": "Donc on peut écrire : dF⃗ = dsJd⃗l ∧ B⃗",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0008",
+           "quote": "Soit I l'intenisté de courant. On sait que I = Jds.",
+           "supports_options": [
+            0
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "difficulty_matches",
+          "detail": "The correct answer is stated verbatim in a single passage (p-0009) and does not require combining information from multiple distinct passages, violating the hard‑difficulty requirement."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "easy",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Dans une région où règne un champ d'induction magnétique B uniforme, sans champ électrique, un élément de fil de longueur dl parcouru par un courant d'intensité I subit une force totale dF. Quelle expression donne cette force, en partant de la force magnétique sur chaque charge mobile puis en la sommant sur toutes les charges de l'élément ?",
+      "options": [
+       "dF = I dl · B, obtenu en sommant q v · B et en posant I = J ds",
+       "dF = I dl ∧ B, obtenu en sommant q v ∧ B et en posant I = J ds",
+       "dF = I² dl ∧ B, obtenu en sommant q v ∧ B et en élevant l'intensité au carré",
+       "dF = q dl ∧ B, obtenu en gardant la force sur une seule charge sans sommation"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "La force magnétique sur une charge en mouvement est q v ∧ B. En sommant cette force sur les charges mobiles de l'élément, et en utilisant la relation I = J ds entre intensité et densité de courant, on obtient dF = I dl ∧ B, produit vectoriel. Le produit scalaire, le carré de l'intensité et la force sur une seule charge ne correspondent pas à ce calcul.",
+      "citations": [
+       {
+        "passage_id": "p-0006",
+        "page": 4,
+        "char_start": 4770,
+        "char_end": 4788,
+        "quote": "F⃗m = q⃗v ∧ B⃗ (2)",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1,
+         2,
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": 5,
+        "char_start": 7054,
+        "char_end": 7105,
+        "quote": "Soit I l'intenisté de courant. On sait que I = Jds.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0008",
+        "page": 5,
+        "char_start": 7012,
+        "char_end": 7051,
+        "quote": "Donc on peut écrire : dF⃗ = dsJd⃗l ∧ B⃗",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "multiple",
+      "difficulty": "hard",
+      "stem": "Quelles affirmations sur le calcul du champ magnétique créé par un circuit parcouru par un courant sont exactes ? (plusieurs réponses possibles)",
+      "options": [
+       "Le champ élémentaire dB se mesure directement au teslamètre avant d'être sommé sur le circuit",
+       "Le champ élémentaire dB créé par un élément de courant n'a pas de sens physique, seule la somme des contributions donne un champ mesurable",
+       "Le théorème d'Ampère ne compte que les courants enlacés par le contour, alors que B est créé par tous les courants",
+       "Le théorème d'Ampère compte tous les courants présents, enlacés ou non, dans la circulation de B sur le contour"
+      ],
+      "correct_indices": [
+       1,
+       2
+      ],
+      "explanation": "Le champ élémentaire dB issu de la loi de Biot et Savart est un intermédiaire de calcul sans signification physique, seul le champ total obtenu par intégration est une grandeur mesurable. Par ailleurs, le champ B est créé par tous les courants, mais le théorème d'Ampère ne retient que la somme algébrique des courants enlacés par le contour fermé choisi. Les autres affirmations contredisent ces deux points.",
+      "citations": [
+       {
+        "passage_id": "p-0011",
+        "page": 7,
+        "char_start": 9279,
+        "char_end": 9341,
+        "quote": "B⃗ : est le champ créé par tous les courants (enlacés ou non).",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0011",
+        "page": 7,
+        "char_start": 9603,
+        "char_end": 9691,
+        "quote": "I(algébrique enlacé) Représente la somme algébrique des courants enlacés par le contour.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0031",
+        "page": 19,
+        "char_start": 29825,
+        "char_end": 29895,
+        "quote": "le champ magnétique élémentaire dB⃗ n'a aucune signification physique.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0031",
+        "page": 19,
+        "char_start": 29952,
+        "char_end": 29991,
+        "quote": "B⃗ = R dB⃗ grandeur physique mesurable.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle orientation prend le champ magnétique en un point situé sur un plan de symétrie d'une distribution de courants ?",
+      "options": [
+       "Il s'annule en chaque point de ce plan",
+       "Il est contenu dans ce plan",
+       "Il est parallèle aux courants qui traversent ce plan",
+       "Il lui est perpendiculaire"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Pour un plan de symétrie des courants, le champ magnétique en chacun de ses points est perpendiculaire à ce plan. L'orientation contenue dans le plan correspond au cas d'un plan d'antisymétrie, et les deux autres propositions ne découlent pas de cette règle.",
+      "citations": [
+       {
+        "passage_id": "p-0012",
+        "page": 8,
+        "char_start": 10404,
+        "char_end": 10502,
+        "quote": "En un point d'un plan de symétrie des courants, le champ magnétique est perpendiculaire à ce plan.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "multiple",
+      "difficulty": "easy",
+      "stem": "Parmi les affirmations suivantes sur les opérateurs vectoriels, lesquelles sont vraies ? (plusieurs réponses possibles)",
+      "options": [
+       "Le gradient est un vrai vecteur qui possède toutes les propriétés du produit scalaire habituel",
+       "Si le rotationnel d'un champ vectoriel est nul, les lignes de champ s'enroulent autour d'une direction",
+       "L'opérateur divergence permet de construire un champ scalaire à partir d'un champ vectoriel",
+       "Le gradient d'un champ scalaire f est un vecteur perpendiculaire aux surfaces définies par f = Cte"
+      ],
+      "correct_indices": [
+       2,
+       3
+      ],
+      "explanation": "Le gradient d'un champ scalaire est un vecteur perpendiculaire aux surfaces f = Cte, et la divergence construit un champ scalaire à partir d'un champ vectoriel. En revanche, un rotationnel nul signifie que les lignes de champ ne s'enroulent pas, et le gradient n'est pas un vrai vecteur.",
+      "citations": [
+       {
+        "passage_id": "p-0018",
+        "page": 11,
+        "char_start": 16362,
+        "char_end": 16439,
+        "quote": "Le vecteur −−→gradf est perpendiculaire aux surfaces ( définies par f = Cte )",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0020",
+        "page": 13,
+        "char_start": 18130,
+        "char_end": 18242,
+        "quote": "L'opérateur divergence permet de construire un champ scalaire f(M) = divV⃗ à partir d'un champ vectoriel V⃗ (M).",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quelle est la valeur de la divergence du champ magnétique B⃗ ?",
+      "options": [
+       "Elle est égale à la densité de charge ρ.",
+       "Elle est égale à ρ / ε0.",
+       "Elle est toujours nulle.",
+       "Elle est égale à μ0 J⃗."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le champ magnétique ne possède pas de sources scalaires : sa divergence est toujours nulle, ce qui traduit l'absence de monopôles magnétiques. Les autres expressions correspondent à d'autres lois (Ampère, Gauss pour E).",
+      "citations": [
+       {
+        "passage_id": "p-0023",
+        "page": 14,
+        "char_start": 21440,
+        "char_end": 21685,
+        "quote": "le champ magnétique ne possède pas de sources scalaires, c'est-à-dire qu'il ne peut pas diverger à partir d'un point comme un champ électrique le ferait autour d'une charge électrique, ce qui signifie que la divergence de B⃗ est toujours nulle :",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Un fil rectiligne infiniment long est parcouru par un courant d'intensité constante. Si l'on double la distance entre un point et ce fil, comment varie le module du champ magnétique créé en ce point ?",
+      "options": [
+       "Il est divisé par deux.",
+       "Il reste inchangé.",
+       "Il est multiplié par deux.",
+       "Il est divisé par quatre."
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Pour un fil infini, le module du champ vaut μ0I/(2πa), où a est la distance au fil. Il est donc inversement proportionnel à cette distance : doubler a divise le champ par deux. L'option qui le multiplie par deux inverse la relation, celle qui le laisse inchangé ignore la distance, et celle qui le divise par quatre confond avec une loi en carré de la distance qui n'apparaît pas ici.",
+      "citations": [
+       {
+        "passage_id": "p-0030",
+        "page": 19,
+        "char_start": 29221,
+        "char_end": 29242,
+        "quote": "B⃗ = μ0I\n2πa ⃗eθ (39)",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Un cadre métallique rectangulaire est placé près d'un fil infini parcouru par un courant. Dans quelle direction s'exerce la force magnétique résultante sur le cadre ?",
+      "options": [
+       "Vers le bas",
+       "Vers la droite",
+       "Vers le haut",
+       "Vers la gauche"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "La force magnétique résultante sur le cadre est la soustraction de la force sur le fil de droite et de celle sur le fil de gauche ; elle est dirigée vers la gauche, ce qui signifie que le cadre est attiré par le fil infini.",
+      "citations": [
+       {
+        "passage_id": "p-0033",
+        "page": 20,
+        "char_start": 31962,
+        "char_end": 32037,
+        "quote": "Cette force est vers la gauche. Le cadre est donc attiré par le fil infini.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Quelle est la valeur du champ d'induction magnétique au centre O d'une spire circulaire de rayon R parcourue par un courant I ?",
+      "options": [
+       "μ0 I / R²",
+       "μ0 I / (4πR)",
+       "μ0 I / (2πR)",
+       "μ0 I / (2R)"
+      ],
+      "correct_indices": [
+       3
+      ],
+      "explanation": "Au centre, le point M tend vers O et sin(α) tend vers 1. La formule du champ sur l'axe, B = μ0 I / (2R sin³α), donne alors μ0 I / (2R). Les autres expressions correspondent à d'autres cas ou à d'autres formules du cours.",
+      "citations": [
+       {
+        "passage_id": "p-0038",
+        "page": 26,
+        "char_start": 37782,
+        "char_end": 37847,
+        "quote": "Lorsque le point M de l'axe (oz) tend vers le centre O sin(α) ⇒ 1",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0038",
+        "page": 26,
+        "char_start": 37605,
+        "char_end": 37631,
+        "quote": "B⃗ (z) = μ0I\n2R sin3(α)⃗ez",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Un câble cylindrique plein, de rayon R, est parcouru par un courant d'intensité I réparti uniformément sur sa section. Quelle est l'expression du champ magnétique à l'intérieur du câble, à la distance R/2 de son axe ?",
+      "options": [
+       "μ0 I / (πR)",
+       "μ0 I / (4πR)",
+       "μ0 I / (8πR)",
+       "μ0 I / (2πR)"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "À l'intérieur du cylindre, le théorème d'Ampère donne un champ proportionnel à la distance r à l'axe, B = μ0 I r / (2πR²). Pour r = R/2, on obtient B = μ0 I / (4πR). Les autres expressions correspondent à la formule extérieure (μ0 I / 2πr) évaluée en R ou en R/2, ou à une erreur de facteur.",
+      "citations": [
+       {
+        "passage_id": "p-0042",
+        "page": 30,
+        "char_start": 41861,
+        "char_end": 41888,
+        "quote": "B⃗ int = μ0Ir 2πR2 ⃗eθ (65)",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Dans un solénoïde long de rayon R parcouru par un courant I, avec n spires par unité de longueur, quelles affirmations sur le champ magnétique sont vraies ? (plusieurs réponses possibles)",
+      "options": [
+       "Le champ magnétique à l'intérieur du solénoïde vaut μ0nI",
+       "Le champ magnétique à l'extérieur du solénoïde vaut μ0nI",
+       "Le champ magnétique à l'intérieur du solénoïde est uniforme et parallèle à son axe",
+       "Le champ magnétique à l'extérieur du solénoïde est nul"
+      ],
+      "correct_indices": [
+       0,
+       2,
+       3
+      ],
+      "explanation": "À l'intérieur du solénoïde, le champ est uniforme, dirigé suivant l'axe, et de norme μ0nI ; à l'extérieur, le théorème d'Ampère donne un champ nul. La dernière affirmation est fausse car le champ extérieur n'est pas égal à μ0nI.",
+      "citations": [
+       {
+        "passage_id": "p-0047",
+        "page": 35,
+        "char_start": 46415,
+        "char_end": 46432,
+        "quote": "B⃗ ext. = ⃗0 (85)",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0047",
+        "page": 35,
+        "char_start": 46832,
+        "char_end": 46860,
+        "quote": "B⃗ int. = B⃗0 = μ0nI⃗ez (88)",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 25499.0,
+      "output_tokens": 0.0,
+      "calls": 22.0,
+      "cost_usd": 0.00050998
+     },
+     "generation": {
+      "input_tokens": 90901.0,
+      "output_tokens": 20241.0,
+      "calls": 11.0,
+      "cost_usd": 0.01490806
+     },
+     "verification": {
+      "input_tokens": 39393.0,
+      "output_tokens": 11915.0,
+      "calls": 11.0,
+      "cost_usd": 0.007383954
+     },
+     "blind": {
+      "input_tokens": 2399.0,
+      "output_tokens": 1435.0,
+      "calls": 1.0,
+      "cost_usd": 0.00064192
+     }
+    },
+    "cache": {
+     "calls": 23,
+     "hits": 0,
+     "embedding_calls": 22,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0004436999999999999,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "331cb388689ac2d01be9dcef7752dbdd6a28700cccd11ec685ba61b9e8d82276",
+     "ocr": null
+    },
+    "answer_passages": [
+     2,
+     2,
+     1,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "id": "anssi-fr-cybersecurite-startups",
+    "language": "fr",
+    "format": "pdf",
+    "requested": 12,
+    "delivered": 12,
+    "error": null,
+    "partial_reason": null,
+    "attempts": 14,
+    "regenerations": 2,
+    "replacements": 0,
+    "first_pass_rejections": 1,
+    "rejections": {
+     "key_invalid": 2
+    },
+    "cost_by_task": {
+     "embeddings": 0.00040752000000000014,
+     "generation": 0.01570494,
+     "verification": 0.006291601999999999,
+     "blind": 0.0005386008
+    },
+    "latency_s": 38.602,
+    "metrics": {
+     "citations_valid": 1.0,
+     "coverage": 1.0,
+     "delivery_rate": 1.0,
+     "first_pass_rejection_rate": 0.08333333333333333,
+     "cost_usd": 0.0229426628,
+     "latency_s": 38.602,
+     "cost_per_delivered_usd": 0.0019118885666666665,
+     "correct_first_option_rate": 0.125,
+     "correct_longest_option_rate": 0.25
+    },
+    "judge": {},
+    "judged": 0,
+    "judge_errors": 0,
+    "judge_cost_usd": 0.0,
+    "slots": [
+     {
+      "id": "s-01",
+      "zone_id": 0,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-02",
+      "zone_id": 1,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-03",
+      "zone_id": 2,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-04",
+      "zone_id": 3,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-05",
+      "zone_id": 4,
+      "difficulty": "hard",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-06",
+      "zone_id": 5,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-07",
+      "zone_id": 6,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-08",
+      "zone_id": 7,
+      "difficulty": "easy",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-09",
+      "zone_id": 8,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-10",
+      "zone_id": 9,
+      "difficulty": "medium",
+      "type": "single",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     },
+     {
+      "id": "s-11",
+      "zone_id": 10,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 3,
+      "history": [
+       {
+        "attempt": 1,
+        "candidate": {
+         "type": "multiple",
+         "stem": "Quelles mesures une start-up peut-elle appliquer pour protéger les informations sensibles partagées lors d'une levée de fonds ?",
+         "options": [
+          "Réserver les informations sensibles aux phases d'audit ou de négociation exclusive, après signature d'accords de confidentialité",
+          "Diffuser le pitch deck à tous les investisseurs en y joignant les données stratégiques de l'entreprise",
+          "Transmettre les données sensibles par email et pièces jointes non chiffrés, pour gagner du temps",
+          "Confier la data room à n'importe quel hébergeur, sans tenir compte de la localisation des datacenters"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "Les informations les plus sensibles ne doivent être partagées qu'à un stade avancé, sous accord de confidentialité, et les échanges sensibles doivent être chiffrés ; les autres propositions contredisent ces recommandations.",
+         "citations": [
+          {
+           "passage_id": "p-0051",
+           "quote": "Ultérieurement, lors des phases d'audit préalable (« due diligences ») ou de négociation exclusive, des informations plus sensibles pourront être partagées, sous réserve d'avoir fait signer des accords de confidentialité (NDA).",
+           "supports_options": [
+            0
+           ]
+          },
+          {
+           "passage_id": "p-0051",
+           "quote": "Préférer les systèmes de communication chiffrés pour la transmission d'informations sensibles (email et pièces jointes chiffrés et signés, messagerie chiffrée de bout en bout, etc.) qui limitent le risque d'interception voire de modification des informations échangées.",
+           "supports_options": [
+            2
+           ]
+          }
+         ]
+        },
+        "failures": [
+         {
+          "code": "key_invalid",
+          "detail": "multiple question needs at least 2 correct indices"
+         }
+        ]
+       },
+       {
+        "attempt": 2,
+        "candidate": {
+         "type": "multiple",
+         "stem": "Quelles pratiques une start-up peut-elle adopter pour limiter le risque qu'une information confidentielle soit interceptée ou altérée pendant une levée de fonds ?",
+         "options": [
+          "Chiffrer les courriels et leurs pièces jointes, en les signant",
+          "Joindre au pitch deck les chiffres internes les plus stratégiques",
+          "Envoyer les documents sensibles par simple email non protégé",
+          "Ouvrir la data room à tous les participants, sans retirer les accès"
+         ],
+         "correct_indices": [
+          0
+         ],
+         "explanation": "",
+         "citations": []
+        },
+        "failures": [
+         {
+          "code": "key_invalid",
+          "detail": "multiple question needs at least 2 correct indices"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "s-12",
+      "zone_id": 11,
+      "difficulty": "medium",
+      "type": "multiple",
+      "replacement_of": null,
+      "status": "accepted",
+      "attempts": 1,
+      "history": []
+     }
+    ],
+    "questions": [
+     {
+      "id": "q-01",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Une start-up qui développe un logiciel pour le secteur de la Défense peut-elle appliquer ce guide comme seule référence pour sa cybersécurité ?",
+      "options": [
+       "Oui, tant que la start-up ne manipule pas d'informations classifiées.",
+       "Oui, car ce guide couvre toutes les start-up qui développent un produit logiciel.",
+       "Non, car elle est soumise à des règles particulières non couvertes par ce guide.",
+       "Non, car ce guide ne traite que des start-up qui fournissent des prestations de services intellectuels."
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le guide exclut les start-up du secteur de la Défense : celles-ci sont soumises à des règles particulières qui ne sont pas couvertes par ce document. Le secteur seul suffit à sortir du champ, sans qu'il faille manipuler des informations classifiées.",
+      "citations": [
+       {
+        "passage_id": "p-0001",
+        "page": 3,
+        "char_start": 365,
+        "char_end": 544,
+        "quote": "En outre, les start-up opérant dans le secteur de la Défense ou manipulant des informations classifiées sont assujetties à des règles particulières, non couvertes par ce document.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-02",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Une start-up prépare une levée de fonds et doit montrer son business plan à des investisseurs et à des cabinets d'audit. Quelle démarche de protection correspond le mieux aux recommandations de sécurité pour ce partage ?",
+      "options": [
+       "Faire signer des accords de confidentialité, mais ne contrôler ensuite que les données techniques, car les données commerciales ne sont pas sensibles",
+       "Traiter le business plan comme donnée sensible et faire signer des accords de confidentialité aux tiers avant envoi",
+       "Protéger seulement la disponibilité du business plan, car la confidentialité ne concerne que les données des clients",
+       "Traiter le business plan comme donnée peu critique et le transmettre sans accord, le chiffrement suffisant"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le business plan relève des données commerciales et financières, qui doivent être identifiées comme sensibles dès l'idéation. Pendant une levée de fonds, ces informations doivent être communiquées à des tiers, ce qui impose des accords de confidentialité (NDA) à faire signer avant leur transmission, en plus d'une protection de leur confidentialité et de leur traçabilité.",
+      "citations": [
+       {
+        "passage_id": "p-0009",
+        "page": 8,
+        "char_start": 8011,
+        "char_end": 8119,
+        "quote": "Données commerciales, financières et RH : business plan, levées de fonds, prospects, contrats, partenariats.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0050",
+        "page": 32,
+        "char_start": 50749,
+        "char_end": 50960,
+        "quote": "Au cours du processus de levée de fonds, la start-up doit communiquer des informations sensibles pour présenter son activité aux tiers concernés (banque d'affaires, investisseurs, cabinets d'audit ou d'avocats).",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0050",
+        "page": 32,
+        "char_start": 51150,
+        "char_end": 51352,
+        "quote": "Il est donc essentiel d'encadrer l'accès à ces informations en adoptant une hygiène contractuelle rigoureuse, avec la mise en place d'accords de confidentialité (NDA) à faire signer aux tierces parties.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-03",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Selon le guide, quelle mesure permet de verrouiller automatiquement la session d'un poste de travail ?",
+      "options": [
+       "Dédier un poste de travail distinct aux activités personnelles de l'utilisateur",
+       "Configurer une durée courte, 5 minutes maximum, de verrouillage automatique de la session",
+       "Installer uniquement des outils provenant de sources de confiance avant usage",
+       "Activer l'authentification multifacteur sur chaque application métier utilisée"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le guide recommande de configurer une durée courte (5 minutes maximum) de verrouillage automatique de la session des postes de travail.",
+      "citations": [
+       {
+        "passage_id": "p-0014",
+        "page": 11,
+        "char_start": 13167,
+        "char_end": 13391,
+        "quote": "Configurer une durée courte (5 minutes maximum) de verrouillage automatique de la session des postes de travail et penser à verrouiller systématiquement ces derniers en cas d'absence, surtout dans des environnements exposés.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-04",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Quelles mesures un start-up peut-elle prendre pour gérer les risques liés aux composants tiers de son produit ? (plusieurs réponses possibles)",
+      "options": [
+       "Ne jamais mettre à jour les dépendances afin d'éviter toute régression de compatibilité",
+       "Anticiper le changement de licence d'un composant open-source pouvant rendre son usage moins permissif",
+       "Redévelopper soi-même les bibliothèques cryptographiques afin de ne plus dépendre de tiers",
+       "Prévoir une solution alternative pour les composants jugés critiques qui cesseraient d'être maintenus"
+      ],
+      "correct_indices": [
+       1,
+       3
+      ],
+      "explanation": "Les recommandations demandent d'identifier à l'avance une solution alternative pour les composants à risque qui pourraient cesser d'être maintenus, et d'anticiper le risque de changement de licence des composants open-source. Il est en revanche fortement déconseillé de réimplémenter soi-même les bibliothèques cryptographiques, et les dépendances doivent être mises à jour régulièrement.",
+      "citations": [
+       {
+        "passage_id": "p-0020",
+        "page": 15,
+        "char_start": 19628,
+        "char_end": 19946,
+        "quote": "Prévoir les besoins de réversibilité pour les composants tiers jugés à risque (criticité fonctionnelle dans le produit), en particulier s'ils sont open-source. Caractériser le niveau de maintenance des composants tiers et identifier par anticipation une solution alternative au cas où ils cesseraient d'être maintenus.",
+        "origin": "text_layer",
+        "supports_options": [
+         3
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0019",
+        "page": 15,
+        "char_start": 19392,
+        "char_end": 19624,
+        "quote": "En cas d'utilisation de composants tiers open-source : anticiper le risque de changement de licence par la communauté pouvant impliquer un usage moins permissif et le risque de ne plus avoir à disposition les correctifs de sécurité.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0019",
+        "page": 15,
+        "char_start": 19156,
+        "char_end": 19388,
+        "quote": "Proscrire le redéveloppement de modules de sécurité dont la robustesse fait consensus au sein de la communauté scientifique – en particulier, il est fortement déconseillé de réimplémenter des bibliothèques cryptographiques soi-même.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-05",
+      "type": "single",
+      "difficulty": "hard",
+      "stem": "Un développeur d'une start-up assure aussi la comptabilité et la gestion des achats. Quelle règle faut-il appliquer pour gérer ses accès au système d'information ?",
+      "options": [
+       "Lui attribuer un seul compte rattaché au rôle de développeur, en lui retirant les accès comptables",
+       "Lui accorder les droits d'administrateur afin de simplifier la gestion quotidienne de ses accès",
+       "Créer un compte distinct pour chacun de ses rôles, chaque compte ne recevant que les droits strictement nécessaires à ce rôle",
+       "Conserver un compte unique avec l'ensemble des droits, puisque la même personne exerce tous les rôles"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le guide demande de créer un compte utilisateur spécifique pour chaque rôle, même lorsqu'un utilisateur en cumule plusieurs, et de n'accorder que les permissions strictement nécessaires à chaque tâche. La bonne réponse combine ces deux principes ; les autres options contredisent l'un ou l'autre.",
+      "citations": [
+       {
+        "passage_id": "p-0022",
+        "page": 17,
+        "char_start": 22382,
+        "char_end": 22542,
+        "quote": "Gérer les droits d'accès en utilisant le principe du moindre privilège : n'accorder aux développeurs que les permissions strictement nécessaires à leurs tâches.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0048",
+        "page": 31,
+        "char_start": 49132,
+        "char_end": 49243,
+        "quote": "Créer un compte utilisateur spécifique pour chaque rôle, quand bien même un utilisateur aurait plusieurs rôles.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-06",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel outil faut-il implémenter une fois que les autres outils sont déjà éprouvés, notamment les outils SAST ?",
+      "options": [
+       "Un outil de test de sécurité dynamique de code (DAST)",
+       "Un outil de gestion des composants logiciels tiers (SCA/SBOM)",
+       "Un outil de gestion des secrets (coffre-fort, PKI)",
+       "Un outil de test de sécurité statique de code (SAST)"
+      ],
+      "correct_indices": [
+       0
+      ],
+      "explanation": "Le passage indique qu'il faut implémenter un outil de test de sécurité dynamique de code (DAST) une fois que les autres outils sont déjà éprouvés, notamment les outils SAST.",
+      "citations": [
+       {
+        "passage_id": "p-0026",
+        "page": 19,
+        "char_start": 26715,
+        "char_end": 26859,
+        "quote": "Implémenter un outil de test de sécurité dynamique de code (DAST) une fois que les autres outils sont déjà éprouvés (notamment les outils SAST).",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-07",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Quel fichier l'entreprise doit-elle mettre à disposition sur son site Internet pour rendre accessibles les informations et contacts relatifs à la sécurité du produit ?",
+      "options": [
+       "Le document Guidelines on Implementing National Coordinated Vulnerability Disclosure Policies",
+       "Le fichier security.txt (RFC 9116)",
+       "Le document security.md",
+       "Une politique de Coordinated Vulnerability Disclosure (CVD)"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le guide recommande de mettre à disposition un fichier security.txt (RFC 9116) sur le site Internet de l'entreprise. Le document security.md concerne le cas des systèmes de dépôts, et la politique CVD est une piste « pour aller plus loin ».",
+      "citations": [
+       {
+        "passage_id": "p-0031",
+        "page": 21,
+        "char_start": 31466,
+        "char_end": 31736,
+        "quote": "Mettre à disposition un fichier security.txt (RFC 9116) sur le site Internet de l'entreprise, et également un document security.md dans le cas d'utilisation de systèmes de dépôts, afin de rendre accessibles les informations et contacts relatifs à la sécurité du produit.",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-08",
+      "type": "single",
+      "difficulty": "easy",
+      "stem": "Que désigne l'acronyme « MCS » appliqué à un produit numérique ?",
+      "options": [
+       "La supervision centralisée des incidents de sécurité",
+       "Le maintien en condition de sécurité du produit",
+       "L'automatisation d'autres processus métiers liés au produit",
+       "Le maintien en condition opérationnelle du produit"
+      ],
+      "correct_indices": [
+       1
+      ],
+      "explanation": "Le passage définit le MCS comme le maintien en condition de sécurité du produit, qui inclut la détection et le traitement des incidents de sécurité. Les autres propositions désignent le MCO, l'automatisation de processus métiers ou un outil de supervision, qui sont mentionnés dans le texte mais ne correspondent pas à l'acronyme MCS.",
+      "citations": [
+       {
+        "passage_id": "p-0036",
+        "page": 24,
+        "char_start": 36737,
+        "char_end": 36858,
+        "quote": "Le maintien en condition de sécurité du produit (MCS) y compris la détection et le traitement des incidents de sécurité ;",
+        "origin": "text_layer",
+        "supports_options": [
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-09",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Pour ne pas rester dépendante d'un hébergeur cloud, quelles pratiques une start-up devrait-elle adopter ? (plusieurs réponses possibles)",
+      "options": [
+       "Éviter les fonctionnalités réservées à un seul fournisseur, y compris celles de sécurité",
+       "Vérifier que ses services restent réversibles, c'est-à-dire transférables vers un autre fournisseur",
+       "Privilégier les options payantes du fournisseur afin de mieux maîtriser ses dépenses cloud",
+       "Confier entièrement la sécurité de ses données au fournisseur, sans mesures propres à l'entreprise"
+      ],
+      "correct_indices": [
+       0,
+       1
+      ],
+      "explanation": "Le texte recommande de s'assurer de la réversibilité des services Cloud, pour pouvoir changer de fournisseur, et d'éviter les fonctionnalités propres à un seul fournisseur, y compris de sécurité. Confier toute la sécurité au fournisseur est contraire au principe de responsabilité partagée, et les options payantes sont justement citées comme source de dépendance et de coûts difficiles à maîtriser.",
+      "citations": [
+       {
+        "passage_id": "p-0046",
+        "page": 29,
+        "char_start": 46577,
+        "char_end": 46815,
+        "quote": "S'assurer de la réversibilité des services implémentés dans le Cloud, en cas de volonté de changer de fournisseur. En particulier, éviter d'utiliser des fonctionnalités propres à un seul fournisseur de Cloud, notamment celles de sécurité.",
+        "origin": "text_layer",
+        "supports_options": [
+         0,
+         1
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-10",
+      "type": "single",
+      "difficulty": "medium",
+      "stem": "Pourquoi une start-up doit-elle restreindre les droits d'accès de chaque collaborateur au strict besoin opérationnel ?",
+      "options": [
+       "Pour éviter que les nouveaux collaborateurs aient besoin d'une formation technique",
+       "Pour réduire le nombre de comptes utilisateurs que la start-up doit créer",
+       "Pour limiter l'ampleur des dégâts en cas d'incident de sécurité",
+       "Pour permettre à chacun de modifier librement les composants du système d'information"
+      ],
+      "correct_indices": [
+       2
+      ],
+      "explanation": "Le texte indique que restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts en cas d'incident de sécurité. Les autres propositions attribuent à cette restriction des effets que le passage ne mentionne pas ou contredit.",
+      "citations": [
+       {
+        "passage_id": "p-0047",
+        "page": 30,
+        "char_start": 47823,
+        "char_end": 47937,
+        "quote": "Or, restreindre les accès au strict besoin opérationnel réduit l'ampleur des dégâts en cas d'incident de sécurité.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-11",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Quelles mesures une start-up peut-elle appliquer pendant une levée de fonds pour réduire le risque que ses données sensibles soient interceptées, modifiées ou consultées par des personnes non autorisées ? (plusieurs réponses possibles)",
+      "options": [
+       "Faire circuler les données sensibles via des canaux qui les protègent par chiffrement",
+       "Héberger la data room chez un prestataire sans vérifier où se trouvent ses datacenters",
+       "Retirer les droits d'accès de ceux qui sortent du projet au fil de la procédure",
+       "Présenter aux investisseurs, dès le premier contact, le détail des données les plus confidentielles"
+      ],
+      "correct_indices": [
+       0,
+       2
+      ],
+      "explanation": "Chiffrer les échanges de données sensibles limite le risque d'interception ou de modification, et retirer l'accès des participants qui quittent le projet réduit le nombre de personnes pouvant consulter ces informations. Les deux autres pratiques vont à l'encontre des recommandations : les données confidentielles ne doivent pas figurer dans le pitch deck diffusé au début, et la localisation des datacenters doit être prise en compte.",
+      "citations": [
+       {
+        "passage_id": "p-0051",
+        "page": 33,
+        "char_start": 52420,
+        "char_end": 52689,
+        "quote": "Préférer les systèmes de communication chiffrés pour la transmission d'informations sensibles (email et pièces jointes chiffrés et signés, messagerie chiffrée de bout en bout, etc.) qui limitent le risque d'interception voire de modification des informations échangées.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0052",
+        "page": 33,
+        "char_start": 53088,
+        "char_end": 53234,
+        "quote": "A chaque étape, et en particulier lors de la phase d'exclusivité, il est nécessaire de révoquer les accès des participants qui quittent le projet.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     },
+     {
+      "id": "q-12",
+      "type": "multiple",
+      "difficulty": "medium",
+      "stem": "Quelles affirmations sur les programmes de la Mission French Tech sont exactes ? (plusieurs réponses possibles)",
+      "options": [
+       "Une personne éloignée de l'entrepreneuriat peut être accompagnée par French Tech Tremplin",
+       "Une start-up très mature peut être accompagnée par French Tech 2030",
+       "Une start-up très mature peut être accompagnée par French Tech Next40/120",
+       "Une personne éloignée de l'entrepreneuriat peut être accompagnée par French Tech Next40/120"
+      ],
+      "correct_indices": [
+       0,
+       2
+      ],
+      "explanation": "French Tech Tremplin permet à des personnes éloignées de l'entrepreneuriat de créer leur start-up. French Tech Next40/120 accompagne les start-up les plus matures, alors que French Tech 2030 s'adresse aux start-up émergentes dans des secteurs stratégiques, et non aux plus matures.",
+      "citations": [
+       {
+        "passage_id": "p-0059",
+        "page": 36,
+        "char_start": 60053,
+        "char_end": 60224,
+        "quote": "Enfin, à travers le programme French Tech Tremplin, la Mission French Tech permet à des personnes éloignées de l'entrepreneuriat de créer leur start-up, partout en France.",
+        "origin": "text_layer",
+        "supports_options": [
+         0
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       },
+       {
+        "passage_id": "p-0058",
+        "page": 36,
+        "char_start": 59242,
+        "char_end": 59548,
+        "quote": "La Mission French Tech accompagne les start-up les plus matures à travers le programme French Tech Next40/120, mais également des start-up émergentes positionnées sur des secteurs identifiés comme stratégiques pour la souveraineté numérique et l'excellence technologique avec le programme French Tech 2030.",
+        "origin": "text_layer",
+        "supports_options": [
+         2
+        ],
+        "url": null,
+        "timestamp": null,
+        "chapter": null
+       }
+      ]
+     }
+    ],
+    "usage_by_task": {
+     "embeddings": {
+      "input_tokens": 20376.0,
+      "output_tokens": 0.0,
+      "calls": 25.0,
+      "cost_usd": 0.00040752000000000014
+     },
+     "generation": {
+      "input_tokens": 101734.0,
+      "output_tokens": 22015.0,
+      "calls": 14.0,
+      "cost_usd": 0.01570494
+     },
+     "verification": {
+      "input_tokens": 29696.0,
+      "output_tokens": 13872.0,
+      "calls": 12.0,
+      "cost_usd": 0.006291601999999999
+     },
+     "blind": {
+      "input_tokens": 3885.0,
+      "output_tokens": 1056.0,
+      "calls": 2.0,
+      "cost_usd": 0.0005386008
+     }
+    },
+    "cache": {
+     "calls": 28,
+     "hits": 0,
+     "embedding_calls": 25,
+     "embedding_hits": 1,
+     "replayed_usd": 0.0003444799999999999,
+     "replayed_unknown": 0
+    },
+    "reading": {
+     "text_sha256": "9fe9bf4837a1c8a1e8130e6b65266676a5f7d2f876cb8d381362fbd755d56eac",
+     "ocr": null
+    },
+    "answer_passages": [
+     1,
+     2,
+     1,
+     2,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ]
+   }
+  ],
+  "totals": {
+   "requested": 68,
+   "delivered": 68,
+   "delivery_rate": 1.0,
+   "attempts": 79,
+   "regenerations": 11,
+   "replacements": 0,
+   "first_pass_rejections": 9,
+   "rejections": {
+    "blind_defensible": 1,
+    "citation_not_found": 1,
+    "difficulty_matches": 5,
+    "distractors_plausible": 2,
+    "key_invalid": 2
+   },
+   "cost_by_task": {
+    "blind": 0.0045968642,
+    "embeddings": 0.0018760400000000003,
+    "generation": 0.10301094000000001,
+    "verification": 0.044175051
+   },
+   "first_pass_by_difficulty": {
+    "easy": {
+     "slots": 20,
+     "rejected": 1
+    },
+    "medium": {
+     "slots": 33,
+     "rejected": 3
+    },
+    "hard": {
+     "slots": 15,
+     "rejected": 5
+    }
+   },
+   "rejections_by_difficulty": {
+    "easy": {
+     "citation_not_found": 1
+    },
+    "medium": {
+     "blind_defensible": 1,
+     "distractors_plausible": 1,
+     "key_invalid": 2
+    },
+    "hard": {
+     "difficulty_matches": 5,
+     "distractors_plausible": 1
+    }
+   },
+   "anchoring_by_difficulty": {
+    "easy": {
+     "questions": 20,
+     "anchored": 20,
+     "fully_anchored": 15
+    },
+    "medium": {
+     "questions": 33,
+     "anchored": 17,
+     "fully_anchored": 3
+    },
+    "hard": {
+     "questions": 15,
+     "anchored": 4,
+     "fully_anchored": 0
+    }
+   },
+   "level_features_by_difficulty": {
+    "easy": {
+     "questions": 20,
+     "reworded": 5,
+     "passages_known": 20,
+     "one_passage": 18,
+     "two_passages": 2
+    },
+    "medium": {
+     "questions": 33,
+     "reworded": 26,
+     "passages_known": 33,
+     "one_passage": 28,
+     "two_passages": 5
+    },
+    "hard": {
+     "questions": 15,
+     "reworded": 10,
+     "passages_known": 15,
+     "one_passage": 0,
+     "two_passages": 15
+    }
+   },
+   "cost_per_delivered_usd": 0.0022596896352941177,
+   "tokens_by_task": {
+    "blind": {
+     "calls": 12.0,
+     "cost_usd": 0.0045968642,
+     "input_tokens": 27858.0,
+     "output_tokens": 10465.0
+    },
+    "embeddings": {
+     "calls": 150.0,
+     "cost_usd": 0.0018760400000000003,
+     "input_tokens": 93802.0,
+     "output_tokens": 0.0
+    },
+    "generation": {
+     "calls": 79.0,
+     "cost_usd": 0.10301094000000001,
+     "input_tokens": 524342.0,
+     "output_tokens": 146954.0
+    },
+    "verification": {
+     "calls": 76.0,
+     "cost_usd": 0.044175051,
+     "input_tokens": 200568.0,
+     "output_tokens": 88611.0
+    }
+   }
+  },
+  "averages": {
+   "citations_valid": 1.0,
+   "correct_first_option_rate": 0.14583333333333334,
+   "correct_longest_option_rate": 0.3740079365079365,
+   "cost_per_delivered_usd": 0.002241061181111111,
+   "cost_usd": 0.025609815866666663,
+   "coverage": 0.9833333333333334,
+   "delivery_rate": 1.0,
+   "first_pass_rejection_rate": 0.12222222222222223,
+   "latency_s": 45.57983333333333
+  },
+  "judge_averages": {},
+  "latency_p50_s": 47.771,
+  "latency_p95_s": 63.33225,
+  "generation_cost_usd": 0.1536588952,
+  "judge_cost_usd": 0.0,
+  "total_cost_usd": 0.1536588952,
+  "cache": {
+   "calls": 167,
+   "hits": 0,
+   "embedding_calls": 150,
+   "embedding_hits": 7,
+   "replayed_usd": 0.0014475399999999998,
+   "replayed_unknown": 0
+  }
+ }
+}

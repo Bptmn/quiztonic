@@ -86,6 +86,17 @@ v0.49, *C-55*. `QUIZTONIC_GENERATION__DECIDING_QUOTES` (**on by default**) appen
 
 Measured on 2026-12-07 on the hard questions of the `dev` set, reread blind mixed with the earlier ones: insufficient quotes 10 % against 30 % in the same reading; delivery, correctness, level, cost and time unchanged; medium questions do not regress. Measurement: [research/citation-support.md](research/citation-support.md) §7.
 
+### Guess resistance
+
+*C-61*. `QUIZTONIC_GENERATION__GUESS_RESISTANCE` (off by default) appends the rule `llm/prompts/guess_resistance.md` to the end of the system prompt, the same for every slot (C-38). It targets the "domain knowledge" share of guessable questions ([research/guessability.md](research/guessability.md) §3.4), which no other rule addressed:
+
+- prefer what the passages say in their own way (figures, examples, cases, conditions, positions) over a textbook fact; for a well-known notion, ask about the detail or case they attach to it;
+- no distractor that knowledge of the subject or general knowledge alone rules out; prefer claims an expert would accept in general that the passages rule out here;
+- the correct option must not be the only familiar, generally true statement;
+- before returning, answer as a subject expert who has never seen the passages, and change the question if that expert would be sure.
+
+Off by default: on the screening subset with Haiku it left guessability unchanged (79 % against 79 %). Measurement: [GENERATOR_SCREEN.md](../evals/results/bench-v1/GENERATOR_SCREEN.md).
+
 ## Output schema
 
 `generation/schemas.py`:

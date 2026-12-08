@@ -63,7 +63,7 @@ DIFFICULTY_RUBRIC = "\n".join(
 )
 EASY_MULTIPLE_NOTE = "for a multiple question, one explicit fact per correct option"
 
-SystemRule = Literal["easy_distractors", "hard_grid", "deciding_quotes"]
+SystemRule = Literal["easy_distractors", "hard_grid", "deciding_quotes", "guess_resistance"]
 
 
 def target_definition(difficulty: Difficulty, question_type: QuestionType) -> str:
@@ -134,7 +134,7 @@ def _slot_passages(ctx: GenerationContext, slot: Slot) -> tuple[str, str]:
 
 def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[BaseMessage]:
     """Apply the system-prompt settings: the easy-distractor rule, the hard grid, the
-    deciding-quotes rule, then the cache breakpoint.
+    deciding-quotes rule, the guess-resistance rule, then the cache breakpoint.
 
     All of them depend on the settings only, so the system prompt stays the same for every slot
     of a document and the provider's prompt cache can serve it (C-38).
@@ -156,6 +156,8 @@ def system_rule_names(settings: GenerationSettings) -> list[SystemRule]:
         names.append("hard_grid")
     if settings.deciding_quotes:  # C-55: same text for every slot
         names.append("deciding_quotes")
+    if settings.guess_resistance:  # C-61: same text for every slot
+        names.append("guess_resistance")
     return names
 
 
