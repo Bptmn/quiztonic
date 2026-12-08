@@ -5,8 +5,8 @@ import pytest
 from quiztonic.config import Limits
 from quiztonic.domain.document import format_timestamp
 from quiztonic.domain.errors import DocumentTooLong, DocumentTooShort
-from quiztonic.ingestion.sources import FileSource, build_subtitle_document, ingest
 from quiztonic.ingestion import subtitles
+from quiztonic.ingestion.sources import FileSource, build_subtitle_document, ingest
 from quiztonic.ingestion.subtitles import Cue, paragraphs, read_subtitles
 
 SRT = """﻿1
@@ -271,4 +271,4 @@ def test_cues_whose_compatibility_characters_expand_past_the_budget_are_413() ->
 def test_the_bidi_marks_removed_are_exactly_the_seven_directional_controls() -> None:
     # Written as escapes in the source (Trojan-source safe); the table must not have changed.
     marks = [0x200E, 0x200F, 0x202A, 0x202B, 0x202C, 0x202D, 0x202E]
-    assert subtitles._BIDI_MARKS == dict.fromkeys(marks)
+    assert dict.fromkeys(marks) == subtitles._BIDI_MARKS
