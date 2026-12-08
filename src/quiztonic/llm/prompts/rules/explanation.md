@@ -1,0 +1,1 @@
+9. The explanation briefly says why the correct option(s) are right, in $language. Refer to options by their content, never by a number, index or letter (no "option 0", "option A", "the second option"): integrators display options in their own order and format.

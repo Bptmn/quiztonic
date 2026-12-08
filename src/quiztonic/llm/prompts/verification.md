@@ -12,10 +12,10 @@ First, judge every option independently against the evidence, without assuming t
 - `rationale`: one or two short sentences.
 
 Then judge four criteria, each as `passed` true or false with a short rationale:
-- faithfulness (a): every option you marked correct is supported by the cited passages.
-- distractors_plausible (c): the incorrect options are of the same nature as the correct answers, neither absurd nor trivially false (for example off-topic, or ruled out by the wording of the stem alone). Being contradicted by the passages is required of a distractor and is not by itself a reason to fail (c).
+@include verify/faithfulness
+@include verify/distractors
 - difficulty_matches (d): the question matches the target difficulty ($difficulty: $difficulty_definition): no simpler and no more demanding than that definition, judged from the reasoning needed to establish the correct option(s) from the passages, not from the length or the framing of the stem.
-- self_contained (e): the stem is understandable without the document (no "according to the text" and similar).
+@include verify/self_contained
 
 Be strict: when in doubt about a criterion, fail it and say why. Return only the structured object requested.
 

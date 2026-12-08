@@ -8,9 +8,11 @@ import hashlib
 import json
 import random
 from collections.abc import Sequence
+from typing import Literal
 
 from langchain_core.messages import BaseMessage
 
+from quiztonic.config import GenerationSettings
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
@@ -60,6 +62,8 @@ DIFFICULTY_RUBRIC = "\n".join(
     f"- {level}: {definition}" for level, definition in DIFFICULTY_DEFINITIONS.items()
 )
 EASY_MULTIPLE_NOTE = "for a multiple question, one explicit fact per correct option"
+
+SystemRule = Literal["easy_distractors", "hard_grid", "deciding_quotes"]
 
 
 def target_definition(difficulty: Difficulty, question_type: QuestionType) -> str:
@@ -135,13 +139,29 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
     All of them depend on the settings only, so the system prompt stays the same for every slot
     of a document and the provider's prompt cache can serve it (C-38).
     """
-    if ctx.settings.easy_distractors:  # C-43
-        messages = with_system_section(messages, fragment("easy_distractors"))
-    if ctx.settings.hard_grid:  # C-53: same text for every slot, hard or not
-        messages = with_system_section(messages, fragment("hard_grid"))
-    if ctx.settings.deciding_quotes:  # C-55: same text for every slot
-        messages = with_system_section(messages, fragment("deciding_quotes"))
+    for section in system_sections(ctx.settings):
+        messages = with_system_section(messages, section)
     return with_cache_breakpoint(messages) if ctx.settings.prompt_cache else messages
+
+
+def system_rule_names(settings: GenerationSettings) -> list[SystemRule]:
+    """The rule fragments the settings append to the generation system prompt, in order.
+
+    The plain-model baseline appends the same ones (C-new), so a setting turned on reaches both.
+    """
+    names: list[SystemRule] = []
+    if settings.easy_distractors:  # C-43
+        names.append("easy_distractors")
+    if settings.hard_grid:  # C-53: same text for every slot, hard or not
+        names.append("hard_grid")
+    if settings.deciding_quotes:  # C-55: same text for every slot
+        names.append("deciding_quotes")
+    return names
+
+
+def system_sections(settings: GenerationSettings) -> list[str]:
+    """The text of :func:`system_rule_names`."""
+    return [fragment(name) for name in system_rule_names(settings)]
 
 
 async def generate_candidate(

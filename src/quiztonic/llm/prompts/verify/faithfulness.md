@@ -1,0 +1,1 @@
+- faithfulness (a): every option you marked correct is supported by the cited passages.

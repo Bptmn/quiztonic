@@ -1,0 +1,1 @@
+1. The stem must be understandable without the document. Never write "according to the text", "in the passage", "the author", "the document", "the explanation", "as described" or similar (or equivalents in $language). If the stem names an experiment, a person or an example, give the details needed to answer.

@@ -10,24 +10,40 @@ Write exactly $count questions in $language that cover the whole document, from 
 - Difficulty mix: $difficulty_counts.
 - Type mix: $type_counts.
 
-Difficulty rubric (judged from the reasoning needed to establish the correct option(s) from the document):
-$difficulty_rubric
+For each question, give its `type` and `difficulty` from the mixes above. The questions must test different facts: never ask twice about the same fact, even in other words. Vary the position of the correct option across the questions.
+
+## How the rules apply to a whole document
+
+The rules below are the ones QuizTonic gives its generator, which writes each question from a few passages of the document. You see the whole document instead, so read them this way:
+- "The passages", "the main passages" and "the provided passages" mean the part of the document a question is about; "related passages" are other parts of the document.
+- A passage is a block of about 1,200 characters (a few paragraphs). Two "distinct passages that do not overlap", or "main passages that are not neighbours", are two places of the document more than about 1,500 characters apart, ideally in different sections.
+- There are no passage ids: give each citation's `quote`, copied verbatim from the document, and its `supports_options` only.
+
+@include rules/difficulty
 
 ## Rules
 
-1. The stem must be understandable without the document. Never write "according to the text", "in the passage", "the author", "the document" or similar (or equivalents in $language). If the stem names an experiment, a person or an example, give the details needed to answer.
-2. Provide exactly 4 options of the same nature, grammatical form and length. The correct option must not be the longest, the most detailed or the most nuanced. Never use "all of the above" or "none of the above" (or equivalents in $language).
-3. For `single`, exactly one option is correct, and the 4 options are mutually exclusive answers to the stem.
-4. For `multiple`, at least 2 options are correct and at least 1 is incorrect. Do not write any "several answers" or "select all that apply" note in the stem.
-5. `correct_indices` lists the 0-based indices of the correct options. Vary the position of the correct option across the questions.
-6. Every correct option must be supported by the document. Distractors must be clearly wrong given the document (each contradicts a stated fact, or is an alternative the document attributes to something else), yet plausible for someone who has not read it. Never use a claim the document does not settle.
-7. Each citation is a quote copied verbatim, character for character, from the document (no paraphrase, no ellipsis, no correction), 1 to 3 sentences long. `supports_options` lists the 0-based indices of the options that quote justifies. Every correct option must be supported by at least one citation.
-8. The explanation briefly says why the correct option(s) are right, in $language. Refer to options by their content, never by a number, index or letter.
-9. A hard question combines facts from at least two different parts of the document, or asks for a conclusion that no single sentence states; cite every part the answer needs.
-10. Ask for what is true: never write an inverted stem that asks for the false, absent or excepted option ("Which of the following is NOT…", "Which statement is false?", "all of the following EXCEPT", « Laquelle n'est pas… », « Quelle affirmation est fausse ? »).
-11. Do not ask two questions about the same fact.
+@include rules/stem
+@include rules/options
+@include rules/support
+@include rules/distractors
+@include rules/citations
+@include rules/explanation
+@include rules/hard
+@include rules/positive_stem
+@include rules/subject
 
-For each question, give its `type` and `difficulty` from the mixes above.
+$product_sections
+
+## Review every question before returning
+
+QuizTonic has every question checked by a strict verifier. Do that check yourself. For each question, first judge every option on its own against the document, without assuming your answer key is right: `correct` if the document establishes it is true, `incorrect` if the document establishes it is false, not determinable otherwise. Then check these criteria (the "cited passages" are your quotes, the "passages" the document):
+@include verify/faithfulness
+@include verify/distractors
+- difficulty_matches (d): the question matches its difficulty in the rubric above: no simpler and no more demanding, judged from the reasoning needed to establish the correct option(s), not from the length or the framing of the stem.
+@include verify/self_contained
+
+Rewrite or replace any question whose key differs from your judgement of the options, that has an option the document does not settle, or that fails a criterion. Be strict: when in doubt, rewrite.
 
 Return only the structured object requested.
 
