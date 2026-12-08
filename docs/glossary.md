@@ -1,6 +1,6 @@
 # Glossary
 
-QuizTonic's terms as the repository uses them, explained simply, in English as the code names them. When several names mean the same thing, they are given in parentheses. Each entry points to where the term is defined: a reference page in `docs/`, a design choice `C-n` or product decision `D-n` ([decisions](decisions.md)), or a requirement `F-n` / `N-n` of the [product reference](product.md). Guide section: [Glossary](README.md#glossary).
+QuizTonic's terms as the repository uses them, explained simply, in English as the code names them. When several names mean the same thing, they are given in parentheses. Each entry points to where the term is defined: a reference page in `docs/`, a design choice `C-n` or product decision `Dn` ([decisions](decisions.md)), or a requirement `F-n` / `N-n` of the [product reference](product.md). Guide section: [Glossary](README.md#glossary).
 
 The [quality bench](quality-bench.md) page has its own short glossary of bench terms. To run the service, see [operations](operations.md).
 
@@ -50,7 +50,7 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## J
 
-- **Judge** (evaluation judge): a model (`google/gemini-4-hydrogen` by default) that grades delivered questions, for measurements only: the API never calls it. It runs only with `--judge`, since it costs about $0.024 a question. It is calibrated for the exact key and citation faithfulness; its other grades stay indicative.
+- **Judge** (evaluation judge): a model (`google/gemini-4-hydrogen` by default) that grades delivered questions, for measurements only: the API never calls it. It runs only with `--judge`, since it costs about ten times the generation ([tiers](quality-bench.md#splits-and-tiers)). It is calibrated for the exact key and citation faithfulness; its other grades stay indicative.
   *Where: [product](product.md), N-3, D7; [quality bench](quality-bench.md), C-28, C-30.*
 
 ## K

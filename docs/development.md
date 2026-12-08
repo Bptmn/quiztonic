@@ -2,7 +2,7 @@
 
 How QuizTonic is built and checked: the test strategy and its doubles, tooling, CI and delivery, the dependencies with their licences, the anchor points left for P1 features, the order the MVP was built in, and the early risks with what was found. For a short tour, read [Development](README.md#development) in the guide first; the day-to-day commands are in [AGENTS.md](../AGENTS.md#commands) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-> Formerly `DESIGN.md` §16 ([Tests](#tests)), §17 ([Tooling, CI and delivery](#tooling-ci-and-delivery)), §18 ([Dependencies](#dependencies)), §19 ([P1 anchor points](#p1-anchor-points)), §20 ([MVP build order](#mvp-build-order)) and §21 ([Early risks](#early-risks)). Identifiers: `F-n`, `N-n`, `Q-n`, `US-n` are in [product.md](product.md); `C-n` in [decisions.md](decisions.md).
+> Identifiers: `F-n`, `N-n`, `Q-n`, `US-n` are in [product.md](product.md); `C-n` in [decisions.md](decisions.md).
 
 ## Tests
 
@@ -17,6 +17,7 @@ N-22.
 | Contract | versioned snapshot of `openapi.json`; CI fails if it differs from the generated schema (F-18) | pytest |
 | Network | embeddings adapter, cost present or absent; reading of web pages ([ingestion.md](ingestion.md#web-pages)): the corpus's 33 URLs to refuse (`files/web/ssrf_urls.txt`), redirects, DNS rebinding, connection to the checked address, compression and gzip bomb, timeouts; extraction without any network access | respx (`using="httpcore"` for web pages), fake httpcore transport, injected resolver |
 | Benchmark | data freeze (`SHA256SUMS`, core), licences, splits, ingestion fingerprint of the committed files; statistics, comparison, annotation, variants on a temporary benchmark | pytest, `tests/unit/test_bench_*.py` |
+| Documentation | every relative link and `#anchor` in the repository's Markdown resolves (`test_docs_links.py`, GitHub-style heading slugs; frozen datasets and other worktrees skipped); the variables table of [configuration.md](configuration.md) lists every setting of `config.py`, and only those (`test_configuration_doc.py`) | pytest, standard library only |
 
 Tests call no real model. Evaluation, which does, is a separate command (smoke eval in CI in P1, N-6).
 
@@ -72,10 +73,10 @@ The `langchain` package (agents) is not needed: the project uses neither `create
 
 | Requirement | Anchor planned from the MVP |
 |---|---|
-| Images (F-36) | delivered (v0.34, [ingestion.md](ingestion.md#images)): a PNG, JPEG or WebP image is a page read by the same `transcribe_pages`, counted in the cap of pages to OCR |
-| DOCX, PPTX, text upload (F-39, F-40) | delivered (v0.31 and v0.33, [ingestion.md](ingestion.md#upload-formats)), slides of images included (read by OCR) |
-| Subtitles, EPUB, OpenDocument (F-41, P2) | delivered (v0.39, [ingestion.md](ingestion.md#upload-formats)); image slides of an ODP skipped and reported, without OCR |
-| Web URL (F-6) | delivered (v0.35, [ingestion.md](ingestion.md#web-pages)): `UrlSource` in the sum type; httpcore with a transport that connects only to checked addresses, at each redirect; trafilatura for the main text, which also serves pasted HTML |
+| Images (F-36) | delivered ([ingestion.md](ingestion.md#images)): a PNG, JPEG or WebP image is a page read by the same `transcribe_pages`, counted in the cap of pages to OCR |
+| DOCX, PPTX, text upload (F-39, F-40) | delivered ([ingestion.md](ingestion.md#upload-formats)), slides of images included (read by OCR) |
+| Subtitles, EPUB, OpenDocument (F-41, P2) | delivered ([ingestion.md](ingestion.md#upload-formats)); image slides of an ODP skipped and reported, without OCR |
+| Web URL (F-6) | delivered ([ingestion.md](ingestion.md#web-pages)): `UrlSource` in the sum type; httpcore with a transport that connects only to checked addresses, at each redirect; trafilatura for the main text, which also serves pasted HTML |
 | Flashcards (F-29) | the planner, the slots and the loop are generic; only the output schema, the prechecks and the criteria change |
 | Rate limiting (F-23) | dedicated middleware, in-memory counters per key hash, concurrency semaphores |
 | Fallback (F-27) | ChatOpenRouter's `model_kwargs={"models": [...]}`, validated at startup with the family rule |
@@ -108,6 +109,6 @@ The detailed implementation plan, step by step with its tests, was to be written
 | Quoted extracts slightly reworded by the generator | `citation_not_found` rejections in series | measured from the first trials; stronger instruction, if needed a controlled tolerance (minimal edit distance) recorded in the product requirements. **Finding: `citation_not_found` rare (1 rejection out of 72 attempts in the reference, 0 in the final measurement), no tolerance needed** |
 | Latency of replacement waves | p95 above 90 s | measured by the minimal evaluation; lever C-8. **Finding: p95 from 84 to 114 s depending on the configuration (114 s for the reference, 109 s then 84 s in tuning); about 15 s per attempt, and a document goes over 90 s as soon as a slot fails several times and then its replacement too. The target is not met reliably; lever C-8 to consider in iteration 1** |
 | Badly ordered PDF text (columns, headers) | incoherent passages | multi-column fixtures; normalization improvement in iteration 1 |
-| Misleading PDF text layer | pages lost or wrong text without a signal | **Finding (formats study, 2026-12-02): a Markdown course printed to PDF from macOS has its text drawn as outlines (193 characters over 9 pages); a `/Rotate` page outputs its lines upside down; a font without ToUnicode silently loses its accents.** The last two cases and the explanation of the first were delivered (v0.12); vector text waits for OCR (F-35) |
+| Misleading PDF text layer | pages lost or wrong text without a signal | **Finding (formats study, 2026-12-02): a Markdown course printed to PDF from macOS has its text drawn as outlines (193 characters over 9 pages); a `/Rotate` page outputs its lines upside down; a font without ToUnicode silently loses its accents.** The last two cases and the explanation of the first were delivered; vector text waits for OCR (F-35) |
 | Difficulty and distractor rejections dominant | low delivery, cost and latency up | **Finding (task 12b): first-pass rejection of 47.5 % (tuning target 35 %, missed). Main reasons: `difficulty_matches` (14) then `distractors_plausible` (11). Main cause: the product's "easy" and "medium" definitions overlap (Q-13); the verifier that sees the whole rubric classifies instead of verifying (C-12). Judge not calibrated, unexplained gap on distractors (80.6 %). Finding of 2026-12-01 (3 runs, [`evals/results/COST.md`](../evals/results/COST.md)): first-pass rejection of 33.5 % (22.5 to 42.5 % depending on the run). Hard questions have the highest first-pass rejection rate (13 out of 27, against 16 out of 54 for medium ones) and concentrate 25 of the 37 difficulty rejections, because the answer fits in a single passage despite two citations. The model-independent levers tested gained nothing beyond noise (C-20); the remaining lever is the choice of models (F-38)** |
 | `langchain-openrouter` package in 0.x | breaking changes | minor version pinned, integration tests at update time |

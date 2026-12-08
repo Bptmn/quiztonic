@@ -69,13 +69,13 @@ Quality is not asserted, it is measured, and the unflattering results are publis
 
 | Bench | What it measures | Cost |
 |---|---|---|
-| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | about $0.08 (smoke) to $0.55 (dev) per run |
-| **Screening subset** (`--subset screen`) | 6 of the 16 `dev` documents, chosen to cover lengths, languages and genres. A first filter for model swaps and big prompt changes: only a clear trend goes on to full `dev`, where the response cache replays the 6 documents already paid for. | about $0.16 per run |
+| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | under $0.10 (smoke) to about $0.45 (dev) per run ([tiers](docs/quality-bench.md#splits-and-tiers)) |
+| **Screening subset** (`--subset screen`) | 6 of the 16 `dev` documents, chosen to cover lengths, languages and genres. A first filter for model swaps and big prompt changes: only a clear trend goes on to full `dev`, where the response cache replays the 6 documents already paid for. | about a third of a `dev` run |
 | **Reading bench** ([`evals/datasets/corpus/`](evals/datasets/corpus/README.md)) | Reads files in every supported format, with no model, and flags any change in the extracted text. | free, offline |
 
 Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays model calls already paid for, and every conclusion lives in a dated report in [`evals/results/`](evals/results/README.md).
 
-**Current `dev` reference** (2026-12-07, default configuration, three runs of 16 documents):
+**Current `dev` reference** (2026-12-07, three runs of 16 documents; one generation-rule change behind the current defaults):
 
 | Metric | Value |
 |---|---|

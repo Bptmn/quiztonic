@@ -46,7 +46,7 @@ It is an API, not an app: a client (a learning platform, a script, the bundled `
 Orders of magnitude from the quality bench, 2026-12-07; each figure is kept with its conditions in [status.md](status.md):
 
 - **Cost:** about $0.002 a question, $0.02 for 10, plus about $0.0015 per page read by OCR.
-- **Time:** tens of seconds; the slowest quiz of a bench run takes 81 s on average, under a 120 s deadline.
+- **Time:** tens of seconds; the slowest quiz of a bench run takes 81 s on average (target: 90 s; every request stops at 120 s).
 - **Delivery:** 544 questions out of 545 asked.
 - **Weak spots:** hard questions rarely need real multi-step reasoning (8 %); easy ones are often guessable (8 in 10).
 
@@ -101,7 +101,7 @@ flowchart LR
 
 ## Index and plan
 
-- **Index:** the passages' embeddings in a numpy matrix, cosine similarity, built per request and never saved.
+- **Index:** a similarity search over the document's passages, built per request and never saved.
 - **Three uses:** related passages for hard questions, evidence for each option during verification, duplicate detection.
 - **Plan:** N equal zones for N questions, deterministic and seeded, so the same document gives the same plan.
 
@@ -129,16 +129,16 @@ flowchart LR
 
 - **One model per task,** through OpenRouter: generation, verification, blind check, OCR, embeddings (and a judge for measurements).
 - **Checked at startup:** every configured model must exist; generation and verification must come from different families.
-- **Cost tracking:** a callback adds up the real cost per task; a missing cost is estimated and flagged, never a silent zero.
+- **Cost tracking:** the real cost of every call is added up per task; a missing cost is estimated and flagged, never a silent zero.
 - **Data policy:** providers that keep or train on data are excluded by default.
 
-→ Reference: [models and costs](models-and-costs.md) · current defaults in [status.md](status.md#default-configuration)
+→ Reference: [models and costs](models-and-costs.md) · default models in its [routing table](models-and-costs.md#routing-per-task)
 
 ## API and demo page
 
 - **Endpoints:** a JSON route for text and web addresses, a multipart route for files, plus health and readiness.
 - **Client keys:** only their SHA-256 hashes are configured; `quiztonic hash-key` makes one.
-- **Errors:** RFC 9457 problems with stable machine codes.
+- **Errors:** a standard error format (RFC 9457) with stable machine codes.
 - **`/demo`:** a test page; with `make demo`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
 → Reference: [API](api.md) · the live contract at `/docs`
@@ -188,14 +188,14 @@ Versions, what is shipped, the default configuration, which bench runs are valid
 
 ## Decisions
 
-Each lasting choice with its reason and the alternatives set aside: product decisions (`D-n`), design choices (`C-n`), repository decisions.
+Each lasting choice with its reason and the alternatives set aside: product decisions (`Dn`), design choices (`C-n`), repository decisions.
 
 → [decisions.md](decisions.md)
 
 ## Development
 
 - `make install`, then `make lint typecheck test` before any push: about 2,000 tests, all offline (scripted models, fake embeddings, mocked HTTP).
-- CI adds gitleaks and a Docker build; it runs on pull requests and on `main`.
+- CI adds gitleaks and a Docker build; it runs on pull requests and on the default branch.
 - Dependencies: permissive licences only.
 
 → [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](development.md#tests)

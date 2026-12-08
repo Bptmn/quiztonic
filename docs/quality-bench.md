@@ -13,7 +13,7 @@ Related pages:
 > **In brief**
 >
 > - **What it is for:** telling whether a change of prompt, model or setting makes QuizTonic better, worse or no different, on 33 documents that never change.
-> - **Day to day:** the free tests on every change; the quick test (about $0.08) to check nothing breaks; the `dev` split (about $0.55) to measure; then the comparison, which says whether the gap is larger than chance.
+> - **Day to day:** the free tests on every change; the quick test (under $0.10) to check nothing breaks; the `dev` split (about $0.45) to measure ([costs](#splits-and-tiers)); then the comparison, which says whether the gap is larger than chance.
 > - **What version 1 says:** 99 % of the requested questions are delivered, and 2 % of the delivered questions have a defect according to the reference. But 4 questions in 5 can be guessed without reading the document, where chance would give 1 in 4.
 > - **How far to trust the reference:** it is made by models (Claude, checked by Mistral), not by people. Claude rarely gets the correct answer wrong, but it is severe: some of the defects it flags are probably false alarms.
 > - **Further:** key figures in [Reference results](#reference-results-version-1), decisions still open in [What remains to decide](#what-remains-to-decide).
@@ -22,7 +22,7 @@ Related pages:
 
 - Since 2026-12-04 (C-37) the benchmark is called the **quality bench**: it generates quizzes and measures their quality. Its neighbour, the **reading bench**, only checks how files are read ([Reading bench](#reading-bench)).
 - The folder and its runs keep the name `bench-v1`, which the pins, the history and the fingerprints reference.
-- The former eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired since 0.28 (C-37): their documents are, byte for byte, in the quality bench's `dev` split, and every measurement goes through it ([History of the retired tools](#history-of-the-retired-tools)).
+- The former eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired (C-37): their documents are, byte for byte, in the quality bench's `dev` split, and every measurement goes through it ([History of the retired tools](#history-of-the-retired-tools)).
 - Former command names (`quiztonic bench …`, `make bench-…`, `make corpus`, `make corpus-check`, `make bench-check`) still work for one version, with a warning.
 
 ## Why a frozen bench
@@ -62,15 +62,15 @@ The count of errors it catches is the measure ([Replay tools](#replay-tools)).
 
 - **Execution:** the per-document evaluator (`evals/runner.py`), which `quiztonic quality run` calls for each document of a tier, calls `QuizService` directly, without HTTP. Until 0.27 it was `quiztonic eval --suite mini`.
 - **Deterministic metrics,** from the same structures as the product's report: valid citations, Coverage@N, delivery rate, first-pass refusal, cost, latency.
-- **Judge scores** (`judge`), criterion by criterion, on each delivered question; since 0.19, exact key and faithfulness are calibrated (C-28; see [The judge](#the-judge)).
+- **Judge scores** (`judge`), criterion by criterion, on each delivered question; exact key and faithfulness are calibrated (C-28; see [The judge](#the-judge)).
 - **Instrumentation (C-18, C-19):**
   - the JSON keeps, for each slot, the history of failed attempts (reasons and rationales, plus the candidate question when the attempt is refused on its content; it is absent when a model or embeddings call failed), and the delivered questions;
   - the report breaks refusals down by reason and by difficulty, and gives the cost per delivered question and the tokens per task.
-- **Anchoring** (since 0.38, C-45; `evals/anchoring.py`, `totals.anchoring_by_difficulty`), by difficulty:
+- **Anchoring** (C-45; `evals/anchoring.py`, `totals.anchoring_by_difficulty`), by difficulty:
   - the share of delivered questions where each correct answer has at least half of its content words in one of its quotes, and the share where all of them are;
   - content words: words of at least three letters, outside function words, compared on their first five letters, plus numbers; the quote that supports the option, otherwise any quote;
   - an easy question reuses a quoted sentence, a medium one rephrases. It is a difficulty indicator, not a check: it does not catch wrong questions. Earlier runs read back with an empty anchoring.
-- **Level indicators** (since 0.41, C-48; report section "Level indicators (free)", `totals.level_features_by_difficulty`), by difficulty:
+- **Level indicators** (C-48; report section "Level indicators (free)", `totals.level_features_by_difficulty`), by difficulty:
   - the share of questions whose quotes supporting the correct answer come from a single passage, or from two or more distinct passages (`DocumentReport.answer_passages`, recorded during the run; empty for earlier runs);
   - the share of **rephrased** questions, whose stem and each correct answer reuse at most four consecutive words of the quoted extracts, words with digits and proper nouns aside (`copied_run`, mark (a) of the definition of "medium");
   - indicators, not prechecks: a medium question may reuse words if it carries a relation, an application or a link between sentences.
@@ -107,33 +107,33 @@ Tiers: `smoke` (3 documents), `dev`, `test`, `full`. A `dev` run can also read o
 
 ```mermaid
 flowchart LR
-    A["Free<br/>tests, document reading<br/>on every change"] --> B["Quick test<br/>3 documents<br/>≈ $0.08"]
-    B --> S["screen<br/>6 dev documents<br/>≈ $0.16"]
-    S --> C["dev<br/>16 documents<br/>≈ $0.55"]
-    C --> D["Full<br/>33 documents<br/>≈ $1.10"]
-    C -.-> E["test<br/>17 documents<br/>≈ $0.55, 3 times per version"]
+    A["Free<br/>tests, document reading<br/>on every change"] --> B["Quick test<br/>3 documents"]
+    B --> S["screen<br/>6 dev documents"]
+    S --> C["dev<br/>16 documents"]
+    C --> D["Full<br/>33 documents"]
+    C -.-> E["test<br/>17 documents<br/>3 times per version"]
 ```
 
 | Tier | When to run it | Cost |
 |---|---|---|
 | **Free:** automated tests, file integrity, document reading | On every code change | $0 |
-| **`smoke`** (3 documents) | To check a change breaks nothing before measuring | ≈ $0.08 |
-| **`dev` subset `screen`** (6 documents) | To screen a model swap or a big prompt change for a large effect before `dev` | ≈ $0.16 |
-| **`dev`** (16 documents) | To compare two settings | ≈ $0.55 |
-| **`full`** (33 documents) | For a new reference | ≈ $1.10 |
-| **`test`** (17 documents) | At milestones only, with a written reason | ≈ $0.55 |
+| **`smoke`** (3 documents, 28 questions) | To check a change breaks nothing before measuring | ≈ $0.07 |
+| **`dev` subset `screen`** (6 documents, 68 questions) | To screen a model swap or a big prompt change for a large effect before `dev` | ≈ $0.16 |
+| **`dev`** (16 documents, 182 questions) | To compare two settings | ≈ $0.43 |
+| **`full`** (33 documents, 364 questions) | For a new reference | ≈ $0.85 |
+| **`test`** (17 documents, 182 questions) | At milestones only, with a written reason | ≈ $0.43 |
 
-- These costs are orders of magnitude, without the judge. Before a measurement, `make quality-estimate TIER=dev` (free) gives the current estimate, from the cost per question of the last run of the same configuration.
-- The quality judge adds about $0.024 per question: $4.4 for `dev`, $8.7 for `full`, about 8 times the cost of generation. It does not run by default ([The judge](#the-judge)).
+- These costs are the free estimate of 2026-12-08 (`make quality-estimate TIER=…`, `ARGS="--subset screen"` for `screen`), from the cost per question of the default configuration's last run (`2026-12-07_dev_f529e94b_nojudge`, $0.0023 per question), without the judge. They are the single source of the tier costs: other pages link here. Run the estimate again before a measurement; a profile (`--profile hard-single`) or another model changes it.
+- The quality judge adds about $0.024 per question: about $4.4 for `dev`, $8.7 for `full`, 10 times the cost of generation. It does not run by default ([The judge](#the-judge)).
 - Every paid command requires a spending cap and stops when it is reached.
 
 ### Request profiles: measuring one kind of question
 
-The frozen manifest sets, document by document, the requested questions: their number, and a mix of difficulties (20 to 30 % easy) and types (about 30 % `multiple`, with several correct answers). This mix never moves, since the folder is frozen. The quality phase starts with **easy single-answer questions**, and moves on only once they are good. To measure them alone without touching the folder, a run can take a **profile** (since 0.32, C-39; `evals/bench/profiles.py`):
+The frozen manifest sets, document by document, the requested questions: their number, and a mix of difficulties (20 to 30 % easy) and types (about 30 % `multiple`, with several correct answers). This mix never moves, since the folder is frozen. The quality phase starts with **easy single-answer questions**, and moves on only once they are good. To measure them alone without touching the folder, a run can take a **profile** (C-39; `evals/bench/profiles.py`):
 
 - `mixed` (default): the bench's mix, as is;
 - `easy-single`: only easy single-answer questions, the first step of the quality phase ([research/quality-phase.md](research/quality-phase.md));
-- `medium-single` and `hard-single` (0.41, C-48): likewise, only medium or only hard single-answer questions ([research/difficulty-levels.md](research/difficulty-levels.md)).
+- `medium-single` and `hard-single` (C-48): likewise, only medium or only hard single-answer questions ([research/difficulty-levels.md](research/difficulty-levels.md)).
 
 How profiles behave:
 
@@ -146,7 +146,7 @@ How profiles behave:
 
 ### Screening subset: stage 1 before `dev`
 
-A model swap or a large prompt change costs $2 to $5 to measure on the whole `dev` split, judge or repeats included. Most ideas tried this way turn out worse or no better. Since C-60, a cheaper **first stage** runs the same configuration on a fixed **subset** of six `dev` documents, `screen` (68 questions of 182, about $0.16 for the current defaults), to see whether a large effect shows; only a promising idea goes on to the full split (`evals/bench/subsets.py`).
+A model swap or a large prompt change costs $2 to $5 to measure on the whole `dev` split, judge or repeats included. Most ideas tried this way turn out worse or no better. Since C-60, a cheaper **first stage** runs the same configuration on a fixed **subset** of six `dev` documents, `screen` (68 questions of 182, [cost](#splits-and-tiers)), to see whether a large effect shows; only a promising idea goes on to the full split (`evals/bench/subsets.py`).
 
 The six documents cover the strata that matter: two short courses (French and English), the English invented-fact fiction (the only guessability test immune to world knowledge), a 20-question history book, technical lecture notes and a long practical guide. Five are PDFs. The list never changes once used (pinned by a test): another list takes another name. Reasons, noise and cost: [`evals/results/bench-v1/SCREEN.md`](../evals/results/bench-v1/SCREEN.md).
 
@@ -207,7 +207,7 @@ Sensitivity and specificity, the shares of defective questions a check stops and
 
 The judge is a Google model that scores delivered questions, for evaluation only, never in the product.
 
-**Calibrated in part (0.19, C-28).**
+**Calibrated in part (C-28).**
 
 - The judge configuration measured against the annotation reference (N-2, N-3) is pinned in `evals/report.py` (`CALIBRATED_JUDGE`: model, reasoning setting, version of `judge.md`).
 - When a run uses it, the reports carry the banner "judge calibrated for exact key and quote faithfulness only": those two rates are measurements; the other three criteria stay indicative and are not an exit criterion.
@@ -243,7 +243,7 @@ The judge is a Google model that scores delivered questions, for evaluation only
 
 ### Read text
 
-- **`pins.ingestion`** (since 0.25, C-34) gives, per document, the SHA-256 of the text ingestion extracts from its main file (the same `text_sha256` as `ingestion.json`, or `error:<code>`), and a fingerprint of the whole, repeated in the run's report and in `history.jsonl`.
+- **`pins.ingestion`** (C-34) gives, per document, the SHA-256 of the text ingestion extracts from its main file (the same `text_sha256` as `ingestion.json`, or `error:<code>`), and a fingerprint of the whole, repeated in the run's report and in `history.jsonl`.
 - It is computed offline before the first paid call.
 - Since 0.27, when OCR is on and the file has pages to read by vision, the document's value also carries `+ocr:<model>:<pages>`: the text of those pages depends on the OCR model, and two runs that read it with different models do not compare.
 - Only the text counts, not the passages or sections: segmentation is a setting a comparison can study; the extracted text is the bench's input.
@@ -253,9 +253,9 @@ The judge is a Google model that scores delivered questions, for evaluation only
 - Each document of a run keeps how it was read (`DocumentReport.reading`): the SHA-256 of the text the questions come from and, when OCR read pages of the PDF, its raw transcripts per page. The text itself is not stored: the file is in the bench, and only the pages OCR read depend on a model.
 - The commands that read a run again (`replay-verifier`, `retrieval-check`, `answer-check`, `key-rules`, `blind-solve`, `judge-calibrate`, `annotate-page`, `annotate-llm`) rebuild the same document (`evals.replay.recorded_documents`): pages OCR read take back their transcripts, and the text must match the recorded fingerprint.
 - Otherwise the command refuses, rather than replaying on other passages: ingestion changed since the run, runs read two different texts of the same document, or a run older than recorded readings read pages by OCR (its OCR text is lost). An older run without OCR reads back with today's ingestion.
-- The metrics and the judge of `quality run` also apply to the document as the service read it, OCR included (before, they read the file again without OCR). The service hands this document to the evaluation through the `on_document` hook of `QuizService.generate`, which the API does not use.
+- The metrics and the judge of `quality run` also apply to the document as the service read it, OCR included. The service hands this document to the evaluation through the `on_document` hook of `QuizService.generate`, which the API does not use.
 
-### Spending and the response cache (0.21, C-30)
+### Spending and the response cache (C-30)
 
 - `quality run` replays identical model calls from the response cache (`--no-cache` pays every call).
 - The cache key covers the model, the full messages, every request parameter (temperature, reasoning, provider routing) and the structured-output schema; embeddings are replayed the same way.
@@ -290,7 +290,7 @@ The judge is a Google model that scores delivered questions, for evaluation only
 
 ## Comparing with a plain model
 
-What does going through QuizTonic bring, compared with giving the whole document to a model and asking for a quiz? `quality baseline` (since 0.26, C-35) measures it. Conclusions: [`evals/results/bench-v1/PLAIN_LLM.md`](../evals/results/bench-v1/PLAIN_LLM.md).
+What does going through QuizTonic bring, compared with giving the whole document to a model and asking for a quiz? `quality baseline` (C-35) measures it. Conclusions: [`evals/results/bench-v1/PLAIN_LLM.md`](../evals/results/bench-v1/PLAIN_LLM.md).
 
 - **One call per document:** `quality baseline --tier smoke|dev [--model provider/model[@effort]]... --budget-usd`. The whole extracted text, text layer only (`ingest`, without OCR; since 0.27 its `pins.ingestion` therefore names no OCR page, `read_pin`, while a QuizTonic run may read some pages by OCR).
 - **The prompt** (`evals/bench/baseline_prompt.md`, outside the configuration fingerprint) is assembled from the product's own rule fragments (since 2026-12-08, C-59): every fragment of `llm/prompts/rules/`, the rules the product's default generation settings append (deciding quotes today), and a final self-review on the verifier's criteria (`llm/prompts/verify/`). Around them, a whole-document framing: the tier's number of questions, distribution of difficulties and types, language, coverage of the whole document, and how the per-passage wording of the rules reads for a whole document. `tests/unit/test_prompt_fragments.py` fails if a product rule is missing. Each baseline report records the assembled prompt's version (`prompt_version`). Before that change the prompt was a hand-written condensed copy of about 500 words (prompt `fb259094ea27`); the baselines made with it are history.
@@ -305,7 +305,7 @@ What does going through QuizTonic bring, compared with giving the whole document
 
 ## Replay tools
 
-They measure a part again on questions already generated, without generating quizzes: much less noise and cost than a new run. Since 0.28, `replay-verifier`, `retrieval-check` and `answer-check` read the quality bench runs by default (`--suite bench-v1`); `key-rules` and `blind-solve` take the folder recorded in each run. Runs of the retired suites no longer replay from the working tree: their documents are in the Git history, and their copies in bench-v1 carry other ids. Raw reports go to `evals/benchmark/` by default.
+They measure a part again on questions already generated, without generating quizzes: much less noise and cost than a new run. `replay-verifier`, `retrieval-check` and `answer-check` read the quality bench runs by default (`--suite bench-v1`); `key-rules` and `blind-solve` take the folder recorded in each run. Runs of the retired suites no longer replay from the working tree: their documents are in the Git history, and their copies in bench-v1 carry other ids. Raw reports go to `evals/benchmark/` by default.
 
 ### `replay-verifier`
 
@@ -348,9 +348,9 @@ They measure a part again on questions already generated, without generating qui
 |---|---|---|
 | `options_only` | Stem and options alone | Overall accuracy, by type, by difficulty, and for single-answer questions whether the correct answer is the longest option (ties included) or not, to compare with 25 % chance |
 | `single_passage` | For each hard question citing at least two distinct passages, one call per cited passage | Number of such questions, how many are solved with at least one passage alone, accuracy per call |
-| `cited_sentence` (0.38, C-45) | One call per question with a quote, with its quoted extracts alone as passages | Overall and per difficulty. An easy question should be solved this way ([research/quality-phase.md](research/quality-phase.md) §2.3); a failure flags a quote that does not carry the answer |
-| `cited_passages` (0.41, C-48) | One call per hard question citing at least two distinct passages, with all its cited passages together | Read with `single_passage`, it gives the **necessity indicator**: share of questions solved with all passages and with no passage alone |
-| `retrieved_passage` (0.41, C-48) | The **hurried reader**: one call per question, with only the passage nearest to the stem (passage index built per document with the product's embeddings, cost counted) | Overall and per difficulty. It should succeed less often from easy to medium to hard: the **order indicator** of the levels ([research/difficulty-levels.md](research/difficulty-levels.md)) |
+| `cited_sentence` (C-45) | One call per question with a quote, with its quoted extracts alone as passages | Overall and per difficulty. An easy question should be solved this way ([research/quality-phase.md](research/quality-phase.md) §2.3); a failure flags a quote that does not carry the answer |
+| `cited_passages` (C-48) | One call per hard question citing at least two distinct passages, with all its cited passages together | Read with `single_passage`, it gives the **necessity indicator**: share of questions solved with all passages and with no passage alone |
+| `retrieved_passage` (C-48) | The **hurried reader**: one call per question, with only the passage nearest to the stem (passage index built per document with the product's embeddings, cost counted) | Overall and per difficulty. It should succeed less often from easy to medium to hard: the **order indicator** of the levels ([research/difficulty-levels.md](research/difficulty-levels.md)) |
 
 - The calls of each condition are spread over the whole test (the `single_passage` calls evenly among the `options_only` calls), so a stop by the cap does not remove them all; the report gives the number of questions whose calls were all judged.
 - The report warns that an `options_only` score above chance mixes guessability with the model's general knowledge.
@@ -360,13 +360,13 @@ They measure a part again on questions already generated, without generating qui
 ### `key-rules` and `blind-solve`
 
 - `quiztonic key-rules --runs <report.json> --replay <replay.json> --blind <solver.json>` recomputes offline, with no model call, first-pass refusal, attempts, delivered questions and cost per delivered question under several key rules (strict, (a), (c), (b)), from the recorded verdicts.
-- `quiztonic blind-solve --model <model> --budget-usd <cap>` (paid) sends those candidates through the product's blind solver (same prompt, same shuffling, `blind` route) and records its verdict and latency per call (0.18).
+- `quiztonic blind-solve --model <model> --budget-usd <cap>` (paid) sends those candidates through the product's blind solver (same prompt, same shuffling, `blind` route) and records its verdict and latency per call.
 
 ### `ocr-check`
 
-`quiztonic ocr-check --budget-usd <cap> [--model] [--reasoning] [--set wikisource|synthetic|images|latency] [--case] [--side-px] [--quiz --count N]` (0.27, paid) measures OCR through the product's path (`read_pages`, that is `extract_pdf_pages` or, for an image, `read_image`, then `transcribe_pages`, with the same time budget, parallelism and output cap).
+`quiztonic ocr-check --budget-usd <cap> [--model] [--reasoning] [--set wikisource|synthetic|images|latency] [--case] [--side-px] [--quiz --count N]` (paid) measures OCR through the product's path (`read_pages`, that is `extract_pdf_pages` or, for an image, `read_image`, then `transcribe_pages`, with the same time budget, parallelism and output cap).
 
-- **Character error rate (CER) per page** against a ground truth: the 19 Wikisource pages of `components/ocr/`; the corpus's generated scans, whose truth is the source text; a PDF with vectorized text drawn from a text of the former `mini` suite; since 0.34, set `images`: the corpus's sendable images as they are, including the 19 Wikisource pages as JPEG. Plus cost and duration of each page.
+- **Character error rate (CER) per page** against a ground truth: the 19 Wikisource pages of `components/ocr/`; the corpus's generated scans, whose truth is the source text; a PDF with vectorized text drawn from a text of the former `mini` suite; set `images`: the corpus's sendable images as they are, including the 19 Wikisource pages as JPEG. Plus cost and duration of each page.
 - The CER compares texts after the product's normalization, with case, spaces, table bars and leader dots set aside; a failed page counts as 100 %.
 - No response cache: latency is part of the measure.
 - `--quiz` generates a full quiz per document and gives OCR's share of its cost and latency.
@@ -378,15 +378,15 @@ Measurements of separate parts, in `evals/datasets/bench-v1/components/`:
 
 - **`components/verifier/`:** annotation guide; 220 questions drawn from the reference run; from 1.2.0, the model-made annotation reference ([The reference](#the-reference-who-says-a-question-is-good)); verifier reference and judge calibration: TPR, TNR, kappa, AC1, by batch; judge calibration by `judge-calibrate` (C-28).
 - **`components/belebele/`** (1.1.0): 100 public reading questions corrected by humans, in French and in English, checked as they are and then with a wrong key slipped in by `plant_defects`. Inverted questions ("Which is not…") are counted apart, as the verifier has no rule for them. The same sample, labelled blind by the main annotator, measures its reliability.
-- **`components/ocr/`:** 19 printed pages and their proofread transcription, the CER ground truth; measured by `quiztonic ocr-check --set wikisource` since 0.27, with generated scans and a latency case; reports in `evals/results/ocr/`, summary in [`evals/results/OCR.md`](../evals/results/OCR.md).
+- **`components/ocr/`:** 19 printed pages and their proofread transcription, the CER ground truth; measured by `quiztonic ocr-check --set wikisource`, with generated scans and a latency case; reports in `evals/results/ocr/`, summary in [`evals/results/OCR.md`](../evals/results/OCR.md).
 
 ## Comparing models
 
-The model benchmark (F-38) varies one model at a time. Since 0.28, it is one quality bench run per configuration (`QUIZTONIC_MODELS__<TASK>=… quiztonic quality run`), compared with the reference by `quality compare`. Its main metric is the cost per delivered question, under quality gates, and reasoning effort is a per-model dimension (C-17).
+The model benchmark (F-38) varies one model at a time. It is one quality bench run per configuration (`QUIZTONIC_MODELS__<TASK>=… quiztonic quality run`), compared with the reference by `quality compare`. Its main metric is the cost per delivered question, under quality gates, and reasoning effort is a per-model dimension (C-17).
 
 ## Mirror in LangSmith
 
-`quiztonic quality publish RUN... [--yes]` (`make quality-publish`; 0.54, C-58) copies a recorded run into a LangSmith experiment, generating nothing and calling no model (`evals/bench/publish.py`, one `POST /api/v1/datasets/upload-experiment`, which the SDK does not wrap).
+`quiztonic quality publish RUN... [--yes]` (`make quality-publish`; C-58) copies a recorded run into a LangSmith experiment, generating nothing and calling no model (`evals/bench/publish.py`, one `POST /api/v1/datasets/upload-experiment`, which the SDK does not wrap).
 
 - **Dataset:** one externally managed dataset per bench and tier (`quiztonic-bench-v1-dev`); one row per document, with an id derived from the bench and the document, so a tier's runs line up in the comparison view.
 - **Inputs:** id, language, format and requested count, never the text. **Outputs:** the delivered questions, as in the versioned report.
@@ -410,7 +410,7 @@ The **reading bench** (C-37) measures how files are read, with no model, network
 - **Multi-format corpus** (`evals/datasets/corpus/`, datasheet in its `README.md`):
   - `make reading-fetch` downloads the listed files (about 150 files of every format), checks their SHA-256 and generates the synthetic files;
   - `make reading-check` runs each document through the current ingestion and compares with the manifest's `expected.today` (report `results/ingestion_check.md`); an upload becomes the `FileSource` the API would build;
-  - since 0.31, an accepted document with a ground truth (`*.truth.txt` or source text: the whole text; `*.truth.json`: page by page) also gets the character error rate (CER) of the text read, layout and case aside (the OCR bench's function), checked against `expected.today.max_cer` when set;
+  -, an accepted document with a ground truth (`*.truth.txt` or source text: the whole text; `*.truth.json`: page by page) also gets the character error rate (CER) of the text read, layout and case aside (the OCR bench's function), checked against `expected.today.max_cer` when set;
   - the scripts run under `python -I`, and the files are treated as data;
   - files generated from the texts of the former `mini` suite read their copies in bench-v1.
 - **Text of the quality bench's files:** `quiztonic reading check` (`make reading-bench-check`) compares the fingerprint of the text extracted from each readable bench-v1 file with `evals/results/bench-v1/ingestion.json`; a difference flags an ingestion change. Since 0.27, a PDF's fingerprint also lists the pages the product would send to OCR (`ocr_pages`), computed without a call. `--update` records the new fingerprints after an intended ingestion change.
@@ -426,10 +426,10 @@ Quality bench (`quiztonic quality`, `make quality-*`):
 | `make quality-fetch` (`fetch [--release]`) | Downloads the documents and checks their fingerprints | $0 |
 | `make quality-verify` (`verify`) | Checks that nothing changed in the bench | $0 |
 | `make quality-estimate TIER=dev` (`estimate`) | Estimates a run's cost (`ARGS="--profile easy-single"` for a profile) | $0 |
-| `make quality-smoke` | Quick test, 3 documents (`ARGS="--profile easy-single"`: easy single-answer questions) | ≈ $0.08 |
-| `make quality-screen` | Screening run, 6 `dev` documents, stage 1 before `dev` ([Screening subset](#screening-subset-stage-1-before-dev)) | ≈ $0.16 |
-| `make quality-dev` | `dev` split | ≈ $0.55 |
-| `make quality-test REASON="…"` | `test` split, at milestones | ≈ $0.55 |
+| `make quality-smoke` | Quick test, 3 documents (`ARGS="--profile easy-single"`: easy single-answer questions) | [Tiers](#splits-and-tiers) |
+| `make quality-screen` | Screening run, 6 `dev` documents, stage 1 before `dev` ([Screening subset](#screening-subset-stage-1-before-dev)) | [Tiers](#splits-and-tiers) |
+| `make quality-dev` | `dev` split | [Tiers](#splits-and-tiers) |
+| `make quality-test REASON="…"` | `test` split, at milestones | [Tiers](#splits-and-tiers) |
 | `make quality-compare BASE=… CAND=…` (`compare`) | Says whether the gap between two runs exceeds chance (`SUBSET=screen`: restricts both sides to the screening documents) | $0 |
 | `make quality-publish RUN=…` (`publish`) | Mirrors a recorded run into a LangSmith experiment | $0 |
 | `quiztonic quality reference`, `annotate-items`, `annotate-page [--annotator]`, `belebele-sample`, `pack` | Reference and annotation tools | $0 |
@@ -481,7 +481,7 @@ Configuration measured on 2026-12-03: generation by Claude Haiku 5.5, verificati
 
 | Decision | Recommendation | Cost |
 |---|---|---|
-| **The judge in the bench** | Not by default; turn it on for `dev` when a change affects answer correctness, and for a version's full reference run ([The judge](#the-judge)). | ≈ $4.4 per `dev` run, ≈ $8.7 for `full` |
+| **The judge in the bench** | Not by default; turn it on for `dev` when a change affects answer correctness, and for a version's full reference run ([The judge](#the-judge)). | [Tiers](#splits-and-tiers) |
 | **Checking the judge's teaching criteria** (plausible wrong answers, difficulty) | Reuse the labels of the guessability study for wrong answers, and label a small sample for difficulty, once the easy/medium boundary is settled. | ≈ $1.5 to $2, then ≈ $1 to $1.5 |
 | **Optional:** about ten questions checked by a person | Take them among the 14 low-confidence ones. | $0, about half an hour |
 

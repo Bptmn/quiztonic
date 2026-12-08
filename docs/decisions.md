@@ -4,13 +4,13 @@ The lasting choices still in force, each with its reason and the alternatives se
 
 Identifiers are stable and cited from code, tests and reports:
 
-- **`D-n`**: product decisions (formerly [product §11](product.md#11-decisions-and-trade-offs));
-- **`C-n`**: design choices (formerly [decisions](decisions.md));
+- **`Dn`** (D1, D2…): product decisions (formerly [product §11](product.md#11-decisions-and-trade-offs));
+- **`C-n`**: design choices (formerly DESIGN §22);
 - repository decisions have no number: they are headings in the first section.
 
-On a branch, a new design choice is written `C-60`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
+On a branch, a new design choice is written `C-new`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
 
-Each `D-n` and `C-n` entry gives the date it was decided and, when it changed later, the date of its last change; then the decision, the alternatives set aside and the reason (and, for `D-n`, the trade-off accepted). Section references of the former PRD and DESIGN point to the topic pages listed in [index.md](index.md).
+Each `Dn` and `C-n` entry gives the date it was decided and, when it changed later, the date of its last change; then the decision, the alternatives set aside and the reason (and, for `Dn`, the trade-off accepted). Section references of the former PRD and DESIGN point to the topic pages listed in [index.md](index.md).
 
 ## Repository and way of working
 
@@ -32,7 +32,7 @@ Code, comments, tests, commit messages and every document in the repository are 
 
 - **A guide for people, exhaustive pages for agents.** [`docs/README.md`](README.md) is the page a person reads, short sections with links; the reference pages keep every detail, because the agents that work on the project do better with the many details a classic developer documentation leaves out. [`docs/index.md`](index.md) is the agents' map, which `AGENTS.md` sends them to first.
 - **Each fact on one page,** linked from the others: facts written twice drift apart.
-- **Topic pages rather than two large documents.** The former PRD and DESIGN, over 1,700 lines together, are split into one page per part, so that a task opens only what it needs. Identifiers (`F-n`, `N-n`, `D-n`, `C-n`, `Q-n`) stay as they are.
+- **Topic pages rather than two large documents.** The former PRD and DESIGN, over 1,700 lines together, are split into one page per part, so that a task opens only what it needs. Identifiers (`F-n`, `N-n`, `Dn`, `C-n`, `Q-n`) stay as they are.
 - **The README presents the project, not its author:** what it does, how it works, how quality is measured with its weak points, how to run it, how it is secured.
 
 ### Rules for agents in the repository, generic
@@ -47,7 +47,7 @@ Agent sessions share only what is committed, so the working rules live in `AGENT
 
 Quality decisions (prompts, models, verifier, generation settings) rest on the frozen quality bench, with the cheapest measurement first (replays of stored questions, then a `smoke` run, then `dev`), a decision rule written before the run, and a report with a status line for each conclusion. Paid runs state their estimated cost first.
 
-## Product decisions (`D-n`)
+## Product decisions (`Dn`)
 
 ### D1 — Synchronous API, a single JSON response, no streaming
 
@@ -128,15 +128,15 @@ LangSmith is used for observability and evaluation.
 
 ### D6 — Static API keys from the environment, rate and concurrency limits
 
-*Decided 2026-10-21.*
+*Decided 2026-10-21; limits deferred 2026-12-07.*
 
-Static API keys come from the environment, with rate and concurrency limits.
+Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([OPEN_SOURCE.md](OPEN_SOURCE.md) §5, [status.md](status.md)).
 
 **Alternatives set aside:** keys issued by an admin with a dollar budget per key; open sign-up.
 
 **Why:** simplicity; no database needed.
 
-**Trade-off accepted:** no budget per client key: financial protection rests on the credit limit of the OpenRouter key and on the rate limits (N-25).
+**Trade-off accepted:** no budget per client key: financial protection rests on the credit limit of the OpenRouter key (N-25), and, once a shared instance exists, on the rate limits it will need.
 
 ### D7 — A verifier from another family than the generator, and a blind solver from a third
 
@@ -1336,7 +1336,7 @@ Calibration of the evaluation judge (N-3): `evals/bench/judge_calibration.py`, c
 - **Published:** only the exact key and faithfulness are published as measurements (`CALIBRATED_JUDGE`, [quality-bench.md](quality-bench.md)).
 
 **Alternatives set aside:**
-- The reference's strict rule for the exact key (`../evals/datasets/bench-v1/components/verifier/GUIDE.md` §7).
+- The strict rule of C-26 for the exact key (any undeterminable option rejects the question).
 - Effort `low`.
 - Changing the judge model.
 - Measuring on the reference's own defects only.

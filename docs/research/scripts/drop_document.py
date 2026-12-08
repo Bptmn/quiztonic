@@ -1,4 +1,4 @@
-"""Copy bench run JSONs without one document, for a free paired compare (COST_LEVERS.md section 4).
+"""Copy bench run JSONs without one document, for a free paired compare (cost-levers.md section 4).
 
 Used when an ingestion change (here the OCR, C-36) moved the text of one document only: the copies
 drop that document and the ingestion pin, so `quiztonic quality compare` reads the others.

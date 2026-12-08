@@ -1,6 +1,6 @@
 # Product
 
-This page says **what** QuizTonic does and **why**: summary, problem, goals, non-goals, users, user stories, functional requirements (`F-n`), non-functional requirements (`N-n`), constraints, success metrics, open questions (`Q-n`), phases, glossary and sources. The short version is in [the guide](README.md#what-it-does); the **how** (architecture and code) is on the other reference pages listed in [index.md](index.md). The product decisions (`D-n`) are in [decisions.md](decisions.md), and the changelog of this page (former PRD versions) in [history.md](history.md). Identifiers (`F-n`, `N-n`, `D-n`, `Q-n`, `US-n`, `O-n`) are stable: a removed identifier is never reused. Items marked *(default choice)* are proposals that development may adjust without an explicit decision.
+This page says **what** QuizTonic does and **why**: summary, problem, goals, non-goals, users, user stories, functional requirements (`F-n`), non-functional requirements (`N-n`), constraints, success metrics, open questions (`Q-n`), phases, glossary and sources. The short version is in [the guide](README.md#what-it-does); the **how** (architecture and code) is on the other reference pages listed in [index.md](index.md). The product decisions (`Dn`) are in [decisions.md](decisions.md), and the changelog of this page (former PRD versions) in [history.md](history.md). Identifiers (`F-n`, `N-n`, `Dn`, `Q-n`, `US-n`, `O-n`) are stable: a removed identifier is never reused. Items marked *(default choice)* are proposals that development may adjust without an explicit decision.
 
 Version labels such as "(PRD 0.9)" or "(DESIGN 0.35)" name the version of the former PRD or DESIGN document that introduced a fact; [history.md](history.md) keeps them.
 
@@ -267,7 +267,7 @@ Priorities: **P0** = MVP; **P1** = v1, delivered by the iterations after the MVP
 | N-3 | P1 | **Independent evaluation judge:** different from the pipeline's verifier (another model, or at least another family and another prompt), and calibrated on the annotation reference (N-2). | See the list below the table. |
 | N-4 | P1 | **Evaluation replayable in one command**, producing a report (JSON and Markdown) versioned in the repository. | Two runs on the same configuration give comparable metrics (documented gap). The report states the configuration, the models, the versions and the date. |
 | N-5 | P1 | **Comparison baselines:** (a) naive top-k RAG generation without verification; (b) pipeline without the verification loop (ablation). | The report quantifies the coverage and faithfulness gain over (a) and (b). |
-| N-6 | P1 | **Smoke eval in CI** on every PR: 2 to 3 documents (`smoke` tier of the quality bench, about $0.08), cost capped below $0.50 per run; the PR fails if a threshold is not met. Full evaluation on demand and on a release tag. | Thresholds are defined in the repository (benchmark manifest). Secrets are not exposed to PRs from forks (smoke eval skipped, reported). |
+| N-6 | P1 | **Smoke eval in CI** on every PR: 2 to 3 documents (`smoke` tier of the quality bench, under $0.10), cost capped below $0.50 per run; the PR fails if a threshold is not met. Full evaluation on demand and on a release tag. | Thresholds are defined in the repository (benchmark manifest). Secrets are not exposed to PRs from forks (smoke eval skipped, reported). |
 
 **N-1 requirement, in detail:**
 
@@ -466,7 +466,7 @@ These questions will be settled during development, at the latest at the stated 
 | Q-12 | **Per-option explanation** for multiple-answer questions (why each option is true or false). | Teaching value, cost | Global explanation in the MVP; per-option explanation if the measured extra cost is low | Iteration 1 |
 | Q-14 | **Asynchronous jobs** (`POST /v1/jobs`, then polling or webhook) for PDFs with more than 30 pages to OCR, and for audio. | Synchronous mode (D1), operations (temporary storage, cleanup) | To settle according to integrators' demand; until then, the cap on OCR'd pages (F-35) bounds the processing time. | After v1 |
 | Q-15 | **Truly hard questions (F-10):** a hard question cites two distinct passages of the document, which a free check enforces, but one is usually enough to choose the correct answer; the model-made reference confirms only 8% of them (target threshold: 80%). | Promise of the "hard" level, perceived quality | See the list below the table. | Iteration 1 |
-| Q-16 | **One generator per difficulty level:** give medium or hard questions to a stronger model than the one for easy ones? | Level reached, cost | Not as long as a strong model costs more than the bound of €0.005 (about $0.006) per question: Claude Sonnet 5.5 would cost about €0.027 (about $0.031) per medium question. To review if a cheaper strong model appears or if the bound changes ([research/difficulty-levels.md](research/difficulty-levels.md), §6.6) | Iteration 1 |
+| Q-16 | **One generator per difficulty level:** give medium or hard questions to a stronger model than the one for easy ones? | Level reached, cost | Not as long as a strong model costs more than the bound of about $0.006 per question: Claude Sonnet 5.5 would cost about $0.031 per medium question. To review if a cheaper strong model appears or if the bound changes ([research/difficulty-levels.md](research/difficulty-levels.md), §6.6) | Iteration 1 |
 
 **Q-15 proposal:**
 
@@ -532,6 +532,7 @@ Indicative schedule for 4 to 6 weeks part-time. Each phase ends on a deliverable
 - Egress firewall that forbids the service private networks and the cloud metadata address, required by F-6 before the public opening.
 - Public instance with an OpenRouter credit limit (N-25, Q-1), public traces (N-20), final README (N-24).
 - **Deliverable:** public v1, with README, metrics, benchmark and traces.
+- **Set aside on 2026-12-07:** no public instance for now; the repository is published and testers run QuizTonic on their own machine with their own key. Rate limiting (F-23) and the egress firewall wait for a shared instance ([status.md](status.md)). The smoke eval in CI (N-6) of phase 2 is not done either.
 
 ### Phase 5 — After v1
 
