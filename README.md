@@ -82,30 +82,31 @@ Runs are compared with confidence intervals (`quiztonic quality compare`), a res
 | Cost per delivered question | about $0.002 |
 | Slowest quiz of a run | 81 s on average (target: 90 s) |
 
-**Against a single LLM call** given the whole document and the same rules, condensed ([PLAIN_LLM.md](evals/results/bench-v1/PLAIN_LLM.md), 16 documents, 182 questions, one run per system, 2026-12-08):
+**Against a single LLM call** given the whole document and the product's own rules, assembled from the same rule files as QuizTonic's prompts, plus a final self-review on the verifier's criteria ([PLAIN_LLM.md](evals/results/bench-v1/PLAIN_LLM.md), 16 documents, 182 questions requested, one run per system, 2026-12-08):
 
 | | QuizTonic | Claude Opus 5.5 alone | Claude Haiku 5.5 alone (QuizTonic's generator) | GPT-6 Luna alone | Gemini 3.8 Flash alone |
 |---|---|---|---|---|---|
-| Correct key (judge, 20 questions, ±15 pts) | 95 %¹ | 95 % | 100 % | 100 % | 95 % |
-| Quotes found verbatim | 100 % | 100 % | 99.6 % | 99.0 % | 93.8 % |
-| Questions failing the product's checks | 0 / 182² | 6 / 182 | 2 / 182 | 8 / 182 | 28 / 182 |
-| Document coverage | **94 %** | 86 % | 74 % | 84 % | 72 % |
-| Right answer in first position (chance: 25 %) | 16 % | 19 % | 39 % | 87 % | 24 % |
-| Right answer = longest option | **33 %** | 49 % | 62 % | 53 % | 38 % |
-| Guessable from the options alone (no document) | 84 % | 78 % | 81 % | 85 % | 81 % |
-| Cost per question | $0.0023 | $0.019 | $0.0007 | $0.0003 | $0.0048 |
+| Questions delivered that pass the product's checks | **182 / 182**¹ | 160 / 182 | 117 / 182 | 165 / 182 | 157 / 182 |
+| Correct key (judge, 20 questions, ±15 pts) | 95 %² | 100 % | 95 % | 100 % | not judged³ |
+| Quotes found verbatim | 100 % | 100 % | 99 % | 97.5 % | 94 % |
+| Document coverage | **94 %** | 86 % | 77 % | 80 % | 76 % |
+| Right answer in first position (chance: 25 %) | 16 % | 20 % | 23 % | 49 % | 33 % |
+| Right answer = longest option | **33 %** | 41 % | 44 % | 47 % | 41 % |
+| Guessable from the options alone (no document) | 84 % | 75 % | 84 % | 84 % | 76 % |
+| Cost per delivered question | $0.0023 | $0.028 | $0.0013 | $0.0005 | $0.0060 |
+| Mean / slowest time per quiz (95th percentile) | 43 s / 59 s | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
 
-Bold: a gap larger than the noise of one run (about ±6 points) against every plain model. QuizTonic: run of 2026-12-07 with the current default settings. Plain Haiku, GPT-6 Luna and Gemini Flash: 2026-12-04. ¹ The judge was not re-run on the current QuizTonic run: 95 % is from the 2026-12-04 run (`243cce92_nojudge-3`). ² This is by design: a question that fails the checks is rewritten or dropped, never delivered.
+Bold: a gap larger than the noise of one run (about ±6 points) against every plain model. QuizTonic: run of 2026-12-07 with the current default settings, no new generation. ¹ By design: a question that fails the checks is rewritten or dropped. A plain model's count also loses the documents it failed: Haiku 3 and Opus 1, all among the longest, where one answer of 20 questions with a self-review ran out of output room. ² Not re-judged: 95 % is from the 2026-12-04 run (`243cce92_nojudge-3`). ³ Left out to stay within the measurement budget.
 
 What this says:
-- **Coverage:** QuizTonic plans one question per part of the document, so it covers 94 % of it. A model on its own, even Opus, lingers on some parts and skips others.
-- **Fewer answer clues:** QuizTonic shuffles the options and checks that the right answer does not stand out by its length. On their own, models often make the right answer the longest option, half the time or more, except Gemini Flash.
-- **Guarantees:** every delivered question passes the product's checks: real quotes and two passages behind each hard question. Weaker models miss them often (Gemini Flash: 28 failures) and even Opus misses some (6). QuizTonic's own generator, Haiku, gets its questions filtered the same way.
-- **Cost:** QuizTonic costs about 8 times less than Opus alone, and about 3 times more than its own generator called once.
+- **Every question meets the product's guarantees.** Each one has real quotes, two separate passages behind every hard question, and its full count. On their own, models miss these on 9 to 36 % of the questions. Even Opus loses one long document entirely, and Haiku, QuizTonic's own generator, three.
+- **Coverage:** QuizTonic plans one question per part of the document and covers 94 % of it. On its own, even Opus with the full rules lingers on some parts and skips others (86 %).
+- **Fewer length clues:** with the product's rules, models make the right answer the longest option less often than before (41 to 47 %), but still more than QuizTonic (33 %).
+- **Speed and cost:** QuizTonic is faster: 43 s per quiz on average, against 63 to 110 s for a plain model given the full rules. It costs about 12 times less than Opus alone, and about twice as much as its own generator called once.
 
 What it does not show:
-- **Correct answers:** with good instructions, every model writes correct, well-cited questions, so the judge on 20 questions sees no gap. Whether verification makes answers more correct is **not proven**.
-- **Guessability:** a model that sees only the options, with no document, finds the right answer about 8 times in 10 for every system, QuizTonic included. This is the only proxy we have for plausible distractors, and it shows no edge.
+- **Correct answers:** with the full rules, every model writes correct, well-cited questions, so the judge on 20 questions sees no gap. Whether verification makes answers more correct is **not proven**.
+- **Guessability, where QuizTonic is behind:** a model that sees only the options, with no document, finds the right answer 84 % of the time on QuizTonic's questions. On the plain questions of Opus and Gemini Flash it finds it 75 to 76 % of the time, a gap a little beyond the noise. This is the only proxy we have for plausible distractors, and it favours the frontier model.
 
 **Known weaknesses**, measured:
 

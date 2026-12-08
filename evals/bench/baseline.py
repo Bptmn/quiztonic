@@ -6,7 +6,7 @@ QuizTonic reads, ``pins.ingestion``), the same count, difficulty and type mix as
 tier, literal citations, and the product's own generation rules: ``baseline_prompt.md`` includes
 the rule fragments of ``llm/prompts/rules/`` that the generation prompts are assembled from, the
 rules the product's default settings append (``system_sections``, such as deciding quotes), and a
-self-review against the verifier's criteria (``llm/prompts/verify/``), C-new. Nothing is checked or
+self-review against the verifier's criteria (``llm/prompts/verify/``), C-59. Nothing is checked or
 retried by the pipeline: what comes back is what a user would get from one well-guided call.
 
 The answer is turned into the benchmark's report format (``SuiteReport``, questions included),
@@ -145,7 +145,7 @@ PRODUCT_SECTIONS = "$product_sections"
 
 
 def product_sections(settings: GenerationSettings | None = None) -> str:
-    """The rules the product's generation settings append to its system prompt (C-new).
+    """The rules the product's generation settings append to its system prompt (C-59).
 
     The product's defaults unless ``settings`` is given. ``hard_grid`` changes the generator's
     output schema, which the baseline's single call does not have: it is refused.

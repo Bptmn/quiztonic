@@ -7,7 +7,7 @@ traces carry, so that a measurement always says which prompt text it measured.
 Rules shared by several prompts live once, as fragments in ``llm/prompts/rules/`` (generation
 rules) and ``llm/prompts/verify/`` (verifier criteria). A line ``@include rules/stem`` is replaced
 by that fragment's text, before anything else, so the version hashes the assembled text: moving a
-rule into a fragment leaves the prompt, and its version, unchanged (C-new). The plain-model
+rule into a fragment leaves the prompt, and its version, unchanged (C-59). The plain-model
 baseline assembles its prompt from the same fragments.
 """
 

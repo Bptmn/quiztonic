@@ -147,7 +147,7 @@ def _cacheable(ctx: GenerationContext, messages: list[BaseMessage]) -> list[Base
 def system_rule_names(settings: GenerationSettings) -> list[SystemRule]:
     """The rule fragments the settings append to the generation system prompt, in order.
 
-    The plain-model baseline appends the same ones (C-new), so a setting turned on reaches both.
+    The plain-model baseline appends the same ones (C-59), so a setting turned on reaches both.
     """
     names: list[SystemRule] = []
     if settings.easy_distractors:  # C-43

@@ -1416,6 +1416,24 @@ Calibration of the evaluation judge (N-3): `evals/bench/judge_calibration.py`, c
 - The judge costs $0.024 per question, hence a sample.
 - `compare` and the history assume the same system up to configuration.
 
+#### C-59 — The plain-model prompt is assembled from the product's rule fragments
+
+*Decided 2026-12-08. Amends C-35: the plain model gets the product's full rules, not a condensed copy.*
+
+- The generation rules live once, as fragments in `llm/prompts/rules/`, and the verifier criteria shared with the plain model in `llm/prompts/verify/`. A prompt includes a fragment with an `@include rules/<name>` line (`llm/prompts.py`, `expand`). The generation prompts (single and batch) and the verification prompt are assembled from them.
+- A prompt's version hashes its assembled text. Moving a rule into a fragment leaves the prompt byte-identical and its version unchanged; `tests/unit/test_prompt_fragments.py` pins the assembled text.
+- The plain-model prompt (`evals/bench/baseline_prompt.md`) includes every rule fragment, the fragments the product's default generation settings append (`generation.generator.system_sections`: deciding quotes, C-55, today), and a final self-review on the verifier's criteria. A test fails if a fragment is missing. Its version, recorded in every baseline report, hashes the assembled text.
+- The product's own verification, blind check and regeneration stay out of the plain arm: what they add is what the comparison measures.
+
+**Alternatives set aside:**
+- Keep a hand-written condensed copy: it had drifted to about 500 words against about 2,300, without deciding quotes or most of the distractor rules, which made the plain arm weaker than it should be.
+- Generate the plain prompt by concatenating whole product prompt files: their per-slot framing (passages, slots, previous attempt) does not apply to a whole document.
+- Include the rules the product leaves off by default (easy distractors, hard grid): the plain arm gets what the product applies, no more. The hard grid also changes the output schema, so the baseline refuses it.
+
+**Why:**
+- A fair baseline is the strongest single call built from the same rule source, with the equivalence checkable by a test; the pipeline's gain over it is then the ablation of plan, verification and regeneration.
+- One source also removes the duplication between `generation.md` and `generation_batch.md`.
+
 #### C-37 — Two benches named by what they test: the quality bench and the reading bench
 
 *Decided 2026-12-04.*

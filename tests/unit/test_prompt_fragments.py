@@ -1,4 +1,4 @@
-"""Shared rule fragments (C-new): one source for the product prompts and the plain-LLM baseline."""
+"""Shared rule fragments (C-59): one source for the product prompts and the plain-LLM baseline."""
 
 import hashlib
 from importlib import resources

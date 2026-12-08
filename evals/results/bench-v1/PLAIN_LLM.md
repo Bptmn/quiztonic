@@ -1,8 +1,74 @@
 # QuizTonic against a plain model (bench-v1 benchmark, development split)
 
-> **Status as of 2026-12-08:** up to date. Claude Opus 5.5 was added as a plain model and the QuizTonic column was refreshed from the run of the current default settings (`2026-12-07_dev_f529e94b_nojudge`); see "2026-12-08 update" below. The 2026-12-04 sections stay as they were measured. Redo the comparison only if the generation rules or models change ([C-35](../../../docs/decisions.md)).
+> **Status as of 2026-12-08 (second pass):** up to date. The plain models now get the product's full generation rules, assembled from the same rule files as QuizTonic's prompts, plus a self-review on the verifier's criteria (C-59). All four plain models were re-measured with that prompt; see "Plain models with the product's full rules" below. The sections after it used a hand-written condensed prompt (about 500 words against about 2,300) and are **superseded**, kept as history. Redo the comparison when the generation rules or models change ([C-35](../../../docs/decisions.md)).
 
-## 2026-12-08 update: Claude Opus 5.5 alone, QuizTonic refreshed
+## Plain models with the product's full rules (2026-12-08)
+
+*Measured on 2026-12-08: 16 documents, 182 questions requested, one pass per plain model, judge on 20 questions for Opus, Haiku and GPT-6 Luna. QuizTonic: the run of the current default settings, `2026-12-07_dev_f529e94b_nojudge`, with no new generation.*
+
+### What changed in the plain arm
+
+On 2026-12-04, and in the first 2026-12-08 pass, the plain model got `evals/bench/baseline_prompt.md`, a hand-written condensed copy of the rules: about 500 words against about 2,300 for QuizTonic's generator. It had drifted. It lacked the deciding-quotes rule (C-55, on by default), most of the distractor rules (rules 2 and 7 of `generation.md`), and any check of the verifier's criteria. The plain arm was weaker than it should have been, which flattered QuizTonic.
+
+Since C-59 the rules live once, as fragments in `src/quiztonic/llm/prompts/rules/`. QuizTonic's generation prompts are assembled from them, byte-identical to before, so no prompt version moved. The plain prompt (`f9b876e2aa9d`, about 2,100 words) includes the following:
+- every rule fragment;
+- the rules the product's default settings append (deciding quotes; the easy-distractor rule is off in the product, so it is off here too);
+- a final self-review on the verifier's criteria (`prompts/verify/`).
+
+A test fails if a product rule is missing. What stays out is what QuizTonic adds around a call: the coverage plan, the deterministic checks, verification by a second model, the blind check and regeneration. The comparison measures exactly that.
+
+### In short
+
+- **The full rules help the plain models on clues, not on reliability.** The right answer is the longest option less often (41 to 47 %, against 38 to 62 % before), and in first position less often for GPT-6 Luna (49 % against 87 %). Opus and Gemini Flash write less guessable questions (75 and 76 % guessable from the options alone, against 84 % for QuizTonic).
+- **But a single long call gets fragile.** With 20 questions and a self-review, Haiku ran out of output room on the 3 longest documents and Opus on one: those quizzes came back unreadable (`ModelOutputError`, at the 32,000-token output cap kept from C-35). Haiku delivers 120 questions out of 182, Opus 162.
+- **The product's checks still catch what a single call gets wrong.** Delivered questions that pass them: Opus 160 of 182, GPT-6 Luna 165, Gemini Flash 157, Haiku 117; QuizTonic 182 by design. The failures are hard questions resting on one passage (2 to 4 per model), quotes not found or straddling two passages (GPT-6 Luna 11, Gemini Flash 23, Haiku 2), and Haiku's two malformed questions.
+- **Coverage stays QuizTonic's clearest edge:** 94 % against 86 % for Opus and 76 to 80 % for the others.
+- **Correct answers: no gap seen.** The judge confirms 20/20 keys for Opus and GPT-6 Luna, and 19/20 for Haiku (one question of `mini-fr-revolution-francaise`, wrong and badly cited). QuizTonic stands at 95 %, on its 2026-12-04 run. With ±15 points on 20 questions, only a large gap would show.
+- **Guessability, where QuizTonic is behind.** QuizTonic is at 84 %, and so are Haiku and GPT-6 Luna; Opus is at 75 % and Gemini Flash at 76 %. The gap with Opus (9 points) is a little beyond the noise of one test (about ±6 points). It is the only proxy for plausible distractors (the judge is calibrated for exact key and faithfulness only, C-28), and it says a frontier model given the same rules writes harder-to-guess options than QuizTonic's Haiku pipeline.
+- **Cost and time:** Opus costs $0.028 per delivered question, 12 times QuizTonic ($0.0023). Haiku alone costs $0.0013, GPT-6 Luna $0.0005, Gemini Flash $0.0060. With the full rules every plain model is slower than QuizTonic: 63 to 110 s on average per quiz against 43 s, and up to 215 s at the 95th percentile for Opus.
+
+**What it means for QuizTonic.** Against a plain model given exactly its rules, QuizTonic's measured value is reliability and coverage, not answer correctness:
+- every question meets the guarantees, and the full count arrives on long documents;
+- the whole document is covered;
+- fewer length clues;
+- faster, and far cheaper than a frontier model.
+
+It does not write less guessable options than a frontier model with the same rules; distractor quality is where a stronger generator would help. Whether verification makes answers more correct is still not shown.
+
+### Table
+
+Raw table: `baselines/2026-12-08_dev_comparison.md` (`quiztonic quality baseline-compare`).
+
+| Measure | QuizTonic (run `f529e94b_nojudge`, 2026-12-07) | Opus 5.5 alone | Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
+|---|---|---|---|---|---|
+| Failed documents | 0/16 | 1/16 | 3/16 | 0/16 | 0/16 |
+| Questions delivered | 182/182 | 162/182 | 120/182 | 180/182 | 182/182 |
+| Compliant with the product's checks | 182/182 (100 %) | 160/182 (88 %) | 117/182 (64 %) | 165/182 (91 %) | 157/182 (86 %) |
+| Citations found verbatim | 100 % | 100 % | 99.0 % | 97.5 % | 94.1 % |
+| Exact key (calibrated judge, 20 q.) | 95 % (19/20, CI 76-99 %), 2026-12-04 run `243cce92_nojudge-3`, not re-judged | 100 % (CI 84-100 %) | 95 % (19/20, CI 76-99 %) | 100 % (CI 84-100 %) | not judged |
+| Citation faithfulness (calibrated judge, 20 q.) | 100 % (2026-12-04 run, as above) | 100 % | 95 % (19/20) | 100 % | not judged |
+| Document coverage | 94.0 % | 85.7 % | 77.1 % | 79.5 % | 76.0 % |
+| Right answer in 1st position (chance: 25 %) | 15.9 % | 19.5 % | 22.5 % | 48.9 % | 32.6 % |
+| Right answer = longest option | 33.3 % | 40.7 % | 43.8 % | 46.6 % | 40.7 % |
+| Difficulty and type mix respected | (guaranteed by the plan) | 15/16 | 12/16 | 13/16 | 14/16 |
+| Guessable from the options alone (gpt-oss-120b, shuffled options) | 84.1 % | 74.7 % | 84.2 % | 84.4 % | 76.4 % |
+| Cost per delivered question | $0.0023 | $0.0282 | $0.0013 | $0.0005 | $0.0060 |
+| Spent on the split (failed calls included) | $0.43 | $5.32 | $0.22 | $0.09 | $1.09 |
+| Mean / p95 time per quiz | 43 s / 59 s | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
+
+### Method and caveats
+
+- **Plain models:** `quiztonic quality baseline --tier dev --model anthropic/claude-opus-5.5 --model anthropic/claude-haiku-5.5 --model openai/gpt-6-luna --model google/gemini-3.8-flash --budget-usd 7.6`, prompt `f9b876e2aa9d`, temperature 0.7, model default reasoning, at most 32,000 output tokens (unchanged from C-35), no retry, no cache hit. Files: `baselines/2026-12-08_dev_*_{f84e0b8e,10e70b36,49df5d96,9f65d3d5}.*`.
+- **Failed documents:** all four are 20-question documents (`long-fr-maspero-egyptologie` for Opus and Haiku, `long-fr-thiers-revolution` and `long-en-ball-great-astronomers` for Haiku). The answer did not parse; its cost is counted in the spend. A higher output cap might rescue them, at a higher price: not tried, so the plain arm keeps the 2026-12-04 settings.
+- **Guessable tests:** `quiztonic answer-check --model openai/gpt-oss-120b --seed 0`, one per plain model (`2026-12-08_answer_openai-gpt-oss-120b_{e18963f1,6bdf74b0,528d0b7e,dfe6d1a2}`) and on the QuizTonic run (`8b81bc0c`). Each reads only the delivered questions: Haiku's 84 % is over 120 questions.
+- **Judge:** `quiztonic quality baseline-judge --sample 20 --seed 0`, calibrated configuration, for Opus, Haiku and GPT-6 Luna. Gemini Flash was not judged to stay within the measurement cap ($8.5). Its condensed-prompt figures (85 % faithful) are history, not a measure of this prompt. QuizTonic was not re-judged.
+- **Text read:** the plain models read text `c0b903afcfd4` and QuizTonic `2eb088c123fa`. Only `dinum-fr-guide-ia-agents` differs: QuizTonic reads its image-only pages by OCR.
+- **One pass per system:** conclusions concern gaps above about 6 points (coverage, clues, guessability) or 15 points (judge).
+- **Actual spend for this pass:** plain generation $6.73 (Opus $5.32, Gemini Flash $1.09, Haiku $0.22, GPT-6 Luna $0.09), guessable tests $0.15, judge $1.38 (Opus $0.48, Haiku $0.51, GPT-6 Luna $0.39). **Total: $8.25.** With the first pass ($4.01), the task cost **$12.26**.
+
+## Superseded: 2026-12-08 first pass, Claude Opus 5.5 with the condensed prompt
+
+> **Superseded** by the full-rules measurement above: same day, same QuizTonic run, but the plain model got the old condensed prompt (`fb259094ea27`).
 
 *Measured on 2026-12-08: same 16 documents and 182 questions, one pass for Opus, judge on 20 Opus questions. The QuizTonic column now comes from the run of the current default settings, with no new generation.*
 
@@ -18,7 +84,7 @@
 
 ### Table
 
-Raw table: `baselines/2026-12-08_dev_comparison.md` (`quiztonic quality baseline-compare`).
+Raw table: `baselines/2026-12-08_dev_comparison_condensed-prompt.md` (`quiztonic quality baseline-compare`).
 
 | Measure | QuizTonic (run `f529e94b_nojudge`, 2026-12-07) | Opus 5.5 alone | Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
 |---|---|---|---|---|---|
@@ -49,7 +115,9 @@ The Haiku, GPT-6 Luna and Gemini Flash columns are the 2026-12-04 measurements, 
 - **One pass per system:** conclusions concern gaps above about 6 points (coverage, length) or 15 points (judge).
 - **Actual spend (2026-12-08):** Opus generation $3.47, guessable tests $0.11 ($0.05 + $0.06), judge $0.43. **Total: $4.01**, for an estimate of $6.3 (the estimate deliberately overstates reasoning tokens).
 
-## The 2026-12-04 comparison
+## Superseded: the 2026-12-04 comparison (condensed prompt)
+
+> **Superseded** by the full-rules measurement at the top: the plain models got the old condensed prompt (`fb259094ea27`), without deciding quotes, most of the distractor rules or a self-review.
 
 *Measured on 2026-12-04: 16 documents, 182 questions, one pass per system, judge on 20 questions per system.*
 
