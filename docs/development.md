@@ -17,6 +17,7 @@ N-22.
 | Contract | versioned snapshot of `openapi.json`; CI fails if it differs from the generated schema (F-18) | pytest |
 | Network | embeddings adapter, cost present or absent; reading of web pages ([ingestion.md](ingestion.md#web-pages)): the corpus's 33 URLs to refuse (`files/web/ssrf_urls.txt`), redirects, DNS rebinding, connection to the checked address, compression and gzip bomb, timeouts; extraction without any network access | respx (`using="httpcore"` for web pages), fake httpcore transport, injected resolver |
 | Benchmark | data freeze (`SHA256SUMS`, core), licences, splits, ingestion fingerprint of the committed files; statistics, comparison, annotation, variants on a temporary benchmark | pytest, `tests/unit/test_bench_*.py` |
+| Documentation | every relative link and `#anchor` in the repository's Markdown resolves (`test_docs_links.py`, GitHub-style heading slugs; frozen datasets and other worktrees skipped); the variables table of [configuration.md](configuration.md) lists every setting of `config.py`, and only those (`test_configuration_doc.py`) | pytest, standard library only |
 
 Tests call no real model. Evaluation, which does, is a separate command (smoke eval in CI in P1, N-6).
 
