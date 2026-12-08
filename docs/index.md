@@ -34,7 +34,7 @@ Each fact lives on one page; other pages link to it rather than repeat it.
 | [OPEN_SOURCE.md](OPEN_SOURCE.md) | Making the repository public and getting it tried: the publication decisions, blockers, security checks before opening, the GitHub settings left to the maintainer | Prepare or check the publication, or anything a public repository changes |
 | [tester-guide.md](tester-guide.md) | Step-by-step guide for a non-developer: OpenRouter key, run the demo, review mode, send feedback without sharing documents | Try QuizTonic, or send someone the link |
 | [research/*.md](research/) | Studies, each opening with a status line: formats, OCR, benchmark strategy, guessability, cost levers, quality phase, difficulty levels, citations, latency, LangSmith… | Know what was tried, measured and concluded on a topic |
-| [archive/](archive/) | The 2026-12-04 project review, and the publication audit once the repository is public (until then [OPEN_SOURCE.md](OPEN_SOURCE.md), still in use): history only, never re-executed | Trace an old decision back to its work |
+| [archive/](archive/) | The project reviews of 2026-12-04 and 2026-12-08, and the publication audit once the repository is public (until then [OPEN_SOURCE.md](OPEN_SOURCE.md), still in use): history only, never re-executed | Trace an old decision back to its work |
 
 Outside `docs/`:
 
