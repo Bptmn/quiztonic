@@ -4,7 +4,7 @@
 
 ## Plain models with the product's full rules (2026-12-08)
 
-*Measured on 2026-12-08: 16 documents, 182 questions requested, one pass per plain model, judge on 20 questions for Opus, Haiku and GPT-6 Luna. QuizTonic: the run of the current default settings, `2026-12-07_dev_f529e94b_nojudge`, with no new generation.*
+*Measured on 2026-12-08: 16 documents, 182 questions requested, one pass per plain model, judge on 20 questions per plain model. QuizTonic: the run of the current default settings, `2026-12-07_dev_f529e94b_nojudge`, with no new generation.*
 
 ### What changed in the plain arm
 
@@ -23,7 +23,7 @@ A test fails if a product rule is missing. What stays out is what QuizTonic adds
 - **But a single long call gets fragile.** With 20 questions and a self-review, Haiku ran out of output room on the 3 longest documents and Opus on one: those quizzes came back unreadable (`ModelOutputError`, at the 32,000-token output cap kept from C-35). Haiku delivers 120 questions out of 182, Opus 162.
 - **The product's checks still catch what a single call gets wrong.** Delivered questions that pass them: Opus 160 of 182, GPT-6 Luna 165, Gemini Flash 157, Haiku 117; QuizTonic 182 by design. The failures are hard questions resting on one passage (2 to 4 per model), quotes not found or straddling two passages (GPT-6 Luna 11, Gemini Flash 23, Haiku 2), and Haiku's two malformed questions.
 - **Coverage stays QuizTonic's clearest edge:** 94 % against 86 % for Opus and 76 to 80 % for the others.
-- **Correct answers: no gap seen.** The judge confirms 20/20 keys for Opus and GPT-6 Luna, and 19/20 for Haiku (one question of `mini-fr-revolution-francaise`, wrong and badly cited). QuizTonic stands at 95 %, on its 2026-12-04 run. With ±15 points on 20 questions, only a large gap would show.
+- **Correct answers: no gap seen.** The judge confirms 20/20 keys for Opus and GPT-6 Luna, and 19/20 for Haiku (one question of `mini-fr-revolution-francaise`, wrong and badly cited) and Gemini Flash (one of `long-fr-thiers-revolution`). Gemini Flash is still the weakest on quotes: 18/20 judged faithful (`zenodo-en-metadata-guide`, `dinum-fr-guide-ia-agents`). QuizTonic stands at 95 %, on its 2026-12-04 run. With ±15 points on 20 questions, only a large gap would show.
 - **Guessability, where QuizTonic is behind.** QuizTonic is at 84 %, and so are Haiku and GPT-6 Luna; Opus is at 75 % and Gemini Flash at 76 %. The gap with Opus (9 points) is a little beyond the noise of one test (about ±6 points). It is the only proxy for plausible distractors (the judge is calibrated for exact key and faithfulness only, C-28), and it says a frontier model given the same rules writes harder-to-guess options than QuizTonic's Haiku pipeline.
 - **Cost and time:** Opus costs $0.028 per delivered question, 12 times QuizTonic ($0.0023). Haiku alone costs $0.0013, GPT-6 Luna $0.0005, Gemini Flash $0.0060. With the full rules every plain model is slower than QuizTonic: 63 to 110 s on average per quiz against 43 s, and up to 215 s at the 95th percentile for Opus.
 
@@ -45,8 +45,8 @@ Raw table: `baselines/2026-12-08_dev_comparison.md` (`quiztonic quality baseline
 | Questions delivered | 182/182 | 162/182 | 120/182 | 180/182 | 182/182 |
 | Compliant with the product's checks | 182/182 (100 %) | 160/182 (88 %) | 117/182 (64 %) | 165/182 (91 %) | 157/182 (86 %) |
 | Citations found verbatim | 100 % | 100 % | 99.0 % | 97.5 % | 94.1 % |
-| Exact key (calibrated judge, 20 q.) | 95 % (19/20, CI 76-99 %), 2026-12-04 run `243cce92_nojudge-3`, not re-judged | 100 % (CI 84-100 %) | 95 % (19/20, CI 76-99 %) | 100 % (CI 84-100 %) | not judged |
-| Citation faithfulness (calibrated judge, 20 q.) | 100 % (2026-12-04 run, as above) | 100 % | 95 % (19/20) | 100 % | not judged |
+| Exact key (calibrated judge, 20 q.) | 95 % (19/20, CI 76-99 %), 2026-12-04 run `243cce92_nojudge-3`, not re-judged | 100 % (CI 84-100 %) | 95 % (19/20, CI 76-99 %) | 100 % (CI 84-100 %) | 95 % (19/20, CI 76-99 %) |
+| Citation faithfulness (calibrated judge, 20 q.) | 100 % (2026-12-04 run, as above) | 100 % | 95 % (19/20) | 100 % | 90 % (18/20, CI 70-97 %) |
 | Document coverage | 94.0 % | 85.7 % | 77.1 % | 79.5 % | 76.0 % |
 | Right answer in 1st position (chance: 25 %) | 15.9 % | 19.5 % | 22.5 % | 48.9 % | 32.6 % |
 | Right answer = longest option | 33.3 % | 40.7 % | 43.8 % | 46.6 % | 40.7 % |
@@ -61,10 +61,10 @@ Raw table: `baselines/2026-12-08_dev_comparison.md` (`quiztonic quality baseline
 - **Plain models:** `quiztonic quality baseline --tier dev --model anthropic/claude-opus-5.5 --model anthropic/claude-haiku-5.5 --model openai/gpt-6-luna --model google/gemini-3.8-flash --budget-usd 7.6`, prompt `f9b876e2aa9d`, temperature 0.7, model default reasoning, at most 32,000 output tokens (unchanged from C-35), no retry, no cache hit. Files: `baselines/2026-12-08_dev_*_{f84e0b8e,10e70b36,49df5d96,9f65d3d5}.*`.
 - **Failed documents:** all four are 20-question documents (`long-fr-maspero-egyptologie` for Opus and Haiku, `long-fr-thiers-revolution` and `long-en-ball-great-astronomers` for Haiku). The answer did not parse; its cost is counted in the spend. A higher output cap might rescue them, at a higher price: not tried, so the plain arm keeps the 2026-12-04 settings.
 - **Guessable tests:** `quiztonic answer-check --model openai/gpt-oss-120b --seed 0`, one per plain model (`2026-12-08_answer_openai-gpt-oss-120b_{e18963f1,6bdf74b0,528d0b7e,dfe6d1a2}`) and on the QuizTonic run (`8b81bc0c`). Each reads only the delivered questions: Haiku's 84 % is over 120 questions.
-- **Judge:** `quiztonic quality baseline-judge --sample 20 --seed 0`, calibrated configuration, for Opus, Haiku and GPT-6 Luna. Gemini Flash was not judged to stay within the measurement cap ($8.5). Its condensed-prompt figures (85 % faithful) are history, not a measure of this prompt. QuizTonic was not re-judged.
+- **Judge:** `quiztonic quality baseline-judge --sample 20 --seed 0`, calibrated configuration, one sample per plain model. Gemini Flash was judged last, at Baptiste's request beyond the $8.5 cap. QuizTonic was not re-judged.
 - **Text read:** the plain models read text `c0b903afcfd4` and QuizTonic `2eb088c123fa`. Only `dinum-fr-guide-ia-agents` differs: QuizTonic reads its image-only pages by OCR.
 - **One pass per system:** conclusions concern gaps above about 6 points (coverage, clues, guessability) or 15 points (judge).
-- **Actual spend for this pass:** plain generation $6.73 (Opus $5.32, Gemini Flash $1.09, Haiku $0.22, GPT-6 Luna $0.09), guessable tests $0.15, judge $1.38 (Opus $0.48, Haiku $0.51, GPT-6 Luna $0.39). **Total: $8.25.** With the first pass ($4.01), the task cost **$12.26**.
+- **Actual spend for this pass:** plain generation $6.73 (Opus $5.32, Gemini Flash $1.09, Haiku $0.22, GPT-6 Luna $0.09), guessable tests $0.15, judge $1.89 (Opus $0.48, Haiku $0.51, GPT-6 Luna $0.39, Gemini Flash $0.51). **Total: $8.77.** With the first pass ($4.01), the task cost **$12.78**.
 
 ## Superseded: 2026-12-08 first pass, Claude Opus 5.5 with the condensed prompt
 

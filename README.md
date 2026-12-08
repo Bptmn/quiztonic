@@ -87,7 +87,7 @@ Runs are compared with confidence intervals (`quiztonic quality compare`), a res
 | | QuizTonic | Claude Opus 5.5 alone | Claude Haiku 5.5 alone (QuizTonic's generator) | GPT-6 Luna alone | Gemini 3.8 Flash alone |
 |---|---|---|---|---|---|
 | Questions delivered that pass the product's checks | **182 / 182**¹ | 160 / 182 | 117 / 182 | 165 / 182 | 157 / 182 |
-| Correct key (judge, 20 questions, ±15 pts) | 95 %² | 100 % | 95 % | 100 % | not judged³ |
+| Correct key (judge, 20 questions, ±15 pts) | 95 %² | 100 % | 95 % | 100 % | 95 % |
 | Quotes found verbatim | 100 % | 100 % | 99 % | 97.5 % | 94 % |
 | Document coverage | **94 %** | 86 % | 77 % | 80 % | 76 % |
 | Right answer in first position (chance: 25 %) | 16 % | 20 % | 23 % | 49 % | 33 % |
@@ -96,7 +96,7 @@ Runs are compared with confidence intervals (`quiztonic quality compare`), a res
 | Cost per delivered question | $0.0023 | $0.028 | $0.0013 | $0.0005 | $0.0060 |
 | Mean / slowest time per quiz (95th percentile) | 43 s / 59 s | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
 
-Bold: a gap larger than the noise of one run (about ±6 points) against every plain model. QuizTonic: run of 2026-12-07 with the current default settings, no new generation. ¹ By design: a question that fails the checks is rewritten or dropped. A plain model's count also loses the documents it failed: Haiku 3 and Opus 1, all among the longest, where one answer of 20 questions with a self-review ran out of output room. ² Not re-judged: 95 % is from the 2026-12-04 run (`243cce92_nojudge-3`). ³ Left out to stay within the measurement budget.
+Bold: a gap larger than the noise of one run (about ±6 points) against every plain model. QuizTonic: run of 2026-12-07 with the current default settings, no new generation. ¹ By design: a question that fails the checks is rewritten or dropped. A plain model's count also loses the documents it failed: Haiku 3 and Opus 1, all among the longest, where one answer of 20 questions with a self-review ran out of output room. ² Not re-judged: 95 % is from the 2026-12-04 run (`243cce92_nojudge-3`).
 
 What this says:
 - **Every question meets the product's guarantees.** Each one has real quotes, two separate passages behind every hard question, and its full count. On their own, models miss these on 9 to 36 % of the questions. Even Opus loses one long document entirely, and Haiku, QuizTonic's own generator, three.

@@ -16,6 +16,6 @@
 | Mean time per quiz | 43 s | 105 s | 99 s | 63 s | 110 s |
 | p95 time per quiz | 59 s | 215 s | 140 s | 93 s | 181 s |
 | Guessable without the document (options only) | 84.1% | 74.7% | 84.2% | 84.4% | 76.4% |
-| Exact key (calibrated judge) | - | 100% (20/20, CI 84%-100%) | 95% (19/20, CI 76%-99%) | 100% (20/20, CI 84%-100%) | - |
-| Citation faithfulness (calibrated judge) | - | 100% (20/20, CI 84%-100%) | 95% (19/20, CI 76%-99%) | 100% (20/20, CI 84%-100%) | - |
+| Exact key (calibrated judge) | - | 100% (20/20, CI 84%-100%) | 95% (19/20, CI 76%-99%) | 100% (20/20, CI 84%-100%) | 95% (19/20, CI 76%-99%) |
+| Citation faithfulness (calibrated judge) | - | 100% (20/20, CI 84%-100%) | 95% (19/20, CI 76%-99%) | 100% (20/20, CI 84%-100%) | 90% (18/20, CI 70%-97%) |
 | Read text (ingestion fingerprint) | `2eb088c123fa` | `c0b903afcfd4` | `c0b903afcfd4` | `c0b903afcfd4` | `c0b903afcfd4` |
