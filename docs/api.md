@@ -2,13 +2,13 @@
 
 The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key authentication, and the review mode of the `/demo` test page. The live contract is served at `/docs` and `/openapi.json`, and a snapshot test guards it. For a short tour, read [API and demo page](README.md#api-and-demo-page) in the guide first.
 
-> Formerly `DESIGN.md` §12: 12.1 → [Endpoints](#endpoints), 12.2 → [Request](#request), 12.3 → [Response](#response), 12.4 → [Errors](#errors), 12.5 → [Authentication](#authentication), 12.6 → [Demo page review mode](#demo-page-review-mode). Identifiers: `F-n`, `N-n`, `Q-n`, `US-n` are in [product.md](product.md); `D-n` and `C-n` in [decisions.md](decisions.md).
+> Identifiers: `F-n`, `N-n`, `Q-n`, `US-n` are in [product.md](product.md); `Dn` and `C-n` in [decisions.md](decisions.md).
 
 ## Endpoints
 
 | Method and path | Body | Role |
 |---|---|---|
-| `POST /v1/quizzes` | `application/json`: `{source, options}` | Generation from text, Markdown or a web page by its address (v0.35, [ingestion.md](ingestion.md#web-pages)) |
+| `POST /v1/quizzes` | `application/json`: `{source, options}` | Generation from text, Markdown or a web page by its address ([ingestion.md](ingestion.md#web-pages)) |
 | `POST /v1/quizzes/from-file` | `multipart/form-data`: `file`, `options` (JSON) | Generation from a file: PDF, Word (DOCX), PowerPoint (PPTX), OpenDocument (ODT, ODP), EPUB book, SRT or WebVTT subtitles, PNG, JPEG or WebP image, Markdown or text ([ingestion.md](ingestion.md#upload-formats)) |
 | `GET /v1/health` | — | Liveness |
 | `GET /v1/ready` | — | Configuration validated, OpenRouter catalog loaded |
@@ -17,7 +17,7 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 - **Two endpoints rather than one all-purpose multipart:** JSON stays natural for text and URLs, binary upload avoids base64 encoding (+33 %), and both return exactly the same schema *(C-9)*. In P1, flashcards will follow the same model (`/v1/flashcards`, `/v1/flashcards/from-file`).
 - **Test injection:** `create_app(settings=None, *, service=None, catalog=None)` lets a test service and a test catalog monitor be injected. The real wiring (httpx clients, catalog, models, embeddings) lives in `wiring.py` and is shared with the measurement CLI.
 - **Body cap:** `BodyLimitMiddleware` bounds the request body by wrapping `receive`, so also for chunked bodies (without `Content-Length`): 413 `payload_too_large` beyond `max_file_mb` + 1 MiB (multipart envelope) for upload, and beyond `max_chars` × 6 + 64 KiB for JSON.
-- **Execution:** handlers are `async` and execution is synchronous for the client (D1). Uvicorn runs a single process: the rate-limit counters (P1) are in memory, and concurrency comes from asyncio.
+- **Execution:** handlers are `async` and execution is synchronous for the client (D1). Uvicorn runs a single process and concurrency comes from asyncio. There is no rate limiting or per-key quota today (F-23, deferred to any shared instance, [decisions.md](decisions.md) D6).
 
 ## Request
 
@@ -35,7 +35,7 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 }
 ```
 
-- `source` is a union discriminated by `type`: `plain` or `markdown` with `text`, or `url` with `url` (v0.35, 2,048 characters at most, [ingestion.md](ingestion.md#ssrf-guard)). A validation error names the variant in its location (`body.source.markdown.format`).
+- `source` is a union discriminated by `type`: `text` or `markdown` with `text`, or `url` with `url` (2,048 characters at most, [ingestion.md](ingestion.md#ssrf-guard)). A validation error names the variant in its location (`body.source.markdown.text`).
 - Distributions accept counts (sum = `count`) or proportions (sum = 1, rounded by the largest-remainder method). `focus` accepts `pages: {from, to}` for a PDF or `sections: [...]` for Markdown.
 - Unknown fields are refused at every level (`source`, `options`, `focus`, `pages`), including in the upload's `options` field: 422 `validation_error` that names the field without repeating its value (N-14). The OpenAPI schema declares it (`additionalProperties: false`).
 
@@ -71,9 +71,16 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
     "rejections": { "citation_not_found": 1, "key_exact": 1, "blind_defensible": 1 },
     "blind_check": { "checked": 2, "rejected": 1, "failed": 0 },
     "coverage": 0.9,
-    "cost": { "total_usd": 0.0222, "complete": true,
-              "by_task": { "generation": 0.0108, "verification": 0.0101, "embeddings": 0.0005,
-                           "blind": 0.0008 } },
+    "cost": { "total_usd": 0.0222, "complete": true, "provider_billed_usd": 0.0,
+              "by_task": {
+                "generation": { "cost_usd": 0.0108, "input_tokens": 65000, "output_tokens": 9000,
+                                "calls": 13, "estimated": false },
+                "verification": { "cost_usd": 0.0101, "input_tokens": 65000, "output_tokens": 8000,
+                                  "calls": 13, "estimated": false },
+                "embeddings": { "cost_usd": 0.0005, "input_tokens": 25000, "output_tokens": 0,
+                                "calls": 3, "estimated": false },
+                "blind": { "cost_usd": 0.0008, "input_tokens": 3000, "output_tokens": 400,
+                           "calls": 2, "estimated": false } } },
     "latency_ms": 41250,
     "models": { "generation": "anthropic/claude-haiku-5.5", "verification": "openai/gpt-oss-120b",
                 "embeddings": "openai/text-embedding-3-small",
@@ -85,36 +92,35 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 }
 ```
 
-- **`blind_check`** (v0.18) counts the questions sent to the blind check (`checked`), those it rejected (`rejected`, equal to `rejections.blind_defensible`) and its failed calls (`failed`); all are zero when no option stayed undeterminable.
+- **`blind_check`** counts the questions sent to the blind check (`checked`), those it rejected (`rejected`, equal to `rejections.blind_defensible`) and its failed calls (`failed`); all are zero when no option stayed undeterminable.
 - **Warnings** are stable codes:
   - `pages_skipped`, `text_layer_damaged`, `pages_ocr_failed`, `language_unsupported`, `credit_limit_reached`;
   - `cost_incomplete` ([models-and-costs.md](models-and-costs.md#cost-tracking));
-  - `html_converted`: HTML pasted in the text field and converted (v0.35, [ingestion.md](ingestion.md#pasted-html));
-  - `duplicate_check_skipped`: at least one question accepted without a duplicate check, because its embeddings call expired or failed (v0.37, [verification.md](verification.md#duplicates));
-  - `hard_as_medium`: the targeted zone does not have two distinct passages, so the requested hard questions became medium (v0.41, [retrieval.md](retrieval.md#coverage-plan)).
+  - `html_converted`: HTML pasted in the text field and converted ([ingestion.md](ingestion.md#pasted-html));
+  - `duplicate_check_skipped`: at least one question accepted without a duplicate check, because its embeddings call expired or failed ([verification.md](verification.md#duplicates));
+  - `hard_as_medium`: the targeted zone does not have two distinct passages, so the requested hard questions became medium ([retrieval.md](retrieval.md#coverage-plan)).
 - **Page lists:** `skipped_pages`, `damaged_pages`, `ocr_pages` (pages read by OCR) and `ocr_failed_pages` (pages whose OCR failed or did not finish within its budget) give the numbers of the PDF pages concerned ([ingestion.md](ingestion.md#pdf)); they are empty for text.
-- **Citation location:** a citation drawn from a page read by OCR carries `"origin": "ocr"`. A citation from a web page carries its address (`"url"`, v0.35), `null` for any other source. Since v0.39 (F-41), a citation from subtitles carries the instant of the cue where it starts (`"timestamp": "00:01:02.500"`), and a citation from an EPUB book the nearest title above it (`"chapter"`); both are `null` for any other source.
+- **Citation location:** a citation drawn from a page read by OCR carries `"origin": "ocr"`. A citation from a web page carries its address (`"url"`), `null` for any other source. A citation from subtitles (F-41) carries the instant of the cue where it starts (`"timestamp": "00:01:02.500"`), and a citation from an EPUB book the nearest title above it (`"chapter"`); both are `null` for any other source.
 
 ## Errors
 
-F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quiztonic:problem:<code>`), `title`, `status`, `detail`, `instance` (`request_id`) and a `code` extension. The OpenAPI schema declares each 4xx and 5xx response with this media type (`problems.py` corrects what FastAPI files under `application/json`), and each route declares only the errors it can return: 415 applies to upload and to an address that leads to something other than an HTML page; 502 and 504 exist only for the JSON route, which reads web pages (v0.35).
+F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quiztonic:problem:<code>`), `title`, `status`, `detail`, `instance` (`request_id`) and a `code` extension. The OpenAPI schema declares each 4xx and 5xx response with this media type (`problems.py` corrects what FastAPI files under `application/json`), and each route declares only the errors it can return: 415 applies to upload and to an address that leads to something other than an HTML page; 502 and 504 exist only for the JSON route, which reads web pages.
 
 | HTTP | `code` |
 |---|---|
-| 400 | `invalid_request` (JSON body, or the upload's `options` field, that is not parsable JSON; parsable but non-conforming JSON stays a 422 `validation_error`) |
+| 400 | `invalid_request` (JSON body, or the upload's `options` field, that is not parsable JSON, or a malformed multipart form; parsable but non-conforming JSON stays a 422 `validation_error`) |
 | 401 | `unauthorized` |
 | 404 | `not_found` (no endpoint at this path) |
 | 405 | `method_not_allowed` (with the `Allow` header) |
-| 413 | `payload_too_large` (file, DOCX or PPTX archive beyond its caps, image beyond 50 Mpx, slide images to read beyond 250 million pixels in all, [ingestion.md](ingestion.md#caps), or web page beyond 5 MB after decompression, [ingestion.md](ingestion.md#web-pages)), `too_many_pages` (PDF pages, slides, or pages to read by OCR beyond their cap), `document_too_long` |
+| 413 | `payload_too_large` (file, ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB), image or slide images beyond their caps, [ingestion.md](ingestion.md#caps), or web page beyond its size cap, [ingestion.md](ingestion.md#web-pages)), `too_many_pages` (PDF pages, slides, or pages to read by OCR beyond their cap), `document_too_long` |
 | 415 | `unsupported_media_type` (format not accepted: the message names the recognized format, or says why the text is refused, then lists the accepted formats and also points text and Markdown to `POST /v1/quizzes`, [ingestion.md](ingestion.md#upload-formats); an address that leads to a PDF, with the invitation to send it as an upload, or to a file other than HTML, [ingestion.md](ingestion.md#web-pages)) |
-| 422 | `validation_error`; `document_too_short` (for a web page, the message adds that a page built by JavaScript is not read and says what to send, [ingestion.md](ingestion.md#web-pages)); `url_not_allowed` (address refused by the SSRF guard, unknown name included, without saying why, or reading of web pages turned off, v0.35, [ingestion.md](ingestion.md#ssrf-guard)); `pdf_no_text_layer` (no readable page, or too little text because pages have their content outside the text layer and OCR is off, read nothing or failed, or more than half of the text-bearing pages lost by OCR; the message names the pages and their cause, [ingestion.md](ingestion.md#pdf)); `pdf_unreadable`; `document_unreadable` (DOCX, PPTX or image damaged or truncated, or Office package built in a way refused for security: nested archive, absolute or `..` path, DTD or entity, [ingestion.md](ingestion.md#security-of-archives-and-markup); HTML of a web page or pasted that decoding or the extractor cannot read, v0.35, [ingestion.md](ingestion.md#web-pages)); `no_text_detected` (no slide of a PPTX has readable text, or an image without readable text because OCR is off, read nothing or failed, v0.34, [ingestion.md](ingestion.md#upload-formats)); `focus_empty`; `no_valid_question` |
-| 429 | `rate_limited` (P1, with `Retry-After`) |
-| 502 | `url_fetch_failed` (web page: server unreachable, response other than 2xx, redirect without target or one too many, unknown compression, v0.35) |
-| 503 | `upstream_unavailable` (OpenRouter unreachable, or no validated question because of provider errors), `credit_limit_reached` (HTTP 402, or a 403 whose message names a key or credit limit, [retrieval.md](retrieval.md#embeddings)) |
-| 504 | `url_timeout` (web page not arrived within its total time limit, 10 s, v0.35) |
+| 422 | `validation_error`; `document_too_short` (for a web page, the message adds that a page built by JavaScript is not read and says what to send, [ingestion.md](ingestion.md#web-pages)); `url_not_allowed` (address refused by the SSRF guard, unknown name included, without saying why, or reading of web pages turned off, [ingestion.md](ingestion.md#ssrf-guard)); `pdf_no_text_layer` (no readable page, or too little text because pages have their content outside the text layer and OCR is off, read nothing or failed, or more than half of the text-bearing pages lost by OCR; the message names the pages and their cause, [ingestion.md](ingestion.md#pdf)); `pdf_unreadable`; `document_unreadable` (ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB) or image damaged or truncated, DRM-protected EPUB, or package built in a way refused for security: nested archive, absolute or `..` path, DTD or entity, [ingestion.md](ingestion.md#security-of-archives-and-markup); HTML of a web page or pasted that decoding or the extractor cannot read, [ingestion.md](ingestion.md#web-pages)); `no_text_detected` (no slide of a PPTX has readable text, or an image without readable text because OCR is off, read nothing or failed, [ingestion.md](ingestion.md#upload-formats)); `focus_empty`; `no_valid_question` |
+| 502 | `url_fetch_failed` (web page: server unreachable, response other than 2xx, redirect without target or one too many, unknown compression) |
+| 503 | `upstream_unavailable` (OpenRouter unreachable, or no validated question because of provider errors), `credit_limit_reached` (HTTP 402, or a 403 whose message names a key or credit limit, [models-and-costs.md](models-and-costs.md#model-port-and-implementation)) |
+| 504 | `url_timeout` (web page not arrived within its total time limit, [ingestion.md](ingestion.md#web-pages)) |
 
-- **Q-5 is settled this way:** no validated question → 422 `no_valid_question` if every attempt completed but was rejected (the content is at fault), 503 `upstream_unavailable` if most attempts failed on OpenRouter errors. A call cut by the deadline, or that did not start because the deadline had passed, is not an OpenRouter error; indexing too slow to leave time for one attempt gives a 503 ([architecture.md](architecture.md#three-level-deadline), v0.37).
-- **Client values in `detail`:** a `detail` that repeats a value sent by the client (the requested sections of `focus_empty`) replaces an isolated surrogate (JSON escape `\ud800`, which UTF-8 cannot encode) with U+FFFD, as in the document text ([ingestion.md](ingestion.md#normalization)), instead of failing with a 500 (v0.37).
+- **Q-5 is settled this way:** no validated question → 422 `no_valid_question` if every attempt completed but was rejected (the content is at fault), 503 `upstream_unavailable` if most attempts failed on OpenRouter errors. A call cut by the deadline, or that did not start because the deadline had passed, is not an OpenRouter error; indexing too slow to leave time for one attempt gives a 503 ([architecture.md](architecture.md#three-level-deadline)).
+- **Client values in `detail`:** a `detail` that repeats a value sent by the client (the requested sections of `focus_empty`) replaces an isolated surrogate (JSON escape `\ud800`, which UTF-8 cannot encode) with U+FFFD, as in the document text ([ingestion.md](ingestion.md#normalization)), instead of failing with a 500.
 - **Unexpected errors** give a 500 `internal_error` with a generic message, logged only once (`unhandled_exception`, [operations.md](operations.md)).
 - **Headers:** every response carries `X-Request-ID`. As soon as a quiz route has generated the `trace_id`, the response also carries `X-Trace-ID`, **including on error** (422, 503, 500): the integrator can cite the trace of a failure. A validation error, raised before the route, has none. With CORS, both headers are exposed to the browser (`expose_headers`).
 
@@ -129,7 +135,7 @@ F-22.
 
 ## Demo page review mode
 
-0.42, *C-49*. The owner judges quizzes made from their own documents, from the `/demo` page, and their judgements are kept for analysis. It complements the quality bench and does not replace it: a sample of real use that reveals defects absent from the bench, calibrates the automatic level and correctness labels set by Claude, and gives the overall feel of the difficulty. These documents are personal: they stay on the machine, outside git, the Docker image, the bench and the versioned reports.
+*C-49*. The owner judges quizzes made from their own documents, from the `/demo` page, and their judgements are kept for analysis. It complements the quality bench and does not replace it: a sample of real use that reveals defects absent from the bench, calibrates the automatic level and correctness labels set by Claude, and gives the overall feel of the difficulty. These documents are personal: they stay on the machine, outside git, the Docker image, the bench and the versioned reports.
 
 - **Activation:** `QUIZTONIC_DEMO__REVIEW_DIR` ([configuration.md](configuration.md)), set by `start_demo.sh` to `.reviews/` of the main checkout, shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_DEMO_ENABLED`, the route does not exist (404) and the page is the usual test page. With it, the page gets `<body data-review-mode="on">`.
 - **Page:**
@@ -140,12 +146,12 @@ F-22.
   - Nothing is sent before "Save review"; until then, a draft (API response, options, source, review) stays in the browser's `localStorage`. After saving, the review is locked, so as not to create a duplicate.
 - **Route:** `POST /demo/reviews`, outside the OpenAPI contract, client key required. Multipart: the `record` part (`ReviewSubmission`, `domain/review.py`) and the `source` part (the uploaded file or the pasted text; nothing for a web page, whose address is in `record`). The submission must cover every question of the quiz, in order, with a verdict per option; a validation error returns only the location and the message, never the submitted text. The body is bounded by `BodyLimitMiddleware` (upload cap plus 8 MiB).
 - **Why the page sends the source back:** the alternative, keeping each upload in the server's memory for a few minutes under the request id, would touch the public route, would also keep the API clients' documents, and would lose everything on restart, which `--reload` causes at every change in `src/`. The page already holds the uploaded `File` or the pasted text. After a page reload, the browser has lost the `File`: the page asks to choose the file again and checks its name, its size and its SHA-256 hash, computed at generation.
-- **Storage:** one folder per review, `<date>_<8 hex>/`, written aside then renamed (complete or absent):
+- **Storage:** one folder per review, `YYYY-MM-DDTHH-MM-SS_<8 hex>/`, written aside then renamed (complete or absent):
   - `review.json` (`ReviewRecord`): source with original name, path of the copy, SHA-256 and size; requested options; full API response, report included; review; version, commit and state of the repository; non-secret settings that shape a quiz (models, reasoning, generation, OCR, caps, web);
   - `source/`: copy of the file under a sanitized name, or `text.md`.
 
   Folders are created with mode `0700`.
 - **Logs:** the `review_saved` event gives the review id, the source type, the size, the number of questions and of counted questions, the quiz's trace and the key id; never the file name, the document, the quiz or the comments (tested).
 - **Analysis:** `quiztonic reviews summary` (`cli/measure/reviews.py`, present only in a checkout, [architecture.md](architecture.md#layering-rule)), free and offline, reads `.reviews/` of the main checkout (`--dir` for another folder) and writes to the terminal only: agreement of the verdicts with the claimed answer by question type and by level (per option, per whole question, and the direction of disagreements: correct answer judged false, wrong answer judged true, undeterminable), a claimed level × felt level matrix, the count of each tag by level, overall tags, distribution of difficulty choices; `--comments` adds the comments. Nothing is written to `evals/results/`.
-- **Testers' feedback** (v0.51): testers run QuizTonic at home, with their own OpenRouter key ([tester-guide.md](tester-guide.md)). `quiztonic reviews summary --share` prints the same aggregates in Markdown, to paste into the repository's "Test feedback" form: versions and commits, models, type of each source (kind, and extension for a file), questions delivered over requested, median cost and duration per quiz, warning codes. It prints no stem, option, quote, file name, page address or local path; comments only with `--comments`, preceded by a reminder not to copy the document (a test checks it).
+- **Testers' feedback**: testers run QuizTonic at home, with their own OpenRouter key ([tester-guide.md](tester-guide.md)). `quiztonic reviews summary --share` prints the same aggregates in Markdown, to paste into the repository's "Test feedback" form: versions and commits, models, type of each source (kind, and extension for a file), questions delivered over requested, median cost and duration per quiz, warning codes. It prints no stem, option, quote, file name, page address or local path; comments only with `--comments`, preceded by a reminder not to copy the document (a test checks it).
 - **Sent to LangSmith** when the API traces: the review's aggregate figures, as feedback on the quiz's trace ([operations.md](operations.md)).
