@@ -158,8 +158,10 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the q
 
 Each happened at least twice; the rule is what prevents it.
 
-- **`C-n` numbers collide between parallel branches.** On a branch, write `C-new`; give the real numbers in the last commit, after merging the base branch, then search for leftover markers.
+- **`C-n` numbers collide between parallel branches.** On a branch, write `C-new`; give the real numbers in the last commit, after merging the base branch, then search for leftover markers. Replace each marker by hand, never with a bulk replace: one rewrote the rule in `docs/decisions.md` that describes `C-new`.
 - **Pushing again while CI is red.** After each push, wait for the checks (`gh pr checks --watch`) and fix them before the next push.
 - **gitleaks false positives** on measurement reports: never name a field `key`, `token` or `secret` unless it is one. The pre-commit hook (installed by `make install`) and CI run gitleaks; check a new report type before pushing it.
 - **LangSmith left on by accident** (about 4,800 traces, quota gone): every new entry point that calls a model runs untraced unless `--langsmith`, with a test (`tests/unit/test_cli_tracing.py`).
+- **Figures and references copied into several pages drift apart** (bench costs were in eight files, in three versions; the benchmark skill named a stale reference run). A figure, default or reference run lives on its owning page ([`docs/index.md`](docs/index.md) says which; reference runs only in `docs/status.md`) and other pages link to it. `tests/unit/test_docs_links.py` and `tests/unit/test_configuration_doc.py` catch broken links and settings missing from `docs/configuration.md`.
+- **Comments and reference pages that tell the history** ("no longer", "since v0.xx", "§9.4" of a document that is gone) go stale at the next change. Describe current behaviour and cite a page anchor or a decision number; history goes in `docs/history.md`, `docs/decisions.md` and Git.
 - **Pull request titles:** in the commit format `type(scope): summary` (the title becomes the merge commit); the description in plain English, for people.
