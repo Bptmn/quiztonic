@@ -53,7 +53,8 @@ def refuse_mixed_profiles(
     runs: list[Path], replays: list[Path] | None = None, results_dir: Path = Path("evals/results")
 ) -> None:
     """Exit 2 before any spend when the runs (and the runs the replays read) do not share one
-    request profile: they asked different questions (``evals.bench.profiles``)."""
+    request profile (``evals.bench.profiles``) and one document subset (``evals.bench.subsets``):
+    they asked different questions, or of different documents."""
     from evals.key_rules import check_inputs_profile
 
     try:

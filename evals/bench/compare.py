@@ -21,6 +21,11 @@ same extracted text: two runs whose ingestion pins differ read different documen
 of different profiles asked different questions, whatever their configuration. Runs recorded
 before the ingestion pin existed cannot be checked, and the report says so; runs recorded before
 profiles existed ran the manifest's options, the ``mixed`` profile.
+
+A screening run reads a subset of its tier's documents (``evals.bench.subsets``). It compares
+with runs of the same subset; with ``subset=`` every run is first restricted to that subset's
+documents, so a stored full run of the tier serves as its baseline at no cost. Without it, a
+subset run and a full run are refused.
 """
 
 import math
@@ -31,6 +36,8 @@ from evals.bench import stats
 from evals.bench.manifest import BenchManifest, RegressionRule
 from evals.bench.profiles import MIXED, describe
 from evals.bench.run import BenchRun
+from evals.bench.subsets import describe as describe_subset
+from evals.bench.subsets import get_subset, restrict
 
 Verdict = Literal["regression", "inconclusive", "improvement", "stable", "not measured"]
 
@@ -74,6 +81,9 @@ class Comparison:
     ingestion_sha256: str | None = None
     unpinned_ingestion: int = 0
     profile: str = MIXED
+    subset: str | None = None
+    # Runs recorded on the whole tier and restricted to the subset's documents for this report.
+    restricted_runs: int = 0
 
     @property
     def blocking_failures(self) -> list[str]:
@@ -193,9 +203,28 @@ def check_ingestion(runs: list[BenchRun]) -> tuple[str | None, int]:
     return (digests.pop() if digests and not unpinned else None), unpinned
 
 
+def restrict_runs(runs: list[BenchRun], subset: str | None) -> tuple[list[BenchRun], int]:
+    """``runs`` restricted to ``subset``'s documents, and how many were full-tier runs."""
+    if subset is None:
+        return runs, 0
+    try:
+        chosen = get_subset(subset)
+        restricted = [restrict(run, chosen) for run in runs]
+    except ValueError as exc:
+        raise IncomparableRuns(str(exc)) from None
+    return restricted, sum(1 for run in runs if run.pins.subset is None)
+
+
 def compare(
-    manifest: BenchManifest, baseline: list[BenchRun], candidate: list[BenchRun]
+    manifest: BenchManifest,
+    baseline: list[BenchRun],
+    candidate: list[BenchRun],
+    *,
+    subset: str | None = None,
 ) -> Comparison:
+    """Paired comparison; ``subset`` first restricts every run to that subset's documents."""
+    baseline, restricted_base = restrict_runs(baseline, subset)
+    candidate, restricted_cand = restrict_runs(candidate, subset)
     runs = baseline + candidate
     cores = {r.pins.core_sha256 for r in runs}
     if len(cores) != 1:
@@ -212,6 +241,14 @@ def compare(
             f"the runs ask different questions: request profiles {sorted(profiles)}. Compare "
             "runs of one profile; a baseline for another profile needs its own run (--profile)"
         )
+    subsets = {r.pins.subset for r in runs}
+    if len(subsets) != 1:
+        named = sorted(s for s in subsets if s is not None)
+        raise IncomparableRuns(
+            f"the runs read different documents: subset {', '.join(named)} and full-tier runs. "
+            f"Pass --subset {named[0]} to restrict every run to that subset's documents (a "
+            "stored full run then serves as the baseline)"
+        )
     ingestion_sha256, unpinned = check_ingestion(runs)
     configs = {r.pins.config_hash for r in baseline}, {r.pins.config_hash for r in candidate}
     metrics = [
@@ -227,6 +264,8 @@ def compare(
         ingestion_sha256=ingestion_sha256,
         unpinned_ingestion=unpinned,
         profile=profiles.pop(),
+        subset=subsets.pop(),
+        restricted_runs=restricted_base + restricted_cand,
     )
 
 
@@ -260,6 +299,16 @@ def to_markdown(
         f"- Candidate: {', '.join(f'`{n}`' for n in candidate_names)}",
         f"- Request profile: {describe(comparison.profile)}, the same on both sides.",
     ]
+    if comparison.subset is not None:
+        restricted = (
+            f"; {comparison.restricted_runs} full-tier run(s) restricted to its documents"
+            if comparison.restricted_runs
+            else ""
+        )
+        lines.append(
+            f"- Document subset: {describe_subset(comparison.subset)}{restricted}. A screening "
+            "comparison detects large effects only (docs/quality-bench.md, Screening subset)."
+        )
     if comparison.unpinned_ingestion:
         total = len(comparison.baseline_runs) + len(comparison.candidate_runs)
         lines.append(

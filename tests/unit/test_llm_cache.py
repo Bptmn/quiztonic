@@ -549,3 +549,56 @@ async def test_an_ocr_answer_is_replayed_only_for_the_same_image_and_prompt(
         monkeypatch.setattr(ocr, "render", lambda name: (changed, user))
         await read(one)  # a new version of the prompt
     assert route.call_count == 4 and cache.stats.hits == 1
+
+
+async def test_a_full_run_replays_the_documents_a_screening_run_recorded(
+    settings: Settings, tmp_path: Path
+) -> None:
+    # Stage 1 runs a subset of dev, stage 2 the whole split with the same configuration
+    # (evals.bench.subsets): the key holds the run number, the request and its occurrence, never
+    # the tier or the other documents, so stage 2 replays every call of the subset's documents
+    # and pays only for the others, whatever their order.
+    path = tmp_path / "llm.sqlite"
+    screened = TextSource(text=markdown_course(SECTIONS), format="markdown")
+    other = TextSource(
+        text=markdown_course(
+            [(f"{title} : suite", f"{body} Autre texte.") for title, body in SECTIONS]
+        ),
+        format="markdown",
+    )
+    options = QuizOptions(count=3, seed=7)
+
+    async def run(documents: list[TextSource]) -> tuple[list[Any], list[int], CacheStats]:
+        cache = ResponseCache(path, sleep=Sleeps())
+        cache.start_run(1)
+        calls: dict[str, int] = {}
+        paid: list[int] = []
+        results = []
+        with respx.mock() as mock:
+            mock.post(url__regex=COMPLETIONS).mock(side_effect=scripted_openrouter(calls))
+            service = quiz_service(settings, cache, "test/verifier-a")
+            for source in documents:
+                before = sum(calls.values())
+                results.append(
+                    await service.generate(
+                        source,
+                        options,
+                        request_id="req_cache",
+                        trace_id=uuid.uuid7(),
+                        api_key_id="eval",
+                    )
+                )
+                paid.append(sum(calls.values()) - before)
+        cache.close()
+        return results, paid, cache.stats
+
+    (screen,), (screen_paid,), _ = await run([screened])
+    assert screen_paid > 0
+    (full_other, full_screened), (other_paid, replayed_paid), stats = await run([other, screened])
+
+    assert replayed_paid == 0  # every call of the screened document was replayed
+    assert other_paid > 0  # the new document is paid
+    assert stats.hits == screen_paid
+    assert [q.stem for q in full_screened.quiz.questions] == [q.stem for q in screen.quiz.questions]
+    assert full_screened.report.cost.total_usd == pytest.approx(screen.report.cost.total_usd)
+    assert full_other.report.delivered == 3

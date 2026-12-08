@@ -1,6 +1,6 @@
 .PHONY: install lint format typecheck test run demo \
 	reading-fetch reading-check reading-bench-check \
-	quality-fetch quality-verify quality-estimate quality-smoke quality-dev quality-test \
+	quality-fetch quality-verify quality-estimate quality-smoke quality-screen quality-dev quality-test \
 	quality-compare quality-publish \
 	eval corpus corpus-check bench-fetch bench-verify bench-check bench-estimate bench-smoke \
 	bench-dev bench-test bench-compare
@@ -80,11 +80,16 @@ quality-estimate:
 	uv run quiztonic quality estimate --tier $(or $(TIER),smoke) $(ARGS)
 
 # Paid (OpenRouter): each run checks its estimate against BUDGET (dollars) before any call.
-# smoke ~0.08 $, dev ~0.55 $, test ~0.55 $ without judge. The test split also needs REASON.
+# smoke ~0.08 $, screen ~0.16 $, dev ~0.55 $, test ~0.55 $ without judge. The test split also
+# needs REASON. screen runs 6 dev documents (stage 1 before a full dev run, C-60).
 # ARGS: --judge, --repeat N, --no-cache, --langsmith, --profile easy-single (every question
 # easy, single answer; default mixed, the manifest's options). Compare runs of one profile only.
 quality-smoke:
 	uv run $(ENV_FILE) quiztonic quality run --tier smoke --budget-usd $(or $(BUDGET),0.2) $(ARGS)
+
+quality-screen:
+	uv run $(ENV_FILE) quiztonic quality run --tier dev --subset screen \
+		--budget-usd $(or $(BUDGET),0.4) $(ARGS)
 
 quality-dev:
 	uv run $(ENV_FILE) quiztonic quality run --tier dev --budget-usd $(or $(BUDGET),1.0) $(ARGS)
@@ -94,9 +99,10 @@ quality-test:
 		--reason "$(REASON)" $(ARGS)
 
 # make quality-compare BASE=evals/results/bench-v1/runs/<a>.json CAND=evals/results/bench-v1/runs/<b>.json
+# A screening run against a stored full dev run: add SUBSET=screen (restricts both sides).
 quality-compare:
 	uv run quiztonic quality compare $(foreach f,$(BASE),--baseline $(f)) \
-		$(foreach f,$(CAND),--candidate $(f))
+		$(foreach f,$(CAND),--candidate $(f)) $(if $(SUBSET),--subset $(SUBSET))
 
 # Mirror recorded runs into LangSmith experiments, nothing generated (free; one long-lived trace
 # per document): make quality-publish RUN="evals/results/bench-v1/runs/<a>.json ..." ARGS=--yes
