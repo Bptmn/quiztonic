@@ -50,7 +50,8 @@ _TAG = re.compile(
     re.IGNORECASE,
 )
 _SSA_OVERRIDE = re.compile(r"\{\\[^{}]*\}")
-_BIDI_MARKS = str.maketrans("", "", "‎‏‪‫‬‭‮")
+# Bidirectional marks and embeddings: LRM, RLM, LRE, RLE, PDF, LRO, RLO (escaped, never raw).
+_BIDI_MARKS = str.maketrans("", "", "\u200e\u200f\u202a\u202b\u202c\u202d\u202e")
 _SPACES = re.compile(r"\s+")
 # A speaker's name before the text: 1 to 4 words, the first capitalized, before ": ".
 _SPEAKER = re.compile(r"^([^\W\d_][\w'\u2019.-]*(?: [\w'\u2019.-]+){0,3}):\s+(?=\S)")
