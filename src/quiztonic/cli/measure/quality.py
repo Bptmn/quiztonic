@@ -2,8 +2,6 @@
 C-37). Free: verify, fetch, estimate, compare, reference. Paid: run (always with
 ``--budget-usd``). Building a new version only: build-variants, record, seal, pack. The other
 commands of ``quality`` live in annotate, belebele, judge and baseline.
-
-``quiztonic bench`` is its former name, kept as a hidden, deprecated alias for one version.
 """
 
 import asyncio

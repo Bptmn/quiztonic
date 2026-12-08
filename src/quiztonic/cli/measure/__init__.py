@@ -51,5 +51,3 @@ def register(app: typer.Typer) -> None:
     app.add_typer(quality_app, name="quality")
     app.add_typer(reading.reading_app, name="reading")
     app.add_typer(reviews.reviews_app, name="reviews")
-    # Former name of `quality` (C-37), kept hidden for one version.
-    app.add_typer(quality_app, name="bench", hidden=True, deprecated=True)

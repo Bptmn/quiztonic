@@ -391,13 +391,13 @@ def test_compare_command_refuses_or_warns_on_the_text_read(tmp_path: Path) -> No
     older = write("older", bench_run(docs))
 
     refused = CliRunner().invoke(
-        cli_module.app, ["bench", "compare", "--baseline", base, "--candidate", moved]
+        cli_module.app, ["quality", "compare", "--baseline", base, "--candidate", moved]
     )
     assert refused.exit_code == 2
     assert "Refused: the runs read different text" in refused.stderr
 
     warned = CliRunner().invoke(
-        cli_module.app, ["bench", "compare", "--baseline", older, "--candidate", base]
+        cli_module.app, ["quality", "compare", "--baseline", older, "--candidate", base]
     )
     assert warned.exit_code == 0
     assert "Warning: 1 run(s) predate the ingestion pin" in warned.stderr

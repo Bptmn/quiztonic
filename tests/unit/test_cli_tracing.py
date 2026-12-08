@@ -97,14 +97,6 @@ def test_langsmith_without_a_key_is_refused(fake_run: dict[str, Any]) -> None:
     assert fake_run == {} and client.created == []
 
 
-def test_deprecated_bench_alias_sends_no_run_without_langsmith(fake_run: dict[str, Any]) -> None:
-    with capture_runs(from_env=True) as client:
-        result = CliRunner().invoke(cli_module.app, ["bench", *QUALITY_RUN[1:]])
-    assert result.exit_code == 0, result.output
-    assert client.created == []
-    assert fake_run["use_judge"] is False
-
-
 @pytest.fixture
 def fake_replay(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
     """``replay-verifier`` up to its model calls, then a clean stop."""

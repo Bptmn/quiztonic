@@ -156,7 +156,7 @@ def test_annotate_llm_refuses_the_family_of_the_generator_or_verifier(
     patch_measure_settings(monkeypatch, _settings)
     items = tmp_path / "items.jsonl"
     items.write_text(items_to_jsonl(ITEMS), encoding="utf-8")
-    base = ["bench", "annotate-llm", "--items", str(items), "--out", str(tmp_path / "l.json")]
+    base = ["quality", "annotate-llm", "--items", str(items), "--out", str(tmp_path / "l.json")]
     for model in ("anthropic/claude-x", "openai/gpt-x"):
         result = CliRunner().invoke(
             cli_module.app, [*base, "--model", model, "--budget-usd", "0.1"]

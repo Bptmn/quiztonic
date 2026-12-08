@@ -103,7 +103,7 @@ def test_belebele_labels_command_scores_the_frozen_sample(tmp_path: Path) -> Non
         encoding="utf-8",
     )
     result = CliRunner().invoke(
-        app, ["bench", "belebele-labels", "--labels", str(labels), "--out", str(tmp_path)]
+        app, ["quality", "belebele-labels", "--labels", str(labels), "--out", str(tmp_path)]
     )
     assert result.exit_code == 0, result.output
     assert "Right answer 1/1" in result.output
