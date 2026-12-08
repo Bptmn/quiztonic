@@ -19,6 +19,8 @@ from quiztonic.cli.measure.common import (
     DatasetOption,
     ProfileName,
     ProfileOption,
+    SubsetName,
+    SubsetOption,
     TierOption,
     eval_settings,
     load_bench,
@@ -84,14 +86,27 @@ def estimate_command(
     judge: Annotated[bool, typer.Option(help="Include the LLM judge.")] = False,
     repeat: Annotated[int, typer.Option(min=1)] = 1,
     profile: ProfileOption = ProfileName.mixed,
+    subset: SubsetOption = None,
 ) -> None:
     """Expected cost of a run (free)."""
     bench = load_bench(dataset)
     from evals.bench.run import estimate
 
-    planned = estimate(bench, tier, judge=judge, settings=offline_settings(), profile=profile.value)
+    chosen = subset.value if subset is not None else None
+    try:
+        planned = estimate(
+            bench,
+            tier,
+            judge=judge,
+            settings=offline_settings(),
+            profile=profile.value,
+            subset=chosen,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--subset") from None
+    label = tier if chosen is None else f"{tier}, subset {chosen}"
     typer.echo(
-        f"{tier} ({profile.value}): {planned.questions} questions x {repeat} run(s): generation "
+        f"{label} ({profile.value}): {planned.questions} questions x {repeat} run(s): generation "
         f"{planned.generation_usd * repeat:.2f} $, judge {planned.judge_usd * repeat:.2f} $, "
         f"total {planned.total_usd * repeat:.2f} $ ({planned.basis})"
     )
@@ -110,12 +125,18 @@ def run_command(
     langsmith: LangSmithFlag = False,
     use_cache: CacheFlag = True,
     profile: ProfileOption = ProfileName.mixed,
+    subset: SubsetOption = None,
 ) -> None:
     """Run a tier against the real models and record it (paid: estimate first)."""
     bench = load_bench(dataset)
-    from evals.bench.run import BudgetExceeded, SplitReadRefused, run_tier
+    from evals.bench.run import BudgetExceeded, SplitReadRefused, run_tier, tier_documents
     from evals.runner import CatalogCheckFailed
 
+    chosen = subset.value if subset is not None else None
+    try:
+        tier_documents(bench, tier, chosen)  # a subset of another tier fails before any spend
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--subset") from None
     configure_logging()
     cache = response_cache(use_cache)
     try:
@@ -131,6 +152,7 @@ def run_command(
                     reason=reason,
                     cache=cache,
                     profile=profile.value,
+                    subset=chosen,
                 )
             )
     except (BudgetExceeded, SplitReadRefused) as exc:
@@ -152,6 +174,15 @@ def compare_command(
     candidate: Annotated[list[Path], typer.Option(help="Run JSON of the candidate (repeatable).")],
     dataset: DatasetOption = "bench-v1",
     out: Annotated[Path | None, typer.Option(help="Write the Markdown report here.")] = None,
+    subset: Annotated[
+        SubsetName | None,
+        typer.Option(
+            "--subset",
+            help="Restrict every run to this subset's documents first: a stored full dev run "
+            "then serves as the baseline of a screening run.",
+            show_default=False,
+        ),
+    ] = None,
 ) -> None:
     """Paired comparison by document with intervals and the manifest's gates (free)."""
     bench = load_bench(dataset)
@@ -160,7 +191,10 @@ def compare_command(
 
     try:
         result = compare(
-            bench.manifest, [load_run(p) for p in baseline], [load_run(p) for p in candidate]
+            bench.manifest,
+            [load_run(p) for p in baseline],
+            [load_run(p) for p in candidate],
+            subset=subset.value if subset is not None else None,
         )
     except IncomparableRuns as exc:
         typer.echo(f"Refused: {exc}", err=True)

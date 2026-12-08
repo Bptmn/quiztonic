@@ -36,6 +36,7 @@ If `reading-bench-check` (or `test_recorded_ingestion_matches_today_for_committe
 | Tier | When | Cost (no judge) |
 |---|---|---|
 | `smoke` (3 docs, 28 q.) | A change to generation, verification or prompts: catches breakage only (> 15 pts) | ~0.08 $ |
+| `dev --subset screen` (6 docs, 68 q.) | Stage 1 of a model swap or big prompt change: large effects only (section below) | ~0.16 $ |
 | `dev` (16 docs, 182 q.) | Choosing between two settings; `--repeat 2` or 3 for small effects | ~0.55 $ per run |
 | `test` (17 docs, 182 q.) | Milestone confirmation, once | ~0.55 $ |
 | `full` (33 docs, 364 q.) | Reference of a configuration (counts as a test read) | ~1.10 $ |
@@ -61,6 +62,24 @@ uv run quiztonic quality reference <run-stem>     # mark a reference in the hist
 - Current `dev` reference: `2026-12-04_dev_f6d0da0a_nojudge-3` (config `f6d0da0a`, OCR text, `mixed` request profile; `nojudge-2` is a second sample of the same config and text, pass both as `--baseline`). There is no `easy-single` reference yet: the first `easy-single` `dev` run of the current code will be one. Runs before the OCR (PR #16) read other text for `dinum-fr-guide-ia-agents`: `compare` refuses the pinned ones (`f6d0da0a_nojudge`, `5a5c6f66_nojudge`) and only warns on the unpinned older ones, which are just as invalid. Measured noise and the first reference: `evals/results/bench-v1/REFERENCE.md` (config `4627ea8a`, 2026-12-03). Between two identical `dev` runs the paired 95 % interval is about ±4 pts on delivery, ±6 pts on coverage and ±10 pts on first-pass rejection; latency drifts by ~20 s with provider load. Missing questions come from the 120 s document deadline, on different documents each run. Option positions are not a product metric in the benchmark: the fixed plan seed gives every document the same per-slot shuffle.
 - Component commands on the reference run write to `evals/results/bench-v1/components/` (`--out`).
 - Report results with their interval and the run count. Do not conclude on a gap of a few points from one run: see the MDE table in the datasheet, §4.
+
+## Screening subset (C-60)
+
+A model swap or a big prompt change costs 2 to 5 $ on full `dev`. Stage 1 runs the same configuration on `screen`, 6 fixed `dev` documents (68 questions; `evals/bench/subsets.py`, pinned by `tests/unit/test_bench_subsets.py`: another list is another name). Stage 2 is the full `dev` run, only for a promoted idea. Figures and reasons: `evals/results/bench-v1/SCREEN.md`.
+
+```bash
+make quality-estimate TIER=dev ARGS="--subset screen"
+make quality-screen BUDGET=0.3                     # quality run --tier dev --subset screen
+make quality-compare BASE="evals/results/bench-v1/runs/2026-12-07_dev_f529e94b_nojudge.json" \
+  CAND="evals/results/bench-v1/runs/<date>_dev-screen_<cfg>_nojudge.json" SUBSET=screen
+make quality-dev BUDGET=0.6                        # stage 2, same configuration: the cache replays the 6 docs
+```
+
+- **Free baseline:** `compare --subset screen` restricts every run to the 6 documents (report, pins, text pin), so a stored full `dev` run of the baseline configuration is the screening baseline. Current defaults: `2026-12-07_dev_f529e94b_nojudge`. Without `--subset`, `compare` refuses a screening run against a full run (exit 2); replays and `baseline-compare` refuse to read them together.
+- The run records `pins.subset`, the stem `<date>_dev-screen[-<profile>]_<config>…`, the report header and `dev (screen)` in `HISTORY.md`. `--profile` combines with it.
+- **Stage 2:** the cache key holds neither tier nor other documents, so the full `dev` run with the same configuration replays the screened documents (0 to 10 % of their calls missed, from concurrency races within a document) and pays roughly the other 10: about 0.28 $ instead of 0.43 $ for the current defaults. Change nothing between stages, keep the cache, start stage 2 as run 1. The replayed documents are the same sample as the screening run: never count them twice; a second `dev` sample is `--repeat 2`.
+- **Decision rule, written before the run** (target metric, cost and latency limits). Measured screen 95 % half-widths on identical-config pairs: delivery ±2.4 pts, coverage ±10 pts, first-attempt rejection ±13 pts, cost/question ±23 %, latency ±58 % (1.5 to 1.9× `dev`). **Drop** if a hard gate fails, a blocking regression, the target metric worse by more than its width, or cost/latency past the limits. **Promote** to full `dev` if the target metric improves by more than its width (coverage > 10 pts, first-attempt rejection > 13 pts) without blocking regression; `dev` decides the adoption. Otherwise **inconclusive**: `dev` only on strong priors, else drop; never re-run screen for another draw. Verdict labels alone mislead (3 false non-blocking verdicts of 45 on identical pairs): read the gap against the widths.
+- Not for small prompt tweaks (a few points): go to `dev`, `--repeat` if needed. N-7 latency is checked on `dev`. Guessability replays (`answer-check`, `blind-solve`) work on a screening run but their 6-document noise is not measured.
 
 ## Request profiles (C-39)
 

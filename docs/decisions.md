@@ -8,7 +8,7 @@ Identifiers are stable and cited from code, tests and reports:
 - **`C-n`**: design choices (formerly [decisions](decisions.md));
 - repository decisions have no number: they are headings in the first section.
 
-On a branch, a new design choice is written `C-new`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
+On a branch, a new design choice is written `C-60`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
 
 Each `D-n` and `C-n` entry gives the date it was decided and, when it changed later, the date of its last change; then the decision, the alternatives set aside and the reason (and, for `D-n`, the trade-off accepted). Section references of the former PRD and DESIGN point to the topic pages listed in [index.md](index.md).
 
@@ -1489,3 +1489,24 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 - **The sentence alone checks the citation, not the level:** it solves 107 of the 108 easy questions the model does not guess without the document, but also 99% of medium and 97% of hard ones, and flags only one defect out of 16, for about $0.0001 per question.
 - Words rather than vectors: the definition talks about reusing the sentence's words, and the indicator stays free and readable.
 - The half threshold is the definition's ("most of the content words"); complete anchoring is given alongside.
+
+#### C-60 — A screening subset of `dev` for cheap stage-1 runs (`--subset screen`)
+
+*Decided 2026-12-08.*
+
+- A `dev` run can read only `screen`, six fixed and stratified `dev` documents (68 questions of 182), defined in code outside the frozen folder (`evals/bench/subsets.py`) and pinned by a test ([quality-bench.md](quality-bench.md#screening-subset-stage-1-before-dev)).
+- The subset is pinned in the run; `compare` pairs a screening run with full runs only with `--subset`, which restricts every run to the six documents, so a stored full `dev` run is a free baseline. The replays and `baseline-compare` refuse to mix a screening run with a full run.
+- Use: stage 1 of a model swap or a big prompt change, with a decision rule written before the run; the full `dev` run of a promoted idea replays the screened documents from the response cache (C-30).
+
+**Alternatives set aside:**
+
+- A new tier in the manifest: the manifest is frozen, and a tier change is a new major version.
+- A pseudo-tier `screen` in the pins: `compare` and the history group by tier, and a subset of `dev` would then look unrelated to `dev`, which the free baseline needs.
+- Picking documents at random per run: no fixed baseline, and the noise would mix the draw with the configuration.
+- Always measuring on full `dev`: $2 to $5 per idea with the judge or repeats, mostly spent on ideas that turn out worse.
+
+**Why:**
+
+- Measured for free on nine pairs of identical `dev` runs ([SCREEN.md](../evals/results/bench-v1/SCREEN.md)): screening intervals are 1.5 to 1.9 times wider than `dev`'s (±10 points of coverage), enough for the large effects a model swap aims at, not for small ones.
+- About $0.16 for the current defaults, and the stage-2 `dev` run pays roughly the other ten documents, since the cache key holds neither the tier nor the other documents: two stages cost about as much as one full `dev` run, and a rejected idea about 40 % of it.
+- The English invented-fact fiction rather than the French one: the only guessability test immune to world knowledge, English for a third of the subset, and a document `smoke` does not already have.
