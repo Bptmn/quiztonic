@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test run demo \
+.PHONY: install lint format typecheck test run demo web-install web-dev web-check web-build \
 	reading-fetch reading-check reading-bench-check \
 	quality-fetch quality-verify quality-estimate quality-smoke quality-screen quality-dev quality-test \
 	quality-compare quality-publish
@@ -41,6 +41,24 @@ run:
 # Options: make demo PORT=8001 ARGS="--review --dev --no-open"
 demo:
 	@./start.sh $(ARGS)
+
+# The web app (web/, C-67): React + TypeScript built by Vite into src/quiztonic/api/static/app/,
+# which is committed, so running QuizTonic needs uv only. Node is needed to change the app.
+web-install:
+	cd web && npm ci
+
+# Vite serves the app with live reload at http://localhost:5173/demo; run `make run` beside it
+# for the API (calls to /v1 go to port 8000).
+web-dev:
+	cd web && npm run dev
+
+# What CI checks for web/: the typed client matches the OpenAPI snapshot, types, lint, tests.
+web-check:
+	cd web && npm run gen:api && npm run typecheck && npm run lint && npm test
+
+# Rebuild the committed app after a change to web/ (CI fails if it differs from the source).
+web-build:
+	cd web && npm run build
 
 # Two measurement benches (C-25, C-37):
 # - reading bench: how files are read, no model, free and offline;

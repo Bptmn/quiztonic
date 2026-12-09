@@ -17,6 +17,8 @@
 .reviews
 # The landing page (C-65) is published by GitHub Pages, not by the API.
 site
+# The web app's source and its node_modules: the image serves the build committed in src/ (C-67).
+web
 # Claude worktrees (each with its own .venv) and the measurement data weigh gigabytes.
 .claude
 evals

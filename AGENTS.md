@@ -26,13 +26,16 @@ make typecheck   # mypy --strict on src, evals and tests/support
 make test        # pytest, offline (scripted models, fake embeddings, respx)
 make run         # uvicorn with reload; loads .env when present
 make demo        # ./start.sh, the app as a user gets it: OpenRouter key asked once (.env), /demo opened ready (PORT=, ARGS="--review --dev --no-open")
+make web-check   # the web app (web/, Node): typed client from the OpenAPI snapshot, tsc, eslint, vitest
+make web-build   # rebuild the committed web app into src/quiztonic/api/static/app/ (make web-install first)
 ```
 
 - **One test:** `uv run pytest tests/unit/test_pdf.py::test_name -q`.
 - **Intended OpenAPI contract change:** `UPDATE_SNAPSHOT=1 uv run pytest tests/api/test_openapi_contract.py`.
 - **Client key:** `uv run quiztonic hash-key` prints the key once, with its SHA-256. Only the hash goes in `QUIZTONIC_API_KEY_HASHES`.
 - **Container:** `docker compose up -d --build`. Compose reads `.env`.
-- **CI** (`.github/workflows/ci.yml`) runs these checks, gitleaks and `docker build`, on pull requests and on the default branch only: run `make lint typecheck test` before any push.
+- **CI** (`.github/workflows/ci.yml`) runs these checks, the web app's checks, gitleaks and `docker build`, on pull requests and on the default branch only: run `make lint typecheck test` before any push, and `make web-check web-build` too after a change to `web/` or to the OpenAPI contract.
+- **Web app:** `web/` (React, TypeScript, Vite; Node only to change it, version in `web/.node-version`). Its build is committed in `src/quiztonic/api/static/app/`, so users need uv only; CI fails if the committed build or `web/src/api/schema.ts` differs from a fresh one. How to work on it: `docs/development.md`, "Web app".
 - **Two measurement benches** (C-25, C-37):
   - **Quality bench** (`quiztonic quality …`, `make quality-*`): the frozen `evals/datasets/bench-v1/` generates quizzes and measures their quality (see "Benchmark" below).
   - **Reading bench** (`make reading-*`, `quiztonic reading check`): how files are read, no model, free and offline.
@@ -118,6 +121,8 @@ make demo        # ./start.sh, the app as a user gets it: OpenRouter key asked o
 - Generation and verification must come from different model families, unless `QUIZTONIC_ALLOW_SAME_FAMILY` is set.
 - `CostTracker` is a LangChain callback, one per request, that adds up the cost per `task:*` tag. A cost is never a silent zero: when the provider omits it, it is estimated and flagged as estimated.
 - Prompts are versioned Markdown files in `llm/prompts/`.
+
+**Web app:** `/demo` is a plain client of the public endpoints, outside the OpenAPI contract; `api/demo.py` serves its committed build on each screen address (`PAGE_PATHS`) with a strict CSP, and marks review mode on `<body>`. Its types come from the OpenAPI snapshot (`npm run gen:api`), never written by hand.
 
 **Errors:** domain exceptions carry a stable machine code (`domain/errors.py`) and become RFC 9457 problems (`api/problems.py`). Any exception from a model call is turned into a domain error.
 

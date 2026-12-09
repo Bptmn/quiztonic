@@ -36,7 +36,7 @@
 |---|---|---|
 | Plain text or Markdown, in a JSON `{source: {type, text}, options}` | `POST /v1/quizzes` | [routes.py](../../src/quiztonic/api/routes.py) (`create_quiz`), [schemas.py](../../src/quiztonic/api/schemas.py) (`TextSourceIn`, `type ∈ {text, markdown}`, unknown fields refused) |
 | PDF in `multipart/form-data` (`file`, `options` as JSON) | `POST /v1/quizzes/from-file` | [routes.py](../../src/quiztonic/api/routes.py) (`create_quiz_from_file`, bounded read `_read_limited`) |
-| Demo page | `GET /demo` | [demo.py](../../src/quiztonic/api/demo.py) serves [static/demo.html](../../src/quiztonic/api/static/demo.html). The PDF tab only accepts `application/pdf,.pdf`; the text tab **always** sends `type: "markdown"`. No field lets you load a `.md` or `.txt` file. |
+| Demo page | `GET /demo` | [demo.py](../../src/quiztonic/api/demo.py) served `static/demo.html` (the page of that time, replaced by the web app of C-67). The PDF tab only accepts `application/pdf,.pdf`; the text tab **always** sends `type: "markdown"`. No field lets you load a `.md` or `.txt` file. |
 
 The domain sources form a sum type `TextSource | PdfSource` ([sources.py](../../src/quiztonic/ingestion/sources.py)). Ingestion runs in a thread (`anyio.to_thread.run_sync`, [service.py](../../src/quiztonic/service.py)) and consumes the same 120 s budget as generation ([architecture.md](../architecture.md#request-flow)).
 

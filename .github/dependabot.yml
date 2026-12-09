@@ -29,6 +29,21 @@ updates:
     commit-message:
       prefix: build
 
+  # The web app's packages (web/package-lock.json, C-67): only its build is shipped, and a
+  # bump that changes the build must come with the rebuilt app (make web-build), or CI fails.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      web:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    commit-message:
+      prefix: build
+
   - package-ecosystem: docker
     directory: /
     schedule:

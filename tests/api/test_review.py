@@ -115,9 +115,10 @@ async def test_review_mode_is_off_by_default(api_client: httpx.AsyncClient) -> N
 async def test_page_opens_in_review_mode_with_a_review_dir(
     review_client: httpx.AsyncClient,
 ) -> None:
-    page = (await review_client.get("/demo")).text
-    assert '<body data-review-mode="on">' in page
-    assert "Save review" in page and 'id="difficulty"' in page
+    # Every screen, the results included, where the review is saved (web/src/test/).
+    for path in ("/demo", "/demo/results", "/demo/quizzes/q_0123456789abcdef"):
+        page = (await review_client.get(path)).text
+        assert '<body data-review-mode="on">' in page
 
 
 async def test_review_route_needs_the_demo(

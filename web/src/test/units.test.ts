@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { reportNotes, whereText } from "../lib/format";
+import { href, parse } from "../lib/router";
+import { INITIAL_SETUP, MissingInput, buildOptions, captureSource } from "../lib/setup";
+import { quizResponse } from "./fixtures";
+
+describe("options", () => {
+  it("asks about a third of multiple-answer questions by default", () => {
+    expect(buildOptions(INITIAL_SETUP)).toEqual({ count: 10, types: { single: 7, multiple: 3 } });
+  });
+
+  it("sends a level preset and a language only when chosen", () => {
+    const options = buildOptions({ ...INITIAL_SETUP, count: "other", countOther: "4", multiple: false, difficulty: "hard", language: "fr" });
+    expect(options).toEqual({ count: 4, types: { single: 4 }, difficulty: { hard: 1 }, language: "fr" });
+  });
+
+  it("refuses a count out of range and a missing source", () => {
+    expect(() => buildOptions({ ...INITIAL_SETUP, count: "other", countOther: "21" })).toThrow(MissingInput);
+    expect(() => captureSource({ ...INITIAL_SETUP, mode: "url", url: "  " })).toThrow(MissingInput);
+    expect(() => captureSource(INITIAL_SETUP)).toThrow(/Choose a file/);
+  });
+});
+
+describe("router", () => {
+  it("reads every screen address and writes it back", () => {
+    for (const path of ["/demo", "/demo/play", "/demo/results", "/demo/quizzes", "/demo/quizzes/q%201"]) {
+      expect(href(parse(path))).toBe(path);
+    }
+    expect(parse("/demo/quizzes/q%201")).toEqual({ name: "stored", id: "q 1" });
+    expect(parse("/demo/quizzes/")).toEqual({ name: "library" });
+  });
+});
+
+describe("report", () => {
+  it("says the warnings in plain words, with their pages", () => {
+    expect(reportNotes(quizResponse().report)).toEqual(["Some pages were skipped (page 3)."]);
+  });
+
+  it("places a quote by page, chapter or time, and flags OCR", () => {
+    const citation = quizResponse().quiz.questions[0]!.citations[0]!;
+    expect(whereText(citation)).toBe("Page 2");
+    expect(whereText({ ...citation, page: null, timestamp: "00:01:02.500" })).toBe("At 00:01:02");
+    expect(whereText({ ...citation, origin: "ocr" })).toBe("Page 2 (read by OCR)");
+  });
+});

@@ -140,7 +140,7 @@ flowchart LR
 - **Client keys:** only their SHA-256 hashes are configured; `quiztonic hash-key` makes one.
 - **Errors:** a standard error format (RFC 9457) with stable machine codes.
 - **Quiz memory:** every quiz is kept in a local SQLite file for the key that made it, 90 days by default, with routes to list, read, retake and delete it; never the document.
-- **`/demo`:** the page `./start.sh` (or `make demo`) opens, ready to use, with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
+- **`/demo`:** the web app `./start.sh` (or `make demo`) opens, ready to use (a React app, shipped prebuilt: no Node needed to run it), with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
 → Reference: [API](api.md) · the live contract at `/docs`
 
