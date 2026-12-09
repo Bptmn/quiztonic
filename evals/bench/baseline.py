@@ -41,7 +41,7 @@ from evals.bench.ingestion import IngestionPin, run_pin, source_of
 from evals.bench.manifest import REPO_ROOT, RESULTS_DIR, BenchDocument, Benchmark
 from evals.judge import CRITERIA, judge_question
 from evals.replay import read_report, run_budgeted
-from evals.report import DocumentReport, SuiteReport, _pct, _table, build_report
+from evals.report import DocumentReport, SuiteReport, build_report, md_table, pct
 from evals.runner import tracked
 from quiztonic.config import GenerationSettings, Settings
 from quiztonic.domain.document import Document
@@ -766,7 +766,7 @@ def estimate_markdown(
         "Overstated estimate (3 characters a token, 450 output tokens a question, x3 for a "
         "reasoning model). Today's OpenRouter prices, in dollars per million tokens.",
         "",
-        *_table(
+        *md_table(
             [
                 "Model",
                 "Input / output price",
@@ -979,7 +979,7 @@ def summarize(run: BaselineRun | Any, name: str) -> Summary:
 
 
 def _opt(value: float | None) -> str:
-    return "-" if value is None else _pct(value)
+    return "-" if value is None else pct(value)
 
 
 def to_markdown(
@@ -1045,7 +1045,7 @@ def to_markdown(
             lambda s: f"`{s.ingestion}`" if s.ingestion else "not pinned",
         ),
     ]
-    return "\n".join(_table(header, rows))
+    return "\n".join(md_table(header, rows))
 
 
 __all__ = [

@@ -200,6 +200,8 @@ def test_get_reads_environment_then_env_then_settings_file(
         "[memory]\nscope = 'instance'\npath = 'elsewhere.sqlite'\nenabled = false\n"
     )
     monkeypatch.setenv("QUIZTONIC_MEMORY__ENABLED", "true")
+    # conftest points the memory path at a temporary file; this test reads it from the file.
+    monkeypatch.delenv("QUIZTONIC_MEMORY__PATH")
     code, output = _run("get", "memory.path", "memory.scope", "memory.enabled", "web.max_mb")
     assert code == 0
     assert output.splitlines() == ["elsewhere.sqlite", "key", "true", ""]

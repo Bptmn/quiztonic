@@ -156,7 +156,9 @@ def test_every_setting_but_the_credentials_has_a_default() -> None:
 
 def test_env_example_holds_only_the_secrets() -> None:
     # .env.example lists the credentials (commented or not); settings belong in quiztonic.toml.
-    names = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]*)=", (ROOT / ".env.example").read_text(), re.M))
+    names = set(
+        re.findall(r"^#?\s*([A-Z][A-Z0-9_]*)=", (ROOT / ".env.example").read_text(), re.MULTILINE)
+    )
     secrets = {spec.env_name for spec in setting_specs() if spec.secret}
     langsmith = {
         "LANGSMITH_TRACING",

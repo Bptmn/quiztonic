@@ -19,7 +19,7 @@ from pydantic import BaseModel
 
 from evals.bench.profiles import profile_of
 from evals.bench.subsets import check_one_subset, subset_of
-from evals.report import DocumentReport, SuiteReport, _pct, _table, text_sha256
+from evals.report import DocumentReport, SuiteReport, md_table, pct, text_sha256
 from evals.runner import DATASETS_DIR, load_manifest, source_for, suite_folder, tracked
 from quiztonic.config import Limits, Settings
 from quiztonic.domain.document import Document
@@ -138,7 +138,7 @@ class ReplayMetrics(BaseModel):
     extra_by_code: dict[str, int]
 
 
-def _question_to_candidate(question: dict[str, Any]) -> CandidateQuestion:
+def question_to_candidate(question: dict[str, Any]) -> CandidateQuestion:
     return CandidateQuestion(
         type=question["type"],
         stem=question["stem"],
@@ -162,7 +162,7 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
     A delivered ``multiple`` question loses the suffix the assembly appended to its stem
     (in the document's language), so the verifier sees the candidate as it was generated.
     """
-    suffixes: dict[str, str] = {language: suffix for language, suffix in MULTIPLE_SUFFIX.items()}
+    suffixes: dict[str, str] = dict(MULTIPLE_SUFFIX.items())
     items: list[ReplayItem] = []
     for source, report in reports:
         for document in report.documents:
@@ -188,7 +188,7 @@ def extract_replay_items(reports: Sequence[tuple[str, SuiteReport]]) -> list[Rep
                         )
                     )
             for question in document.questions:
-                candidate = _question_to_candidate(question)
+                candidate = question_to_candidate(question)
                 if question["type"] == "multiple" and suffix:
                     stem = candidate.stem.removesuffix(suffix)
                     candidate = candidate.model_copy(update={"stem": stem})
@@ -628,7 +628,8 @@ async def run_budgeted(
     A job is launched while ``spent + mean cost per finished job`` fits the budget (no estimate
     before the first one finished); in-flight jobs finish, so the spend can pass the cap by up to
     ``concurrency`` jobs. ``reserve_in_flight`` also counts the jobs still running at the mean
-    cost, which keeps the spend under the cap once the first jobs have finished.
+    cost, which keeps the spend under the cap once the first jobs have finished. The first job
+    that raises cancels the others and its exception propagates.
     """
     semaphore = asyncio.Semaphore(concurrency)
     finished = 0
@@ -644,18 +645,22 @@ async def run_budgeted(
             running -= 1
             semaphore.release()
 
-    tasks: list[asyncio.Task[None]] = []
-    for index in range(count):
-        await semaphore.acquire()
-        spent = tracker.breakdown().total_usd
-        pending = 1 + (running if reserve_in_flight else 0)
-        if finished and spent + pending * spent / finished > budget_usd:
-            semaphore.release()
-            stopped = True
-            break
-        running += 1
-        tasks.append(asyncio.create_task(run(index)))
-    await asyncio.gather(*tasks)
+    # A task group: the first job that fails cancels the others and stops launching new ones,
+    # instead of paying for the rest of the run before the error surfaces.
+    try:
+        async with asyncio.TaskGroup() as group:
+            for index in range(count):
+                await semaphore.acquire()
+                spent = tracker.breakdown().total_usd
+                pending = 1 + (running if reserve_in_flight else 0)
+                if finished and spent + pending * spent / finished > budget_usd:
+                    semaphore.release()
+                    stopped = True
+                    break
+                running += 1
+                group.create_task(run(index))
+    except ExceptionGroup as failures:
+        raise failures.exceptions[0] from failures
     return stopped
 
 
@@ -874,8 +879,8 @@ async def run_replay(
         input_tokens_per_call=usage.input_tokens / usage.calls if usage and usage.calls else None,
         evidence=evidence_label(evidence_k),
         timeout_s=timeout_s,
-        latency_p50_s=_percentile(latencies, 50),
-        latency_p95_s=_percentile(latencies, 95),
+        latency_p50_s=percentile(latencies, 50),
+        latency_p95_s=percentile(latencies, 95),
         metrics=replay_metrics(launched_items, renumbered),
         outcomes=[outcomes[i] for i in launched],
         defect_detection={
@@ -901,7 +906,7 @@ async def run_replay(
     return report
 
 
-def _percentile(values: Sequence[float], q: int) -> float | None:
+def percentile(values: Sequence[float], q: int) -> float | None:
     """The ``q``-th percentile (inclusive method), ``None`` without values."""
     if not values:
         return None
@@ -965,7 +970,8 @@ def replay_to_json(report: ReplayReport) -> str:
     )
 
 
-def _usd(value: float | None) -> str:
+def usd(value: float | None) -> str:
+    """An amount in dollars to six decimals for the reports, ``n/a`` when unknown."""
     return "n/a" if value is None else f"{value:.6f} $"
 
 
@@ -997,11 +1003,11 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         f"- Errors: {metrics.errors}",
         f"- Invalid verifier outputs: {metrics.invalid_outputs}",
         "- Agreement with the reference: "
-        + ("n/a" if metrics.agreement is None else _pct(metrics.agreement)),
+        + ("n/a" if metrics.agreement is None else pct(metrics.agreement)),
         f"- Missed critical rejections: {metrics.missed_critical}",
         f"- Extra rejections: {metrics.extra_rejections}",
-        f"- Total cost: {_usd(report.spent_usd)}",
-        f"- Cost per verification: {_usd(report.cost_per_verification_usd)}",
+        f"- Total cost: {usd(report.spent_usd)}",
+        f"- Cost per verification: {usd(report.cost_per_verification_usd)}",
         "- Input tokens per call: "
         + (
             "n/a" if report.input_tokens_per_call is None else f"{report.input_tokens_per_call:.0f}"
@@ -1025,7 +1031,7 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         "",
         "## Reference rejections by reason",
         "",
-        *_table(
+        *md_table(
             ["Reason", "Reference rejections", "Caught"],
             [
                 [f"`{code}`", str(c["total"]), str(c["rejected"])]
@@ -1042,7 +1048,7 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
             "are excluded, not paraphrases) and the evidence the verifier retrieves from the "
             "whole document can contain the original passage.",
             "",
-            *_table(
+            *md_table(
                 ["Defect", "Items", "Detected", "Detected with the expected reason"],
                 [
                     [f"`{kind}`", str(c["total"]), str(c["detected"]), str(c["expected_code"])]
@@ -1063,7 +1069,7 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
         lines += [
             "## Extra rejections by reason",
             "",
-            *_table(
+            *md_table(
                 ["Reason", "Rejections"],
                 [[f"`{k}`", str(v)] for k, v in metrics.extra_by_code.items()],
             ),
@@ -1071,7 +1077,7 @@ def replay_to_markdown(report: ReplayReport, *, total: int) -> str:
     missed = [o for o in report.outcomes if _missed_critical(o.accepted, o.reference_codes)]
     lines += ["## Missed critical rejections", ""]
     if missed:
-        lines += _table(
+        lines += md_table(
             ["Source", "Document", "Reference reasons", "Stem"],
             [
                 [

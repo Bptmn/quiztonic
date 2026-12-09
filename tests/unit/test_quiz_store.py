@@ -1,6 +1,5 @@
 """The quiz memory's SQLite store (storage/quizzes.py): scope, retention, cap, attempts."""
 
-import os
 import sqlite3
 from contextlib import closing
 from datetime import UTC, datetime, timedelta
@@ -105,8 +104,8 @@ async def test_saved_quiz_comes_back_whole(tmp_path: Path, clock: Clock) -> None
 
 async def test_file_and_folder_are_private(tmp_path: Path, clock: Clock) -> None:
     store = _store(tmp_path, clock)
-    assert os.stat(store.path).st_mode & 0o777 == 0o600
-    assert os.stat(store.path.parent).st_mode & 0o777 == 0o700
+    assert store.path.stat().st_mode & 0o777 == 0o600
+    assert store.path.parent.stat().st_mode & 0o777 == 0o700
 
 
 async def test_pages_newest_first_with_a_cursor(tmp_path: Path, clock: Clock) -> None:

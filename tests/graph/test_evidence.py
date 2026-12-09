@@ -56,7 +56,7 @@ async def test_gather_evidence_searches_whole_document_per_option(
     )
     ids = [_BLOCK_ID.match(block).group(1) for block in blocks]  # type: ignore[union-attr]
     assert len(ids) == len(set(ids)) and len(ids) <= 12
-    assert ids == sorted(ids, key=lambda pid: [p.id for p in document.passages].index(pid))
+    assert ids == sorted(ids, key=[p.id for p in document.passages].index)
     assert {"p-0001", "p-0002", "p-0003", "p-0012"} <= set(ids)
     assert all(
         block == format_passage(document, pid) for block, pid in zip(blocks, ids, strict=True)

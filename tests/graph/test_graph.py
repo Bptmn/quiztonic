@@ -511,11 +511,13 @@ async def test_programming_errors_still_fail_the_run(run: GraphRunner, failing: 
     # The OpenRouter adapter turns every failed call into a domain error, except programming
     # errors, which it lets through: those must still fail the run loudly.
     bug = raise_(NotImplementedError("bug in a node"))
+    models = (
+        {"gen": bug, "ver": always_pass}
+        if failing == "generator"
+        else {"gen": always_valid, "ver": bug}
+    )
     with pytest.raises(NotImplementedError, match="bug in a node"):
-        if failing == "generator":
-            await run(gen=bug, ver=always_pass, count=1)
-        else:
-            await run(gen=always_valid, ver=bug, count=1)
+        await run(**models, count=1)
 
 
 # --- credit limit (R18) --------------------------------------------------------------------

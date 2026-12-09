@@ -116,8 +116,9 @@ class _Frame:
         size that cannot be placed (malformed, or beyond what a float holds)."""
         try:
             left, top, width, height = shape.left, shape.top, shape.width, shape.height
-            if left is None or top is None or width is None or height is None:
-                return None
+            # The stubs type these as Length, but python-pptx returns None for a shape without one.
+            if left is None or top is None or width is None or height is None:  # type: ignore[redundant-expr]
+                return None  # type: ignore[unreachable]
             box = (
                 self.dx + left * self.sx,
                 self.dy + top * self.sy,

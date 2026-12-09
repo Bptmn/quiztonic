@@ -152,7 +152,7 @@ def test_plan_respects_counts_and_is_seeded():
 
 
 def test_plan_rejects_unequal_counts():
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="same total"):
         plan_slots(make_zones(2), {"easy": 3}, {"single": 2}, make_rng(0))
 
 
@@ -221,7 +221,8 @@ def test_replacement_zone_prefers_far_uncovered():
     zones_10 = make_zones(10)
     assert pick_replacement_zone(zones_10, {0: 1, 1: 1, 2: 1}, failed_zones=set()) == 9
     assert (
-        pick_replacement_zone(zones_10, {i: 1 for i in range(10)} | {3: 0}, failed_zones=set()) == 3
+        pick_replacement_zone(zones_10, dict.fromkeys(range(10), 1) | {3: 0}, failed_zones=set())
+        == 3
     )
 
 

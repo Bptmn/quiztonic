@@ -465,12 +465,17 @@ def render_history(rows: list[dict[str, Any]], bench_name: str) -> str:
 
 
 def append_history(bench: Benchmark, row: dict[str, Any], results_dir: Path = RESULTS_DIR) -> None:
-    path = history_path(bench, results_dir)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+    """Add a run to the history and rebuild HISTORY.md. A run already listed (the same run
+    recorded again, or brought twice by two merged branches) is replaced, keeping its reference
+    flag, so each run appears once."""
     rows = read_history(bench, results_dir)
-    (path.parent / "HISTORY.md").write_text(render_history(rows, bench.name), encoding="utf-8")
+    previous = [old for old in rows if old["run"] == row["run"]]
+    if previous:
+        row = {
+            **row,
+            "reference": row.get("reference", False) or previous[0].get("reference", False),
+        }
+    _write_history(bench, [*(old for old in rows if old["run"] != row["run"]), row], results_dir)
 
 
 def mark_reference(bench: Benchmark, run_stem_: str, results_dir: Path = RESULTS_DIR) -> None:
@@ -481,7 +486,14 @@ def mark_reference(bench: Benchmark, run_stem_: str, results_dir: Path = RESULTS
     for row in rows:
         if row["run"] == run_stem_:
             row["reference"] = True
+    _write_history(bench, rows, results_dir)
+
+
+def _write_history(
+    bench: Benchmark, rows: list[dict[str, Any]], results_dir: Path = RESULTS_DIR
+) -> None:
     path = history_path(bench, results_dir)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows),
         encoding="utf-8",
@@ -529,7 +541,7 @@ async def run_tier(
     difficulty and type mix (``evals.bench.profiles``) and is recorded in the pins; ``subset``
     runs only that subset's documents (``evals.bench.subsets``) and is recorded too.
     """
-    from evals.runner import CatalogCheckFailed, _Evaluator
+    from evals.runner import CatalogCheckFailed, Evaluator
     from quiztonic.wiring import open_wiring
 
     check_test_read(bench, tier, reason, results_dir)
@@ -558,7 +570,7 @@ async def run_tier(
         check = await wiring.catalog.current()
         if not check.ok:
             raise CatalogCheckFailed(check.errors)
-        evaluate = _Evaluator(
+        evaluate = Evaluator(
             service=wiring.service,
             judge=wiring.models.judge if use_judge else None,
             settings=settings,
