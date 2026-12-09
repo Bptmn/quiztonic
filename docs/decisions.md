@@ -1565,7 +1565,7 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 - The API answers once, at the end, so the waiting screen shows time, not invented progress; its steps describe the work.
 - Same-origin fonts keep the page self-contained (`tests/api/test_demo.py`) and compatible with a `'self'`-only CSP.
 
-#### C-new — `start.sh` runs the app as a user gets it; review and reload are options
+#### C-64 — `start.sh` runs the app as a user gets it; review and reload are options
 
 *Decided 2026-12-09.*
 
