@@ -1,6 +1,8 @@
 .env
 .env.*
 !.env.example
+# Settings that differ from the defaults (C-68): a person's own, never versioned.
+quiztonic.toml
 .superpowers/
 .venv/
 __pycache__/

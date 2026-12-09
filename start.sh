@@ -4,10 +4,17 @@
 # opens QuizTonic in the browser, ready to use. It runs the app as a user gets it: no review
 # mode, no reload on code changes; --review and --dev add them for the maintainer.
 #
-# .env: created from .env.example (readable by its owner only) when missing. The script reads one
-# value from it, OPENROUTER_API_KEY, to know whether it is set and to check it with OpenRouter
-# (a free call); a key typed at the prompt is written there. It never prints a secret, and never
-# changes another line. uv hands .env to the server (`--env-file`) for the rest.
+# .env holds the secrets only (C-68): created when missing, readable by its owner only, it gets the
+# OpenRouter key typed at the prompt and nothing else; every other setting keeps its default in
+# the code, or comes from quiztonic.toml when present (docs/configuration.md). The script reads
+# one value from .env, OPENROUTER_API_KEY, to know whether it is set and to check it with
+# OpenRouter (a free call). It never prints a secret. uv hands .env to the server (`--env-file`).
+#
+# An older .env, copied whole from the former .env.example, repeats the defaults and so freezes
+# them. Once the dependencies are installed, `quiztonic config migrate` lists its lines that
+# repeat a default or would better live in quiztonic.toml (names only, never a value) and, on
+# the user's yes, removes or moves them after a backup (.env.backup-<time>, readable by its owner
+# only). Python reads the defaults from config.py: this script repeats none of them.
 #
 # A fresh client key is generated on every run; only its SHA-256 hash is handed to the server
 # started here, through the environment, so the key dies with the server. Variables already in the
@@ -21,8 +28,8 @@
 # --dev reloads the server on every change to src/.
 #
 # Quiz memory (C-66): every quiz made here is kept in data/quiztonic.sqlite in the main checkout,
-# shared by its worktrees and ignored by git and Docker, unless QUIZTONIC_MEMORY__PATH (environment
-# or .env) puts it elsewhere. Its scope is the whole instance (QUIZTONIC_MEMORY__SCOPE=instance,
+# shared by its worktrees and ignored by git and Docker, unless memory.path (environment, .env or
+# quiztonic.toml, read by `quiztonic config get`) puts it elsewhere. Its scope is the whole instance (QUIZTONIC_MEMORY__SCOPE=instance,
 # unless set): the client key changes at every run, and the quizzes must outlive it.
 #
 # Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev] [--help]   (or make demo)
@@ -357,8 +364,10 @@ ok "uv $(uv --version | cut -d ' ' -f 2)"
 # ── 1b. .env and the OpenRouter key ─────────────────────────────────────────────────────────────
 
 if [[ ! -f .env ]]; then
-  (umask 077 && cp .env.example .env)
-  ok ".env created from .env.example (readable by you only, never committed)"
+  (umask 077 && printf '%s\n' \
+    "# QuizTonic's secrets, readable by you only and never committed. Other settings:" \
+    '# quiztonic.toml (optional), see docs/configuration.md.' >.env)
+  ok ".env created (readable by you only, never committed)"
 fi
 if [[ -z $(openrouter_key) ]]; then
   section "🔐 Your OpenRouter key"
@@ -458,6 +467,25 @@ fi
 clear_line
 ok "Installed ($((SECONDS - began)) s)"
 
+# ── 1d. An older .env that repeats the defaults ────────────────────────────────────────────────
+
+# `check` exits with 3 when .env has lines to tidy. `migrate` shows them (names only) and asks.
+config_status=0
+config_report=$(uv run --quiet quiztonic config check 2>&1) || config_status=$?
+if ((config_status == 3)); then
+  section "🧹 Tidying your .env"
+  info "Your .env repeats settings that now have defaults in the code: a value there would"
+  info "hide a better default in a future version."
+  if [[ -t 0 ]]; then
+    uv run --quiet quiztonic config migrate --indent '   ' || warn "Left as it is."
+  else
+    while IFS= read -r line; do info "$line"; done <<<"$config_report"
+  fi
+elif ((config_status != 0)); then
+  warn "The configuration could not be checked:"
+  while IFS= read -r line; do printf '   │ %s\n' "$line"; done <<<"$config_report" >&2
+fi
+
 # ── 2. Ephemeral key ────────────────────────────────────────────────────────────────────────────
 
 section "🔒 Securing this session"
@@ -492,12 +520,14 @@ if [[ -n $review_dir ]]; then
   info "Review mode: reviews saved in $review_dir"
 fi
 
-# Quiz memory: data/ of the main checkout and the whole instance as scope, unless set.
-memory_path=${QUIZTONIC_MEMORY__PATH:-$(env_value QUIZTONIC_MEMORY__PATH)}
+# Quiz memory: data/ of the main checkout and the whole instance as scope, unless set in the
+# environment, .env or quiztonic.toml (one line per name, empty when left at the default).
+memory_path='' memory_scope='' memory_enabled=''
+if memory_lines=$(uv run --quiet quiztonic config get memory.path memory.scope memory.enabled); then
+  { IFS= read -r memory_path; IFS= read -r memory_scope; IFS= read -r memory_enabled; } <<<"$memory_lines" || true
+fi
 memory_path=${memory_path:-"$main_checkout/data/quiztonic.sqlite"}
-memory_scope=${QUIZTONIC_MEMORY__SCOPE:-$(env_value QUIZTONIC_MEMORY__SCOPE)}
 memory_scope=${memory_scope:-instance}
-memory_enabled=${QUIZTONIC_MEMORY__ENABLED:-$(env_value QUIZTONIC_MEMORY__ENABLED)}
 
 # Job control gives the server its own process group: Ctrl+C reaches only this script, whose
 # trap then stops the whole group (uv, the reload supervisor and the worker with --dev) and

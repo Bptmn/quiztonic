@@ -57,6 +57,7 @@ The detailed history is in [history.md](history.md), the bench's in its `CHANGEL
   - a screening subset of the quality bench: `make quality-screen` runs 6 of the 16 `dev` documents (about a third of the cost, [tiers](quality-bench.md#splits-and-tiers)) as a first filter for model swaps and big prompt changes, compared for free against a stored full `dev` run; a promoted idea then runs on full `dev`, where the response cache replays the 6 documents (C-60; [SCREEN.md](../evals/results/bench-v1/SCREEN.md)).
   - a whole-project review before publication (2026-12-08, no paid call; [record](archive/2026-12-08-review.md)): documentation checked against the code, with tests for links and for the settings page; error messages masked in LangSmith traces like the rest of the document text; the deprecated command aliases removed; a quiz stops as soon as its client disconnects, instead of paying for model calls up to the deadline, and the client key is checked before the upload is read (C-62).
   - the quiz memory (F-42, C-66): every delivered quiz is kept in one SQLite file for the client key that made it, with routes to list, read, retake (attempts scored by the server) and delete it, and a "My quizzes" view on the test page; never the document, 90 days and 500 quizzes per key by default, can be turned off; `./start.sh` keeps them in `data/` of the main checkout, Docker in a volume ([api.md](api.md#quiz-memory)).
+  - a shorter configuration (C-68): `.env` holds the secrets only, and `./start.sh` writes just the OpenRouter key there; every other setting keeps its default in the code, or is changed in an optional `quiztonic.toml`; `./start.sh` offers to tidy an older `.env` that repeated every default ([configuration.md](configuration.md#secrets-and-settings)).
 - **Not yet:**
   - flashcards (F-29);
   - a public repository: the decisions are taken; what remains is merging, making `main` the default branch, flipping the visibility and turning on the GitHub protections (list in [OPEN_SOURCE.md](OPEN_SOURCE.md) §6);
@@ -84,7 +85,7 @@ Easy-question quality settings (C-43): off. Wrong options taken from the documen
 
 Response-time settings ([architecture](architecture.md#concurrency-and-retries), C-52):
 
-- **20 questions processed at once** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`, 10 before): the whole first wave of the largest quiz starts at once. A `.env` copied from the old `.env.example` still sets 10, which overrides this default;
+- **20 questions processed at once** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`, 10 before): the whole first wave of the largest quiz starts at once. A `.env` copied from an older `.env.example` still sets 10, which overrides this default: `./start.sh` offers to tidy such a `.env` (`quiztonic config migrate`, C-68);
 - **hedged verification calls**, on (`QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S=20`, 0 turns it off): a verification that has not answered after 20 s is sent a second time. Over three runs the slowest quiz drops to 81 s on average, for less than 1 % more cost ([latency.md](research/latency.md) §5.4).
 
 Guess-resistance rule (`QUIZTONIC_GENERATION__GUESS_RESISTANCE=false`, C-61): off. On the screening subset it left guessability unchanged, 79 % as without it ([GENERATOR_SCREEN.md](../evals/results/bench-v1/GENERATOR_SCREEN.md)).
