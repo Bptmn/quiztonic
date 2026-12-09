@@ -38,19 +38,19 @@ docker compose up
 
 ## Web app
 
-The `/demo` app ([api.md](api.md#demo-page)) lives in `web/`: React and TypeScript, built by Vite (C-67). Its build goes into `src/quiztonic/api/static/app/` and is **committed**, so a user runs QuizTonic with uv only, without Node, and the Docker image needs no Node either (`.dockerignore` leaves `web/` out). Node is needed only to change the app; its version is in `web/.node-version`.
+The web app (`/app`, [api.md](api.md#web-app)) lives in `web/`: React and TypeScript, built by Vite (C-67). Its build goes into `src/quiztonic/api/static/app/` and is **committed**, so a user runs QuizTonic with uv only, without Node, and the Docker image needs no Node either (`.dockerignore` leaves `web/` out). Node is needed only to change the app; its version is in `web/.node-version`.
 
 ```bash
 make web-install   # npm ci in web/
 make run           # the API on port 8000 (scripted models: see tests/support/service.py)
-make web-dev       # beside it: the app with live reload at http://localhost:5173/demo
+make web-dev       # beside it: the app with live reload at http://localhost:5173/app
 make web-check     # typed client regenerated, typecheck, lint, tests (what CI runs)
 make web-build     # rebuild the committed app; commit src/quiztonic/api/static/app/ with the change
 ```
 
 - **Layout:** `src/App.tsx` holds the state and the screens; `src/views/` one file per screen (setup, waiting, quiz, results, My quizzes); `src/lib/` the logic without React (router, options, session, review mode, formatting); `src/api/` the calls.
 - **Typed client:** `src/api/schema.ts` is generated from `tests/api/openapi.snapshot.json` by `npm run gen:api` (openapi-typescript); after an intended contract change, update the snapshot first, then regenerate. CI fails if the committed file differs.
-- **Tests:** `src/test/` with Vitest, jsdom and Testing Library; `fetch` is replaced by a scripted handler (`mockFetch`), so the tests need no server. What the server does with the page (addresses, assets, CSP, review-mode signal) is tested in `tests/api/test_demo.py`.
+- **Tests:** `src/test/` with Vitest, jsdom and Testing Library; `fetch` is replaced by a scripted handler (`mockFetch`), so the tests need no server. What the server does with the page (addresses, assets, CSP, review-mode signal) is tested in `tests/api/test_webapp.py`.
 - **Style:** the "Carnet" look (C-63) in `src/styles.css`, with the same palette and typefaces as the landing page in `site/` (`tests/unit/test_site.py`).
 - **Committed build:** CI rebuilds it and fails when it differs from the committed one, so every change to `web/` (dependency bumps included) comes with its rebuilt app. The build is reproducible: the file names carry a content hash.
 

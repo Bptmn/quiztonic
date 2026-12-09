@@ -18,7 +18,7 @@
 
 - Reading: [Ingestion](#ingestion) · [Index and plan](#index-and-plan)
 - Writing and checking: [Generation](#generation) · [Verification](#verification)
-- Around the graph: [Models and costs](#models-and-costs) · [API and demo page](#api-and-demo-page) · [Configuration](#configuration) · [Running it](#running-it)
+- Around the graph: [Models and costs](#models-and-costs) · [API and web app](#api-and-web-app) · [Configuration](#configuration) · [Running it](#running-it)
 
 **Measuring quality**
 
@@ -39,7 +39,7 @@ You give QuizTonic a document; it gives back a multiple-choice quiz where:
 - 🗺️ the questions **cover the whole document**, not just its first pages;
 - 💸 the response says **what the quiz cost**, task by task.
 
-It is an API, not an app: a client (a learning platform, a script, the bundled `/demo` page) sends a document and options, and receives JSON. The document is never kept; the quiz is, so that its owner can review or retake it ([quiz memory](api.md#quiz-memory)).
+At its core it is an API: a client (a learning platform, a script, the bundled web app at `/app`) sends a document and options, and receives JSON. The document is never kept; the quiz is, so that its owner can review or retake it ([quiz memory](api.md#quiz-memory)).
 
 ### A quiz in numbers
 
@@ -134,13 +134,13 @@ flowchart LR
 
 → Reference: [models and costs](models-and-costs.md) · default models in its [routing table](models-and-costs.md#routing-per-task)
 
-## API and demo page
+## API and web app
 
 - **Endpoints:** a JSON route for text and web addresses, a multipart route for files, plus health and readiness.
 - **Client keys:** only their SHA-256 hashes are configured; `quiztonic hash-key` makes one.
 - **Errors:** a standard error format (RFC 9457) with stable machine codes.
 - **Quiz memory:** every quiz is kept in a local SQLite file for the key that made it, 90 days by default, with routes to list, read, retake and delete it; never the document.
-- **`/demo`:** the web app `./start.sh` (or `make demo`) opens, ready to use (a React app, shipped prebuilt: no Node needed to run it), with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
+- **`/app`:** the web app `./start.sh` (or `make start`) opens, ready to use (a React app, shipped prebuilt: no Node needed to run it), with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
 → Reference: [API](api.md) · the live contract at `/docs`
 
@@ -155,7 +155,7 @@ flowchart LR
 
 ## Running it
 
-- **Locally:** `./start.sh` (or `make demo`) or `make run`; **in a container:** `docker compose up -d --build`.
+- **Locally:** `./start.sh` (or `make start`) or `make run`; **in a container:** `docker compose up -d --build`.
 - **Spend:** capped by your OpenRouter key's credit limit.
 - **Logs:** JSON or readable console lines, each with a request and trace id, never document text.
 - **Traces:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, without document text by default (each text becomes its length).

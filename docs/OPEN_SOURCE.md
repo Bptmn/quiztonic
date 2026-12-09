@@ -11,7 +11,7 @@ Two goals: (1) make the `Bptmn/quiztonic` repository public as an open-source pr
 - **The history can be published as it is.** gitleaks scanned the whole history, all branches included (about 310 commits): no leak. The 23 alerts from the default rules are question fingerprints in the measurement reports, already exempted. No personal email address (only GitHub's `noreply` address), no `/Users/…` path. The `.reviews/` folder, which holds the maintainer's personal documents, was never committed, nor was `launch.json`. The 50 pull requests contain no key and no personal data.
 - **The licences are in order.** Code under MIT. No GPL or AGPL dependency. Each quality-bench document has its licence and attribution, and the downloaded files are backed up in a GitHub release.
 - **The first impression is fixed by the publication PR:** English home page with a diagram, measurements and weak points, badges, `SECURITY.md`, `CONTRIBUTING.md`, issue and PR forms.
-- **Trials need no server.** A tester clones the repository, puts **their own** OpenRouter key in `.env` and runs `make demo` (or Docker). Checked in a fresh clone on 2026-12-07: no other key is needed, review mode works, and a 3-question quiz cost $0.005 (less than €0.01) in 20 s.
+- **Trials need no server.** A tester clones the repository, puts **their own** OpenRouter key in `.env` and runs `make start` (or Docker). Checked in a fresh clone on 2026-12-07: no other key is needed, review mode works, and a 3-question quiz cost $0.005 (less than €0.01) in 20 s.
 - **Tester feedback does not contain their documents.** `uv run quiztonic reviews summary --share` prints figures only (agreement with the answers, perceived difficulty, defects ticked, cost, file types), to paste into the "Test feedback" form.
 
 **Decisions taken by the maintainer (2026-12-07).**
@@ -67,7 +67,7 @@ A recruiter spends less than a minute on the home page. Before the publication P
 
 | Point | Finding | Proposal, and what is done |
 |---|---|---|
-| README | In French, no diagram or figures at the top | English home page: what it is, diagram, how quality is measured, an honest table of results (weak points included), start with `make demo`, links to the French documentation. **Done:** [`README.md`](../README.md); the French README becomes `README.fr.md` (dropped since), linked from the English page. |
+| README | In French, no diagram or figures at the top | English home page: what it is, diagram, how quality is measured, an honest table of results (weak points included), start with `make start`, links to the French documentation. **Done:** [`README.md`](../README.md); the French README becomes `README.fr.md` (dropped since), linked from the English page. |
 | Documentation | In French (PRD, DESIGN, reports) | Keep it in French, and say so clearly in the English README. Translating DESIGN (280 KB) is not worth it. **Superseded:** the whole documentation was translated to English and split into topic pages (see [`index.md`](index.md)); PRD.md and DESIGN.md no longer exist. |
 | Badges | None | **Done:** CI badge, MIT licence, Python 3.14. |
 | `SECURITY.md` | Missing | Short file: report a vulnerability through GitHub's private reporting (section 4), not a public issue; supported versions: the default branch. **Done:** [`SECURITY.md`](../SECURITY.md). |
@@ -108,19 +108,19 @@ A recruiter spends less than a minute on the home page. Before the publication P
 
 **Decision 4: no hosted instance.** Each tester runs QuizTonic on their computer with their own OpenRouter key. Their documents pass through no server of the maintainer's, and each pays for their own quizzes (about €0.02, about $0.023, for 10 questions).
 
-**The guide:** [`tester-guide.md`](tester-guide.md) (in English since the documentation moved to English; the French copies are removed), for a non-developer: create an OpenRouter key with a limit, install uv, clone, paste the key into `.env`, `make demo`; or Docker; make a quiz; review; send feedback; common problems.
+**The guide:** [`tester-guide.md`](tester-guide.md) (in English since the documentation moved to English; the French copies are removed), for a non-developer: create an OpenRouter key with a limit, install uv, clone, paste the key into `.env`, `make start`; or Docker; make a quiz; review; send feedback; common problems.
 
 **Checked in a fresh clone on 2026-12-07** (`git clone` of the publication branch into a temporary folder, OpenRouter key passed alone, with no other variable):
 
 | Path | Result |
 |---|---|
-| Docker: `docker compose run --rm api quiztonic hash-key`, fingerprint pasted into `.env`, `docker compose up -d --build` | Image built, `/v1/ready` 200 (OpenRouter catalog validated), without key: 401, with the key: 422 on an empty request (free check), `/demo` served. Here, a fingerprint must be pasted into `.env` on top of the OpenRouter key. |
-| `make demo` | Dependencies installed, throwaway client key created and accepted, server ready in 8 s, review mode active in the clone's `.reviews/`. A 3-question quiz on a short text: 3 delivered, $0.005 (less than €0.01), 20 s, no LangSmith trace. Review saved from the page. |
+| Docker: `docker compose run --rm api quiztonic hash-key`, fingerprint pasted into `.env`, `docker compose up -d --build` | Image built, `/v1/ready` 200 (OpenRouter catalog validated), without key: 401, with the key: 422 on an empty request (free check), `/app` served. Here, a fingerprint must be pasted into `.env` on top of the OpenRouter key. |
+| `make start` | Dependencies installed, throwaway client key created and accepted, server ready in 8 s, review mode active in the clone's `.reviews/`. A 3-question quiz on a short text: 3 delivered, $0.005 (less than €0.01), 20 s, no LangSmith trace. Review saved from the page. |
 | `uv run quiztonic reviews summary --share` | Aggregates in Markdown, with no text, file name or path; the clone's `git status` stays clean (`.reviews/` and `.env` ignored). |
 
 **Tester feedback, without their documents.** The review mode of `./start.sh --review` records judgements on the tester's machine. `quiztonic reviews summary --share` (new) prints the summary: number of quizzes, agreement with the announced answers, announced versus perceived difficulty, defects ticked, versions, models, file types, median cost and duration. It prints no stem, option, quote, file name or path; comments only with `--comments`. The tester pastes it into the public "Test feedback" form (bilingual, with a checkbox: "I pasted no document content"), or sends it directly to the maintainer. With Docker there is no review mode: the form is filled in by hand.
 
-**Known limits of the trial:** the test page is in French; on Windows, WSL or Docker is needed; the Docker path requires copying a fingerprint into `.env`.
+**Known limits of the trial:** the web app is in French; on Windows, WSL or Docker is needed; the Docker path requires copying a fingerprint into `.env`.
 
 ### Later, if an instance opens
 
@@ -134,9 +134,9 @@ None of this is to do while testers use their own key. If a shared instance open
 | H4 | **Dedicated OpenRouter key with a cap** | Keep the instance's spending apart from the measurements'. | New key on openrouter.ai, a limit of €10 (about $12) a month for example, monthly reset if the account offers it. | The maintainer | 5 min |
 | H5 | **One client key per tester** | Be able to cut off one person and read their usage. | `uv run quiztonic hash-key` once per tester; the key is sent over a private channel; changing the list requires a restart. | The maintainer | 10 min |
 | H6 | **HTTPS and proxy timeouts** | The key travels in the `Authorization` header. A quiz can last up to 120 s. | Traefik (Dokploy) with a Let's Encrypt certificate. **Caution:** if the domain goes through Cloudflare's proxy, it cuts at 100 s. Then a DNS-only subdomain is needed, or a deadline lowered to 90 s. | The maintainer | 30 min |
-| H7 | **Review mode off** | It copies each uploaded document to the server's disk ([C-49](decisions.md)), acceptable on the maintainer's machine, not on a shared instance. | Do not set `QUIZTONIC_DEMO__REVIEW_DIR` (off by default; only `./start.sh --review` sets it). | The maintainer | 0 |
+| H7 | **Review mode off** | It copies each uploaded document to the server's disk ([C-49](decisions.md)), acceptable on the maintainer's machine, not on a shared instance. | Do not set `QUIZTONIC_APP__REVIEW_DIR` (off by default; only `./start.sh --review` sets it). | The maintainer | 0 |
 | H8 | **LangSmith traces** | A trace holds the prompts, hence excerpts of the testers' documents, kept 14 days, and the maintainer can read them. | `LANGSMITH_TRACING=false` on the instance. If the LangSmith session proposes collecting feedback, explicit consent in the page and the input masking planned by [F-31](product.md) will be needed. | LangSmith session | — |
-| H9 | **Note to testers** | They must know where their documents go. | A few lines in the invitation message, or at the top of `/demo`: documents sent to OpenRouter then to the model providers (no retention or training, by policy); QuizTonic keeps the quizzes (with their quotes) and scores on the machine that runs it, never the documents; no confidential documents or other people's personal data; whom to write to to have something removed. | Claude (text), the maintainer (sending) | 30 min |
+| H9 | **Note to testers** | They must know where their documents go. | A few lines in the invitation message, or at the top of `/app`: documents sent to OpenRouter then to the model providers (no retention or training, by policy); QuizTonic keeps the quizzes (with their quotes) and scores on the machine that runs it, never the documents; no confidential documents or other people's personal data; whom to write to to have something removed. | Claude (text), the maintainer (sending) | 30 min |
 | H10 | **Container limits and logs** | On a shared server, a large document must not starve the neighbours. | 2 GB memory limit and 1 to 2 CPUs; Docker log rotation (`max-size`, `max-file`). | The maintainer | 15 min |
 
 **Later, if the trial widens:** HTTP security headers set by the proxy (CSP, HSTS, `X-Content-Type-Options`), `uvicorn --proxy-headers` for the real client address in the logs, restricting OpenRouter to providers with zero retention (`QUIZTONIC_OPENROUTER_ZDR=true`, to test with the default models), a tester feedback page without a copy of the document.
@@ -151,7 +151,7 @@ tester's browser ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ quizto
                                                                 (web pages off)
 ```
 
-- **Variables:** `OPENROUTER_API_KEY` (the dedicated key from H4); `QUIZTONIC_API_KEY_HASHES` (one fingerprint per tester); `QUIZTONIC_WEB__ENABLED=false`; `LANGSMITH_TRACING=false`; `QUIZTONIC_DEMO_ENABLED=true` (testers use `/demo`); `QUIZTONIC_LOG_FORMAT=json`.
+- **Variables:** `OPENROUTER_API_KEY` (the dedicated key from H4); `QUIZTONIC_API_KEY_HASHES` (one fingerprint per tester); `QUIZTONIC_WEB__ENABLED=false`; `LANGSMITH_TRACING=false`; `QUIZTONIC_APP__ENABLED=true` (testers use `/app`); `QUIZTONIC_LOG_FORMAT=json`.
 - **Check after deployment:** `/v1/ready` answers 200; a request without a key gets 401; a submitted URL gets 422 `url_not_allowed`; a test quiz succeeds and its cost appears in the report.
 
 | Option | Cost | For | Against |
@@ -188,7 +188,7 @@ tester's browser ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ quizto
 |---|---|---|---|
 | 🟡 | Say in `CLAUDE.md` and the agent memory that PRs now target `main`; remove `feat/mvp` from the CI triggers once the branch is deleted | C, with the maintainer's agreement | 15 min |
 | 🟡 | Read the first test feedback and draw fixes from it | C | — |
-| 🟢 | Test page in English (French only today) | C | 2 h |
+| 🟢 | Web app in English (French only today) | C | 2 h |
 | 🟢 | Review mode and `reviews summary` in the Docker path (volume for `.reviews/`) | C | 1 h |
 | 🟢 | Backup release for the reading-bench corpus | C | 1 h |
 | 🟢 | Code of conduct, social preview image, `CITATION.cff` | C | 30 min |
@@ -201,4 +201,4 @@ tester's browser ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ quizto
 - Licences read from the metadata of the installed packages (`uv sync --locked`).
 - GitHub settings read with `gh api`, read-only. Branch protection answers "public repository or GitHub Pro required".
 - Dokploy server: project list read read-only, changing nothing.
-- Fresh clone of the publication branch, on 2026-12-07: Docker and `make demo` paths, one paid quiz ($0.005), review and `reviews summary --share` (section 5).
+- Fresh clone of the publication branch, on 2026-12-07: Docker and `make start` paths, one paid quiz ($0.005), review and `reviews summary --share` (section 5).

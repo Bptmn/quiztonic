@@ -48,8 +48,8 @@ If you already have [Docker Desktop](https://www.docker.com/products/docker-desk
    docker compose run --rm api quiztonic hash-key
    ```
 
-   The command prints a key (`qt_…`) and its hash (64 characters). **Keep the key** for the test page, and paste **the hash** into `.env`, after `QUIZTONIC_API_KEY_HASHES=`.
-3. Start, then open <http://localhost:8000/demo>:
+   The command prints a key (`qt_…`) and its hash (64 characters). **Keep the key** for the web app, and paste **the hash** into `.env`, after `QUIZTONIC_API_KEY_HASHES=`.
+3. Start, then open <http://localhost:8000/app>:
 
    ```bash
    docker compose up -d --build
