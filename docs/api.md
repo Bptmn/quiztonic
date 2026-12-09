@@ -1,6 +1,6 @@
 # REST API
 
-The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key authentication, and the review mode of the `/demo` test page. The live contract is served at `/docs` and `/openapi.json`, and a snapshot test guards it. For a short tour, read [API and demo page](README.md#api-and-demo-page) in the guide first.
+The HTTP contract: endpoints, request and response, the quiz memory, RFC 9457 errors, client-key authentication, and the review mode of the `/demo` test page. The live contract is served at `/docs` and `/openapi.json`, and a snapshot test guards it. For a short tour, read [API and demo page](README.md#api-and-demo-page) in the guide first.
 
 > Identifiers: `F-n`, `N-n`, `Q-n`, `US-n` are in [product.md](product.md); `Dn` and `C-n` in [decisions.md](decisions.md).
 
@@ -10,14 +10,18 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 |---|---|---|
 | `POST /v1/quizzes` | `application/json`: `{source, options}` | Generation from text, Markdown or a web page by its address ([ingestion.md](ingestion.md#web-pages)) |
 | `POST /v1/quizzes/from-file` | `multipart/form-data`: `file`, `options` (JSON) | Generation from a file: PDF, Word (DOCX), PowerPoint (PPTX), OpenDocument (ODT, ODP), EPUB book, SRT or WebVTT subtitles, PNG, JPEG or WebP image, Markdown or text ([ingestion.md](ingestion.md#upload-formats)) |
+| `GET /v1/quizzes` | — (query: `limit`, `cursor`) | The stored quizzes of the key, newest first ([Quiz memory](#quiz-memory)) |
+| `GET /v1/quizzes/{id}` | — | One stored quiz in full, with its attempts |
+| `POST /v1/quizzes/{id}/attempts` | `application/json`: `{answers}` | Record an attempt, scored by the server |
+| `DELETE /v1/quizzes/{id}`, `DELETE /v1/quizzes` | — | Delete one stored quiz, or all those of the key, with their attempts (204) |
 | `GET /v1/health` | — | Liveness |
 | `GET /v1/ready` | — | Configuration validated, OpenRouter catalog loaded |
 | `GET /docs`, `GET /openapi.json` | — | Documentation |
 
 - **Two endpoints rather than one all-purpose multipart:** JSON stays natural for text and URLs, binary upload avoids base64 encoding (+33 %), and both return exactly the same schema *(C-9)*. In P1, flashcards will follow the same model (`/v1/flashcards`, `/v1/flashcards/from-file`).
-- **Test injection:** `create_app(settings=None, *, service=None, catalog=None)` lets a test service and a test catalog monitor be injected. The real wiring (httpx clients, catalog, models, embeddings) lives in `wiring.py` and is shared with the measurement CLI.
+- **Test injection:** `create_app(settings=None, *, service=None, catalog=None, store=None)` lets a test service, a test catalog monitor and a temporary quiz memory be injected; with an injected service and no `store`, the memory is off. The real wiring (httpx clients, catalog, models, embeddings) lives in `wiring.py` and is shared with the measurement CLI.
 - **Body cap:** `BodyLimitMiddleware` bounds the request body by wrapping `receive`, so also for chunked bodies (without `Content-Length`): 413 `payload_too_large` beyond `max_file_mb` + 1 MiB (multipart envelope) for upload, and beyond `max_chars` × 6 + 64 KiB for JSON.
-- **Key before body:** `ApiKeyGateMiddleware` checks the client key of a `POST` to a quiz route (and to the review route, when review mode is on) before anything reads the body, and answers the same 401 `unauthorized` problem as the route's own check: without a valid key, an upload is never received (C-62, [Authentication](#authentication)).
+- **Key before body:** `ApiKeyGateMiddleware` checks the client key of a `POST` to a quiz route, an attempt route under `/v1/quizzes/` included (and to the review route, when review mode is on), before anything reads the body, and answers the same 401 `unauthorized` problem as the route's own check: without a valid key, an upload is never received (C-62, [Authentication](#authentication)).
 - **Client disconnect:** once the body is read, the route waits for the server's `http.disconnect` message beside the generation. If the client closes the connection first, the quiz is cancelled at once: no further model call starts, calls in flight are abandoned, and the cost already incurred stays in the `quiz_generated` log line, logged with `cancelled: true` after a `client_disconnected` line. The access log records status 499 `client_disconnected`, a code no client receives (C-62).
 - **Execution:** handlers are `async` and execution is synchronous for the client (D1). Uvicorn runs a single process and concurrency comes from asyncio. There is no rate limiting or per-key quota today (F-23, deferred to any shared instance, [decisions.md](decisions.md) D6).
 
@@ -47,6 +51,7 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 
 ```json
 {
+  "id": "019b0a6e-5c4e-7d21-9f3a-2b8c1d4e5f60",
   "quiz": {
     "language": "fr",
     "questions": [
@@ -94,6 +99,7 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 }
 ```
 
+- **`id`** is the identifier the quiz memory keeps the quiz under ([Quiz memory](#quiz-memory)); `null` when the memory is off, or when this quiz could not be stored (the quiz is delivered all the same, and the log says `quiz_not_stored`).
 - **`blind_check`** counts the questions sent to the blind check (`checked`), those it rejected (`rejected`, equal to `rejections.blind_defensible`) and its failed calls (`failed`); all are zero when no option stayed undeterminable.
 - **Warnings** are stable codes:
   - `pages_skipped`, `text_layer_damaged`, `pages_ocr_failed`, `language_unsupported`, `credit_limit_reached`;
@@ -104,6 +110,27 @@ The HTTP contract: endpoints, request and response, RFC 9457 errors, client-key 
 - **Page lists:** `skipped_pages`, `damaged_pages`, `ocr_pages` (pages read by OCR) and `ocr_failed_pages` (pages whose OCR failed or did not finish within its budget) give the numbers of the PDF pages concerned ([ingestion.md](ingestion.md#pdf)); they are empty for text.
 - **Citation location:** a citation drawn from a page read by OCR carries `"origin": "ocr"`. A citation from a web page carries its address (`"url"`), `null` for any other source. A citation from subtitles (F-41) carries the instant of the cue where it starts (`"timestamp": "00:01:02.500"`), and a citation from an EPUB book the nearest title above it (`"chapter"`); both are `null` for any other source.
 
+## Quiz memory
+
+*F-42, C-66*. Every delivered quiz is kept, so that whoever made it can find it again, read it, retake it and delete it. The `/demo` page uses it for its "My quizzes" view ([Demo page](#demo-page)).
+
+- **What is kept:** one row per quiz in a SQLite file (`QUIZTONIC_MEMORY__PATH`, [configuration.md](configuration.md)):
+  - the API response, exactly as delivered: questions, options, right answers, explanations, **the quotes from the document**, and the report (costs, models, warnings, ids);
+  - a title: the file name, the page address, or the first line of a pasted text, cut at 120 characters;
+  - the client key's identifier (8 characters of its hash, never the key), the time, the source kind, the language, the question count, the cost;
+  - each attempt: the options ticked per question, which were right, the score and the time.
+
+  **The document itself is never kept**: no passage, no text nobody quotes, no uploaded file, no embedding (a test checks that a paragraph no question quotes is nowhere in the file).
+- **Who sees what:** with `QUIZTONIC_MEMORY__SCOPE=key` (the default), a key reaches only the quizzes it made; another key's quiz answers 404 `quiz_not_found`, exactly as a missing one, so ids reveal nothing. With `instance`, every key of the server shares one memory: `./start.sh` sets it, since its key changes at every run and the user is alone. There are no user accounts.
+- **How long:** a quiz is deleted after `QUIZTONIC_MEMORY__RETENTION_DAYS` (90 by default; 0 keeps it until deleted), and the oldest go first beyond `QUIZTONIC_MEMORY__MAX_QUIZZES` per scope (500). Expired quizzes are hidden at once and deleted at startup and at every new quiz. A deleted quiz takes its attempts with it, and SQLite overwrites the deleted rows (`secure_delete`); the file and its folder are readable by their owner only.
+- **List:** `GET /v1/quizzes?limit=50&cursor=…` (1 to 100 per page) answers `{items, next_cursor, retention_days}`; each item gives `id`, `created_at`, `title`, `source_kind` (`text`, `markdown`, `url`, `file`), `language`, `question_count`, `cost_usd`, `attempt_count`, `last_score`, `best_score`. Pass `next_cursor` back as `cursor` for the next page; it is `null` on the last one.
+- **Read:** `GET /v1/quizzes/{id}` answers `{summary, result, attempts}`: the list item, the response as delivered (without `id`) and the attempts, newest first. A row stored by a QuizTonic whose response had another shape answers 404 and logs `stored_quiz_unreadable`.
+- **Retake:** `POST /v1/quizzes/{id}/attempts` with `{"answers": [{"question_id": "q-01", "chosen": [0, 2]}, …]}` (50 answers and 10 options each at most; unknown fields refused). The server scores each answer against the right answers (right when the ticked options are exactly the right ones) and answers 201 with `{id, created_at, score, total, answers}`; `total` is the quiz's question count, so an unanswered question counts as wrong. An answer to a question the quiz does not have is a 422 `validation_error`.
+- **Delete:** `DELETE /v1/quizzes/{id}` (204, or 404 `quiz_not_found`) and `DELETE /v1/quizzes` (204, every quiz of the scope).
+- **Memory off:** with `QUIZTONIC_MEMORY__ENABLED=false`, nothing is stored, `id` is `null`, and these routes answer 404 `memory_disabled`.
+- **Logs:** `quiz_memory_opened` at startup (schema version, quizzes purged, scope); `quiz_not_stored` (error type only) and `stored_quiz_unreadable` (quiz id only). Never a title, a question or a quote.
+- **Backup and erasure:** [operations.md](operations.md#quiz-memory).
+
 ## Errors
 
 F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quiztonic:problem:<code>`), `title`, `status`, `detail`, `instance` (`request_id`) and a `code` extension. The OpenAPI schema declares each 4xx and 5xx response with this media type (`problems.py` corrects what FastAPI files under `application/json`), and each route declares only the errors it can return: 415 applies to upload and to an address that leads to something other than an HTML page; 502 and 504 exist only for the JSON route, which reads web pages.
@@ -112,7 +139,7 @@ F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quizton
 |---|---|
 | 400 | `invalid_request` (JSON body, or the upload's `options` field, that is not parsable JSON, or a malformed multipart form; parsable but non-conforming JSON stays a 422 `validation_error`) |
 | 401 | `unauthorized` |
-| 404 | `not_found` (no endpoint at this path) |
+| 404 | `not_found` (no endpoint at this path); `quiz_not_found` (no stored quiz with this id for this key: deleted, expired, never kept or another key's); `memory_disabled` (the server keeps no quizzes) |
 | 405 | `method_not_allowed` (with the `Allow` header) |
 | 413 | `payload_too_large` (file, ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB), image or slide images beyond their caps, [ingestion.md](ingestion.md#caps), or web page beyond its size cap, [ingestion.md](ingestion.md#web-pages)), `too_many_pages` (PDF pages, slides, or pages to read by OCR beyond their cap), `document_too_long` |
 | 415 | `unsupported_media_type` (format not accepted: the message names the recognized format, or says why the text is refused, then lists the accepted formats and also points text and Markdown to `POST /v1/quizzes`, [ingestion.md](ingestion.md#upload-formats); an address that leads to a PDF, with the invitation to send it as an upload, or to a file other than HTML, [ingestion.md](ingestion.md#web-pages)) |
@@ -133,12 +160,14 @@ F-22.
 - Header `Authorization: Bearer <key>` (`HTTPBearer` scheme, visible in OpenAPI).
 - `QUIZTONIC_API_KEY_HASHES` holds the **SHA-256 hashes** of the keys, separated by commas: no key in clear in the configuration. `quiztonic hash-key` generates a random key and its hash.
 - At startup, each hash must be a hexadecimal SHA-256 (64 characters, brought to lowercase), otherwise the configuration is refused without quoting the faulty value.
-- **Checked before the body:** for the quiz routes, a middleware checks the key before the body is read, so an unauthenticated client never gets its upload received or parsed; the `require_api_key` dependency checks it again for the route, gives it the key identifier and declares the scheme in OpenAPI ([Endpoints](#endpoints)).
+- **Checked before the body:** for the quiz routes (the attempt route included), a middleware checks the key before the body is read, so an unauthenticated client never gets its upload received or parsed; the `require_api_key` dependency checks it again for the route, gives it the key identifier and declares the scheme in OpenAPI ([Endpoints](#endpoints)).
 - Verification: SHA-256 of the presented key, compared with each hash with `hmac.compare_digest`. Key identifier for logs and traces: the first 8 characters of the hash.
 
 ## Demo page
 
 `GET /demo` serves the test page, a single self-contained HTML file (`api/static/demo.html`): document and options, waiting, the quiz one card at a time, then the results (C-63, [decisions.md](decisions.md)). Its two typefaces (SIL Open Font License, `api/static/fonts/`) come from `GET /demo/fonts/{name}`, limited to the three files the page uses (anything else is a 404 `not_found`) and cached a week, so the page needs no third-party host. `GET /` redirects to `/demo`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_DEMO_ENABLED` is off.
+
+A "My quizzes" view, from the header, lists the quizzes the memory kept, says how long they are kept and that the document is not, and offers for each one **Review** (the last round's answers and every correction, with its quotes), **Retake** and **Delete**, plus **Delete every quiz**; the results of a quiz offer **Retake the quiz**. Each full round (not a "Replay the misses") is sent as an attempt when its results first show ([Quiz memory](#quiz-memory)). With the memory off, the view says so and its link disappears.
 
 ## Demo page review mode
 

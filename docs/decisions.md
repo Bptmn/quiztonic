@@ -82,6 +82,8 @@ One-shot use, no persistence: the passage index lives in memory and belongs to a
 - The initial requirement of a "persistent vector store" is dropped.
 - The document is ingested again (and OCRed again) on every request: the cost is measured, and a cache can be considered through F-34.
 
+**Scope:** D2 covers the document, its passages and embeddings. Delivered quizzes are kept for their owner by the quiz memory (F-42, C-66), which stores no document text beyond the quotes.
+
 ### D3 — Generation from a coverage plan; similarity search serves verification
 
 *Decided 2026-10-21.*
@@ -1287,6 +1289,32 @@ Review mode on the test page ([api.md](api.md)):
 - Keeping the generation running for a client that left: it pays model calls, up to the 120 s deadline, for nobody.
 
 **Why:** FastAPI parses a JSON or multipart body before resolving any dependency, so an unauthenticated client could make the server receive and parse up to the upload cap (about 21 MiB). Starlette does not cancel a route whose client left. Both cost money or resources for no one, and neither changes the contract a client sees.
+
+#### C-66 — The quiz memory: delivered quizzes in one SQLite file, per client key, never the document
+
+*Decided 2026-12-09 by the maintainer (option "SQLite, standard library" of three proposed).*
+
+- Every delivered quiz is stored, with its attempts, so that its owner can list it, review it, retake it and delete it (F-42, [api.md](api.md#quiz-memory)). The `/demo` page shows them in "My quizzes".
+- One SQLite file, through Python's own `sqlite3`: no new dependency. `storage/quizzes.py` (`QuizStore`) opens one connection per operation in a worker thread; the schema version is `PRAGMA user_version`, with hand-written migrations.
+- A row holds the API response as JSON (`QuizResult`) plus the columns a list needs; attempts are a second table, scored by the server against the right answers.
+- The owner is the client key's identifier. Scope `key` (default): a key sees only its own quizzes, another key's answers 404 as a missing one. Scope `instance`: every key sees the whole memory, for `./start.sh`, whose key changes at every run. No user accounts.
+- Kept: the response (its quotes included) and a title (file name, address or first line of a pasted text). Never kept: the document, its passages, its embeddings, the uploaded file.
+- Retention 90 days and 500 quizzes per scope by default; purged at startup and at every new quiz; `secure_delete` on; file `0600`, folder `0700`. The memory can be turned off.
+- The API stores the quiz after generation (`api/routes.py`); `service` and the graph know nothing of it, so measurement commands never write to it. A quiz that cannot be stored is still delivered, with `id: null`.
+
+**Alternatives set aside:**
+
+- SQLAlchemy or SQLModel with Alembic: automatic migrations and an easier move to Postgres, for two or three dependencies and more code than two tables need.
+- Postgres (Supabase, Dokploy): a server to run beside the API and for every tester, while the instance is local and single-user (Q-1 set aside).
+- Normalized tables for questions and options: nothing queries inside a quiz; the JSON is the response the client already knows, read back whole.
+- Keeping the source text, to regenerate or re-read later: personal documents on disk, against D2 and the privacy promise; the quotes are enough to review a quiz.
+- Quizzes kept in the browser (`localStorage`): lost with the browser's data, invisible to an API client, and the API is the product.
+
+**Why:**
+
+- The maintainer asked for quizzes saved in a database and available in the interface to review and retake.
+- A single file needs no server, works offline for testers and in the Docker volume, and is backed up by a copy. The store is the only module that knows SQL: moving to Postgres later replaces one module.
+- Scoring on the server keeps attempts consistent with the stored right answers, whatever the client.
 
 ### Measurement
 

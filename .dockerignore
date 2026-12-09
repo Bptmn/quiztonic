@@ -23,3 +23,5 @@ evals
 tests
 docs
 logs
+# The quiz memory of start.sh and make run (C-66).
+data

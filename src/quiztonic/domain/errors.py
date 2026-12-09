@@ -135,3 +135,18 @@ class CreditLimitReached(QuizTonicError):
 
     code = "credit_limit_reached"
     status = 503
+
+
+class QuizNotFound(QuizTonicError):
+    """No stored quiz with this id for this client key: never stored, deleted, expired, or
+    another key's (docs/api.md#quiz-memory)."""
+
+    code = "quiz_not_found"
+    status = 404
+
+
+class MemoryDisabled(QuizTonicError):
+    """The server keeps no quizzes (``QUIZTONIC_MEMORY__ENABLED=false``)."""
+
+    code = "memory_disabled"
+    status = 404

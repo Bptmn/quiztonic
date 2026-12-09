@@ -14,6 +14,8 @@ JSON_BYTES_PER_CHAR = 6
 JSON_OVERHEAD_BYTES = 64 * 1024
 QUIZ_PATH_PREFIX = "/v1/quizzes"
 UPLOAD_PATH = f"{QUIZ_PATH_PREFIX}/from-file"
+# Routes on one stored quiz, such as POST /v1/quizzes/{id}/attempts (api/memory.py).
+STORED_QUIZ_PREFIX = f"{QUIZ_PATH_PREFIX}/"
 # The demo's review mode re-sends the source with the review (api/review.py).
 REVIEW_PATH = "/demo/reviews"
 REVIEW_RECORD_ALLOWANCE_BYTES = 8 * 1024 * 1024

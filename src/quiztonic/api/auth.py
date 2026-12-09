@@ -49,15 +49,21 @@ class ApiKeyGateMiddleware:
     """Answers the 401 problem to a POST on a protected path without a valid key, before the
     body is read (pure ASGI). It reads the settings on the app, as the dependency does."""
 
-    def __init__(self, app: ASGIApp, *, paths: Collection[str]) -> None:
+    def __init__(
+        self, app: ASGIApp, *, paths: Collection[str], prefixes: Collection[str] = ()
+    ) -> None:
         self.app = app
         self._paths = frozenset(paths)
+        self._prefixes = tuple(prefixes)
+
+    def _guarded(self, path: str) -> bool:
+        return path in self._paths or any(path.startswith(p) for p in self._prefixes)
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if (
             scope["type"] != "http"
             or scope["method"] != "POST"
-            or route_path(scope) not in self._paths
+            or not self._guarded(route_path(scope))
         ):
             await self.app(scope, receive, send)
             return

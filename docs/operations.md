@@ -8,7 +8,7 @@ How to run QuizTonic day to day and what it records about itself: starting it, m
 > - **Client keys:** `uv run quiztonic hash-key`; only the hash goes in `QUIZTONIC_API_KEY_HASHES`, and any change to the list needs a restart.
 > - **Money:** the only protection of the bill is the credit limit set on the OpenRouter key; once it is reached, the API answers 503 `credit_limit_reached`.
 > - **Traces and logs:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, and logs that never hold document text or keys.
-> - **State:** the API stores nothing, so there is nothing to back up on its side; no production hosting is chosen yet (Q-1).
+> - **State:** the only state is the quiz memory, one SQLite file of delivered quizzes and scores, never documents ([Quiz memory](#quiz-memory)); no production hosting is chosen yet (Q-1).
 
 Amounts are in US dollars, as OpenRouter bills them and the repository records them.
 
@@ -305,12 +305,29 @@ The deletion is permanent. The file is recreated empty at the next run.
 
 | Item | State | Backup |
 |---|---|---|
-| The API | None: no document, no quiz, no plain key, and the passage index lives for one request (D2, N-12). A restart loses nothing. | Nothing to back up |
+| The API | No document, no plain key, and the passage index lives for one request (D2, N-12). A restart loses nothing but what the quiz memory keeps on disk. | Nothing to back up |
+| Quiz memory | One SQLite file: delivered quizzes (with their quotes, never the document) and attempts, per client key (F-42) | [Quiz memory](#quiz-memory) |
 | `.env` | The secrets: OpenRouter key, client key hashes, LangSmith key. Never in git. | The repository provides nothing |
 | Response cache | A local file, rebuilt by paying the calls again (section 8) | Optional |
 | Measurement results | `evals/results/`, versioned in git: the only source of truth | Git |
 | Downloaded quality-bench documents | Ignored by git; `make quality-fetch` downloads them again and checks their hashes, and the GitHub release `bench-v1` keeps a copy | If the repository is recreated, copy this release again ([the quality bench](quality-bench.md)) |
 | LangSmith traces | Kept 14 days on the free plan | None |
+
+### Quiz memory
+
+The quizzes the API delivered and the attempts at them, in one SQLite file (F-42, [api.md](api.md#quiz-memory)): `data/quiztonic.sqlite` in the main checkout with `./start.sh`, the `quiztonic-data` volume (`/app/data`) with `docker compose`. Git and the Docker build context ignore `data/`.
+
+- **What it holds:** each quiz as delivered, its quotes from the document included, a title (file name, page address or first line of a pasted text), the client key's identifier, and each attempt's answers and score. Never the document, never a key.
+- **How long:** 90 days, 500 quizzes per scope ([configuration.md](configuration.md)); purged at startup and at every new quiz.
+- **Backup:** copy the file while the server is stopped, or use SQLite's online backup while it runs (it copies a consistent state, write-ahead log included):
+
+  ```bash
+  uv run python -c "import sqlite3; sqlite3.connect('data/quiztonic.sqlite').backup(sqlite3.connect('backup.sqlite'))"
+  ```
+
+  In the container: the same command with `docker compose exec api python -c "…"` on `/app/data/…`, then `docker compose cp api:/app/data/backup.sqlite .`.
+- **Erasing it:** `DELETE /v1/quizzes` (or "Delete every quiz" on the test page) for one key's quizzes; for everything, stop the server and delete the file with its `-wal` and `-shm` companions, or `docker compose down -v` (which deletes the volume).
+- **Schema changes:** the file carries its schema version; a newer QuizTonic migrates it at startup, and an older one refuses a file newer than itself instead of damaging it.
 
 ### Updating
 

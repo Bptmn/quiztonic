@@ -352,11 +352,12 @@ thead .qt { background: var(--marker); }
   <section id="architecture" class="wrap framed">
     <div class="frame frame-white">
       <div class="split">
-        <h2 class="h2">One container, nothing stored</h2>
-        <p class="lede">A stateless API in layers that a test enforces. Models are routed per task, and the measuring tools stay out of the image.</p>
+        <h2 class="h2">One container, no document kept</h2>
+        <p class="lede">An API in layers that a test enforces, whose only state is one SQLite file of your quizzes. Models are routed per task, and the measuring tools stay out of the image.</p>
       </div>
       <div class="layers">
         <div class="layer"><code>api</code><b>The API and the demo page</b><span>FastAPI, hashed client keys, size and rate limits, standard error codes.</span></div>
+        <div class="layer"><code>storage</code><b>The quiz memory</b><span>Your quizzes and scores in one SQLite file, to review or retake; never the document.</span></div>
         <div class="layer"><code>generation</code><b>The quiz workflow</b><span>The LangGraph graph, prechecks, verifier, blind check, assembly.</span></div>
         <div class="layer"><code>ingestion · llm</code><b>Reading and models</b><span>One reader per format; OpenRouter with a model per task and cost tracking.</span></div>
       </div>
@@ -379,7 +380,7 @@ thead .qt { background: var(--marker); }
   <section id="security" class="wrap section">
     <h2 class="h2">Your documents stay yours</h2>
     <div class="guards">
-      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Nothing stored</h3><p>No document, no quiz, no key in clear: only hashes.</p></div>
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>No document stored</h3><p>Your quizzes and scores stay in a local file; never the document, no key in clear: only hashes.</p></div>
       <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Models asked to keep nothing</h3><p>Every call refuses data collection; zero-retention providers on request.</p></div>
       <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Hostile files refused</h3><p>Size caps, archive checks, no DRM, public web pages only.</p></div>
       <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Document text is data</h3><p>Delimited in the prompts, never in the logs; tests check it.</p></div>
