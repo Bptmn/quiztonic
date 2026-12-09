@@ -51,7 +51,8 @@ quiztonic/
 ├── Makefile                      # install, lint, typecheck, test, run, demo, quality-*, reading-*
 ├── start.sh                      # ./start.sh or make demo: asks the OpenRouter key once, opens /demo ready to use
 ├── .pre-commit-config.yaml       # ruff, gitleaks
-├── .github/workflows/ci.yml
+├── .github/workflows/ci.yml, pages.yml   # checks; landing page published to GitHub Pages
+├── site/                         # landing page: index.html and its fonts (C-65)
 ├── docs/                         # this documentation (index.md is the map)
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)

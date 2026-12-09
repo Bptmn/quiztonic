@@ -1586,3 +1586,24 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 - The page is the portfolio demo: a first visit should look like a finished product.
 - Review mode copies each document to disk (C-49): an explicit choice, not a default.
 - Reload restarts the server, and so revokes its key, on every edit of `src/`: useful for development only.
+
+#### C-65 — A landing page as a static site on GitHub Pages
+
+*Decided 2026-12-09.*
+
+The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main` or `feat/mvp`; the job is skipped while the repository is private.
+
+- It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
+- It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
+- No script and nothing loaded from another site; the figures are those of the README and its reports.
+
+**Alternatives set aside:**
+
+- Serving it from the API at `/`: every self-hosted copy would show a presentation page instead of the tool.
+- A subdomain on the maintainer's own server: a server to run for a static page.
+
+**Why:**
+
+- Free, with no server, versioned and reviewed like the code.
+- One file is enough to edit by hand.
+
