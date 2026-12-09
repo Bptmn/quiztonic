@@ -6,7 +6,7 @@ place and prints to the terminal only. Nothing it prints goes into ``evals/resul
 other versioned file.
 
 ``reviews summary --share`` prints the same aggregates as Markdown, for a tester to paste into the
-feedback issue (docs/tester-guide.md): counts, models, versions, file types, cost and duration,
+feedback issue (docs/deployment.md): counts, models, versions, file types, cost and duration,
 but no question, option, quote, file name, URL or local path; comments only with ``--comments``.
 """
 

@@ -31,7 +31,7 @@ Each fact lives on one page; other pages link to it rather than repeat it.
 | [quality-bench.md](quality-bench.md) | The quality bench and the reading bench: why frozen, splits, tiers, metrics, how to read and compare a run, commands, reference results, limits | Measure a change, compare runs, read a report |
 | [glossary.md](glossary.md) | The project's terms (passage, zone, slot, verifier, bench…) | Name a concept the way the code does |
 | [history.md](history.md) | The changelog: version history of the former PRD and DESIGN, the MVP review, the project reviews | Know when and why a behaviour changed |
-| [tester-guide.md](tester-guide.md) | Step-by-step guide for a non-developer: OpenRouter key, run the app, review mode, send feedback without sharing documents | Try QuizTonic, or send someone the link |
+| [deployment.md](deployment.md) | Step-by-step install: on your computer for a non-developer (OpenRouter key, run the app, review mode, send feedback without sharing documents), then on a server (Docker Compose behind an HTTPS proxy, password, backups, updates, Dokploy) | Try QuizTonic, send someone the link, or install your own instance |
 | [research/*.md](research/) | Studies, each opening with a status line: formats, OCR, benchmark strategy, guessability, cost levers, quality phase, difficulty levels, citations, latency, LangSmith… | Know what was tried, measured and concluded on a topic |
 
 Outside `docs/`:
