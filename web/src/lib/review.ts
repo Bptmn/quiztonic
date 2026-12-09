@@ -1,6 +1,7 @@
 // Review mode (C-49): the owner's judgement of a quiz made from their own document. The server
 // turns it on (QUIZTONIC_DEMO__REVIEW_DIR) by marking <body data-review-mode="on">.
 import type { Question, QuizResult } from "../api/types";
+import { plural } from "./format";
 import type { Session } from "./session";
 
 export type Verdict = "correct" | "incorrect" | "undeterminable";
@@ -84,7 +85,6 @@ export function progressText(session: Session): string {
   }
   const flagged = counted.filter((s) => s.tags.length).length;
   const skipped = states.length - counted.length;
-  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
   return `${felt} / ${counted.length} felt difficulties · ${plural(modified, "option")} changed · ${plural(flagged, "question")} with a flaw${skipped ? ` · ${skipped} not counted` : ""}`;
 }
 

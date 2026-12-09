@@ -16,15 +16,18 @@ from quiztonic.config import GenerationSettings
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.generation.checks import Failure
-from quiztonic.generation.planner import Slot, overlapping_neighbours, zone_context
+from quiztonic.generation.planner import (
+    ZONE_CONTEXT_MAX_CHARS,
+    Slot,
+    overlapping_neighbours,
+    zone_context,
+)
 from quiztonic.generation.runtime import GenerationContext
 from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion, HardCandidateQuestion
 from quiztonic.llm.prompts import fragment, render, with_cache_breakpoint, with_system_section
 
 # Passages retrieved near the zone's centroid for a hard slot, the material of its second fact.
 RELATED_PASSAGES_K = 3
-# docs/retrieval.md#coverage-plan: 6 000 estimated tokens of 4 characters.
-ZONE_CONTEXT_MAX_CHARS = 24_000
 
 # F-10 definitions (C-48, docs/research/difficulty-levels.md): what the learner must
 # do (revised Bloom, Webb's depth of knowledge 1 to 3), with features the prechecks and the

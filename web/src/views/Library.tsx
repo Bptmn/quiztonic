@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ApiError, deleteAllQuizzes, deleteQuiz, listQuizzes } from "../api/client";
 import type { QuizSummary } from "../api/types";
 import { ProblemBox, type ProblemInfo } from "../components/ProblemBox";
@@ -52,6 +52,10 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
     heading.current?.focus({ preventScroll: true });
   }, []);
 
+  // An effect event, so that a new callback from a re-render of App does not fetch page 1 again
+  // and drop the pages already loaded.
+  const memoryDisabled = useEffectEvent(() => onMemoryDisabled());
+
   // The first page, on arrival (state set only once the server answered).
   useEffect(() => {
     if (!apiKey) return;
@@ -66,7 +70,7 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
       },
       (error: unknown) => {
         if (cancelled) return;
-        if (error instanceof ApiError && error.code === "memory_disabled") onMemoryDisabled();
+        if (error instanceof ApiError && error.code === "memory_disabled") memoryDisabled();
         setProblem(problemOf(error));
         setLoading(false);
       },
@@ -74,7 +78,7 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
     return () => {
       cancelled = true;
     };
-  }, [apiKey, onMemoryDisabled]);
+  }, [apiKey]);
 
   async function remove(item: QuizSummary) {
     if (!window.confirm(`Delete "${item.title}" and its scores? This cannot be undone.`)) return;

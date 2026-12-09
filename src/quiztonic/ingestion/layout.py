@@ -1,12 +1,12 @@
 """Line structure of a PDF page: which of PDFium's line breaks carry structure
 (docs/ingestion.md#normalization).
 
-PDFium ends every drawn line with "\\r\\n" and never writes a blank line, so normalization used
-to join every page into a single paragraph. Here each break is classified from the geometry of
+PDFium ends every drawn line with "\\r\\n" and never writes a blank line, so normalization alone
+would join every page into a single paragraph. Here each break is classified from the geometry of
 the drawn lines: a wrapped line stays a plain break (normalization joins it), a break that carries
 structure becomes ``LINE_BREAK`` (list item, heading, short line) or ``PARAGRAPH_BREAK``
 (vertical gap, change of font size, new column ending a paragraph). The text itself is left
-untouched, so offsets and citations work as before.
+untouched, so offsets and citations are unchanged.
 """
 
 import ctypes

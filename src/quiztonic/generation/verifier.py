@@ -12,7 +12,7 @@ from langchain_core.messages import BaseMessage
 from quiztonic.domain.document import Document
 from quiztonic.domain.options import Difficulty, QuestionType
 from quiztonic.domain.quiz import Citation
-from quiztonic.generation.checks import Failure, FailureCode, Outcome
+from quiztonic.generation.checks import OPTION_COUNT, Failure, FailureCode, Outcome
 from quiztonic.generation.generator import format_passage, target_definition
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.runtime import GenerationContext
@@ -151,7 +151,7 @@ def aggregate(
     earlier reports: any undetermined option fails the key and ``undetermined`` stays empty.
     """
     indexes = [verdict.index for verdict in verification.options]
-    if sorted(indexes) != [0, 1, 2, 3]:
+    if sorted(indexes) != list(range(OPTION_COUNT)):
         return Outcome(
             accepted=False,
             failures=[

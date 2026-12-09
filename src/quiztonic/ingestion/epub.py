@@ -19,7 +19,7 @@ Everything written counts against twice ``limits.max_chars`` as it is written (l
 indentation and the cells that pad a table included), list starts and indentation are capped,
 and the walks over a document are linear in its size (libxml2 also stops nesting at 255
 levels): a small book cannot expand into a huge text. The documents of the reading order may
-hold ``ooxml.MARKUP_MAX_BYTES`` of markup and ``_BOOK_MAX_NODES`` tags and attributes in all,
+hold ``package.MARKUP_MAX_BYTES`` of markup and ``_BOOK_MAX_NODES`` tags and attributes in all,
 counted before each document is parsed (413 ``payload_too_large``).
 
 The documents are parsed by libxml2's HTML parser (``html.parse_html``: no network, no external
@@ -55,7 +55,7 @@ from quiztonic.ingestion.html import (
     guess_codec,
     parse_html,
 )
-from quiztonic.ingestion.ooxml import (
+from quiztonic.ingestion.package import (
     EPUB_RULES,
     MARKUP_MAX_BYTES,
     check_archive,
@@ -127,7 +127,7 @@ _MAX_LIST_INDENT = 10
 _MAX_START = 1_000_000
 _CELL_COST = 3  # a table cell's " | " separator
 # default choice (F-41): the tags and attributes of a whole book, half the cap of an
-# OpenDocument file (``ooxml.MARKUP_MAX_NODES``): a book is walked three times (cleaning, the
+# OpenDocument file (``package.MARKUP_MAX_NODES``): a book is walked three times (cleaning, the
 # table of contents check, the writer), and a book of empty elements at this cap is read in
 # about 0.7 s. The corpus' largest book counts 16,000; a real book would pass twice
 # ``limits.max_chars`` of text long before it reached this cap.

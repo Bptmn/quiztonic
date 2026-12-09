@@ -20,7 +20,8 @@ from quiztonic.domain.report import QuizResult
 
 SourceKind = Literal["text", "markdown", "url", "file"]
 TITLE_MAX_CHARS = 120
-# A quiz has 20 questions at most (QuizOptions.count) and a question 6 options at most.
+# Bounds on what a client may send, with slack: a quiz has 20 questions at most
+# (QuizOptions.count) and a question exactly 4 options.
 MAX_ANSWERS = 50
 MAX_CHOSEN = 10
 
