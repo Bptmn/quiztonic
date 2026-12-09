@@ -385,7 +385,7 @@ DEFAULT_CONFIG_FILE = Path("quiztonic.toml")
 SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes", "app_password"})
 
 
-# Names the web app had while it was called the demo (C-new): an old name stops startup with its
+# Names the web app had while it was called the demo (C-71): an old name stops startup with its
 # new one instead of being ignored without a word; `quiztonic config migrate` renames it in .env.
 RENAMED_SETTINGS = {
     "QUIZTONIC_DEMO_ENABLED": "QUIZTONIC_APP__ENABLED",

@@ -189,7 +189,7 @@ C-69. For a server of your own, so the web app opens with a password instead of 
 - **Keys:** `./start.sh` opens `/app#key=…`; the app reads the key from the fragment (which never reaches the server), keeps it for the tab only and removes it from the address, and shows no key box; a 401 then means that server stopped. Otherwise a key box asks for the client key, which can be remembered in the browser.
 - **Keyboard:** on a card, a letter (or its number) picks an option, Enter checks then moves on, the left and right arrows move between cards.
 
-`GET /` redirects to `/app`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_APP__ENABLED` is off. The former `/demo` addresses answer 404, with no redirect (C-new).
+`GET /` redirects to `/app`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_APP__ENABLED` is off. The former `/demo` addresses answer 404, with no redirect (C-71).
 
 "My quizzes", from the header, lists the quizzes the memory kept, says how long they are kept and that the document is not, and offers for each one **Review** (the last round's answers and every correction, with its quotes), **Retake** and **Delete**, plus **Delete every quiz**; the results of a quiz offer **Retake the quiz**. Each full round (not a "Replay the misses") is sent as an attempt when its results first show ([Quiz memory](#quiz-memory)). With no quiz kept, it invites to make a first one; with the memory off, it says so and its link disappears.
 

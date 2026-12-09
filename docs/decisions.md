@@ -1715,7 +1715,7 @@ A server of one's own opens the web app with a password, not a client key to pas
 
 **Trade-off accepted:** a second place for configuration besides the environment, and a `.env` written by an older version still overrides new defaults until its owner accepts `start.sh`'s offer to tidy it.
 
-#### C-new — The web app is "the app", at `/app`; "demo" is kept for the public instance
+#### C-71 — The web app is "the app", at `/app`; "demo" is kept for the public instance
 
 *Decided 2026-12-09 by the maintainer.*
 
