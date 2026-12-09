@@ -1665,3 +1665,32 @@ The `/demo` page becomes the product's interface, presentable as such, not only 
 - A committed, reproducible build keeps the Python package self-contained: what was reviewed is what runs.
 
 **Trade-off accepted:** a second toolchain (Node, npm) for contributors who change the interface, a CI job, and about 85 KB of compressed script for a page that was 0 KB of library before.
+
+#### C-68 — Secrets in `.env`, settings in an optional `quiztonic.toml`, defaults in the code
+
+*Decided 2026-12-09 by the maintainer.*
+
+`src/quiztonic/config.py` is the one place for defaults; users write only what differs ([configuration.md](configuration.md#secrets-and-settings)):
+
+- **`.env` holds the secrets only:** the OpenRouter key, the client key hashes and the LangSmith variables. `.env.example` lists them and nothing else; `start.sh` writes a `.env` with the pasted key only.
+- **An optional `quiztonic.toml`** holds the settings someone changes: top-level names, then one table per group (`[models]`, `[generation]`, …). Absent by default, ignored by git and Docker, mounted read-only in Compose when wanted; `QUIZTONIC_CONFIG_FILE` names another path. Read by pydantic-settings' own `TomlConfigSettingsSource` with the standard library's `tomllib`: no new dependency.
+- **Order:** code arguments, environment, `.env`, `quiztonic.toml`, defaults. The environment stays first, so `start.sh`'s throwaway key hash and container platforms keep working.
+- **Strict file:** an unknown name stops startup, a misspelled table included (the environment ignores an unknown group name, as pydantic-settings does). A credential in the file stops startup too, naming the key, never its value.
+- **Tidying an older `.env`:** `quiztonic config check` and `migrate` list its lines that repeat a default or would better live in `quiztonic.toml`, by name only, and on a yes remove or move them after a private backup. `start.sh` runs them and `quiztonic config get` for the quiz memory's settings, so the shell repeats no default. These commands are in the installed package, beside `hash-key`.
+- **Docs held to the code:** a test checks that each default shown in the variables table of `configuration.md` is the code's.
+
+**Alternatives set aside:**
+
+- Keeping the full `.env.example`: forty copies of the defaults that `start.sh` wrote into every user's `.env`, where they beat the code. A default changed later (the model of a task, the concurrency raised from 10 to 20) never reached those users, and the file was long enough to put people off.
+- Warning, not refusing, for a secret in the settings file: the file is the one people copy, share and paste into an issue, and a warning scrolls by in the logs while the key sits in it.
+- YAML or JSON for the settings file: YAML needs a dependency, JSON has no comments; TOML is in the standard library and is already the project's format (`pyproject.toml`).
+- The settings file above `.env`: a `.env` line would then lose to the file silently, against the rule that the closer, more private source wins; and the environment must stay above both.
+- Rewriting an existing `quiztonic.toml` when migrating: the standard library cannot write TOML and a rewrite would drop the user's comments; `migrate` lists what to copy instead.
+- The defaults repeated in `start.sh` to detect redundant lines: a second copy that drifts; Python reads them from `config.py`.
+
+**Why:**
+
+- Baptiste found the `.env` too long and complex for users (2026-12-09), and a user should need one line, the key.
+- One source of defaults means a default changed in the code reaches every user who did not choose otherwise.
+
+**Trade-off accepted:** a second place for configuration besides the environment, and a `.env` written by an older version still overrides new defaults until its owner accepts `start.sh`'s offer to tidy it.

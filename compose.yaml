@@ -10,6 +10,9 @@ services:
       # The quiz memory (C-66): stored quizzes and scores outlive the container. Backing up
       # and erasing it: docs/operations.md#quiz-memory.
       - quiztonic-data:/app/data
+      # Optional settings file (docs/configuration.md#settings-file), read-only. Uncomment only
+      # once ./quiztonic.toml exists: Docker would otherwise create an empty folder in its place.
+      # - ./quiztonic.toml:/app/quiztonic.toml:ro
 
 volumes:
   quiztonic-data:
