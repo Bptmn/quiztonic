@@ -1,4 +1,4 @@
-"""The landing page in site/, published by GitHub Pages (C-new): static, self-contained."""
+"""The landing page in site/, published by GitHub Pages (C-65): static, self-contained."""
 
 import re
 from pathlib import Path
