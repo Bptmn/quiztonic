@@ -65,3 +65,28 @@ async def test_demo_routes_stay_out_of_the_openapi_contract(api_client: httpx.As
 async def test_demo_page_declares_an_icon(api_client: httpx.AsyncClient) -> None:
     # Without it, browsers request /favicon.ico and log a 404 on every visit.
     assert 'rel="icon"' in (await api_client.get("/demo")).text
+
+
+async def test_demo_fonts_are_served_from_the_api(api_client: httpx.AsyncClient) -> None:
+    page = (await api_client.get("/demo")).text
+    for name in ("bricolage-grotesque.woff2", "literata.woff2", "literata-italic.woff2"):
+        assert f"/demo/fonts/{name}" in page
+        r = await api_client.get(f"/demo/fonts/{name}")
+        assert r.status_code == 200
+        assert r.headers["content-type"] == "font/woff2"
+        assert r.content[:4] == b"wOF2"
+        assert "max-age" in r.headers["cache-control"]
+
+
+async def test_demo_fonts_refuse_any_other_file(api_client: httpx.AsyncClient) -> None:
+    for name in ("OFL-Literata.txt", "missing.woff2", "..%2Fdemo.html"):
+        r = await api_client.get(f"/demo/fonts/{name}")
+        assert r.status_code == 404
+        assert r.json()["code"] == "not_found"
+
+
+async def test_demo_font_routes_stay_out_of_the_openapi_contract(
+    api_client: httpx.AsyncClient,
+) -> None:
+    paths = (await api_client.get("/openapi.json")).json()["paths"]
+    assert not any(path.startswith("/demo") for path in paths)

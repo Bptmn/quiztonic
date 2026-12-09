@@ -73,16 +73,16 @@ The review mode (below) only exists on the `make demo` path. With Docker, give y
 
 The quiz follows the language of your document (French or English).
 
-1. Paste the **client key** (`qt_…`) into the field at the top of the page ("Client API key").
-2. Pick a document: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. You can also paste a text (500 characters at least) or give a web page address.
-3. Set the number of questions and the difficulty, then click **Generate the quiz**. It takes 30 seconds to 2 minutes.
-4. Answer, then click **Corriger** (check): the page shows the right answers, the explanation, and the passage of the document that proves it.
+1. Pick a document under **A file**: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. The **Some text** tab takes a pasted text (500 characters at least), **A web page** an address.
+2. Choose the number of questions, the level (**A mix**, **Warm-up**, **Solid** or **Tough**) and the language.
+3. Paste the **client key** (`qt_…`) under **Client key** (the box opens by itself while it is empty), then click **Make my quiz**. It takes 30 seconds to 2 minutes; **Cancel** stops the generation and its cost.
+4. The quiz comes one card at a time. Answer, then click **Check**: the card shows the right answers, the passage of the document that proves them, and the explanation. At the end, the results page gives the score by level, your answers with their quotes, and what the quiz cost.
 
 **Use documents you know well** (a course, an article, a manual): that is how you will see whether the questions are right and worth asking. Avoid confidential documents or documents with other people's personal data: their text goes to OpenRouter and to the model providers (with no retention or reuse, by configuration).
 
 ## Give your feedback
 
-With `make demo`, the page is in **review mode**: under each question you can say whether each answer is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the quiz, click **Enregistrer la relecture** (save the review).
+With `make demo`, the page is in **review mode**: once you have checked a card, you can say under each answer whether it is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the results page, click **Save review**.
 
 Your reviews stay **on your computer**, in the project's `.reviews/` folder, with a copy of your documents. **Nothing is sent.**
 
