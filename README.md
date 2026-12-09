@@ -108,7 +108,7 @@ Current figures and pending decisions: [docs/status.md](docs/status.md).
 
 ## 🚀 Quick start
 
-You need an [OpenRouter key](https://openrouter.ai/keys) **with a credit limit**: it pays for every quiz (about $0.02 for 10 questions). Not a developer? Follow the [tester guide](docs/tester-guide.md).
+You need an [OpenRouter key](https://openrouter.ai/keys) **with a credit limit**: it pays for every quiz (about $0.02 for 10 questions). Not a developer? Follow the [install guide](docs/deployment.md#on-your-computer); for a server of your own, its [server part](docs/deployment.md#on-a-server).
 
 ```bash
 git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
@@ -148,7 +148,7 @@ Start with the guide; the other pages are exhaustive on purpose, for the AI agen
 | [`docs/index.md`](docs/index.md) | The agents' map: every page and the code's layout |
 | [`docs/status.md`](docs/status.md) | Where the project stands: defaults, references, pending decisions |
 | [`docs/decisions.md`](docs/decisions.md) | Each lasting choice and its reason |
-| [`docs/tester-guide.md`](docs/tester-guide.md) | Trying QuizTonic as a non-developer |
+| [`docs/deployment.md`](docs/deployment.md) | Installing QuizTonic: on your computer as a non-developer, or on a server |
 | [`evals/results/`](evals/results/README.md) | Every measurement and its conclusion |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) | Contributing, with or without a coding agent |
 

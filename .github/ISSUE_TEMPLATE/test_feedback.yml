@@ -8,7 +8,7 @@ body:
       value: |
         **This form is public.** Never paste a document, an excerpt, a question copied from a quiz, or a screenshot that shows your document. Aggregates and impressions are enough. You may answer in any language.
 
-        Guide: [tester guide](https://github.com/Bptmn/quiztonic/blob/HEAD/docs/tester-guide.md)
+        Guide: [tester guide](https://github.com/Bptmn/quiztonic/blob/HEAD/docs/deployment.md)
   - type: dropdown
     id: setup
     attributes:

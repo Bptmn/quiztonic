@@ -1,0 +1,245 @@
+# Installing QuizTonic: on your computer or on a server
+
+Two ways to run QuizTonic, both with **your own OpenRouter key**:
+
+- **[On your computer](#on-your-computer)**, to try it: no developer skills needed, 10 minutes the first time. Your documents never go through a server of the project's author.
+- **[On a server](#on-a-server)**, to reach it from anywhere at an address of your own, behind HTTPS and a password: Docker Compose behind a reverse proxy, about 30 minutes.
+
+## On your computer
+
+This part is for you if someone asked you to try QuizTonic and you are not necessarily a developer.
+
+### What you need
+
+- **A computer running macOS or Linux.** On Windows, use WSL (Linux inside Windows), or take the Docker path below.
+- **An OpenRouter key**, with a little credit:
+  1. create an account on [openrouter.ai](https://openrouter.ai) and add credit: **$5 is plenty**;
+  2. create a key at [openrouter.ai/keys](https://openrouter.ai/keys) and **give it a limit**, for example $2: it can never spend more;
+  3. keep the key (it starts with `sk-or-`): it is **the only one** to put in the configuration.
+- **What it costs**: about **$0.02 for a 10-question quiz** from a text or a PDF, plus about $0.05 if the PDF has 30 scanned pages to read. $2 is about a hundred quizzes.
+
+### Install and start
+
+#### Recommended: `./start.sh`
+
+1. **Download QuizTonic**, in a terminal:
+
+   ```bash
+   git clone https://github.com/Bptmn/quiztonic.git
+   cd quiztonic
+   ```
+
+2. **Start**:
+
+   ```bash
+   ./start.sh
+   ```
+
+   The script explains each step as it goes:
+   - if **uv** (the tool that installs Python and the dependencies) is missing, it offers to install it: press Enter;
+   - it asks for your **OpenRouter key** the first time: paste it and press Enter (it stays hidden, and is saved in the `.env` file, on your computer only; that file holds nothing else). It then checks with OpenRouter that the key works, for free;
+   - it installs QuizTonic (a minute or two the first time), starts it and **opens QuizTonic in your browser, ready to use**: there is nothing to copy or paste.
+
+3. **To stop**: `Ctrl+C` in the terminal. Next time, `./start.sh` again: it no longer asks anything.
+
+To give feedback on the questions, start with `./start.sh --review` instead ([Give your feedback](#give-your-feedback)).
+
+#### Other path: Docker
+
+If you already have [Docker Desktop](https://www.docker.com/products/docker-desktop/):
+
+1. Download QuizTonic (step 1 above), copy `.env.example` to `.env` and paste your OpenRouter key after `OPENROUTER_API_KEY=`.
+   That is the only line to fill in now.
+2. Create a client key:
+
+   ```bash
+   docker compose run --rm api quiztonic hash-key
+   ```
+
+   The command prints a key (`qt_…`) and its hash (64 characters). **Keep the key** for the web app, and paste **the hash** into `.env`, after `QUIZTONIC_API_KEY_HASHES=` (remove the `#` at the start of that line).
+3. Start, then open <http://localhost:8000/app>:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+4. To stop: `docker compose down`.
+
+The review mode (below) only exists on the `./start.sh --review` path. With Docker, give your opinion directly in the feedback form.
+
+### Make a quiz
+
+The quiz follows the language of your document (French or English).
+
+1. Pick a document under **A file**: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. The **Some text** tab takes a pasted text (500 characters at least), **A web page** an address.
+2. Choose the number of questions, the level (**A mix**, **Warm-up**, **Solid** or **Tough**) and the language.
+3. Click **Make my quiz**. (With `./start.sh` there is no key to paste; with Docker, paste yours under **Client key**, a box that opens by itself while it is empty.) It takes 30 seconds to 2 minutes; **Cancel** stops the generation and its cost.
+4. The quiz comes one card at a time. Answer, then click **Check**: the card shows the right answers; **See the quotes** opens the passage of the document that proves them, and the explanation. At the end, the results page gives the score by level, your answers with their quotes, and what the quiz cost.
+
+**Use documents you know well** (a course, an article, a manual): that is how you will see whether the questions are right and worth asking. Avoid confidential documents or documents with other people's personal data: their text goes to OpenRouter and to the model providers (with no retention or reuse, by configuration).
+
+### Give your feedback
+
+Start with `./start.sh --review` to put the page in **review mode**: once you have checked a card, its quotes are open and you can say under each answer whether it is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the results page, click **Save review**.
+
+Your reviews stay **on your computer**, in the project's `.reviews/` folder, with a copy of your documents. **Nothing is sent.**
+
+Once you have reviewed a few quizzes:
+
+1. In a **second terminal**, in the `quiztonic` folder, run:
+
+   ```bash
+   uv run quiztonic reviews summary --share
+   ```
+
+   It prints a summary: number of quizzes, agreement with the stated answers, felt difficulty, ticked defects, cost and duration, file types. It **prints none of your documents' text, no question and no file name**. Add `--comments` to include your comments, and read them before sending: they must not copy your documents.
+
+2. Open the **[test feedback](https://github.com/Bptmn/quiztonic/issues/new?template=test_feedback.yml)** form (free GitHub account needed). Paste the summary and add your impressions. The form is public: **never** put a document, an excerpt or a screenshot showing its content in it.
+
+   Without a GitHub account, or if you prefer to stay private, send the same summary directly to the person who invited you.
+
+The most useful questions: were the questions right? worth asking? does the quoted passage prove the answer? does the difficulty match? what bothered you?
+
+### Troubleshooting
+
+| Message | What to do |
+|---|---|
+| `uv not found` or `The installation of uv failed.` | Run the install command the message shows, then `./start.sh` again. |
+| `uv was installed, but cannot be found` | Open a new terminal, then `./start.sh` again. |
+| `Port 8000 is already in use.` | Run `./start.sh --port 8001`, or follow the suggestion shown. |
+| `… the OpenRouter catalog check fails …` | Check your connection. If it is fine, the terminal shows the reason. |
+| "The OpenRouter credit limit was reached" | Your OpenRouter key's limit is reached: raise it on openrouter.ai. |
+| "This session has ended" | QuizTonic was stopped or restarted since the page opened: run `./start.sh` again, it opens a new page. |
+| The quiz fails with a 401 error (Docker) | The pasted client key is wrong: take the one `docker compose run --rm api quiztonic hash-key` printed, and check that its hash is in `.env` without a `#` in front. |
+
+To report a bug, use the [bug report form](https://github.com/Bptmn/quiztonic/issues/new?template=bug_report.yml), without attaching any document. The `request_id` shown under an error helps a lot.
+
+## On a server
+
+This part is for running your own instance: one person, you, reaching QuizTonic at an address such as `https://quiz.example.org/app`, signed in with a password. It assumes a Linux server with Docker and a reverse proxy that serves HTTPS (Traefik, Caddy or nginx; Dokploy and Coolify include Traefik). Each setting is described in [configuration.md](configuration.md); the day-to-day running, in [operations.md](operations.md).
+
+### 1. What you need
+
+- **A server** with Docker and Docker Compose, about 1 GB of free memory, and outbound access to `openrouter.ai`.
+- **A domain name of its own** for QuizTonic, such as `quiz.example.org`, with a DNS `A` record pointing at the server. Serve it **at the root of that domain**: the web app is built for `/app/` and does not work under a sub-path such as `example.org/quiztonic/`.
+- **A dedicated OpenRouter key with a credit limit** (step 2 of [What you need](#what-you-need) above). It is the only protection of the bill: once the limit is reached, quizzes stop with a clear message ([operations.md](operations.md#3-openrouter-key-and-spend-cap)).
+- **Not through Cloudflare's proxy** (orange cloud), which cuts requests at 100 seconds while a quiz can take up to 120: use a "DNS only" record ([operations.md](operations.md#9-updates-backup-and-deployment), H6).
+
+### 2. Get the code
+
+```bash
+git clone https://github.com/Bptmn/quiztonic.git
+cd quiztonic
+```
+
+`main` is the release branch. The image is built on the server from the repository's `Dockerfile` (a non-root user, no build tools in the final image).
+
+### 3. Secrets in `.env`
+
+`.env` holds **secrets only**. Create it on the server, readable by you only, and type the values there yourself:
+
+```bash
+cp .env.example .env
+chmod 600 .env
+```
+
+| Variable | Required | What to put |
+|---|---|---|
+| `OPENROUTER_API_KEY` | yes | The dedicated key, with its credit limit |
+| `QUIZTONIC_APP_PASSWORD` | yes, on a server | A password of **at least 15 characters** (a passphrase or the output of a password manager). The web app opens on a sign-in screen and keeps you signed in 30 days ([api.md](api.md#browser-sessions)) |
+| `QUIZTONIC_API_KEY_HASHES` | only if a program calls the API | The hash printed by `docker compose run --rm api quiztonic hash-key`; keep the printed key for that program ([operations.md](operations.md#2-client-keys)) |
+
+Leave the `LANGSMITH_*` lines out: a trace holds excerpts of your documents.
+
+### 4. Other settings: optional `quiztonic.toml`
+
+Every other setting has a sensible default. To change one (models, number of questions, quiz memory retention…), write it in a `quiztonic.toml` next to `compose.yaml`, then uncomment its line under `volumes:` in `compose.yaml`, which mounts it read-only ([configuration.md](configuration.md#settings-file)). Without the file, leave that line commented.
+
+### 5. The quiz memory volume
+
+Delivered quizzes and scores are kept in one SQLite file, `/app/data/quiztonic.sqlite`, in the `quiztonic-data` Docker volume that `compose.yaml` declares. It survives restarts, rebuilds and updates; `docker compose down -v` deletes it. It never holds your documents, only the quizzes with their quotes ([operations.md](operations.md#quiz-memory)).
+
+### 6. Start
+
+```bash
+docker compose up -d --build
+curl http://127.0.0.1:8000/v1/health   # {"status":"ok",…} as soon as the process runs
+curl http://127.0.0.1:8000/v1/ready    # {"status":"ready"} once OpenRouter confirms the models
+```
+
+`compose.yaml` opens port 8000 **on the server itself only** (`127.0.0.1`), runs the container with a read-only file system, no Linux capability and no way to gain privileges. Do not change the port to `0.0.0.0`: the proxy is the only way in. If `/v1/ready` answers 503, the reason is in the logs (`docker compose logs api`, event `catalog_check_failed`; [operations.md](operations.md#v1health-and-v1ready)). Startup stops, with the reason in the logs, if the OpenRouter key is missing or the password is shorter than 15 characters.
+
+### 7. HTTPS through the reverse proxy
+
+The proxy receives `https://quiz.example.org`, holds the certificate, and forwards to `127.0.0.1:8000` (or to the `api` service on a shared Docker network). Three things matter:
+
+- **It must send `X-Forwarded-Proto: https`.** QuizTonic then marks the session cookie `Secure`, so the browser never sends it over plain HTTP. Traefik and Caddy send it by default; nginx needs it written.
+- **Let requests last at least 130 seconds**: a quiz can take up to 120.
+- **Accept large uploads**: files up to 20 MB by default ([operations.md](operations.md#7-limits)); nginx's default of 1 MB is too small.
+
+Caddy, the shortest (`/etc/caddy/Caddyfile`):
+
+```caddyfile
+quiz.example.org {
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+nginx (with a certificate from certbot):
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name quiz.example.org;
+    # ssl_certificate and ssl_certificate_key: written by certbot
+    client_max_body_size 25m;   # files up to 20 MB by default
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_read_timeout 180s;
+        proxy_send_timeout 180s;
+    }
+}
+```
+
+### 8. Check, then make one test quiz
+
+1. `https://quiz.example.org/v1/health` and `https://quiz.example.org/v1/ready` answer from outside.
+2. `https://quiz.example.org/app` shows the sign-in screen; sign in with the password.
+3. In the browser's developer tools, the session cookie is marked `Secure` and `HttpOnly`.
+4. Make one short quiz from a document you know (about $0.02): its cost shows on the results page.
+
+### 9. Back up the quiz memory
+
+Copy the SQLite file with SQLite's online backup, which gives a consistent copy while the server runs; the command for the container is in [operations.md](operations.md#quiz-memory). Run it from a nightly `cron` job and keep the copies off the server. Keep a copy of `.env` and `quiztonic.toml` in your password manager or another safe place: the repository never holds them.
+
+### 10. Update
+
+```bash
+git pull
+docker compose up -d --build
+curl https://quiz.example.org/v1/ready
+```
+
+The image is rebuilt, the volume stays, and a newer QuizTonic migrates the quiz memory at startup. If you have set settings in `.env` from an older `.env.example`, `docker compose run --rm api quiztonic config check` lists those that repeat an old default ([operations.md](operations.md#updating)).
+
+### 11. Safety checklist
+
+- **Credit limit** on the OpenRouter key: set (step 1).
+- **Review mode off**: never set `QUIZTONIC_APP__REVIEW_DIR` on a server; it copies each uploaded document to disk.
+- **LangSmith off**: no `LANGSMITH_*` variable.
+- **Egress firewall** (recommended): QuizTonic can read a web page from its address. The code refuses private, loopback and link-local addresses, but on a server that runs other services, a firewall is the real guarantee. Allow the container out to ports 80 and 443 only, and refuse private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), loopback and `169.254.0.0/16`, the cloud metadata address included (`DOCKER-USER` iptables rules; [operations.md](operations.md#9-updates-backup-and-deployment), H3). If you cannot, turn the "A web page" source off with `enabled = false` under `[web]` in `quiztonic.toml` ([configuration.md](configuration.md#variables), `QUIZTONIC_WEB__ENABLED`).
+- **A forgotten or seen password**: change `QUIZTONIC_APP_PASSWORD` and restart; every open session ends.
+
+### With Dokploy
+
+Dokploy runs the same `compose.yaml` and puts Traefik in front, which sends `X-Forwarded-Proto` and sets no response timeout.
+
+1. **Create a Compose service** from the GitHub repository, branch `main`, and set **Compose Path** to `./compose.yaml` (Dokploy's default, `./docker-compose.yml`, does not exist and the deployment stops at "Compose file not found").
+2. **Environment** tab: type `OPENROUTER_API_KEY` and `QUIZTONIC_APP_PASSWORD` there; Dokploy writes them to the `.env` that `compose.yaml` reads.
+3. **Domains** tab: your host, service `api`, port `8000`, path `/`, HTTPS on with a Let's Encrypt certificate.
+4. **Deploy**, then run the checks of step 8. With "Autodeploy" on, each push to `main` redeploys: that is the update. The `quiztonic-data` volume is kept across deployments.
+5. **Backups**: run the command of step 9 on the server with `docker exec <app name>-api-1 …` in place of `docker compose exec api …`; the app name (such as `quiztonic-app-abc123`) is shown in the service's General tab, and the volume is `<app name>_quiztonic-data`.
+6. The first minute after the first deployment, the domain may answer with Traefik's own certificate and a 404, until Let's Encrypt issues the real one.

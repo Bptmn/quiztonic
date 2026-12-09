@@ -2,7 +2,7 @@
 
 Thanks for your interest. QuizTonic is a personal portfolio project, maintained by one person: issues and small pull requests are welcome, and large changes are best discussed in an issue first.
 
-**Just trying QuizTonic?** The [tester guide](docs/tester-guide.md) explains how to run it with your own OpenRouter key and how to send feedback without sharing your documents.
+**Just trying QuizTonic?** The [install guide](docs/deployment.md#on-your-computer) explains how to run it with your own OpenRouter key and how to send feedback without sharing your documents.
 
 ## Languages
 
