@@ -66,89 +66,66 @@ Layers are enforced by a test: `domain` depends on nothing, the core never impor
 
 ## 📏 How quality is measured
 
-Quality is not asserted, it is measured, and the unflattering results are published too.
+Quality is measured, not asserted, and the unflattering results are published too.
 
-| Bench | What it measures | Cost |
+- **Quality bench**: 33 frozen documents (mostly French, 2 to 86 pages), split into `dev` for tuning and `test` for milestones. About $0.45 a `dev` run ([details](evals/datasets/bench-v1/README.md), [costs](docs/quality-bench.md#splits-and-tiers)).
+- **Screening subset**: 6 `dev` documents, a cheap first filter for model swaps and big prompt changes.
+- **Reading bench**: every supported format read with no model, free, to catch any change in the extracted text ([corpus](evals/datasets/corpus/README.md)).
+
+Runs are compared with confidence intervals, and every conclusion has a dated report in [`evals/results/`](evals/results/README.md).
+
+**Current `dev` reference** (2026-12-07, 3 runs × 16 documents):
+
+| Questions delivered | Cost per question | Slowest quiz |
 |---|---|---|
-| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | under $0.10 (smoke) to about $0.45 (dev) per run ([tiers](docs/quality-bench.md#splits-and-tiers)) |
-| **Screening subset** (`--subset screen`) | 6 of the 16 `dev` documents, chosen to cover lengths, languages and genres. A first filter for model swaps and big prompt changes: only a clear trend goes on to full `dev`, where the response cache replays the 6 documents already paid for. | about a third of a `dev` run |
-| **Reading bench** ([`evals/datasets/corpus/`](evals/datasets/corpus/README.md)) | Reads files in every supported format, with no model, and flags any change in the extracted text. | free, offline |
-
-Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays model calls already paid for, and every conclusion lives in a dated report in [`evals/results/`](evals/results/README.md).
-
-**Current `dev` reference** (2026-12-07, three runs of 16 documents; one generation-rule change behind the current defaults):
-
-| Metric | Value |
-|---|---|
-| Questions delivered | 544 / 545 |
-| Cost per delivered question | about $0.002 |
-| Slowest quiz of a run | 81 s on average (target: 90 s) |
+| 544 / 545 | about $0.002 | 81 s (target 90 s) |
 
 ### QuizTonic against a single LLM call
 
-The fair test: each plain model gets the whole document in one call, with **the product's own rules** (assembled from the same rule files as QuizTonic's prompts) plus a final self-review on the verifier's criteria. 16 documents, 182 questions requested, one run per system, 2026-12-08 ([PLAIN_LLM.md](evals/results/bench-v1/PLAIN_LLM.md)).
+Each plain model gets the whole document in one call, with the product's own rules. Same 16 documents, 182 questions ([full report](evals/results/bench-v1/PLAIN_LLM.md)).
 
-What the pipeline adds, even against Claude Opus 5.5 given the same rules:
-
-- 🛡️ **Every question is usable: 182 out of 182.** The best plain model delivers 165 that pass the product's checks, Opus 160, and Haiku (QuizTonic's own generator, called once) 117. The rest have quotes that are not in the document, hard questions that rest on one passage, or never arrive: on long documents a single 20-question answer runs out of room, and the whole quiz is lost.
-- 🗺️ **The whole document is covered: 94 %**, against 86 % for Opus and 76 to 80 % for the others. Each question gets its own part of the document; a single call lingers on some parts and skips others.
-- 🎯 **Fewer giveaways:** the right answer is the longest option in 33 % of QuizTonic's questions, against 41 to 47 % for the plain models.
-- ⚡ **Faster and within the 2-minute limit:** 43 s per quiz on average (59 s for the slowest 5 %), against 63 to 110 s alone, and up to 215 s for Opus.
-- 💸 **12 times cheaper than Opus**: $0.0023 per question against $0.028.
-
-| | QuizTonic | Opus 5.5 alone | Haiku 5.5 alone | GPT-6 Luna alone | Gemini 3.8 Flash alone |
+| | QuizTonic | Opus 5.5 | Haiku 5.5 | GPT-6 Luna | Gemini 3.8 Flash |
 |---|---|---|---|---|---|
-| Questions that pass the product's checks | **182 / 182** | 160 | 117 | 165 | 157 |
+| Usable questions | **182 / 182** | 160 | 117 | 165 | 157 |
 | Document coverage | **94 %** | 86 % | 77 % | 80 % | 76 % |
 | Right answer = longest option | **33 %** | 41 % | 44 % | 47 % | 41 % |
-| Quotes found verbatim | **100 %** | 100 % | 99 % | 97.5 % | 94 % |
-| Correct key (judge, 20 questions, ±15 pts) | 95 %¹ | 100 % | 95 % | 100 % | 95 % |
-| Guessable from the options alone | 84 % | **75 %** | 84 % | 84 % | 76 % |
-| Mean / slowest time per quiz | **43 s / 59 s** | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
-| Cost per delivered question | $0.0023 | $0.028 | $0.0013 | $0.0005 | $0.0060 |
+| Mean / slowest time | **43 s / 59 s** | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
+| Cost per question | $0.0023 | $0.028 | $0.0013 | $0.0005 | $0.0060 |
 
-Bold: the best value, when the gap is larger than the noise of one run (about ±6 points). QuizTonic: run of 2026-12-07 with the default settings. ¹ From the 2026-12-04 run, not re-judged.
+What the pipeline adds:
 
-What it does not show, measured too:
-- **Correct answers:** with the full rules every model writes correct, well-cited questions; the judge on 20 questions sees no gap, so a gain from verification on correctness is **not proven**.
-- **Plausible wrong answers:** a model that sees only the options guesses 84 % of QuizTonic's questions, against 75 % for Opus's. A gap a little beyond the noise of one test, and it does not come from the generator's size: inside the pipeline, Mistral Large 4 and DeepSeek V4 Pro leave guessability exactly where Haiku is (79 % on the screening documents, [GENERATOR_SCREEN.md](evals/results/bench-v1/GENERATOR_SCREEN.md)).
+- 🛡️ **No lost questions**: a single call invents quotes, or runs out of room on long documents and loses the whole quiz.
+- 🗺️ **Better coverage**: each question gets its own part of the document.
+- 💸 **12× cheaper than Opus**, and always within the 2-minute limit.
 
-**Known weaknesses**, measured:
+What it does not prove:
 
-- **Hard questions** cite two distinct passages, as required, but only about 8 % need genuine multi-step reasoning.
-- **Quotes do not fully prove the answer** in about 10 % of hard questions, down from 30 % with the current generation rule; the target is 3 %.
-- **Questions are guessable**: about 8 in 10 can be answered from the options alone, mostly because on real-world documents the right answer is the only plausible one. Neither a bigger generator nor a prompt rule against it lowered that share (screened on 2026-12-08, 4 times the cost for no gain), so Haiku stays the generator.
+- **Correctness**: with the same rules, every model writes correct answers; a judge sees no gap on 20 questions.
+- **Plausible wrong options**: about 8 in 10 questions can be guessed from the options alone (75 % for Opus). A bigger generator did not help ([screening](evals/results/bench-v1/GENERATOR_SCREEN.md)).
+- **Hard questions**: only about 8 % need real multi-step reasoning, and 10 % have quotes that do not fully prove the answer (target 3 %).
 
 Current figures and pending decisions: [docs/status.md](docs/status.md).
 
 ## 🚀 Quick start
 
-**Not a developer?** The [tester guide](docs/tester-guide.md) walks you through it step by step, and explains how to send feedback without sharing your documents.
-
-You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 itself) or Docker, and an [OpenRouter](https://openrouter.ai/keys) key **with a credit limit**: every quiz is paid with it.
+You need an [OpenRouter key](https://openrouter.ai/keys) **with a credit limit**: it pays for every quiz (about $0.02 for 10 questions). Not a developer? Follow the [tester guide](docs/tester-guide.md).
 
 ```bash
 git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
-./start.sh                   # asks for the OpenRouter key once, opens http://127.0.0.1:8000/app
+./start.sh
 ```
 
-`./start.sh` (or `make start`) offers to install uv if it is missing, asks for your OpenRouter key the first time and saves it in `.env`, checks it with OpenRouter (free), installs the dependencies, then starts the server with a client key that lives as long as it and opens the web app with that key already in it. No Node is needed: the app comes prebuilt. Pick a file (or paste text, or give a web address), choose the number of questions and the level, and make the quiz; it comes one card at a time, each answer with the quote that proves it. `./start.sh --review` adds a review mode to judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace. `--dev` reloads the server on every code change. That `.env` holds the key and nothing else: every other setting has a default, and the few you may want to change go in an optional `quiztonic.toml` ([configuration](docs/configuration.md#settings-file)).
+`./start.sh`:
 
-With Docker, or to call the API directly:
+1. installs [uv](https://docs.astral.sh/uv/) if needed (uv installs Python 3.14 itself);
+2. asks for your OpenRouter key once and saves it in `.env`, the only thing it holds (other settings have defaults; change them in an optional `quiztonic.toml`, see [configuration](docs/configuration.md#settings-file));
+3. starts the server and opens the web app at `http://127.0.0.1:8000/app`, ready to use.
 
-```bash
-docker compose run --rm api quiztonic hash-key   # prints a client key once, and its SHA-256
-# put only the hash in .env: QUIZTONIC_API_KEY_HASHES=<hash>
-docker compose up -d --build
-curl -X POST http://localhost:8000/v1/quizzes/from-file \
-  -H "Authorization: Bearer $KEY" \
-  -F "file=@course.pdf;type=application/pdf" \
-  -F 'options={"count": 5}'
-```
+Options: `--review` to judge each question (reviews stay on your machine), `--dev` to reload on code changes.
 
-On a server of your own, set `QUIZTONIC_APP_PASSWORD` instead (15 characters or more): the web app then opens with a sign-in screen and keeps the browser signed in for 30 days ([operations](docs/operations.md#a-password-for-the-web-app)).
+On a server of your own, set `QUIZTONIC_APP_PASSWORD` (15 characters or more): the web app then opens with a sign-in screen and keeps the browser signed in for 30 days ([operations](docs/operations.md#a-password-for-the-web-app)).
 
-The interactive API contract is served at `/docs`. A quiz takes tens of seconds and costs about $0.02 for 10 questions, plus about $0.0015 per page read by OCR.
+**With Docker or the API**: create a client key, start the container, then call `/v1/quizzes/…`. Step-by-step guide: [docs/operations.md](docs/operations.md#1-starting). The interactive API contract is served at `/docs`.
 
 ## 🔒 Security
 
