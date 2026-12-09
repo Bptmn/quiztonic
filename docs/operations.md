@@ -105,7 +105,7 @@ A lost key cannot be recovered: only the hash is kept. For a compromised key, re
 
 ### A password for the web app
 
-On a server of your own (Dokploy, a VPS), the web app is easier with a password than with a key to paste: set `QUIZTONIC_APP_PASSWORD` (at least 15 characters) in `.env` or in the platform's environment variables, and restart. `/demo` then opens a sign-in screen; once signed in, the browser keeps a session for 30 days, in a cookie the page's scripts cannot read ([api.md](api.md#browser-sessions), C-69). Nothing to run on the server: no command, no hash.
+On a server of your own (Dokploy, a VPS), the web app is easier with a password than with a key to paste: set `QUIZTONIC_APP_PASSWORD` (at least 15 characters) in `.env` or in the platform's environment variables, and restart. The web app then opens on a sign-in screen; once signed in, the browser keeps a session for 30 days, in a cookie the page's scripts cannot read ([api.md](api.md#browser-sessions), C-69). Nothing to run on the server: no command, no hash.
 
 - **Ending every session** (a lost laptop, a password seen): change the password and restart.
 - **Behind a TLS proxy** (Traefik in Dokploy), the cookie is marked `Secure` when the proxy sends `X-Forwarded-Proto: https`, as Traefik does. The sign-in limit then counts every attempt from the proxy's address: 5 a minute for everyone, which suits a server with one user.
@@ -113,7 +113,7 @@ On a server of your own (Dokploy, a VPS), the web app is easier with a password 
 
 ### If there are neither keys nor a password
 
-With no hash in `QUIZTONIC_API_KEY_HASHES` and no `QUIZTONIC_APP_PASSWORD`, the server starts but writes the `no_client_keys` warning at startup, and **every quiz request is refused** (401 `unauthorized`). `/v1/health`, `/v1/ready`, `/docs` and the `/demo` page stay reachable.
+With no hash in `QUIZTONIC_API_KEY_HASHES` and no `QUIZTONIC_APP_PASSWORD`, the server starts but writes the `no_client_keys` warning at startup, and **every quiz request is refused** (401 `unauthorized`). `/v1/health`, `/v1/ready`, `/docs` and the web app's pages stay reachable.
 
 `make demo` replaces, for its own server only, the hashes from `.env` with the hash of its throwaway key: a variable already in the environment wins over `.env`.
 
