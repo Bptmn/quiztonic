@@ -99,3 +99,14 @@ async def test_demo_page_takes_the_key_from_the_address_fragment(
     page = (await api_client.get("/demo")).text
     assert 'location.hash.slice(1)).get("key")' in page
     assert "history.replaceState" in page
+
+
+async def test_demo_page_hides_the_key_box_when_start_sh_gave_the_key(
+    api_client: httpx.AsyncClient,
+) -> None:
+    # With the key from start.sh the page is the app as a user sees it: no key box, and a 401
+    # means the session stopped, not a wrong key to paste.
+    page = (await api_client.get("/demo")).text
+    assert '$("key-box").hidden = Boolean(sessionKey);' in page
+    assert "This session has ended" in page
+    assert "make demo" not in page

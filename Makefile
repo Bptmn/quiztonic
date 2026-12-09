@@ -37,8 +37,8 @@ test:
 run:
 	uv run $(ENV_FILE) uvicorn quiztonic.api.app:create_app --factory --reload --no-access-log
 
-# One-command local start (start.sh): OpenRouter key asked once, ephemeral client key, /demo opened with it, live logs.
-# Options: make demo PORT=8001 ARGS=--no-open
+# One-command local start (start.sh), the app as a user gets it: OpenRouter key asked once, /demo opened ready.
+# Options: make demo PORT=8001 ARGS="--review --dev --no-open"
 demo:
 	@./start.sh $(ARGS)
 

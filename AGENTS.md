@@ -25,7 +25,7 @@ make format      # ruff fix and format
 make typecheck   # mypy --strict on src, evals and tests/support
 make test        # pytest, offline (scripted models, fake embeddings, respx)
 make run         # uvicorn with reload; loads .env when present
-make demo        # ./start.sh: OpenRouter key asked once (.env), ephemeral client key, /demo opened with it, logs (PORT=, ARGS=--no-open)
+make demo        # ./start.sh, the app as a user gets it: OpenRouter key asked once (.env), /demo opened ready (PORT=, ARGS="--review --dev --no-open")
 ```
 
 - **One test:** `uv run pytest tests/unit/test_pdf.py::test_name -q`.

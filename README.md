@@ -131,7 +131,7 @@ git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
 ./start.sh                   # asks for the OpenRouter key once, opens http://127.0.0.1:8000/demo
 ```
 
-`./start.sh` (or `make demo`) offers to install uv if it is missing, asks for your OpenRouter key the first time and saves it in `.env`, checks it with OpenRouter (free), installs the dependencies, then starts the server with a client key that lives as long as it and opens the test page with that key already in it. Pick a file (or paste text, or give a web address), choose the number of questions and the level, and make the quiz; it comes one card at a time, each answer with the quote that proves it. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace.
+`./start.sh` (or `make demo`) offers to install uv if it is missing, asks for your OpenRouter key the first time and saves it in `.env`, checks it with OpenRouter (free), installs the dependencies, then starts the server with a client key that lives as long as it and opens the test page with that key already in it. Pick a file (or paste text, or give a web address), choose the number of questions and the level, and make the quiz; it comes one card at a time, each answer with the quote that proves it. `./start.sh --review` adds a review mode to judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace. `--dev` reloads the server on every code change.
 
 With Docker, or to call the API directly:
 
