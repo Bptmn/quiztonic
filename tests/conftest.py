@@ -28,6 +28,9 @@ from quiztonic.config import Settings
 # variable exported in the developer's shell would override them (environment first).
 for name in [name for name in os.environ if name.startswith(("QUIZTONIC_", "OPENROUTER_"))]:
     del os.environ[name]
+# Nor may a quiztonic.toml in the working directory (C-new): an empty value reads no file. Tests
+# of the settings file name theirs.
+os.environ["QUIZTONIC_CONFIG_FILE"] = ""
 
 
 @pytest.fixture(autouse=True)
