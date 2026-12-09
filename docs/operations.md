@@ -223,7 +223,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 
 The server writes its logs to standard output. With Docker, read them with `docker compose logs -f api`.
 
-- **Format:** structlog. `QUIZTONIC_LOG_FORMAT=auto` (default) gives aligned, coloured lines when stdout is a terminal, as structlog's documentation recommends, and JSON elsewhere (Docker, files, collectors); `console` or `json` forces one or the other. `NO_COLOR=1` removes colours. `make demo` (`start_demo.sh`) forces `console`, for a log read in the terminal.
+- **Format:** structlog. `QUIZTONIC_LOG_FORMAT=auto` (default) gives aligned, coloured lines when stdout is a terminal, as structlog's documentation recommends, and JSON elsewhere (Docker, files, collectors); `console` or `json` forces one or the other. `NO_COLOR=1` removes colours. `make demo` (`start.sh`) forces `console`, for a log read in the terminal.
 - **Correlation:** every line carries the `request_id` (bound by the middleware, also returned on every response in the `X-Request-ID` header), then the `trace_id` (bound by the quiz route as soon as it is generated), through `contextvars`: every later line of the request, access log included, carries both. When a client reports a problem, ask for one of these two ids: they are also on error responses.
 - **Access log:** Uvicorn runs with `--no-access-log`; the JSON access log is the application's. `/v1/health`, polled by the healthcheck every 30 s, is left out.
 - **Errors 500:** logged only once, in JSON with both ids. The request middleware logs it and answers itself, instead of letting it rise to `ServerErrorMiddleware`, which Starlette always re-raises and which uvicorn then wrote a second time as multi-line plain text.

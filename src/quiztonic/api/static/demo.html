@@ -571,6 +571,16 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
     const stored = localStorage.getItem(KEY_STORE);
     if (stored) { $("api-key").value = stored; $("remember").checked = true; }
   } catch (_) { /* storage unavailable: nothing to restore */ }
+  // start.sh opens /demo#key=…: the fragment never reaches the server. The key is kept for this
+  // tab only (a reload keeps it, closing the tab forgets it) and leaves the address bar at once.
+  const SESSION_KEY_STORE = "quiztonic.sessionKey";
+  const linked = new URLSearchParams(location.hash.slice(1)).get("key");
+  if (linked) history.replaceState(null, "", location.pathname + location.search);
+  try {
+    if (linked) sessionStorage.setItem(SESSION_KEY_STORE, linked);
+    const sessionKey = linked || sessionStorage.getItem(SESSION_KEY_STORE);
+    if (sessionKey) $("api-key").value = sessionKey;
+  } catch (_) { if (linked) $("api-key").value = linked; }
   $("key-box").open = !$("api-key").value;
 
   function rememberKey(key) {

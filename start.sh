@@ -1,17 +1,23 @@
 #!/usr/bin/env bash
-# Launch the local QuizTonic demo in one command.
+# QuizTonic on this machine in one command: checks uv (offers to install it), prepares .env and
+# asks for the OpenRouter key when it has none, installs the dependencies, starts the server and
+# opens the test page in the browser, ready to use.
+#
+# .env: created from .env.example (readable by its owner only) when missing. The script reads one
+# value from it, OPENROUTER_API_KEY, to know whether it is set and to check it with OpenRouter
+# (a free call); a key typed at the prompt is written there. It never prints a secret, and never
+# changes another line. uv hands .env to the server (`--env-file`) for the rest.
 #
 # A fresh client key is generated on every run; only its SHA-256 hash is handed to the server
-# started here, through the environment, so the key dies with the server. `.env` is never read,
-# printed or modified by this script: only its presence is checked, and uv hands it to the server
-# (`--env-file`) for OPENROUTER_API_KEY and the LANGSMITH_* variables. Variables already in the
+# started here, through the environment, so the key dies with the server. Variables already in the
 # environment win over `.env`, both in uv and in pydantic-settings, so the ephemeral hash replaces
-# the hashes of `.env` for this server only.
+# the hashes of `.env` for this server only. The page receives the key in the address fragment
+# (`/demo#key=…`), which the browser never sends to the server; the page removes it at once.
 #
 # The review mode is on (C-49): the owner's reviews go to .reviews/ in the main checkout,
 # which git and Docker ignore; --no-review turns it off, QUIZTONIC_DEMO__REVIEW_DIR moves it.
 #
-# Usage: ./start_demo.sh [--port N | N] [--no-open] [--no-review] [--help]
+# Usage: ./start.sh [--port N | N] [--no-open] [--no-review] [--help]   (or make demo)
 # Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
 # QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews).
 
@@ -42,10 +48,11 @@ clear_line() { if ((is_tty)); then printf '\r\033[K'; fi; }
 
 usage() {
   cat <<'EOF'
-Starts the local QuizTonic demo: ephemeral client key, uvicorn server (auto reload),
-/demo page opened in the browser, live logs. Ctrl+C stops everything.
+Starts QuizTonic on this machine: asks for the OpenRouter key if .env has none, installs
+the dependencies, starts the server with a throwaway client key and opens the test page,
+ready to use. Ctrl+C stops everything.
 
-Usage: ./start_demo.sh [--port N | N] [--no-open] [--no-review]
+Usage: ./start.sh [--port N | N] [--no-open] [--no-review]
        make demo [PORT=N] [ARGS=--no-open]
 
 Options:
@@ -118,6 +125,92 @@ if ((review)); then
   fi
 fi
 
+# ── .env: one value read, one value written, nothing printed ───────────────────────────────────
+
+# The value of a key in .env as a dotenv reader takes it: its last `KEY=value` line, `export ` and
+# spaces around `=` allowed, a quoted value up to its closing quote, an unquoted one without a
+# trailing ` # comment`; a Windows line end ignored.
+env_value() {
+  [[ -f .env ]] || return 0
+  awk -v key="$1" -v single_quote="'" '
+    {
+      line = $0
+      sub(/\r$/, "", line)
+      sub(/^[ \t]*(export[ \t]+)?/, "", line)
+      if (index(line, key) != 1) next
+      rest = substr(line, length(key) + 1)
+      if (rest !~ /^[ \t]*=/) next
+      sub(/^[ \t]*=[ \t]*/, "", rest)
+      quote = substr(rest, 1, 1)
+      if (quote == "\"" || quote == single_quote) {
+        value = substr(rest, 2)
+        end = index(value, quote)
+        if (end) value = substr(value, 1, end - 1)
+      } else {
+        value = rest
+        sub(/[ \t]+#.*$/, "", value)
+        sub(/[ \t]+$/, "", value)
+      }
+      found = 1
+    }
+    END { if (found) print value }
+  ' .env
+}
+
+# Set a key in .env: its last line replaced, or a line added. The new file is written aside,
+# readable by its owner only, then moved over the old one, so a failure halfway leaves the old one
+# whole; the value goes through the environment, never on a command line.
+env_temporary=''
+set_env_value() {
+  env_temporary=$(umask 077 && mktemp .env.XXXXXX)
+  NEW_VALUE=$2 awk -v key="$1" '
+    function is_the_key(line) {
+      sub(/\r$/, "", line)
+      sub(/^[ \t]*(export[ \t]+)?/, "", line)
+      return index(line, key) == 1 && substr(line, length(key) + 1) ~ /^[ \t]*=/
+    }
+    NR == FNR { if (is_the_key($0)) last = FNR; next }
+    FNR == last { print key "=" ENVIRON["NEW_VALUE"]; next }
+    { print }
+    END { if (!last) print key "=" ENVIRON["NEW_VALUE"] }
+  ' .env .env >"$env_temporary"
+  mv -f -- "$env_temporary" .env
+  env_temporary=''
+}
+
+# The OpenRouter key the server will use: from the environment first (it wins over .env), else
+# from .env.
+openrouter_key() {
+  if [[ -n ${OPENROUTER_API_KEY:-} ]]; then printf '%s\n' "$OPENROUTER_API_KEY"; else env_value OPENROUTER_API_KEY; fi
+}
+
+# Whether OpenRouter takes the key: `valid`, `refused` (401: revoked or mistyped) or `unknown`
+# (no network, OpenRouter down, a proxy in the way). Reading the key's own details costs no
+# credit. The key reaches curl on its input, never on its command line.
+openrouter_key_check() {
+  local status
+  status=$(openrouter_key | awk '{ printf "header = \"Authorization: Bearer %s\"\n", $0 }' |
+    curl -q --proto '=https' --silent --output /dev/null --write-out '%{http_code}' \
+      --max-time 10 --config - https://openrouter.ai/api/v1/key 2>/dev/null) || status=''
+  case $status in
+    200) echo valid ;;
+    401) echo refused ;;
+    *) echo unknown ;;
+  esac
+}
+
+# The key typed at the terminal into `typed_key`, echo off before the question shows.
+# shellcheck disable=SC2329 # run by the signal trap
+restore_terminal() { [[ ! -t 0 ]] || stty echo 2>/dev/null || true; }
+read_openrouter_key() {
+  stty -echo 2>/dev/null || true
+  printf '\n   %s👉 Paste your OpenRouter key, then press Enter (it stays hidden):%s ' "$bold" "$reset"
+  IFS= read -r typed_key || typed_key=''
+  restore_terminal
+  printf '\n'
+  typed_key=${typed_key//[[:space:]]/}
+}
+
 # ── Cleanup: stop the whole server process group, whatever ends the script ────────────────────
 
 server_pid=''
@@ -188,6 +281,10 @@ cleanup() {
   if [[ -n $log_dir ]]; then
     rm -rf -- "$log_dir"
   fi
+  if [[ -n $env_temporary ]]; then
+    rm -f -- "$env_temporary"
+  fi
+  restore_terminal
 }
 
 # shellcheck disable=SC2329 # run by the INT, TERM and HUP trap
@@ -205,25 +302,86 @@ trap cleanup EXIT
 
 # ── 1. Checks ───────────────────────────────────────────────────────────────────────────────────
 
-printf '\n%s🧠 QuizTonic · local demo%s\n' "$bold" "$reset"
+printf '\n%s🧠 QuizTonic · turn a document into a checked quiz%s\n' "$bold" "$reset"
 
 section "🔎 Checks"
-if ! command -v uv >/dev/null 2>&1; then
-  fail "uv not found."
-  hint "Install it: https://docs.astral.sh/uv/getting-started/installation/" >&2
+if ! command -v curl >/dev/null 2>&1; then
+  fail "curl not found: install it with your system's package manager, then run ./start.sh again."
   exit 1
+fi
+# uv installs Python and every dependency of the project; its own installer puts it in ~/.local/bin.
+uv_install='curl -LsSf https://astral.sh/uv/install.sh | sh'
+if ! command -v uv >/dev/null 2>&1 && [[ -x ${HOME:-}/.local/bin/uv ]]; then
+  PATH="$HOME/.local/bin:$PATH"
+fi
+if ! command -v uv >/dev/null 2>&1; then
+  if [[ ! -t 0 ]]; then
+    fail "uv not found: it installs Python and the project's dependencies."
+    hint "Install it ($uv_install), then run ./start.sh again." >&2
+    exit 1
+  fi
+  info "uv is missing: it installs Python and the project's dependencies, in your user folder."
+  printf '   %s👉 Install it now with its official installer? [Y/n]%s ' "$bold" "$reset"
+  IFS= read -r answer || answer=n
+  case $answer in
+    '' | [Yy]*) ;;
+    *)
+      fail "Stopped: uv is needed."
+      hint "Install it yourself ($uv_install), then run ./start.sh again." >&2
+      exit 1
+      ;;
+  esac
+  if ! sh -c "$uv_install" >/dev/null 2>&1; then
+    fail "The installation of uv failed."
+    hint "Run it yourself to see why: $uv_install" >&2
+    exit 1
+  fi
+  PATH="$HOME/.local/bin:$PATH"
+  command -v uv >/dev/null 2>&1 || { fail "uv was installed, but cannot be found: open a new terminal and run ./start.sh again."; exit 1; }
 fi
 ok "uv $(uv --version | cut -d ' ' -f 2)"
-if ! command -v curl >/dev/null 2>&1; then
-  fail "curl not found: it is needed to wait until the server is ready."
-  exit 1
-fi
+
+# ── 1b. .env and the OpenRouter key ─────────────────────────────────────────────────────────────
+
 if [[ ! -f .env ]]; then
-  fail "The .env file was not found."
-  hint "Copy .env.example to .env, then set at least OPENROUTER_API_KEY." >&2
-  exit 1
+  (umask 077 && cp .env.example .env)
+  ok ".env created from .env.example (readable by you only, never committed)"
 fi
-ok ".env found (this script does not read its content)"
+if [[ -z $(openrouter_key) ]]; then
+  section "🔐 Your OpenRouter key"
+  info "QuizTonic calls its AI models through OpenRouter. Create a key on"
+  info "https://openrouter.ai/keys, on an account with a little credit (a quiz costs a few cents at most)."
+  info "Tip: give the key a spending limit."
+  if [[ ! -t 0 ]]; then
+    fail "No OpenRouter key: set OPENROUTER_API_KEY in $PWD/.env, then run ./start.sh again."
+    exit 1
+  fi
+  typed_key=''
+  while [[ -z $typed_key ]]; do
+    read_openrouter_key
+    [[ -n $typed_key ]] || info "Nothing was pasted. Paste the key (it starts with sk-or-), or press Ctrl+C to stop."
+  done
+  set_env_value OPENROUTER_API_KEY "$typed_key"
+  ok "Key saved in .env (readable by you only, never committed)"
+fi
+key_check=$(openrouter_key_check)
+if [[ $key_check == refused && -t 0 && -z ${OPENROUTER_API_KEY:-} ]]; then
+  section "🔐 OpenRouter refuses your key"
+  info "The key in .env was revoked or mistyped. Paste a new one (https://openrouter.ai/keys),"
+  info "or press Enter to keep the one in .env."
+  while [[ $key_check == refused ]]; do
+    read_openrouter_key
+    [[ -n $typed_key ]] || break
+    set_env_value OPENROUTER_API_KEY "$typed_key"
+    key_check=$(openrouter_key_check)
+    [[ $key_check != refused ]] || info "OpenRouter refuses this one too: paste another, or press Enter."
+  done
+fi
+case $key_check in
+  valid) ok "OpenRouter accepts the key" ;;
+  refused) warn "OpenRouter refuses the key: the server starts, but every quiz will fail until you replace it in .env." ;;
+  *) info "The key could not be checked with OpenRouter now: the first quiz will tell." ;;
+esac
 if port_in_use; then
   fail "Port $port is already in use."
   owners=$(port_owners)
@@ -234,7 +392,7 @@ if port_in_use; then
       --format '{{.Names}}|{{.Label "com.docker.compose.project.working_dir"}}' 2>/dev/null ||
       true)
   fi
-  other_port="./start_demo.sh --port $((port + 1))  (or make demo PORT=$((port + 1)))"
+  other_port="./start.sh --port $((port + 1))  (or make demo PORT=$((port + 1)))"
   {
     if [[ -n $containers ]]; then
       names=$(cut -d '|' -f 1 <<<"$containers" | paste -sd ' ' -)
@@ -257,6 +415,36 @@ if port_in_use; then
 fi
 ok "Port $port free"
 
+# ── 1c. Dependencies ────────────────────────────────────────────────────────────────────────────
+
+section "📦 Installing QuizTonic (a minute the first time, then instant)"
+tmp_root=${TMPDIR:-/tmp}
+log_dir=$(mktemp -d "${tmp_root%/}/quiztonic-demo.XXXXXX")
+began=$SECONDS
+uv sync --locked >"$log_dir/install.log" 2>&1 &
+install_pid=$!
+frames=('⠋' '⠙' '⠹' '⠸' '⠼' '⠴' '⠦' '⠧' '⠇' '⠏')
+tick=0
+if ((is_tty)); then
+  while kill -0 "$install_pid" 2>/dev/null; do
+    printf '\r   %s%s%s Python and the dependencies… %s%2d s%s' \
+      "$cyan" "${frames[tick % 10]}" "$reset" "$dim" "$((SECONDS - began))" "$reset"
+    tick=$((tick + 1))
+    sleep 0.2
+  done
+fi
+if ! wait "$install_pid"; then
+  clear_line
+  fail "The installation failed."
+  {
+    printf '\n   %sLast lines of uv'"'"'s output:%s\n' "$dim" "$reset"
+    tail -n 20 "$log_dir/install.log" | sed 's/^/   │ /'
+  } >&2
+  exit 1
+fi
+clear_line
+ok "Installed ($((SECONDS - began)) s)"
+
 # ── 2. Ephemeral key ────────────────────────────────────────────────────────────────────────────
 
 section "🔑 Ephemeral client key"
@@ -276,8 +464,6 @@ ok "Key generated; only its hash is passed to the server."
 # ── 3. Server ───────────────────────────────────────────────────────────────────────────────────
 
 section "🚀 Starting the server"
-tmp_root=${TMPDIR:-/tmp}
-log_dir=$(mktemp -d "${tmp_root%/}/quiztonic-demo.XXXXXX")
 log_file="$log_dir/server.log"
 if ((use_color)); then
   uvicorn_colors=--use-colors server_no_color=''
@@ -313,7 +499,6 @@ startup_failed() {
 
 # ── 4. Readiness ────────────────────────────────────────────────────────────────────────────────
 
-frames=('⠋' '⠙' '⠹' '⠸' '⠼' '⠴' '⠦' '⠧' '⠇' '⠏')
 ((is_tty)) || info "⏳ Waiting for /v1/ready (${ready_timeout} s at most)…"
 started=$SECONDS
 tick=0
@@ -365,46 +550,34 @@ logs_from=$(($(wc -l <"$log_file") + 1))
 
 # ── 5. Banner ───────────────────────────────────────────────────────────────────────────────────
 
-copied=0
-if ((is_tty)); then
-  if command -v pbcopy >/dev/null 2>&1; then
-    printf '%s' "$api_key" | pbcopy 2>/dev/null && copied=1
-  elif command -v wl-copy >/dev/null 2>&1; then
-    printf '%s' "$api_key" | wl-copy 2>/dev/null && copied=1
-  elif command -v xclip >/dev/null 2>&1; then
-    printf '%s' "$api_key" | xclip -selection clipboard 2>/dev/null && copied=1
+# The page reads the key from the fragment, which the browser keeps to itself, and removes it.
+page_url="$base_url/demo#key=$api_key"
+opened=0
+if ((open_browser)) && [[ -z ${SSH_CONNECTION:-}${SSH_TTY:-} ]]; then
+  if [[ $(uname -s) == Darwin ]] && command -v open >/dev/null 2>&1; then
+    open "$page_url" >/dev/null 2>&1 && opened=1
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$page_url" >/dev/null 2>&1 && opened=1
   fi
 fi
 
 rule='════════════════════════════════════════════════════════════════════'
 printf '\n%s%s%s\n\n' "$green" "$rule" "$reset"
 printf '   %s🎉 QuizTonic is ready!%s\n\n' "$bold" "$reset"
-printf '   🌐 Demo page      %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
+if ((opened)); then
+  printf '   🌐 Opened in your browser, ready to use: %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
+else
+  printf '   🌐 Open this address in your browser:\n      %s%s%s\n' "$cyan" "$page_url" "$reset"
+fi
 printf '   📖 API            %s/docs\n' "$base_url"
 if [[ -n $review_dir ]]; then
   printf '   📝 Reviews        %s (on this machine only)\n' "$review_dir"
 fi
-printf '\n'
-printf '   🔑 Client key     %s%s%s\n' "$bold" "$api_key" "$reset"
-if ((copied)); then
-  printf '                     📋 copied to the clipboard: paste it into the page\n'
-else
-  printf '                     paste it into the "Client API key" field of the page\n'
-fi
-printf '\n   ⏳ This key is valid for this server only: it dies when the server stops.\n'
-printf '   💸 Each generated quiz uses OpenRouter credits.\n'
-printf '   🛑 To stop: %sCtrl+C%s\n' "$bold" "$reset"
+printf '\n   🔑 The page already holds this session'"'"'s client key (%s…): nothing to paste.\n' "${api_key:0:7}"
+printf '      It works until you stop the server; for another browser: %s\n' "$api_key"
+printf '   💸 Each quiz uses a little OpenRouter credit (a few cents at most).\n'
+printf '   🛑 To stop: %sCtrl+C%s in this terminal\n' "$bold" "$reset"
 printf '\n%s%s%s\n' "$green" "$rule" "$reset"
-
-# ── 6. Browser ──────────────────────────────────────────────────────────────────────────────────
-
-if ((open_browser)); then
-  if [[ $(uname -s) == Darwin ]] && command -v open >/dev/null 2>&1; then
-    open "$base_url/demo" >/dev/null 2>&1 || warn "Could not open the browser."
-  elif command -v xdg-open >/dev/null 2>&1; then
-    xdg-open "$base_url/demo" >/dev/null 2>&1 || warn "Could not open the browser."
-  fi
-fi
 
 # ── 7. Live logs until Ctrl+C ───────────────────────────────────────────────────────────────────
 

@@ -144,7 +144,7 @@ F-22.
 
 *C-49*. The owner judges quizzes made from their own documents, from the `/demo` page, and their judgements are kept for analysis. It complements the quality bench and does not replace it: a sample of real use that reveals defects absent from the bench, calibrates the automatic level and correctness labels set by Claude, and gives the overall feel of the difficulty. These documents are personal: they stay on the machine, outside git, the Docker image, the bench and the versioned reports.
 
-- **Activation:** `QUIZTONIC_DEMO__REVIEW_DIR` ([configuration.md](configuration.md)), set by `start_demo.sh` to `.reviews/` of the main checkout, shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_DEMO_ENABLED`, the route does not exist (404) and the page is the usual test page. With it, the page gets `<body data-review-mode="on">`.
+- **Activation:** `QUIZTONIC_DEMO__REVIEW_DIR` ([configuration.md](configuration.md)), set by `start.sh` to `.reviews/` of the main checkout, shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_DEMO_ENABLED`, the route does not exist (404) and the page is the usual test page. With it, the page gets `<body data-review-mode="on">`.
 - **Page:**
   - A level choice (A mix, or all Warm-up, Solid or Tough, that is easy, medium or hard) joins the options, in review mode or not; it fills `options.difficulty`.
   - In review mode, a card's level stays hidden until it is checked, so as not to colour the feeling.

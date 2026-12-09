@@ -90,3 +90,12 @@ async def test_demo_font_routes_stay_out_of_the_openapi_contract(
 ) -> None:
     paths = (await api_client.get("/openapi.json")).json()["paths"]
     assert not any(path.startswith("/demo") for path in paths)
+
+
+async def test_demo_page_takes_the_key_from_the_address_fragment(
+    api_client: httpx.AsyncClient,
+) -> None:
+    # start.sh opens /demo#key=…; the page reads the fragment and removes it from the address.
+    page = (await api_client.get("/demo")).text
+    assert 'location.hash.slice(1)).get("key")' in page
+    assert "history.replaceState" in page

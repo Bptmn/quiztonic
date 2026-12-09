@@ -236,7 +236,7 @@ class DemoSettings(_NestedSettings):
     ``review_dir`` turns the review mode on: the page then shows a review block under each
     question and saves the reviewer's judgments, with a copy of the source, in that folder
     (``POST /demo/reviews``). Unset (the default), the page is the plain test page and the
-    route does not exist. ``start_demo.sh`` sets it to ``.reviews/`` in the main checkout,
+    route does not exist. ``start.sh`` sets it to ``.reviews/`` in the main checkout,
     which git and Docker ignore.
     """
 

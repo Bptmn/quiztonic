@@ -34,7 +34,7 @@ def test_auto_renders_for_humans_on_a_terminal(monkeypatch: pytest.MonkeyPatch) 
 
 
 def test_console_format_is_forced_without_a_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
-    # start_demo.sh writes the logs to a file it streams to the terminal.
+    # start.sh writes the logs to a file it streams to the terminal.
     monkeypatch.delenv("NO_COLOR", raising=False)
     out = _log_once(io.StringIO(), monkeypatch, log_format="console")
     assert "demo_event" in out and not out.startswith("{") and "\x1b[" in out

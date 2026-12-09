@@ -49,7 +49,7 @@ quiztonic/
 ├── pyproject.toml, uv.lock
 ├── Dockerfile, compose.yaml, .env.example, .dockerignore
 ├── Makefile                      # install, lint, typecheck, test, run, demo, quality-*, reading-*
-├── start_demo.sh                 # make demo: ephemeral client key, opens /demo
+├── start.sh                      # ./start.sh or make demo: asks the OpenRouter key once, opens /demo ready to use
 ├── .pre-commit-config.yaml       # ruff, gitleaks
 ├── .github/workflows/ci.yml
 ├── docs/                         # this documentation (index.md is the map)

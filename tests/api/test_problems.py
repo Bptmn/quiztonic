@@ -223,7 +223,7 @@ def test_cli_hash_key_prints_key_and_matching_hash() -> None:
 
 
 def test_cli_hash_key_plain_prints_only_the_key_then_its_hash() -> None:
-    # Machine-readable form read by start_demo.sh: exactly two lines, nothing else.
+    # Machine-readable form read by start.sh: exactly two lines, nothing else.
     result = CliRunner().invoke(cli_app, ["hash-key", "--plain"])
     assert result.exit_code == 0
     key, digest = result.output.splitlines()

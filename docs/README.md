@@ -139,7 +139,7 @@ flowchart LR
 - **Endpoints:** a JSON route for text and web addresses, a multipart route for files, plus health and readiness.
 - **Client keys:** only their SHA-256 hashes are configured; `quiztonic hash-key` makes one.
 - **Errors:** a standard error format (RFC 9457) with stable machine codes.
-- **`/demo`:** a test page; with `make demo`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
+- **`/demo`:** a test page; with `./start.sh` (or `make demo`), a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
 → Reference: [API](api.md) · the live contract at `/docs`
 
@@ -153,7 +153,7 @@ flowchart LR
 
 ## Running it
 
-- **Locally:** `make demo` or `make run`; **in a container:** `docker compose up -d --build`.
+- **Locally:** `./start.sh` (or `make demo`) or `make run`; **in a container:** `docker compose up -d --build`.
 - **Spend:** capped by your OpenRouter key's credit limit.
 - **Logs:** JSON or readable console lines, each with a request and trace id, never document text.
 - **Traces:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, without document text by default (each text becomes its length).
