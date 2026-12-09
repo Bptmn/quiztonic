@@ -72,8 +72,8 @@ flowchart LR
     R --> Q[Quiz +<br/>report]
 ```
 
-- **Layers:** `domain` (shared models, no dependency) → `ingestion`, `retrieval`, `llm` → `generation` → `service` → `api`. A test enforces it.
-- **One process, no database:** everything a request needs lives for that request.
+- **Layers:** `domain` (shared models, no dependency) → `ingestion`, `retrieval`, `llm` → `generation` → `service` → `api`, with `storage` (the quiz memory) and `wiring` (the real dependencies) beside them. A test enforces it.
+- **One process, one small state:** everything a request needs lives for that request; the only thing kept is the quiz memory, one SQLite file, never the document.
 - **Measurements live apart** in `evals/`, which the Docker image leaves out.
 
 → Reference: [architecture](architecture.md)
@@ -197,7 +197,7 @@ Each lasting choice with its reason and the alternatives set aside: product deci
 ## Development
 
 - `make install`, then `make lint typecheck test` before any push: about 2,000 tests, all offline (scripted models, fake embeddings, mocked HTTP).
-- CI adds gitleaks and a Docker build; it runs on pull requests and on the default branch.
+- CI adds gitleaks and a Docker build; it runs on pull requests and on the `development` and `main` branches.
 - Dependencies: permissive licences only.
 
 → [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](development.md#tests)

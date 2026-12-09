@@ -253,14 +253,15 @@ def _rename(line: _Line, renamed: dict[str, str]) -> str:
 def _write_private(path: Path, text: str) -> None:
     """Write ``path`` readable by its owner only, through a file beside it moved over the old
     one, so a failure halfway leaves the old file whole."""
-    descriptor, temporary = tempfile.mkstemp(prefix=f"{path.name}.", dir=path.parent)
+    descriptor, name = tempfile.mkstemp(prefix=f"{path.name}.", dir=path.parent)
+    temporary = Path(name)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as file:
             file.write(text)
-        os.chmod(temporary, 0o600)
-        os.replace(temporary, path)
+        temporary.chmod(0o600)
+        temporary.replace(path)
     except BaseException:
-        Path(temporary).unlink(missing_ok=True)
+        temporary.unlink(missing_ok=True)
         raise
 
 

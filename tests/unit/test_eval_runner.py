@@ -15,7 +15,7 @@ from evals.report import (
     judge_is_calibrated,
     to_markdown,
 )
-from evals.runner import _Evaluator, config_hash, load_manifest, prompt_versions
+from evals.runner import Evaluator, config_hash, load_manifest, prompt_versions
 from quiztonic.config import Settings
 from quiztonic.llm.port import StructuredModel
 from quiztonic.retrieval.embeddings import TrackableEmbeddings
@@ -47,7 +47,7 @@ async def _evaluate(
         if ver is None
         else build_service(settings, gen=gen or always_valid, ver=ver)
     )
-    evaluate = _Evaluator(
+    evaluate = Evaluator(
         service=service,
         judge=judge,
         settings=settings,

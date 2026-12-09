@@ -50,7 +50,7 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## J
 
-- **Judge** (evaluation judge): a model (`google/gemini-4-hydrogen` by default) that grades delivered questions, for measurements only: the API never calls it. It runs only with `--judge`, since it costs about ten times the generation ([tiers](quality-bench.md#splits-and-tiers)). It is calibrated for the exact key and citation faithfulness; its other grades stay indicative.
+- **Judge** (evaluation judge): a model (default in the [routing table](models-and-costs.md#routing-per-task)) that grades delivered questions, for measurements only: the API never calls it. It runs only with `--judge`, since it costs about ten times the generation ([tiers](quality-bench.md#splits-and-tiers)). It is calibrated for the exact key and citation faithfulness; its other grades stay indicative.
   *Where: [product](product.md), N-3, D7; [quality bench](quality-bench.md), C-28, C-30.*
 
 ## K
@@ -67,7 +67,7 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## O
 
-- **OCR:** reading the text of an image with a vision model (`google/gemini-3.1-flash-lite` by default). QuizTonic uses it for PDF pages without usable text: page by page, in parallel, 30 pages at most per request. `QUIZTONIC_OCR__ENABLED=false` turns it off.
+- **OCR:** reading the text of an image with a vision model (default in the [routing table](models-and-costs.md#routing-per-task)). QuizTonic uses it for PDF pages without usable text: page by page, in parallel, 30 pages at most per request. `QUIZTONIC_OCR__ENABLED=false` turns it off.
   *Where: F-35, D13; [ingestion](ingestion.md), C-24, C-36.*
 
 ## P
@@ -80,6 +80,8 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
   *Where: [verification](verification.md), C-27; F-9.*
 - **Product cost:** what a measurement would have cost without the response cache, hence what the product would pay: replayed calls count at their recorded cost. Quality-bench reports give it beside the actual spend.
   *Where: [models and costs](models-and-costs.md), [quality bench](quality-bench.md), C-30.*
+- **Profile** (request profile, `--profile`): the kind of questions a quality-bench run asks for: `mixed` (the default mix of levels and types), or `easy-single`, `medium-single`, `hard-single` (one level, single-answer questions only). Runs of different profiles are never compared or replayed together.
+  *Where: [quality bench](quality-bench.md#request-profiles-measuring-one-kind-of-question), C-39.*
 - **Prompt cache** (`QUIZTONIC_GENERATION__PROMPT_CACHE`): not to be confused with the response cache. The writing instructions, identical for every question of a document, are marked so that the provider keeps them in memory; Anthropic then bills them ten times cheaper from the second question on. On by default, in the API as in measurements: about 15 % less on the cost per question.
   *Where: [generation](generation.md), C-38; [cost levers](research/cost-levers.md).*
 
@@ -87,10 +89,12 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 - **Quality bench** (benchmark, `bench-v1`): a frozen set of 33 documents (`evals/datasets/bench-v1/`) on which QuizTonic generates quizzes to measure their quality. Every decision on a prompt, a model or a setting rests on it. Runs are paid; verifying, estimating and comparing are free. The folder keeps the name `bench-v1`.
   *Where: [quality bench](quality-bench.md), C-25, C-37; N-1, F-38.*
+- **Quiz memory:** the delivered quizzes and their attempts, kept in one SQLite file per instance under the client key that made them, never with the document; 90 days and 500 quizzes per key by default.
+  *Where: F-42; [api](api.md#quiz-memory), C-66.*
 
 ## R
 
-- **Reading bench:** measures how QuizTonic reads files, that is the text it gets from them, with no model, no network and for free. It covers a corpus of files of every format (`make reading-fetch`, `make reading-check`) and the text of the quality-bench files (`make reading-bench-check`). Old names, removed on 2026-12-08: `make corpus`, `make corpus-check`, `make bench-check`.
+- **Reading bench:** measures how QuizTonic reads files, that is the text it gets from them, with no model, no network and for free. It covers a corpus of files of every format (`make reading-fetch`, `make reading-check`) and the text of the quality-bench files (`make reading-bench-check`).
   *Where: [quality bench](quality-bench.md), C-37.*
 - **Reading fingerprint** (text read, `pins.ingestion`): the fingerprint of the text QuizTonic got from each document of a run, with the OCR model when pages were read by vision. Two runs that did not read the same text are not compared: `quality compare` refuses when both runs have this fingerprint and it differs. Runs recorded before it lack it: against them, it only warns.
   *Where: [quality bench](quality-bench.md), C-34.*
@@ -111,6 +115,8 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## S
 
+- **Screening subset** (`screen`): 6 of the 16 `dev` documents, a cheap first filter for a model swap or a big prompt change, compared against a stored full `dev` run.
+  *Where: [quality bench](quality-bench.md#screening-subset-stage-1-before-dev), C-60.*
 - **Section:** a part of the document delimited by a Markdown heading (`#` to `######`). Plain text or a PDF forms a single section. It serves targeting (`focus.sections`), and a passage never crosses one.
   *Where: [ingestion](ingestion.md); F-3, F-11, Q-8.*
 - **Sensitivity and specificity:** for the verifier or the judge, the share of defective questions it stops (sensitivity, target 0.80) and the share of good questions it lets through (specificity, target 0.90), measured against the annotation reference. Reports also write them TPR and TNR.
@@ -135,12 +141,12 @@ The [quality bench](quality-bench.md) page has its own short glossary of bench t
 
 ## U
 
-- **Undeterminable option** (`not_determinable`): an option the verifier can neither confirm nor rule out with the document. A wrong undeterminable option no longer rejects the question on its own: the question goes to the blind check. An undeterminable correct answer, however, fails the key.
+- **Undeterminable option** (`not_determinable`): an option the verifier can neither confirm nor rule out with the document. A wrong undeterminable option does not reject the question on its own: the question goes to the blind check. An undeterminable correct answer, however, fails the key.
   *Where: [verification](verification.md), C-26.*
 
 ## V
 
-- **Verifier:** a model (`openai/gpt-oss-120b` by default), from another family than the generator, that rereads each candidate question. It returns a verdict per option (true, false, undeterminable) and per criterion (faithfulness, plausible distractors, difficulty, stem understandable on its own). The code, never the model, deduces whether the question is accepted.
+- **Verifier:** a model (default in the [routing table](models-and-costs.md#routing-per-task)), from another family than the generator, that rereads each candidate question. It returns a verdict per option (true, false, undeterminable) and per criterion (faithfulness, plausible distractors, difficulty, stem understandable on its own). The code, never the model, deduces whether the question is accepted.
   *Where: F-13, D7; [verification](verification.md), C-10.*
 
 ## W

@@ -175,7 +175,10 @@ def _hide_inputs(_: dict[str, Any]) -> dict[str, Any]:
     return {}
 
 
-class _Evaluator:
+class Evaluator:
+    """Generates, measures and optionally judges one manifest document: ``await evaluator(entry)``
+    gives its ``DocumentReport``."""
+
     def __init__(
         self,
         *,
@@ -228,7 +231,7 @@ class _Evaluator:
                 request_id=str(uuid.uuid7()),
                 trace_id=uuid.uuid7(),
                 api_key_id=EVAL_API_KEY_ID,
-                on_slots=lambda results: slot_results.extend(results),
+                on_slots=slot_results.extend,
                 on_document=lambda document, ocr: read.append((document, ocr)),
             )
         except QuizTonicError as exc:

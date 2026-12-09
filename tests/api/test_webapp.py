@@ -129,6 +129,14 @@ async def test_app_fonts_are_served_from_the_api(api_client: httpx.AsyncClient) 
         assert "max-age" in r.headers["cache-control"]
 
 
+async def test_app_files_forbid_type_sniffing(api_client: httpx.AsyncClient) -> None:
+    page = await api_client.get("/app")
+    paths = ["/app", *asset_paths(page.text), "/app/fonts/literata.woff2"]
+    for path in paths:
+        r = await api_client.get(path)
+        assert r.headers["x-content-type-options"] == "nosniff", path
+
+
 async def test_app_fonts_refuse_any_other_file(api_client: httpx.AsyncClient) -> None:
     for name in ("OFL-Literata.txt", "missing.woff2", "..%2Fapp%2Findex.html"):
         r = await api_client.get(f"/app/fonts/{name}")

@@ -19,7 +19,7 @@ def test_proportions_use_largest_remainder() -> None:
     "dist", [{"easy": 3, "hard": 3}, {"easy": 0.5, "hard": 0.3}, {"easy": -1, "hard": 11}]
 )
 def test_inconsistent_distribution_rejected(dist: dict[str, float]) -> None:
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="distribution"):
         resolve_distribution(dist, 10)
 
 

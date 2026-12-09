@@ -3,6 +3,7 @@ deleted, per client key (docs/api.md#quiz-memory)."""
 
 import sqlite3
 from collections.abc import AsyncIterator, Callable
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -110,6 +111,22 @@ async def test_an_answer_to_an_unknown_question_is_a_422(client: httpx.AsyncClie
     assert r.status_code == 422 and r.json()["code"] == "validation_error"
 
 
+@pytest.mark.parametrize(
+    "chosen", [[4], [-1], [0, 1, 2, 3, 0]], ids=["index-4", "negative", "five"]
+)
+async def test_an_answer_outside_the_four_options_is_a_422(
+    client: httpx.AsyncClient, chosen: list[int]
+) -> None:
+    delivered = await _generate(client)
+    question = delivered["quiz"]["questions"][0]["id"]
+    r = await client.post(
+        f"/v1/quizzes/{delivered['id']}/attempts",
+        json={"answers": [{"question_id": question, "chosen": chosen}]},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+
+
 async def test_another_key_sees_nothing(client: httpx.AsyncClient) -> None:
     delivered = await _generate(client)
     quiz = f"/v1/quizzes/{delivered['id']}"
@@ -161,10 +178,26 @@ async def test_memory_off_answers_404_and_delivers_without_id(
         assert r.status_code == 404 and r.json()["code"] == "memory_disabled"
 
 
+@pytest.mark.parametrize(
+    ("method", "path"),
+    [("GET", "/v1/quizzes"), ("DELETE", "/v1/quizzes"), ("GET", "/v1/quizzes/abc")],
+)
+async def test_memory_off_still_asks_for_the_key_first(
+    settings: Settings,
+    service: QuizService,
+    make_client: Callable[..., Any],
+    method: str,
+    path: str,
+) -> None:
+    async with make_client(settings, service) as client:
+        r = await client.request(method, path)
+    assert r.status_code == 401 and r.json()["code"] == "unauthorized"
+
+
 async def test_a_quiz_that_cannot_be_stored_is_still_delivered(
     client: httpx.AsyncClient, store: QuizStore
 ) -> None:
-    with sqlite3.connect(store.path) as conn:
+    with closing(sqlite3.connect(store.path)) as conn, conn:
         conn.execute("DROP TABLE attempts")
         conn.execute("DROP TABLE quizzes")
     delivered = await _generate(client)

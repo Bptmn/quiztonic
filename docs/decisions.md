@@ -18,7 +18,7 @@ Each `Dn` and `C-n` entry gives the date it was decided and, when it changed lat
 
 *2026-12-07.*
 
-The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` becomes the default branch and changes only through a pull request with green CI. There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. Audit and settings: [OPEN_SOURCE.md](OPEN_SOURCE.md).
+The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` is the default branch and changes only through a pull request with green CI (branch model: C-70). There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. The publication audit is in Git (`git show 6cb72d3:docs/OPEN_SOURCE.md`); what a shared instance would need is in [operations.md](operations.md#deploying-a-shared-instance-not-decided-yet).
 
 ### Everything in English
 
@@ -132,7 +132,7 @@ LangSmith is used for observability and evaluation.
 
 *Decided 2026-10-21; limits deferred 2026-12-07.*
 
-Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([OPEN_SOURCE.md](OPEN_SOURCE.md) §5, [status.md](status.md)).
+Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([operations.md](operations.md#deploying-a-shared-instance-not-decided-yet), [status.md](status.md)).
 
 **Alternatives set aside:** keys issued by an admin with a dollar budget per key; open sign-up.
 
@@ -1279,7 +1279,7 @@ Review mode on the test page ([api.md](api.md)):
 
 #### C-62 — The client key is checked before the body; a quiz stops when its client leaves
 
-*Decided 2026-12-08 by the maintainer, after the [2026-12-08 review](archive/2026-12-08-review.md#to-decide).*
+*Decided 2026-12-08 by the maintainer, after the 2026-12-08 project review ([history](history.md#project-reviews)).*
 
 - A pure ASGI middleware (`ApiKeyGateMiddleware`) answers the 401 problem to a `POST` on a protected route without a valid key, before the body is read. The `require_api_key` dependency stays: it gives the route the key identifier and declares the scheme in OpenAPI.
 - The quiz routes run the generation beside a watcher of `receive`. When the server reports `http.disconnect` before the answer, the generation is cancelled and the access log records 499.
@@ -1621,7 +1621,7 @@ The `/demo` page ([api.md](api.md#web-app)) is the project's showcase as much as
 
 *Decided 2026-12-09.*
 
-The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main` or `feat/mvp`; the job is skipped while the repository is private.
+The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main`, the release branch (C-70); the job is skipped while the repository is private.
 
 - It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
 - It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
@@ -1714,6 +1714,23 @@ A server of one's own opens the web app with a password, not a client key to pas
 - One source of defaults means a default changed in the code reaches every user who did not choose otherwise.
 
 **Trade-off accepted:** a second place for configuration besides the environment, and a `.env` written by an older version still overrides new defaults until its owner accepts `start.sh`'s offer to tidy it.
+
+#### C-70 — Two long-lived branches: `development` for work, `main` for releases
+
+*Decided 2026-12-09 by the maintainer.*
+
+Pull requests target `development`, the integration branch. `main` is the default branch, the one visitors see and the landing page is published from; it changes only through a `development` → `main` pull request with green CI, merged as a merge commit, so both branches keep one history and no force push is ever needed.
+
+- CI runs on pull requests and on pushes to both branches; Dependabot opens its pull requests against `development`.
+- The landing page (C-65) goes live from `main` only: a change to `site/` reaches the site once `development` is merged into `main`.
+
+**Alternatives set aside:**
+
+- Work straight on `main`: every merged pull request would reach visitors and the site at once, before a set of changes is checked together.
+- An integration branch as the default, with `main` left behind: visitors saw an outdated README and docs, and GitHub lists only the default branch's workflows in the Actions tab.
+- Squash or rebase merges from `development` to `main`: they rewrite the commits, so the two branches drift apart and the next merge conflicts.
+
+**Trade-off accepted:** one more merge step before a change is public.
 
 #### C-71 — The web app is "the app", at `/app`; "demo" is kept for the public instance
 

@@ -17,6 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
 from quiztonic.api.auth import ApiKeyGateMiddleware
+from quiztonic.api.docs import router as docs_router
 from quiztonic.api.limits import (
     QUIZ_PATH_PREFIX,
     REVIEW_PATH,
@@ -90,6 +91,8 @@ def create_app(
         title="QuizTonic",
         version=__version__,
         lifespan=None if service is not None else lifespan,
+        docs_url=None,  # served by api/docs.py with pinned script versions
+        redoc_url=None,
     )
     app.state.settings = settings
     app.state.service = service
@@ -122,6 +125,7 @@ def create_app(
     app.include_router(router, prefix="/v1")
     app.include_router(memory_router, prefix="/v1")
     app.include_router(session_router, prefix="/v1")
+    app.include_router(docs_router)
     if settings.app.enabled:
         app.include_router(webapp_router)
     if review_mode:  # C-49

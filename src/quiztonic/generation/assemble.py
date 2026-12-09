@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from typing import Literal
 
 from quiztonic.domain.errors import CreditLimitReached, NoValidQuestion, UpstreamUnavailable
-from quiztonic.domain.options import Difficulty, QuestionType
+from quiztonic.domain.options import DIFFICULTIES, QuestionType
 from quiztonic.domain.quiz import Citation, Question, Quiz
 from quiztonic.domain.report import (
     BlindCheckReport,
@@ -32,7 +32,6 @@ CREDIT_LIMIT_WARNING = "credit_limit_reached"
 # Some question was accepted without the duplicate check, whose embeddings call failed
 # (C-44, docs/verification.md#duplicates).
 DUPLICATE_CHECK_WARNING = "duplicate_check_skipped"
-_DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
 _TYPES: tuple[QuestionType, ...] = ("single", "multiple")
 
 
@@ -170,7 +169,7 @@ def assemble(
         requested=requested,
         delivered=delivered,
         by_type={t: sum(q.type == t for q in questions) for t in _TYPES},
-        by_difficulty={d: sum(q.difficulty == d for q in questions) for d in _DIFFICULTIES},
+        by_difficulty={d: sum(q.difficulty == d for q in questions) for d in DIFFICULTIES},
         attempts=attempts,
         regenerations=sum(max(result.attempts - 1, 0) for result in results),
         replacements=sum(result.slot.replacement_of is not None for result in results),

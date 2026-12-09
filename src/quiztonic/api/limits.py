@@ -16,6 +16,10 @@ QUIZ_PATH_PREFIX = "/v1/quizzes"
 UPLOAD_PATH = f"{QUIZ_PATH_PREFIX}/from-file"
 # Routes on one stored quiz, such as POST /v1/quizzes/{id}/attempts (api/memory.py).
 STORED_QUIZ_PREFIX = f"{QUIZ_PATH_PREFIX}/"
+# An attempt holds at most 50 answers of a 64-character id and 10 indices (domain/memory.py):
+# a few KB, so 64 KiB leaves room without buffering a quiz-sized body.
+ATTEMPT_SUFFIX = "/attempts"
+ATTEMPT_LIMIT_BYTES = 64 * 1024
 # The web app's review mode re-sends the source with the review (api/review.py).
 REVIEW_PATH = "/app/reviews"
 REVIEW_RECORD_ALLOWANCE_BYTES = 8 * 1024 * 1024
@@ -43,8 +47,8 @@ class BodyLimitMiddleware:
     The limit is enforced on ``Content-Length`` up front and on the running byte count of the
     body as it is received, so chunked bodies are cut off too, before the multipart parser or
     ``request.json()`` has buffered them. Limits: upload route, ``max_file_mb`` plus 1 MiB of
-    multipart envelope; JSON route, ``max_chars`` x 6 bytes plus 64 KiB; the web app's review
-    route, the upload limit plus 8 MiB for the review itself.
+    multipart envelope; JSON route, ``max_chars`` x 6 bytes plus 64 KiB; an attempt at a stored
+    quiz, 64 KiB; the web app's review route, the upload limit plus 8 MiB for the review itself.
     """
 
     def __init__(
@@ -66,6 +70,8 @@ class BodyLimitMiddleware:
         path = route_path(scope)
         if path == REVIEW_PATH:
             limit = self._review_limit
+        elif path.startswith(STORED_QUIZ_PREFIX) and path.endswith(ATTEMPT_SUFFIX):
+            limit = ATTEMPT_LIMIT_BYTES
         elif path.startswith(QUIZ_PATH_PREFIX):
             limit = self._upload_limit if path == UPLOAD_PATH else self._json_limit
         else:

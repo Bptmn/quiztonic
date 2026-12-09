@@ -33,3 +33,15 @@ async def test_other_paths_under_a_root_path_pass() -> None:
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.post("/api/health", content=b"x" * (2 * 1024 * 1024))
     assert response.status_code == 200
+
+
+async def test_an_attempt_has_a_small_limit_of_its_own() -> None:
+    app = BodyLimitMiddleware(_accept, max_file_mb=10, max_chars=500_000)
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        small = await client.post("/v1/quizzes/abc/attempts", content=b"x" * 60_000)
+        large = await client.post("/v1/quizzes/abc/attempts", content=b"x" * 70_000)
+        quiz = await client.post("/v1/quizzes", content=b"x" * 70_000)
+    assert small.status_code == 200
+    assert large.status_code == 413
+    assert quiz.status_code == 200

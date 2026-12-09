@@ -44,7 +44,7 @@ async def test_run_tier_hands_the_wired_service_and_the_given_settings_to_the_ev
         raise _Stop
 
     monkeypatch.setattr(wiring_module, "open_wiring", fake_wiring)
-    monkeypatch.setattr(runner_module, "_Evaluator", fake_evaluator)
+    monkeypatch.setattr(runner_module, "Evaluator", fake_evaluator)
     monkeypatch.setattr(run_module, "run_pin", lambda *_, **__: None)
     monkeypatch.setattr(run_module, "estimate", lambda *_, **__: SimpleNamespace(total_usd=0.0))
     bench = Benchmark.load("bench-v1")

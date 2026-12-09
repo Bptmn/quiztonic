@@ -136,7 +136,10 @@ class QuizStore:
         """Create the folder and the file when missing, migrate the schema, purge."""
         if not self.path.parent.exists():
             self.path.parent.mkdir(mode=0o700, parents=True)
-        created = not self.path.exists()
+        if not self.path.exists():
+            # Created owner-only before SQLite opens it, so it is never readable by others; the
+            # -wal and -shm files take the main file's mode.
+            os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
         with self._connect() as conn:
             version = conn.execute("PRAGMA user_version").fetchone()[0]
             if version > SCHEMA_VERSION:
@@ -149,8 +152,6 @@ class QuizStore:
                 conn.executescript(
                     f"BEGIN; {_MIGRATIONS[number]} PRAGMA user_version = {number + 1}; COMMIT;"
                 )
-        if created:
-            os.chmod(self.path, 0o600)
         purged = self._purge_sync()
         _log.info("quiz_memory_opened", schema=SCHEMA_VERSION, purged=purged, shared=self.shared)
 
@@ -266,18 +267,21 @@ class QuizStore:
         return await asyncio.to_thread(self._get, quiz_id, owner)
 
     def _get(self, quiz_id: str, owner: str) -> StoredQuiz | None:
-        where, params = self._scope(owner)
         with self._connect() as conn:
-            row = conn.execute(
-                f"SELECT {_SUMMARY_COLUMNS}, q.result FROM quizzes q "  # noqa: S608
-                f"WHERE q.id = ? AND {where}",
-                (quiz_id, *params),
-            ).fetchone()
-            if row is None:
-                return None
-            attempts = conn.execute(
-                "SELECT * FROM attempts WHERE quiz_id = ? ORDER BY id DESC", (quiz_id,)
-            ).fetchall()
+            return self._read(conn, quiz_id, owner)
+
+    def _read(self, conn: sqlite3.Connection, quiz_id: str, owner: str) -> StoredQuiz | None:
+        where, params = self._scope(owner)
+        row = conn.execute(
+            f"SELECT {_SUMMARY_COLUMNS}, q.result FROM quizzes q "  # noqa: S608
+            f"WHERE q.id = ? AND {where}",
+            (quiz_id, *params),
+        ).fetchone()
+        if row is None:
+            return None
+        attempts = conn.execute(
+            "SELECT * FROM attempts WHERE quiz_id = ? ORDER BY id DESC", (quiz_id,)
+        ).fetchall()
         try:
             result = QuizResult.model_validate_json(row[10])
         except ValidationError:
@@ -299,6 +303,8 @@ class QuizStore:
                 f"DELETE FROM quizzes WHERE id = ?{owned}",  # noqa: S608
                 (quiz_id, *([] if self.shared else [owner])),
             ).rowcount
+        if deleted:
+            self._checkpoint()
         return deleted > 0
 
     async def delete_all(self, *, owner: str) -> int:
@@ -308,8 +314,18 @@ class QuizStore:
     def _delete_all(self, owner: str) -> int:
         with self._transaction() as conn:
             if self.shared:
-                return conn.execute("DELETE FROM quizzes").rowcount
-            return conn.execute("DELETE FROM quizzes WHERE owner = ?", (owner,)).rowcount
+                deleted = conn.execute("DELETE FROM quizzes").rowcount
+            else:
+                deleted = conn.execute("DELETE FROM quizzes WHERE owner = ?", (owner,)).rowcount
+        if deleted:
+            self._checkpoint()
+        return deleted
+
+    def _checkpoint(self) -> None:
+        """Copy the write-ahead log into the file and empty it, so a deleted quiz's old pages do
+        not linger there: ``secure_delete`` overwrites them in the main file only."""
+        with self._connect() as conn:
+            conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
 
     async def add_attempt(self, quiz_id: str, attempt: AttemptIn, *, owner: str) -> Attempt | None:
         """Score and store an attempt; None when ``owner`` may not see the quiz. Raises
@@ -317,18 +333,20 @@ class QuizStore:
         return await asyncio.to_thread(self._add_attempt, quiz_id, attempt, owner)
 
     def _add_attempt(self, quiz_id: str, attempt: AttemptIn, owner: str) -> Attempt | None:
-        stored = self._get(quiz_id, owner)
-        if stored is None:
-            return None
-        score, answers = score_attempt(stored.result.quiz, attempt)
-        recorded = Attempt(
-            id=str(uuid.uuid7()),
-            created_at=self._clock(),
-            score=score,
-            total=len(stored.result.quiz.questions),
-            answers=answers,
-        )
+        # One transaction, so a quiz deleted between the read and the insert answers None (404)
+        # instead of failing on the foreign key.
         with self._transaction() as conn:
+            stored = self._read(conn, quiz_id, owner)
+            if stored is None:
+                return None
+            score, answers = score_attempt(stored.result.quiz, attempt)
+            recorded = Attempt(
+                id=str(uuid.uuid7()),
+                created_at=self._clock(),
+                score=score,
+                total=len(stored.result.quiz.questions),
+                answers=answers,
+            )
             conn.execute(
                 "INSERT INTO attempts (id, quiz_id, created_at, score, total, answers) "
                 "VALUES (?, ?, ?, ?, ?, ?)",

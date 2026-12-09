@@ -17,12 +17,12 @@ LINK = re.compile(
     r'(?<!!)\[(?P<text>(?:[^\[\]]|\[[^\]]*\])*)\]\((?P<url><[^>]+>|[^)\s]+)(?:\s+"[^"]*")?\)'
 )
 IMAGE = re.compile(r"!\[[^\]]*\]\((?P<url>[^)\s]+)")
-REF_DEF = re.compile(r"^\s*\[[^\]]+\]:\s*(?P<url>\S+)", re.M)
-FENCE = re.compile(r"^(```|~~~).*?^\1", re.M | re.S)
+REF_DEF = re.compile(r"^\s*\[[^\]]+\]:\s*(?P<url>\S+)", re.MULTILINE)
+FENCE = re.compile(r"^(```|~~~).*?^\1", re.MULTILINE | re.DOTALL)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
-HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$", re.M)
-HTML_ID = re.compile(r'<a\s+(?:name|id)="([^"]+)"', re.I)
-SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.I)
+HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$", re.MULTILINE)
+HTML_ID = re.compile(r'<a\s+(?:name|id)="([^"]+)"', re.IGNORECASE)
+SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 
 
 def _slug(title: str) -> str:

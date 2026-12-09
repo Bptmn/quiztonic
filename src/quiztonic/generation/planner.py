@@ -13,9 +13,10 @@ from pydantic import BaseModel, ConfigDict
 
 from quiztonic.domain.document import Document, Passage
 from quiztonic.domain.errors import FocusEmpty
-from quiztonic.domain.options import Difficulty, Focus, QuestionType
+from quiztonic.domain.options import DIFFICULTIES, Difficulty, Focus, QuestionType
 
-_DIFFICULTY_ORDER: tuple[Difficulty, ...] = ("easy", "medium", "hard")
+# docs/retrieval.md#coverage-plan: 6 000 estimated tokens of 4 characters.
+ZONE_CONTEXT_MAX_CHARS = 24_000
 _TYPE_ORDER: tuple[QuestionType, ...] = ("single", "multiple")
 
 
@@ -136,7 +137,7 @@ def plan_slots(
     zones in turn (slot ``i`` goes to zone ``i mod len(zones)``)."""
     if sum(difficulty_counts.values()) != sum(type_counts.values()):
         raise ValueError("difficulty and type counts must sum to the same total")
-    difficulties = [d for d in _DIFFICULTY_ORDER for _ in range(difficulty_counts.get(d, 0))]
+    difficulties = [d for d in DIFFICULTIES for _ in range(difficulty_counts.get(d, 0))]
     types = [t for t in _TYPE_ORDER for _ in range(type_counts.get(t, 0))]
     if difficulties and not zones:
         raise ValueError("cannot plan slots without zones")
@@ -194,7 +195,7 @@ def plannable_difficulty_counts(
     focus) without them cannot give one, so its hard slots are planned as medium (warning
     ``hard_as_medium``). The second value says whether that happened.
     """
-    planned: dict[Difficulty, int] = {d: counts.get(d, 0) for d in _DIFFICULTY_ORDER}
+    planned: dict[Difficulty, int] = {d: counts.get(d, 0) for d in DIFFICULTIES}
     if planned["hard"] == 0 or distinct_passage_count(passages) >= 2:
         return planned, False
     planned["medium"] += planned["hard"]
@@ -203,7 +204,7 @@ def plannable_difficulty_counts(
 
 
 def zone_context(
-    document: Document, zone: Zone, rng: random.Random, max_chars: int = 24_000
+    document: Document, zone: Zone, rng: random.Random, max_chars: int = ZONE_CONTEXT_MAX_CHARS
 ) -> list[Passage]:
     """Return the zone's passages, or a longest contiguous window of them within ``max_chars``.
 

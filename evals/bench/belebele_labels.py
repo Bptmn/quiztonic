@@ -29,7 +29,7 @@ from evals.bench.belebele import (
     rate,
     share,
 )
-from evals.report import _table
+from evals.report import md_table
 
 
 class LabelCounts(BaseModel):
@@ -191,7 +191,7 @@ def label_markdown(report: LabelReport) -> str:
         "## Detail",
         "",
     ]
-    lines += _table(
+    lines += md_table(
         [
             "Questions",
             "Labelled",

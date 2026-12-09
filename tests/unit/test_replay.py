@@ -1354,12 +1354,12 @@ async def test_replay_item_records_the_call_latency_even_on_a_timeout() -> None:
 
 
 def test_percentile_of_call_latencies() -> None:
-    from evals.replay import _percentile
+    from evals.replay import percentile
 
-    assert _percentile([], 95) is None
-    assert _percentile([2.0], 95) == 2.0
-    assert _percentile([float(v) for v in range(1, 101)], 50) == pytest.approx(50.5)
-    assert _percentile([1.0, 2.0, 3.0, 100.0], 95) == pytest.approx(85.45)
+    assert percentile([], 95) is None
+    assert percentile([2.0], 95) == 2.0
+    assert percentile([float(v) for v in range(1, 101)], 50) == pytest.approx(50.5)
+    assert percentile([1.0, 2.0, 3.0, 100.0], 95) == pytest.approx(85.45)
 
 
 async def test_run_replay_reports_the_timeout_and_latency_percentiles(

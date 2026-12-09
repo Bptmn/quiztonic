@@ -21,7 +21,7 @@ import typer
 from pydantic import ValidationError
 
 from quiztonic.cli.measure.costs import main_checkout
-from quiztonic.domain.options import Difficulty
+from quiztonic.domain.options import DIFFICULTIES
 from quiztonic.domain.quiz import Question
 from quiztonic.domain.review import (
     QUESTION_TAGS,
@@ -34,7 +34,7 @@ from quiztonic.domain.review import (
 
 REVIEWS_FOLDER = ".reviews"
 RECORD_FILE = "review.json"  # api/review.py writes it; the CLI does not import the API
-LEVELS: tuple[Difficulty, ...] = ("easy", "medium", "hard")
+LEVELS = DIFFICULTIES
 UNSET = "unset"
 
 reviews_app = typer.Typer(

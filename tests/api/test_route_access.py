@@ -31,7 +31,6 @@ PUBLIC = {
     # The API contract and its viewers.
     ("GET", "/openapi.json"),
     ("GET", "/docs"),
-    ("GET", "/docs/oauth2-redirect"),
     ("GET", "/redoc"),
     # The web app's shell, scripts and fonts: it asks for the key before any call.
     ("GET", "/"),

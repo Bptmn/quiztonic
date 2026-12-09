@@ -90,7 +90,7 @@ def _files(
 
 
 def _only_record(review_dir: Path) -> tuple[Path, ReviewRecord]:
-    folders = [p for p in review_dir.iterdir()]
+    folders = list(review_dir.iterdir())
     assert len(folders) == 1, folders
     folder = folders[0]
     return folder, ReviewRecord.model_validate_json((folder / "review.json").read_bytes())

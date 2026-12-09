@@ -6,9 +6,11 @@
         "properties": {
           "chosen": {
             "items": {
+              "maximum": 3.0,
+              "minimum": 0.0,
               "type": "integer"
             },
-            "maxItems": 10,
+            "maxItems": 4,
             "title": "Chosen",
             "type": "array"
           },

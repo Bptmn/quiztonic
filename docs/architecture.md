@@ -76,7 +76,7 @@ quiztonic/
 │   ├── ingestion/
 │   │   ├── sources.py            # ingest(): source → Document; ingest_page(): web page → Document
 │   │   ├── detect.py             # format of an upload, read from its content (ingestion.md)
-│   │   ├── ooxml.py              # DOCX, PPTX, ODT, ODP and EPUB archives: format, checks before any parser
+│   │   ├── package.py            # DOCX, PPTX, ODT, ODP and EPUB archives: format, checks before any parser
 │   │   ├── word.py               # DOCX read as Markdown with python-docx (F-39)
 │   │   ├── powerpoint.py         # PPTX read slide by slide with python-pptx (F-39)
 │   │   ├── opendocument.py       # ODT as Markdown, ODP slide by slide, with lxml (F-41)
@@ -110,6 +110,7 @@ quiztonic/
 │   │   ├── schemas.py            # output schemas of the models
 │   │   ├── generator.py          # generation node
 │   │   ├── checks.py             # deterministic prechecks
+│   │   ├── stems.py              # inverted stems (French and English lexicons), a precheck
 │   │   ├── grid.py               # hard-question grid and its precheck (C-53)
 │   │   ├── quotes.py             # quote resolution and optional extension to sentences (C-51)
 │   │   ├── verifier.py           # verification node and aggregation
@@ -124,6 +125,7 @@ quiztonic/
 │   │   ├── app.py                # FastAPI factory, lifespan, opens the quiz memory
 │   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog, quiz memory)
 │   │   ├── webapp.py             # web app: GET /app and its screens, assets, fonts
+│   │   ├── docs.py               # /docs and /redoc with their scripts at exact versions
 │   │   ├── static/app/           # its committed build (from web/, C-67)
 │   │   ├── static/fonts/         # its typefaces (OFL), served at /app/fonts/ (C-63)
 │   │   ├── review.py             # web app review mode: POST /app/reviews (C-49)
@@ -160,7 +162,8 @@ quiztonic/
 │   └── results/                  # versioned reports
 └── tests/
     ├── unit/, graph/, api/
-    ├── support/                  # fakes.py, service.py, cli.py, tracing.py, office.py, open_formats.py, timing.py
+    ├── support/                  # shared test doubles and helpers: fakes.py (scripted models,
+    │                             # embeddings), service.py (a QuizService from them), cli.py, and builders per area
     └── fixtures/                 # small royalty-free PDFs and texts
 ```
 

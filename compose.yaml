@@ -13,6 +13,17 @@ services:
       # Optional settings file (docs/configuration.md#settings-file), read-only. Uncomment only
       # once ./quiztonic.toml exists: Docker would otherwise create an empty folder in its place.
       # - ./quiztonic.toml:/app/quiztonic.toml:ro
+    # Least privilege: the image and code cannot be changed from inside the container, which
+    # writes only to the quiz memory volume and to /tmp (large uploads are spooled there), keeps
+    # no Linux capability and cannot gain privileges.
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    # Reaps child processes and passes Ctrl+C and `docker compose down` on to uvicorn.
+    init: true
 
 volumes:
   quiztonic-data:

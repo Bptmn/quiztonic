@@ -352,19 +352,22 @@ Priorities: **P0** = MVP; **P1** = v1, delivered by the iterations after the MVP
 
 ## 9. Constraints
 
-### 9.1 Technical stack (versions checked on 2026-11-27 on PyPI and docs.langchain.com)
+### 9.1 Technical stack
 
-| Item | Constraint | Current version found |
-|---|---|---|
-| Python | **3.14** (3.15.0 released on 2026-10-09, to reassess, see Q-9). LangChain now requires Python ≥ 3.11. | 3.15.0 latest stable, 3.14 maintained until 2030-10 |
-| LangChain | 1.x (`>=1.0,<2.0`) | langchain 1.5.2, langchain-core 1.8.5 |
-| LangGraph | 1.x (`>=1.0,<2.0`) for orchestrating generation/verification (conditional loops, parallel execution through `Send`, per-node timeouts) | 1.2.24 |
-| Model access | **OpenRouter only**, through `langchain-openrouter` (`ChatOpenRouter`: structured output `json_schema` or `function_calling`, cost returned in the metadata, provider routing parameters, plugins and reasoning). The package is still 0.x: pin the minor version. | langchain-openrouter 0.3.0 |
-| Embeddings | OpenRouter's embeddings API (OpenAI-compatible) | OpenRouter catalogue |
-| Splitting | langchain-text-splitters 1.x | 1.2.0 |
-| Observability | LangSmith (`langsmith` SDK), EU region possible | 0.16.2 |
-| API | FastAPI, Pydantic 2 | fastapi 0.165.0, pydantic 2.14.4 |
-| Dependency licences | Compatible with a permissive licence for the repository: **no AGPL dependency** (for example PyMuPDF or pymupdf4llm are excluded) | — |
+The exact versions are in `uv.lock` ([development.md](development.md#dependencies)).
+
+| Item | Constraint |
+|---|---|
+| Python | **3.14** (3.15.0 released on 2026-10-09, to reassess, see Q-9). LangChain requires Python ≥ 3.11. |
+| LangChain | 1.x (`>=1.0,<2.0`) |
+| LangGraph | 1.x (`>=1.0,<2.0`) for orchestrating generation/verification (conditional loops, parallel execution through `Send`, per-node timeouts) |
+| Model access | **OpenRouter only**, through `langchain-openrouter` (`ChatOpenRouter`: structured output `json_schema` or `function_calling`, cost returned in the metadata, provider routing parameters, plugins and reasoning). The package is still 0.x: pin the minor version. |
+| Embeddings | OpenRouter's embeddings API (OpenAI-compatible) |
+| Splitting | langchain-text-splitters 1.x |
+| Observability | LangSmith (`langsmith` SDK), EU region possible |
+| API | FastAPI, Pydantic 2 |
+| Web app | React and TypeScript built by Vite; the build is committed so that running QuizTonic needs Python only (C-67) |
+| Dependency licences | Compatible with a permissive licence for the repository: **no AGPL dependency** (for example PyMuPDF or pymupdf4llm are excluded) |
 
 ### 9.2 Other constraints
 
@@ -495,49 +498,15 @@ Kept for their numbers, which other documents cite.
 
 ## 13. Phases
 
-Indicative schedule for 4 to 6 weeks part-time. Each phase ends on a deliverable that can be demonstrated. After the MVP, the order of the iterations may change according to what the measurements reveal; this page is then updated.
+The order the work was planned in, with where each phase stands. Each phase ended on a deliverable that could be demonstrated; after the MVP, the measurements decided the order of the iterations. What is shipped in detail is in [status.md](status.md#what-is-shipped).
 
-### Phase 1 — MVP (weeks 1 to 3)
-
-**Milestone 1a — Foundations (week 1)**
-
-- Repository, CI (lint, type checking, tests, Docker build, secret scanning), Docker and `docker compose`, configuration by environment.
-- Skeleton API: authentication (F-22), errors (F-19), operations endpoints (F-20), correlation (F-21).
-- Ingestion of text, Markdown and PDF with a text layer, located passages (F-1 to F-5).
-
-**Milestone 1b — Core (weeks 2 and 3)**
-
-- Coverage plan, `single` and `multiple` questions, citations, difficulties, focus (F-7 to F-11, F-37).
-- Verification loop, regeneration, replacement, budget and deadline (F-13 to F-16), report (F-17).
-- OpenRouter, routing per task, real cost (F-24 to F-26), data policy (N-26), LangSmith traces (N-17 to N-19).
-- Minimal evaluation (N-27), quick-start README (N-23).
-- **Deliverable:** MVP exit criteria met (§10.2).
-
-### Phase 2 — Iteration 1: measure and choose the models (week 4)
-
-- Full corpus, annotation of about 100 questions and of OCR pages, judge calibration (N-1 to N-3).
-- Replayable evaluation, top-k and no-verification baselines (N-4, N-5), smoke eval in CI (N-6).
-- **Model benchmark through OpenRouter** (F-38); choice of the default configuration; revision of the targets (§10.3).
-- **Deliverable:** first evaluation report and first benchmark report published in the repository.
-
-### Phase 3 — Iteration 2: widen inputs and outputs (week 5)
-
-- OCR of scanned PDFs and images (F-35, F-36), with an audit of the pages and a benchmark of the OCR model (CER and cost per page).
-- Format detection by signature, Markdown and text files as uploads (F-40), DOCX and PPTX (F-39); subtitles, EPUB and OpenDocument (F-41), brought forward from phase 5 and delivered on 2026-12-04.
-- Web URL (F-6), flashcards (F-29).
-- **Deliverable:** a scanned PDF, an image, a DOCX, a PPTX and a URL produce a verified quiz; flashcards available.
-
-### Phase 4 — Iteration 3: harden and publish (week 6)
-
-- Rate and concurrency limiting (F-23), model failover (F-27), prompt injection (F-30), trace masking (F-31), replaceable instrumentation (N-21), vulnerability scanning (N-16).
-- Egress firewall that forbids the service private networks and the cloud metadata address, required by F-6 before the public opening.
-- Public instance with an OpenRouter credit limit (N-25, Q-1), public traces (N-20), final README (N-24).
-- **Deliverable:** public v1, with README, metrics, benchmark and traces.
-- **Set aside on 2026-12-07:** no public instance for now; the repository is published and testers run QuizTonic on their own machine with their own key. Rate limiting (F-23) and the egress firewall wait for a shared instance ([status.md](status.md)). The smoke eval in CI (N-6) of phase 2 is not done either.
-
-### Phase 5 — After v1
-
-- MCP server (F-32), progress events and UI (F-33), cache by fingerprint if measurements justify it (F-34), per-request profiles (F-28), other question formats. OCR of the images of an OpenDocument presentation if the need is confirmed (F-41).
+| Phase | Content | State |
+|---|---|---|
+| 1. MVP | Foundations (CI, Docker, configuration, authentication F-22, errors F-19, operations endpoints F-20, correlation F-21, text, Markdown and PDF ingestion F-1 to F-5); core (coverage plan, `single` and `multiple` questions, citations, difficulties, focus F-7 to F-11 and F-37; verification loop, regeneration, replacement, budget and deadline F-13 to F-16; report F-17; OpenRouter routing and real cost F-24 to F-26; data policy N-26; traces N-17 to N-19; minimal evaluation N-27; quick start N-23) | Done on 2026-11-27 ([MVP review](history.md#mvp-review-2026-11-27)) |
+| 2. Measure and choose the models | Frozen bench and judge calibration (N-1 to N-3), replayable evaluation and baselines (N-4, N-5), model benchmark (F-38), default configuration, revised targets (§10.3) | Done, except the smoke evaluation in CI (N-6) |
+| 3. Widen inputs and outputs | OCR of scanned PDFs and images (F-35, F-36), format detection and text uploads (F-40), DOCX and PPTX (F-39), subtitles, EPUB and OpenDocument (F-41), web pages (F-6), flashcards (F-29) | Done, except flashcards |
+| 4. Harden and publish | Trace masking (F-31), prompt-injection resistance (F-30), public repository with README, metrics and benchmark (N-24); rate and concurrency limiting (F-23), model failover (F-27), replaceable instrumentation (N-21), vulnerability scanning (N-16), a public instance (N-25, Q-1) with public traces (N-20) and an egress firewall (F-6) | Done: trace masking, documents framed as data in every prompt (the basis of F-30), the public repository. Not done: rate limiting, failover, a public instance; decided on 2026-12-07, testers run QuizTonic on their own machine with their own key, so these wait for a shared instance |
+| 5. After v1 | MCP server (F-32), progress events (F-33), cache by fingerprint if measurements justify it (F-34), per-request profiles (F-28), other question formats, OCR of OpenDocument slide images if the need is confirmed (F-41) | Not started; the web app (C-67) and the quiz memory (F-42) were built ahead of it |
 
 ---
 
