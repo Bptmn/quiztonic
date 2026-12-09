@@ -1,6 +1,6 @@
 # REST API
 
-The HTTP contract: endpoints, request and response, the quiz memory, RFC 9457 errors, client-key authentication, and the review mode of the `/demo` test page. The live contract is served at `/docs` and `/openapi.json`, and a snapshot test guards it. For a short tour, read [API and demo page](README.md#api-and-demo-page) in the guide first.
+The HTTP contract: endpoints, request and response, the quiz memory, RFC 9457 errors, client-key authentication, and the `/demo` web app with its review mode. The live contract is served at `/docs` and `/openapi.json`, and a snapshot test guards it. For a short tour, read [API and demo page](README.md#api-and-demo-page) in the guide first.
 
 > Identifiers: `F-n`, `N-n`, `Q-n`, `US-n` are in [product.md](product.md); `Dn` and `C-n` in [decisions.md](decisions.md).
 
@@ -165,15 +165,24 @@ F-22.
 
 ## Demo page
 
-`GET /demo` serves the test page, a single self-contained HTML file (`api/static/demo.html`): document and options, waiting, the quiz one card at a time, then the results (C-63, [decisions.md](decisions.md)). Its two typefaces (SIL Open Font License, `api/static/fonts/`) come from `GET /demo/fonts/{name}`, limited to the three files the page uses (anything else is a 404 `not_found`) and cached a week, so the page needs no third-party host. `GET /` redirects to `/demo`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_DEMO_ENABLED` is off.
+`GET /demo` serves the web app: a React + TypeScript app built by Vite from `web/` into `api/static/app/`, which is committed, so running QuizTonic needs Python only (C-new, [decisions.md](decisions.md); working on it: [development.md](development.md#web-app)). It is a plain client of the public endpoints with the client key, outside the OpenAPI contract.
 
-A "My quizzes" view, from the header, lists the quizzes the memory kept, says how long they are kept and that the document is not, and offers for each one **Review** (the last round's answers and every correction, with its quotes), **Retake** and **Delete**, plus **Delete every quiz**; the results of a quiz offer **Retake the quiz**. Each full round (not a "Replay the misses") is sent as an attempt when its results first show ([Quiz memory](#quiz-memory)). With the memory off, the view says so and its link disappears.
+- **Screens and addresses:** a new quiz (document and options, then the waiting screen) at `/demo`; the quiz, one card at a time, at `/demo/play`; its results at `/demo/results`; "My quizzes" at `/demo/quizzes`, and a kept quiz opened for review at `/demo/quizzes/{id}` (C-63 for the cards and the results). The server sends the same page on each of these addresses (`PAGE_PATHS` in `api/demo.py`), so Back, reload and links work; any other `/demo/...` address is a 404. A quiz screen without a quiz in the tab (after a reload) goes back to `/demo`, except a kept quiz, which reloads from the memory.
+- **Assets:** `GET /demo/assets/{name}` serves the build's script and stylesheet, whose names carry a content hash, cached a year (`immutable`); the page itself is revalidated (`no-cache`), so a new build reaches the browser at once. Only the files of the build are served (anything else is a 404 `not_found`).
+- **Typefaces:** two under the SIL Open Font License (`api/static/fonts/`), from `GET /demo/fonts/{name}`, limited to the three files the app uses and cached a week, so it needs no third-party host.
+- **Content-Security-Policy:** `default-src 'self'` (the icon is a `data:` URL), no framing, no form posting elsewhere; the build has no inline script.
+- **Keys:** `./start.sh` opens `/demo#key=…`; the app reads the key from the fragment (which never reaches the server), keeps it for the tab only and removes it from the address, and shows no key box; a 401 then means that server stopped. Otherwise a key box asks for the client key, which can be remembered in the browser.
+- **Keyboard:** on a card, a letter (or its number) picks an option, Enter checks then moves on, the left and right arrows move between cards.
+
+`GET /` redirects to `/demo`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_DEMO_ENABLED` is off.
+
+"My quizzes", from the header, lists the quizzes the memory kept, says how long they are kept and that the document is not, and offers for each one **Review** (the last round's answers and every correction, with its quotes), **Retake** and **Delete**, plus **Delete every quiz**; the results of a quiz offer **Retake the quiz**. Each full round (not a "Replay the misses") is sent as an attempt when its results first show ([Quiz memory](#quiz-memory)). With no quiz kept, it invites to make a first one; with the memory off, it says so and its link disappears.
 
 ## Demo page review mode
 
 *C-49*. The owner judges quizzes made from their own documents, from the `/demo` page, and their judgements are kept for analysis. It complements the quality bench and does not replace it: a sample of real use that reveals defects absent from the bench, calibrates the automatic level and correctness labels set by Claude, and gives the overall feel of the difficulty. These documents are personal: they stay on the machine, outside git, the Docker image, the bench and the versioned reports.
 
-- **Activation:** `QUIZTONIC_DEMO__REVIEW_DIR` ([configuration.md](configuration.md)), set by `./start.sh --review` to `.reviews/` of the main checkout (without `--review`, the script clears it for its server), shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_DEMO_ENABLED`, the route does not exist (404) and the page is the usual test page. With it, the page gets `<body data-review-mode="on">`.
+- **Activation:** `QUIZTONIC_DEMO__REVIEW_DIR` ([configuration.md](configuration.md)), set by `./start.sh --review` to `.reviews/` of the main checkout (without `--review`, the script clears it for its server), shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_DEMO_ENABLED`, the route does not exist (404) and the app has no review controls. With it, the page, on each of its addresses, gets `<body data-review-mode="on">`.
 - **Page:**
   - A level choice (A mix, or all Warm-up, Solid or Tough, that is easy, medium or hard) joins the options, in review mode or not; it fills `options.difficulty`.
   - In review mode, a card's level stays hidden until it is checked, so as not to colour the feeling.

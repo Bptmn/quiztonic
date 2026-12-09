@@ -47,7 +47,7 @@ A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The
 
 One API in one container, whose only state is the quiz memory, a SQLite file:
 
-- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and a `/demo` test page with a review mode that keeps reviews on your machine.
+- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and the `/demo` web app (React, shipped prebuilt) with a review mode that keeps reviews on your machine.
 - **`service`**: `QuizService` chains ingestion, index and graph for one request.
 - **`storage`**: the quiz memory, delivered quizzes and attempts in one SQLite file (Python's own `sqlite3`), per client key.
 - **`generation`**: the LangGraph graph, prechecks, verifier, blind check, assembly.
@@ -132,7 +132,7 @@ git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
 ./start.sh                   # asks for the OpenRouter key once, opens http://127.0.0.1:8000/demo
 ```
 
-`./start.sh` (or `make demo`) offers to install uv if it is missing, asks for your OpenRouter key the first time and saves it in `.env`, checks it with OpenRouter (free), installs the dependencies, then starts the server with a client key that lives as long as it and opens the test page with that key already in it. Pick a file (or paste text, or give a web address), choose the number of questions and the level, and make the quiz; it comes one card at a time, each answer with the quote that proves it. `./start.sh --review` adds a review mode to judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace. `--dev` reloads the server on every code change.
+`./start.sh` (or `make demo`) offers to install uv if it is missing, asks for your OpenRouter key the first time and saves it in `.env`, checks it with OpenRouter (free), installs the dependencies, then starts the server with a client key that lives as long as it and opens the web app with that key already in it. No Node is needed: the app comes prebuilt. Pick a file (or paste text, or give a web address), choose the number of questions and the level, and make the quiz; it comes one card at a time, each answer with the quote that proves it. `./start.sh --review` adds a review mode to judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace. `--dev` reloads the server on every code change.
 
 With Docker, or to call the API directly:
 

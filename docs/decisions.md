@@ -164,6 +164,8 @@ No UI in v1, but a core ready for a UI (F-12).
 
 **Why:** the target user is a developer; a UI will come later, on any technology.
 
+**Revisited by C-new (2026-12-09):** the `/demo` page is now the product's interface, a React app shipped prebuilt; the API stays the product's core and contract.
+
 **Trade-off accepted:** less telling for a non-technical audience, offset by the README and the traces.
 
 ### D9 — Single- or multiple-answer questions, the key always a list
@@ -1584,7 +1586,7 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 **Alternatives set aside:**
 
 - Google Fonts or another CDN: a third party sees each visit, the page stops working offline, and a strict CSP would have to allow that host.
-- A front-end framework and a build step: a dependency chain and a build for one page, against D8's "core ready for a UI", not a UI project.
+- A front-end framework and a build step: a dependency chain and a build for one page, against D8's "core ready for a UI", not a UI project (revisited by C-new: the page became a React app, built once and shipped prebuilt).
 - System fonts only: works, but the page is the portfolio's first impression.
 - The whole quiz on one page: long multi-answer questions and their quotes made it a wall of text; one card keeps the focus and the quote next to its answer.
 
@@ -1635,3 +1637,31 @@ The project's landing page is one static HTML file, `site/index.html`, with its 
 - Free, with no server, versioned and reviewed like the code.
 - One file is enough to edit by hand.
 
+
+#### C-new — The `/demo` app in React, built once and shipped prebuilt
+
+*Decided 2026-12-09 by the maintainer, revisiting D8 and C-63's "no front-end framework".*
+
+The `/demo` page becomes the product's interface, presentable as such, not only a test aid ([api.md](api.md#demo-page), [development.md](development.md#web-app)):
+
+- **Stack:** React and TypeScript, built by Vite, in `web/`. Runtime dependencies: `react` and `react-dom` only; no UI kit and no router library (five addresses, a few lines in `web/src/lib/router.ts`). The API types are generated from the OpenAPI snapshot (openapi-typescript), the calls use the browser's `fetch`.
+- **Shipped prebuilt:** the build goes into `src/quiztonic/api/static/app/` and is committed. Users still run `./start.sh` with uv only, and the Docker image has no Node; Node is needed only to change the app. CI rebuilds it and fails if the committed build, or the generated client, differs from the source.
+- **Screens with addresses:** new quiz `/demo`, quiz `/demo/play`, results `/demo/results`, "My quizzes" `/demo/quizzes` (the library, from the header) and a kept quiz `/demo/quizzes/{id}`; the server sends the same page on each. Back, reload and links work.
+- **What "presentable" adds:** an empty "My quizzes" that invites to make a first quiz, loading placeholders, errors that say what to do, a phone layout (full-width card and actions), a keyboard (letters pick, Enter checks and moves on, arrows move between cards), a skip link, visible focus, reduced motion respected. A strict Content-Security-Policy (`'self'` only, no inline script).
+- **Kept from C-63 and C-49:** the Carnet style and its two typefaces (shared with `site/`), one card at a time with folded quotes, the waiting screen, the report in plain words, review mode and its draft, and the `#key=` hand-off from `start.sh`.
+
+**Alternatives set aside:**
+
+- Keeping the single hand-written HTML file: 1,500 lines of DOM code that grew with each view; every new screen made it harder to change safely, and nothing typed its contract with the API.
+- Building the app at install or at start (`start.sh` runs `npm`): Node for every user and every tester, a network step at start, and a build that can differ from the reviewed one.
+- A UI kit (MUI, Chakra, shadcn) or a CSS framework: the Carnet style is already written and shared with the landing page; a kit would bring its own look and weight.
+- A router library, a state library or a data-fetching library: five screens and one state object do not need them.
+- Next.js or another server framework: a Node server beside FastAPI, while a static build served by the API is enough.
+
+**Why:**
+
+- The maintainer wants the interface to be presentable as a product (2026-12-09), for the portfolio and the testers.
+- Components, types generated from the contract and tests in the browser's terms make the interface changeable without fear, while users keep the one-command start.
+- A committed, reproducible build keeps the Python package self-contained: what was reviewed is what runs.
+
+**Trade-off accepted:** a second toolchain (Node, npm) for contributors who change the interface, a CI job, and about 85 KB of compressed script for a page that was 0 KB of library before.

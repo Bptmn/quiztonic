@@ -37,7 +37,7 @@ The detailed history is in [history.md](history.md), the bench's in its `CHANGEL
 - **The MVP core** (P0 requirements): verified quizzes from text, Markdown or PDF. Each question cites its passage, a second model from another family verifies it, and a report gives cost, coverage and warnings. All of it through a REST API with client keys and normalized errors, in a Docker image. Review in [history.md](history.md#mvp-review-2026-11-27).
 - **Since the MVP:**
   - blind check of the options the verifier cannot settle (DESIGN 0.18);
-  - the `/demo` test page;
+  - the `/demo` web app, now a React app shipped prebuilt, so users still need uv only (C-new);
   - OCR of PDF pages without a usable text layer (F-35, DESIGN 0.27);
   - the frozen quality bench and the reading bench (F-38, DESIGN 0.28);
   - a cost report that flags an incomplete or estimated cost (F-26, review of 2026-12-04);
