@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from quiztonic.domain.document import Document
-from quiztonic.domain.quiz import Citation
+from quiztonic.domain.quiz import OPTION_COUNT, Citation
 from quiztonic.generation.planner import Slot, distinct_passage_count
 from quiztonic.generation.quotes import QUOTE_EXTENSION_MAX_CHARS, QuoteExtension, sentence_span
 from quiztonic.generation.schemas import CandidateQuestion
@@ -47,8 +47,6 @@ FailureCode = Literal[
     "upstream_error",
     "duplicate",
 ]
-
-OPTION_COUNT = 4
 
 
 @dataclass(frozen=True)

@@ -10,6 +10,9 @@ from quiztonic.domain.base import FrozenModel
 from quiztonic.domain.document import TextOrigin
 from quiztonic.domain.options import Difficulty, QuestionType
 
+# Every delivered question has exactly this many options (enforced by generation/checks.py).
+OPTION_COUNT = 4
+
 
 # The quote that justifies one or more options (F-9, F-12). ``char_start`` and ``char_end`` are
 # absolute, end-exclusive offsets in ``Document.text``, and ``quote`` is exactly that span;
