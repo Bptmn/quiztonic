@@ -201,7 +201,7 @@ def test_empty_reasoning_env_means_model_default(monkeypatch: pytest.MonkeyPatch
 def test_environment_variable_beats_the_env_file(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    # start_demo.sh relies on this: its ephemeral hash, set in the environment, must win over
+    # start.sh relies on this: its ephemeral hash, set in the environment, must win over
     # the hashes of `.env` (uv's --env-file never overrides an existing variable either).
     env_file = tmp_path / ".env"
     env_file.write_text(f"OPENROUTER_API_KEY=sk-or-test\nQUIZTONIC_API_KEY_HASHES={HASH_B}\n")

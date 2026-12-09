@@ -23,7 +23,7 @@ Tests call no real model. Evaluation, which does, is a separate command (smoke e
 
 ## Tooling, CI and delivery
 
-- **Tools:** **uv** for the environment and the lockfile; **ruff** for lint and formatting; **ShellCheck** (package `shellcheck-py`, version pinned by `uv.lock`) for `start_demo.sh`; **mypy** in strict mode with the Pydantic plugin; **pytest** with pytest-asyncio.
+- **Tools:** **uv** for the environment and the lockfile; **ruff** for lint and formatting; **ShellCheck** (package `shellcheck-py`, version pinned by `uv.lock`) for `start.sh`; **mypy** in strict mode with the Pydantic plugin; **pytest** with pytest-asyncio.
 - **pre-commit:** ruff, gitleaks.
 - **GitHub Actions** (`ci.yml`): install with `uv sync --locked`, ruff, ShellCheck, mypy (`src evals tests/support`, like the Makefile), the fakes tied to the real model and embeddings interfaces by a conformance check in `tests/support/fakes.py`, pytest, OpenAPI snapshot check, gitleaks, Docker image build. Read-only token (`permissions: contents: read`); triggered on pull requests and on `push` to `feat/mvp` (integration branch) and `main`, without double runs on work branches; in-progress runs are cancelled for pull requests only, so every default-branch commit keeps a result. In P1: dependency vulnerability audit and smoke eval.
 - **Docker:** multi-stage build on `python:3.14-slim` with uv, final image without build tools, non-root user, `HEALTHCHECK` on `/v1/health`. `compose.yaml` loads `.env`.

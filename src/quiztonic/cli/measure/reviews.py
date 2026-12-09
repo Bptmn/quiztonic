@@ -1,6 +1,6 @@
 """``quiztonic reviews``: what the owner's reviews from the demo's review mode say (C-49).
 
-The demo saves each review under ``.reviews/`` in the main checkout (``start_demo.sh``). The
+The demo saves each review under ``.reviews/`` in the main checkout (``start.sh``). The
 reviews hold the owner's own documents: ``reviews summary`` is free and offline, reads them in
 place and prints to the terminal only. Nothing it prints goes into ``evals/results/`` or any
 other versioned file.
@@ -44,7 +44,7 @@ reviews_app = typer.Typer(
 
 
 def default_reviews_dir() -> Path:
-    """``.reviews/`` in the main checkout, where ``start_demo.sh`` points the demo."""
+    """``.reviews/`` in the main checkout, where ``start.sh`` points the demo."""
     return main_checkout() / REVIEWS_FOLDER
 
 

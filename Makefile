@@ -22,7 +22,7 @@ check: lint typecheck test
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
-	uv run shellcheck start_demo.sh
+	uv run shellcheck start.sh
 
 format:
 	uv run ruff check --fix .
@@ -37,10 +37,10 @@ test:
 run:
 	uv run $(ENV_FILE) uvicorn quiztonic.api.app:create_app --factory --reload --no-access-log
 
-# One-command local demo: ephemeral client key, reload, /demo opened, live logs (start_demo.sh).
+# One-command local start (start.sh): OpenRouter key asked once, ephemeral client key, /demo opened with it, live logs.
 # Options: make demo PORT=8001 ARGS=--no-open
 demo:
-	@./start_demo.sh $(ARGS)
+	@./start.sh $(ARGS)
 
 # Two measurement benches (C-25, C-37):
 # - reading bench: how files are read, no model, free and offline;

@@ -1,6 +1,6 @@
 """The demo's review mode: ``POST /demo/reviews`` saves the owner's judgment of a quiz.
 
-Only there when ``QUIZTONIC_DEMO__REVIEW_DIR`` is set (``start_demo.sh`` sets it), and out of
+Only there when ``QUIZTONIC_DEMO__REVIEW_DIR`` is set (``start.sh`` sets it), and out of
 the OpenAPI contract like the demo page itself (C-49).
 
 The page re-sends the source with the review instead of the server keeping each upload in

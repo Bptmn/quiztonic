@@ -45,7 +45,7 @@ Every setting QuizTonic reads, its default and its effect, and how settings are 
 | `QUIZTONIC_WEB__ENABLED`, `__MAX_MB`, `__TIMEOUT_S`, `__MAX_REDIRECTS` | `true`, `5`, `10`, `3` | Web pages by address (F-6, [ingestion.md](ingestion.md#web-pages)): switch (`false`: 422 `url_not_allowed`), megabytes read after decompression (1 to 20), total time limit in seconds (60 at most), redirects followed (0 to 10) |
 | `QUIZTONIC_CORS_ORIGINS` | empty | CORS (F-12) |
 | `QUIZTONIC_DEMO_ENABLED` | `true` | Test page `GET /demo` (and redirect of `/`) |
-| `QUIZTONIC_DEMO__REVIEW_DIR` | empty | Review mode of the test page (C-49, [api.md](api.md#demo-page-review-mode)): folder where `POST /demo/reviews` saves the reviews; empty, the route does not exist. `start_demo.sh` sets it to `.reviews/` of the main checkout (`--no-review` to do without) |
+| `QUIZTONIC_DEMO__REVIEW_DIR` | empty | Review mode of the test page (C-49, [api.md](api.md#demo-page-review-mode)): folder where `POST /demo/reviews` saves the reviews; empty, the route does not exist. `start.sh` sets it to `.reviews/` of the main checkout (`--no-review` to do without) |
 | `QUIZTONIC_LOG_FORMAT` | `auto` | Log rendering: `auto` (readable lines if stdout is a terminal, JSON otherwise), `console` or `json` ([operations.md](operations.md)) |
 | `QUIZTONIC_TRACE_CONTENT` | `masked` | Document text in LangSmith traces: `masked` (structure, verdicts, codes, numbers and costs only) or `full` (F-31, [operations.md](operations.md)) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Tracing (EU region possible; the key must belong to the endpoint's region) |
@@ -54,4 +54,4 @@ Every setting QuizTonic reads, its default and its effect, and how settings are 
 
 - **Bounds checked at startup:** durations and the budget factor > 0, concurrency and caps ≥ 1, `MAX_REGENERATIONS`, `MIN_ATTEMPT_S`, `MIN_CHARS` and `VERIFICATION_HEDGE_S` ≥ 0, `MIN_CHARS` ≤ `MAX_CHARS`, `OCR__MAX_OUTPUT_TOKENS` ≥ 256; the other ranges (`BATCH_SIZE`, `OCR__SIDE_PX`, `WEB__*`) are given in their rows.
 - **Loading `.env`:** the LangSmith SDK reads only environment variables: outside Docker, `.env` is loaded by `uv run --env-file .env` (targets `make run`, `make demo` and `make quality-*`).
-- **Precedence:** a variable already present in the environment wins over `.env`, in uv as in pydantic-settings: `start_demo.sh` uses this to replace the key hashes with that of an ephemeral key.
+- **Precedence:** a variable already present in the environment wins over `.env`, in uv as in pydantic-settings: `start.sh` uses this to replace the key hashes with that of an ephemeral key.

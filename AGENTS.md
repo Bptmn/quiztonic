@@ -20,12 +20,12 @@ Python 3.14 with uv.
 
 ```bash
 make install     # uv sync --locked, then installs the pre-commit hooks (ruff, gitleaks)
-make lint        # ruff check, ruff format --check, shellcheck start_demo.sh
+make lint        # ruff check, ruff format --check, shellcheck start.sh
 make format      # ruff fix and format
 make typecheck   # mypy --strict on src, evals and tests/support
 make test        # pytest, offline (scripted models, fake embeddings, respx)
 make run         # uvicorn with reload; loads .env when present
-make demo        # start_demo.sh: ephemeral client key, opens /demo, readable logs (PORT=, ARGS=--no-open)
+make demo        # ./start.sh: OpenRouter key asked once (.env), ephemeral client key, /demo opened with it, logs (PORT=, ARGS=--no-open)
 ```
 
 - **One test:** `uv run pytest tests/unit/test_pdf.py::test_name -q`.

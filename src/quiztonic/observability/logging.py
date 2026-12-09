@@ -19,7 +19,7 @@ def configure_logging(log_format: LogFormat = "auto") -> None:
 
     ``auto`` follows structlog's logging best practices: aligned, human-readable lines when
     stdout is a terminal, JSON otherwise (Docker, files, log collectors). ``console`` forces the
-    human-readable form, for a log file streamed to a terminal (``start_demo.sh``); ``json``
+    human-readable form, for a log file streamed to a terminal (``start.sh``); ``json``
     forces JSON. Colors follow the ``NO_COLOR`` convention.
     """
     console = log_format == "console" or (log_format == "auto" and sys.stdout.isatty())
