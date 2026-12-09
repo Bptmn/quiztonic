@@ -178,8 +178,9 @@ tester's browser ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ quizto
 | 10 | *Settings → Rules → Rulesets → New branch ruleset* | Name `main`; *Enforcement*: *Active*; *Bypass list*: *Repository admin*; *Target*: *Include default branch*; tick *Restrict deletions*, *Block force pushes*, *Require a pull request before merging* (0 approvals required: the maintainer works alone), *Require status checks to pass* with `check`, `secrets` and `docker`, and *Require branches to be up to date*. |
 | 11 | *Settings → Advanced Security* (or *Code security*) | Turn on *Private vulnerability reporting*, *Dependency graph*, *Dependabot alerts*, *Dependabot security updates*, *Secret Protection* with *Push protection*, and *CodeQL analysis* in *Default* setup (Python and GitHub Actions). |
 | 12 | *Settings → Actions → General* | *Approval for running fork pull request workflows*: *Require approval for all external contributors*. *Workflow permissions*: *Read repository contents and packages permissions*, and leave PR creation by Actions unticked. |
-| 13 | A small test PR | Check that the rule does require the three checks. |
-| 14 | Message to testers | Send them the link to the [tester guide](tester-guide.md). |
+| 13 | *Settings → Pages* | *Source*: *GitHub Actions*. Then *Actions → Pages → Run workflow* publishes the landing page (C-65) at <https://bptmn.github.io/quiztonic/>; put that address in the *About* gear's *Website* field. |
+| 14 | A small test PR | Check that the rule does require the three checks. |
+| 15 | Message to testers | Send them the link to the [tester guide](tester-guide.md). |
 
 ### Next (Claude sessions)
 

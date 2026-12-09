@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizTonic: quizzes from your documents, every answer proved</title>
+<meta name="description" content="Open-source FastAPI and LangGraph service that turns a PDF, an office file, a book or a web page into a multiple-choice quiz. Every answer is quoted from the document and checked by a second AI, for about two cents per ten questions.">
+<meta property="og:title" content="QuizTonic: quizzes you can trust">
+<meta property="og:description" content="Every answer quoted from your document and checked by a second AI. Open source.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%23FFE066' stroke='%2314213D' stroke-width='2.5' transform='rotate(-6 16 16)'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='800' text-anchor='middle' fill='%2314213D'%3EQ%3C/text%3E%3C/svg%3E">
+<style>
+/* Typefaces next to this page (fonts/), SIL Open Font License 1.1: no third-party request. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* The Carnet palette of the demo page (api/static/demo.html). */
+:root {
+  --ground: #EDF4EE; --ink: #14213D; --muted: #3D4A63; --soft: #26344F; --line: #8DA394; --rule: #C9D3CC;
+  --marker: #FFE066; --marker-soft: #FFF6C7; --mint: #D7F0DF; --green: #1F7A4D; --cta: #C2410C;
+  --paper: #fff; --quote: #F6F1DC; --night-text: #D5DCEA;
+  --sans: "Bricolage Grotesque", system-ui, sans-serif; --serif: Literata, Georgia, serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.55 var(--sans); overflow-x: clip; }
+a { color: var(--ink); }
+a:hover { color: var(--cta); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; line-height: 1.05; }
+p, ul, ol { margin: 0; }
+code { font-family: var(--mono); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.band { border-block: 2px solid var(--ink); }
+.band-white { background: var(--paper); }
+.band-night { background: var(--ink); color: #fff; }
+.band-marker { background: var(--marker); }
+.h2 { font-size: clamp(34px, 4.6vw, 48px); font-weight: 800; }
+.lede { font-family: var(--serif); font-size: clamp(17px, 1.8vw, 19px); color: var(--muted); max-width: 700px; }
+.band-night .lede { color: var(--night-text); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 56px); align-items: end; margin-bottom: 48px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 14px; border: 2px solid var(--ink); background: var(--cta); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.btn:hover { color: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn svg { flex: none; }
+.card { padding: 26px; border-radius: 20px; background: var(--paper); border: 2px solid var(--ink); }
+.shadow { box-shadow: 4px 4px 0 var(--ink); }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Navigation */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; padding-block: 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; text-decoration: none; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--marker); border: 2px solid var(--ink); display: grid; place-items: center; font-size: 18px; transform: rotate(-6deg); }
+.nav { display: flex; gap: 8px 24px; align-items: center; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
+.nav a { text-decoration: none; }
+.nav .gh { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+
+/* 1. Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 72px); align-items: center; padding-block: 48px 112px; }
+.hero-text { display: flex; flex-direction: column; gap: 26px; }
+.pill { align-self: flex-start; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); font-weight: 600; font-size: 14px; }
+.hero h1 { font-size: clamp(44px, 6.2vw, 70px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.hl { background: linear-gradient(transparent 58%, var(--marker) 58%); }
+.hero-lede { font-family: var(--serif); font-size: clamp(18px, 1.9vw, 20px); line-height: 1.6; color: var(--muted); }
+.actions { display: flex; gap: 16px 22px; flex-wrap: wrap; align-items: center; }
+.text-link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.stack { position: relative; padding: 14px 14px 30px 28px; }
+.stack-sheet { position: absolute; border-radius: 22px; border: 2px solid var(--ink); }
+.stack-sheet.back { inset: 32px 0 0 44px; background: var(--marker); transform: rotate(4deg); }
+.stack-sheet.mid { inset: 24px 8px 8px 36px; background: var(--mint); transform: rotate(2deg); }
+.quiz-card { position: relative; padding: 30px; border-radius: 22px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; gap: 18px; }
+.quiz-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; }
+.chip { padding: 3px 11px; border-radius: 999px; background: var(--marker); border: 2px solid var(--ink); }
+.quiz-card h2 { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+.opt { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; border: 2px solid var(--line); font-weight: 600; }
+.opt + .opt { margin-top: 10px; }
+.opt.right { border-color: var(--ink); background: var(--mint); }
+.letter { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; }
+.opt.right .letter { background: var(--green); color: #fff; border-color: var(--ink); }
+.quote { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--quote); border: 2px dashed var(--ink); font-family: var(--serif); font-size: 15px; line-height: 1.55; }
+.quote mark { background: var(--marker); color: inherit; }
+.quote-where { font-family: var(--sans); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.stamp { position: absolute; right: -8px; bottom: 0; padding: 8px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--cta); }
+.formats { display: flex; gap: 10px 30px; align-items: center; flex-wrap: wrap; padding-block: 24px; font-weight: 600; font-size: 17px; }
+.formats em { font-family: var(--serif); font-weight: 400; color: var(--muted); }
+
+/* 2. Features */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+.features h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+.features p { font-size: 16px; color: var(--muted); }
+
+/* 3. Workflow */
+.workflow { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(40px, 6vw, 64px); align-items: start; }
+.workflow-intro { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 24px; }
+.night-link { color: var(--marker); font-weight: 600; }
+.night-link:hover { color: #fff; }
+.steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; }
+.num { width: 44px; height: 44px; border-radius: 12px; background: var(--marker); color: var(--ink); display: grid; place-items: center; font-weight: 800; }
+.num.hot { background: var(--cta); color: #fff; }
+.num.done { background: var(--green); color: #fff; }
+.step-title { display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap; }
+.step-title b { font-size: 20px; }
+.node { font-size: 14px; color: var(--marker); }
+.step p, .substeps span { color: var(--night-text); }
+.step p { margin-top: 4px; }
+.substeps { list-style: none; margin-top: 12px; padding-left: 18px; border-left: 2px solid var(--muted); display: flex; flex-direction: column; gap: 10px; }
+.substeps code { font-size: 13px; color: var(--marker); }
+
+/* 4. Code and AI */
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 48px; }
+.duo .card { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.duo h3 { font-size: 26px; font-weight: 800; }
+.duo ul { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--soft); }
+.duo .ai { background: var(--marker-soft); }
+
+/* 5. Cost */
+.cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 56px); align-items: center; }
+.cost-intro { display: flex; flex-direction: column; gap: 16px; }
+.cost-intro .lede { color: var(--ink); }
+.price { padding: 36px; border-radius: 24px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); display: flex; flex-direction: column; gap: 10px; }
+.price-figure { font-size: clamp(64px, 9vw, 88px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.price b { font-size: 20px; }
+
+/* 6. Comparison */
+.table-box { overflow-x: auto; border-radius: 20px; border: 2px solid var(--ink); background: var(--paper); margin-top: 32px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { border-bottom: 2px solid var(--ink); padding-block: 16px; }
+tbody th { white-space: normal; min-width: 190px; }
+.qt { background: var(--marker-soft); }
+thead .qt { background: var(--marker); }
+.best { font-weight: 800; }
+.note { margin-top: 20px; font-size: 15px; color: var(--muted); }
+
+/* 7. Architecture */
+.layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.layer { padding: 26px; border-radius: 20px; background: var(--ground); border: 2px solid var(--ink); display: flex; flex-direction: column; gap: 6px; }
+.layer code { font-size: 15px; color: var(--cta); font-weight: 600; }
+.layer b { font-size: 20px; }
+.layer span { font-size: 16px; color: var(--muted); }
+.stack-table { margin-top: 32px; background: var(--paper); }
+.stack-table th { background: var(--ground); width: 160px; min-width: 0; }
+.stack-table td { white-space: normal; }
+
+/* 8. Security */
+.guards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; margin-top: 48px; }
+.guard { display: flex; flex-direction: column; gap: 10px; }
+.tick { width: 44px; height: 44px; border-radius: 12px; background: var(--marker); border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; }
+.guard h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.guard p { color: var(--muted); }
+
+/* 9. Call to action */
+.cta { padding: clamp(32px, 5vw, 56px); border-radius: 28px; background: var(--ink); color: #fff; box-shadow: 8px 8px 0 var(--cta); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+.cta-text { display: flex; flex-direction: column; gap: 14px; }
+.cta h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 800; }
+.cta p { font-family: var(--serif); font-size: 19px; color: var(--night-text); }
+.cta code { align-self: flex-start; padding: 10px 16px; border-radius: 12px; background: var(--soft); color: var(--marker); font-size: 16px; overflow-wrap: anywhere; }
+.cta .btn { border-color: #fff; box-shadow: 4px 4px 0 var(--marker); white-space: nowrap; }
+.cta .btn:hover { box-shadow: 6px 6px 0 var(--marker); }
+.foot { border-top: 2px solid var(--ink); }
+.foot .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 28px; font-size: 14px; color: var(--muted); }
+.foot nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .hero, .workflow, .duo, .cost, .split, .cta { grid-template-columns: minmax(0, 1fr); }
+  .split { align-items: start; }
+  .workflow-intro { position: static; }
+  .features, .layers, .guards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding-bottom: 80px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .features, .layers, .guards { grid-template-columns: minmax(0, 1fr); }
+  .nav a:not(.gh) { display: none; }
+  .quiz-card { padding: 22px; }
+  .stamp { right: 0; }
+  table { font-size: 14px; }
+  th, td { padding: 10px 12px; }
+  .cta .btn { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">Q</span>quiztonic</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#cost">Cost</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#security">Security</a>
+    <a class="gh" href="https://github.com/Bptmn/quiztonic">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      GitHub
+    </a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. Hero -->
+  <section id="top" class="wrap hero">
+    <div class="hero-text">
+      <span class="pill">Open source · runs on your machine</span>
+      <h1>Your documents, turned into <span class="hl">quizzes you can trust</span></h1>
+      <p class="hero-lede">Give QuizTonic a course, a book or a web page. It writes a multiple-choice quiz over the whole document, quotes the passage behind every answer, and has a second AI check each question. About two cents for ten questions.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/Bptmn/quiztonic">See the project on GitHub</a>
+        <a class="text-link" href="#how">How a quiz is made</a>
+      </div>
+    </div>
+    <div class="stack" role="img" aria-label="A sample quiz card: a question on photosynthesis, its right answer, and the quote from page 12 that proves it, stamped as checked by a second AI">
+      <div class="stack-sheet back"></div>
+      <div class="stack-sheet mid"></div>
+      <div class="quiz-card" lang="fr">
+        <div class="quiz-meta"><span class="chip">Solid</span><span class="muted">Card 4 of 10</span></div>
+        <h2>Que produit la phase claire de la photosynthèse ?</h2>
+        <div>
+          <div class="opt right"><span class="letter">A</span>De l'ATP et du dioxygène</div>
+          <div class="opt"><span class="letter">B</span>Du glucose</div>
+        </div>
+        <p class="quote">« … l'énergie lumineuse permet la synthèse d'<mark>ATP</mark> et la libération de <mark>dioxygène</mark>. » <span class="quote-where">p. 12</span></p>
+      </div>
+      <span class="stamp">✓ Checked by a second AI</span>
+    </div>
+  </section>
+
+  <section class="band band-white" aria-label="Formats">
+    <div class="wrap formats">
+      <em>Reads</em>
+      <span>PDF and scans</span><span>Word</span><span>PowerPoint</span><span>OpenDocument</span><span>EPUB</span><span>Subtitles</span><span>Photos of text</span><span>Markdown</span><span>Web pages</span>
+      <em>in French and English</em>
+    </div>
+  </section>
+
+  <!-- 2. Features -->
+  <section id="features" class="wrap section">
+    <h2 class="h2">Not a chatbot asked for a quiz</h2>
+    <p class="lede" style="margin-top: 14px">It proves each answer from the text, spreads the questions over the whole document, and tells you what each quiz cost.</p>
+    <div class="features">
+      <div class="card shadow"><h3>Every answer quoted</h3><p>Word for word, with its page, slide or timestamp. A quote not in the document is thrown out.</p></div>
+      <div class="card shadow"><h3>A second opinion</h3><p>An AI from another family re-checks each answer; a third, blind to the key, settles the doubts.</p></div>
+      <div class="card shadow"><h3>The whole document</h3><p>One part per question, so the last chapter gets its share.</p></div>
+      <div class="card shadow"><h3>Three levels</h3><p>Recognize a fact, understand a passage, or combine two places.</p></div>
+      <div class="card shadow"><h3>Scans read too</h3><p>Pages without text go to a vision model, page by page.</p></div>
+      <div class="card shadow"><h3>Cost on every quiz</h3><p>In real dollars, per task. Never a silent zero.</p></div>
+      <div class="card shadow"><h3>Under two minutes</h3><p>Past the deadline you get the questions already checked, not an error.</p></div>
+      <div class="card shadow"><h3>A page to play it</h3><p>One card at a time, the proof under each answer, the score by level.</p></div>
+      <div class="card shadow"><h3>An API to plug in</h3><p>A documented REST contract, client keys, standard error codes.</p></div>
+    </div>
+  </section>
+
+  <!-- 3. Workflow -->
+  <section id="how" class="band-night">
+    <div class="wrap section workflow">
+      <div class="workflow-intro">
+        <h2 class="h2">A workflow, not an agent</h2>
+        <p class="lede">A quiz is a LangGraph workflow with one node per stage. The models never choose the steps, so each stage's cost and failure are known.</p>
+        <a class="night-link" href="https://github.com/Bptmn/quiztonic/blob/HEAD/docs/README.md">The life of a quiz, in the guide →</a>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="num">1</span><div><div class="step-title"><b>Read the document</b><code class="node">ingestion</code></div><p>Each page's text, OCR where there is none, then passages that keep their exact place.</p></div></li>
+        <li class="step"><span class="num">2</span><div><div class="step-title"><b>Index the passages</b><code class="node">retrieval</code></div><p>An in-memory search for this quiz only: related passages, evidence, duplicates.</p></div></li>
+        <li class="step"><span class="num">3</span><div><div class="step-title"><b>Plan</b><code class="node">plan</code></div><p>As many equal zones as questions, deterministic and seeded.</p></div></li>
+        <li class="step"><span class="num hot">4</span><div><div class="step-title"><b>Solve each question, all in parallel</b><code class="node">solve_slot</code></div>
+          <ul class="substeps">
+            <li><b>Write</b> <code>generate</code> <span>a question and its quotes.</span></li>
+            <li><b>Precheck in code</b> <code>precheck</code> <span>quotes found verbatim, options well formed.</span></li>
+            <li><b>Verify</b> <code>verify</code> <span>each option, by a model of another family.</span></li>
+            <li><b>Blind check</b> <code>blind_check</code> <span>the undecided options, without the key.</span></li>
+            <li><b>Accept or rewrite</b> <code>accept</code> <span>unless it duplicates another; a refusal comes back with its reasons.</span></li>
+          </ul></div></li>
+        <li class="step"><span class="num">5</span><div><div class="step-title"><b>Replace</b><code class="node">replan</code></div><p>New waves for the questions that failed, within a budget.</p></div></li>
+        <li class="step"><span class="num done">6</span><div><div class="step-title"><b>Assemble</b><code class="node">finalize</code></div><p>The quiz and its report: cost per task, coverage, warnings.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Code and AI -->
+  <section class="wrap section">
+    <h2 class="h2">Each does what it is good at</h2>
+    <div class="duo">
+      <div class="card"><h3>The code decides</h3><ul><li>Splits the document so every part is asked about</li><li>Checks that every quote is really in the text</li><li>Refuses duplicates and badly formed options</li><li>Adds up the cost of every call</li></ul></div>
+      <div class="card ai"><h3>The AI reads</h3><ul><li>Writes the question, its options and its explanation</li><li>Judges each option against the document</li><li>Settles doubts without seeing the expected answer</li><li>Reads scanned pages</li></ul></div>
+    </div>
+  </section>
+
+  <!-- 5. Cost -->
+  <section id="cost" class="band band-marker">
+    <div class="wrap section cost">
+      <div class="cost-intro">
+        <h2 class="h2">About two cents a quiz</h2>
+        <p class="lede">A small model writes, a model of another family checks, and the code throws out bad quotes before anything else is paid for.</p>
+        <a class="text-link" href="https://github.com/Bptmn/quiztonic/tree/HEAD/evals/results">How it is measured →</a>
+      </div>
+      <div class="price">
+        <div class="price-figure">$0.02</div>
+        <b>for a 10-question quiz</b>
+        <p class="muted">About $0.002 a question, plus about $0.0015 per scanned page. Every quiz reports its own cost, task by task.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Comparison -->
+  <section id="comparison" class="wrap section">
+    <h2 class="h2">The full comparison</h2>
+    <p class="lede" style="margin-top: 14px">Each plain model got the whole document and QuizTonic's own rules, in one call. 16 documents, 182 questions asked, December 2026.</p>
+    <div class="table-box">
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col" class="qt">QuizTonic</th><th scope="col">Opus 5.5</th><th scope="col">Haiku 5.5</th><th scope="col">GPT-6 Luna</th><th scope="col">Gemini 3.8 Flash</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Usable questions</th><td class="qt best">182 / 182</td><td>160</td><td>117</td><td>165</td><td>157</td></tr>
+          <tr><th scope="row">Document covered</th><td class="qt best">94 %</td><td>86 %</td><td>77 %</td><td>80 %</td><td>76 %</td></tr>
+          <tr><th scope="row">Right answer is the longest option</th><td class="qt best">33 %</td><td>41 %</td><td>44 %</td><td>47 %</td><td>41 %</td></tr>
+          <tr><th scope="row">Quotes found word for word</th><td class="qt best">100 %</td><td>100 %</td><td>99 %</td><td>97.5 %</td><td>94 %</td></tr>
+          <tr><th scope="row">Guessable from the options alone</th><td class="qt">84 %</td><td class="best">75 %</td><td>84 %</td><td>84 %</td><td>76 %</td></tr>
+          <tr><th scope="row">Time per quiz, average / slowest</th><td class="qt best">43 / 59 s</td><td>105 / 215 s</td><td>99 / 140 s</td><td>63 / 93 s</td><td>110 / 181 s</td></tr>
+          <tr><th scope="row">Cost per question</th><td class="qt">$0.0023</td><td>$0.028</td><td>$0.0013</td><td>$0.0005</td><td>$0.0060</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Bold: the best value, when the gap is larger than the noise of one run (about 6 points). Still to fix: most questions can be guessed from the options alone. <a href="https://github.com/Bptmn/quiztonic/blob/HEAD/evals/results/bench-v1/PLAIN_LLM.md">Every result is published</a>, the unflattering ones too.</p>
+  </section>
+
+  <!-- 7. Architecture -->
+  <section id="architecture" class="band band-white">
+    <div class="wrap section">
+      <div class="split">
+        <h2 class="h2">One container, nothing stored</h2>
+        <p class="lede">A stateless API in layers that a test enforces. Models are routed per task, and the measuring tools stay out of the image.</p>
+      </div>
+      <div class="layers">
+        <div class="layer"><code>api</code><b>The API and the demo page</b><span>FastAPI, hashed client keys, size and rate limits, standard error codes.</span></div>
+        <div class="layer"><code>generation</code><b>The quiz workflow</b><span>The LangGraph graph, prechecks, verifier, blind check, assembly.</span></div>
+        <div class="layer"><code>ingestion · llm</code><b>Reading and models</b><span>One reader per format; OpenRouter with a model per task and cost tracking.</span></div>
+      </div>
+      <div class="table-box stack-table">
+        <table>
+          <tbody>
+            <tr><th scope="row">Workflow</th><td>Python 3.14, LangGraph 1.x, LangChain core, Pydantic</td></tr>
+            <tr><th scope="row">Models</th><td>OpenRouter, one per task; optional LangSmith traces</td></tr>
+            <tr><th scope="row">Reading</th><td>pypdfium2, python-docx, python-pptx, trafilatura, Pillow</td></tr>
+            <tr><th scope="row">Index</th><td>numpy, cosine similarity, built per request</td></tr>
+            <tr><th scope="row">API</th><td>FastAPI, uvicorn, structlog</td></tr>
+            <tr><th scope="row">Quality</th><td>uv, ruff, mypy strict, about 2,000 offline tests, two benchmarks, Docker, gitleaks</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Security -->
+  <section id="security" class="wrap section">
+    <h2 class="h2">Your documents stay yours</h2>
+    <div class="guards">
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Nothing stored</h3><p>No document, no quiz, no key in clear: only hashes.</p></div>
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Models asked to keep nothing</h3><p>Every call refuses data collection; zero-retention providers on request.</p></div>
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Hostile files refused</h3><p>Size caps, archive checks, no DRM, public web pages only.</p></div>
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Document text is data</h3><p>Delimited in the prompts, never in the logs; tests check it.</p></div>
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Traces masked</h3><p>Optional traces keep steps and costs; your text becomes its length.</p></div>
+      <div class="guard"><span class="tick" aria-hidden="true">✓</span><h3>Spending capped</h3><p>By the credit limit you set on your own OpenRouter key.</p></div>
+    </div>
+  </section>
+
+  <!-- 9. Call to action -->
+  <section class="wrap" style="padding-bottom: clamp(64px, 9vw, 112px)">
+    <div class="cta">
+      <div class="cta-text">
+        <h2>Read the code, then make your first quiz</h2>
+        <p>The README has the quick start; the guide explains each part, with its choices.</p>
+        <code>git clone https://github.com/Bptmn/quiztonic.git &amp;&amp; cd quiztonic &amp;&amp; ./start.sh</code>
+      </div>
+      <a class="btn" href="https://github.com/Bptmn/quiztonic">See the project on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b style="color: var(--ink)">quiztonic</b> · MIT licence · open source</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/Bptmn/quiztonic">GitHub</a>
+      <a href="https://github.com/Bptmn/quiztonic/blob/HEAD/docs/README.md">Guide</a>
+      <a href="https://github.com/Bptmn/quiztonic/blob/HEAD/docs/tester-guide.md">Tester guide</a>
+      <a href="https://github.com/Bptmn/quiztonic/blob/HEAD/SECURITY.md">Report a vulnerability</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
