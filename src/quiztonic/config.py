@@ -1,7 +1,7 @@
 """Application settings (docs/configuration.md).
 
 Sources, first one wins: arguments given in code, ``QUIZTONIC_*`` environment variables, ``.env``,
-the optional ``quiztonic.toml``, then the defaults written here (C-new). Every setting has a
+the optional ``quiztonic.toml``, then the defaults written here (C-68). Every setting has a
 working default except the two credentials, the OpenRouter key and the client key hashes, which
 the TOML file refuses: it holds settings people copy and share, never secrets. Model families are
 checked at startup: a generator and verifier of the same family would share blind spots, which
@@ -350,12 +350,12 @@ class Settings(BaseSettings):
         dotenv_settings: PydanticBaseSettingsSource,
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
-        """Code arguments, then the environment, then ``.env``, then ``quiztonic.toml`` (C-new)."""
+        """Code arguments, then the environment, then ``.env``, then ``quiztonic.toml`` (C-68)."""
         toml = ConfigFileSource(settings_cls, config_file_path())
         return init_settings, env_settings, dotenv_settings, toml, file_secret_settings
 
 
-# ── The optional settings file (C-new, docs/configuration.md#settings-file) ───────────────────
+# ── The optional settings file (C-68, docs/configuration.md#settings-file) ───────────────────
 
 CONFIG_FILE_VARIABLE = "QUIZTONIC_CONFIG_FILE"
 DEFAULT_CONFIG_FILE = Path("quiztonic.toml")

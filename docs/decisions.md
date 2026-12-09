@@ -1666,7 +1666,7 @@ The `/demo` page becomes the product's interface, presentable as such, not only 
 
 **Trade-off accepted:** a second toolchain (Node, npm) for contributors who change the interface, a CI job, and about 85 KB of compressed script for a page that was 0 KB of library before.
 
-#### C-new — Secrets in `.env`, settings in an optional `quiztonic.toml`, defaults in the code
+#### C-68 — Secrets in `.env`, settings in an optional `quiztonic.toml`, defaults in the code
 
 *Decided 2026-12-09 by the maintainer.*
 

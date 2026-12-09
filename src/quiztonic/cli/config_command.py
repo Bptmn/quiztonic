@@ -1,4 +1,4 @@
-"""``quiztonic config``: tidy an old ``.env`` and read a setting's configured value (C-new).
+"""``quiztonic config``: tidy an old ``.env`` and read a setting's configured value (C-68).
 
 ``.env`` holds the credentials; settings that differ from the code's defaults go in the optional
 ``quiztonic.toml`` (docs/configuration.md#settings-file). A ``.env`` made from the former

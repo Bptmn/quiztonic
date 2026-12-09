@@ -4,7 +4,7 @@
 # opens QuizTonic in the browser, ready to use. It runs the app as a user gets it: no review
 # mode, no reload on code changes; --review and --dev add them for the maintainer.
 #
-# .env holds the secrets only (C-new): created when missing, readable by its owner only, it gets the
+# .env holds the secrets only (C-68): created when missing, readable by its owner only, it gets the
 # OpenRouter key typed at the prompt and nothing else; every other setting keeps its default in
 # the code, or comes from quiztonic.toml when present (docs/configuration.md). The script reads
 # one value from .env, OPENROUTER_API_KEY, to know whether it is set and to check it with

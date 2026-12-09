@@ -1,4 +1,4 @@
-"""``quiztonic config``: tidying an old ``.env`` and reading a configured value (C-new).
+"""``quiztonic config``: tidying an old ``.env`` and reading a configured value (C-68).
 
 start.sh runs ``check``, ``migrate`` and ``get``; it holds no default of its own.
 """
@@ -211,7 +211,7 @@ def test_get_refuses_credentials(folder: Path) -> None:
 
 
 def test_start_sh_reads_no_setting_from_env_but_the_key() -> None:
-    # The shell repeats no default and reads .env for the OpenRouter key only (C-new).
+    # The shell repeats no default and reads .env for the OpenRouter key only (C-68).
     script = (ROOT / "start.sh").read_text()
     assert "cp .env.example" not in script
     assert re.findall(r"\benv_value (\w+)", script) == ["OPENROUTER_API_KEY"]

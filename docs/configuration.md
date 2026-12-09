@@ -6,7 +6,7 @@ Every setting QuizTonic reads, its default and its effect, and where settings co
 
 ## Secrets and settings
 
-Two kinds of values, kept in two places (C-new):
+Two kinds of values, kept in two places (C-68):
 
 - **Secrets** go in `.env` (or the environment): `OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES` and the `LANGSMITH_*` variables. `.env.example` lists them and nothing else. `./start.sh` writes a `.env` holding only the OpenRouter key, readable by its owner only.
 - **Settings** all have a working default in `config.py`. Leave them alone, or change the few you need in an optional `quiztonic.toml` ([settings file](#settings-file)).

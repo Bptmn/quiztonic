@@ -1,4 +1,4 @@
-"""The optional settings file, quiztonic.toml, and the order of the sources (C-new,
+"""The optional settings file, quiztonic.toml, and the order of the sources (C-68,
 docs/configuration.md#settings-file)."""
 
 import re
