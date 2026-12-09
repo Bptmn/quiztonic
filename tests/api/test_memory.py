@@ -127,7 +127,8 @@ async def test_an_answer_outside_the_four_options_is_a_422(
     assert r.status_code == 422 and r.json()["code"] == "validation_error"
 
 
-async def test_another_key_sees_nothing(client: httpx.AsyncClient) -> None:
+async def test_with_key_scope_another_key_sees_nothing(client: httpx.AsyncClient) -> None:
+    # The ``store`` fixture is per key (``shared=False``), as ``QUIZTONIC_MEMORY__SCOPE=key``.
     delivered = await _generate(client)
     quiz = f"/v1/quizzes/{delivered['id']}"
     assert (await client.get("/v1/quizzes", headers=OTHER)).json()["items"] == []
@@ -212,3 +213,21 @@ def test_open_store_follows_the_settings(tmp_path: Path) -> None:
     on = Settings(**base, memory={"path": path, "scope": "instance"})  # type: ignore[arg-type]
     store = open_store(on)
     assert store is not None and store.shared and path.exists()
+
+
+async def test_by_default_every_key_shares_one_memory(
+    settings: Settings, service: QuizService, tmp_path: Path
+) -> None:
+    # One user per instance: the default scope opens a shared store, so a quiz made with one key
+    # (or in the browser) is listed, read and retaken with another.
+    settings.memory.path = tmp_path / "quiztonic.sqlite"
+    store = open_store(settings)
+    assert store is not None and store.shared
+    transport = httpx.ASGITransport(app=create_app(settings, service=service, store=store))
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        delivered = await _generate(client)
+        listed = (await client.get("/v1/quizzes", headers=OTHER)).json()["items"]
+        assert [item["id"] for item in listed] == [delivered["id"]]
+        assert (
+            await client.get(f"/v1/quizzes/{delivered['id']}", headers=OTHER)
+        ).status_code == 200

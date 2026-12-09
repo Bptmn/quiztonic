@@ -29,8 +29,8 @@
 #
 # Quiz memory (C-66): every quiz made here is kept in data/quiztonic.sqlite in the main checkout,
 # shared by its worktrees and ignored by git and Docker, unless memory.path (environment, .env or
-# quiztonic.toml, read by `quiztonic config get`) puts it elsewhere. Its scope is the whole instance (QUIZTONIC_MEMORY__SCOPE=instance,
-# unless set): the client key changes at every run, and the quizzes must outlive it.
+# quiztonic.toml, read by `quiztonic config get`) puts it elsewhere. Its scope is the code default,
+# the whole instance, so the quizzes outlive the client key, new at every run.
 #
 # Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev] [--help]   (or make start)
 # Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
@@ -520,14 +520,13 @@ if [[ -n $review_dir ]]; then
   info "Review mode: reviews saved in $review_dir"
 fi
 
-# Quiz memory: data/ of the main checkout and the whole instance as scope, unless set in the
-# environment, .env or quiztonic.toml (one line per name, empty when left at the default).
-memory_path='' memory_scope='' memory_enabled=''
-if memory_lines=$(uv run --quiet quiztonic config get memory.path memory.scope memory.enabled); then
-  { IFS= read -r memory_path; IFS= read -r memory_scope; IFS= read -r memory_enabled; } <<<"$memory_lines" || true
+# Quiz memory: data/ of the main checkout, unless set in the environment, .env or quiztonic.toml
+# (one line per name, empty when left at the default).
+memory_path='' memory_enabled=''
+if memory_lines=$(uv run --quiet quiztonic config get memory.path memory.enabled); then
+  { IFS= read -r memory_path; IFS= read -r memory_enabled; } <<<"$memory_lines" || true
 fi
 memory_path=${memory_path:-"$main_checkout/data/quiztonic.sqlite"}
-memory_scope=${memory_scope:-instance}
 
 # Job control gives the server its own process group: Ctrl+C reaches only this script, whose
 # trap then stops the whole group (uv, the reload supervisor and the worker with --dev) and
@@ -537,7 +536,6 @@ QUIZTONIC_API_KEY_HASHES="$key_hash" \
   QUIZTONIC_APP__ENABLED=true \
   QUIZTONIC_APP__REVIEW_DIR="$review_dir" \
   QUIZTONIC_MEMORY__PATH="$memory_path" \
-  QUIZTONIC_MEMORY__SCOPE="$memory_scope" \
   QUIZTONIC_LOG_FORMAT="${QUIZTONIC_LOG_FORMAT:-console}" \
   NO_COLOR="$server_no_color" \
   PYTHONUNBUFFERED=1 \
