@@ -65,7 +65,7 @@ quiztonic/
 │   │   ├── base.py               # FrozenModel, base of immutable values
 │   │   ├── sources.py            # TextSource, FileSource, UrlSource: what the client sends
 │   │   ├── api_keys.py           # client keys: generation, hash, verification
-│   │   ├── sessions.py           # instance password: scrypt-derived key, signed session values (C-new)
+│   │   ├── sessions.py           # instance password: scrypt-derived key, signed session values (C-69)
 │   │   ├── document.py           # Document, Page, Section, Passage
 │   │   ├── options.py            # QuizOptions, distributions, focus
 │   │   ├── quiz.py               # Question, Citation, Quiz
@@ -132,7 +132,7 @@ quiztonic/
 │   │   ├── memory.py             # quiz memory routes: list, read, delete, attempts (F-42)
 │   │   ├── schemas.py            # API DTOs of the requests; the response is the domain QuizResult plus its id
 │   │   ├── auth.py               # client key or session cookie: gate before the body, route dependency, same-origin check
-│   │   ├── session.py            # browser sessions: GET/POST/DELETE /v1/session, sign-in limit (C-new)
+│   │   ├── session.py            # browser sessions: GET/POST/DELETE /v1/session, sign-in limit (C-69)
 │   │   ├── disconnect.py         # cancels a quiz whose client disconnected
 │   │   ├── problems.py           # RFC 9457 errors
 │   │   └── middleware.py         # request_id, access logs, 500 response

@@ -1,4 +1,4 @@
-"""Browser sessions opened with the instance password (docs/api.md#browser-sessions, C-new)."""
+"""Browser sessions opened with the instance password (docs/api.md#browser-sessions, C-69)."""
 
 import time
 from collections.abc import AsyncIterator, Callable

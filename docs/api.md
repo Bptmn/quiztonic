@@ -168,7 +168,7 @@ F-22.
 
 ## Browser sessions
 
-C-new. For a server of your own, so the web app opens with a password instead of a client key.
+C-69. For a server of your own, so the web app opens with a password instead of a client key.
 
 - **On:** set `QUIZTONIC_APP_PASSWORD` (at least 15 characters, else startup stops; [configuration.md](configuration.md#variables)). Off by default: the web app then asks for a client key, and `./start.sh` hands it one.
 - **The password is never kept.** At startup the server derives its SHA-256, compared in constant time at sign-in, and a signing key by scrypt (about 128 MiB and a few tenths of a second, once): a stolen cookie gives no fast way to try passwords against its signature (`domain/sessions.py`).

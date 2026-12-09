@@ -1688,7 +1688,7 @@ The `/demo` page becomes the product's interface, presentable as such, not only 
 - Rewriting an existing `quiztonic.toml` when migrating: the standard library cannot write TOML and a rewrite would drop the user's comments; `migrate` lists what to copy instead.
 - The defaults repeated in `start.sh` to detect redundant lines: a second copy that drifts; Python reads them from `config.py`.
 
-#### C-new — A password and a signed cookie for the web app on a server
+#### C-69 — A password and a signed cookie for the web app on a server
 
 *Decided 2026-12-09 by the maintainer.*
 

@@ -1,4 +1,4 @@
-"""Browser sessions (docs/api.md#browser-sessions, C-new): sign in with the instance password.
+"""Browser sessions (docs/api.md#browser-sessions, C-69): sign in with the instance password.
 
 ``GET /v1/session`` tells the web app whether this server has a password and whether the browser
 is signed in; ``POST /v1/session`` checks the password and sets the session cookie; ``DELETE``

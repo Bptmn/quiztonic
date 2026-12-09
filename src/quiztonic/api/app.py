@@ -95,7 +95,7 @@ def create_app(
     app.state.service = service
     app.state.catalog = catalog
     app.state.store = store
-    # Browser sessions (C-new): derived once, a few tenths of a second; the password is not kept.
+    # Browser sessions (C-69): derived once, a few tenths of a second; the password is not kept.
     password = settings.app_password
     app.state.session_keys = derive_session_keys(password.get_secret_value()) if password else None
     app.add_middleware(

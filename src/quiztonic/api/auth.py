@@ -1,7 +1,7 @@
 """Client authentication (docs/api.md#authentication): an API key, or a browser session.
 
 A request is authenticated by a bearer key whose SHA-256 is configured, or, when the instance has
-a password, by a valid session cookie (``api/session.py``, C-new). Two layers check the same
+a password, by a valid session cookie (``api/session.py``, C-69). Two layers check the same
 thing. ``ApiKeyGateMiddleware`` answers before the app reads the request body: FastAPI parses a
 JSON or multipart body before it resolves any dependency, so without it an unauthenticated client
 could make the server read up to the upload cap first (C-62). The ``require_api_key`` dependency

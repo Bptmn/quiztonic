@@ -299,7 +299,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("OPENROUTER_API_KEY", "openrouter_api_key")
     )
     api_key_hashes: Annotated[list[str], NoDecode] = Field(default_factory=list)
-    # Browser sessions (C-new, docs/api.md#browser-sessions): unset, the web app asks for a key.
+    # Browser sessions (C-69, docs/api.md#browser-sessions): unset, the web app asks for a key.
     app_password: SecretStr | None = None
     models: ModelSettings = Field(default_factory=ModelSettings)
     reasoning: ReasoningSettings = Field(default_factory=ReasoningSettings)

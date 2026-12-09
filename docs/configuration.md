@@ -67,7 +67,7 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 |---|---|---|
 | `OPENROUTER_API_KEY` | — (required) | OpenRouter key |
 | `QUIZTONIC_API_KEY_HASHES` | empty | Hashes of the client keys, comma-separated ([api.md](api.md#authentication)); empty, no key works |
-| `QUIZTONIC_APP_PASSWORD` | empty | Instance password: the web app opens a sign-in screen and keeps a 30-day session in a cookie ([api.md](api.md#browser-sessions), C-new); at least 15 characters, else startup stops. Empty, the web app asks for a client key |
+| `QUIZTONIC_APP_PASSWORD` | empty | Instance password: the web app opens a sign-in screen and keeps a 30-day session in a cookie ([api.md](api.md#browser-sessions), C-69); at least 15 characters, else startup stops. Empty, the web app asks for a client key |
 | `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE`, `__BLIND`, `__OCR` | see [models-and-costs.md](models-and-costs.md#routing-per-task) | Routing per task |
 | `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE`, `__OCR` | empty | OpenRouter reasoning effort (`none` … `max`), validated against the catalog; empty, the model's own default applies. `low` clearly lowers question acceptance with the current models ([`evals/results/COST.md`](../evals/results/COST.md)): change it only after a measurement |
 | `QUIZTONIC_REASONING__BLIND` | `low` | Reasoning effort of the blind check, the one measured in [`evals/results/UNDETERMINED.md`](../evals/results/UNDETERMINED.md); empty, the model's own default |
