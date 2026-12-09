@@ -12,12 +12,12 @@ from quiztonic.generation.checks import (
     Failure,
     answer_passage_count,
     copied_run,
-    inverted_stem,
     key_length_cue,
     key_passage_ids,
 )
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
+from quiztonic.generation.stems import inverted_stem
 from tests.support.checks import P1, P2, SLOT_HARD, TEXT, make_doc, overlapping, run_checks
 
 

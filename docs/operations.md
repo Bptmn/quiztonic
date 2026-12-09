@@ -271,7 +271,7 @@ Each can be changed in `quiztonic.toml` (`[limits]`, `[web]`) or by its environm
 | Time to read a web page, redirects included | `QUIZTONIC_WEB__TIMEOUT_S` | 10 s | 504 `url_timeout` |
 | Redirects of a web page | `QUIZTONIC_WEB__MAX_REDIRECTS` | 3 | 502 `url_fetch_failed` |
 
-- **Request body:** cut as soon as it exceeds its limit, before any reading (413 `payload_too_large`). For a file, the maximum size plus 1 MiB; for JSON, 6 bytes per allowed character plus 64 KiB, so about 1.6 MB by default.
+- **Request body:** cut as soon as it exceeds its limit, before any reading (413 `payload_too_large`). For a file, the maximum size plus 1 MiB; for JSON, 6 bytes per allowed character plus 64 KiB, so about 1.6 MB by default; for an attempt at a stored quiz, 64 KiB.
 - **Number of questions:** from 1 to 20 per quiz, 10 by default (F-7).
 - **Deadline:** it starts when the request is received; reading the document, OCR included, uses the same time as generation. A hosting platform must therefore let an HTTP request last more than 120 s, with a margin ([product](product.md)).
 - **OCR:** `QUIZTONIC_OCR__ENABLED=false` turns it off. Only the PDF text layer is then read, and a PDF with too little of it gets a 422 `pdf_no_text_layer`. The other settings (`__MAX_CONCURRENCY`, `__SIDE_PX`, `__MAX_OUTPUT_TOKENS`) are in [configuration.md](configuration.md#variables).

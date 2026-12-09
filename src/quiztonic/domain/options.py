@@ -2,14 +2,15 @@
 
 import math
 from collections.abc import Mapping
-from typing import Literal, Self
+from typing import Literal, Self, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Difficulty = Literal["easy", "medium", "hard"]
 QuestionType = Literal["single", "multiple"]
 
-_DIFFICULTIES: tuple[Difficulty, ...] = ("easy", "medium", "hard")
+# The levels in increasing order, the single list every layer reads.
+DIFFICULTIES: tuple[Difficulty, ...] = get_args(Difficulty)
 _QUESTION_TYPES: tuple[QuestionType, ...] = ("single", "multiple")
 _SUM_TOLERANCE = 1e-6
 
@@ -82,7 +83,7 @@ class QuizOptions(BaseModel):
 
     def difficulty_counts(self) -> dict[Difficulty, int]:
         resolved = resolve_distribution(self.difficulty, self.count)
-        return {key: resolved.get(key, 0) for key in _DIFFICULTIES}
+        return {key: resolved.get(key, 0) for key in DIFFICULTIES}
 
     def type_counts(self) -> dict[QuestionType, int]:
         resolved = resolve_distribution(self.types, self.count)

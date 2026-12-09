@@ -2,6 +2,7 @@
 
 import os
 import sqlite3
+from contextlib import closing
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -148,7 +149,7 @@ async def test_expired_quizzes_are_hidden_then_purged(tmp_path: Path, clock: Clo
     assert await store.get(old, owner="key1") is None
     assert (await store.page(owner="key1")).items == []
     fresh = await _save(store)  # a new quiz purges the expired ones
-    with sqlite3.connect(store.path) as conn:
+    with closing(sqlite3.connect(store.path)) as conn, conn:
         assert [r[0] for r in conn.execute("SELECT id FROM quizzes")] == [fresh]
 
 
@@ -202,8 +203,22 @@ async def test_deleting_a_quiz_deletes_its_attempts(tmp_path: Path, clock: Clock
     quiz_id = await _save(store)
     await store.add_attempt(quiz_id, AttemptIn(answers=[]), owner="key1")
     assert await store.delete(quiz_id, owner="key1")
-    with sqlite3.connect(store.path) as conn:
+    with closing(sqlite3.connect(store.path)) as conn, conn:
         assert conn.execute("SELECT COUNT(*) FROM attempts").fetchone() == (0,)
+
+
+async def test_a_deletion_leaves_no_copy_in_the_write_ahead_log(
+    tmp_path: Path, clock: Clock
+) -> None:
+    store = _store(tmp_path, clock)
+    first = await _save(store)
+    await _save(store)
+    assert await store.delete(first, owner="key1")
+    wal = store.path.with_name(store.path.name + "-wal")
+    assert not wal.exists() or wal.stat().st_size == 0
+    await _save(store)
+    assert await store.delete_all(owner="key1") == 2
+    assert not wal.exists() or wal.stat().st_size == 0
 
 
 async def test_an_answer_to_an_unknown_question_is_refused(tmp_path: Path, clock: Clock) -> None:
@@ -217,7 +232,7 @@ async def test_an_answer_to_an_unknown_question_is_refused(tmp_path: Path, clock
 
 async def test_a_newer_schema_is_refused(tmp_path: Path, clock: Clock) -> None:
     store = _store(tmp_path, clock)
-    with sqlite3.connect(store.path) as conn:
+    with closing(sqlite3.connect(store.path)) as conn, conn:
         conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION + 1}")
     with pytest.raises(RuntimeError, match="newer than this QuizTonic"):
         store.open()
@@ -233,7 +248,7 @@ async def test_reopening_keeps_the_data(tmp_path: Path, clock: Clock) -> None:
 async def test_an_unreadable_row_is_not_found(tmp_path: Path, clock: Clock) -> None:
     store = _store(tmp_path, clock)
     quiz_id = await _save(store)
-    with sqlite3.connect(store.path) as conn:
+    with closing(sqlite3.connect(store.path)) as conn, conn:
         conn.execute("UPDATE quizzes SET result = '{\"quiz\": 1}'")
     assert await store.get(quiz_id, owner="key1") is None
 

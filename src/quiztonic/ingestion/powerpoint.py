@@ -73,7 +73,7 @@ from quiztonic.ingestion.image import (
 )
 from quiztonic.ingestion.language import detect_language
 from quiztonic.ingestion.normalize import LINE_BREAK, PARAGRAPH_BREAK
-from quiztonic.ingestion.ooxml import check_archive, markdown_table
+from quiztonic.ingestion.package import check_archive, markdown_table
 from quiztonic.ingestion.pdf import PdfPage, format_page_numbers
 
 logger = structlog.get_logger("quiztonic.ingestion")

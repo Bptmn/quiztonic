@@ -36,6 +36,10 @@ async def require_api_key(
     raise HTTPException(status_code=401, headers={"WWW-Authenticate": "Bearer"})
 
 
+# The key id of the request's valid bearer key: the dependency every protected route takes.
+ApiKeyId = Annotated[str, Depends(require_api_key)]
+
+
 def _bearer_key(scope: Scope) -> str | None:
     """The bearer key of the ``Authorization`` header, read as ``HTTPBearer`` reads it."""
     header = next((v for k, v in scope["headers"] if k == b"authorization"), None)

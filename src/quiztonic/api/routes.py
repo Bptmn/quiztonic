@@ -8,18 +8,18 @@ client that disconnects stops its quiz (``disconnect.py``).
 
 import sqlite3
 import uuid
-from typing import Annotated, Any
+from typing import Annotated, assert_never
 
 import structlog
-from fastapi import APIRouter, Depends, File, Form, Request, UploadFile
+from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 
 from quiztonic import __version__
-from quiztonic.api.auth import require_api_key
+from quiztonic.api.auth import ApiKeyId
 from quiztonic.api.deps import CatalogDep, OptionalStoreDep, ServiceDep, SettingsDep
 from quiztonic.api.disconnect import until_disconnect
-from quiztonic.api.schemas import Problem, QuizFromTextRequest, UrlSourceIn
+from quiztonic.api.schemas import QuizFromTextRequest, UrlSourceIn, problem_responses
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
 from quiztonic.domain.memory import QuizResponse, SourceKind, title_of
 from quiztonic.domain.options import QuizOptions
@@ -37,11 +37,7 @@ _COMMON_PROBLEMS = {
 }
 
 
-def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
-    return {code: {"model": Problem, "description": text} for code, text in descriptions.items()}
-
-
-_TEXT_PROBLEMS = _problems(
+_TEXT_PROBLEMS = problem_responses(
     {
         400: "The JSON body is not valid JSON.",
         413: "Payload, web page or document length above the limits.",
@@ -54,7 +50,7 @@ _TEXT_PROBLEMS = _problems(
         504: "The web page did not arrive in time.",
     }
 )
-_FILE_PROBLEMS = _problems(
+_FILE_PROBLEMS = problem_responses(
     {
         400: "The options field is not valid JSON, or the multipart form is malformed.",
         413: "File size, page or slide count, pages to read by OCR, image pixels, archive "
@@ -66,8 +62,6 @@ _FILE_PROBLEMS = _problems(
     }
 )
 
-ApiKeyId = Annotated[str, Depends(require_api_key)]
-
 
 @router.get("/health")
 async def health() -> dict[str, str]:
@@ -76,7 +70,7 @@ async def health() -> dict[str, str]:
 
 @router.get(
     "/ready",
-    responses={503: {"model": Problem, "description": "Model catalog check failing."}},
+    responses=problem_responses({503: "Model catalog check failing."}),
 )
 async def ready(catalog: CatalogDep) -> dict[str, str]:
     if catalog is None:
@@ -155,6 +149,8 @@ async def _remember(
                 kind, label = "url", source.url
             case TextSource():
                 kind, label = ("markdown" if source.format == "markdown" else "text"), source.text
+            case _:
+                assert_never(source)
         title = title_of(label)
         try:
             quiz_id = await store.save(result, owner=api_key_id, title=title, source_kind=kind)

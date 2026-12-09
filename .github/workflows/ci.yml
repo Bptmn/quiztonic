@@ -1,7 +1,7 @@
 name: CI
 
-# Pull requests, plus the branches they merge into: main (the default branch once the repository
-# is public) and feat/mvp (the integration branch until then). Pushes to feature branches are
+# Pull requests, plus the branches they merge into: feat/mvp (the default branch today) and main
+# (the default branch the maintainer has decided to switch to). Pushes to feature branches are
 # covered by their pull request; pull requests from forks run without secrets (none is used).
 # workflow_dispatch: run it by hand from the Actions tab.
 on:

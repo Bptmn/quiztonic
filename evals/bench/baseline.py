@@ -53,7 +53,7 @@ from quiztonic.domain.options import (
     resolve_distribution,
 )
 from quiztonic.domain.quiz import Citation, Question
-from quiztonic.generation.checks import Failure, inverted_stem, precheck
+from quiztonic.generation.checks import Failure, precheck
 from quiztonic.generation.generator import (
     DIFFICULTY_RUBRIC,
     rubric_version,
@@ -62,6 +62,7 @@ from quiztonic.generation.generator import (
 )
 from quiztonic.generation.planner import Slot, coverage_at_n
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
+from quiztonic.generation.stems import inverted_stem
 from quiztonic.generation.verifier import gather_evidence
 from quiztonic.ingestion.language import detect_fr_en
 from quiztonic.ingestion.normalize import find_quote
