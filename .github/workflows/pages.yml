@@ -1,6 +1,6 @@
 name: Pages
 
-# Publishes the landing page (site/) to GitHub Pages (C-new). A static folder, no build step.
+# Publishes the landing page (site/) to GitHub Pages (C-65). A static folder, no build step.
 # It runs on the branches CI watches (main once the repository is public, feat/mvp until then)
 # when site/ or this file changes, and by hand from the Actions tab. While the repository is
 # private the job is skipped: Pages needs a public repository on this plan.
